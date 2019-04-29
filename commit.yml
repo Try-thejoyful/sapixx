@@ -1,0 +1,20 @@
+!revision
+branches: {
+  }
+fileChange:
+  /.gitignore:
+    newFile: !uuid 'd69f71f433894b801b796323b64b46ad6116dec7'
+    oldFile: null
+  /LICENSE:
+    newFile: !uuid '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64'
+    oldFile: null
+  /README.en.md:
+    newFile: !uuid '1cc7e8adcf22ab07a1dd7d1fa4dfae7eb0268045'
+    oldFile: null
+  /README.md:
+    newFile: !uuid '12e99c9088377a3a553725441d7afc8ebda8e30b'
+    oldFile: null
+gitCommitId: !uuid '106b2f1e7d2287c63074529c6d6b7f6db601c7f4'
+renames: {
+  }
+revisionId: 1
