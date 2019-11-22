@@ -13,11 +13,11 @@ SAPI++公众号小程序SaaS框架包含多个专业定制化的小程序,都将
 - 闪客多店(模式商城、区别于传统商城)
 - 闪客商城(模式商城、区别于传统商城)
 
-##完整的jQuery的类库、并按需加载
+## 完整的jQuery的类库、并按需加载
 
 layer、form、layout、ztree、Tab、tab、JS模板引擎、SuperSlide、uploadify、tip、editor、DatePicker、color、图片懒加载lazyimg、jform、swiper、fly、城市联动city、menu、qrcode
 
-##简化版CSS样式库
+## 简化版CSS样式库
 
 表单、按钮、表格、分页、提示、图标、布局
 
