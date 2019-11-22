@@ -1,0 +1,26 @@
+{layout name="home:layout" /}
+<div class="sub-tit hide-m"><img src="__PUBLIC__/home/product_banner.png"></div>
+<div class="wrap auto">
+<div class="row apps">
+    {foreach $list as $rs}
+        <div class="col-25 col-m100">
+            <a class="app" href="{:url('system/home.index/review',['id' => $rs.id])}">
+                <div class="view_pic fn-tac"><img src="__STATIC__/{$rs.miniapp_dir}/view.png"></div>
+                <h2>{$rs.title}</h2>
+                <p>{$rs.describe|dehtml}</p>
+            </a>
+        </div>
+    {/foreach}
+</div>
+<div class="pages">{$list|raw}</div>
+</div>
+<div class="footer_service  hide-m">
+    <div class="wrap auto">
+        <ul>
+            <li class="item-1"><i></i><div class="text"><div class="h3">专注于小微企业</div><div class="h4">懂电商运营，更懂电商系统</div></div></li>
+            <li class="item-2"><i></i><div class="text"><div class="h3">0元下载体验</div><div class="h4">支持免费下载到本地安装部署</div></div></li>
+            <li class="item-3"><i></i><div class="text"><div class="h3">1对1技术支持</div><div class="h4">专属客户经理提供技术支持</div></div></li>
+            <li class="item-4"><i></i><div class="text"><div class="h3">正规发票合同</div><div class="h4">提供企业合同及国家增值税发票</div></div></li>
+        </ul>
+    </div>
+</div> 

@@ -1,0 +1,17 @@
+{layout name="home:layout" /}
+<div class="banner">
+<div class="swiper-container">
+    <div class="swiper-wrapper">
+        {foreach $style_pic as $img}
+        <div class="swiper-slide"><img src="{$img}" /></div>
+        {/foreach}
+    </div>
+    <div class="swiper-pagination"></div>
+</div>
+</div>
+<div class="wrap auto body">
+    <div class="review">
+        <h1>{$info.title}<span class="gray">详情介绍</span></h1>   
+    </div>
+    <div class="content">{$info.content|dehtml|raw}</div>
+</div>

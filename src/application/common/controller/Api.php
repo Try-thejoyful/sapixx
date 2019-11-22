@@ -1,0 +1,255 @@
+<?php
+/**
+ * @copyright   Copyright (c) 2018 https://www.sapixx.com All rights reserved.
+ * @license     Licensed (http://www.apache.org/licenses/LICENSE-2.0).
+ * @author      pillar<ltmn@qq.com>
+ * API默认继承类
+ */
+namespace app\common\controller;
+use think\facade\Request;
+use app\common\model\User;
+use app\common\model\MemberMiniapp;
+use app\common\facade\WechatProgram;
+use app\common\event\User as UserLogin;
+use filter\Filter;
+use sign\Sign;
+
+class Api extends Base {
+
+    protected $miniapp;      //小程序配置   
+    protected $miniapp_id;   //访问小程序ID
+    protected $token;        //验证用户
+    protected $user;         //登录后用户
+    
+    /**
+     * 初始化类
+     */
+    protected function initialize(){ 
+        if(!Request::param('sapixx/d',0)){
+            exit(json_encode(['code'=>403,'msg'=>'禁止非法访问']));
+        }
+        $this->miniapp  = self::apiAccess();
+        if(!$this->miniapp){
+            exit(json_encode(['code'=>403,'msg'=>'接口访问失败']));
+        }
+        $this->miniapp_id = $this->miniapp['id'];
+        $this->user       = self::getUser();
+    }
+
+
+    /**
+     * 读取小程序配置
+     * @return void
+     */
+    public function config(){
+        $wxconfig = [
+            'app_name'     => $this->miniapp->appname,
+            'app_id'       => $this->miniapp->id,
+            'service_id'   => $this->miniapp->service_id,
+            'navbar_color' => $this->miniapp->navbar_color ? $this->miniapp->navbar_color : '#ffffff',
+            'navbar_style' => $this->miniapp->navbar_style ? $this->miniapp->navbar_style : '#000000',
+        ];
+        return enjson(200,'应用配置',$wxconfig);
+    }
+
+    /**
+     * 获取用户数据
+     * @return void
+     */
+    public function getUserInfo(){
+        $userinfo = self::getUser();
+        if(!$userinfo){
+            return json(['code'=>401,'msg'=>'用户认证失败']);
+        }
+        $data['invite_code'] = $this->user->invite_code;
+        $data['phone_uid']   = empty($this->user['phone_uid']) ? '' :en_phone($this->user['phone_uid']);
+        $data['invite_code'] = $this->user->invite_code;
+        $data['face']        = $this->user->face;
+        $data['nickname']    = $this->user->nickname;
+        $data['login_time']  = date('Y-m-d',$this->user->login_time);
+        return enjson(200,'用户认证成功',$data);
+    }
+
+    /**
+     *  微信小程序统一登录接口
+     */
+    public function miniappLogin($type = 'json'){
+        if(request()->isPost()){
+            $data = [
+                'code'           => Request::param('code/s'),
+                'user_info'      => Request::param('user_info/s'),
+                'encrypted_data' => Request::param('encrypted_data/s'),
+                'iv'             => Request::param('iv/s'),
+                'signature'      => Request::param('signature/s'),
+                'official_uid'   => Request::param('official_uid/s',''),
+                'invite_code'    => Request::param('invite_code/s',''),
+            ];
+            $validate = $this->validate($data,'Miniapp.login');
+            if(true !== $validate){
+                return enjson(403,$validate,[],$type);
+            }
+            $userInfo = json_decode(htmlspecialchars_decode($data['user_info']),true);
+            if(empty($userInfo)){
+                return enjson(403,'用户登录失败',[],$type);
+            }
+            //判断是否开放平台应用(0是开发平台 1是独立应用)
+            $miniapp = WechatProgram::isTypes($this->miniapp_id)->auth->session($data['code']);
+            if(!empty($miniapp['errcode'])){
+                return enjson(403,'Token无效,请联系管理员',[],$type);
+            }
+            $nickName = Filter::filter_Emoji($userInfo['nickName']);
+            //获取(注册/登录)数据
+            $regdata['miniapp_uid']  = $miniapp['openid'];
+            $regdata['session_key']  = $miniapp['session_key'];
+            $regdata['official_uid'] = $data['official_uid']; //绑定公众号的OPENID时候用的
+            $regdata['wechat_uid']   = empty($miniapp['unionid']) ? '' : $miniapp['unionid'];
+            $regdata['nickname']     = $nickName ?? '微信-'.time();
+            $regdata['avatar']       = $userInfo['avatarUrl'];
+            $regdata['miniapp_id']   = $this->miniapp_id;
+            $regdata['invite_code']  = $data['invite_code'];  //邀请码
+            //判断是登录还是注册
+            $uid = User::wechatReg($regdata);
+            if(!$uid){
+                return enjson(403,'用户认证失败',[],$type);
+            }
+            //保持注册记录
+            UserLogin::setLogin(['id'=> $uid,'nickname' => $nickName]);
+            //返回信息
+            $return_data['token']      = WechatProgram::createToken(['miniapp_id' => $this->miniapp_id,'uid' => $uid,'miniapp_uid' => $miniapp['openid'],'service_id' => $this->miniapp->service_id]);
+            $return_data['uid']        = $uid;
+            $return_data['ucode']      = create_code($uid);
+            $return_data['session_id'] = session_id();
+            return enjson(200,'登录成功',$return_data,$type);
+
+        }else{
+            return $this->error("404 NOT FOUND");
+        }
+    } 
+    
+    /**
+     * 生成小程序码
+     * @param [array] $scene  格式的参数
+     * @param [string] $page  小程序路径
+     * @return void
+     */
+    public function MiniProgramCode(array $scene, $page, $name){
+        if(request()->isPost()){
+            $filepath = PATH_RES.'qrcode/';
+            $response = WechatProgram::isTypes($this->miniapp_id)->app_code->getUnlimit(http_build_query($scene),['page' => Filter::filter_escape($page)]);
+            if ($response instanceof \EasyWeChat\Kernel\Http\StreamResponse) {
+                $filename = $response->saveAs($filepath,md5($name));
+                $path = '/' . str_replace('\\', '/', substr($filepath.$filename,strlen(PATH_PUBLIC)));
+                return json(['code' => 200, 'msg' => '成功', 'data' => Request::root(true).$path]);
+            }
+            return enjson(404,'您的应用未上线');
+        }
+    } 
+  
+    /**
+     * 生成小程序码二维码
+     * @param [array] $scene  格式的参数
+     * @param [string] $page  小程序路径
+     * @return void
+     */
+    public function MiniProgramQrCode(array $scene, $page, $name){
+        $filepath = PATH_RES.'qrcode/';
+        $response = WechatProgram::isTypes($this->miniapp_id)->app_code->getQrCode($page.'?'.http_build_query($scene));
+        if ($response instanceof \EasyWeChat\Kernel\Http\StreamResponse) {
+            $filename = $response->saveAs($filepath,md5($name));
+            $path = '/' . str_replace('\\', '/', substr($filepath.$filename, strlen(PATH_PUBLIC)));
+            return json(['code' => 200, 'msg' => '成功', 'data' => Request::root(true).$path]);
+        }
+        return enjson(404,'您的应用未上线');
+    } 
+
+    /**
+     * 方法不存在
+     */
+    public function _empty(){
+        return enjson(403,'接口访问失败');
+    }
+
+    /**
+     * 禁止用户登录
+     */
+    protected function isUserAuth($code = 401){
+        if(!$this->user){
+            exit(json_encode(['code' => $code,'msg'=>'用户认证失败']));
+        }
+    }
+    
+    /**
+     * 接口认证
+     * @return void
+     */
+    protected function apiAccess() {
+        $appid     = Request::param('app/d',0);
+        $condition = [];
+        if(empty($appid)){
+            $header = Request::header();
+            if(empty($header['request-miniapp']) && empty($header['request-time'])){
+                return false;
+            }
+            $condition['service_id'] = Filter::filter_escape($header['request-miniapp']);
+        }else{
+            $condition['id'] = (int)$appid;
+        }
+        $condition['is_lock'] = 0;
+        $this->token = !empty($header['request-token']) ? $header['request-token'] : 0;
+        return MemberMiniapp::where($condition)->field('id,member_id,appname,service_id,navbar_color,navbar_style,create_time,update_time,miniapp_appid,miniapp_id,mp_appid')->cache(360)->find();
+    }
+
+    /**
+     * 接口验证
+     * @param mixed   $var 签名验证的参数
+     * @return array
+     */
+    protected function apiSign($var = [],$signType = 'md5'){
+        if(empty($var['sign'])){
+            $code = 401;
+            $msg  = '没有验证签名';
+        }else{
+            $secret = $this->miniapp->service_id;
+            if(empty($var['publickey']) && empty($secret)){
+                $code  = 403;
+                $msg = '签名秘钥或公钥错误';
+            }else{
+                $sign = Sign::makeSign($var,$secret,$signType);
+                if($var['sign'] == $sign){
+                    $code = 200;
+                    $msg = '成功';
+                }else{
+                    $code = 403;
+                    $msg = '参数验证失败';
+                }
+            }
+        }
+        return ['msg' => $msg,'code' => $code];
+    }
+
+    /**
+     * 接口验证
+     * @param mixed   $var 签名验证的参数
+     * @return array
+     */
+    protected function makeSign($var = [],$secret = null,$signType = 'md5'){
+        if(empty($secret)){
+            $secret = $this->miniapp->service_id;
+        }
+        $var['sign'] = Sign::makeSign($var,$secret,$signType);
+        return $var;
+    }
+
+    /**
+     * 如果增加双向验证请在这里增加
+     * 增加服务器登录安全认证
+     * @return void
+     */
+    protected function getUser(){
+        $rel = WechatProgram::checkToken(['service_id' => $this->miniapp->service_id,'token'=>$this->token]);
+        if($rel){
+            return User::where(['id' => $rel['uid'],'is_lock' => 0])->find();
+        }
+        return;
+    }
+}

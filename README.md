@@ -1,37 +1,45 @@
-# sapixx
+## 推荐配置
+|  名称 | CPU  |  内存 | 硬盘  | 
+| ------------ | ------------ | ------------ | ------------ | 
+| 服务器(标准型S2机型 5M 双机)  | 2核	  |8G   |  50G |
+| MySQL高可用版  | 1核 |1G | 100G |
 
-#### 介绍
-Spixx是微信SaaS平台开发框架，基于ThinkPHP5.1+EasyWecaht4.1
+## 包含应用
+SAPI++公众号小程序SaaS框架包含多个专业定制化的小程序,都将开源。案例于实例见官方运营平台 https://uc.sapixx.com*
+- 锁客宝(线下店铺锁客解决方案)
+- 售后宝(线下门店售后、在线工单服、例如：腾讯客服小程序)
+- 点餐宝(餐饮点餐服务)
+- 云收银台(个人收银解决方案、可以对外接入第三方收银支持)
+- 闪客多店(模式商城、区别于传统商城)
+- 闪客商城(模式商城、区别于传统商城)
 
-#### 软件架构
-软件架构说明
+##完整的jQuery的类库、并按需加载
+layer、form、layout、ztree、Tab、tab、JS模板引擎、SuperSlide、uploadify、tip、editor、DatePicker、color、图片懒加载lazyimg、jform、swiper、fly、城市联动city、menu、qrcode
 
+##简化版CSS样式库
+表单、按钮、表格、分页、提示、图标、布局
 
-#### 安装教程
+## 使用须知
+- 允许用于学习、毕设等
+- 允许进行商业使用，但是要保留 Footer 水印，请自觉遵守使用协议，别给公司带来不必要麻烦，如需要商业使用推荐购买商业版
 
-1. xxxx
-2. xxxx
-3. xxxx
+##禁止
+- 将本项目的代码和资源进行任何形式的出售
+- 利用本项目的代码和资源进行任何商业行为
+- 擅自窃用，即属严重侵权行为，与盗窃无异。产生的一切任何后果责任由侵权者自负
 
-#### 使用说明
+## 环境要求
+Nginx/Apache/IIS
+PHP7.1+
+MySQL5.6+
+建议使用环境：Linux + Nginx1.14 + PHP7 + MySQL5.6
 
-1. xxxx
-2. xxxx
-3. xxxx
+#### 安全&缺陷
+如果你发现了安全漏洞，请到SAPI++官方社区 https://www.sapixx.com 或邮件 ltmn@qq.com 所有的安全漏洞都将及时得到解决。
 
-#### 参与贡献
-
-1. Fork 本仓库
-2. 新建 Feat_xxx 分支
-3. 提交代码
-4. 新建 Pull Request
-
-
-#### 码云特技
-
-1. 使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2. 码云官方博客 [blog.gitee.com](https://blog.gitee.com)
-3. 你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解码云上的优秀开源项目
-4. [GVP](https://gitee.com/gvp) 全称是码云最有价值开源项目，是码云综合评定出的优秀开源项目
-5. 码云官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6. 码云封面人物是一档用来展示码云会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+![](https://www.sapixx.com/style/res/sapixx01.png)
+![](https://www.sapixx.com/style/res/sapixx02.png)
+![](https://www.sapixx.com/style/res/3.png)
+![](https://www.sapixx.com/style/res/4.png)
+![](https://www.sapixx.com/style/res/5.png)
+![](https://www.sapixx.com/style/res/6.png)

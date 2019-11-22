@@ -1,0 +1,26 @@
+{layout name="passport:layout" /}
+<div class="titlebar"><i class="iconfont icon-my_icon"></i>创始人设置</div>
+<div class="tipbox tipbox-message mb10">
+    请完善以下信息,方便我们更好的为您服务
+</div>
+<table class="pure-table mb10">
+    <tr><td class="w120">用户名:</td><td>{$user.username}</td></tr>
+    <tr><td>绑定手机:</td><td><a href="{:url('system/passport.member/phone')}"><i class="iconfont icon-shouji"></i>{$user.phone_id|en_phone}</a></td></tr>
+    <tr>
+        <td>安全密码:</td>
+        <td><a href="{:url('system/passport.member/safepassword')}">
+            {if $user.safe_password}
+                <span class="badge bg-green"><i class="iconfont icon-security"></i>已设置安全密码</span>
+            {else}
+                <span class="badge bg-red"><i class="iconfont icon-security"></i>未设置安全密码</span>
+            {/if}
+            </a>
+        </td>
+    </tr>
+    <tr><td>微信登录:</td><td><span class="badge bg-red"><i class="iconfont icon-weixin"></i>未绑定微信登录</span></td></tr>
+</table>
+<table class="pure-table">
+    <tr><td class="w120">帐号余额:</td><td><i class="iconfont icon-renminbi1688"></i>{$bank.money/100|money}</td></tr>
+    <tr><td>锁定余额:</td><td><i class="iconfont icon-renminbi1688"></i>{$bank.lack_money/100|money}</td></tr>
+    <tr><td>我要充值:</td><td><a class="button a-green" href="{:url('system/passport.bank/recharge')}"><i class="iconfont icon-chongzhi"></i>我要充值</a></td></tr>
+</table>

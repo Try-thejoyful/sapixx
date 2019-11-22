@@ -1,0 +1,24 @@
+{layout name="admin:layout" /}
+<div class="tipbox tipbox-message">
+    1、本支付接口是由悟能科技提供的银行支付通道,网址:<a href="http://www.wunengkeji.com" target="_blank">http://www.wunengkeji.com</a>
+    <br /> 2、应用ID和支付秘钥有悟能科技提供，需要开通支付通道请联系悟能科技。
+    <br /> 3、本支付通道支持微信和支付宝所有支付通道，审核速度快安全方便。
+</div>
+<form id="form" action="{:url('system/admin.setting/wuneng')}">
+<table class="formtable"> 
+        <tr><th>应用ID(app_id):</th><td><input class="input" datatype="*" type="text" name="app_id" value="{$info.app_id}" /></td></tr>
+        <tr><th>支付密钥:</th><td><input class="input w400" datatype="*" type="text" name="key" value="{$info.key}" /></td></tr></tr>
+        <tr>
+            <th></th>
+            <td>
+                <input type="submit" value="确定" class="button submit" />
+                <input type="reset" value="重置" class="button button-blank"/>
+            </td>
+        </tr>
+    </table>
+</form>
+<script type="text/javascript">
+Do('base', 'layer', 'form', function () {
+    $('#form').isForm();
+})
+</script>
