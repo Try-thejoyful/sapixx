@@ -10,6 +10,7 @@ use app\common\model\MemberMiniappToken;
 use app\common\model\MemberMiniapp;
 use app\common\model\ConfigApis;
 use EasyWeChat\Factory;  //微信公众号
+use Exception;
 
 class WechatMp{
 
@@ -46,8 +47,12 @@ class WechatMp{
      * @return boolean
      */
     public function isTypes(int $id){
-        $program = MemberMiniapp::where(['id' => $id])->find();
-        return empty($program->miniapp->is_openapp) ? self::openOfficial($id,$program) : self::official($id,$program);
+        try {
+            $program = MemberMiniapp::where(['id' => $id])->find();
+            return empty($program->miniapp->is_openapp) ? self::openOfficial($id,$program) : self::official($id,$program);
+        }catch (Exception $e) {
+            return;
+        }
     } 
 
     /**
@@ -71,7 +76,9 @@ class WechatMp{
                 'secret' => $miniapp['secret'],
             ];
         }
-        $config['response_type'] = 'array';
+        if(empty($config['app_id']) || empty($config['secret'])){
+            return false;
+        }
         return Factory::officialAccount($config);
     }
 
@@ -82,9 +89,9 @@ class WechatMp{
     public function openOfficial(int $id,$miniapp = []){
         if(empty($miniapp)){
             $miniapp = MemberMiniapp::where(['id' => $id])->field('mp_appid')->find();
-            if(empty($miniapp['mp_appid'])){
-                return false;
-            }
+        }
+        if(empty($miniapp['mp_appid'])){
+            return false;
         }
         $refreshToken = MemberMiniappToken::refreshToken($id,$miniapp['mp_appid']);
         if(empty($refreshToken)){
