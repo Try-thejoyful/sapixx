@@ -2,55 +2,64 @@
 branches: {
   }
 fileChange:
+  /readme:
+    newFile: !uuid 'dd6dee6660c8a9f48402cf171c98028a14a74fb8'
+    oldFile: !uuid 'cb76b5a124d022666cac89080b261152f858f9f0'
+  /readme/images:
+    newFile: !uuid '3ed687e5e2f4341e4673a37867ad2374b021174d'
+    oldFile: !uuid '015375ebcff819fef9fdb2750368b81dcc0c1215'
+  /readme/images/fastshop:
+    newFile: !uuid '589b076ffa288cd5e063791e528a35118116e026'
+    oldFile: null
+  /readme/images/fastshop/1.png:
+    newFile: !uuid '848927308f30a7636cd670528a799cddb9c3ac24'
+    oldFile: null
+  /readme/images/fastshop/2.png:
+    newFile: !uuid '29ecc83936f16b0efd53b706fa77e187ea7f8a09'
+    oldFile: null
+  /readme/images/fastshop/3.png:
+    newFile: !uuid '4f854c77792afeeb6a77e711dbd75c1d9ea11811'
+    oldFile: null
+  /readme/images/fastshop/4.png:
+    newFile: !uuid '5b2209db521951af536daf3fb737bdc0473b9312'
+    oldFile: null
+  /readme/images/fastshop/5.png:
+    newFile: !uuid 'fe5061e529dcf87cbf3d0b87e56ca7909e1c5b57'
+    oldFile: null
+  /readme/images/fastshop/6.png:
+    newFile: !uuid '1fb874cb53868850e000e9ef8675578870f6be90'
+    oldFile: null
   /src:
-    newFile: !uuid '489029311a6da43239d5e6a44fae0999c14a0c96'
-    oldFile: !uuid 'fc7150617fd7baf84a8d7b0ef9f27e45eef7058a'
+    newFile: !uuid '4de84b9c9763dc38ffa379690c551a344b781dcc'
+    oldFile: !uuid '489029311a6da43239d5e6a44fae0999c14a0c96'
   /src/application:
-    newFile: !uuid '9bde2d913f3dc10afb137214e7b365ce537dea00'
-    oldFile: !uuid '7a6fef07a804130ab429851f7cf595f94215febe'
+    newFile: !uuid '21bcc0812b81ab7d9c0f7ce81c6d6f75f36b33a9'
+    oldFile: !uuid '9bde2d913f3dc10afb137214e7b365ce537dea00'
+  /src/application/common:
+    newFile: !uuid '6e3b7f102f0a1a9c427b2d1dce9e9c390d11e648'
+    oldFile: !uuid '19dd69bf54913b4637916611d73c13f927075d87'
+  /src/application/common/widget:
+    newFile: !uuid 'bb94135046389e274c71a4b08490af80710fb62a'
+    oldFile: !uuid 'c248a2cb40b0d61f0544b36cb6c7343ee136a23d'
+  /src/application/common/widget/WechatMp.php:
+    newFile: !uuid 'c1106cb83fada3367c69e8fa830b13d611055154'
+    oldFile: !uuid '89a84a7d1d3e7eac508ed0df3e2b57bc2cf4f2cb'
   /src/application/system:
-    newFile: !uuid 'dc3b209f4ee0b55bc95cb4b3ef616075876a750d'
-    oldFile: !uuid '3954a8a8390c333f37d1a13e7e0b74cbf799f286'
-  /src/application/system/controller:
-    newFile: !uuid '4655e8873ca11bb34eb08f6f421cf711f497f8fc'
-    oldFile: !uuid '80d68cab070667b22b2ea09eed9d8109d3ff0ba6'
-  /src/application/system/controller/admin:
-    newFile: !uuid '8db7c5152bd3f7de0483b4c663425d48260c5c74'
-    oldFile: !uuid '93f9e4faa0b624a08d0924cf826cc914f1cfc059'
-  /src/application/system/controller/admin/Miniapp.php:
-    newFile: !uuid '2befb7518abc1bf720d1f9b787922e0cea5c2b1e'
-    oldFile: !uuid '5e3ba39ae270575d6173078026507f7ea3945643'
+    newFile: !uuid 'c037a76869984d4b7a163354b2c361e17dd12294'
+    oldFile: !uuid 'dc3b209f4ee0b55bc95cb4b3ef616075876a750d'
   /src/application/system/view:
-    newFile: !uuid 'f6ede287e68b489f93d8ef044c7a2edd93a7621e'
-    oldFile: !uuid '0d1ac9599500afe737b69941ae2c90fe95123acb'
-  /src/application/system/view/admin:
-    newFile: !uuid 'fe5542be348ec7674755b1557e2d82ceb87f6231'
-    oldFile: !uuid '5d9c5bdb53887e1113c2b354aa9170671f719fd6'
-  /src/application/system/view/admin/miniapp:
-    newFile: !uuid 'fb4e880ce497881a746a26748e376aed815a7b46'
-    oldFile: !uuid '6d02619bedc7ed3665a5e9c87b4b3b60044f2af8'
-  /src/application/system/view/admin/miniapp/index.html:
-    newFile: !uuid '25c9db24cf59b97e8ca6fb6ab411329523b98a78'
-    oldFile: !uuid '36a276097f933b1d0affc49a80b0ade99f7977cc'
-  /src/public:
-    newFile: !uuid 'afa5735dd16167954a25cf27e4f0d4d4609685d5'
-    oldFile: !uuid '7c76b809859f59448e6486751cc2f323abefff2c'
-  /src/public/common:
-    newFile: !uuid 'c3b9420afbc0207802d1b48a50e5d6e66a673b24'
-    oldFile: !uuid '8a81b06c04f8fe1f63aedab98b4ecf2444ffbb22'
-  /src/public/common/base:
-    newFile: !uuid '72ffb955cfb91e8971810677c09a2ae5548d1ce7'
-    oldFile: !uuid 'e68b4c2c28cbbca4207324f4cc2d39d278e64ca1'
-  /src/public/common/base/ui.css:
-    newFile: !uuid '3c4b4f28ab31e598cc22b5f9172fd48d3166517f'
-    oldFile: !uuid '07bdb793f22e6036566563f655f80a0438b4ddb9'
-  /src/public/common/js:
-    newFile: !uuid 'a4af69705325688c21f95c1afa94f1b5f84d7431'
-    oldFile: !uuid '8d1bf59347e3a50784919601bd1401a8c660b2d9'
-  /src/public/common/js/function.js:
-    newFile: !uuid '21867f6f86b0e661e9d92c63eda0978d797d0c81'
-    oldFile: !uuid '2da44bd9011f8a7555bfe0fd9e1391af306e8d91'
-gitCommitId: !uuid '61d06eb218d8b501a27f9246ba6c6af5e6e11718'
+    newFile: !uuid '2a3ff43fa6c7fe097819a1697567ab983d67cb03'
+    oldFile: !uuid 'f6ede287e68b489f93d8ef044c7a2edd93a7621e'
+  /src/application/system/view/passport:
+    newFile: !uuid '425e92266ed586a6242450a85f07a8862ef12276'
+    oldFile: !uuid 'a2e9ecbfa7b6fad84c37555b93d0a77f08daf76b'
+  /src/application/system/view/passport/appshop:
+    newFile: !uuid '99264aa12d250e4f8723cc51bef7a6927280fa8e'
+    oldFile: !uuid '464ecd7b9ea09d0c27dd06191e1ce620703d62b9'
+  /src/application/system/view/passport/appshop/review.html:
+    newFile: !uuid '24dd9ffcdf09227ba93eb2aaa3f1ca9948446a9e'
+    oldFile: !uuid '3a780d777240cf7c0432effcf3e021d835609f11'
+gitCommitId: !uuid '4d98582c1aa6573682c84bbb51ad1fa839bd4b1c'
 renames: {
   }
-revisionId: 10
+revisionId: 11
