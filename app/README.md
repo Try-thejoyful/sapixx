@@ -3,7 +3,7 @@
 SAPI++应用是基于Thinkphp多应用模式开发、支持单独安装、删除、卸载。为了大家能快速接入自己的应用。我们没有使用相对难的应用开发接入方式。直接使用Thinkphp多应用模式。application下每单个目录都是一个独立应用。
 所以应用必须基于SAPI++管理系统使用，官方网站下载 https://www.sapixx.com
 
-###SAPI++应用安装目录
+### SAPI++应用安装目录
 
 > application/应用目录
 public/static/应用目录
