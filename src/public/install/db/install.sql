@@ -8,7 +8,7 @@ CREATE TABLE `ai_config_apis` (
   `name` varchar(50) DEFAULT NULL,
   `apikey` text,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='阿里API市场接口配置';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='阿里API市场接口配置';
 
 -- ----------------------------
 -- Table structure for ai_config_user
@@ -25,7 +25,7 @@ CREATE TABLE `ai_config_user` (
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='管理员';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='管理员';
 
 -- ----------------------------
 -- Records of ai_config_user
@@ -49,7 +49,7 @@ CREATE TABLE `ai_config_web` (
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `id` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='站点管理';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='站点管理';
 SET FOREIGN_KEY_CHECKS=1;
 
 -- ----------------------------
@@ -69,7 +69,7 @@ CREATE TABLE `ai_member` (
   `create_time` int(11) DEFAULT NULL,
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='小程序成员管理';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='小程序成员管理';
 
 -- ----------------------------
 -- Table structure for ai_member_bank
@@ -82,7 +82,7 @@ CREATE TABLE `ai_member_bank` (
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `user_id` (`member_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='个人资金';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='个人资金';
 
 -- ----------------------------
 -- Table structure for ai_member_bank_bill
@@ -97,7 +97,7 @@ CREATE TABLE `ai_member_bank_bill` (
   PRIMARY KEY (`id`),
   KEY `id` (`id`),
   KEY `id_2` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='财务变动记录';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='财务变动记录';
 
 -- ----------------------------
 -- Table structure for ai_member_bank_recharge
@@ -113,7 +113,7 @@ CREATE TABLE `ai_member_bank_recharge` (
   `create_time` int(11) DEFAULT NULL,
   `transaction_id` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ai_member_form
@@ -126,7 +126,7 @@ CREATE TABLE `ai_member_form` (
   `is_del` tinyint(2) DEFAULT '0',
   `create_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='小程序模板消息ID';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='小程序模板消息ID';
 
 -- ----------------------------
 -- Table structure for ai_member_miniapp
@@ -161,7 +161,7 @@ CREATE TABLE `ai_member_miniapp` (
   `mp_token` varchar(50) DEFAULT NULL,
   `mp_aes_key` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ai_member_miniapp_code
@@ -189,7 +189,7 @@ CREATE TABLE `ai_member_miniapp_order` (
   `start_time` int(11) NOT NULL,
   `end_time` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ai_member_miniapp_token
@@ -220,7 +220,7 @@ CREATE TABLE `ai_member_official_menu` (
   `pagepath` varchar(255) DEFAULT NULL,
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='公众号菜单关联';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='公众号菜单关联';
 
 -- ----------------------------
 -- Table structure for ai_member_payment
@@ -233,7 +233,7 @@ CREATE TABLE `ai_member_payment` (
   `config` text,
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ai_member_sms
@@ -247,7 +247,7 @@ CREATE TABLE `ai_member_sms` (
   `create_time` int(11) DEFAULT NULL,
   `is_read` tinyint(1) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='站内信';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='站内信';
 
 -- ----------------------------
 -- Table structure for ai_member_sms_queue
@@ -261,7 +261,7 @@ CREATE TABLE `ai_member_sms_queue` (
   `create_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `ISSEND` (`is_send`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='站内信';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='站内信';
 
 -- ----------------------------
 -- Table structure for ai_member_wechat_tpl
@@ -272,7 +272,7 @@ CREATE TABLE `ai_member_wechat_tpl` (
   `tplmsg_common_app` varchar(255) DEFAULT NULL,
   `tplmsg_common_wechat` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ai_miniapp
@@ -301,7 +301,7 @@ CREATE TABLE `ai_miniapp` (
   `create_time` int(11) DEFAULT NULL,
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ai_user
@@ -330,7 +330,7 @@ CREATE TABLE `ai_user` (
   KEY `MINIAPP_ID` (`member_miniapp_id`),
   KEY `WECHAT_ID` (`miniapp_uid`),
   KEY `OPEN_ID` (`official_uid`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='用户基础ID';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户基础ID';
 
 -- ----------------------------
 -- Table structure for ai_user_address
@@ -346,7 +346,7 @@ CREATE TABLE `ai_user_address` (
   `create_time` int(11) DEFAULT NULL,
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ai_user_bank
@@ -375,5 +375,5 @@ CREATE TABLE `ai_user_level` (
   KEY `level` (`level`),
   KEY `parent_id` (`parent_id`),
   KEY `user_id` (`user_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='用户关系表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户关系表';
 SET FOREIGN_KEY_CHECKS=1;
