@@ -124,8 +124,8 @@ class Miniapp extends Common{
     /**
      * 切换应用管理
      * */
-    public function manage(int $id){
-        $info = AppMiniapp::where(['id' => $id])->find();
+    public function manage(){
+        $info = AppMiniapp::where(['id' => $this->request->param('id/d')])->find();
         if(!$info){
             return json(['code'=>0,'msg'=>'操作失败']);
         }

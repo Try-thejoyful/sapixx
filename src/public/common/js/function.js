@@ -27,16 +27,16 @@ $.ajaxSetup({cache : false});
     $.fn.actUrl = function (options) {
         var defaults = {
             msg:'确认要操作当前资源?',
-            url: $(this).attr("url"),
             parent:false
         }
-        var options  = $.extend(defaults,options);
+        var options = $.extend(defaults, options);
         return this.each(function() {
-            $(this).click(function(){
+            $(this).click(function () {
+                var url = $(this).attr("url");
                 parent.layer.confirm(options.msg,{icon: 3,title: '友情提示'}, function (index){
                     parent.layer.close(index);
                     var load = parent.layer.load(0,{shade:[0.3,'#393D49'],time:3000});
-                    $.getJSON(options.url, function (data) {
+                    $.getJSON(url, function (data) {
                         if (data.code == 200) {
                             if (options.parent) {
                                 $.isEmptyObject(data.url) ? window.parent.location.reload() : window.parent.location.replace(data.url);
@@ -178,7 +178,7 @@ $.ajaxSetup({cache : false});
                 afterBlur : function (){this.sync();},width :'100%'
             };
             editorConfig = $.extend(editorConfig,options.config);
-            var editor = KindEditor.create(id,editorConfig);
+            KindEditor.create(id,editorConfig);
         });
     };
     //编辑器调用
@@ -195,7 +195,7 @@ $.ajaxSetup({cache : false});
                 afterBlur : function (){this.sync();},width :'100%'
             };
             editorConfig = $.extend(editorConfig,options.config);
-            var editor = KindEditor.create(id,editorConfig);
+            KindEditor.create(id,editorConfig);
         });
     };
 })(jQuery);

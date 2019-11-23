@@ -157,7 +157,7 @@ ul.pagination li.disabled:hover{background-color:#fff;}
 .wechat .wechat_menu .pre_menu_item li .sub-pre-menu-box {z-index: 100;;position:absolute;width:100%;bottom: 50px;background-color: #fff;box-shadow: 0px -1px 2px rgba(150, 150, 150, 0.28);}
 .wechat .wechat_menu .pre_menu_item .sub-pre-menu-box span{display: block;border-bottom: 1px #f1f1f1 solid}
 /* 图片展示 */
-#imgbox .box-view,.img-review{box-sizing: border-box;background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAABK0lEQVRIS+1Wu0rEQBS9J7WkU7CytLEJM+ksFsRuawsrt7HxI9TPsBFLYX9AUIiWSibfoK0/YJcjsxjBFzczO7CFM+09j+TcO8mFrOjA+zrnpiR3Abxpz0Hyxlr7qOG0OpxzxyJyoQG/1WfGmKtAzhe4Nz4VkTNjzOLtteOcuxaRaVEUO1VVPWv4v+rBxm3bbgJ4IXkL4CnUuO/7h7qu74ONP2biRER8Uuuhxh4PYB5lHGM2cIbWZuNlUhzF/RH1KFYCEIBXkhufPfZ3OYGuKkFyAmCSh0uNallAvsej/0456tAE8nCtZrhIHlprt0P7FYNvmmatLMt9/62eicjl2GUvxuw3Drqu2yN5l0pQ0yF5YK2dDwv9kYhsaaQUdWPM+WLhSyEWo/H/jN8BuNDNsXrMaucAAAAASUVORK5CYII=') no-repeat center center;width: 120px;height: 120px;line-height: 110px;margin: 2px;padding: 3px;border: 1px dashed #d0d0d0;position:relative;vertical-align: middle;display: table-cell;float: left;overflow: hidden;text-align: center;}
+#imgbox .box-view,.img-review{box-sizing:border-box;width: 120px;min-height:40px;height: 120px;margin: 2px;padding: 3px;border: 1px dashed #d0d0d0;position:relative;vertical-align: middle;display: table-cell;float: left;overflow: hidden;text-align: center;}
 #imgbox .box-view img,.img-review img{max-width: 100%;height: auto;overflow: hidden;object-fit:cover;vertical-align: middle;}
 #imgbox .box-view .opera {text-align: center;background: #F3F3F3;opacity:.8;position:absolute;bottom:0px;left:1px;right:1px;height: 25px;line-height: 25px;}
 #imgbox .box-view .opera a {padding:2px;color: #4c5161}

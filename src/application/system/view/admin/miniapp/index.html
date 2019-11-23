@@ -50,7 +50,7 @@
     <tr>
         <td class="button-group">
             <a class="button button-green" href="{:url('system/admin.miniapp/authorizar',['miniapp_id' => $rs->id])}"><i class="iconfont icon-my_icon"></i>客户</a>
-            {if $rs.is_manage}<a class="button button-yellow isManage" href="javascript:;" url="{:url('system/admin.miniapp/manage',['id'=>$rs->id])}" >
+            {if $rs.is_manage}<a class="button button-yellow isManage" href="javascript:;" url="{:url('system/admin.miniapp/manage',['id' => $rs->id])}" >
             {else}<a class="button button-disabled">{/if}<i class="iconfont icon-setup_icon"></i>管理</a>
         </td>
         <td class="fn-tac"><img class="w40" src="__STATIC__/{$rs.miniapp_dir}/logo.png"></td>
