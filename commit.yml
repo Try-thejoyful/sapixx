@@ -2,10 +2,16 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '9702b680e40e94e33f09df8e2d6856d06b5940a5'
-    oldFile: !uuid '5ec6b6a8ece04ba1b37231c1ae027677c10bd252'
-gitCommitId: !uuid 'd8cac4012e88b97dc642b9410310cd7302a1b16c'
+  /app:
+    newFile: !uuid '15d5b3b2406996c0ae8b6ba476191ca4311416aa'
+    oldFile: !uuid '9f6fa123738c37cf32d7b9a3385c2e055acd91be'
+  /app/fastshop:
+    newFile: !uuid 'fece6403860602065f8fbc4dad5b8d03df68a8ab'
+    oldFile: !uuid 'a9d763426ef748f140a923708f9fd2ea4da34b8d'
+  /app/fastshop/README.md:
+    newFile: !uuid '0343a68b71e10d2b36826507027005119db5909f'
+    oldFile: !uuid 'a2099864fb09ad50b63f68832162b309dacf6ac7'
+gitCommitId: !uuid '7fa0815472d1d3a5feea26eef8ab075ba37b31e5'
 renames: {
   }
-revisionId: 8
+revisionId: 9
