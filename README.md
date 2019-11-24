@@ -9,16 +9,17 @@
 
 SAPI++公众号小程序SaaS框架包含多个专业定制化的小程序,都将开源。案例于实例见官方运营平台 https://uc.sapixx.com
 
-- 锁客宝(线下店铺锁客解决方案)
-- 售后宝(线下门店售后、在线工单服、例如：腾讯客服小程序)
-- 点餐宝(餐饮点餐服务)
-- [云收银台](https://gitee.com/goodline/sapixx/tree/master/app/goodpay "云收银台")(基于微信服务商小微商户的个人网站收银解决方案、可以对外接入第三方收银支持)
- https://www.sapixx.com/app.php?app=goodpay
-- [闪客多店](https://gitee.com/goodline/sapixx/tree/master/app/popupshop "闪客多店")(模式商城、区别于传统商城,买一赠二、提一卖二、成交返利、分销推广)
-https://www.sapixx.com/app.php?app=popupshop
-- [闪客商城](https://gitee.com/goodline/sapixx/tree/master/app/fastshop "闪客商城")(模式商城、区别于传统商城) 
-https://www.sapixx.com/app.php?app=fastshop
+##### 锁客宝(线下店铺锁客解决方案)
+##### 售后宝(线下门店售后、在线工单服、例如：腾讯客服小程序)
+##### 点餐宝(餐饮点餐服务)
+##### [云收银台](https://gitee.com/goodline/sapixx/tree/master/app/goodpay "云收银台") https://www.sapixx.com/app.php?app=goodpay
+> 基于微信服务商小微商户的个人网站收银解决方案、可以对外接入第四方个人网站收银支持（二维码付款、微信扫码买单、个人小程序支付）
 
+##### [闪客多店](https://gitee.com/goodline/sapixx/tree/master/app/popupshop "闪客多店")https://www.sapixx.com/app.php?app=popupshop
+> 模式商城、区别于传统商城,买一赠二、提一卖二、成交返利、分销推广
+
+##### [闪客商城](https://gitee.com/goodline/sapixx/tree/master/app/fastshop "闪客商城")https://www.sapixx.com/app.php?app=fastshop
+> 模式商城、区别于传统商城,,买一赠二、提一卖二、成交返利、提供完善的分账方案
 
 ## 完整的jQuery的类库、并按需加载
 
