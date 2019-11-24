@@ -5,3 +5,12 @@
 ###  功能介绍
 
 闪客模式商城功能介绍 https://www.sapixx.com/app.php?app=fastshop
+
+### 后台截图
+
+![管理端](https://images.gitee.com/uploads/images/2019/1124/142040_529a521b_3889.png "1.png")
+![管理端](https://images.gitee.com/uploads/images/2019/1124/142139_c2b6feba_3889.png "2.png")
+![管理端](https://images.gitee.com/uploads/images/2019/1124/142146_c75b109b_3889.png "3.png")
+![管理端](https://images.gitee.com/uploads/images/2019/1124/142158_50683670_3889.png "6.png")
+![管理端](https://images.gitee.com/uploads/images/2019/1124/142154_f286a86f_3889.png "5.png")
+![管理端](https://images.gitee.com/uploads/images/2019/1124/142150_33a6e903_3889.png "4.png")
