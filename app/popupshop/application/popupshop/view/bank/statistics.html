@@ -1,0 +1,210 @@
+{layout name="layout" /}
+<div class="titlebar">
+    <div class="fn-left"><i class="iconfont icon-text_icon"></i>数据统计</div>
+    <div class="fn-right">
+        <form id="form" action="{:url('bank/statistics')}" method="get">
+            <input placeholder="开始日期" class="input ui-time" type="text" readonly="readonly" name="starttime" value="{if $starttime}{$starttime|date="Y-m-d H:i:s"}{/if}" /> 至
+            <input placeholder="结束日期" class="input ui-time" type="text" readonly="readonly" name="endtime" value="{if $endtime}{$endtime|date="Y-m-d H:i:s"}{/if}" />
+            <input type="submit" value="搜索" class="button button-blue" />
+        </form>
+    </div>
+</div>
+<div class="titlebar fn-clear">
+    <div class="fn-fb fn-left"><i class="iconfont icon-navlist"></i>活动套装</div>
+</div>
+<div class="counts">
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-wodedingdan2"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$platform}</div>
+            <div class="text">平台商品</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-wodedingdan2"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$user}</div>
+            <div class="text">用户商品</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$no_complete|money}</div>
+            <div class="text">未成交金额</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$complete|money}</div>
+            <div class="text">已成交金额</div>
+        </div>
+    </div>
+</div>
+<div class="titlebar fn-clear">
+    <div class="fn-fb fn-left"><i class="iconfont icon-navlist"></i>客户收益</div>
+</div>
+<div class="counts">
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$income_monney|money}</div>
+            <div class="text">累计收益</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$due_money|money}</div>
+            <div class="text">应付金额</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-chuzhijine"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$shop_money|money}</div>
+            <div class="text">购物积分</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$lack_money|money}</div>
+            <div class="text">锁定金额</div>
+        </div>
+    </div>
+</div>
+<div class="titlebar fn-clear">
+    <div class="fn-fb fn-left"><i class="iconfont icon-navlist"></i>提现管理</div>
+</div>
+<div class="counts">
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-wodedingdan2"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$pending|money}</div>
+            <div class="text">待审</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-wodedingdan2"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$pass|money}</div>
+            <div class="text">已通过</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-wodedingdan2"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$no_pass|money}</div>
+            <div class="text">未通过</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$apply_money|money}</div>
+            <div class="text">申请金额</div>
+        </div>
+    </div>
+</div>
+<div class="titlebar fn-clear">
+    <div class="fn-fb fn-left"><i class="iconfont icon-navlist"></i>客户商品</div>
+    <div class="fn-fb fn-left" style="margin-left: 47%;"><i class="iconfont icon-navlist"></i>交易帐单</div>
+</div>
+<div class="counts">
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-wodedingdan2"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$user_count}</div>
+            <div class="text">总数量</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$user_money|money}</div>
+            <div class="text">总金额</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-wodedingdan2"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$transaction_count}</div>
+            <div class="text">数量</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$transaction_money|money}</div>
+            <div class="text">金额</div>
+        </div>
+    </div>
+</div>
+<div class="titlebar fn-clear">
+    <div class="fn-fb fn-left"><i class="iconfont icon-navlist"></i>商城订单</div>
+</div>
+<div class="counts">
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-wodedingdan2"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$shop_count}</div>
+            <div class="text">总数量</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$shop_payment|money}</div>
+            <div class="text">已付款金额</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$shop_no_payment|money}</div>
+            <div class="text">未付款金额</div>
+        </div>
+    </div>
+</div>
+<div class="titlebar fn-clear">
+    <div class="fn-fb fn-left"><i class="iconfont icon-navlist"></i>活动订单</div>
+</div>
+<div class="counts">
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-wodedingdan2"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$event_count}</div>
+            <div class="text">总数量</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$event_payment|money}</div>
+            <div class="text">已付款金额</div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar">
+            <div class="num">{$event_no_payment|money}</div>
+            <div class="text">未付款金额</div>
+        </div>
+    </div>
+</div>
+<style type="text/css">
+    .counts{display: flex;}
+    .counts .box{flex: 1;background: #efefef;margin: 10px;padding: 20px;color: #333}
+    .counts .box:first-child{margin-left: 0px;}
+    .counts .box:last-child{margin-right: 0px;}
+    .counts .box .iconfont{font-size:40px;}
+    .counts .box .num{font-size:25px;}
+    .counts .box .text{font-size:14px;}
+</style>
+<script type="text/javascript">
+Do('base', 'layer','form','date', function () {
+    $('#form').isForm({types:1});
+})
+</script>
