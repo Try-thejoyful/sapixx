@@ -1,0 +1,21 @@
+{layout name="layout" /}
+<div class="tipbox tipbox-message mb10">
+    1、填写广告地址，用户支付成功后跳转进该网址
+</div>    
+<form id="form" action="{url('advert/index')}">
+    <table class="formtable">
+    <tr><th>广告网址:</th><td><input datatype="url" class="input w400" type="text" name="url" value="{$info['url']}" /></td></tr>
+    <tr>
+        <th></th>
+        <td>
+            <input type="submit" value="确 定" class="button submit button-blue" />
+            <input type="reset" value="重 置" class="button button-blank"/>
+        </td>
+    </tr>
+    </table>
+</form>
+<script type="text/javascript">
+Do('base','layer','form',function(){
+    $('#form').isForm();
+})
+</script>
