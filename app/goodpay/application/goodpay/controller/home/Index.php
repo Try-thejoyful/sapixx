@@ -16,8 +16,8 @@ class Index extends Official
         $parms = [
             'mchid'        => $this->request->param('mchid/d'),
             'total_fee'    => $this->request->param('total_fee/s'),
-            'notify_url'   => $this->request->param('notify_url/s', ''),
-            'redirect_url' => $this->request->param('redirect_url/s', ''),
+            'notify_url'   => $this->request->param('notify_url/s',''),
+            'redirect_url' => $this->request->param('redirect_url/s',''),
             'order_no'     => $this->request->param('order_no/s'),
             'name'         => $this->request->param('name/s'),
         ];

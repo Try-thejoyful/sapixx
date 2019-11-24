@@ -5,7 +5,6 @@ use app\goodpay\model\GoodpayAdvert;
 use app\goodpay\model\GoodpayBill;
 use app\goodpay\model\GoodpayStore;
 use app\common\facade\WechatPay;
-use think\facade\Log;
 
 class Wap extends Official
 {

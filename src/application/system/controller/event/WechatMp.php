@@ -41,7 +41,7 @@ class WechatMp extends Controller{
             if(!$official){
                 $this->error('请先授权您的公众号');
             }
-            $response = $official->oauth->scopes(['snsapi_userinfo'])->redirect(url('system/event.wechatMp/getWechat',['app' => $app,'url' => $url],true,true));
+            $response = $official->oauth->scopes(['snsapi_base'])->redirect(url('system/event.wechatMp/getWechat',['app' => $app,'url' => $url],true,true));
             return $response->send();
         }catch (Exception $e) {
             $this->error('授权失败');

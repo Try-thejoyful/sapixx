@@ -28,7 +28,7 @@ class Index extends Validate{
     ];
 
     protected $scene = [
-        'dopay' => ['mchid','total_fee','notify_url','redirect_url','name','order_no'],
-        'dopay_native' => ['mchid','total_fee','notify_url','name','order_no'],
+        'dopay' => ['mchid','total_fee','redirect_url','name','order_no'],
+        'dopay_native' => ['mchid','total_fee','name','order_no'],
     ];
 }
