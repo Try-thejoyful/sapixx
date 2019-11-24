@@ -2,64 +2,271 @@
 branches: {
   }
 fileChange:
-  /readme:
-    newFile: !uuid 'dd6dee6660c8a9f48402cf171c98028a14a74fb8'
-    oldFile: !uuid 'cb76b5a124d022666cac89080b261152f858f9f0'
-  /readme/images:
-    newFile: !uuid '3ed687e5e2f4341e4673a37867ad2374b021174d'
-    oldFile: !uuid '015375ebcff819fef9fdb2750368b81dcc0c1215'
-  /readme/images/fastshop:
-    newFile: !uuid '589b076ffa288cd5e063791e528a35118116e026'
+  /README.md:
+    newFile: !uuid 'b7f154cc8c9b509268f211076527936d9687d861'
+    oldFile: !uuid '9702b680e40e94e33f09df8e2d6856d06b5940a5'
+  /app:
+    newFile: !uuid 'b62d1838731a3d50a8f490656563d7a416ea7c9e'
+    oldFile: !uuid '15d5b3b2406996c0ae8b6ba476191ca4311416aa'
+  /app/fastshop:
+    newFile: !uuid '6a8470661de8e29c49863d3c374edb1794e157ba'
+    oldFile: !uuid 'fece6403860602065f8fbc4dad5b8d03df68a8ab'
+  /app/fastshop/复制目录到您的应用根目录.txt:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
     oldFile: null
-  /readme/images/fastshop/1.png:
-    newFile: !uuid '848927308f30a7636cd670528a799cddb9c3ac24'
+  /app/goodpay:
+    newFile: !uuid '7b22d9fa04cebb0894283fdab4b52c9a15e0cac4'
     oldFile: null
-  /readme/images/fastshop/2.png:
-    newFile: !uuid '29ecc83936f16b0efd53b706fa77e187ea7f8a09'
+  /app/goodpay/README.md:
+    newFile: !uuid 'c8b10a05fb0363157a28561ed30edae10fea3063'
     oldFile: null
-  /readme/images/fastshop/3.png:
-    newFile: !uuid '4f854c77792afeeb6a77e711dbd75c1d9ea11811'
+  /app/goodpay/application:
+    newFile: !uuid '0b590396bd94f8ca6a9b66084754b9e69d2655ec'
     oldFile: null
-  /readme/images/fastshop/4.png:
-    newFile: !uuid '5b2209db521951af536daf3fb737bdc0473b9312'
+  /app/goodpay/application/goodpay:
+    newFile: !uuid '9c3f8739fd9770859c81df8455e664beae3392b5'
     oldFile: null
-  /readme/images/fastshop/5.png:
-    newFile: !uuid 'fe5061e529dcf87cbf3d0b87e56ca7909e1c5b57'
+  /app/goodpay/application/goodpay/common.php:
+    newFile: !uuid 'b304b6a8b6877f236bb6f6c289821088dd733501'
     oldFile: null
-  /readme/images/fastshop/6.png:
-    newFile: !uuid '1fb874cb53868850e000e9ef8675578870f6be90'
+  /app/goodpay/application/goodpay/config:
+    newFile: !uuid 'abfec1c865a110f559f91445d1f6d71a34311c17'
+    oldFile: null
+  /app/goodpay/application/goodpay/config/admin.php:
+    newFile: !uuid 'c3ddc7b3d5af7216608f014fdc45d2328ba3a85f'
+    oldFile: null
+  /app/goodpay/application/goodpay/config/menu.php:
+    newFile: !uuid '9886c303ae2ab5877721a649d78133fd4aa1a6df'
+    oldFile: null
+  /app/goodpay/application/goodpay/config/version.php:
+    newFile: !uuid '38a30f5347f4369ecc11ed1e5a629f558097c1cb'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller:
+    newFile: !uuid 'b1c896e1b1a3dd125ce34a515c0e0bd8dcd2bcf8'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/Advert.php:
+    newFile: !uuid 'b487836b74b4ee9e38230b271f8a7212fd94fb73'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/Bill.php:
+    newFile: !uuid '97159eb14eb3746c7f067a2658ab921f3e4c8976'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/Store.php:
+    newFile: !uuid '06a87ecc2633e04e25f507ca9b42939718d147da'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/admin:
+    newFile: !uuid 'a08aa2b320e9a59dc11570da40db246fd1fd1408'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/admin/Store.php:
+    newFile: !uuid 'e4e936f22ec49aea2a782dfbd156c132ed476509'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/api:
+    newFile: !uuid '9c01c2442a942a17b33d88e99d17c27c15836fa3'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/api/Base.php:
+    newFile: !uuid '182752a34e1c8e7bafc7a5563e2a8452ae235d8c'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/api/v1:
+    newFile: !uuid '8e2a0042b55d936d5d4ae5e21752752e74f2a8b1'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/api/v1/Index.php:
+    newFile: !uuid '4b3ba73c0ec82c2b7620c769bdbf0262d10d31d5'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/api/v1/Miniapp.php:
+    newFile: !uuid 'a139662f438dd155371c9826f419f6b493082322'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/api/v1/Notify.php:
+    newFile: !uuid '6b7568a119c1051a4bd7c43eca9a31d563869f2a'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/home:
+    newFile: !uuid '4c1e4552ef41b577c24fa666a5cbdf3d0e27467c'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/home/Index.php:
+    newFile: !uuid 'c4e6d82922a369089a8703c82f35b6b834798c68'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/home/Wap.php:
+    newFile: !uuid 'ac8af2b06560d55873035c5087b7ec75bfb308b7'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/manage:
+    newFile: !uuid 'f7eddb52ed188a8b0f9f6a872f8991bfa2452e8c'
+    oldFile: null
+  /app/goodpay/application/goodpay/controller/manage/Index.php:
+    newFile: !uuid '4415b1244717ccb65ec45bf46ee72ae257b845bb'
+    oldFile: null
+  /app/goodpay/application/goodpay/event:
+    newFile: !uuid 'daab3b984f5a640d1c030a929069ecff469d3392'
+    oldFile: null
+  /app/goodpay/application/goodpay/event/WechatPay.php:
+    newFile: !uuid '7030bf3f81316ef0d6685269aa9a86c6cb74901e'
+    oldFile: null
+  /app/goodpay/application/goodpay/install.sql:
+    newFile: !uuid 'df6e6d19ddce8f87a1f1b268de433998ab708f8c'
+    oldFile: null
+  /app/goodpay/application/goodpay/model:
+    newFile: !uuid '391e555c227a56754e8b52dff096e2724fece92a'
+    oldFile: null
+  /app/goodpay/application/goodpay/model/GoodpayAdvert.php:
+    newFile: !uuid 'ee47fb33aae5b2f4b663eeefa3eb1c5638975f70'
+    oldFile: null
+  /app/goodpay/application/goodpay/model/GoodpayBill.php:
+    newFile: !uuid 'c9d6f1ce4418e8388f666d3dd306c78054c20e2b'
+    oldFile: null
+  /app/goodpay/application/goodpay/model/GoodpayStore.php:
+    newFile: !uuid '4ac9ae92e81135f403d0b1bfd27e217a02fc5d5d'
+    oldFile: null
+  /app/goodpay/application/goodpay/validate:
+    newFile: !uuid '4babf99c5be28070d428faf2f9b5f2c643f1e771'
+    oldFile: null
+  /app/goodpay/application/goodpay/validate/Index.php:
+    newFile: !uuid '1ad5a4e97c36ad3d15a9c03b865c7de3fd63e794'
+    oldFile: null
+  /app/goodpay/application/goodpay/validate/Miniapp.php:
+    newFile: !uuid 'b834823aee943ab0a3c5528bb18ac785046fae53'
+    oldFile: null
+  /app/goodpay/application/goodpay/validate/Store.php:
+    newFile: !uuid 'bf8646317519b11b8a1fa236f325628a111647f7'
+    oldFile: null
+  /app/goodpay/application/goodpay/view:
+    newFile: !uuid 'c04539adfd9553e6b174f2b09de37fe5cdbd04b1'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/admin:
+    newFile: !uuid '6141dc83d98207980608fa8c7bda3589e4038440'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/admin/layout.html:
+    newFile: !uuid '10bfc95ce3a7ab55b788f61b829804db63d29714'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/admin/store:
+    newFile: !uuid '5fd8da3fab694cf3426b6db50a39e399b1743e87'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/admin/store/edit.html:
+    newFile: !uuid 'b06d89c5f9797440d63b0defd058536373d97b60'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/admin/store/index.html:
+    newFile: !uuid '272ef9bff249c39495c1c041de69c862556e654a'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/admin/store/is_pass.html:
+    newFile: !uuid '77d08869a80e5ec2c34095ab376b734b0acc5e61'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/admin/store/pass.html:
+    newFile: !uuid '9015f124f85e466ba30aa284a61ca02b91c9a559'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/advert:
+    newFile: !uuid 'e62670c74c220f9956687e1e9228b4b4a37f9f02'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/advert/index.html:
+    newFile: !uuid '9c795848e36819720d2fb0e29a4c38db77a28468'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/bill:
+    newFile: !uuid 'ce4b2f16bb319faf4536699ebae12971f75ae143'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/bill/index.html:
+    newFile: !uuid '3a04d73fbc048a774a4ecf230abf3199fd26d929'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/home:
+    newFile: !uuid 'eefc6c341a1d41456eee3fa0200997e3e2198583'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/home/index:
+    newFile: !uuid '895fd32c77641c7865e4536dad16afe682a081a6'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/home/index/index.html:
+    newFile: !uuid 'ff7f29465a334b3918302793ad9921baa331edb7'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/home/layout.html:
+    newFile: !uuid 'bcac815f94ef098920de5ae3efaada5f93d9a162'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/home/wap:
+    newFile: !uuid '462fcb678ed9b0e04c7c9af75455dd1ba5c95e1d'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/home/wap/index.html:
+    newFile: !uuid '450c4a1f79b2b7080e5789ae7917c012d2f8ae3a'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/layout.html:
+    newFile: !uuid 'b39fdeffe5b2839e8750381b3746bbe1e803a2d5'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/store:
+    newFile: !uuid '7d9597d13277052aae20648e03efb3ad35b365d1'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/store/add.html:
+    newFile: !uuid '712a222ae3ad9a06c9fe575cc95b80540418d4b0'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/store/edit.html:
+    newFile: !uuid 'edb711391b4ece564033d290ca64f54cea5f1f4e'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/store/index.html:
+    newFile: !uuid '18a83d6d014cc2d225813bd1ac762a588b1df9a8'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/store/is_pass.html:
+    newFile: !uuid '5bde74049a7c68f2b7277ecf6bc81fe52bb71374'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/store/rebuild.html:
+    newFile: !uuid '761fa1c13c6520b1e9b60dc15830a9968535c1bf'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/store/reg.html:
+    newFile: !uuid '6216c6fd8bac58df114daaa51243a3e9f567fb6d'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/store/select_store.html:
+    newFile: !uuid 'bb09ec119633052c6f888ebb88d7157076339241'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/store/selectmch.html:
+    newFile: !uuid 'aad3a7d0b05443634348541fbb8598349963d6cb'
+    oldFile: null
+  /app/goodpay/application/goodpay/view/win.html:
+    newFile: !uuid '11aa09f43e1295df9e9e7b20bef296de5270f725'
+    oldFile: null
+  /app/goodpay/public:
+    newFile: !uuid '942f3f17190a96b185ff14f4ac73e43b1e1a3481'
+    oldFile: null
+  /app/goodpay/public/static:
+    newFile: !uuid 'e9caf3d9474accb119210d131aa9b98c73585312'
+    oldFile: null
+  /app/goodpay/public/static/goodpay:
+    newFile: !uuid '31978d855d3ed994c8163b6225585fc59ce4a3e3'
+    oldFile: null
+  /app/goodpay/public/static/goodpay/card-a.png:
+    newFile: !uuid '212a21c2be31ebda5398848cc278ae4039567617'
+    oldFile: null
+  /app/goodpay/public/static/goodpay/card-b.png:
+    newFile: !uuid '0365c48cff92ca87b906d0537a3f820b8d09b769'
+    oldFile: null
+  /app/goodpay/public/static/goodpay/citycode.json:
+    newFile: !uuid 'fc17e92edb357442062b5d36db0250b8ecfa46bd'
+    oldFile: null
+  /app/goodpay/public/static/goodpay/keybord-return.png:
+    newFile: !uuid 'ef8d4e9a95305fd092dafc060f807fd3e94e08df'
+    oldFile: null
+  /app/goodpay/public/static/goodpay/keybord-stop.png:
+    newFile: !uuid '97ef6bbed4d7d90885c802111082dc641a10b368'
+    oldFile: null
+  /app/goodpay/public/static/goodpay/logo.png:
+    newFile: !uuid '5e9e615ba5db3e28c512867265e95cc7e27bcfe6'
+    oldFile: null
+  /app/goodpay/public/static/goodpay/view.png:
+    newFile: !uuid 'ca7793e44a3a418123e1e12f631e9bcd1d0297c6'
+    oldFile: null
+  /app/goodpay/复制目录到您的应用根目录.txt:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
     oldFile: null
   /src:
-    newFile: !uuid '4de84b9c9763dc38ffa379690c551a344b781dcc'
-    oldFile: !uuid '489029311a6da43239d5e6a44fae0999c14a0c96'
+    newFile: !uuid '063e228a894b616e8cbe6a832d70c808c48f70ad'
+    oldFile: !uuid '4de84b9c9763dc38ffa379690c551a344b781dcc'
   /src/application:
-    newFile: !uuid '21bcc0812b81ab7d9c0f7ce81c6d6f75f36b33a9'
-    oldFile: !uuid '9bde2d913f3dc10afb137214e7b365ce537dea00'
-  /src/application/common:
-    newFile: !uuid '6e3b7f102f0a1a9c427b2d1dce9e9c390d11e648'
-    oldFile: !uuid '19dd69bf54913b4637916611d73c13f927075d87'
-  /src/application/common/widget:
-    newFile: !uuid 'bb94135046389e274c71a4b08490af80710fb62a'
-    oldFile: !uuid 'c248a2cb40b0d61f0544b36cb6c7343ee136a23d'
-  /src/application/common/widget/WechatMp.php:
-    newFile: !uuid 'c1106cb83fada3367c69e8fa830b13d611055154'
-    oldFile: !uuid '89a84a7d1d3e7eac508ed0df3e2b57bc2cf4f2cb'
+    newFile: !uuid '6c75a2a3571742dd1a6f58c736c0dea14dbc4d4a'
+    oldFile: !uuid '21bcc0812b81ab7d9c0f7ce81c6d6f75f36b33a9'
   /src/application/system:
-    newFile: !uuid 'c037a76869984d4b7a163354b2c361e17dd12294'
-    oldFile: !uuid 'dc3b209f4ee0b55bc95cb4b3ef616075876a750d'
+    newFile: !uuid 'b7f2e2f81bfde3540c447b39b0f596e72548ce07'
+    oldFile: !uuid 'c037a76869984d4b7a163354b2c361e17dd12294'
   /src/application/system/view:
-    newFile: !uuid '2a3ff43fa6c7fe097819a1697567ab983d67cb03'
-    oldFile: !uuid 'f6ede287e68b489f93d8ef044c7a2edd93a7621e'
+    newFile: !uuid '0144dca6854379de185ad05c4e86639a6b0e8534'
+    oldFile: !uuid '2a3ff43fa6c7fe097819a1697567ab983d67cb03'
   /src/application/system/view/passport:
-    newFile: !uuid '425e92266ed586a6242450a85f07a8862ef12276'
-    oldFile: !uuid 'a2e9ecbfa7b6fad84c37555b93d0a77f08daf76b'
-  /src/application/system/view/passport/appshop:
-    newFile: !uuid '99264aa12d250e4f8723cc51bef7a6927280fa8e'
-    oldFile: !uuid '464ecd7b9ea09d0c27dd06191e1ce620703d62b9'
-  /src/application/system/view/passport/appshop/review.html:
-    newFile: !uuid '24dd9ffcdf09227ba93eb2aaa3f1ca9948446a9e'
-    oldFile: !uuid '3a780d777240cf7c0432effcf3e021d835609f11'
-gitCommitId: !uuid '4d98582c1aa6573682c84bbb51ad1fa839bd4b1c'
+    newFile: !uuid 'd2747d04aaab70fa71cd822b972a970f1521ddc9'
+    oldFile: !uuid '425e92266ed586a6242450a85f07a8862ef12276'
+  /src/application/system/view/passport/index:
+    newFile: !uuid '3d35ad09a7d919356e6dd4e4ad7751986db2a913'
+    oldFile: !uuid 'c8fa4022a56e4f6217fb1a1dadf187b77984db26'
+  /src/application/system/view/passport/index/index.html:
+    newFile: !uuid '05b1c6f78133a622bf00a9a9344822bf976aca00'
+    oldFile: !uuid 'a2dce1f6051dac1d9170d14371c013fcefba0131'
+gitCommitId: !uuid '1d1fc79b561bbca475981a4a2781e552c1583bc8'
 renames: {
   }
-revisionId: 11
+revisionId: 12
