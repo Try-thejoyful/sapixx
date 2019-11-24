@@ -13,8 +13,8 @@ SAPI++公众号小程序SaaS框架包含多个专业定制化的小程序,都将
 - 售后宝(线下门店售后、在线工单服、例如：腾讯客服小程序)
 - 点餐宝(餐饮点餐服务)
 - [云收银台](https://gitee.com/goodline/sapixx/tree/master/app/goodpay "云收银台")(微信个人网站收银解决方案、可以对外接入第三方收银支持) https://www.sapixx.com/app.php?app=goodpay
-- 闪客多店(模式商城、区别于传统商城)
-- [闪客商城](https://gitee.com/goodline/sapixx/tree/master/app/fastshop "闪客商城")(模式商城、区别于传统商城，已开源) https://www.sapixx.com/app.php?app=fastshop
+- [闪客多店](https://gitee.com/goodline/sapixx/tree/master/app/popupshop"闪客多店")(模式商城、区别于传统商城,买一赠二、提一卖二、成交返利、分销推广)https://www.sapixx.com/app.php?app=fastshop 
+- [闪客商城](https://gitee.com/goodline/sapixx/tree/master/app/fastshop "闪客商城")(模式商城、区别于传统商城) https://www.sapixx.com/app.php?app=fastshop
 
 
 ## 完整的jQuery的类库、并按需加载
@@ -47,9 +47,9 @@ MySQL5.6+
 
 如果你发现了安全漏洞，请到SAPI++官方社区 https://www.sapixx.com 或邮件 ltmn@qq.com 所有的安全漏洞都将及时得到解决。
 
-![](https://www.sapixx.com/style/res/sapixx01.png)
-![](https://www.sapixx.com/style/res/sapixx02.png)
-![](https://www.sapixx.com/style/res/3.png)
-![](https://www.sapixx.com/style/res/4.png)
-![](https://www.sapixx.com/style/res/5.png)
+![](https://images.gitee.com/uploads/images/2019/1124/140939_909c3d69_3889.png)
+![](https://images.gitee.com/uploads/images/2019/1124/140938_d77204b5_3889.png)
+![](https://images.gitee.com/uploads/images/2019/1124/140939_db6b6498_3889.png)
+![](https://images.gitee.com/uploads/images/2019/1124/140938_a8aeadc2_3889.png)
+![](https://images.gitee.com/uploads/images/2019/1124/140938_3c195624_3889.png)
 ![](https://www.sapixx.com/style/res/6.png)
