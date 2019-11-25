@@ -115,8 +115,8 @@
     table tr td{
         text-align:center;
         width:24.9999999%;
-        border-right:1px solid #D9D9D9;
-        border-bottom:1px solid #D9D9D9;
+        border-right:1px solid #E6E6E6;
+        border-bottom:1px solid #E6E6E6;
         font-size: 30px;
     }
     table tr td:active{
@@ -239,6 +239,7 @@
         });
 
         $(".pay").click(function(){
+            $.showLoading();
             var data = {
                 mchid: $('#mchid').val(),
                 total_fee: $paymoney.val(),
@@ -252,16 +253,19 @@
                         "signType":rel.data.signType,
                         "paySign":rel.data.paySign,
                         success:function (res){
+                            $.hideLoading();
                            $.alert("支付成功",function () {
                                window.location.href = '{$advert["url"]}' != '' ? '{$advert["url"]}' : window.location.reload();
                            })
                         },
                         fail:function(res){
+                            $.hideLoading();
                             $.alert("支付失败",function () {
                                 window.location.reload();
                             })
                         },
                         cancel:function(res){
+                            $.hideLoading();
                             $.alert("取消支付",function () {
                                 window.location.reload();
                             })

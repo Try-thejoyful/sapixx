@@ -21,4 +21,8 @@ class GoodpayAdvert extends Model{
         return $this->hasOne('GoodpayStore','id','store_id');
     }
 
+    public function member(){
+        return $this->hasOne('app\common\model\Member','id','member_id');
+    }
+
 }

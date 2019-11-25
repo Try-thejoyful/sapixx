@@ -16,10 +16,11 @@
     <thead>
         <tr>
             <th class="w100 fn-tac">微信商户号</th>
-            <th class="w280">商户简称</th>
-            <th>门店地址</th>
-            <th class="w300">签名秘钥</th>
+            <th class="w50 fn-tac">扫码</th>
+            <th class="w200">商户简称</th>
+            <th>商家地址</th>
             <th class="w120">手机号</th>
+            <th class="w300">签名秘钥</th>
             <th class="w70 fn-tac">默认</th>
             <th class="w70 fn-tac">锁定</th>
             <th class="w90 fn-tac">删除</th>
@@ -38,10 +39,18 @@
                     <a href="{:url('store/edit',array('id'=>$vo.id))}" class="badge bg-green">{$vo.mchid}</a>
                 {/if}
             </td>
-            <td>{if $vo.is_types}<span class="badge bg-green">小微</span>{else}<span class="badge">普通</span>{/if} {$vo.merchant_shortname}</td>
+            <td class="fn-tac">
+                {if $vo.is_pass == 2}
+                    <a class="trigger" href="javascript:;" rel="{:widget("common/qrcode/create",['url'=>urls('goodpay/wap/index',$member_miniapp_id,['mchid' =>$vo.mchid]),'qrname'=>md5('goodpay_store_'.$member_miniapp_id.'_'.$vo.id)])}"><i class="iconfont icon-erweima1"></i></a>
+                {/if}
+            </td>
+            <td>
+                {if $vo.is_types}<span class="badge bg-green">小微</span>{else}<span class="badge">普通</span>{/if}
+                {$vo.merchant_shortname}
+            </td>
             <td>{$vo.store_street}</td>
-            <td>{$vo.secret}</td>
             <td>{$vo.contact_phone}</td>
+            <td>{$vo.secret}</td>
             <td class="fn-tac">
                 <a class="istop" url="{:url('store/istop',array('id'=>$vo.id))}" href="javascript:;" title="设置为默认">
                     {if $vo.is_default}<span class="badge bg-red">默认</span>{else}<span class="badge">正常</span>{/if}
@@ -59,9 +68,11 @@
         {/foreach}
     </tbody>
 </table>
+{$lists|raw}
 <script type="text/javascript">
-Do('base', 'layer', function () {
+Do('base', 'layer','tip', function () {
     $('.isDel').isDel();
+    $(".trigger").powerFloat({targetMode:"ajax"});
     $('.istop').click(function () {
         var url = $(this).attr("url");
         parent.layer.confirm('确认要设置默认商户',{ icon: 3,title: '友情提示' }, function (index) {

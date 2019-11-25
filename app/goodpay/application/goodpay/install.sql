@@ -5,7 +5,8 @@ SET FOREIGN_KEY_CHECKS=0;
 -- ----------------------------
 CREATE TABLE `ai_goodpay_advert` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `member_miniapp_id` int(11) DEFAULT NULL,
+  `member_miniapp_id` int(11) DEFAULT '0',
+  `member_id` int(11) DEFAULT '0',
   `url` text,
   `create_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)

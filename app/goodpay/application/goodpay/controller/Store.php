@@ -170,6 +170,7 @@ class Store extends Manage{
             return view()->assign($view);
         }
     }
+    
     /**
      * 商家关联
      * @return void

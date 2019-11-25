@@ -11,7 +11,7 @@ class Wap extends Official
 
     /**
      * @return \think\response\Json|\think\response\View
-     * 跳转到支付页面
+     * 跳转到收银台支付页面
      */
     public function index(){
         $mchid = $this->request->param('mchid/d');
@@ -20,7 +20,6 @@ class Wap extends Official
         }
         //查询入驻的商户号
         $where['member_miniapp_id'] = $this->member_miniapp_id;
-        $view['advert']             = GoodpayAdvert::where($where)->find();
         $where['status']            = 0;
         $where['is_pass']           = 2;
         $where['mchid']             = $mchid;
@@ -28,6 +27,7 @@ class Wap extends Official
         if (empty($info)) {
             return json(['code' => 200, 'return_code' => 'FAIL', 'msg' => '商户号未开通']);
         }
+        $view['advert']             = GoodpayAdvert::where(['member_miniapp_id' => $this->member_miniapp_id,'member_id' => $info['member_id']])->find();
         $view['info']              = $info;
         $view['title']             = $info['merchant_shortname'];
         $view['member_miniapp_id'] = $this->member_miniapp_id;

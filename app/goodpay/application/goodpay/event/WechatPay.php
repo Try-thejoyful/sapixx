@@ -42,7 +42,7 @@ class WechatPay{
         $config['miniapp_appid'] = $miniapp->miniapp_appid;
         $config['mp_appid']      = $miniapp->mp_appid;
         self::$config    = $config;
-        self::$publickey = Env::get('runtime_path').'cert/goodpay'.DS.md5($miniapp_id).'.pem';
+        self::$publickey = Env::get('runtime_path').'cert/goodpay'.DS.$miniapp_id.'.pem';
         return $http->contentType($type)->accept('application/xml')->sslCert(self::$config['cert_path'])->sslKey(self::$config['key_path']);
     }
 
@@ -139,7 +139,7 @@ class WechatPay{
         $data['sign_type'] = 'HMAC-SHA256';
         $args = array_merge($data,$params);
         $args['sign'] = Sign::makeSign($args,self::$config['key']);
-        $rel =  $api->params(Sign::toXml($args))->post(self::$base_uri.self::$getstate)->xml(true);
+        $rel = $api->params(Sign::toXml($args))->post(self::$base_uri.self::$getstate)->xml(true);
         if(empty($rel['return_code'])){
             return ['code'=>0,'msg'=>'证书或参数错误'];
         }

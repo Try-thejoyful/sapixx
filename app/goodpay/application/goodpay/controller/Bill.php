@@ -64,7 +64,7 @@ class Bill extends Manage{
             $store_ids = array_column($store,'id');
             $condition[] = ['store_id','in',$store_ids];
         }
-        $view['list']       = GoodpayBill::where($condition)->order('update_time desc')->paginate(20,false,['query' => ['store_id' => $store_id, 'store_name' => $store_name, 'time' => $time, 'starttime' => $starttime, 'endtime' => $endtime]]);
+        $view['list']       = GoodpayBill::where($condition)->order('update_time desc')->paginate(20,false,['query' => ['store_id' => $store_id, 'store_name' => $store_name,'state' => $state,'time' => $time, 'starttime' => $starttime, 'endtime' => $endtime]]);
         $view['sum']        = GoodpayBill::where($condition)->where(['is_success' => 1])->sum('total_fee');
         $view['count']      = GoodpayBill::where($condition)->count();
         $view['success']    = GoodpayBill::where($condition)->where(['is_success' => 1])->count();

@@ -9,6 +9,7 @@ namespace app\system\controller\admin;
 use think\Db;
 use think\Validate;
 use think\facade\Config;
+use think\facade\Request;
 use app\common\event\Admin;
 use app\common\model\Miniapp as AppMiniapp;
 use app\common\model\MemberMiniapp;
@@ -17,6 +18,7 @@ use app\common\model\User;
 use app\system\event\AppConfig;
 use app\system\event\Install;
 use Exception;
+
 
 class Miniapp extends Common{
 
@@ -75,8 +77,8 @@ class Miniapp extends Common{
                 'is_alipay_pay' => $param['is_alipay_pay'],
                 'is_openapp'    => $param['is_openapp'],
                 'describe'      => $param['describe'],
-                'view_pic'      => "//".$this->web->url."/static/{$dir}/logo.png",
-                'style_pic'     => ["//".$this->web->url."static/{$dir}/view.png"],
+                'view_pic'      => Request::root(true)."/static/{$dir}/logo.png",
+                'style_pic'     => [Request::root(true)."/static/{$dir}/view.png"],
                 'content'       => $param['describe'],
                 'expire_day'    => 0,
                 'sell_price'    => 0,

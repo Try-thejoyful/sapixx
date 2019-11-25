@@ -79,7 +79,7 @@ CREATE TABLE `ai_popupshop_bank_bill` (
   `message` tinytext,
   `from_uid` int(11) DEFAULT '0',
   `order_no` varchar(200) DEFAULT NULL,
-  PRIMARY KEY (`id`),
+  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='交易账单';
 
 -- ----------------------------

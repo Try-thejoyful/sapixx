@@ -310,8 +310,7 @@ if (!function_exists('urls')) {
         }
         $vars  = empty($vars) ? '' : '?'.http_build_query($vars);
         $appid = $appid ? '-'.$appid : '';
-        $url   = implode('-',explode('/',$url));
-        return Request::root(true).'/app'.$appid.'/'.$url.$id .'.html'.$vars;
+        return Request::root(true).'/app'.$appid.'/'.strtolower($url).$id.$vars;
     }
 }
 
