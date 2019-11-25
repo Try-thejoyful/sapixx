@@ -6,10 +6,7 @@
  * 管理首页
  */
 namespace app\goodpay\controller\Manage;
-use think\facade\Request;
 use app\common\controller\Manage;
-use app\goodpay\model\GoodpayStore;
-
 
 class Index extends Manage{
 

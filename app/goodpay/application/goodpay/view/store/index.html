@@ -18,7 +18,7 @@
             <th class="w100 fn-tac">微信商户号</th>
             <th class="w50 fn-tac">扫码</th>
             <th class="w200">商户简称</th>
-            <th>商家地址</th>
+            <th>付款URL</th>
             <th class="w120">手机号</th>
             <th class="w300">签名秘钥</th>
             <th class="w70 fn-tac">默认</th>
@@ -40,15 +40,20 @@
                 {/if}
             </td>
             <td class="fn-tac">
-                {if $vo.is_pass == 2}
-                    <a class="trigger" href="javascript:;" rel="{:widget("common/qrcode/create",['url'=>urls('goodpay/wap/index',$member_miniapp_id,['mchid' =>$vo.mchid]),'qrname'=>md5('goodpay_store_'.$member_miniapp_id.'_'.$vo.id)])}"><i class="iconfont icon-erweima1"></i></a>
-                {/if}
+               
             </td>
             <td>
                 {if $vo.is_types}<span class="badge bg-green">小微</span>{else}<span class="badge">普通</span>{/if}
                 {$vo.merchant_shortname}
             </td>
-            <td>{$vo.store_street}</td>
+            <td>
+            {if $vo.is_pass == 2}
+                <a class="trigger" href="javascript:;" rel="{:widget("common/qrcode/create",['url'=>urls('goodpay/wap/index',$member_miniapp_id,['mchid' =>$vo.mchid]),'qrname'=>md5('goodpay_store_'.$member_miniapp_id.'_'.$vo.id)])}">
+                    <i class="iconfont icon-erweima1"></i>
+                    {:urls('goodpay/wap/index',$member_miniapp_id,['mchid' =>$vo.mchid])}
+                </a>
+            {/if}
+            </td>
             <td>{$vo.contact_phone}</td>
             <td>{$vo.secret}</td>
             <td class="fn-tac">

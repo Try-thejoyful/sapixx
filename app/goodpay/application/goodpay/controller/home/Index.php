@@ -1,12 +1,15 @@
 <?php
+/**
+ * 调用到公众号直接唤起支付
+ */
 namespace app\goodpay\controller\home;
 use app\common\controller\Official;
 use app\goodpay\model\GoodpayBill;
 use app\goodpay\model\GoodpayStore;
 use app\common\facade\WechatPay;
+use app\common\facade\WechatMp;
 
-class Index extends Official
-{
+class Index extends Official{
 
     /**
      * @return \think\response\Json|\think\response\View
@@ -26,9 +29,9 @@ class Index extends Official
             return json(['code' => 200,'return_code' => 'FAIL','msg' => $validate]);
         }
         $view['info']              = $parms;
-        $view['title']             = '支付';
+        $view['title']             = '公众号支付';
         $view['member_miniapp_id'] = $this->member_miniapp_id;
-        $view['weconfig']          = widget('common/wechatMp/jsApiList', ['app' => $this->member_miniapp_id]);
+        $view['weconfig']          = WechatMp::jsApiList($this->member_miniapp_id, ['hideAllNonBaseMenuItem',"getNetworkType",'chooseWXPay']);
         return view()->assign($view);
 
     }

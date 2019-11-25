@@ -70,7 +70,7 @@ class Index extends Controller{
         if ($ispay['code'] == 0) {
             return enjson(0,$ispay['msg']);
         }
-        GoodpayBill::addOrder(["member_miniapp_id" => $info->member_miniapp_id,"store_id" => $info->id,"mchid" => $info->mchid,"order_id" => $order_no,"total_fee" => $parms['total_fee'],"out_trade_no" => $parms['order_no'],"notify_url" => $parms['notify_url']]);
+        GoodpayBill::addOrder(["member_miniapp_id" => $info->member_miniapp_id,"store_id" => $info->id,"mchid" => $info->mchid,"order_id" => $order_no,"total_fee" => $parms['total_fee']/100,"out_trade_no" => $parms['order_no'],"notify_url" => $parms['notify_url']]);
         return enjson(200,'成功',$ispay['data']);
     }
 }

@@ -1,13 +1,16 @@
 <?php
+/**
+ * 商家扫码支付
+ */
 namespace app\goodpay\controller\home;
 use app\common\controller\Official;
 use app\goodpay\model\GoodpayAdvert;
 use app\goodpay\model\GoodpayBill;
 use app\goodpay\model\GoodpayStore;
 use app\common\facade\WechatPay;
+use app\common\facade\WechatMp;
 
-class Wap extends Official
-{
+class Wap extends Official{
 
     /**
      * @return \think\response\Json|\think\response\View
@@ -29,9 +32,9 @@ class Wap extends Official
         }
         $view['advert']             = GoodpayAdvert::where(['member_miniapp_id' => $this->member_miniapp_id,'member_id' => $info['member_id']])->find();
         $view['info']              = $info;
-        $view['title']             = $info['merchant_shortname'];
+        $view['title']             = $this->miniapp['appname'];
         $view['member_miniapp_id'] = $this->member_miniapp_id;
-        $view['weconfig']          = widget('common/wechatMp/jsApiList', ['app' => $this->member_miniapp_id]);
+        $view['weconfig']          = WechatMp::jsApiList($this->member_miniapp_id, ['hideAllNonBaseMenuItem',"getNetworkType",'chooseWXPay']);
         return view()->assign($view);
 
     }
@@ -44,7 +47,7 @@ class Wap extends Official
      * 生成支付订单
      */
     public function pay(){
-        $mchid  = $this->request->param('mchid/d');
+        $mchid      = $this->request->param('mchid/d');
         $total_fee  = $this->request->param('total_fee/s');
         if (empty($mchid) || empty($total_fee)) {
             return json(['code' => 200,'return_code' => 'FAIL','msg' => '验证失败']);
@@ -53,13 +56,13 @@ class Wap extends Official
         $where['member_miniapp_id'] = $this->member_miniapp_id;
         $where['status']            = 0;
         $where['is_pass']           = 2;
-        $where['mchid']      = $mchid;
+        $where['mchid']             = $mchid;
         $info = GoodpayStore::where($where)->field('id,mchid')->find();
         if (empty($info)) {
             return json(['code'=>200,'return_code'=>'FAIL','msg' => '商户号未开通']);
         }
         //订单号
-        $order_no              = 'GDPAY-' . $info->id . '-' . order_no();
+        $order_no              = 'QRCODE-'.$info->id.'-'.order_no();
         $unorder['mchid']      = $info->mchid;
         $unorder['openid']     = $this->user->official_uid;
         $unorder['miniapp_id'] = $this->member_miniapp_id;
