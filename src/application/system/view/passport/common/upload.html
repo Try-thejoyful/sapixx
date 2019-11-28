@@ -48,7 +48,6 @@ ul.gallery li:hover,ul.gallery li.current{padding: 4px; border: 2px dotted #7CA3
 </div>
 <script type="text/javascript">
 Do('layer','upload','tab',function(){
-    $('.tabs').Tabs({event:'click'});
     saveImage();
     var $list = $("#fileList");
     var thumbnailWidth = 120;
@@ -114,12 +113,16 @@ Do('layer','upload','tab',function(){
             $(this).addClass("current");
         })
     })
+    //TABS切换
+    $('.tabs').Tabs({event:'click',callback:function(rel){
+        uploader.refresh();
+    }});
 })
 function saveImage(){
     var index = parent.layer.getFrameIndex(window.name); 
     $('.getfile').click(function(){
         parent.$("#iframe")[0].contentWindow.{$input?$input:'setImg'}($(this).attr('data-src'));
-        parent.layer.close(index); 
+        {$close?"parent.layer.close(index)":"parent.layer.alert('选择图片成功')"}
     });
 }
 function setNetImg(){
@@ -131,6 +134,7 @@ function setNetImg(){
     }else{
         parent.$("#iframe")[0].contentWindow.{$input?$input:'setImg'}(imgpath);
         parent.layer.close(index); 
+        {$close?"parent.layer.close(index)":"parent.layer.alert('选择图片成功')"}
     }
 }
 </script>

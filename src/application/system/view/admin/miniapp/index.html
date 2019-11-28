@@ -6,7 +6,7 @@
 <thead>
     <tr>
         <th class="w160 fn-tac">操作</th>
-        <th class="w50"></th>
+        <th class="w70"></th>
         <th>应用名称</th>
         <th class="w200">应用类型</th>
         <th class="w100 fn-tac">应用方式</th>
@@ -21,10 +21,10 @@
 {foreach $diff as $rs}
     <tr>
         <td>
-            <a class="button button-disabled"><i class="iconfont icon-my_icon"></i>客户</a>
             <a class="button button-disabled"><i class="iconfont icon-my_icon"></i>管理</a>
+            <a class="button button-disabled"><i class="iconfont icon-my_icon"></i>客户</a>
         </td>
-        <td><img class="w40" src="__STATIC__/{$rs['miniapp_dir']}/logo.png"></td>
+        <td><img class="w60 logo" src="__STATIC__/{$rs['miniapp_dir']}/logo.png"></td>
         <td>{$rs.name}</td>
         <td>{switch $rs.types}
                 {case mp}公众号{/case}
@@ -49,11 +49,11 @@
 {foreach $list as $rs}
     <tr>
         <td class="button-group">
-            <a class="button button-green" href="{:url('system/admin.miniapp/authorizar',['miniapp_id' => $rs->id])}"><i class="iconfont icon-my_icon"></i>客户</a>
             {if $rs.is_manage}<a class="button button-yellow isManage" href="javascript:;" url="{:url('system/admin.miniapp/manage',['id' => $rs->id])}" >
             {else}<a class="button button-disabled">{/if}<i class="iconfont icon-setup_icon"></i>管理</a>
+            <a class="button button-green" href="{:url('system/admin.miniapp/authorizar',['miniapp_id' => $rs->id])}"><i class="iconfont icon-my_icon"></i>客户</a>
         </td>
-        <td class="fn-tac"><img class="w40" src="__STATIC__/{$rs.miniapp_dir}/logo.png"></td>
+        <td class="fn-tac"><img class="w60 logo" src="__STATIC__/{$rs.miniapp_dir}/logo.png" ></td>
         <td><a href="{:url('system/admin.miniapp/authorizar',['miniapp_id' => $rs->id])}">{$rs.title}</a></td>
         <td>
             {switch $rs.types}
@@ -82,6 +82,9 @@
 </tbody>
 </table>
 <div class="page">{$list|raw}</div>
+<style type="text/css">
+    .logo{border-radius: 10px;}
+</style>
 <script type="text/javascript">
 Do('base','layer',function(){
     $('.isDel').isDel();

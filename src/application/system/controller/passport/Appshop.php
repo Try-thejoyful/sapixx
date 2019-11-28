@@ -35,7 +35,7 @@ class Appshop extends Common{
     * 阅读内容
     * @return void
     */
-   public function review($id){
+   public function review(int $id){
         $view['info']  = Miniapp::where(['id' => $id,'is_lock' => 0])->find();
         if(!$view['info']){
             return $this->error("404 NOT FOUND");
@@ -43,6 +43,7 @@ class Appshop extends Common{
         $style_pic = empty($view['info']['style_pic']) ? [] :json_decode($view['info']['style_pic'],true);
         $view['style_pic'] =  array_values_unset($view['info']['view_pic'],$style_pic);
         $view['miniapp']   =  MemberMiniappOrder::where(['member_id' => $this->user['id'],'miniapp_id' => $id])->count(); 
+        $view['pathMaps'] =  [['name'=>'应用商店','url'=>url('system/passport.appshop/index')],['name'=>$view['info']['title'],'url'=>url('passport.appshop/review',['id' => $id])]];
         return view()->assign($view);
    }
 

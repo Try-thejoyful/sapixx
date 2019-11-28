@@ -22,7 +22,7 @@
     <tbody>
     {foreach $list as $vo}
         <tr>
-            <td class="fn-tac fn-f16 fn-fb"><img src="/static/{$vo.miniapp.miniapp_dir}/logo.png" class="w60"><p></p></td>
+            <td class="fn-tac fn-f16 fn-fb"><img src="/static/{$vo.miniapp.miniapp_dir}/logo.png" class="w60 logo"><p></p></td>
             <td class="fn-tac">{$vo.id} </td>
             <td>{$vo.appname}</td>
             <td>{$vo.mp_appid}</td>
@@ -45,3 +45,4 @@
     </tbody>
 </table>
 {$list|raw}
+<style type="text/css">.logo{border-radius: 10px;}</style>

@@ -8,7 +8,6 @@
 namespace app\system\controller\passport;
 use app\common\controller\Manage;
 use app\common\facade\Upload;
-use think\facade\Request;
 
 class Common extends Manage{
     
@@ -20,9 +19,10 @@ class Common extends Manage{
         if(request()->isPost()){
             return json(Upload::index($userpath));
         }else{
-            $view['input']  = Request::param('input');
-            $view['path']   = Request::param('path','/');
-            $view['tab']    = Request::param('tab');
+            $view['input']  = $this->request->param('input');
+            $view['close']  = $this->request->param('close/d',0);
+            $view['path']   = $this->request->param('path','/');
+            $view['tab']    = $this->request->param('tab');
             $view['lists']  = Upload::directoryResource($view['path'],false,$userpath);
             return view()->assign($view); 
         }

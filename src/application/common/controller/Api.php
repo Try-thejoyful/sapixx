@@ -30,7 +30,7 @@ class Api extends Base {
         }
         $this->miniapp  = self::apiAccess();
         if(!$this->miniapp){
-            exit(json_encode(['code'=>403,'msg'=>'接口访问失败']));
+            exit(json_encode(['code'=>403,'msg'=>'应用停止服务']));
         }
         $this->miniapp_id = $this->miniapp['id'];
         $this->user       = self::getUser();
@@ -166,7 +166,7 @@ class Api extends Base {
      * 方法不存在
      */
     public function _empty(){
-        return enjson(403,'接口访问失败');
+        return enjson(403,'未知访问路径');
     }
 
     /**

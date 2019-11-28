@@ -8,6 +8,7 @@
 {load href="__PUBLIC__/base/base.css,__PUBLIC__/admin/style.css,__PUBLIC__/js/do.js,__PUBLIC__/js/package.js,__PUBLIC__/admin/common.js" /}
 </head>
 <style type="text/css">
+html,body{margin:10px;}
 ul.gallery{display: flex;flex-wrap:wrap;}
 ul.gallery li{height:100px;width:100px;border: 1px solid #DDDDDD;margin:3px;padding: 5px;line-height: 30px;overflow:hidden;text-align: center;}
 ul.gallery li:first-child {border-width:1px;}
@@ -22,22 +23,22 @@ ul.gallery li:hover,ul.gallery li.current{padding: 4px; border: 2px dotted #7CA3
 <body>
 <div id="main">
 <div class="tabs">
-    <ul class="tab_menu"><li class="current">本地图片</li><li>图库图片</li><li>网络图片</li></ul>
+    <ul class="tab_menu"><li class="current">本地文件</li><li>文件库</li><li>网络文件</li></ul>
     <div class="tab_box">
         <div class="box1">
             <div class="fn-clear"><ul id="fileList" class="uploader-list gallery"></ul></div>
-            <div id="uploader" class="fn-tac m10"><div id="upButton"><i class="iconfont icon-xiangshang5"></i>选择本地图片</a></div></div>
+            <div id="uploader" class="fn-tac m10"><div id="upButton">选择本地文件</div></div>
         </div>
         <div class="box2 hide">
         <ul class="gallery fn-clear">  
-{volist name="$lists.backpath" id="vo"}<li><a href="{:url('system/admin.common/upload',['path'=>$vo.path,'close'=>$close,'input'=>$input,'tab'=>1])}"><i class="iconfont icon-arrowleft"></i><br />{$vo.name}</a></li>{/volist}
-{volist name="$lists.folder" id="folder"}<li><a href="{:url('system/admin.common/upload',['path'=>$folder.path,'close'=>$close,'input'=>$input,'tab'=>1])}"><i class="iconfont icon-wallet_icon"></i><br />{$folder.name} </a></li>{/volist}
-{volist name="$lists.file" id="file"}<li><img class="getfile" src="{$file[0]}" data-src="{$file[0]}"></li>{/volist}
+{volist name="$lists.backpath" id="vo"}<li><a href="{:url('system/admin.common/upload',['path'=>$vo.path,'input'=>$input,'tab'=>1])}"><i class="iconfont icon-arrowleft"></i><br />{$vo.name}</a></li>{/volist}
+{volist name="$lists.folder" id="folder"}<li><a href="{:url('system/admin.common/upload',['path'=>$folder.path,'input'=>$input,'tab'=>1])}"><i class="iconfont icon-wallet_icon"></i><br />{$folder.name} </a></li>{/volist}
+{volist name="$lists.file" id="file"}<li class="getfile" data-src="{$file[0]}"><img src="{$file[0]}"></li>{/volist}
        </ul> 
         </div>
         <div class="box3 hide">
             <table class="formtable">
-                <tr><th>网络图片URL:</th><td><input class="input w500" type="text" id="imgurl" name="imgurl" value="" /></td></tr>
+                <tr><th>网络文件URL:</th><td><input class="input w500" type="text" id="imgurl" name="imgurl" value="" /></td></tr>
                 <tr><th></th><td><input type="button" value="确定" class="button button-blue" onclick="setNetImg()"/></td></tr>   
             </table>
         </div>
@@ -47,7 +48,6 @@ ul.gallery li:hover,ul.gallery li.current{padding: 4px; border: 2px dotted #7CA3
 </div>
 <script type="text/javascript">
 Do('layer','upload','tab',function(){
-    $('.tabs').Tabs({event:'click'});
     saveImage();
     var $list = $("#fileList");
     var thumbnailWidth = 120;
@@ -56,10 +56,10 @@ Do('layer','upload','tab',function(){
         swf: '{__PUBLIC__}js/Plug-in/uploader/Uploader.swf',
         pick: '#upButton',auto: true,compress:false,fileVal:'upfile',fileNumLimit:10,
         server:'{:url("system/admin.common/upload")}',
-        accept: {title: 'Images',extensions: 'gif,jpg,jpeg,bmp,png',mimeTypes: 'image/jpg,image/jpeg,image/png'}
+        accept: {title: 'Images',extensions: 'gif,jpg,jpeg,bmp,png,mp3',mimeTypes: 'image/jpg,image/jpeg,image/png,audio/mpeg'}
     });
     //当有文件添加进来的时候
-    uploader.on('fileQueued', function(file) {
+    uploader.on( 'fileQueued', function( file ) {
         var $li = $('<li id="' + file.id + '" class="file-item thumbnail">' + '<img></li>'),
             $img = $li.find('img');
         $list.append($li);
@@ -72,7 +72,7 @@ Do('layer','upload','tab',function(){
         },thumbnailWidth, thumbnailHeight );
     });
     //上传完毕
-    uploader.on('uploadSuccess', function(file,data ) {
+    uploader.on( 'uploadSuccess', function(file,data ) {
         if(data.error == 1){
             var $li = $('#'+file.id ),$error = $li.find('div.error');
             if (!$error.length) {
@@ -99,24 +99,30 @@ Do('layer','upload','tab',function(){
     uploader.on( 'uploadComplete', function( file ) {
         $('#'+file.id ).find('.progress').remove();
     });
+//{if $tab}设置当前Tab
     $(".tab_menu > li").each(function(i){
         $(".tab_menu > li").removeClass('current');
         $('.tab_menu > li:eq(1)').addClass('current');
         $('.box1').addClass('hide');
         $('.box2').removeClass('hide');
     });
+//{/if}设置当前Tab
     $(".gallery >li").each(function(){
         $(this).on("click",function(){
             $(".gallery >li").removeClass('current');
             $(this).addClass("current");
         })
     })
+    //TABS切换
+    $('.tabs').Tabs({event:'click',callback:function(rel){
+        uploader.refresh();
+    }});
 })
 function saveImage(){
     var index = parent.layer.getFrameIndex(window.name); 
     $('.getfile').click(function(){
         parent.$("#iframe")[0].contentWindow.{$input?$input:'setImg'}($(this).attr('data-src'));
-        parent.layer.close(index); 
+        {$close?"parent.layer.close(index)":"parent.layer.alert('选择图片成功')"}
     });
 }
 function setNetImg(){
@@ -127,7 +133,7 @@ function setNetImg(){
         parent.layer.alert('地址必须以http开头,以jpg,png,bmp,gif,mp3结束');
     }else{
         parent.$("#iframe")[0].contentWindow.{$input?$input:'setImg'}(imgpath);
-        parent.layer.close(index); 
+        {$close?"parent.layer.close(index)":"parent.layer.alert('选择图片成功')"}
     }
 }
 </script>

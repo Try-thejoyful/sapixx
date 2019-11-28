@@ -75,10 +75,14 @@ class Bank extends Manage
             $rebate[]     = ['update_time','<=',$endtime];
         }
         $config = model('Config')->get(['member_miniapp_id' => $this->member_miniapp_id]);
-        if($config->reward_types == 1){
-            $proportion = ($config->profit+$config->reward_nth+$config->reward_ratio)/100;
+        if(empty($config)){
+            $proportion = 0;
         }else{
-            $proportion = ($config->profit+$config->reward_ratio+$config->platform_ratio)/100;
+            if($config->reward_types == 1){
+                $proportion = ($config->profit+$config->reward_nth+$config->reward_ratio)/100;
+            }else{
+                $proportion = ($config->profit+$config->reward_ratio+$config->platform_ratio)/100;
+            }
         }
         $view['bank']           = model('order')->where($whereorder)->where(['member_miniapp_id' => $this->member_miniapp_id,'paid_at' => 1,'is_point' => 0])->sum('order_amount');
         $view['point']          = model('order')->where($whereorder)->where(['member_miniapp_id' => $this->member_miniapp_id,'paid_at' => 1,'is_point' => 1])->sum('order_amount');

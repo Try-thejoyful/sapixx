@@ -86,11 +86,11 @@ class Upload {
 
     /**
      * 读取目录文件
-     * @param  [string] $path             [当前查找目录]
-     * @param  [string] $dir_root_folder  [自定义更目录]
-     * @return [array]                    [返回图片和目录名称]
+     * @param  [string] $path     [默认访问目录]
+     * @param  [string] $is_tpl   [是否模板目录]
+     * @return [string] $dir_path [模仿根目录]
      */
-    public function directoryResource($path = null,$is_tpl = false,$dir_path = ''){     
+    public function directoryResource($path = null,$is_tpl = false,$dir_path = ''){
         $folder    = $is_tpl ? PATH_THEMES: PATH_RES;
         $root_path = $dir_path ? $folder.$dir_path.DS : $folder;
         $folder_path = self::accessPath($path,$root_path);

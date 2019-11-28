@@ -42,7 +42,8 @@ return [
             ['name' => '客户收益','url' => url('popupshop/bank/index')],
             ['name' => '提现管理','url' => url('popupshop/bank/cash')],
             ['name' => '交易账单','url' => url('popupshop/bank/bill')], 
-            ['name' => '数据统计','url' => url('popupshop/bank/statistics')],
+            ['name' => '订单统计','url' => url('popupshop/bank/statistics')],
+            ['name' => '财务统计','url' => url('popupshop/bank/bankcount')],
         ]
     ],
     [

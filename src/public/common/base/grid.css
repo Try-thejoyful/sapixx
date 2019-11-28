@@ -11,9 +11,10 @@
 /* 使块元素两端对齐，块元素之间的间隔都相 */
 .row.between {justify-content:space-between;}  
 /* 元素两侧的间隔都相 */
-.row.around {justify-content:space-around;}    
+.row.around {justify-content:space-around;}
 /*布局 20 格子*/
 .row>.col{flex:auto;}
+.row>.col-5 {flex-basis:5%;width:5%;}
 .row>.col-10 {flex-basis:10%;width:10%;}
 .row>.col-15 {flex-basis:15%;width:15%;}
 .row>.col-20 {flex-basis:20%;width:20%;}
@@ -33,10 +34,12 @@
 .row>.col-80 {flex-basis:80%;width:80%;}
 .row>.col-85 {flex-basis:85%;width:85%;}
 .row>.col-90 {flex-basis:90%;width:90%;}
+.row>.col-95 {flex-basis:95%;width:95%;}
 .row>.col-100 {flex-basis:100%;width:100%;}
 /*间距*/
 .row>[class^="col"].plr,.row>[class*="col"].plr {padding-right:.75rem;padding-left:.75rem;}
 @media screen and (min-width:760px){
+    .row>.col-s5 {flex-basis:5%;width:5%;}
     .row>.col-s10 {flex-basis:10%;width:10%;}
     .row>.col-s15 {flex-basis:15%;width:15%;}
     .row>.col-s20 {flex-basis:20%;width:20%;}
@@ -56,11 +59,13 @@
     .row>.col-s80 {flex-basis:80%;width:80%;}
     .row>.col-s85 {flex-basis:85%;width:85%;}
     .row>.col-s90 {flex-basis:90%;width:90%;}
+    .row>.col-s95 {flex-basis:95%;width:95%;}
     .row>.col-s100 {flex-basis:100%;width:100%;}
     .show-s{display:block !important;}.hide-s{display:none !important;}
     .wrap{width: 1100px;}.wrap-full{width: 100%;}
 }
 @media screen and (max-width:759px){
+    .row>.col-m5 {flex-basis:5%;width:5%;}
     .row>.col-m10 {flex-basis:10%;width:10%;}
     .row>.col-m15 {flex-basis:15%;width:15%;}
     .row>.col-m20 {flex-basis:20%;width:20%;}
@@ -80,6 +85,7 @@
     .row>.col-m80 {flex-basis:80%;width:80%;}
     .row>.col-m85 {flex-basis:85%;width:85%;}
     .row>.col-m90 {flex-basis:90%;width:90%;}
+    .row>.col-m95 {flex-basis:95%;width:95%;}
     .row>.col-m100 {flex-basis:100%;width:100%;}
     .show-m{display:block !important;}.hide-m{display:none !important;}
     .wrap,.wrap-full{width: 100%;}

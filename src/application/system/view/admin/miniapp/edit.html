@@ -83,7 +83,7 @@
                     </tr>
                     <tr class="imgs">
                         <th>
-                            <button id="img-win" data="img" type="button" class="button"><i class="iconfont icon-pic"></i>广告图片</button>
+                            <button id="img-win" data="img" type="button" class="button"><i class="iconfont icon-pic"></i>应用截图</button>
                             <input type="hidden" name="view_pic" id="img_index" value="{$info.view_pic}" />
                         </th>
                         <td id="imgbox">
@@ -116,23 +116,20 @@
 </form>
 </div>
 <script type="text/javascript">
-    Do('base', 'layer', 'form', 'tab', 'editor', function () {
-        $('#form').isForm({'upload':'{:url("system/admin.common/upload")}'});
-        $('.tabs').Tabs({ event: 'click' });
-        $("#img-win").click(function () {
-            openwin('{:url("system/admin.common/upload")}')
-        }
-        );
-        $("#review").html('<img src="' + $("#qrcode").val() + '">');
-        $("#review").click(function () {
-            $(this).popup('{:url("system/admin.common/upload")}');
-            autoPlay();
-        });
+Do('base', 'layer', 'form', 'tab', 'editor', function () {
+    $('#form').isForm({'upload':'{:url("system/admin.common/upload")}'});
+    $('.tabs').Tabs({ event: 'click' });
+    $("#img-win").click(function () {
+        openwin('{:url("system/admin.common/upload",["close" => 1])}')
     });
-    function autoPlay() {
-        var int = setInterval(function () {
-            var img = $("#qrcode").val();
-            if (img != "") { $("#review").html('<img src="' + img + '">'); }
-        }, 3000)
-    }
+    $("#review").html('<img src="' + $("#qrcode").val() + '">');
+    $("#review").click(function () {
+        $(this).popup('{:url("system/admin.common/upload")}');
+    });
+});
+//添加图片
+function qrcode(value){
+    $("#qrcode").val(value);
+    $("#review").html('<img src="' + value + '">')
+}
 </script>

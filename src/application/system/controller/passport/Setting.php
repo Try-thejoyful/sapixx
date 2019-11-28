@@ -52,7 +52,6 @@ class Setting extends Common{
             $head_img = $this->member_miniapp->head_img;;
         }
         $view['logo']    = empty($head_img) ? "/static/{$this->member_miniapp->miniapp->miniapp_dir}/logo.png" : $head_img;
-        $view['view']    = "/static/{$this->member_miniapp->miniapp->miniapp_dir}/view.png";
         $view['miniapp'] = MemberMiniappOrder::where(['member_id' => $this->user->id,'miniapp_id' => $this->member_miniapp->miniapp->id])->count(); 
         return view()->assign($view);
     }

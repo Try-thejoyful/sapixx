@@ -9,6 +9,6 @@ a{color:#4c5161}
 a:hover{color:#2486ff}
 i{margin-right: 5px}
 .header{background: #333333;}
-.header .title{padding:50px;font-size: 30px;color:#FFF;}
-
+.header.success{background: #4169e1}
+.header .title{padding:50px;font-size: 30px;color:#FFF;line-height: 80px;}
 .install{padding:50px;}

@@ -226,7 +226,7 @@ class Order extends Base{
             $amount     = Fare::realAmount($price,$this->miniapp_id);
             if($param['buytype'] == 'point'){
                 if($config->payment_type == 0){
-                    return json(['code'=>403,'msg'=>"未开通余额支付功能"]);
+                    return enjson(403,'未开通余额支付功能');
                 }
                 $point_fee = money($amount['order_amount']*($config->payment_point/100));  //积分付款
                 if ($point_fee <= 0) {
@@ -238,7 +238,7 @@ class Order extends Base{
                     //判断积分够不够
                     $rel = model('Bank')->isPay($this->user->id,$point_fee,$config->payment_type);
                     if(!$rel){
-                        return json(['code'=>403,'msg'=>"余额不足,请选择其它支付渠道"]);
+                        return enjson(403,'余额不足,请选择其它支付渠道');
                     }
                 }
             }else{
@@ -250,7 +250,7 @@ class Order extends Base{
                 $goodpay_tax = $order_amount*$config->goodpay_tax/100;
                 $bank_rel = MemberBank::moneyJudge($this->miniapp->member_id,$goodpay_tax);
                 if($bank_rel){
-                    return ['code'=>0,'message'=>'官方帐号余额不足,请联系管理员'];
+                    return enjson(403,'账户余额不足,暂停交易');
                 }
             }
             $order_no      = $this->user->invite_code.order_no(); //生成的订单号
@@ -271,7 +271,7 @@ class Order extends Base{
             $order['order_starttime']   = time();
             $rel = AppOrder::insert($order);
             if (empty($rel)) {
-                return json(['code'=>403,'msg'=>'创建订单失败']);
+                return enjson(403,'创建订单失败');
             }
             //保存订单产品到缓存数据表
             $item_data['order_no']   = $order_no;

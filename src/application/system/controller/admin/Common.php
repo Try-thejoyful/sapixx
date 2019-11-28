@@ -8,7 +8,6 @@
 namespace app\system\controller\admin;
 use app\common\controller\Admin;
 use app\common\facade\Upload;
-use think\facade\Request;
 
 class Common extends Admin{
 
@@ -23,10 +22,10 @@ class Common extends Admin{
         if(request()->isPost()){
             return json(Upload::index());
         }else{
-            $view['input']  = Request::param('input');
-            $view['close']  = Request::param('?close') ? 1:0;
-            $view['path']   = Request::param('path','/');
-            $view['tab']    = Request::param('tab');
+            $view['input']  = $this->request->param('input');
+            $view['close']  = $this->request->param('close/d',0);
+            $view['path']   = $this->request->param('path','/');
+            $view['tab']    = $this->request->param('tab');
             $view['lists']  = Upload::directoryResource($view['path']);
             return view('upload',$view); 
         }
@@ -36,8 +35,8 @@ class Common extends Admin{
      * 模板选择
      */
     public function tpl(){
-        $view['input']  = Request::param('input');
-        $view['path']   = Request::param('path','/');
+        $view['input']  = $this->request->param('input');
+        $view['path']   = $this->request->param('path','/');
         $view['lists']  = Upload::directoryResource($view['path'],true);
         return view('tpl',$view); 
     }
@@ -49,7 +48,7 @@ class Common extends Admin{
         if(request()->isPost()){
             return json(Upload::cert());
         }else{
-            $view['input'] = Request::param('input');
+            $view['input'] = $this->request->param('input');
             return view()->assign($view); 
         }
     }

@@ -29,7 +29,7 @@ class Bank extends Common{
      */
     public function index(){
         $view['list'] = MemberMiniapp::where(['member_id' => $this->user->id])->order('create_time desc')->paginate(10,false);
-        $view['pathMaps'] = [['name'=>'我的应用','url'=>'javascript:;']];   
+        $view['pathMaps'] = [['name'=>'财务管理','url'=>'javascript:;'],['name'=>'我的应用','url'=>'javascript:;']];   
         return view()->assign($view);
     }
 
@@ -44,7 +44,7 @@ class Bank extends Common{
         $view['bank'] = MemberBank::where(['member_id' => $this->user->id])->find();
         $view['consume'] = MemberBankBill::where(['member_id' => $this->user->id,'state' => 1])->sum('money');
         $view['list'] = MemberBankBill::where(['member_id' => $this->user->id])->order('update_time desc')->paginate(20,false);
-        $view['pathMaps'] = [['name'=>'我的帐单','url'=>'javascript:;']];
+        $view['pathMaps'] = [['name'=>'财务管理','url'=>'javascript:;'],['name'=>'我的帐单','url'=>'javascript:;']];
         return view()->assign($view);
     }
 
@@ -96,7 +96,7 @@ class Bank extends Common{
                 return enjson(0);
             }
         }else{
-            $view['pathMaps'] = [['name'=>'账户充值','url'=>'javascript:;']];   
+            $view['pathMaps'] = [['name'=>'财务管理','url'=>'javascript:;'],['name'=>'账户充值','url'=>'javascript:;']];   
             return view()->assign($view);
         }
     }

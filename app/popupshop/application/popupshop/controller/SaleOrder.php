@@ -52,27 +52,32 @@ class SaleOrder extends Manage{
         $view['no_payment'] = AppSaleOrder::where($condition)->where(['paid_at' => 0, 'is_del' => 0])->sum('order_amount');
         switch ($view['status']) {
             case 1:
-                $condition = [['paid_at','=',0],['is_del','=',0]];
+                $condition[] = ['paid_at','=',0];
+                $condition[] = ['is_del','=',0];
                 $path[] = ['name'=>'未付款','url'=>'javascript:;'];
                 break;
             case 2:
-                $condition = [['paid_at','=',1],['is_del','=',0]];
+                $condition[] = ['paid_at','=',1];
+                $condition[] = ['is_del','=',0];
                 $path[] = ['name'=>'已付款','url'=>'javascript:;'];
                 break;
             case 3:
-                $condition = [['express_status','=',1],['is_del','=',0],['status','=',0]];
+                $condition[] = ['express_status','=',1];
+                $condition[] = ['is_del','=',0];
+                $condition[] = ['status','=',0];
                 $path[] = ['name'=>'已发货','url'=>'javascript:;'];
                 break;
             case 4:
-                $condition = [['is_del','=',1]];
+                $condition[] = ['is_del','=',1];
                 $path[] = ['name'=>'回收站','url'=>'javascript:;'];
                 break;
             case 5:
-                $condition = [['status','=',1],['is_del','=',0]];
+                $condition[] = ['status','=',1];
+                $condition[] = ['is_del','=',0];
                 $path[] = ['name'=>'已结单','url'=>'javascript:;'];
                 break;
             default:
-                $condition = [['is_del','=',0]];
+                $condition[] = ['is_del','=',0];
                 break;
         }
         $view['lists']   = AppSaleOrder::where($condition)->order('id desc')->paginate(10);

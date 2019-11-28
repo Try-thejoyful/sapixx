@@ -12,10 +12,11 @@ use app\popupshop\model\Bank as AppBank;
 use app\popupshop\model\BankCash;
 use app\popupshop\model\Config;
 use app\popupshop\model\BankInfo;
-use app\popupshop\model\Order as AppOrder;
-use app\popupshop\model\Sale as saleModel;
-use app\popupshop\model\SaleOrder as AppSaleOrder;
-use app\popupshop\model\SaleUser as AppSaleUser;
+use app\popupshop\model\Order;
+use app\popupshop\model\Sale;
+use app\popupshop\model\SaleOrder;
+use app\popupshop\model\SaleUser;
+use app\popupshop\model\Fees;
 use think\facade\Request;
 
 class Bank extends Manage
@@ -49,7 +50,6 @@ class Bank extends Manage
                 $order = 'update_time desc';
                 break;
         }
-
         $condition['member_miniapp_id'] = $this->member_miniapp_id;
         $view['list']                   = AppBank::where($condition)->order($order)->paginate(20);
         $view['income_monney']          = AppBank::where($condition)->sum('income_monney');
@@ -69,6 +69,8 @@ class Bank extends Manage
         $endtime   = Request::param('endtime',0);
         $where     = [];
         $condition = [];
+        $where[]     = ['member_miniapp_id', '=', $this->member_miniapp_id];
+        $condition[] = ['member_miniapp_id', '=', $this->member_miniapp_id];
         if($input){
             $where[]     = ['user_id','=',$input];
             $condition[] = ['user_id','=',$input];
@@ -96,11 +98,12 @@ class Bank extends Manage
      */
     public function cash($types = 0){ 
         $keyword = trim(input('get.keyword','','htmlspecialchars'));
-        $view['pending'] = BankCash::where(['state' => 0])->count();
-        $view['pass']    = BankCash::where(['state' => 1])->count();
-        $view['no_pass'] = BankCash::where(['state' => -1])->count();
+        $view['pending'] = BankCash::where(['member_miniapp_id' =>$this->member_miniapp_id,'state' => 0])->count();
+        $view['pass']    = BankCash::where(['member_miniapp_id' =>$this->member_miniapp_id,'state' => 1])->count();
+        $view['no_pass'] = BankCash::where(['member_miniapp_id' =>$this->member_miniapp_id,'state' => -1])->count();
+        $condition['member_miniapp_id'] = $this->member_miniapp_id;
         if(!empty($keyword)){
-            $condition['user.phone_uid'] = $keyword;
+            $condition['phone_uid'] = $keyword;
         }
         switch ($types) {
             case 1:
@@ -115,7 +118,7 @@ class Bank extends Manage
         }
         $condition['state'] = $state;
         $view['list']    =  BankCash::where($condition)->order('id desc')->paginate(20,false,['query' => ['types' => $types]]);
-        $view['money'] = BankCash::where($condition)->sum('money');
+        $view['money']   = BankCash::where($condition)->sum('money');
         $view['keyword'] = $keyword;
         $view['types']   = $types;
         return view()->assign($view);
@@ -238,7 +241,7 @@ class Bank extends Manage
      * @param int $types
      * @return \think\response\View
      * @throws \think\exception\DbException
-     * 财务统计
+     * 订单统计
      */
     public function statistics(){
         $starttime   = Request::param('starttime/s');
@@ -253,50 +256,63 @@ class Bank extends Manage
             $condition[] = ['update_time', '<=', strtotime($endtime)];
             $where[]     = ['paid_time', '<=', strtotime($endtime)];
         }
-        //活动套装 平台商品
-        $view['platform'] = saleModel::where($condition)->where(['user_id' => 0])->count();
-        //用户商品
-        $view['user'] = saleModel::where($condition)->where('user_id', '>', 0)->count();
-        //未成交金额
-        $view['complete'] = saleModel::where($condition)->where(['is_pay' => 1])->sum('user_sale_price');
-        //已成交金额
-        $view['no_complete'] = saleModel::where($condition)->where(['is_pay' => 0])->sum('user_sale_price');
-        //客户商品 总数量
-        $view['user_count'] = AppSaleUser::where($condition)->count();
-        //总金额
-        $view['user_money'] = AppSaleUser::where($condition)->sum('rebate');
-        //商城订单 总数量
-        $view['shop_count'] = AppOrder::where($where)->count();
-        //已付款金额
-        $view['shop_payment'] = AppOrder::where($where)->where(['paid_at' => 1, 'is_del' => 0])->sum('order_amount');
-        //未付款金额
-        $view['shop_no_payment'] = AppOrder::where($where)->where(['paid_at' => 0, 'is_del' => 0])->sum('order_amount');
-        //活动订单 总数量
-        $view['event_count'] = AppSaleOrder::where($where)->count();
-        //已付款金额
-        $view['event_payment'] = AppSaleOrder::where($where)->where(['paid_at' => 1, 'is_del' => 0])->sum('order_amount');
-        //未付款金额
-        $view['event_no_payment'] = AppSaleOrder::where($where)->where(['paid_at' => 0, 'is_del' => 0])->sum('order_amount');
-        //客户收益 累计收益
-        $view['income_monney'] = AppBank::where($condition)->sum('income_monney');
-        //应付金额
-        $view['due_money'] = AppBank::where($condition)->sum('due_money');
-        //购物积分
-        $view['shop_money'] = AppBank::where($condition)->sum('shop_money');
-        //锁定金额
-        $view['lack_money'] = AppBank::where($condition)->sum('lack_money');
-        //提现管理 待审
-        $view['pending'] = BankCash::where(['state' => 0])->count();
-        //已通过
-        $view['pass'] = BankCash::where(['state' => 1])->count();
-        //未通过
-        $view['no_pass'] = BankCash::where(['state' => -1])->count();
-        //申请金额
-        $view['apply_money'] = BankCash::where($condition)->sum('money');
-        //交易帐单 数量
-        $view['transaction_count'] = BankBill::where($condition)->count();
+        //商城统计
+        $view['shop_count'] = Order::where($where)->where(['paid_at' => 1])->count(); //总数量
+        $view['shop_no_express'] = Order::where($where)->where(['paid_at' => 1, 'express_status' => 0])->count();    //待发货
+        $view['shop_express'] = $view['shop_count'] - $view['shop_no_express'];   //已发货
+        $view['shop_payment'] = Order::where($where)->where(['paid_at' => 1])->count('order_amount');  //总金额
+        //活动订单
+        $view['event_count'] = SaleOrder::where($where)->where(['paid_at' => 1])->count();  //总数量
+        $view['event_no_express'] = SaleOrder::where($where)->where(['paid_at' => 1, 'express_status' => 0])->sum('order_amount');  //待发货
+        $view['event_express'] = SaleOrder::where($where)->where(['paid_at' => 0, 'express_status' => 0])->sum('order_amount');  //已发货
+        $view['event_payment'] = SaleOrder::where($where)->where(['paid_at' => 1])->count('order_amount');  //总金额
+        //寄卖统计
+        $view['user_count'] = SaleUser::where($condition)->count();
+        $view['user_pay_count'] = SaleUser::where($condition)->where(['is_rebate' => 1,'is_out' => 0])->count();  //已成交
+        $view['user_pay_no_count'] = SaleUser::where($condition)->where(['is_rebate' => 0,'is_out' => 0])->count();  //未上架
+        $view['user_money']        = SaleUser::where($condition)->sum('rebate'); //利润价
+        //活动商品
+        $view['sale_count']        = Sale::where($condition)->count(); //寄卖数量
+        $view['sale_pay_count']    = Sale::where($condition)->where(['is_pay' => 1,'is_out' => 0])->count();
+        $view['sale_pay_no_count'] = Sale::where($condition)->where(['is_pay' => 0,'is_out' => 0])->count();
+        $view['sale_pay']          = Sale::where($condition)->where(['is_pay' => 1,'is_out' => 0])->sum('user_sale_price');
+        $view['starttime']         = $starttime;
+        $view['endtime']           = $endtime;
+        return view()->assign($view);
+    }
+
+    
+     /**
+     * @param int $types
+     * @return \think\response\View
+     * @throws \think\exception\DbException
+     * 财务统计
+     */
+    public function bankcount(){
+        $starttime   = Request::param('starttime/s');
+        $endtime     = Request::param('endtime/s');
+        $condition[] = ['member_miniapp_id', '=', $this->member_miniapp_id];
+        $view['income_monney'] = AppBank::where($condition)->sum('income_monney');  //累计流水
+        $view['due_money']  = AppBank::where($condition)->sum('due_money');    //应付金额
+        $view['shop_money'] = AppBank::where($condition)->sum('shop_money');    //购物积分
+        $view['lack_money'] = AppBank::where($condition)->sum('lack_money');  //锁定金额
+        $where[] = ['member_miniapp_id', '=', $this->member_miniapp_id];
+        if ($starttime) {
+            $condition[] = ['update_time', '>=', strtotime($starttime)];
+            $where[]     = ['paid_time', '>=', strtotime($starttime)];
+        }
+        if ($endtime) {
+            $condition[] = ['update_time', '<=', strtotime($endtime)];
+            $where[]     = ['paid_time', '<=', strtotime($endtime)];
+        }  
+        $view['apply_money'] = BankCash::where(['state' => 0])->sum('money');  //待审
+        $view['apply_pass_money']   = BankCash::where(['state' => 1])->sum('money');  //已通过
         //金额
         $view['transaction_money'] = BankBill::where($condition)->sum('money');
+        $view['user_money']        = SaleUser::where($condition)->where(['is_rebate' => 0,'is_out' => 0])->sum('user_price'); //用户利润价
+        $view['cost']              = Fees::where($condition)->sum('cost'); //成交总价
+        $view['fees']              = Fees::where($condition)->sum('fees'); //服务费
+        $view['tax']               = Fees::where($condition)->sum('tax'); //平台费
         $view['starttime']         = $starttime;
         $view['endtime']           = $endtime;
         return view()->assign($view);

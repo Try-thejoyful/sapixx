@@ -130,6 +130,21 @@ CREATE TABLE `ai_popupshop_bank_recharge` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
+-- Table structure for ai_popupshop_fees
+-- ----------------------------
+CREATE TABLE `ai_popupshop_fees` (
+  `id` bigint(11) NOT NULL AUTO_INCREMENT,
+  `member_miniapp_id` int(11) DEFAULT NULL,
+  `tax` decimal(10,2) DEFAULT NULL,
+  `cost` decimal(10,2) DEFAULT NULL,
+  `fees` decimal(10,2) DEFAULT NULL,
+  `update_time` int(11) DEFAULT NULL,
+  `create_time` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+SET FOREIGN_KEY_CHECKS=1;
+
+-- ----------------------------
 -- Table structure for ai_popupshop_category
 -- ----------------------------
 CREATE TABLE `ai_popupshop_category` (

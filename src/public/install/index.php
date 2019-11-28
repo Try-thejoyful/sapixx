@@ -3,6 +3,7 @@
  * 安装向导
  */
 header('Content-type:text/html;charset=utf-8');
+define('IN_INSTALL', TRUE);
 // 检测是否安装过
 if (file_exists('./install.lock')) {
     header("Location://".$_SERVER['HTTP_HOST']);
@@ -10,11 +11,11 @@ if (file_exists('./install.lock')) {
 }
 // 检测环境页面
 if(@!isset($_GET['c']) || @$_GET['c']=='test'){
-    require './test.html';
+    require './test.php';
 }
 // 创建数据库页面
 if(@$_GET['c']=='create'){
-    require './create.html';
+    require './create.php';
 }
 // 安装成功页面
 if(@$_GET['c']=='success'){
@@ -111,7 +112,7 @@ php;
             @touch('./install.lock');
             //组装安装url
             $url = $_SERVER['HTTP_HOST'].trim($_SERVER['SCRIPT_NAME'],'install/index.php');
-            header("Location://$url");
+            header("Location: success.html");
         }
     }catch (\Exception $e) {
         exit($e->getMessage());
