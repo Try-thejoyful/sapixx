@@ -10,12 +10,12 @@
  * is_alipay_pay 支付宝支付  0、1
  */
 return [
-    'types'         => 'program',  //mp、mp_program_app、mp_program、app、program
+    'types'         => 'mp_program',  //mp、mp_program_app、mp_program、app、program
     'version'       => '1.0.5',
-    'name'          => '闪客商城',
-    'describe'      => "模式商城,针对有团队的特定群体,把产品组合抢购,一次抢购多个产品组合套餐,多余的产品可以二次委托平台寄卖。",
+    'name'          => '云收银台',
+    'describe'      => "提供基于微信普通服务商模式的第四方支付接入服务、让个人也有自己的收款平台，方便安全快捷,安全保障全部走微信和支付官方通道。",
     'is_openapp'    => 0,
-    'is_manage'     => 0,
+    'is_manage'     => 1,
     'is_wechat_pay' => 1,
     'is_alipay_pay' => 0,
 ];
