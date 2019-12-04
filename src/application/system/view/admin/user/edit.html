@@ -4,7 +4,7 @@
     <table class="formtable">
     <tr>
         <th>用户名:</th>
-        <td><input datatype="s" nullmsg="请输入用户名" class="input" type="text" name="username" value="{$info->username}" /></td>
+        <td><input ajaxurl="{:url('admin.user/isPass',['id' => $info->id])}" datatype="s" nullmsg="请输入用户名" class="input" type="text" name="username" value="{$info->username}" /></td>
     </tr>
     <tr>
         <th>密码:</th>

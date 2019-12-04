@@ -6,8 +6,8 @@
  * 帐号管理
  */
 namespace app\system\controller\passport;
-use app\common\model\MemberBank;
 use app\common\model\Member as AppMember;
+use app\system\model\MemberBank;
 
 class Member extends Common{
 
@@ -16,10 +16,11 @@ class Member extends Common{
         if($this->user->parent_id){
             $this->error('仅创始人有权限访问');
         }
-        if(!$this->member_miniapp_id){
-            $this->error('未找到所属应用,请先开通应用');
+        if($this->member_miniapp_id){
+            $pathMaps[] = ['name'=>$this->member_miniapp->appname,'url'=>'javascript:;'];
         }
-        $this->assign('pathMaps', [['name'=>$this->member_miniapp->appname,'url'=>'javascript:;'],['name'=>'帐号管理','url'=>'javascript:;']]);
+        $pathMaps[] = ['name'=>'帐号管理','url'=>'javascript:;'];
+        $this->assign('pathMaps',$pathMaps);
     }
 
     /**

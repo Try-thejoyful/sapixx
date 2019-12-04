@@ -3,10 +3,9 @@
  * @copyright   Copyright (c) 2017 https://www.sapixx.com All rights reserved.
  * @license     Licensed (http://www.apache.org/licenses/LICENSE-2.0).
  * @author      pillar<ltmn@qq.com>
- * 判断前台用户是否有权限或登录
+ * 初始化应用,并设置常用常量
  */
 namespace app\common\behavior;
-use think\facade\Config;
 use think\facade\Env;
 
 class AppInit{
@@ -15,7 +14,7 @@ class AppInit{
      * 初始化行为入口
      */
     public function run(){
-        $this->initPathConst();   
+        $this->initPathConst();
     }
 
     /**

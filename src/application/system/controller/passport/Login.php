@@ -45,19 +45,18 @@ class Login extends Common{
                     $condition['member_id'] = $result->id;
                 }
                 $miniapp = MemberMiniapp::where($condition)->order('id desc')->find();
-                if(empty($miniapp)){
-                    return json(['code'=>0,'message'=>'应用已被锁定,员工账号禁止登陆']);
+                if(!empty($miniapp)){
+                    $param = [
+                        'member_id'         => $result->parent_id,
+                        'miniapp_id'        => $miniapp->miniapp_id,
+                        'member_miniapp_id' => $miniapp->id,
+                    ];
+                    Passport::setMiniapp($param);
                 }
-                $param = [
-                    'member_id'         => $result->parent_id,
-                    'miniapp_id'        => $miniapp->miniapp_id,
-                    'member_miniapp_id' => $miniapp->id,
-                ];
-                Passport::setMiniapp($param);
                 Passport::setLogin($result);
                 return json(['code'=>200,'message'=>'登录成功','url' => url('system/passport.Index/index')]);
             }else{
-                return json(['code'=>0,'message'=>'密码或账户错误']);
+                return json(['code'=>0,'message'=>'密码错误或账户已被锁定']);
             }
         }else{
             return view('passport/login/index');

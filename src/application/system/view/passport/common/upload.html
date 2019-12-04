@@ -121,8 +121,8 @@ Do('layer','upload','tab',function(){
 function saveImage(){
     var index = parent.layer.getFrameIndex(window.name); 
     $('.getfile').click(function(){
-        parent.$("#iframe")[0].contentWindow.{$input?$input:'setImg'}($(this).attr('data-src'));
-        {$close?"parent.layer.close(index)":"parent.layer.alert('选择图片成功')"}
+        parent.$("#"+$('body').attr("class"))[0].contentWindow.{$input?$input:'setImg'}($(this).attr('data-src'));
+        {$close?"parent.layer.msg('设置成功')":"parent.layer.close(index)"}
     });
 }
 function setNetImg(){
@@ -132,9 +132,8 @@ function setNetImg(){
     if(!re.test(imgpath)){
         parent.layer.alert('地址必须以http开头,以jpg,png,bmp,gif,mp3结束');
     }else{
-        parent.$("#iframe")[0].contentWindow.{$input?$input:'setImg'}(imgpath);
-        parent.layer.close(index); 
-        {$close?"parent.layer.close(index)":"parent.layer.alert('选择图片成功')"}
+        parent.$("#"+$('body').attr("class"))[0].contentWindow.{$input?$input:'setImg'}(imgpath);
+        {$close?"parent.layer.msg('设置成功')":"parent.layer.close(index)"}
     }
 }
 </script>

@@ -9,7 +9,6 @@ namespace app\common\controller;
 use app\common\model\ConfigWeb;
 use app\common\model\Miniapp;
 use app\common\event\Admin as AdminLogin;
-
 class Admin extends Base {
 
 
@@ -19,7 +18,7 @@ class Admin extends Base {
     protected function initialize(){
         self::isLogin(); //判断是否登录
         $miniapp_id = AdminLogin::getMiniapp();
-        $miniapp   = [];
+        $miniapp    = [];
         if($miniapp_id){
             $miniapp = Miniapp::where(['id' => $miniapp_id])->field('id,title,is_openapp,miniapp_dir')->find();
         }

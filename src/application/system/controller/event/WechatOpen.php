@@ -9,10 +9,17 @@ namespace app\system\controller\event;
 use think\Controller;
 use think\facade\Request;
 use think\facade\Log;
-use filter\Filter;
-use Exception;
-use EasyWeChat\OpenPlatform\Server\Guard;
 use app\common\facade\WechatMp;
+use app\common\facade\WechatProgram;
+use app\common\model\MemberMiniapp;
+use app\common\model\MemberKeyword;
+use EasyWeChat\OpenPlatform\Server\Guard;
+use EasyWeChat\Kernel\Messages\Text;
+use EasyWeChat\Kernel\Messages\Image;
+use EasyWeChat\Kernel\Messages\News;
+use EasyWeChat\Kernel\Messages\NewsItem;
+use EasyWeChat\Kernel\Messages\Media;
+use Exception;
 
 class WechatOpen extends Controller{
 
@@ -38,7 +45,7 @@ class WechatOpen extends Controller{
             }, Guard::EVENT_UNAUTHORIZED);
             return $server->serve();
         }catch (Exception $e) {
-            $this->error('授权失败');
+            $this->error($e->getMessage());
         }
     } 
     
@@ -49,41 +56,78 @@ class WechatOpen extends Controller{
     public function message($appid){
         try {
             if (Request::isPost()) {
-                $appid  = Filter::filter_escape($appid);
-                $app = WechatMp::openConfig()->officialAccount($appid);
-                if ($appid == 'wx570bc396a51b8ff8') {
+                //公众号和小程序开放平台接入验证
+                if ($appid == 'wx570bc396a51b8ff8' || $appid == 'wxd101a85aa106f53e') {
+                    $app = $appid == 'wx570bc396a51b8ff8' ? WechatMp::openConfig()->officialAccount($appid) : WechatMp::openConfig()->miniProgram($appid);
                     $app->server->push(function ($message) {
                         switch ($message['MsgType']) {
-                        case 'event':
-                            return $message['Event'].'from_callback';
-                            break;
-                        case 'text':
-                            if ($message['Content'] == "TESTCOMPONENT_MSG_TYPE_TEXT") {
-                                return 'TESTCOMPONENT_MSG_TYPE_TEXT_callback';
-                            } else {
-                                $authCode = explode(":", $message['Content'])[1];
-                                return $authCode."_from_api";
-                            }
-                            break;
+                            case 'event':
+                                return $message['Event'].'from_callback';
+                                break;
+                            case 'text':
+                                if ($message['Content'] == "TESTCOMPONENT_MSG_TYPE_TEXT") {
+                                    return 'TESTCOMPONENT_MSG_TYPE_TEXT_callback';
+                                } else {
+                                    $authCode = explode(":", $message['Content'])[1];
+                                    return $authCode."_from_api";
+                                }
+                                break;
+                            default;
+                                return '错误信息';
+                                break;
                         }
                     });
                 } else {
-                    $app->server->push(function ($message) {
-                        switch ($message['MsgType']) {
-                        case 'event':
-                            //return '事件';
-                            break;
-                        case 'text':
-                            //return '文本';
-                            break;
+                    $miniapp = MemberMiniapp::whereOr(['miniapp_appid' => $appid,'mp_appid' => $appid])->field('id,miniapp_appid,mp_appid')->find();
+                    if(empty($miniapp)){
+                        return '未找到应用';
                     }
+                    $member_miniapp_id = $miniapp->id;
+                    $is_miniapp        = 0;
+                    if($miniapp->mp_appid == $appid){
+                        $app = WechatMp::isTypes($member_miniapp_id);
+                    }else{
+                        $app = WechatProgram::isTypes($member_miniapp_id);
+                        $is_miniapp = 1;
+                    }
+                    $app->server->push(function($message) use ($member_miniapp_id,$is_miniapp){
+                        if($message['MsgType'] == 'event'){
+                            $keyword = $message['EventKey'] ?: $message['Event'];
+                        }else{
+                            $keyword = $message['Content'];
+                        }
+                        $rel = MemberKeyword::where(['member_miniapp_id' => $member_miniapp_id,'is_miniapp' => $is_miniapp,'keyword' => $keyword])->find();
+                        if(empty($rel)){
+                            return;
+                        }
+                        switch ($rel->type) {
+                            case 'link':
+                                $items = [new NewsItem(['title' => $rel->title,'description' => $rel->content,'url' => $rel->url,'image' => $rel->image])];
+                                $msg = new News($items);
+                                break;
+                            case 'image':
+                                $msg = new Image($rel->media_id);
+                                break;
+                            case 'media':
+                                $msg = new Media($rel->media_id,'mpnews'); //mpnews、 mpvideo、voice、image
+                                break;
+                            default:
+                                $msg = new Text($rel->content);
+                                break;
+                        }
+                        if($is_miniapp){
+                            $rel = WechatProgram::isTypes($member_miniapp_id)->customer_service->message($msg)->to($message['FromUserName'])->send();
+                        }else{
+                            return $msg;
+                        }
                     });
                 }
-                $response = $app->server->serve();
-                $response->send();
+                $app->server->serve()->send();
+            }else{
+                return $this->error('页面不存在');
             }
         }catch (Exception $e) {
-            $this->error('授权失败');
+            $this->error($e->getMessage());
         }
     }
 }   

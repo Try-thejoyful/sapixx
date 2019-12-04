@@ -36,6 +36,7 @@ class Member extends Model{
             return self::where('id',$param['id'])->update($data);
         }else{
             $data['create_time']  = time();
+            $data['parent_id']    = 0;
             return self::insert($data);
         }
     }

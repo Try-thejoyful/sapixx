@@ -56,16 +56,25 @@ $.ajaxSetup({cache : false});
     $.fn.win = function (options){
         var defaults = {
             url: $(this).attr("url"),
+            input: $(this).attr('data') ? $(this).attr('data') : $(this).attr('id'),
             area:['60%','70%'],
-            reload: 0
+            reload: 0,
+            close: 0,
         }
         var options  = $.extend(defaults,options);
         return this.each(function () {
-            parent.layer.open({type: 2,title:'快捷窗口',maxmin:true,area:options.area,content: options.url,cancel:function (index){
-                parent.layer.close(index);
-                if (options.reload == 1) { 
-                    parent.$("#iframe")[0].contentWindow.location.reload()
+            if(options.input != undefined){
+                options.url = options.url+'?input=' + options.input;
+            }
+            parent.layer.open({type: 2, title: '快捷窗口',area:options.area,content: options.url,cancel:function (index) {
+                if (options.reload == 1) {
+                    parent.$("#"+window.name)[0].contentWindow.location.reload()
                 }
+                if (options.close == 1) { 
+                    parent.layer.close(index);
+                }
+            }, success: function (layero, index) {
+                parent.$("#"+layero.find('iframe')[0]['name']).contents().find("body").addClass(window.name)
             }});
         });
     };
@@ -80,8 +89,9 @@ $.ajaxSetup({cache : false});
             if(options.input != undefined){
                 options.url = options.url+'?input=' + options.input;
             }
-            parent.layer.open({
-                type: 2,title:'快捷窗口',maxmin:true,area:options.area,content:options.url
+            parent.layer.open({type: 2,title:'快捷窗口',maxmin:true,area:options.area,content:options.url,success: function (layero, index) {
+                    parent.$("#"+layero.find('iframe')[0]['name']).contents().find("body").addClass(window.name)
+                }
             });
         });
     };
@@ -113,7 +123,7 @@ $.ajaxSetup({cache : false});
             if (options.types == 0){
                 $(form).Validform({
                     btnSubmit: ".submit",showAllError:false,tiptype:function(msg,o){if(o.type ==3){layer.tips(msg,'.submit')}},ajaxPost: true,postonce:true,ignoreHidden:true,
-                    beforeSubmit:function(curform){
+                    beforeSubmit:function(){
                         parent.layer.load(0,{shade:[0.2,'#000'],time:1500}); 
                     },
                     callback: function(data) {
@@ -140,14 +150,14 @@ $.ajaxSetup({cache : false});
                     }
                 })
             }else{
-                $(form).Validform({btnSubmit: ".submit",showAllError:false,postonce:true,tiptype:function(msg,o){if(o.type ==3){layer.tips(msg,'.submit')}},ignoreHidden:true,beforeSubmit:function(curform){
+                $(form).Validform({btnSubmit: ".submit",showAllError:false,postonce:true,tiptype:function(msg,o){if(o.type ==3){layer.tips(msg,'.submit')}},ignoreHidden:true,beforeSubmit:function(){
                     parent.layer.load(0,{shade:[0.2,'#000'],time:1500}); 
                 }})
             }
         });
     };
     //颜色
-    $.fn.color = function (options){
+    $.fn.color = function (){
         return this.each(function (){
             $(this).soColorPacker();
         });

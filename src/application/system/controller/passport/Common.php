@@ -15,7 +15,7 @@ class Common extends Manage{
      * 图片文件上传与管理
      */
     public function upload(){
-        $userpath = strtolower(create_code($this->user['id']));
+        $userpath = strtolower(create_code($this->user->id));
         if(request()->isPost()){
             return json(Upload::index($userpath));
         }else{

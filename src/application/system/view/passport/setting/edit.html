@@ -16,7 +16,7 @@
         <a href="{:url('passport.setting/edit')}"><li class="current">应用配置</li></a>
         {if $member_miniapp.miniapp.is_wechat_pay}<a href="{:url('passport.setting/wepay')}"><li>微信支付</li></a>{/if}
         {if $member_miniapp.miniapp.is_alipay_pay}<a href="{:url('passport.setting/alipay')}"><li>支付宝</li></a>{/if}
-        <a href="{:url('passport.setting/tplmsg')}"><li>模板消息</li></a>
+        {if !empty($member_miniapp->mp_appid) || !empty($member_miniapp->miniapp_appid)}<a href="{:url('passport.setting/tplmsg')}"><li>模板消息</li></a>{/if}
     </ul>
 </div>
 <form id="form" action="{:url('system/passport.setting/edit')}">

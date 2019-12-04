@@ -16,7 +16,9 @@
         {else}<a href="{:url('system/passport.appshop/index')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-store_icon"></use></svg><p>商店</p></li></a> 
         {/if}
         {if !$user->parent_id}
-        <a href="{:url('system/passport.member/staff')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-license"></use></svg><p>账号</p></li></a>
+        {if !empty($apps)}
+            <a href="{:url('system/passport.member/staff')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-license"></use></svg><p>账号</p></li></a>
+        {/if} 
         <a href="{:url('system/passport.bank/bill')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-chuzhijine"></use></svg><p>财务</p></li></a>
         {/if} 
         <a href="{:url('system/passport.message/index')}" target="iframe"><li id="message"><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-wodefankui"></use></svg><p>消息</p></li></a>
@@ -31,8 +33,10 @@
 {if !empty($member_miniapp_id)}<div id="nav"></div>{/if}
 <div id="main" style="left:{$member_miniapp_id?260:60}px"><iframe id="iframe" name="iframe" src="{$welcome}" frameborder="0"></iframe></div>
 <div id="layer">
-    {if !$user->parent_id}<div class="item divider"><a href="{:url('system/passport.bank/index')}" target="iframe"><i class="iconfont icon-chuzhijine"></i> 财务管理</a></div>
-    <div class="item"><a href="{:url('system/passport.member/index')}" target="iframe"><i class="iconfont icon-credentials_icon"></i> 个人资料</a></div>
+    {if !$user->parent_id}
+    <div class="item"><a href="{:url('system/passport.bank/index')}" target="iframe"><i class="iconfont icon-chuzhijine"></i> 财务管理</a></div>
+    <div class="item divider"><a href="{:url('system/passport.service/index')}" target="iframe"><i class="iconfont icon-service_icon"></i> 客户服务</a></div>
+    <div class="item"><a href="{:url('system/passport.member/index')}" target="iframe"><i class="iconfont icon-my_icon"></i> 个人资料</a></div>
     {/if}
     <div class="item divider password fn-cp" url="{:url('system/passport.index/password')}"><i class="iconfont icon-xiugaidenglumima"></i> 修改密码</div>
     <div class="item"><a href="{:url('system/passport.login/logout')}" target="main"><i class="iconfont icon-shutdown_icon"></i> 退出管理</a></div>

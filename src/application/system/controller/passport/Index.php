@@ -79,14 +79,12 @@ class Index extends Common{
                         $app_menu['name'] = '应用管理';
                         $app_menu['icon'] = 'yingyongyuanma';
                         $app_menu['nav'][] = ['name' => '关于应用','url' => url('system/passport.setting/index'),'icon' => 'information'];
-                        $app_menu['nav'][] = ['name' => '应用配置','url' => url('system/passport.setting/edit'),'icon' => 'tools-hardware'];
-                        if ($miniapp->is_openapp == 0){
-                            if ($miniapp->types == 'program' || $miniapp->types == 'mp_program' || $miniapp->types == 'mp_program_app'){
-                                $app_menu['nav'][] = ['name' => '小程序','url' => url('system/passport.miniapp/index'),'icon' => 'houtaishezhi'];
-                            }
-                        }
+                        $app_menu['nav'][] = ['name' => '应答服务','url' => url('system/passport.keyword/index'),'icon' => 'zhuanzhang'];
                         if ($miniapp->types == 'mp' || $miniapp->types == 'mp_program' || $miniapp->types == 'mp_program_app'){
                             $app_menu['nav'][] = ['name' => '公众号','url' => url('system/passport.official/index'),'icon' => 'news_icon'];
+                        }      
+                        if ($miniapp->types == 'program' || $miniapp->types == 'mp_program' || $miniapp->types == 'mp_program_app'){
+                            $app_menu['nav'][] = ['name' => '小程序','url' => url('system/passport.miniapp/index'),'icon' => 'houtaishezhi'];
                         }
                     }
                 }

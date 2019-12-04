@@ -10,23 +10,7 @@
 // +----------------------------------------------------------------------
 // 行为目录路径
 define('BEHAVIOR_PATH', 'app\\common\\behavior\\');
-// 应用行为扩展定义文件
-$data = [
-    // 应用初始化
-    'app_init'     => [BEHAVIOR_PATH .'AppInit'],
-    // 应用开始
-    'app_begin'    => [BEHAVIOR_PATH .'AppBegin'],
-    // 模块初始化
-    'module_init'  => [],
-    // 操作开始执行
-    'action_begin' => [],
-    // 视图内容过滤
-    'view_filter'  => [],
-    // 日志写入
-    'log_write'    => [],
-    // 应用结束
-    'app_end'      => [BEHAVIOR_PATH .'AppEnd'],
+return [
+    //应用初始化
+    'app_init'  => [BEHAVIOR_PATH.'AppInit'],
 ];
-//自定义行为
-$data['app_auth'] = [BEHAVIOR_PATH . 'AppAuth'];  //检查后台管理员权限
-return $data;

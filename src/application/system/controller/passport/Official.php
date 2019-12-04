@@ -179,19 +179,5 @@ class Official extends Common{
                 return json(['code'=>0,'msg'=>'【'.$this->member_miniapp->appname.'】同步失败,'.$rel['errcode']]); 
             }
         }
-    }  
-
-    /**
-     * 关键词管理
-     */
-    public function keyword(){
-        return view();
-    }
-
-    /**
-     * 图文群发管理
-     */
-    public function article(){
-        return view();
     }
 }

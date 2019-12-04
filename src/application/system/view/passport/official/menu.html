@@ -1,17 +1,19 @@
 {layout name="passport:layout" /}
-<div class="tipbox tipbox-message mb10">
-    <span class="fn-f14 fn-fb red">友情提示：</span>
+<div class="titlebar">
+    <svg class="icon fn-f18" aria-hidden="true"><use xlink:href="#icon-wechat"></use></svg> 公众号菜单
+</div>
+<div class="tipbox tipbox-error mb10">
+    <span class="fn-f14 fn-fb red">友情提示：</span><br />
     {if $member_miniapp.miniapp.is_openapp == 0}
-        如果授权过期,请用小程序管理员微信重新扫码授权。<a href="{:url('system/passport.setting/pushAuth',['id' => $member_miniapp_id,'types'=>'mp'])}" type="button" class="button button-mini button-green" /> <i class="iconfont icon-erweima1"></i>重新授权</a><br />
+        1、如果授权过期,请用公众号管理员微信重新扫码授权。<a href="{:url('system/passport.setting/pushAuth',['id' => $member_miniapp_id,'types'=>'mp'])}" type="button" class="button button-mini button-green" /> <i class="iconfont icon-erweima1"></i>重新授权</a><br />
     {else}
-        你要使用公众号管理功能，必须在<a href="{:url('system/passport.setting/edit')}" class="blue">应用配置</a>中正确配置您的公众号信息。
+        1、你要使用公众号管理功能，必须在<a href="{:url('system/passport.setting/edit')}" class="blue">应用配置</a>中正确配置您的公众号信息。
     {/if}
 </div>
 <div class="tabs">
     <ul class="tab_menu">
-        <a href="{:url('passport.official/index')}"><li class="current">导航菜单</li></a>
-        <a href="{:url('passport.official/article')}"><li>图文群发</li></a>
-        <a href="{:url('passport.official/keyword')}"><li>关键词</li></a>
+        <a href="{:url('passport.official/index')}"><li class="current">公众号菜单</li></a>
+        <a href="{:url('passport.keyword/official')}"><li>应答服务</li></a>
     </ul>
 </div>
 <div class="wechat_box">
@@ -28,7 +30,7 @@
         </div>
     </div>
     <div class="wechat_lists">
-        <div id="actionbar">
+        <div id="actionbar" class="button-group">
             {if $action_btn}
                 <a href="javascript:;" url="{:url('passport.official/menuAdd',['parent_id' => $parent_id])}" class="button button-green win"><i class="iconfont icon-add_icon"></i>增加自定义菜单</a>
             {/if}
@@ -55,7 +57,7 @@
                         <td class="fn-tac"><input type="checkbox" onclick="CheckAll(this)"></td>
                         <td>
                             <a class="button win" href="javascript:;" url="{:url('passport.official/menuEdit',['id' => $vo.id])}"><i class="iconfont icon-edit"></i>编辑</a>
-                            <a class="button isDel" url="{:url('passport.official/menuDel',['id' => $vo.id])}" href="javascript:;"><i class="iconfont icon-lajixiang"></i>删除</a>                             
+                            <a class="button isDel" url="{:url('passport.official/menuDel',['id' => $vo.id])}" href="javascript:;"><i class="iconfont icon-lajixiang"></i>删除</a>
                         </td>
                         <td class="fn-tac"><input name="sort" class="fn-tac w40 input input-mini" type="text" value="{$vo['sort']}" id="{$vo.id}" /></td>
                         <td>{$vo.name}</td>

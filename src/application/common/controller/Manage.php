@@ -53,11 +53,9 @@ class Manage extends Base {
         $module     = $this->request->module();
         $controller = $this->request->controller();
         $action     = $this->request->action();
-        //code($controller);
-        //code($controller);
         //如果当前访问是无需登录验证则直接返回   
         if(isset($noLogin[$module])){
-            if(isset($noLogin[$module][$controller]) && in_array($action, $noLogin[$module][$controller])){
+            if(isset($noLogin[$module][$controller]) && in_array($action,$noLogin[$module][$controller])){
                 return true;
             }
         }

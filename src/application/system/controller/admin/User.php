@@ -87,6 +87,7 @@ class User extends Admin{
             if(empty($view['info'])){
                 return $this->error("404 NOT FOUND");
             }
+
             return view()->assign($view);
         }
     }
@@ -136,4 +137,20 @@ class User extends Admin{
             return view()->assign($view);
         }
     } 
+
+    /**
+     * 用户重复
+     * @param integer $id
+     * @return void
+     */
+    public function isPass(){
+        $condition[] = ['username','=',$this->request->param('param/s')];
+        $condition[] = ['id','<>',$this->request->param('id/d',0)];
+        $result = ConfigUser::where($condition)->count();
+        if($result){
+            return json(['status'=>'n','info'=>'用户名重复']);
+        }else{
+            return json(['status'=>'y','info'=>'可以使用']);
+        }
+    }
 }
