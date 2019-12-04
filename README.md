@@ -45,7 +45,7 @@ layer、form、layout、ztree、Tab、tab、JS模板引擎、SuperSlide、upload
 Nginx/Apache/IIS
 PHP7.1+
 MySQL5.6+
-建议使用环境：Linux + Nginx1.14 + PHP7 + MySQL5.6
+建议使用环境：Linux + Nginx1.14 + PHP7.2 + MySQL5.6
 
 #### 安全&缺陷
 
