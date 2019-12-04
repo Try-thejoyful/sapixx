@@ -37,7 +37,12 @@ class Setting extends Admin{
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $result = ConfigWeb::where(['id' => 1])->update($data);
+            $config = ConfigWeb::where(['id' => 1])->find();
+            if($config){
+                $result = ConfigWeb::where(['id' => 1])->update($data);
+            }else{
+                $result = ConfigWeb::create($data);
+            }
             if($result){
                 return json(['code'=>200,'data' => ['url' => url('system/admin.setting/webConfig')],'msg'=>'操作成功']);
             }else{
