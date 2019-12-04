@@ -29,9 +29,23 @@
             <table class="table table-border">
                 <thead><tr><th class="w100"></th><th>环境检测</th></tr></thead>
                 <tbody>
+                <tr>
+                    <td class="w100">运行目录</td>
+                    <td class="<?php if($_SERVER['PHP_SELF'] != '/install/index.php')echo 'yes'; ?>">
+                    <?php if ($_SERVER['PHP_SELF'] == '/install/index.php'): ?>
+                <img src="./images/right.png" class="yes"><?php else: ?>
+                <img src="./images/fail.png"><?php endif ?>
+                <span class="gray fn-f12">域名(<?php echo $_SERVER['HTTP_HOST']?>)必须绑定网站运行根目录到 /public 路径</span>
+                </td>
+                </tr>
                     <tr>
                         <td class="w100">PHP版本</td>
-                        <td class="<?php if($php_version['0']>7 || ($php_version['0']=7  && $php_version['1']>=2))echo 'yes'; ?>"><?php echo PHP_VERSION ?> ( 建议PHP7.2以上 )</td>
+                        <td class="<?php if(version_compare(PHP_VERSION,'7.2.0', '>='))echo 'yes'; ?>">
+                        <?php if (version_compare(PHP_VERSION,'7.2.0', '>=')): ?>
+<img src="./images/right.png" class="yes"><?php else: ?>
+<img src="./images/fail.png"><?php endif ?>
+                        <?php echo PHP_VERSION; ?> <span class="gray fn-f12">必须7.2以上</span>
+                    </td>
                     </tr>
                     <tr>
                         <td>pdo</td>
@@ -106,7 +120,7 @@ Do('base','layer','form',function(){
 </script>
 <script type="text/javascript">
     function testClick(){
-        if($('.yes').length != 10){
+        if($('.yes').length != 12){
             layer.alert('您的配置或权限不符合要求');
         }else{
             location.href='index.php?c=create';
