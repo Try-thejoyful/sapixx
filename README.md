@@ -43,7 +43,7 @@ layer、form、layout、ztree、Tab、tab、JS模板引擎、SuperSlide、upload
 ## 环境要求
 
 Nginx/Apache/IIS
-PHP7.1+
+PHP7.2+
 MySQL5.6+
 建议使用环境：Linux + Nginx1.14 + PHP7.2 + MySQL5.6
 
