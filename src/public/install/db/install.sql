@@ -376,4 +376,23 @@ CREATE TABLE `ai_user_level` (
   KEY `parent_id` (`parent_id`),
   KEY `user_id` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户关系表';
+
+-- ----------------------------
+-- Table structure for ai_member_keyword
+-- ----------------------------
+CREATE TABLE `ai_member_keyword` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `member_miniapp_id` int(11) DEFAULT NULL,
+  `is_miniapp` tinyint(1) DEFAULT '0',
+  `type` varchar(50) DEFAULT '',
+  `keyword` varchar(100) DEFAULT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `url` varchar(255) DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `content` text,
+  `media_id` varchar(255) DEFAULT NULL,
+  `media` text,
+  `update_time` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='微信公众号关键字服务';
 SET FOREIGN_KEY_CHECKS=1;
