@@ -2,40 +2,10 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '8d054510b84b025719bcff7e6d0c6c23bf5b3ebb'
-    oldFile: !uuid 'ab86d9c2255a0f100ceb9f60d9fdccc6ab99c77b'
-  /src/application:
-    newFile: !uuid '5bdb8919fa9181bc22d0fc6c66b42e6cb20dd1d3'
-    oldFile: !uuid '18da4fa4ee5ba38af5828adc3baccba1053e70a8'
-  /src/application/system:
-    newFile: !uuid '45225b41a5f5760848e8ab5d24728fe8a3d0b632'
-    oldFile: !uuid 'd9d62d90830c92e556436f121645b2606271cd1c'
-  /src/application/system/controller:
-    newFile: !uuid '5544c1d136565d945a216b515e3b328b5eca2db4'
-    oldFile: !uuid '29797b1f0b25c42b94d4421566230ad08645abd2'
-  /src/application/system/controller/passport:
-    newFile: !uuid '7d6f6985fec9989cc2aaf6489ab8b0536d21e55f'
-    oldFile: !uuid '16030568d3522666000c0cda09c5200298a3670e'
-  /src/application/system/controller/passport/Keyword.php:
-    newFile: !uuid '418f3dc0cb43249a55900583aefd0a0813432130'
-    oldFile: !uuid '86a629c53584d14f04e5d58c001d8cfea40a6620'
-  /src/application/system/view:
-    newFile: !uuid 'aa7f9b89ca56f753be19dbd9d9df462c048563f4'
-    oldFile: !uuid '86f2b5015c06d780e5f3cb951cf8efa2050d11c9'
-  /src/application/system/view/passport:
-    newFile: !uuid '24753852718add4d87a95bd956c55bdd1f8db749'
-    oldFile: !uuid '21e8705392c90df711c814ceeea2ef42e5244d47'
-  /src/application/system/view/passport/keyword:
-    newFile: !uuid 'e8949c539f4abbd0137a1dc7f9e84d3235869ed0'
-    oldFile: !uuid '362c74c03236c668015909f6c76600b620460c8e'
-  /src/application/system/view/passport/keyword/select_miniapp.html:
-    newFile: !uuid '78ebbb50fbef386554972b251017a813600a4648'
-    oldFile: !uuid '16a706a94739577b2e51b42c07b36448a12f2100'
-  /src/application/system/view/passport/keyword/select_official.html:
-    newFile: !uuid '7bb889abb29c12ffa9a833ff93cd3dc779072286'
-    oldFile: !uuid 'fde5e93f9c9af6fea2c5e4b75f197cde279d97f9'
-gitCommitId: !uuid '5948068afd0720befa36d23ffc61208fbafe9f98'
+  /README.md:
+    newFile: !uuid 'defc60b806410f1679fd46c5a9d0c829c1971b55'
+    oldFile: !uuid '7bb60de4d7035c195f2fe0aa95513ceaad5b1011'
+gitCommitId: !uuid '3b6e7ab892af4c49e67627280b1e6b7368fb15d7'
 renames: {
   }
-revisionId: 32
+revisionId: 33
