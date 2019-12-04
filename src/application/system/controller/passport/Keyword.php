@@ -49,7 +49,7 @@ class Keyword extends Common{
      */
     public function selectOfficial(){
         $view['input'] = $this->request->param('input');
-        $view['list'] = MemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 1])->order('id desc')->paginate(20);
+        $view['list'] = MemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 0])->order('id desc')->paginate(20);
         return view()->assign($view);;
     }
 
