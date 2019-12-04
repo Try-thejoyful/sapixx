@@ -2,40 +2,25 @@
 branches: {
   }
 fileChange:
-  /app:
-    newFile: !uuid '77d048a85cb99c03f04fbaa6738b70eb8dc8ad96'
-    oldFile: !uuid '8c8ca2fc9d494f00c57c57dad4f4498996a3b49e'
-  /app/goodpay:
-    newFile: !uuid '5382f92332c864955d4388549d6972f308aca0b3'
-    oldFile: !uuid '8976556f992abbff4a4610067051cfffd983fc5b'
-  /app/goodpay/application:
-    newFile: !uuid '7403fd25c38cd6d1d2af41113f90f8f17efd86ed'
-    oldFile: !uuid '6c8c564a1e44b67e6c02cbdbad7636ceb2cc24af'
-  /app/goodpay/application/goodpay:
-    newFile: !uuid 'ed2bae30116facd0c68266cffdd57d4ae5a40e64'
-    oldFile: !uuid 'f15123026090fdfccb70f416c57c8c98680be065'
-  /app/goodpay/application/goodpay/config:
-    newFile: !uuid '60191acb018ed3b4aafe861bbab18ee2f66b1aa2'
-    oldFile: !uuid 'abfec1c865a110f559f91445d1f6d71a34311c17'
-  /app/goodpay/application/goodpay/config/version.php:
-    newFile: !uuid '65199aed84f665982d3c247a1de683791366fc10'
-    oldFile: !uuid '38a30f5347f4369ecc11ed1e5a629f558097c1cb'
   /src:
-    newFile: !uuid '547e810e0f7ea0bc7ad58b8fccd913815d592a14'
-    oldFile: !uuid 'bdb16b6e04a13fa0e38ed825e7744135f253b306'
+    newFile: !uuid '900c0863a52d3c969c8bdb117664c5056b348a10'
+    oldFile: !uuid '547e810e0f7ea0bc7ad58b8fccd913815d592a14'
   /src/application:
-    newFile: !uuid '9790c8abaa4f59553d223f3d567a009c48fc079e'
-    oldFile: !uuid '86ef27cb6d8e50c5d7494f734b32dcb33b9519a7'
-  /src/application/goodpay:
-    newFile: !uuid 'ed2bae30116facd0c68266cffdd57d4ae5a40e64'
-    oldFile: !uuid 'f15123026090fdfccb70f416c57c8c98680be065'
-  /src/application/goodpay/config:
-    newFile: !uuid '60191acb018ed3b4aafe861bbab18ee2f66b1aa2'
-    oldFile: !uuid 'abfec1c865a110f559f91445d1f6d71a34311c17'
-  /src/application/goodpay/config/version.php:
-    newFile: !uuid '65199aed84f665982d3c247a1de683791366fc10'
-    oldFile: !uuid '38a30f5347f4369ecc11ed1e5a629f558097c1cb'
-gitCommitId: !uuid '4ca2281d7d5b07c2c459795e2769f4d449b80fd6'
+    newFile: !uuid 'e5414208416d8a2c15b739ea8694fa12cc599c23'
+    oldFile: !uuid '9790c8abaa4f59553d223f3d567a009c48fc079e'
+  /src/application/system:
+    newFile: !uuid '417611292674c719f26edfa2f8e9ebb33cff3028'
+    oldFile: !uuid '8e0974e409a4c333f3d57d7d7bce02e339154f77'
+  /src/application/system/controller:
+    newFile: !uuid 'ba61201cb13e61dc6cb3f42abf9dbcf43e2fcf01'
+    oldFile: !uuid 'a6914eb9f87fe154df3a21b33f99806d69354c32'
+  /src/application/system/controller/admin:
+    newFile: !uuid '55b007c9087c9bb07e1a1bd8f931c04c287844c4'
+    oldFile: !uuid '5afea6a8c46f8c7b4feb1b13dabcf2a6044604ab'
+  /src/application/system/controller/admin/Setting.php:
+    newFile: !uuid 'eb955f451815887f9e90d563692a67457eb42046'
+    oldFile: !uuid 'a0a4f935c2c6974f5965fccb7d2dbeec894281f1'
+gitCommitId: !uuid 'cb5a07e1a91a0984255859f924d4a938a6cf648e'
 renames: {
   }
-revisionId: 28
+revisionId: 29
