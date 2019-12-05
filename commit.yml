@@ -3,18 +3,60 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'd715ccfd0a387a3516b983fbb798288344579c2a'
-    oldFile: !uuid '72308579870f5fb1c965e39c5b09c6c65700185c'
-  /src/system:
-    newFile: null
-    oldFile: !uuid '1e4d176b0bf0db8918ab1e548a31dc13c4fb146d'
-  /src/system/config:
-    newFile: null
-    oldFile: !uuid 'fdeaf12d0b9494be89f18a3c230f16059820f2e2'
-  /src/system/config/version.php:
-    newFile: null
-    oldFile: !uuid '15fd5e3f6ee92b4f264dbac85083436e713c4d7e'
-gitCommitId: !uuid 'afcbdd433aac2da8f7417fdc5dbb95d1caf866dc'
+    newFile: !uuid '48ef3738aea552ff2a7f77d8ca822e66dbc7a568'
+    oldFile: !uuid 'd715ccfd0a387a3516b983fbb798288344579c2a'
+  /src/application:
+    newFile: !uuid '82d1948d9e624a0f1cc1eef41daabe80597564ba'
+    oldFile: !uuid '5bdb8919fa9181bc22d0fc6c66b42e6cb20dd1d3'
+  /src/application/system:
+    newFile: !uuid 'f0213fd2cc46a7492846b93ca51e661d352db599'
+    oldFile: !uuid '45225b41a5f5760848e8ab5d24728fe8a3d0b632'
+  /src/application/system/config:
+    newFile: !uuid '40ba4d28bbcaf4e8491844288b9ec1d0620bff0f'
+    oldFile: !uuid '068ceae63afb99f6f57a86c1ce67a1f8f40d91f8'
+  /src/application/system/config/version.php:
+    newFile: !uuid '15fd5e3f6ee92b4f264dbac85083436e713c4d7e'
+    oldFile: !uuid '68d3d731e45eb6a0bae0073e09020bd3a3fa98ac'
+  /src/application/system/view:
+    newFile: !uuid '5706331b171ab7de998a8a05d2591daf3571a2a9'
+    oldFile: !uuid 'aa7f9b89ca56f753be19dbd9d9df462c048563f4'
+  /src/application/system/view/passport:
+    newFile: !uuid 'cdc645c724c4ee1009e75b78c61a9a3c321ecd48'
+    oldFile: !uuid '24753852718add4d87a95bd956c55bdd1f8db749'
+  /src/application/system/view/passport/keyword:
+    newFile: !uuid '2e4218be3f815324f089482a01e931ff9c5d8e33'
+    oldFile: !uuid 'e8949c539f4abbd0137a1dc7f9e84d3235869ed0'
+  /src/application/system/view/passport/keyword/miniapp.html:
+    newFile: !uuid '89d70e42e17cc18af12f61e4c773830fcc92d843'
+    oldFile: !uuid '712aaee26ee79460c0ea985dcf8f911959981a9e'
+  /src/application/system/view/passport/keyword/miniapp_text.html:
+    newFile: !uuid '42fd3d78f73762ff8639f28eb5bb7721449b3b7d'
+    oldFile: !uuid 'c261f9e2971a03614838a62a20cc513809b2b8e5'
+  /src/application/system/view/passport/user:
+    newFile: !uuid 'c8e1d53b897f705e1feb8bd739fb41f6aaa003b7'
+    oldFile: !uuid '0da0b115b19092d2e12172a5c85439e1d25036cd'
+  /src/application/system/view/passport/user/select_user.html:
+    newFile: !uuid '662f60f4e5e7461529d524222b8c526a25d42da5'
+    oldFile: !uuid '7467cb171266009207f4a82d2850e74cc837dd9e'
+  /src/public:
+    newFile: !uuid '76a9d6fa696f90438e24f41e974caab4e8d21860'
+    oldFile: !uuid '3d0ff4c3dfeee7c4ba510e36c848a78fb534df6c'
+  /src/public/common:
+    newFile: !uuid '4ec50eb98439b420b57eb92ad2edb3333f75f121'
+    oldFile: !uuid 'a6382528924f81326d87f6bbaf992dcac080e06a'
+  /src/public/common/admin:
+    newFile: !uuid '1c64e4549c7308d53d37c74f7cf5d9bdf3fc5688'
+    oldFile: !uuid 'b2fb09fede75d79e5922da9fb73ac799fd131334'
+  /src/public/common/admin/common.js:
+    newFile: !uuid '7d5624f72c9729d4789ba750f217123aed1bc5ee'
+    oldFile: !uuid '56a82eff3e00babe31fa5f177e287770c7079269'
+  /src/public/common/js:
+    newFile: !uuid '2a5b9009c7a918cb2d7789745aa560a3dfc5f707'
+    oldFile: !uuid '6b89e54aed516ec273d6b8eecd7ec8508b85f012'
+  /src/public/common/js/function.js:
+    newFile: !uuid '854adb731cd3efde0c85f2d0243f6af5eacff312'
+    oldFile: !uuid 'f9579e2b3ec7b48fbe7feeaf20c3bb78abe632fa'
+gitCommitId: !uuid 'baa2218edb883de8b708bf3c039c5b7ff1a13bfe'
 renames: {
   }
-revisionId: 36
+revisionId: 37
