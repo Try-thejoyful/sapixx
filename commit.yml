@@ -3,18 +3,18 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '72308579870f5fb1c965e39c5b09c6c65700185c'
-    oldFile: !uuid '8d054510b84b025719bcff7e6d0c6c23bf5b3ebb'
-  /src/public:
-    newFile: !uuid '3d0ff4c3dfeee7c4ba510e36c848a78fb534df6c'
-    oldFile: !uuid '91e16059e615f96ad6a1a3722bc8147b9af16655'
-  /src/public/install:
-    newFile: !uuid '98ad2114ca3b5b0f9dcd76d7f6fa109d96400452'
-    oldFile: !uuid '0a4f49817fa9ec96e5bb58c956bf19c3906a7e07'
-  /src/public/install/test.php:
-    newFile: !uuid '2460937189b58832ad49fb236712a2ed8835d5c5'
-    oldFile: !uuid '4642aa7c2800cbb19ddca7f06531c9a759ee38da'
-gitCommitId: !uuid 'b451fa302877d51d9ed21969ecd6c4101ab29f2c'
+    newFile: !uuid 'd715ccfd0a387a3516b983fbb798288344579c2a'
+    oldFile: !uuid '72308579870f5fb1c965e39c5b09c6c65700185c'
+  /src/system:
+    newFile: null
+    oldFile: !uuid '1e4d176b0bf0db8918ab1e548a31dc13c4fb146d'
+  /src/system/config:
+    newFile: null
+    oldFile: !uuid 'fdeaf12d0b9494be89f18a3c230f16059820f2e2'
+  /src/system/config/version.php:
+    newFile: null
+    oldFile: !uuid '15fd5e3f6ee92b4f264dbac85083436e713c4d7e'
+gitCommitId: !uuid 'afcbdd433aac2da8f7417fdc5dbb95d1caf866dc'
 renames: {
   }
-revisionId: 35
+revisionId: 36
