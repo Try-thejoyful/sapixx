@@ -29,7 +29,7 @@ function win_reload(url,area){
         parent.layer.close(index);
         window.location.reload()
     },success: function (layero,index) {
-        parent.$("#"+layero.find('iframe')[0]['name']).contents().find("body").addClass(window.name)
+        parent.layer.getChildFrame('body',index).addClass(window.name);
     }});
 }
 //快捷工具栏弹窗
@@ -37,7 +37,7 @@ function openwin(url){
     parent.layer.open({type: 2,maxmin:true,area:['60%','70%'],content: url,cancel:function (index,layero) {
         parent.layer.close(index);
     }, success: function (layero, index) {
-        parent.$("#"+layero.find('iframe')[0]['name']).contents().find("body").addClass(window.name)
+        parent.layer.getChildFrame('body',index).addClass(window.name);
     }});
 }
 /*
@@ -65,7 +65,6 @@ function tools_submit(obj){
     $("input:checkbox[name='ids[]']:checked").each(function() {
        ids += $(this).val() + ",";
     });
-    var index = parent.layer.getFrameIndex(window.name); 
     parent.layer.confirm(obj.msg,{icon:3},function(index){
         $.post(obj.action,{ids:ids},function(data) {
             if (data.code == "302") {

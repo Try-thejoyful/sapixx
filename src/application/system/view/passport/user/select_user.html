@@ -36,11 +36,10 @@
 {$list|raw}
 <script type="text/javascript">
     Do('base','layer',function(){
-        var index = parent.layer.getFrameIndex(window.name);
         $('.selectID').click(function(){
             var member_id = $(this).attr('data-id');
-            parent.$("#iframe").contents().find("#{$input}").val(member_id);  
-            parent.layer.close(index); 
+            parent.$("#"+$('body').attr("class")).contents().find("#{$input}").val($(this).attr('data-id'));
+            parent.layer.close(parent.layer.getFrameIndex(window.name)); 
         });
     })
 </script>

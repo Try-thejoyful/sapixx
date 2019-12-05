@@ -40,10 +40,8 @@
             <td>{$rs.update_time|date='Y-m-d H:i'}</td>
             <td class="button-group">
                 <a href="javascript:;" url="{switch $rs.type}
-                    {case image }{:url('passport.keyword/image',['id' => $rs.id])}{/case}
-                    {case link }{:url('passport.keyword/link',['id' => $rs.id])}{/case}
-                    {case media }{:url('passport.keyword/media',['id' => $rs.id])}{/case}
-                    {default /}{:url('passport.keyword/text',['id' => $rs.id])}{/switch}" class="button button-blue win"><i class="iconfont icon-edit"></i>编辑</a>
+                    {case image }{:url('passport.keyword/miniappImage',['id' => $rs.id])}{/case}
+                    {default /}{:url('passport.keyword/miniappText',['id' => $rs.id])}{/switch}" class="button button-blue win"><i class="iconfont icon-edit"></i>编辑</a>
                 <a class="button isDel" url=""><i class="iconfont icon-lajixiang"></i>删除</a>
             </td>
         </tr>

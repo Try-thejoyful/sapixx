@@ -73,8 +73,8 @@ $.ajaxSetup({cache : false});
                 if (options.close == 1) { 
                     parent.layer.close(index);
                 }
-            }, success: function (layero, index) {
-                parent.$("#"+layero.find('iframe')[0]['name']).contents().find("body").addClass(window.name)
+            }, success: function (layero,index) {
+                parent.layer.getChildFrame('body', index).addClass(window.name);
             }});
         });
     };
@@ -89,10 +89,9 @@ $.ajaxSetup({cache : false});
             if(options.input != undefined){
                 options.url = options.url+'?input=' + options.input;
             }
-            parent.layer.open({type: 2,title:'快捷窗口',maxmin:true,area:options.area,content:options.url,success: function (layero, index) {
-                    parent.$("#"+layero.find('iframe')[0]['name']).contents().find("body").addClass(window.name)
-                }
-            });
+            parent.layer.open({type: 2,title:'快捷窗口',maxmin:true,area:options.area,content:options.url,success:function (layero,index) {
+                parent.layer.getChildFrame('body',index).addClass(window.name);
+            }});
         });
     };
     //表单
@@ -116,26 +115,24 @@ $.ajaxSetup({cache : false});
     };
     //表单验证
     $.fn.validatorForm = function (options){
-        var defaults = {types:0}
+        var defaults = {types: 0}
         var options  = $.extend(defaults,options);
-        return this.each(function (){
-            var form = this;
-            if (options.types == 0){
-                $(form).Validform({
-                    btnSubmit: ".submit",showAllError:false,tiptype:function(msg,o){if(o.type ==3){layer.tips(msg,'.submit')}},ajaxPost: true,postonce:true,ignoreHidden:true,
-                    beforeSubmit:function(){
+        return this.each(function () {
+            if (options.types == 0) {
+                var win = parent.layer.getFrameIndex(window.name); 
+                $(this).Validform({
+                    btnSubmit: ".submit",showAllError:false,tiptype:function(msg,o){if(o.type ==3){layer.tips(msg,'.submit')}},ajaxPost: true,postonce:true,ignoreHidden:true,beforeSubmit:function(){
                         parent.layer.load(0,{shade:[0.2,'#000'],time:1500}); 
-                    },
-                    callback: function(data) {
-                        var index = parent.layer.getFrameIndex(window.name); 
+                    },callback: function (data) {
                         if (data.code == "200") {
-                            parent.layer.alert(data.msg,{icon:1,closeBtn:0},function(index){
+                            parent.layer.alert(data.msg, { icon: 1, closeBtn: 0 },(index) => {
                                 if(typeof data.parent != "undefined"){
                                     $.isEmptyObject(data.url) ? window.parent.location.reload(): window.parent.location.replace(data.url);
                                 }else{
                                     $.isEmptyObject(data.url) ? window.location.reload(): window.location.replace(data.url);
                                 }
                                 parent.layer.close(index);
+                                parent.layer.close(win);
                             });
                         }else if(data.code == "302"){
                             if(typeof data.parent != "undefined"){
@@ -143,14 +140,14 @@ $.ajaxSetup({cache : false});
                             }else{
                                 $.isEmptyObject(data.url) ? window.location.reload(): window.location.replace(data.url);
                             }
-                            parent.layer.close(index);
+                            parent.layer.close(win);
                         } else {
                             parent.layer.alert(data.msg,{icon:5,closeBtn:0});
                         }
                     }
                 })
             }else{
-                $(form).Validform({btnSubmit: ".submit",showAllError:false,postonce:true,tiptype:function(msg,o){if(o.type ==3){layer.tips(msg,'.submit')}},ignoreHidden:true,beforeSubmit:function(){
+                $(this).Validform({btnSubmit: ".submit",showAllError:false,postonce:true,tiptype:function(msg,o){if(o.type ==3){layer.tips(msg,'.submit')}},ignoreHidden:true,beforeSubmit:function(){
                     parent.layer.load(0,{shade:[0.2,'#000'],time:1500}); 
                 }})
             }
