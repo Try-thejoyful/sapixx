@@ -1,0 +1,21 @@
+{
+  "extEnable": true,
+  "directCommit": false,
+  "extAppid": "APPID",
+  "ext": {
+    "name": "闪客多店",
+    "attr": {
+      "host": "https://www.sapixx.com",
+      "miniapp": "服务端秘钥"
+    }
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black"
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  }
+}

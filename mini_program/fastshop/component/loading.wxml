@@ -1,0 +1,3 @@
+<van-divider content-position="center">
+  <block wx:if="{{loading}}"><van-loading /></block><block wx:else>古德网络（sapixx.com）版权所有</block>
+</van-divider>
