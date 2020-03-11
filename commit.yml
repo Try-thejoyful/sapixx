@@ -2,10 +2,13 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid 'e2f32f50b49185f76a05ca6f15cdce05c050dc20'
-    oldFile: !uuid 'f20d246b437f13df60e00327f4e72d846401ea29'
-gitCommitId: !uuid 'e371a5802dd602078eb954f66832c45c5bd26518'
+  /mini_program:
+    newFile: !uuid 'ac562ecc9975f74c92a216f4c2bd6c176964ad30'
+    oldFile: !uuid '3d5dddf1ea9dadfb9ab32519821045b9b04717b9'
+  /mini_program/README.md:
+    newFile: !uuid '1f7e8e94d2caa8a8854cc81f2e7989554e69b533'
+    oldFile: !uuid '581f22275415fa6185c480cba099a1b29dcf4228'
+gitCommitId: !uuid '632999bf2d3def47836e021bb882a9d972b2d1c4'
 renames: {
   }
-revisionId: 43
+revisionId: 44
