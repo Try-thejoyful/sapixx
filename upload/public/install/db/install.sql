@@ -217,7 +217,6 @@ CREATE TABLE `ai_member_miniapp_code` (
 CREATE TABLE `ai_member_miniapp_order` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `is_lock` tinyint(1) DEFAULT '0',
-  `title` varchar(255) DEFAULT NULL,
   `member_id` int(11) NOT NULL,
   `miniapp_id` int(11) NOT NULL,
   `update_var` int(11) DEFAULT NULL,
