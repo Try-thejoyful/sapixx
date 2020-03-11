@@ -15,11 +15,13 @@ SAPI++公众号小程序SaaS框架包含多个专业定制化的小程序,都将
 ##### 售后宝(线下门店售后、在线工单服、例如：腾讯客服小程序) https://uc.sapixx.com/review/8.html
 >  专业与门店售后服务
 
-##### [闪客多店](https://gitee.com/goodline/sapixx/tree/master/app/popupshop "闪客多店") https://uc.sapixx.com/review/9.html
+##### 闪客多店 https://uc.sapixx.com/review/9.html
 > 模式商城、区别于传统商城,买一赠二、提一卖二、成交返利、分销推广
+> 开源，小程序端已开源
 
-##### [闪客商城](https://gitee.com/goodline/sapixx/tree/master/app/fastshop "闪客商城") https://uc.sapixx.com/review/5.html
+##### 闪客商城 https://uc.sapixx.com/review/5.html
 > 模式商城、区别于传统商城,,买一赠二、提一卖二、成交返利、提供完善的分账方案
+> 开源，小程序端已开源
 
 ## 完整的jQuery的类库、并按需加载
 
