@@ -2,13 +2,25 @@
 branches: {
   }
 fileChange:
-  /mini_program:
-    newFile: !uuid 'ac562ecc9975f74c92a216f4c2bd6c176964ad30'
-    oldFile: !uuid '3d5dddf1ea9dadfb9ab32519821045b9b04717b9'
-  /mini_program/README.md:
-    newFile: !uuid '1f7e8e94d2caa8a8854cc81f2e7989554e69b533'
-    oldFile: !uuid '581f22275415fa6185c480cba099a1b29dcf4228'
-gitCommitId: !uuid '632999bf2d3def47836e021bb882a9d972b2d1c4'
+  /upload:
+    newFile: !uuid 'ee63cdea28e54abf7f531dc9edaa37cc68eb35bc'
+    oldFile: !uuid '6f0930fe62e2573f88cd072c8f31cecc6de84f90'
+  /upload/public:
+    newFile: !uuid '55320bfeda367974d40814ffbdb44c188b04bf1b'
+    oldFile: !uuid 'd5677c9050186a116a4da43e13146cda9901db45'
+  /upload/public/install:
+    newFile: !uuid 'fe83a72ae75a94a59951b36b34741c8ff0cb621f'
+    oldFile: !uuid '9c060ace51f4c9507ff390b0b60d9d5da1b8cb14'
+  /upload/public/install/db:
+    newFile: !uuid 'b02a47792e787c4946af79f7d922045c7735db4f'
+    oldFile: !uuid '9c5d00ffa8719b5cdaceb74f4efce11bb34c1ab8'
+  /upload/public/install/db/install.sql:
+    newFile: !uuid 'bb570f93e20439fa9e4877690446b5642f15f65e'
+    oldFile: !uuid '811436a1bacd3f13fdf27e22e77e150baa0c0a86'
+  /upload/public/install/install.lock:
+    newFile: null
+    oldFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+gitCommitId: !uuid 'ff767ff4cba02fa3af216b1acd91a090cfdc8f90'
 renames: {
   }
-revisionId: 44
+revisionId: 45
