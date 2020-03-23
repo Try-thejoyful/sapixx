@@ -15,31 +15,39 @@
 .h5{height:5px!important;}.h10{height:10px!important;}.h15{width:15px!important;}.h20{height:20px!important;}.h30{height:30px!important;}.h40{height:40px!important;}.h50{height:50px!important;}.h60{height:60px!important;}.h70{height:70px!important;}.h80{height:80px!important;}.h90{height:90px!important;}.h100{height:100px!important;}.h110{height:110px!important;}.h120{height:120px!important;}.h130{height:130px!important;}.h140{height:140px!important;}.h150{height:150px!important;}.h160{height:160px!important;}.h170{height:170px!important;}.h180{height:180px!important;}.h190{height:190px!important;}.h200{height:200px!important;}.h210{height:210px!important;}.h220{height:220px!important;}.h230{height:230px!important;}.h240{height:240px!important;}.h250{height:250px!important;}.h260{height:260px!important;}.h270{height:270px!important;}.h280{height:280px!important;}.h290{height:290px!important;}.h300{height:300px!important;}.h310{height:310px!important;}.h320{height:320px!important;}.h330{height:330px!important;}.h340{height:340px!important;}.h350{height:350px!important;}.h360{height:360px!important;}.h370{height:370px!important;}.h380{height:380px!important;}.h390{height:390px!important;}.h400{height:400px!important;}.h410{height:410px!important;}.h420{height:420px!important;}.h430{height:430px!important;}.h440{height:440px!important;}.h450{height:450px!important;}.h460{height:460px!important;}.h470{height:470px!important;}.h480{height:480px!important;}.h490{height:490px!important;}.h500{height:500px!important;}.h510{height:510px!important;}.h520{height:520px!important;}.h530{height:530px!important;}.h540{height:540px!important;}.h550{height:550px!important;}.h560{height:560px!important;}.h570{height:570px!important;}.h580{height:580px!important;}.h590{height:590px!important;}.h600{height:600px!important;}
 .white{color:#FFF}.green{color:#01cf97}.red{color:#f4615c}.blue{color:#2486ff}.gray{color: #a2a9b6}.orange{color:#f28c48}.light{color:#f7f9fa}.dark{color:#4c5161}
 /*@ 名称: 按钮样式*/
-.button{border-radius: 3px;height:30px;line-height:30px;padding: 0px 10px;display:inline-block;vertical-align: middle; text-decoration: none; text-align:center;border:none;background-color:#e6e6e6;color:#444;font-size:14px;}
+.button{border-radius: 2px;height:30px;line-height:30px;padding: 0px 10px;display:inline-block;vertical-align: middle; text-decoration: none; text-align:center;border-color: #d9d9d9;color: rgba(0, 0, 0, 0.65);background-color: #fff;font-size:14px; background-image: none;border: 1px solid transparent;cursor: pointer; border-color: #d9d9d9;box-sizing: border-box;}
+.button i{font-size:14px}
 .button-mini{height:25px!important;line-height:25px!important;font-size:12px;padding:0px 10px;}
-.button:hover,.button:focus {background-color: #C7C7C7;color:#444444;border:none}
-.button:disabled{background-color: #f5f5f5; color: #999;cursor:no-drop;}
-.button-disabled {background-color: #f5f5f5;color: #999;cursor: no-drop;}
-.button-disabled:hover,.button-disabled:focus {background-color: #f5f5f5;color: #999;}
+.button:hover,.button:focus {color: #40a9ff;background-color: #fff;border-color: #40a9ff;text-shadow: none;-webkit-box-shadow: none;box-shadow: none;}
+.button:disabled{background-color: #f5f5f5;border-color: #d9d9d9;color: rgba(0, 0, 0, 0.25);cursor:no-drop;}
+.button-disabled{background-color: #f5f5f5;border-color: #d9d9d9;color:rgba(0, 0, 0, 0.25);cursor: no-drop;}
+.button-disabled:hover,.button-disabled:focus {background-color: #f5f5f5;border-color: #d9d9d9;color: rgba(0, 0, 0, 0.25);}
 .button-block {display: block;width: 100%;padding-left: 0;padding-right: 0;}
-.button-red {background-color: #F44336;color: #fff;}
-.button-red:hover, .button-red:focus {background-color: #E53935; color: #fff;}
-.button-blue {background-color: #3399FF;color: #fff;}
-.button-blue:hover, .button-blue:focus {background-color: #3091F2; color: #fff;}
-.button-green {background-color:#5EB95E; color: #fff;}
-.button-green:hover, .button-green:focus {background-color:#429842; color: #fff;}
-.button-yellow { background-color: #F37B1D; color: #fff;}
-.button-yellow:hover, .button-yellow:focus { background-color: #c87316; color: #fff;}
-.button-violet { background-color: #DD514C; color: #fff;}
-.button-violet:hover, .button-violet:focus { background-color: #C62B26; color: #fff;}
+.button-red {background-color: #F44336;border-color: #F44336;color: #fff;}
+.button-red:hover, .button-red:focus {background-color: #E53935;border-color: #E53935;color: #fff;}
+.button-blue {background-color: #3399FF;border-color: #3399FF;color: #fff;}
+.button-blue:hover, .button-blue:focus {background-color: #40a9ff;border-color: #40a9ff; color: #fff;}
+.button-green {background-color:#5EB95E;border-color: #5EB95E;color: #fff;}
+.button-green:hover, .button-green:focus {background-color:#429842;border-color: #429842; color: #fff;}
+.button-yellow { background-color: #F37B1D;border-color: #F37B1D; color: #fff;}
+.button-yellow:hover, .button-yellow:focus { background-color: #c87316;border-color: #c87316;color: #fff;}
+.button-violet { background-color: #DD514C;border-color: #DD514C; color: #fff;}
+.button-violet:hover, .button-violet:focus { background-color: #C62B26;border-color: #C62B26; color: #fff;}
 .button-blank { background-color: #FAFAFA; color: #595857;border: 1px #E6E6E6 solid}
 .button-blank:hover, .button-blank:focus { background-color: #EEE; color: #595857;border: 1px #E6E6E6 solid}
-.button-mini i{font-size:14px}
-.button-group .button{border-left: 1px #FFF solid;border-width: 0px 1px;float: left;border-radius: 0px;}
-.button-group .button:first-child{border-radius: 3px 0px 0px 3px;border-left:0px;}
-.button-group .button:last-child{border-radius: 0px 3px 3px 0px;}
+.button-group{padding:0px 2px;}
+.button-group .button{border-left-width:0px;float: left;border-radius: 0px;}
+.button-group .button:hover,.button-group.button:focus {border-color: #d9d9d9;}
+.button-group .button:first-child{border-radius: 2px 0px 0px 2px;border-left-width:1px;}
+.button-group .button:last-child{border-radius: 0px 2px 2px 0px;}
+.button-group .button-red:hover{border-color: #F44336;}
+.button-group .button-blue:hover{border-color: #3399FF;}
+.button-group .button-green:hover{border-color: #5EB95E;}
+.button-group .button-yellow:hover{border-color: #F37B1D;}
+.button-group .button-violet:hover{border-color: #DD514C;}
+.button-blank .button-violet:hover{border-color: #FAFAFA;}
 /*表单样式*/
-input.input,input.radio,select.select,textarea.textarea{border-radius: 3px;box-sizing:border-box;border:1px solid #c4c6cf;vertical-align:middle;padding:5px;color:#333;}
+input.input,input.radio,select.select,textarea.textarea{border-radius: 2px;box-sizing:border-box;border:1px solid #c4c6cf;vertical-align:middle;padding:5px;color:#333;}
 input.input,select.select{height: 30px;line-height:20px;}
 input.checkbox,input.radio{height:16px;width:20px;line-height:16px;}
 textarea.textarea{margin-right:5px;}
@@ -47,6 +55,7 @@ textarea.readonly,select.readonly,input.readonly{background-color:#F5F5F5;color:
 textarea.disabled,select.disabled,input.disabled{cursor:no-drop;}
 input:hover,select:hover,textarea:hover{border: 1px #3399FF solid}
 input.input-mini{height:25px!important;}
+.input-group{padding:0px 2px;}
 .input-group > input.input,.input-group > input.radio,.input-group > select.select,.input-group > textarea.textarea{margin-right: -1px;float: left;}
 .input-group > input:hover,.input-group > select:hover,.input-group > textarea:hover{border:1px solid #c4c6cf;}
 .input-group > input:hover.button{border:none}
@@ -76,7 +85,7 @@ input.input-mini{height:25px!important;}
 .pure-table td{border-bottom:1px solid #e9ecf3}
 .pure-table tbody>tr:last-child>td{border-bottom-width:0}
 /*表单编辑*/
-.formtable{color:#333;font-size: 14px;}
+.formtable{color:#333;font-size: 14px;width: 100%;}
 .formtable th,.formtable td{padding:5px!important;vertical-align: middle;line-height:30px;}
 .formtable th{text-align:right;width:10%;min-width: 120px;color: #666;}
 .formtable label{padding: 0px 5px;}

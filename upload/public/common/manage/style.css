@@ -4,7 +4,7 @@
 @import url(../base/ui.css);
 @import url(../base/grid.css);
 /*公用*/
-html,body{background: #f3f2f1;font-family: "Segoe UI","Lucida Grande",Helvetica,Arial,"Microsoft YaHei",FreeSans,Arimo,"Droid Sans","wenquanyi micro hei","Hiragino Sans GB","Hiragino Sans GB W3",FontAwesome,sans-serif;font-size: 14px;line-height: 1.42858; color:#323130}
+html,body{background: #F2F6FF;font-family: "Segoe UI","Lucida Grande",Helvetica,Arial,"Microsoft YaHei",FreeSans,Arimo,"Droid Sans","wenquanyi micro hei","Hiragino Sans GB","Hiragino Sans GB W3",FontAwesome,sans-serif;font-size: 14px;line-height: 1.42858; color:#323130}
 a{color:#323130}
 a:hover{color:#2486ff}
 i{margin-right: 5px}
@@ -22,4 +22,5 @@ i{margin-right: 5px}
 #infobar li a {color:#4c5161;} 
 /*标题*/
 #actionbar{display: inline-block;width: 100%;margin-bottom: 5px}
-.titlebar{display: inline-block;width: 100%;margin-bottom: 5px;border-bottom: 1px solid #edebe9;padding: 5px 0px;}
+.titlebar{display: inline-block;width: 100%;margin-bottom: 5px;border-bottom: 1px solid #edebe9;padding: 5px;position: relative;}
+.titlebar::before {content: '';position: absolute;width: 2px;height: 14px;background: #edebe9;top: 8px;left: -6px;}

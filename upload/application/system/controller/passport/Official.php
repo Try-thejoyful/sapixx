@@ -20,10 +20,18 @@ class Official extends Common{
             $this->error('你账户锁定配置权限');
         }
         if($this->user->parent_id){
-            $this->error('无权限访问,只有创始人身份才允许使用。');
+            $this->error('无权限访问,只有创始人身份才允许使用.');
         }
         if(!$this->member_miniapp_id){
-            $this->error('未找到所属应用,请先开通应用。');
+            $this->error('未找到所属应用,请先开通应用.');
+        }
+        if ($this->member_miniapp->miniapp->types == 'program' || $this->member_miniapp->miniapp->types == 'app'){
+            $this->error('非公众号应用',url('system/passport.setting/index'));
+        }
+        if($this->member_miniapp->miniapp->is_openapp == 0){
+            if(empty(WechatMp::isTypes($this->member_miniapp_id))){
+                $this->error('请先授权您的公众号',url('system/passport.setting/pushAuth',['id' => $this->member_miniapp_id,'types'=>'mp']));
+            }
         }
         $this->assign('pathMaps',[['name'=>$this->member_miniapp->appname,'url'=>'javascript:;'],['name'=>'应用管理','url'=>url("system/passport.setting/index")],['name'=>'公众号管理','url'=>url("system/passport.official/index")]]);
     }
@@ -32,10 +40,6 @@ class Official extends Common{
      * 导航菜单 
      */
     public function index(int $parent_id = 0){
-        $miniapp = WechatMp::isTypes($this->member_miniapp_id);
-        if(!$miniapp){
-            return redirect('system/passport.setting/pushAuth',['id' => $this->member_miniapp_id,'types'=>'mp']);
-        }
         $view['lists']     = MemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id,'parent_id' => $parent_id])->order('sort asc,id desc')->select(); 
         $view['menu']      = MemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id])->order('sort asc,id desc')->select(); 
         $view['parent_id'] = $parent_id;

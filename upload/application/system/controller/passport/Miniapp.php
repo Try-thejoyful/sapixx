@@ -20,10 +20,16 @@ class Miniapp extends Common{
             $this->error('你账户锁定配置权限');
         }
         if($this->user->parent_id){
-            $this->error('无权限访问,只有创始人身份才允许使用。');
+            $this->error('无权限访问,只有创始人身份才允许使用.');
         }
         if(!$this->member_miniapp_id){
-            $this->error('未找到所属应用,请先开通应用。');
+            $this->error('未找到所属应用,请先开通应用.');
+        }
+        if ($this->member_miniapp->miniapp->types == 'mp' || $this->member_miniapp->miniapp->types == 'app'){
+            $this->error('非小程序应用',url('system/passport.setting/index'));
+        }
+        if($this->member_miniapp->miniapp->is_openapp){
+            $this->error('非SaaS应用请自行配置应用',url('system/passport.setting/index'));
         }
         $this->assign('pathMaps',[['name'=>$this->member_miniapp->appname,'url'=>'javascript:;'],['name'=>'应用管理','url'=>url("system/passport.setting/index")],['name'=>'小程序','url'=>url("system/passport.setting/edit")]]);
     }

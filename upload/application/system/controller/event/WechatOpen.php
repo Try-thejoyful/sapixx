@@ -6,14 +6,12 @@
  * 微信第三方开放平台开放-接入
  */
 namespace app\system\controller\event;
-use app\allwin\model\AllwinEcard;
+use think\Controller;
+use think\facade\Log;
 use app\allwin\model\AllwinEcardUser;
 use app\common\event\User;
 use app\common\model\User as userInfo;
 use app\common\facade\Inform;
-use think\Controller;
-use think\facade\Request;
-use think\facade\Log;
 use app\common\facade\WechatMp;
 use app\common\facade\WechatProgram;
 use app\common\model\MemberMiniapp;
