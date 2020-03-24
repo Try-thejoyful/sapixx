@@ -35,6 +35,15 @@ class Config extends Validate{
         'tpl_id'      => 'require',
         //阿里云市场
         'appcode'     => 'require|alphaNum',
+        //云市场
+        'app_id'     => 'require',
+        'secret_id'  => 'require',
+        'secret_key' => 'require',
+        'encry_key'  => 'require',
+        'token'      => 'require',
+        //云市场项目关联
+        'miniapp_id' => 'require',
+        'product_id' => 'require',
     ];
 
     protected $message = [
@@ -62,14 +71,25 @@ class Config extends Validate{
         'tpl_id'      => '模板ID必须填写',
         //阿里云市场
         'appcode'     => '只能输入数字或字母',
+        //云市场
+        'app_id'     => '应用ID必须填写',
+        'secret_id'  => 'APIID必须填写',
+        'secret_key' => 'API密钥必须填写',
+        'encry_key'  => 'EncryKey必须填写',
+        'token'      => 'Token必须填写',
+        //云市场项目关联
+        'miniapp_id' => '应用ID必须填写',
+        'product_id' => '云市场项目ID必须填写',
     ];
 
     protected $scene = [
-        'web'         => ['name','title','url','logo','keywords','description','icp','contacts','address'],
-        'wepay'       => ['app_id','mch_id','key','cert_path','key_path'], //微信支付
-        'wechatlogin' => ['app_id','secret'],     //微信开发平台扫码登录
-        'wechatopen'  => ['app_id','secret','token','aes_key'],      //微信开放平台
-        'alisms'      => ['aes_key','secret','sign_name','tpl_id','price'],  //阿里云短信
-        'aliapi'      => ['appcode','price'], //阿里云试吃
+        'web'         => ['name', 'title', 'url', 'logo', 'keywords', 'description', 'icp', 'contacts', 'address'],
+        'wepay'       => ['app_id', 'mch_id', 'key', 'cert_path', 'key_path'], //微信支付
+        'wechatlogin' => ['app_id', 'secret'],     //微信开发平台扫码登录
+        'wechatopen'  => ['app_id', 'secret', 'token', 'aes_key'],      //微信开放平台
+        'alisms'      => ['aes_key', 'secret', 'sign_name', 'tpl_id', 'price'],  //阿里云短信
+        'aliapi'      => ['appcode', 'price'], //阿里云试吃
+        'wechatcloud' => ['app_id', 'secret_id', 'secret_key', 'encry_key', 'token'], //腾讯云市场
+        'cloud'       => ['miniapp_id', 'product_id'], //腾讯云市场项目关联
     ];
 }

@@ -11,11 +11,12 @@
  */
 return [
     'types'         => 'mp_program_app',  //mp、mp_program_app、mp_program、app、program
-    'version'       => '1.0.5',
+    'version'       => '1.0.6',
     'name'          => 'SAPI++管理中心',
     'describe'      => "一款免费开源的公众号，微信小程序，支付宝小程序，PC建站为一体的SaaS服务管理系统",
     'is_openapp'    => 0,
     'is_manage'     => 0,
     'is_wechat_pay' => 0,
     'is_alipay_pay' => 0
+
 ];

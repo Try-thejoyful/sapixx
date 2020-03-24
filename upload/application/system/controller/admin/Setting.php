@@ -9,8 +9,9 @@ namespace app\system\controller\admin;
 use app\common\controller\Admin;
 use app\common\model\ConfigApis;
 use app\common\model\ConfigWeb;
+use app\system\model\MemberCloudProduct;
 use think\facade\Request;
-
+use app\common\model\Miniapp;
 class Setting extends Admin{
 
     public function initialize() {
@@ -113,6 +114,37 @@ class Setting extends Admin{
     }
 
     /**
+     * 云市场
+     */
+    public function wechatCloud() {
+        $apiname = 'wechatcloud';
+        if(request()->isPost()){
+            $data = [
+                'app_id'     => $this->request->param('app_id/s'),
+                'secret_id'  => $this->request->param('secret_id/s'),
+                'secret_key' => $this->request->param('secret_key/s'),
+                'encry_key'  => $this->request->param('encry_key/s'),
+                'token'      => $this->request->param('token/s'),
+            ];
+            $validate = $this->validate($data,'Config.'.$apiname);
+            if(true !== $validate){
+                return json(['code'=>0,'msg'=>$validate]);
+            }
+            $result  = ConfigApis::edit($apiname,$data);
+            if($result){
+                return json(['code'=>200,'msg'=>'操作成功','url'=>url('system/admin.setting/wechatCloud')]);
+            }else{
+                return json(['code'=>0,'msg'=>'操作失败']);
+            }
+        }else{
+            $view['info']      = ConfigApis::config($apiname);
+            $view['pathMaps']  = [['name' => '云市场','url' => url("system/admin.setting/wechatCloud")]];
+            return view()->assign($view);
+        }
+    }
+
+
+    /**
      * 微信开放平台
      */
     public function wechatOpen() {
@@ -197,5 +229,5 @@ class Setting extends Admin{
             $view['pathMaps']  = [['name' => '短信模板','url' => url("system/admin.setting/aliApi")]];
             return view()->assign($view); 
         }
-    }  
+    }
 }

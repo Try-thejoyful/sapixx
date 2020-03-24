@@ -14,9 +14,11 @@ return [
         'name' => '微信服务',
         'icon' => 'weixin',
         'menu' => [
-            ['name' => '开放平台','url' => url('system/admin.setting/wechatOpen')],
-            ['name' => '微信支付','url' => url('system/admin.setting/wechatPay')],
-            ['name' => '扫码登录','url' => url('system/admin.setting/wechatOpenLogin')],
+            ['name' => '开放平台', 'url' => url('system/admin.setting/wechatOpen')],
+            ['name' => '微信支付', 'url' => url('system/admin.setting/wechatPay')],
+            ['name' => '扫码登录', 'url' => url('system/admin.setting/wechatOpenLogin')],
+            ['name' => '腾讯云市场','url' => url('system/admin.setting/wechatCloud')],
+            ['name' => '云市场应用','url' => url('system/admin.memberCloud/index')],
         ]
     ],
     [

@@ -397,6 +397,9 @@ CREATE TABLE `ai_user_level` (
   KEY `user_id` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户关系表';
 
+-- ----------------------------
+-- Table structure for ai_miniapp
+-- ----------------------------
 CREATE TABLE `ai_miniapp` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) DEFAULT NULL,
@@ -420,6 +423,51 @@ CREATE TABLE `ai_miniapp` (
   `template_id` int(11) DEFAULT NULL,
   `create_time` int(11) DEFAULT NULL,
   `update_time` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+-- ----------------------------
+-- Table structure for ai_member_cloud
+-- ----------------------------
+DROP TABLE IF EXISTS `ai_member_cloud`;
+CREATE TABLE `ai_member_cloud` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `member_id` int(11) DEFAULT NULL,
+  `unionId` varchar(100) DEFAULT NULL,
+  `openId` varchar(100) DEFAULT NULL,
+  `create_time` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for ai_member_cloud_product
+-- ----------------------------
+DROP TABLE IF EXISTS `ai_member_cloud_product`;
+CREATE TABLE `ai_member_cloud_product` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `miniapp_id` int(11) DEFAULT NULL,
+  `product_id` int(11) DEFAULT '1',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for ai_member_miniapp_cloud
+-- ----------------------------
+DROP TABLE IF EXISTS `ai_member_miniapp_cloud`;
+CREATE TABLE `ai_member_miniapp_cloud` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `member_id` int(11) DEFAULT NULL,
+  `signId` varchar(255) DEFAULT NULL,
+  `orderId` varchar(255) DEFAULT NULL,
+  `accountId` varchar(255) DEFAULT NULL,
+  `openId` varchar(255) DEFAULT NULL,
+  `productId` varchar(255) DEFAULT NULL,
+  `requestId` varchar(255) DEFAULT NULL,
+  `productInfo` varchar(255) DEFAULT NULL,
+  `member_miniapp_id` int(11) DEFAULT NULL,
+  `member_order_id` int(11) DEFAULT NULL,
+  `create_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 

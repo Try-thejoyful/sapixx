@@ -48,7 +48,7 @@ class Manage extends Base {
      */
     protected function isLogin(){
         //不需要登录验证的页面
-        $noLogin = ['system' =>['Passport.login'=>['index','reg','getpassword','logout','getregsms','getloginsms']]];
+        $noLogin = ['system' =>['Passport.login'=>['index','reg','getpassword','logout','getregsms','getloginsms','cloud']]];
         //当前请求方法
         $module     = $this->request->module();
         $controller = $this->request->controller();

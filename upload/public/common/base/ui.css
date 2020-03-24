@@ -31,8 +31,8 @@
 .button-green:hover, .button-green:focus {background-color:#429842;border-color: #429842; color: #fff;}
 .button-yellow { background-color: #F37B1D;border-color: #F37B1D; color: #fff;}
 .button-yellow:hover, .button-yellow:focus { background-color: #c87316;border-color: #c87316;color: #fff;}
-.button-violet { background-color: #DD514C;border-color: #DD514C; color: #fff;}
-.button-violet:hover, .button-violet:focus { background-color: #C62B26;border-color: #C62B26; color: #fff;}
+.button-violet { background-color: #202d40;border-color: #202d40; color: #fff;}
+.button-violet:hover, .button-violet:focus { background-color: #606c80;border-color: #606c80; color: #fff;}
 .button-blank { background-color: #FAFAFA; color: #595857;border: 1px #E6E6E6 solid}
 .button-blank:hover, .button-blank:focus { background-color: #EEE; color: #595857;border: 1px #E6E6E6 solid}
 .button-group{padding:0px 2px;}
@@ -59,6 +59,8 @@ input.input-mini{height:25px!important;}
 .input-group > input.input,.input-group > input.radio,.input-group > select.select,.input-group > textarea.textarea{margin-right: -1px;float: left;}
 .input-group > input:hover,.input-group > select:hover,.input-group > textarea:hover{border:1px solid #c4c6cf;}
 .input-group > input:hover.button{border:none}
+.input-group .button{float: left;border-radius: 0px;}
+.input-group .button:hover,.input-group.button:focus {border-color:none;}
 .ext-select{color:#333;float: left;height:30px;line-height:30px;padding:0px 10px;border: 1px #c4c6cf solid;}
 .input_start{border-width: 1px 0px 1px 1px!important}
 .input_end{border-width: 1px 1px 1px 0px!important}
@@ -87,7 +89,7 @@ input.input-mini{height:25px!important;}
 /*表单编辑*/
 .formtable{color:#333;font-size: 14px;width: 100%;}
 .formtable th,.formtable td{padding:5px!important;vertical-align: middle;line-height:30px;}
-.formtable th{text-align:right;width:10%;min-width: 120px;color: #666;}
+.formtable th{text-align:right;width: 120px;color: #666;}
 .formtable label{padding: 0px 5px;}
 .formtable .submit{width: 100px;}
 /*@ 名称: tipbox样式 */

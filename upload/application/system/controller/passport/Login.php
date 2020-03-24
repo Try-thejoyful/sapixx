@@ -8,8 +8,13 @@
 namespace app\system\controller\passport;
 use app\common\facade\Alisms;
 use app\common\event\Passport;
+use app\common\model\ConfigApis;
+use app\common\model\ConfigWeb;
 use app\common\model\Member;
 use app\common\model\MemberMiniapp;
+use app\common\model\MemberCloud;
+use think\facade\Log;
+use Yurun\Util\HttpRequest;
 
 class Login extends Common{
     
@@ -57,6 +62,82 @@ class Login extends Common{
         }else{
             return view('passport/login/index');
         }
+    }
+
+
+    /**
+     * 腾讯云市场登录
+     * @return void
+     */
+    public function cloud(){
+        $code      = $this->request->param('code');
+        $signature = $this->request->param('signature');
+        $config    = ConfigApis::config('wechatcloud');
+        $configWeb = ConfigWeb::config();
+        if(empty($config) || empty($configWeb)){
+            return $this->error('腾讯云授权配置错误,请联系客服.');
+        }
+        if(md5($code.$config['encry_key']) != $signature){
+            return redirect('https://www.qcloud.com/open/authorize?scope=login&app_id=100005868487&redirect_url=https://'.$configWeb->url.'/system/passport/cloud.html');
+        }
+        $http = new HttpRequest;
+        $strsign              =  [
+            'SecretId'        => $config['secret_id'],
+            'Action'          => 'GetUserAccessToken',
+            'SignatureMethod' => 'HmacSHA1',
+            'Nonce'           => getcode(5),
+            'Timestamp'       => time(),
+            'userAuthCode'    => $code,
+            'Region'           =>'ap-beijing'
+        ];
+        ksort($strsign);
+        $str = [];
+        foreach ($strsign as $key=>$value) {
+            if (isset($value) && !empty($value)) {
+                $str[] = $key."=".trim($value);
+            }
+        }
+        $paramstring = "GETopen.api.qcloud.com/v2/index.php?".join("&", $str);
+        $signStr = base64_encode(hash_hmac('sha1', $paramstring, $config['secret_key'], true));
+        $strsign['Signature'] = $signStr;
+        $response = $http->get('https://open.api.qcloud.com/v2/index.php',$strsign);
+        $json = json_decode($response->body());
+        if($json->code != 0){
+            return redirect('https://www.qcloud.com/open/authorize?scope=login&app_id=100005868487&redirect_url=https://'.$configWeb->url.'/system/passport/cloud.html');
+        }
+        Passport::clearMiniapp();
+        Passport::setlogout();
+        $userinfo  = [];
+        $userCloud = MemberCloud::where(['openId' => $json->data->userOpenId])->find();
+        if(!empty($userCloud)){
+            $userinfo  = Member::where(['id' => $userCloud->member_id])->find();
+        }
+        if(empty($userCloud) && empty($userinfo)){
+            $data['username']    = '腾讯云'.getcode(5);
+            $data['password']    = password_hash(md5($json->data->userOpenId),PASSWORD_DEFAULT);
+            $data['login_time']  = time();
+            $data['login_ip']    = request()->ip();
+            $data['update_time'] = time();
+            $data['create_time'] = time();
+            $userinfo =  Member::create($data);
+            if($userinfo){
+                MemberCloud::create(['member_id'=>$userinfo->id,'openId'=>$json->data->userOpenId,'unionId'=>$json->data->userUnionId,'create_time'=> time()]);
+            }
+        }else{
+            $condition['is_lock'] = 0;
+            $condition['member_id'] = $userinfo->id;
+            $miniapp = MemberMiniapp::where($condition)->order('id desc')->find();
+            if(!empty($miniapp)){
+                $param = [
+                    'member_id'         => $userinfo->parent_id,
+                    'miniapp_id'        => $miniapp->miniapp_id,
+                    'member_miniapp_id' => $miniapp->id,
+                ];
+                Passport::setMiniapp($param);
+            }
+        }
+        Passport::setLogin($userinfo);
+        return redirect(url('system/passport.Index/index'));
     }
 
     /**

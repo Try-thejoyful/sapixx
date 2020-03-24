@@ -83,7 +83,6 @@ class Appshop extends Common{
             $order['miniapp_id'] = (int)$data['id'];
             $order['update_var'] = (int)$miniapp->template_id;
             $order['start_time'] = time();
-            $order['title']      = $data['title'];
             $order['end_time']   = time() + 31536000;
             $id = MemberMiniappOrder::insertGetId($order);
             $billData = [
@@ -96,10 +95,9 @@ class Appshop extends Common{
             MemberBank::moneyUpdate($this->user['id'], -$miniapp->sell_price);
             MemberBankBill::create($billData);
             $member_miniapp_id = MemberMiniapp::insertGetId(['miniapp_order_id' => $id,'member_id' => $this->user['id'],'miniapp_id' => $data['id'],'appname' => $data['title'],'create_time' => time()]);
-
             $param = [
                 'member_id'         => $this->user['id'],
-                'miniapp_id'        => $id,
+                'miniapp_id'        => $miniapp->id,
                 'member_miniapp_id' => $member_miniapp_id,
             ];
             Passport::setMiniapp($param);
