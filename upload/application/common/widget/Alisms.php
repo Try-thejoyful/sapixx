@@ -21,11 +21,15 @@ class Alisms{
     /**
      * 默认短信发送接口
      */
-    public function putSms($phone_id,$member_id = 0){
+    public function putSms($phone_id,$member_id = 0,$appname = null){
         //手机号验证码
+        $info = ConfigApis::config('alisms');
+        if(!$info){
+            return ['code'=>0,'message'=>'服务商未配置短信服务'];
+        }
+        $data['product']  = empty($appname) ? $info['product'] : $appname;
         $data['phone_id'] = $phone_id;
         $data['code']     = getcode(6);
-        $info = ConfigApis::config('alisms');
         if($member_id > 0 && !empty($info['price'])){
             $rel = MemberBank::moneyJudge($member_id,$info['price']); //判断余额
             if($rel){

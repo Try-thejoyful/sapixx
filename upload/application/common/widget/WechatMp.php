@@ -61,22 +61,16 @@ class WechatMp{
      * 微信基础配置
      * @param integer $id = 0 是读取后台系统的公众号配置
      */
-    public function official(int $id,$miniapp = []){
+    public function official(int $id = 0,$miniapp = []){
         $config = [];
         if ($id) {
             if (empty($miniapp)) {
                 $miniapp = MemberMiniapp::where(['id' => $id])->field('mp_appid,mp_secret')->find();
             }
-            $config = [
-                'app_id' => $miniapp['mp_appid'],
-                'secret' => $miniapp['mp_secret']
-            ];
+            $config = ['app_id' => $miniapp['mp_appid'],'secret' => $miniapp['mp_secret']];
         }else{
-            $miniapp = ConfigApis::config('wechatmp');
-            $config = [
-                'app_id' => $miniapp['app_id'],
-                'secret' => $miniapp['secret'],
-            ];
+            $miniapp = ConfigApis::config('wechataccount');
+            $config = ['app_id'  => $miniapp['app_id'],'secret'  => $miniapp['secret'],'token'   => $miniapp['token'],'aes_key' => $miniapp['aes_key']];
         }
         if(empty($config['app_id']) || empty($config['secret'])){
             return false;

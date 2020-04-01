@@ -1,11 +1,11 @@
 {layout name="admin:layout" /}
 <div id="actionbar">
-    <div class="fn-left">
+    <div class="fn-left button-group">
         <a href="{:url('system/admin.miniapp/authorizar',['types'=>0,'miniapp_id' => $miniapp_id])}" class="button{if $types == 0} button-green{/if}">正常</a>
         <a href="{:url('system/admin.miniapp/authorizar',['types'=>1,'miniapp_id' => $miniapp_id])}" class="button{if $types == 1} button-green{/if}">锁定</a>
     </div>
     <div class="fn-left">
-        <form id="form" action="{:url('system/admin.miniapp/authorizar')}" method="get">
+        <form id="form" action="{:url('system/admin.miniapp/authorizar')}" method="get" class="input-group">
             <input type="hidden" name="types" value="{$types}" />
             <input type="hidden" name="miniapp_id" value="{$miniapp_id}" />
             <input placeholder="请输入用户手机号/应用名称" class="input w200" type="text" name="keyword" value="{$keyword}" />
@@ -13,7 +13,25 @@
         </form>
     </div> 
     <div class="fn-right">
-        <a href="{:url('system/admin.miniapp/addAuthorizar')}" class="button button-blue"><i class="iconfont icon-add_icon"></i>增加</a>
+        <a href="{:url('system/admin.miniapp/addAuthorizar')}" class="button button-blue"><i class="iconfont icon-add_icon"></i>创建应用</a>
+    </div>
+</div>
+<div class="cards">
+    <div class="card red">
+        <div class="fn-left"><i class="iconfont icon-my_icon"></i></div>
+        <div class="fn-right fn-tar"><div class="num">{$miniapp_num}</div><div class="text">应用数量</div></div>
+    </div>
+    <div class="card blue">
+        <div class="fn-left"><i class="iconfont icon-my_icon"></i></div>
+        <div class="fn-right fn-tar"><div class="num">{$member_miniapp_num}</div><div class="text">客户应用</div></div>
+    </div>
+    <div class="card yellow">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar"><div class="num">{$money|money}</div><div class="text">帐号余额</div></div>
+    </div>
+    <div class="card yellow">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar"><div class="num">{$consume|money}</div><div class="text">消费总额</div></div>
     </div>
 </div>
 <table class="table table-border">
@@ -68,12 +86,6 @@
 <script type="text/javascript">
 Do('base','layer',function(){
     $('.isDel').isDel();
-    $('.isLock').click(function () {
-        var url = $(this).attr("url");
-        parent.layer.confirm('确认要锁定当前用户?',{ icon: 3,title: '友情提示' }, function (index) {
-            $.getJSON(url, function (data) {window.location.reload();});
-            parent.layer.close(index);
-        });
-    })
+    $('.isLock').actUrl();
 })
 </script>

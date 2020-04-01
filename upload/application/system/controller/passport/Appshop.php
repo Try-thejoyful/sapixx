@@ -63,9 +63,9 @@ class Appshop extends Common{
                 return json(['code'=>0,'msg'=>$validate]);
             }
             //判断安全密码是否正确
-            $isPass = Member::checkSafePasspord($this->user['id'],$data['safepassword']);
+            $isPass = empty($this->user->safepassword) ? Member::checkPasspord($this->user->id,$data['safepassword']) : Member::checkSafePasspord($this->user->id,$data['safepassword']);
             if(!$isPass){
-                return json(['code'=>0,'msg'=>'安全密码不正确']);
+                return enjson(0,'密码不正确');
             }
             $miniapp  = Miniapp::where(['id' => $data['id'],'is_lock' => 0])->field('id,sell_price,template_id')->find();
             if(empty($miniapp)){
@@ -85,22 +85,11 @@ class Appshop extends Common{
             $order['start_time'] = time();
             $order['end_time']   = time() + 31536000;
             $id = MemberMiniappOrder::insertGetId($order);
-            $billData = [
-                'state'       => 1,
-                'money'       => $miniapp->sell_price,
-                'member_id'   => $this->user['id'],
-                'message'     => '购买应用程序' . $data['title'],
-                'update_time' => time(),
-            ];
-            MemberBank::moneyUpdate($this->user['id'], -$miniapp->sell_price);
-            MemberBankBill::create($billData);
+            MemberBank::moneyUpdate($this->user->id,-$miniapp->sell_price);
+            MemberBankBill::create(['state' => 1,'money' => $miniapp->sell_price,'member_id' => $this->user['id'],'message' => '购买应用程序' . $data['title'],'update_time' => time()]);
             $member_miniapp_id = MemberMiniapp::insertGetId(['miniapp_order_id' => $id,'member_id' => $this->user['id'],'miniapp_id' => $data['id'],'appname' => $data['title'],'create_time' => time()]);
-            $param = [
-                'member_id'         => $this->user['id'],
-                'miniapp_id'        => $miniapp->id,
-                'member_miniapp_id' => $member_miniapp_id,
-            ];
-            Passport::setMiniapp($param);
+            MemberMiniapp::where(['id' => $member_miniapp_id])->update(['service_id' => uuid(3,true,$member_miniapp_id)]); //生成应用服务ID
+            Passport::setMiniapp(['member_id' => $this->user['id'],'miniapp_id' => $miniapp->id,'member_miniapp_id' => $member_miniapp_id]);  //设置登录
             return json(['code'=>200,'msg'=>'开通成功,授权你的公众号或小程序即可开始使用','parent' => 1]);
         }else{
             $view['info']  = Miniapp::where(['id' => $input,'is_lock' => 0])->find();

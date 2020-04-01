@@ -44,7 +44,7 @@
 .button-group .button-blue:hover{border-color: #3399FF;}
 .button-group .button-green:hover{border-color: #5EB95E;}
 .button-group .button-yellow:hover{border-color: #F37B1D;}
-.button-group .button-violet:hover{border-color: #DD514C;}
+.button-group .button-violet:hover{border-color: #202d40;}
 .button-blank .button-violet:hover{border-color: #FAFAFA;}
 /*表单样式*/
 input.input,input.radio,select.select,textarea.textarea{border-radius: 2px;box-sizing:border-box;border:1px solid #c4c6cf;vertical-align:middle;padding:5px;color:#333;}
@@ -52,7 +52,10 @@ input.input,select.select{height: 30px;line-height:20px;}
 input.checkbox,input.radio{height:16px;width:20px;line-height:16px;}
 textarea.textarea{margin-right:5px;}
 textarea.readonly,select.readonly,input.readonly{background-color:#F5F5F5;color: #999;}
-textarea.disabled,select.disabled,input.disabled{cursor:no-drop;}
+textarea[readonly],select[readonly],input[readonly],
+textarea[disabled],select[disabled],input[disabled]{cursor:no-drop;background-color:#F5F5F5;color: #999;}
+textarea[readonly]:hover,select[readonly]:hover,input[readonly]:hover,
+textarea[disabled]:hover,select[disabled]:hover,input[disabled]:hover{border: 1px #c4c6cf solid}
 input:hover,select:hover,textarea:hover{border: 1px #3399FF solid}
 input.input-mini{height:25px!important;}
 .input-group{padding:0px 2px;}
@@ -89,7 +92,7 @@ input.input-mini{height:25px!important;}
 /*表单编辑*/
 .formtable{color:#333;font-size: 14px;width: 100%;}
 .formtable th,.formtable td{padding:5px!important;vertical-align: middle;line-height:30px;}
-.formtable th{text-align:right;width: 120px;color: #666;}
+.formtable th{text-align:right;width: 120px;min-width: 80px;color: #666;}
 .formtable label{padding: 0px 5px;}
 .formtable .submit{width: 100px;}
 /*@ 名称: tipbox样式 */
@@ -139,12 +142,12 @@ ul.pagination li.disabled:hover{background-color:#fff;}
 .crumbs li em {position: absolute;right: -26px;top: -5px;width: 0;height: 0;line-height: 0;border-width: 26px 0 26px 26px;border-color: transparent transparent transparent #fff;border-style: dashed dashed dashed solid;z-index: 101;}
 .crumbs li i {position: absolute;right: -20px;top: 0px;width: 0;height: 0;line-height: 0;border-width: 21px 0 21px 21px;border-color: transparent transparent transparent #666;border-style: dashed dashed dashed solid;z-index: 102;}
 /* 信息统计 */
-.cards{display: flex;}
+.cards{display: -webkit-box;display: -ms-flexbox;display: flex;-webkit-box-align: start;-ms-flex-align: start;align-items: flex-start;;}
 .cards a.card{color: #4c5161;}
-.cards .card{flex: 1;background: #F7F9FA;margin: 10px;padding:10px;color: #4c5161;border-left:2px solid #2d8cf0;display: block;}
+.cards .card{flex: 1;background: #F7F9FA;margin:10px;padding:10px;color: #4c5161;border-left:2px solid #2d8cf0;display: block;border-radius:3px;}
 .cards .card:first-child{margin-left: 0px;}
 .cards .card:last-child{margin-right: 0px;}
-.cards .card .iconfont{font-size:30px;}
+.cards .card .iconfont{font-size:50px;opacity: 0.6;}
 .cards .card .num{font-size:28px;}
 .cards .card .text{font-size:14px;}
 .cards .card.blue{background:#E3F2FD}
@@ -167,12 +170,15 @@ ul.pagination li.disabled:hover{background-color:#fff;}
 .wechat .wechat_menu .pre_menu_item li a{display: block}
 .wechat .wechat_menu .pre_menu_item li .sub-pre-menu-box {z-index: 100;;position:absolute;width:100%;bottom: 50px;background-color: #fff;box-shadow: 0px -1px 2px rgba(150, 150, 150, 0.28);}
 .wechat .wechat_menu .pre_menu_item .sub-pre-menu-box span{display: block;border-bottom: 1px #f1f1f1 solid}
-/* 图片展示 */
-.box-view,.img-review{box-sizing:border-box;width: 120px;min-height:40px;height: 120px;margin: 2px;padding: 3px;border: 1px dashed #d0d0d0;position:relative;vertical-align: middle;display: table-cell;float: left;overflow: hidden;text-align: center;}
-.box-view img,.img-review img{max-width: 100%;height: auto;overflow: hidden;object-fit:cover;vertical-align: middle;}
-.box-view .opera {text-align: center;background: #F3F3F3;opacity:.8;position:absolute;bottom:0px;left:1px;right:1px;height: 25px;line-height: 25px;}
-.box-view .opera a {padding:2px;color: #4c5161}
+/* 图片展示 1*/
+.box-view{box-sizing:border-box;width: 120px;height: 120px;min-height:40px;margin-right:5px;border-radius:3px;border: 1px dashed #d0d0d0;position:relative;vertical-align: middle;display: table-cell;float: left;overflow: hidden;text-align: center;}
+.box-view img{width: 100%;min-height:120px;height: auto;overflow: hidden;object-fit:cover;vertical-align: middle;}
+.box-view .opera {text-align: center;background: #f7f8fa;opacity:.8;position:absolute;bottom:0px;left:0px;right:0px;height: 25px;line-height: 25px;display: flex;justify-content: center;align-items: center;}
+.box-view .opera a {color: #4c5161;flex: 1;}
 .box-view .opera a:hover {color: #FF0000}
 .box-view .opera i {font-size: 14px;}
-.current{border: 2px dotted #FF0000;padding: 2px;}
-.selectimg{background: url('review.png') no-repeat center center;background-size:80%;}
+/* 图片展示 2*/
+.img-review{box-sizing:border-box;width: 120px;height:auto;padding: 5px;min-height:40px;margin-right:5px;border-radius:3px;border: 1px dashed #d0d0d0;position:relative;vertical-align: middle;display: table-cell;float: left;overflow: hidden;text-align: center;}
+.img-review img{width: 100%;min-height:30px;overflow: hidden;object-fit:cover;vertical-align: middle;}
+.current{border:2px dotted #FF0000;}
+.box-view,.img-review{background:#FFFFFF url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAeCAYAAABE4bxTAAAEBElEQVRYR82XXWgcVRTH/2eGNgTUEqHZvWcmgYBQjOmDdvWh9qEKqaA+mAetCMa2atEKikQU9KEV9KUqiKLS+pFqUbBFKH6htdKCFQRTxNBIBIMNO3PuSkx8kRB1mSM3zMJks8lO3A14YdjZO+fe87vnnnPuuYT/WaO18szOzl4xPz9/XZ5xHR0dk93d3ZU8sjWZNQGJyHsA7l2LAgDHmXk475jcQNbaYVV9N534XE4FO50cEd1njHGLadpyA4nINwB2VKvVG3p7e79vOjMAa+2dqnoCwAVmLuUZkwtIRLYBGFPVU0EQDOWZuCYjImcBOEsNM/PxZmPzAh0BsD9Jkt1hGLoV526VSmVfkiRv57XSMiBr7WZVHQRwdfr0p79g5lwLyNJOTExs7Orq+ivt+5WILqrqBICLRHTaGDOTlV+iwFp7AMAzqsp1JvgNwMfMvL/eNGNjYxuY+SrXLyK/lEqlf+plRORNALcBMEuUEwmA540xrzcMexGZBXAlgNOqOk5E477v/1goFMbrlcRx/CQR7QYwAGBj+v1vt3JV/TAIgsP1Y6anp/t93x/wPG9AVbcS0R1pFPYZYy4tvtcGlcvlnb7vnyWiQ8aYZ1dzEhE5D+DGdDJn/pMAnONvy1j3W2besdo81tqDqnooq3PNQNZaZ4FrAPwB4EFm/iirVETctrrHAV5i5r6VoFoGEpF7ALwPYDJJkr1hGH4nIrd4nrdFVc8YY37KhPuXAHYR0VPGmGXb5+RaApqamtrU2dn5A4A+IrrLGHMyiqIRz/NeBPAFEY3UAfWq6qdEtFVVdwVB8FW9pVoCKpfLt/q+/5mqjgZBsC+O40Ei+sDzvLuLxeLXjbZFRN4A8BCAx5n55bYCichzLiV4nvdosVh8VUTeApA0SgU1xVEU7fE8bxTAEWZ2YEtaSxbKHAFDzHxKRE4Q0TFjzOcrOW2lUrk9SZJPAJxj5pvaDfS0S2JE9Eg2kTUJ64dV1SW9V5j5sbYCRVF0s+d5zlcarnYFH6qdgQfCMHT+1L4tm5mZubxarU66xJeG/LEmyXOxQnAyvu8PFgqFM20FyuaNZglvbm5u08LCgnPmISJ6xxhzfyP4lpy6NqG1Nk6PhwsAjjLz0ayyOI63E9ELALYD+J2ZN69bps5AjarqnvT/n6paIaKIiEqqepnrTyNwbxOnb/0sqymI4/gBF3EA3Lm2Ie13pceEqr4WBIHLU6u2tmxZvQZXD4VhuMX1R1H0c6N66D9tmbW2P63kXmLmJ5qtrh3fRcSdgyPZ3LakYkxvFtcCyHWraAPU9S4rEFFvrZRdApQWaQfTW0Ib9K0+hatIVfUwM7uSZrE1LNod2LrTAOjp6Vl24VzzLWK9Qf8FHa5SPUwZ4VMAAAAASUVORK5CYII=') no-repeat center center;}

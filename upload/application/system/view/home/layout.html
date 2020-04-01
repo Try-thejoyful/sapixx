@@ -16,7 +16,7 @@
     {load href="__PUBLIC__/base/base.css,__PUBLIC__/base/iconfont.css,__PUBLIC__/home/style.css,__PUBLIC__/js/do.js,__PUBLIC__/js/package.js"/}
 </head>
 <body>     
-<div id="header">
+<div id="header" class="wrapper">
     <div class="wrap auto row">
         <div class="col-s20 col-m40 plr">
             <div class="logo"><a href="/"><img src="{$web.logo?$web.logo:'__PUBLIC__/home/logo2.png'}" /></a></div>
@@ -24,10 +24,9 @@
         <div class="col-s60 hide-m">
             <ul class="nav fn-right">
                 <li><a href="//www.sapixx.com/">官网首页</a></li>
-                <li><a href="//www.sapixx.com/sapixx.php">开放源码</a></li>
-                <li><a href="//www.sapixx.com/forum">官方社区</a></li>
+                <li><a href="//www.sapixx.com/sapixx.php">开源下载</a></li>
                 <li><a href="//www.sapixx.com/about.php">联系我们</a></li>
-                <li class="active"><a href="//uc.sapixx.com">应用市场</a></li>
+                <li class="active"><a href="./">应用市场</a></li>
             </ul>
         </div>
         <div class="col-s20 col-m60 plr">
@@ -39,56 +38,12 @@
     </div>
 </div>
 {__CONTENT__}
-<div id="link" class="hide-m">
-    <div class="wrap auto">
-        <div class="row">
-            <div class="col-30 fn-tac gdcode">
-                <img src="__PUBLIC__/home/gdcode.jpg">
-                <p>古德公众号</p>
-            </div>
-            <div class="col-30">
-                <ul class="limenu">
-                    <li>公司产品</li>
-                    <li><a href="//www.sapixx.com/app.php?app=allwin">锁客宝(线下店铺锁客解决方案)</a></li>
-                    <li><a href="//www.sapixx.com/app.php?app=bestbao">售后宝(线下门店售后服务解决方案)</a></li>
-                    <li><a href="//www.sapixx.com/app.php?app=goodpay">云收银台(个人收银解决方案)</a></li>
-                    <li><a href="//www.sapixx.com/app.php?app=popupshop">闪客多店(模式商城)</a></li>
-                    <li><a href="//www.sapixx.com/app.php?app=fastshop">闪客商城(模式商城)</a></li>
-                <ul>
-            </div> 
-            <div class="col-20">
-                <ul class="limenu">
-                    <li>关于我们</li>
-                    <li><a href="/about.php">联系我们</a></li>
-                    <li><a href="/forum">官方社区</a></li>
-                <ul>
-            </div>  
-            <div class="col-20">
-                <ul class="limenu">
-                    <li>友情链接</li>
-                    <li><a href="https://www.aliyun.com" target="_blank">阿里云</a></li>
-                    <li><a href="https://open.alipay.com" target="_blank">支付宝开放平台</a></li>
-                    <li><a href="https://pay.weixin.qq.com" target="_blank">微信支付</a></li>
-                    <li><a href="https://open.weixin.qq.com" target="_blank">微信开放平台</a></li>
-                    <li><a href="https://developers.weixin.qq.com/doc/" target="_blank">微信开发文档</a></li>
-                <ul>
-            </div>
-        </div>
-    </div>
-</div>
-<div id="footer">
+<div id="footer" class="wrapper">
     <div class="wrap auto row">
-        <div class="copyright plr col-s80 col-m100">
-            <p>© <?php echo date('Y'); ?> 安阳古德网络科技有限公司 版权所有</p>
-            <p class="icp"><a href="http://www.beian.miit.gov.cn" target="_blank">网站备案/许可证号：{$web.icp}</a></p>
-            <p class="tel">合作QQ：81760805 | 7x24电话：{$web.contacts}</p>
-        </div>
-        <div class="plr col-s20 kefu hide-m">
-            <div class="img"><img src="__PUBLIC__/home/kefu.png"></div>
-            <div class="qq">
-                <p class="h1">售前咨询QQ</p>
-                <p class="h3"><a href="http://wpa.qq.com/msgrd?v=3&uin=81760805&site=qq&menu=yes" target="_blank"><span class="iconfont icon-service_icon"></span> 在线客服 </a></p>
-            </div>
+        <div class="copyright  col-s100 col-m100">
+            <p class="tel">{$web.contacts}</p>
+            <p>{$web.address}</p>
+            <p>© <?php echo date('Y'); ?> {$web.name} 版权所有 <a href="http://www.beian.miit.gov.cn" target="_blank" class="icp">{$web.icp}</a></p>
         </div>
     </div>
 </div>

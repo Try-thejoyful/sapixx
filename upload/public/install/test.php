@@ -114,7 +114,7 @@
 Do('base','layer','form',function(){
     var area_width = $(document).width() < 860 ? '80%' : '33%';
     $('#agreement').on('click', function () {
-        layer.open({type: 2,shadeClose: true,shade: 0.6,area: [area_width, '80%'],content: './license.html'});
+        layer.open({type: 2,title: 'SAPI++授权协议',shadeClose: true,shade: 0.6,area: [area_width, '80%'],content: './license.html'});
     })
 })
 </script>

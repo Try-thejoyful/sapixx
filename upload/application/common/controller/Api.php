@@ -26,6 +26,7 @@ class Api extends Base {
      * 初始化类
      */
     protected function initialize(){ 
+        parent::initialize();
         if(!Request::param('sapixx/d',0)){
             exit(json_encode(['code'=>403,'msg'=>'禁止非法访问']));
         }
@@ -37,6 +38,12 @@ class Api extends Base {
         $this->user       = self::getUser();
     }
 
+    /**
+     * 方法不存在
+     */
+    public function _empty(){
+        return enjson(403,'未知访问路径');
+    }
 
     /**
      * 读取小程序配置
@@ -167,13 +174,6 @@ class Api extends Base {
         }
         return enjson(404,'您的应用未上线');
     } 
-
-    /**
-     * 方法不存在
-     */
-    public function _empty(){
-        return enjson(403,'未知访问路径');
-    }
 
     /**
      * 禁止用户登录

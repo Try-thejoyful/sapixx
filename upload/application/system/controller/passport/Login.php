@@ -9,11 +9,9 @@ namespace app\system\controller\passport;
 use app\common\facade\Alisms;
 use app\common\event\Passport;
 use app\common\model\ConfigApis;
-use app\common\model\ConfigWeb;
 use app\common\model\Member;
 use app\common\model\MemberMiniapp;
 use app\common\model\MemberCloud;
-use think\facade\Log;
 use Yurun\Util\HttpRequest;
 
 class Login extends Common{
@@ -60,7 +58,8 @@ class Login extends Common{
                 return json(['code'=>0,'message'=>'密码错误或账户已被锁定']);
             }
         }else{
-            return view('passport/login/index');
+            $view['wechataccount'] =  empty(ConfigApis::Config('wechataccount')) ? 0 : 1;
+            return view('passport/login/index')->assign($view);
         }
     }
 
@@ -73,12 +72,11 @@ class Login extends Common{
         $code      = $this->request->param('code');
         $signature = $this->request->param('signature');
         $config    = ConfigApis::config('wechatcloud');
-        $configWeb = ConfigWeb::config();
-        if(empty($config) || empty($configWeb)){
+        if(empty($config) || empty($this->web)){
             return $this->error('腾讯云授权配置错误,请联系客服.');
         }
         if(md5($code.$config['encry_key']) != $signature){
-            return redirect('https://www.qcloud.com/open/authorize?scope=login&app_id=100005868487&redirect_url=https://'.$configWeb->url.'/system/passport/cloud.html');
+            return redirect('https://www.qcloud.com/open/authorize?scope=login&app_id='.$config['app_id'].'&redirect_url=https://'.$this->web->url.'/system/passport/cloud.html');
         }
         $http = new HttpRequest;
         $strsign              =  [
@@ -88,7 +86,7 @@ class Login extends Common{
             'Nonce'           => getcode(5),
             'Timestamp'       => time(),
             'userAuthCode'    => $code,
-            'Region'           =>'ap-beijing'
+            'Region'          =>'ap-beijing'
         ];
         ksort($strsign);
         $str = [];
@@ -103,7 +101,7 @@ class Login extends Common{
         $response = $http->get('https://open.api.qcloud.com/v2/index.php',$strsign);
         $json = json_decode($response->body());
         if($json->code != 0){
-            return redirect('https://www.qcloud.com/open/authorize?scope=login&app_id=100005868487&redirect_url=https://'.$configWeb->url.'/system/passport/cloud.html');
+            return redirect('https://www.qcloud.com/open/authorize?scope=login&app_id='.$config['app_id'].'&redirect_url=https://'.$this->web->url.'/system/passport/cloud.html');
         }
         Passport::clearMiniapp();
         Passport::setlogout();

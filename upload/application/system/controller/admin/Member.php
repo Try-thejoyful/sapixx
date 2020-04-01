@@ -62,14 +62,19 @@ class Member extends Admin{
         if(request()->isAjax()){
             $data = [
                 'username'         => $this->request->param('username/s'),
-                'password'         => $this->request->param('password/s'),
-                'password_confirm' => $this->request->param('repassword/s'),
+                'login_password'   => $this->request->param('password/s'),
+                'safe_password'    => $this->request->param('safe_password/s'),
                 'phone_id'         => $this->request->param('phone/d'),
                 'lock_config'      => 0,
             ];
             $validate = $this->validate($data,'Member.add');
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
+            }
+            //判断手机号是否重复
+            $info = AppMember::where(['phone_id' => $data['phone_id']])->find();
+            if(!empty($info)){
+                return json(['code'=>0,'msg'=>'注册手机账号已存在']);
             }
             $result  = AppMember::edit($data);
             if(!$result){
@@ -88,17 +93,19 @@ class Member extends Admin{
     public function edit(){
         if(request()->isAjax()){
             $data = [
-                'id'               => $this->request->param('id/d'),
-                'username'         => $this->request->param('username/s'),
-                'password'         => $this->request->param('password/s'),
-                'password_confirm' => $this->request->param('repassword/s'),
-                'phone_id'         => $this->request->param('phone/d'),
-                'lock_config'      => $this->request->param('lock_config/d',0),
+                'id'                  => $this->request->param('id/d'),
+                'username'            => $this->request->param('username/s'),
+                'phone_id'            => $this->request->param('phone/d'),
+                'edit_login_password' => $this->request->param('password/s'),
+                'edit_safe_password'  => $this->request->param('safe_password/s'),
+                'lock_config'         => $this->request->param('lock_config/d',0),
             ];
             $validate = $this->validate($data,'Member.edit');
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
+            $data['login_password'] = $data['edit_login_password'];
+            $data['safe_password']  = $data['edit_safe_password'];
             $result  = AppMember::edit($data);
             if(!$result){
                 return json(['code'=>0,'msg'=>'操作失败']);
@@ -151,40 +158,37 @@ class Member extends Admin{
      * 管理中心
      * @param integer $id 用户ID
      */
-    function manage(){
-        $id = Request::param('id/d',0);
-        if($id){
-            $condition['id'] = $id;
-        }
+    public function manage(){
         $uid = Request::param('uid/d',0);
         if($uid){
             $condition['member_id'] = $uid;
+        }
+        $id = Request::param('id/d',0);
+        if($id){
+            $condition['id'] = $id;
         }
         if(empty($condition)){
             return $this->error("参数不能为空");
         }
         Passport::clearMiniapp();
         Passport::setlogout();
-        $rel = MemberMiniapp::where($condition)->find();
-        if(empty($rel)){
-            return $this->error("当前用户未开通任何应用");
-        }else{
-            if($rel['is_lock'] == 1){
-                return $this->error("应用已被锁定,禁止管理");
+        if($id){
+            $rel = MemberMiniapp::where($condition)->find();
+            if(empty($rel)){
+                return $this->error("当前用户未开通任何应用");
             }
-            $member = AppMember::where(['id' => $rel->member_id])->find();
-            if($member['is_lock'] == 1){
-                return $this->error("帐号已被锁定,禁止管理");
+            $uid = $rel->member_id;
+            if($rel['is_lock'] == 0){
+                Passport::setMiniapp(['member_id' => $rel['member_id'],'miniapp_id' => $rel['miniapp_id'],'member_miniapp_id' => $rel['id']]);
             }
-            $param = [
-                'member_id'         => $rel['member_id'],
-                'miniapp_id'        => $rel['miniapp_id'],
-                'member_miniapp_id' => $rel['id'],
-            ];
-            Passport::setMiniapp($param);
-            Passport::setLogin($member);
-            $this->redirect(url('system/passport.index/index'),302);
-        }        
+        }
+        $member = AppMember::where(['id' => $uid])->find();
+        if(empty($member) || $member['is_lock'] == 1){
+            Passport::clearMiniapp();
+            $this->error("帐号已被锁定,禁止管理");
+        }
+        Passport::setLogin($member);
+        $this->redirect(url('system/passport.index/index'),302);
     }
 
     /**

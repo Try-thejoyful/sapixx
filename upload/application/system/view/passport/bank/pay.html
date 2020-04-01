@@ -1,12 +1,12 @@
 {layout name="passport:layout" /}
-<div class="tipbox tipbox-message mb5">友情提示：<span class="gray">请您通过网银转账、微信支付宝或自行到银行进行汇款,充值后不退款,充值前请慎重考虑。</span></div>
 <div class="tabs">
-    <ul class="tab_menu mb5">
+    <ul class="tab_menu">
         <a href="{:url('passport.bank/index')}"><li>我的应用</li></a>
         <a href="{:url('passport.bank/bill')}"><li>我的帐单</li></a>
         <a href="{:url('passport.bank/pay')}"><li class="current">账户充值</li></a>
     </ul>
 </div>
+<div class="tipbox tipbox-message mt10">友情提示：<span class="gray">充值后不退款,充值前请慎重考虑。</span></div>
 <form id="form" action="{:url('system/passport.bank/pay')}" method="post">
     <table class="formtable">
         <tr>
@@ -15,7 +15,10 @@
         </tr>
         <tr>
             <th>支付方式:</th>
-            <td><input class="radio" name="payType" type="radio" value="0" checked /> <img src="__PUBLIC__/manage/wepay.png" /></td>
+            <td>
+                <input class="radio" name="payType" type="radio" value="0" checked />
+                <svg class="icon" aria-hidden="true" style="width:20px;height:20px;vertical-align: middle;"><use xlink:href="#icon-weixinzhifu1"></use></svg>
+            </td>
         </tr>
         <tr>
             <td></td>

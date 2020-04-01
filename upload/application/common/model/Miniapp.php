@@ -49,8 +49,8 @@ class Miniapp extends Model{
      * @param integer $id
      */
     public static function lock(int $id){
-        $result = self::get($id);
-        $data['is_lock'] = $result['is_lock'] ? 0 : 1;
-        return self::where('id',$id)->update($data);
+        $result = self::where(['id' => $id])->find();
+        $result->is_lock  = $result->is_lock ? 0 : 1;
+        return $result->save();
     } 
 }

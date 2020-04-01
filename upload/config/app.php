@@ -47,7 +47,6 @@ return [
     'class_suffix'           => false,
     // 控制器类后缀
     'controller_suffix'      => false,
-
     // 默认模块名
     'default_module'         => 'system',
     // 禁止访问模块
@@ -64,7 +63,6 @@ return [
     'action_suffix'          => '',
     // 自动搜索控制器
     'controller_auto_search' => true,
-
     // PATHINFO变量名 用于兼容模式
     'var_pathinfo'           => 's',
     // 兼容PATH_INFO获取
@@ -115,5 +113,6 @@ return [
     'show_error_msg'         => true,
     // 异常处理handle类 留空使用 \think\exception\Handle
     'exception_handle'       => '',
-
+    //空模板
+    'empty_module'	         => 'system'
 ];

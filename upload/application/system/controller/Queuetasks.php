@@ -20,4 +20,5 @@ class Queuetasks extends Controller {
         $rel = Inform::smsQueue();
         return $rel ? 'SUCCESS' : 'FAIL';
     }
+    
 }

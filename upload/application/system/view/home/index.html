@@ -1,18 +1,19 @@
 {layout name="home:layout" /}
-<div class="banner">
+<div class="banner wrapper">
     <div class="wrap auto banner-text">
-        <h2>领先的小程序解决方案</h2>
-        <p>我们提供与微信生态圈紧密结合的服务，使站点不为孤岛</p>
+        <p class="inabout">
+            <h2>场景话的应用服务</h2>
+            <p>打破应用的千篇一律 - 每一款都是你的专属需求</p>
+        </p>
     </div> 
 </div>    
 <div class="wrap auto">
-    <h1 class="mtitle hide-m">定制化小程序<i class="data-line"></i></h1>
     <div class="row apps">
         {foreach $list as $rs}
             <div class="col-33 col-m100">
                 <a class="app row" href="{:url('system/home.index/review',['id' => $rs.id])}">
-                    <div class="col-20"><img src="__STATIC__/{$rs.miniapp_dir}/logo.png" class="applogo"/></div>
-                    <div class="col-80">
+                    <div class="col-30"><img src="__STATIC__/{$rs.miniapp_dir}/logo.png" class="applogo"/></div>
+                    <div class="col-70">
                         <div class="title"><h4>{$rs.title}</h4>
                             <span class="hide-m">
                                 {switch $rs.types}
@@ -33,9 +34,3 @@
         <div class="col-s100 col-m100">{$list|raw}</div>
     </div>
 </div>  
-<div class="text">
-    <div class="wrap auto">
-        <h1 class="mtitle">我们的特点<i class="data-line"></i></h1>
-        <p class="inabout">SAPI++的小程序非网上泛滥的类同应用,每一个应用都经过我们客户市场验证，清晰的盈利模式和目标客户才是你开通应用的目的。合作与开源版，详询微信：Lee_Pillar</p>
-    </div>
-</div>

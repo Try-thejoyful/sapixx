@@ -73,6 +73,7 @@ CREATE TABLE `ai_config_web` (
 CREATE TABLE `ai_member` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `bind_member_miniapp_id` int(11) DEFAULT '0',
+  `open_id` varchar(250) DEFAULT NULL,
   `parent_id` bigint(20) DEFAULT '0',
   `phone_id` bigint(15) DEFAULT NULL,
   `password` varchar(255) DEFAULT NULL,
@@ -84,6 +85,7 @@ CREATE TABLE `ai_member` (
   `login_time` int(11) DEFAULT NULL,
   `create_time` int(11) DEFAULT NULL,
   `update_time` int(11) DEFAULT NULL,
+  `ticket` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='小程序成员管理';
 
@@ -426,11 +428,9 @@ CREATE TABLE `ai_miniapp` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-
 -- ----------------------------
 -- Table structure for ai_member_cloud
 -- ----------------------------
-DROP TABLE IF EXISTS `ai_member_cloud`;
 CREATE TABLE `ai_member_cloud` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `member_id` int(11) DEFAULT NULL,
@@ -443,32 +443,11 @@ CREATE TABLE `ai_member_cloud` (
 -- ----------------------------
 -- Table structure for ai_member_cloud_product
 -- ----------------------------
-DROP TABLE IF EXISTS `ai_member_cloud_product`;
+
 CREATE TABLE `ai_member_cloud_product` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `miniapp_id` int(11) DEFAULT NULL,
   `product_id` int(11) DEFAULT '1',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
--- ----------------------------
--- Table structure for ai_member_miniapp_cloud
--- ----------------------------
-DROP TABLE IF EXISTS `ai_member_miniapp_cloud`;
-CREATE TABLE `ai_member_miniapp_cloud` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `member_id` int(11) DEFAULT NULL,
-  `signId` varchar(255) DEFAULT NULL,
-  `orderId` varchar(255) DEFAULT NULL,
-  `accountId` varchar(255) DEFAULT NULL,
-  `openId` varchar(255) DEFAULT NULL,
-  `productId` varchar(255) DEFAULT NULL,
-  `requestId` varchar(255) DEFAULT NULL,
-  `productInfo` varchar(255) DEFAULT NULL,
-  `member_miniapp_id` int(11) DEFAULT NULL,
-  `member_order_id` int(11) DEFAULT NULL,
-  `create_time` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
 SET FOREIGN_KEY_CHECKS=1;

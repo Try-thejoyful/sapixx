@@ -15,7 +15,7 @@ class Passport{
     const cookie_login       = 'wechat_siteplus';  //Cookie名称
     const cookie_login_key   = 'wechat_siteplus_key';  //Cookie名称
 
-    const cookie_miniapp        = 'miniapp';             //Cookie名称
+    const cookie_miniapp        = 'miniapp';  //Cookie名称
     const cookie_miniappe_key   = 'miniapp_sapixx#com';  //Cookie名称
     const cookie_miniapp_times  = 86400;  //Cookie名称
 
@@ -36,19 +36,17 @@ class Passport{
      */
     public static function getUser(){
         if(self::isLogin()){
-            $user = Member::where(['id'=>self::getLogin('user_id'),'is_lock' => 0])->find();
+            $user = Member::where(['id' => self::getLogin('user_id'),'is_lock' => 0])->find();
             if (empty($user)) {
                 return false;
             }
             if($user['is_lock'] == 0){
                 return $user;
-            }            
+            }
         }
         return false;
     }
     
-    
-
     /**
      * 获取登录Cookie中保存的数据
      * @param string $key数组键名(user_id、username,ucode);

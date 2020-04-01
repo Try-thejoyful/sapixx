@@ -11,12 +11,12 @@
         <td><input ="{:url('system/admin.member/isphone')}" datatype="m" class="input" type="text" name="phone" /></td>
     </tr>
     <tr>
-        <th>密码:</th>
-        <td><input class="input" type="text" name="password" /></td>
+        <th>登录密码:</th>
+        <td><input class="input" type="password" name="password" datatype="*" /></td>
     </tr>
     <tr>
-        <th>验证密码:</th>
-        <td><input placeholder="请输入验证密码" errormsg="验证密码不一致" datatype="*" recheck="password" class="input" type="password" name="repassword" /></td>
+        <th>安全密码:</th>
+        <td><input class="input" type="password" name="safe_password" datatype="n" /></td>
     </tr>
     <tr>
         <th></th>

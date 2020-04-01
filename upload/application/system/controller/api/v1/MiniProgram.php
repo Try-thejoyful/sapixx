@@ -68,7 +68,7 @@ class MiniProgram extends Base{
         $app  = Request::param('app/d');
         $official = WechatMp::isTypes($app);
         if(empty($official)){
-            return view('v1/miniprogram/bind_official_error');
+            return view('passport/api/miniprogram/bind_official_error');
         }
         if(empty($code)){
             $response = $official->oauth->scopes(['snsapi_base'])->redirect(api(1,'system/MiniProgram/bindOfficial',$app));
@@ -76,7 +76,7 @@ class MiniProgram extends Base{
         }else{
             $view['openid'] = $official->oauth->user()->getID();
             $view['app']    = $app;
-            return view('v1/miniprogram/bind_official')->assign($view);
+            return view('passport/api/miniprogram/bind_official')->assign($view);
         }
     }
 

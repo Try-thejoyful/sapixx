@@ -1,17 +1,17 @@
 {layout name="admin:layout" /}
 <div id="actionbar">
-    <div class="fn-left">
+    <div class="fn-left button-group">
         <a href="{:url('system/admin.member/index',['types'=>0])}" class="button{if $types == 0} button-green{/if}">正常</a>
         <a href="{:url('system/admin.member/index',['types'=>1])}" class="button{if $types == 1} button-green{/if}">锁定</a>
     </div>
     <div class="fn-left">
-        <form id="form" action="{:url('system/admin.member/index')}" method="get">
+        <form id="form" action="{:url('system/admin.member/index')}" method="get" class="input-group">
             <input placeholder="请输入用户完整手机号" class="input w200" type="text" name="keyword" value="{$keyword}" />
             <input type="submit" value="搜索" class="button" />
         </form>
     </div>
     <div class="fn-right">
-        <a href="{:url('system/admin.member/add')}" class="button button-blue"><i class="iconfont icon-add_icon"></i>增加</a>
+        <a href="{:url('system/admin.member/add')}" class="button button-blue"><i class="iconfont icon-add_icon"></i>增加用户</a>
     </div>
 </div>
 <div class="cards">
@@ -70,6 +70,12 @@
 <script type="text/javascript">
 Do('base', 'layer', function () {
     $('.isDel').isDel();
-    $('.isLock').actUrl();
+    $('.isLock').click(function () {
+        var url = $(this).attr("url");
+        parent.layer.confirm('锁定/解锁 ? 如锁定用户会同时锁定关联应用',{ icon: 3,title: '友情提示' }, function (index) {
+            $.getJSON(url, function (data) {window.location.reload();});
+            parent.layer.close(index);
+        });
+    })
 })
 </script>

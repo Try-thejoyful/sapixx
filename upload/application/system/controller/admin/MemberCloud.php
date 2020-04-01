@@ -41,7 +41,7 @@ class MemberCloud extends Admin{
                 return enjson(0,'操作失败');
             }
         }else{
-            $this->view->engine->layout('win');
+            $this->view->engine->layout('admin/main');
             $view['lists'] = Miniapp::order('id desc')->select();
             return view()->assign($view);
         }
@@ -71,7 +71,7 @@ class MemberCloud extends Admin{
             $id  = input('get.id/d');
             $view['info'] = MemberCloudProduct::where(['id' => $id])->find();
             $view['lists'] = Miniapp::order('id desc')->select();
-            $this->view->engine->layout('win');
+            $this->view->engine->layout('admin/main');
             return view()->assign($view);
         }
     }

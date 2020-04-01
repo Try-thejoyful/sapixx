@@ -8,6 +8,7 @@
  */
 namespace app\common\model;
 use think\Model;
+use app\common\model\Member;
 use util\Util;
 
 class MemberMiniapp extends Model{
@@ -51,7 +52,7 @@ class MemberMiniapp extends Model{
      * 用户小程序列表
      */
     public static function lists(array $param = [],$pages = []){
-        return self::view('member_miniapp', '*')
+        return self::view('member_miniapp','*')
         ->view('member','phone_id','member.id = member_miniapp.member_id')
         ->view('miniapp','types,miniapp_dir,is_wechat_pay,is_alipay_pay,is_lock as miniapp_lack,is_openapp,template_id','miniapp.id = member_miniapp.miniapp_id')
         ->view('member_miniapp_order', 'update_var', 'member_miniapp.miniapp_order_id = member_miniapp_order.id')
@@ -95,8 +96,14 @@ class MemberMiniapp extends Model{
      * @param integer $id
      */
     public static function lock(int $id){
-        $result = self::get($id);
-        $data['is_lock'] = $result['is_lock'] ? 0 : 1;
-        return self::where('id',$id)->update($data);
+        $result = self::where(['id' => $id])->find();
+        $result->is_lock = $result->is_lock ? 0 : 1;
+        if($result->is_lock == 0){
+            $member = Member::where(['id' => $result->member_id])->field('is_lock')->find();
+            if($member->is_lock == 1){
+                return false;
+            }
+        }
+        return $result->save();
     } 
 }

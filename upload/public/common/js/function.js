@@ -63,12 +63,13 @@ $.ajaxSetup({cache : false});
             url: $(this).attr("url"),
             input: $(this).attr('data') ? $(this).attr('data') : $(this).attr('id'),
             area: ['60%', '70%'],
+            title:'快捷窗口',
             reload: 0
         },options = $.extend(defaults,options);
         return this.each(function () {
             options.input != void 0 && (options.url = options.url + '?input=' + options.input);
             parent.layer.open({
-                type: 2, title: '快捷窗口', area: options.area, content: options.url, success: function (layero,index) {
+                type: 2, title: options.title,area: options.area, content: options.url, success: function (layero,index) {
                     parent.layer.getChildFrame('body', index).addClass(window.name);
                 }, end: function () {
                     1 == options.reload && parent.$("#" + window.name)[0].contentWindow.location.reload();

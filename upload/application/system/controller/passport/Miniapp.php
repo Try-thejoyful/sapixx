@@ -8,7 +8,7 @@
 namespace app\system\controller\passport;
 use app\common\facade\WechatProgram;
 use app\common\model\MemberMiniappOrder;
-use app\common\model\Miniapp as minapp;
+use app\common\model\Miniapp as ModelMiniapp;
 use app\common\model\MemberMiniappCode;
 use think\facade\Request;
 
@@ -31,22 +31,28 @@ class Miniapp extends Common{
         if($this->member_miniapp->miniapp->is_openapp){
             $this->error('非SaaS应用请自行配置应用',url('system/passport.setting/index'));
         }
+        
         $this->assign('pathMaps',[['name'=>$this->member_miniapp->appname,'url'=>'javascript:;'],['name'=>'应用管理','url'=>url("system/passport.setting/index")],['name'=>'小程序','url'=>url("system/passport.setting/edit")]]);
     }
 
     /**
-     * 小程序管理
+     * 小程序管理 
+     * is_commit = 1、2、3、4
+     * 1、基础信息设置
+     * 2、上传代码
+     * 3、提交审核
+     * 4、发布小程序
      * @access public
      */
     public function index(){
         $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
         if(!$miniapp){
-            return redirect('system/passport.setting/pushAuth',['id' => $this->member_miniapp_id,'types'=>'program']);
+            return redirect('system/passport.setting/pushAuth',['id' => $this->member_miniapp_id,'types'=>'program']); //授权失败重新授权
         }
         //查询状态
         $view['code'] = MemberMiniappCode::where(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' => $this->user->id])->find();
-        //查询审核状态
-        $view['auditid']           = [];
+        //查询审核状态 is_commit = 3 
+        $view['auditid'] = [];
         $view['auditid']['status'] = [];
         if($view['code']['is_commit'] == 3){
             $rel = $miniapp->code->getLatestAuditStatus();
@@ -66,9 +72,10 @@ class Miniapp extends Common{
         if(!file_exists(PATH_PUBLIC.$view['code']['trial_qrcode'])){
             $view['code']['trial_qrcode'] = '';
         }
+        //判断小程序类型
         return view()->assign($view);
     }
-
+    
     /**
      * 提交审核
      * @access public
@@ -76,7 +83,7 @@ class Miniapp extends Common{
     public function submitPass(){
         $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
         if(!$miniapp){
-            $this->error('微信认证失败');
+            $this->error('小程序还未授权,禁止操作');
         }
         $getcate = $miniapp->code->getCategory();  //小程序权限目录
         if($getcate['errcode'] == -1){
@@ -104,71 +111,69 @@ class Miniapp extends Common{
      * 设置域名
      */
     public function domain(){
-        //同步修正域名
-        $url['action'] = 'set';
-        $url['requestdomain']   = ['https://res.'.Request::rootDomain(),'https://'.$this->web['url']];
-        $url['wsrequestdomain'] = ['wss://res.'.Request::rootDomain(),'wss://'.$this->web['url']];
-        $url['uploaddomain']    = $url['requestdomain'];
-        $url['downloaddomain']  = $url['requestdomain'];
-        $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
-        if(!$miniapp){
-            return json(['code'=>0,'msg'=>'微信认证失败']); 
+        if(request()->isAjax()){
+            $url['action'] = 'set';
+            $url['requestdomain']   = ['https://res.'.Request::rootDomain(),'https://'.$this->web['url']];
+            $url['wsrequestdomain'] = ['wss://res.'.Request::rootDomain(),'wss://'.$this->web['url']];
+            $url['uploaddomain']    = $url['requestdomain'];
+            $url['downloaddomain']  = $url['requestdomain'];
+            $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
+            if(!$miniapp){
+                return json(['code'=>0,'msg'=>'小程序还未授权,禁止操作']); 
+            }
+            $rel = $miniapp->domain->modify($url);
+            if($rel['errcode'] > 0){
+                return json(['code'=>0,'msg'=>'服务器域名:'.$rel['errmsg']]);
+            }
+            $miniapp->domain->setWebviewDomain([Request::scheme().'://'.Request::rootDomain()]);  //设置业务域名
+            return json(['code'=>200,'msg'=>'设置域名成功']);
         }
-        $rel = $miniapp->domain->modify($url);
-        if($rel['errcode'] > 0){
-            return json(['code'=>0,'msg'=>'服务器域名:'.$rel['errmsg']]);
-        }
-        //设置业务域名
-        $miniapp->domain->setWebviewDomain([Request::scheme().'://'.Request::rootDomain()]);
-        $data['is_commit']         = 1;
-        $data['member_miniapp_id'] = $this->member_miniapp_id;
-        $data['member_id']         = $this->user['id'];
-        MemberMiniappCode::edit(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' =>$this->user['id']],$data);
-        return json(['code'=>200,'msg'=>'设置域名成功']);
     }
 
     /**
      * 上传代码
      */
     public function upCode(){
-        //读取小程序信息
-        $app = minapp::where(['id'=>$this->member_miniapp->miniapp_id,'is_lock'=>0])->find();
-        if(empty($app)){
-            return json(['code'=>200,'msg'=>'小程序不存在或暂停服务']);
-        }
-        //上传参数
-        $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
-        if(!$miniapp){
-            return json(['code'=>0,'msg'=>'微信认证失败']); 
-        }
-        $extJson = [
-            'extAppid' =>  $this->member_miniapp->miniapp_appid,
-            'ext' => [
-                "name" => $this->member_miniapp->appname,
-                "attr" => [
-                    'host'    => 'https://'.Request::host(),
-                    'miniapp' => $this->member_miniapp->service_id,
+        if(request()->isAjax()){
+            //读取小程序信息
+            $app = ModelMiniapp::where(['id'=>$this->member_miniapp->miniapp_id,'is_lock'=>0])->find();
+            if(empty($app)){
+                return json(['code'=>200,'msg'=>'小程序不存在或暂停服务']);
+            }
+            //上传参数
+            $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
+            if(!$miniapp){
+                return json(['code'=>0,'msg'=>'小程序还未授权,禁止操作']); 
+            }
+            $extJson = [
+                'extAppid' =>  $this->member_miniapp->miniapp_appid,
+                'ext' => [
+                    "name" => $this->member_miniapp->appname,
+                    "attr" => [
+                        'host'    => 'https://'.Request::host(),
+                        'miniapp' => $this->member_miniapp->service_id,
+                    ],
                 ],
-            ],
-            "window" => ['navigationBarTitleText' => $this->member_miniapp->appname]
-        ];
-        $miniapp =  $miniapp->code->commit($app->template_id,json_encode($extJson),$app->version,$app->describe);
-        //更新信息
-        $data['is_commit']         = 2;
-        $data['member_miniapp_id'] = $this->member_miniapp_id;
-        $data['member_id']         = $this->user->id;
-        MemberMiniappCode::edit(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' =>$this->user->id],$data);
-        return json(['code'=>200,'msg'=>'上传代码成功']);
+                "window" => ['navigationBarTitleText' => $this->member_miniapp->appname]
+            ];
+            $miniapp =  $miniapp->code->commit($app->template_id,json_encode($extJson),$app->version,$app->describe);
+            //更新信息
+            $data['is_commit']         = 2;
+            $data['member_miniapp_id'] = $this->member_miniapp_id;
+            $data['member_id']         = $this->user->id;
+            MemberMiniappCode::edit(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' =>$this->user->id],$data);
+            return json(['code'=>200,'msg'=>'上传代码成功']);
+        }
     }
 
      /**
      * 拉取二维码
      */
     public function getQrcode(){
-        if(request()->isPost()){
+        if(request()->isAjax()){
             $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
             if(!$miniapp){
-                return json(['code'=>0,'msg'=>'微信认证失败']); 
+                return json(['code'=>0,'msg'=>'小程序还未授权,禁止操作']); 
             }
             $qrcode = $miniapp->code->getQrCode();
             $data['trial_qrcode']      = widget('common/Qrcode/saveQcode',['str' => $qrcode,'qrname' => 'miniapp_'.$this->member_miniapp_id]);
@@ -185,20 +190,20 @@ class Miniapp extends Common{
      * 提交审核
      */
     public function addPass(){
-        if(request()->isPost()){
+        if(request()->isAjax()){
             $data = [
                 'cate' => $this->request->param('cate/a'),
                 'page' => $this->request->param('page/a'),
                 'name' => $this->request->param('name/a'),
                 'tag'  => $this->request->param('tag/a'),
             ];
-            $validate = $this->validate($data,'Open.addpass');
+            $validate = $this->validate($data,'open.addpass');
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             } 
             $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
             if(!$miniapp){
-                return json(['code'=>0,'msg'=>'微信认证失败']); 
+                return json(['code'=>0,'msg'=>'小程序还未授权,禁止操作']); 
             }   
             //读取分类
             $getcate = $miniapp->code->getCategory();
@@ -229,14 +234,14 @@ class Miniapp extends Common{
      * @access public
      */
     public function restPass(){
-        if(request()->isPost()){
+        if(request()->isAjax()){
             $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
             if(!$miniapp){
-                return json(['code'=>0,'msg'=>'微信认证失败']); 
+                return json(['code'=>0,'msg'=>'小程序还未授权,禁止操作']); 
             }
             $rel = $miniapp->code->withdrawAudit();
             if($rel['errcode'] == 0){
-                $data['is_commit']         = 1;
+                $data['is_commit']         = 2;
                 $data['member_miniapp_id'] = $this->member_miniapp_id;
                 $data['member_id']         = $this->user->id;
                 MemberMiniappCode::edit(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' => $this->user->id],$data);

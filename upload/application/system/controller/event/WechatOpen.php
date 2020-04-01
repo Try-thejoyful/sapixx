@@ -7,10 +7,8 @@
  */
 namespace app\system\controller\event;
 use think\Controller;
-use think\facade\Log;
-use app\allwin\model\AllwinEcardUser;
 use app\common\event\User;
-use app\common\model\User as userInfo;
+use app\common\model\User as ModelUser;
 use app\common\facade\Inform;
 use app\common\facade\WechatMp;
 use app\common\facade\WechatProgram;
@@ -22,6 +20,7 @@ use EasyWeChat\Kernel\Messages\Image;
 use EasyWeChat\Kernel\Messages\News;
 use EasyWeChat\Kernel\Messages\NewsItem;
 use EasyWeChat\Kernel\Messages\Media;
+use app\allwin\model\AllwinEcardUser;
 use Exception;
 
 class WechatOpen extends Controller{
@@ -36,17 +35,18 @@ class WechatOpen extends Controller{
             $server = WechatMp::openConfig()->server;
             // 处理授权成功事件
             $server->push(function ($message) {
-                Log::write(json_encode($message),'auth_success');
+
             }, Guard::EVENT_AUTHORIZED);
             // 处理授权更新事件
             $server->push(function ($message) {
-                Log::write(json_encode($message),'auth_update');
+
             }, Guard::EVENT_UPDATE_AUTHORIZED);
             // 处理授权取消事件
             $server->push(function ($message) {
-                Log::write(json_encode($message),'auth_unauth');
+
             }, Guard::EVENT_UNAUTHORIZED);
-            return $server->serve();
+            $server->serve();
+            return response("success");
         }catch (Exception $e) {
             $this->error($e->getMessage());
         }
@@ -70,19 +70,19 @@ class WechatOpen extends Controller{
                             if ($message['Content'] == "TESTCOMPONENT_MSG_TYPE_TEXT") {
                                 return 'TESTCOMPONENT_MSG_TYPE_TEXT_callback';
                             } else {
-                                $authCode = explode(":", $message['Content'])[1];
-                                return $authCode."_from_api";
+                                $authCode = explode(":",$message['Content'])[1];
+                                return new Text($authCode."_from_api");
                             }
                             break;
                         default;
-                            return '错误信息';
+                            return '平台验证';
                             break;
                     }
                 });
             } else {
                 $miniapp = MemberMiniapp::whereOr(['miniapp_appid' => $appid,'mp_appid' => $appid])->field('id,miniapp_appid,mp_appid')->find();
                 if(empty($miniapp)){
-                    return '未找到应用';
+                    return response("未找到应用");
                 }
                 $member_miniapp_id = $miniapp->id;
                 $is_miniapp        = 0;
@@ -99,18 +99,18 @@ class WechatOpen extends Controller{
                         $keyword = $message['Content'];
                     }
                     switch ($keyword) {
-                        case 'user_del_card'://用户删除会员卡
+                        case 'user_del_card': //用户删除会员卡
                             AllwinEcardUser::where(['code' => $message['UserCardCode']])->update(['is_del' => 1]);
                             break;
-                        case 'card_sku_remind'://会员卡库存不足100
+                        case 'card_sku_remind': //会员卡库存不足100
                             //后台管理员微信通知
                             Inform::sms(User::isFounder($member_miniapp_id)->user_id,$member_miniapp_id,['title' =>'业务进展通知','type' => '会员卡','content' =>'会员卡库存不足，请尽快补充']);
                             break;
-                        case 'user_get_card'://用户领取会员卡
+                        case 'user_get_card': //用户领取会员卡
                             if($message['IsRestoreMemberCard'] == 1){ //用户删除后找回卡片
                                 AllwinEcardUser::where(['code' => $message['UserCardCode']])->update(['is_del' => 0]);
                             }else{ //用户领取新卡片
-                                $info = userInfo::where(['official_uid' => $message['FromUserName']])->find();
+                                $info = ModelUser::where(['official_uid' => $message['FromUserName']])->find();
                                 $ecardUser = AllwinEcardUser::where(['member_miniapp_id' => $member_miniapp_id,'uid' => $info['id'],'card_id' => $message['CardId'],'is_del' => 0])->find();
                                 if($ecardUser){
                                     return;

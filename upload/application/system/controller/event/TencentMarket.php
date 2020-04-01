@@ -58,12 +58,13 @@ class TencentMarket extends Controller{
                 //创建云市场用户
                 $info = MemberCloud::where(['openId' => $openId])->find();
                 if(empty($info)){
-                    $data['username']    = '腾讯云'.getcode(5);
-                    $data['password']    = password_hash(md5($openId),PASSWORD_DEFAULT);
-                    $data['login_time']  = time();
-                    $data['login_ip']    = request()->ip();
-                    $data['update_time'] = time();
-                    $data['create_time'] = time();
+                    $data['username']      = '腾讯云'.getcode(5);
+                    $data['password']      = password_hash(md5($openId),PASSWORD_DEFAULT);
+                    $data['safe_password'] = password_hash(md5('123456'),PASSWORD_DEFAULT); 
+                    $data['login_time']    = time();
+                    $data['update_time']   = time();
+                    $data['create_time']   = time();
+                    $data['login_ip']      = request()->ip();
                     $last_id =  Member::insertGetId($data);
                     MemberCloud::create(['member_id'=>$last_id,'openId' => $openId,'create_time'=> time()]);
                 }else{

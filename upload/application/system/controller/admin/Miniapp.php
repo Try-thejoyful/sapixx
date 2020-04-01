@@ -6,19 +6,20 @@
  * 应用管理
  */
 namespace app\system\controller\admin;
-use think\Db;
-use think\Validate;
-use think\facade\Config;
-use think\facade\Request;
 use app\common\event\Admin;
 use app\common\model\Miniapp as AppMiniapp;
 use app\common\model\MemberMiniapp;
 use app\common\model\MemberMiniappOrder;
 use app\common\model\User;
+use app\system\model\MemberBank;
+use app\system\model\MemberBankBill;
 use app\system\event\AppConfig;
 use app\system\event\Install;
+use think\facade\Config;
+use think\facade\Request;
+use think\facade\Validate;
+use think\Db;
 use Exception;
-
 
 class Miniapp extends Common{
 
@@ -78,7 +79,7 @@ class Miniapp extends Common{
                 'is_openapp'    => $param['is_openapp'],
                 'describe'      => $param['describe'],
                 'view_pic'      => Request::root(true)."/static/{$dir}/logo.png",
-                'style_pic'     => [Request::root(true)."/static/{$dir}/view.png"],
+                'style_pic'     => [Request::root(true)."/static/{$dir}/logo.png"],
                 'content'       => $param['describe'],
                 'expire_day'    => 0,
                 'sell_price'    => 0,
@@ -265,7 +266,7 @@ class Miniapp extends Common{
      */
     public function authorizar(int $types = 0,int $miniapp_id = 0){
         $keyword = $this->request->param('keyword');
-        $$types = $types ? 1 : 0;
+        $types = $types ? 1 : 0;
         $condition   = [];
         $condition[] = ['member_miniapp.is_lock','=',$types];
         if(!empty($keyword)){
@@ -282,6 +283,11 @@ class Miniapp extends Common{
         }
         $view['keyword'] = $this->request->param('keyword');
         $view['list']    = MemberMiniapp::lists($condition,['types' => $types,'miniapp_id' => $miniapp_id]);
+        $view['miniapp_num']  = AppMiniapp::where(['is_lock' => 0])->count();
+        $view['member_miniapp_num']   = MemberMiniapp::where(['is_lock' => 0])->count();
+        $view['consume'] = MemberBankBill::where(['state' => 1])->sum('money');
+        $view['money']   = MemberBank::sum('money');
+        $view['consume'] = MemberBankBill::where(['state' => 1])->sum('money');
         $view['types']      = $types;
         $view['miniapp_id'] = $miniapp_id;
         return view()->assign($view);
@@ -363,11 +369,10 @@ class Miniapp extends Common{
      */
     public function islockAuthorizar(int $id){
         $result = MemberMiniapp::lock($id);
-        if(!$result){
-            return json(['code'=>0,'message'=>'操作失败']);
-        }else{
-            return json(['code'=>200,'message'=>'操作成功']);
+        if($result){
+            return enjson(200);
         }
+        return enjson(0,'解锁失败,请先解除用户锁定。');
     }
 
     /**

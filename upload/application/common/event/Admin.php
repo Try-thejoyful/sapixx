@@ -13,12 +13,12 @@ use encrypter\Encrypter;
 class Admin{
 
     //管理登录
-    const session_scope = 'sapixx_com';           //SESSION作用域
+    const session_scope = 'sapixx_com';   //SESSION作用域
     const session_name  = 'sapixx_system_admin';  //SESSION值
 
     //管理应用
     const cookie_miniapp  = 'admin_miniapp';           //Cookie名称
-    const cookie_key      = 'admin_miniapp_key_var';   //Cookie名称
+    const cookie_key      = 'admin_miniapp_key_var';  //Cookie名称
 
     /**
      * ##########################################

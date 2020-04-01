@@ -7,7 +7,6 @@ return [
             ['name' => '客户应用','url' => url('system/admin.miniapp/authorizar'),'icon' => 'yingyongyuanma'],
             ['name' => '用户管理','url' => url('system/admin.member/index'),'icon' => 'my_icon'],
             ['name' => '应用管理','url' => url('system/admin.miniapp/index'),'icon' => 'setup_icon'],
-
         ]
     ],
     [
@@ -16,9 +15,8 @@ return [
         'menu' => [
             ['name' => '开放平台', 'url' => url('system/admin.setting/wechatOpen')],
             ['name' => '微信支付', 'url' => url('system/admin.setting/wechatPay')],
-            ['name' => '扫码登录', 'url' => url('system/admin.setting/wechatOpenLogin')],
-            ['name' => '腾讯云市场','url' => url('system/admin.setting/wechatCloud')],
-            ['name' => '云市场应用','url' => url('system/admin.memberCloud/index')],
+            ['name' => '服务号', 'url' => url('system/admin.setting/wechatAccount')],
+            ['name' => '腾讯云市场','url' => url('system/admin.memberCloud/index')],
         ]
     ],
     [
@@ -26,7 +24,7 @@ return [
         'icon' => 'zhifubao',
         'menu' => [
             ['name' => '短信服务','url' => url('system/admin.setting/aliSms')],
-            ['name' => '阿里云市场','url' => url('system/admin.setting/aliApi')],
+            ['name' => '阿里云市场','url' => url('system/admin.setting/aliApi')]
         ]
     ],
     [

@@ -80,7 +80,7 @@
                     <tr>
                         <th>演示二维码:<input type="hidden" name="qrcode" id="qrcode" value="{$info.qrcode}" /></th>
                         <td>
-                        <div url="{:url('system/admin.common/upload')}" class="img-review fn-cp win {if !$info.qrcode} selectimg{/if}" data="qrcode" id="review">
+                        <div url="{:url('system/admin.common/upload')}" class="img-review win" data="qrcode" id="review">
                             {if $info.qrcode}<img src="{$info.qrcode}">{/if}
                         </div>
                     </td>

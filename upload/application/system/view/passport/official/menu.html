@@ -1,20 +1,15 @@
 {layout name="passport:layout" /}
 <div class="titlebar">
-    <svg class="icon fn-f18" aria-hidden="true"><use xlink:href="#icon-wechat"></use></svg> 公众号菜单
-</div>
-<div class="tipbox tipbox-error mb10">
-    <span class="fn-f14 fn-fb red">友情提示：</span><br />
-    {if $member_miniapp.miniapp.is_openapp == 0}
-        1、如果授权过期,请用公众号管理员微信重新扫码授权。<a href="{:url('system/passport.setting/pushAuth',['id' => $member_miniapp_id,'types'=>'mp'])}" type="button" class="button button-mini button-green" /> <i class="iconfont icon-erweima1"></i>重新授权</a><br />
-    {else}
-        1、你要使用公众号管理功能，必须在<a href="{:url('system/passport.setting/edit')}" class="blue">应用配置</a>中正确配置您的公众号信息。
-    {/if}
-</div>
-<div class="tabs">
-    <ul class="tab_menu">
-        <a href="{:url('passport.official/index')}"><li class="current">公众号菜单</li></a>
-        <a href="{:url('passport.keyword/official')}"><li>应答服务</li></a>
-    </ul>
+    <div class="fn-left">
+        <svg class="icon" aria-hidden="true"><use xlink:href="#icon-gongzuorizhi"></use></svg> 公众号管理
+    </div>
+    <div class="fn-right button-group">
+        {if $member_miniapp.miniapp.is_openapp == 0}
+           <a href="{:url('system/passport.setting/pushAuth',['id' => $member_miniapp_id,'types'=>'mp'])}" type="button" class="button button-red" /> <i class="iconfont icon-license"></i>公众号授权</a>
+        {else}
+            <a href="{:url('system/passport.setting/edit')}" class="button button-red"> <i class="iconfont icon-setup_icon"></i>公众号配置</a>
+        {/if}
+    </div>
 </div>
 <div class="wechat_box">
     <div class="wechat">
@@ -30,11 +25,13 @@
         </div>
     </div>
     <div class="wechat_lists">
-        <div id="actionbar" class="button-group">
-            {if $action_btn}
-                <a href="javascript:;" url="{:url('passport.official/menuAdd',['parent_id' => $parent_id])}" class="button button-green win"><i class="iconfont icon-add_icon"></i>增加自定义菜单</a>
-            {/if}
-            <button class="button button-blue weixin_menu"><i class="iconfont icon-wechat"></i>立即同步当前菜单</button>
+        <div id="actionbar">
+            <div class="fn-left button-group">
+                {if $action_btn}
+                    <a href="javascript:;" url="{:url('passport.official/menuAdd',['parent_id' => $parent_id])}" class="button button-green win"><i class="iconfont icon-add_icon"></i>增加自定义菜单</a>
+                {/if}
+                <button class="button button-blue weixin_menu"><i class="iconfont icon-wechat"></i>立即同步当前菜单</button>
+            </div>
         </div>
         <div class="tipbox tipbox-warning mb10">
             友情提示：<span class="gray"><p>1、添加公众号菜单后必须点击同步菜单功能,才能同步您的公众号菜单</p><p>2、一级菜单不超过3个，二级菜单不超过5个。</p></span>

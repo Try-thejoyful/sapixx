@@ -100,21 +100,20 @@ class Setting extends Common{
                 $validate = $this->validate($data,'miniapp.editApp');
             }            
             if(true !== $validate){
-                return json(['code'=>0,'msg'=>$validate]);
+                return enjson(0,$validate);
             }
             if($data['is_psp'] == 1){
                 if(empty($data['psp_appid'])){
-                    return json(['code'=>0,'msg'=>'服务商支付开启的,必须填写服务商AppID']);
+                    return enjson(0,'服务商支付开启的,必须填写服务商AppID');
                 }
             }else{
                 $data['psp_appid'] = '0';
             }
             $result  = MemberMiniapp::editer($data);
-            if(!$result){
-                return json(['code'=>0,'msg'=>'操作失败']);
-            }else{
-                return json(['code'=>200,'msg'=>'操作成功','url'=>url('system/passport.setting/edit')]);
+            if($result){
+                return enjson(200,'成功',['url' => url('system/passport.setting/edit')]);
             }
+            return enjson(0);
         }else{
             return view();
         }
@@ -155,10 +154,9 @@ class Setting extends Common{
                 $result  = MemberPayment::insert($data);
             }
             if($result){
-                return json(['code'=>200,'msg'=>'操作成功','url'=>url('system/passport.setting/wepay')]);
-            }else{
-                return json(['code'=>0,'msg'=>'操作失败']);
+                return enjson(200,'成功',['url' => url('system/passport.setting/wepay')]);
             }
+            return enjson(0);
         }else{
             $rel = MemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->member_miniapp_id])->find();
             $view['config'] = json_decode($rel['config'],true);
@@ -200,10 +198,9 @@ class Setting extends Common{
                 $result  = MemberPayment::insert($data);
             }
             if($result){
-                return json(['code'=>200,'msg'=>'操作成功','url'=>url('system/passport.setting/alipay')]);
-            }else{
-                return json(['code'=>0,'msg'=>'操作失败']);
+                return enjson(200,'成功',['url' => url('system/passport.setting/alipay')]);
             }
+            return enjson(0);
         }else{
             $rel = MemberPayment::where(['apiname'=>'alipay','member_miniapp_id'=>$this->member_miniapp_id])->find();
             $view['config'] = json_decode($rel['config'],true);
@@ -227,10 +224,9 @@ class Setting extends Common{
                 $result = MemberWechatTpl::create(['member_miniapp_id'=>$this->member_miniapp_id,'tplmsg_common_wechat' => $rules['tplmsg_common_wechat'],'tplmsg_common_app' => $rules['tplmsg_common_app']]);
             }
             if($result){
-                return json(['code'=>200,'msg'=>'保存成功','url'=>url('system/passport.setting/tplmsg')]);
-            }else{
-                return json(['code'=>0,'msg'=>'保存失败']);
+                return enjson(200,'成功',['url' => url('system/passport.setting/tplmsg')]);
             }
+            return enjson(0);
         }else{
             $view['info'] = MemberWechatTpl::where(['member_miniapp_id'=>$this->member_miniapp_id])->find();
             return view()->assign($view);
@@ -244,28 +240,32 @@ class Setting extends Common{
      * @return json
      */
     public function pushAuth(string $types){
-        try {
-            //在此查询看看当前应用是公众号还是小程序
-            if($this->member_miniapp->is_lock == 1){
-                $this->error('当前应用已停止服务');
-            }
-            if($this->member_miniapp->miniapp->is_openapp){
-                $this->error('应用不支持扫码授权,请手动配置',url('system/passport.setting/edit'));
-            }
-            //查询授权是否过期
-            $appid  = $types == 'mp' ? $this->member_miniapp->mp_appid : $this->member_miniapp->miniapp_appid;
-            if(!empty($appid)){
-                $assess = MemberMiniappToken::accessToken($this->member_miniapp_id,$appid);
-                if ($assess) {
-                    $url = $types == 'mp' ? url('system/passport.official/index'):url('system/passport.miniapp/edit');
-                    $this->success('授权未过期,不用重复授权',$url);
-                }
-            }
-            $url = WechatMp::openConfig()->getPreAuthorizationUrl(url('system/passport.setting/authCallback',['id' => $this->member_miniapp_id],true,true));
-            return redirect($url); 
-        }catch (Exception $e) {
-            $this->error('您的应用未获得授权,缺少 component_verify_ticket'); 
+        //在此查询看看当前应用是公众号还是小程序
+        if($this->member_miniapp->is_lock == 1){
+            $this->error('当前应用已停止服务');
         }
+        if($this->member_miniapp->miniapp->is_openapp){
+            $this->error('应用不支持扫码授权,请手动配置',url('system/passport.setting/edit'));
+        }
+        //查询授权是否过期
+        $appid  = $types == 'mp' ? $this->member_miniapp->mp_appid : $this->member_miniapp->miniapp_appid;
+        if(!empty($appid)){
+            try {
+                $assess = MemberMiniappToken::accessToken($this->member_miniapp_id,$appid);
+            }catch (Exception $e) {
+                $this->error($e->getMessage());
+            }
+            if ($assess) {
+                $url = $types == 'mp' ? url('system/passport.official/index'):url('system/passport.miniapp/edit');
+                $this->success('授权未过期,请10分钟后再试。',$url);
+            }
+        }
+        try {
+            $url = WechatMp::openConfig()->getPreAuthorizationUrl(url('system/passport.setting/authCallback',['id' => $this->member_miniapp_id],true,true));
+        }catch (Exception $e) {
+            $this->error($e->getMessage());
+        }
+        return redirect($url); 
     }
        
     /**
@@ -274,61 +274,73 @@ class Setting extends Common{
      * @return json
      */
     public function authCallback(){
-        try {
-            //在此查询看看当前应用是公众号还是小程序
-            if($this->member_miniapp->is_lock == 1){
-                $this->error('当前应用已停止服务');
-            }
-            if($this->member_miniapp->miniapp->is_openapp){
-                $this->error('应用不支持扫码授权,请手动配置',url('system/passport.setting/edit'));
-            }
-            if(Request::get('state/s') == 'STATE'){
-                $this->error('您禁止了微信授权,所以暂时无权创建应用',url('system/passport.setting/index'));
-            }
-            $openPlatform = WechatMp::openConfig();
-            //获取授权的管家信息
-            $appinfo = $openPlatform->handleAuthorize();
-            if(!empty($appinfo['errcode'])){
-                $this->error($appinfo['errmsg']);
-            }
-            $appid = $appinfo['authorization_info']['authorizer_appid']; 
-            //根据凭证获取的应用信息
-            $miniProgram = $openPlatform->getAuthorizer($appid);
-            if(empty($miniProgram['authorizer_info']['head_img'])){
-                $this->error('应用未设置Logo,请先去微信官方平台设置Logo');
-            }
-            if(empty($miniProgram['authorizer_info']['MiniProgramInfo'])){
-                $app_data['mp_appid']           = $appid;  //公众号
-                $app_data['mp_head_img']        = $miniProgram['authorizer_info']['head_img'];
-                $app_data['mp_qrcode_url']      = $miniProgram['authorizer_info']['qrcode_url'];
-            }else{
-                $app_data['miniapp_appid']      = $appid;  //小程序
-                $app_data['miniapp_head_img']   = $miniProgram['authorizer_info']['head_img'];
-                $app_data['miniapp_qrcode_url'] = $miniProgram['authorizer_info']['qrcode_url'];
-            }
-            $app_data['is_open'] = 1;
-            MemberMiniapp::where(['id' => $this->member_miniapp_id])->update($app_data);
-            //更新授权信息
-            $at['member_miniapp_id'] = $this->member_miniapp_id;
-            $at['appid']             = $appid;
-            $at['access_token']      = $appinfo['authorization_info']['authorizer_access_token'];
-            $at['expires_in']        = $appinfo['authorization_info']['expires_in'];
-            $at['refresh_token']     = $appinfo['authorization_info']['authorizer_refresh_token'];
-            MemberMiniappToken::edit($at);
-            //设置授权域名
-            if(!empty($miniProgram['authorizer_info']['MiniProgramInfo'])){
-                $url['action'] = 'set';
-                $url['requestdomain']   = ['https://res.'.Request::rootDomain(),'https://'.$this->web->url];
-                $url['wsrequestdomain'] = ['wss://res.'.Request::rootDomain(),'wss://'.$this->web->url];
-                $url['uploaddomain']    = $url['requestdomain'];
-                $url['downloaddomain']  = $url['requestdomain'];
-                $domain = WechatProgram::isTypes($this->member_miniapp_id)->domain;
-                $domain->modify($url);
-                $domain->setWebviewDomain([Request::scheme().'://'.Request::rootDomain()]);    //设置业务域名
-            }
-            return redirect('system/passport.setting/index'); 
-        }catch (Exception $e) {
-            return $e->getMessage();
+        //在此查询看看当前应用是公众号还是小程序
+        if($this->member_miniapp->is_lock == 1){
+            $this->error('当前应用已停止服务');
         }
+        if($this->member_miniapp->miniapp->is_openapp){
+            $this->error('应用不支持扫码授权,请手动配置',url('system/passport.setting/edit'));
+        }
+        if(Request::get('state/s') == 'STATE'){
+            $this->error('您禁止了微信授权,所以暂时无权创建应用',url('system/passport.setting/index'));
+        }
+        $openPlatform = WechatMp::openConfig();
+        if(empty($openPlatform)){
+            $this->error('应用未配置开放平台授权信息');
+        }
+        try {
+            $appinfo = $openPlatform->handleAuthorize();
+        }catch (Exception $e) {
+            $this->error($e->getMessage());
+        }
+        if(!empty($appinfo['errcode'])){
+            $this->error($appinfo['errmsg']);
+        }
+        $appid = $appinfo['authorization_info']['authorizer_appid']; 
+        //根据凭证获取的应用信息
+        $miniProgram = $openPlatform->getAuthorizer($appid);
+        if(empty($miniProgram['authorizer_info'])){
+            $this->error('授权信息读取失败');
+        }
+        $head_img  = $miniProgram['authorizer_info']['head_img'] ?? '';
+        if(empty($miniProgram['authorizer_info']['MiniProgramInfo'])){
+            if($miniProgram['authorizer_info']['service_type_info']['id'] != 2){
+                $this->error('不支持订阅号');
+            }
+            if($miniProgram['authorizer_info']['verify_type_info']['id'] < 0){
+                $this->error('未通过微信认证的服务号禁止接入');
+            }
+            $app_data['mp_appid']           = $appid;  //公众号
+            $app_data['mp_head_img']        = $head_img;
+            $app_data['mp_qrcode_url']      = $miniProgram['authorizer_info']['qrcode_url'];
+        }else{
+            if($miniProgram['authorizer_info']['verify_type_info']['id'] < 0){
+                $this->error('未通过微信认证的小程序禁止接入');
+            }
+            $app_data['miniapp_appid']      = $appid;  //小程序
+            $app_data['miniapp_head_img']   = $head_img;
+            $app_data['miniapp_qrcode_url'] = $miniProgram['authorizer_info']['qrcode_url'];
+        }
+        $app_data['is_open'] = 1;
+        MemberMiniapp::where(['id' => $this->member_miniapp_id])->update($app_data);
+        //更新授权信息
+        $at['member_miniapp_id'] = $this->member_miniapp_id;
+        $at['appid']             = $appid;
+        $at['access_token']      = $appinfo['authorization_info']['authorizer_access_token'];
+        $at['expires_in']        = $appinfo['authorization_info']['expires_in'];
+        $at['refresh_token']     = $appinfo['authorization_info']['authorizer_refresh_token'];
+        MemberMiniappToken::edit($at);
+        //设置授权域名
+        if(!empty($miniProgram['authorizer_info']['MiniProgramInfo'])){
+            $url['action'] = 'set';
+            $url['requestdomain']   = ['https://res.'.Request::rootDomain(),'https://'.$this->web->url];
+            $url['wsrequestdomain'] = ['wss://res.'.Request::rootDomain(),'wss://'.$this->web->url];
+            $url['uploaddomain']    = $url['requestdomain'];
+            $url['downloaddomain']  = $url['requestdomain'];
+            $domain = WechatProgram::isTypes($this->member_miniapp_id)->domain;
+            $domain->modify($url);
+            $domain->setWebviewDomain([Request::scheme().'://'.Request::rootDomain()]);    //设置业务域名
+        }
+        return redirect('system/passport.setting/index'); 
     } 
 }

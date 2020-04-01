@@ -7,8 +7,22 @@
  */
 namespace app\common\controller;
 use think\Controller;
+use app\common\model\ConfigWeb;
 
 class Base extends Controller{
 
+    protected $web;      //站点参数
+
+    protected function initialize(){
+        $this->web      = ConfigWeb::config();  //当前站点配置
+        $this->assign(['web'=> $this->web]);
+    }
+    
+    /**
+     * 方法不存在
+     */
+    public function _empty(){
+        return $this->error('访问的页面不存在');
+    }
 
 }

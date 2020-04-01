@@ -7,8 +7,8 @@
  */
 namespace app\common\controller;
 use think\facade\Request;
-use app\common\model\ConfigWeb;
 use app\common\event\User;
+use app\common\model\MemberMiniapp;
 use encrypter\Encrypter;
 
 class Official extends Base{
@@ -17,12 +17,12 @@ class Official extends Base{
     protected $member_miniapp_id;   //访问小程序ID
     protected $service_id;          //访问小程序的服务ID
     protected $user;                //登录后用户
-    protected $web;                 //站点参数
     
     /**
      * 初始化类
      */
     protected function initialize(){
+        parent::initialize();
         //读取应用
         $this->miniapp  = self::apiAccess();
         if(!$this->miniapp){
@@ -37,12 +37,10 @@ class Official extends Base{
         //设置常用参数
         $this->member_miniapp_id     = $this->miniapp->id;
         $this->service_id            = $this->miniapp->service_id;
-        $this->web                   = ConfigWeb::config(); //当前站点配置
         $this->ucode                 = User::getUcode(); //邀请码
         //传参数到模板调用
         $assign['user']              = $this->user;
         $assign['invite_code']       = $this->user ? $this->user['invite_code']:'';
-        $assign['web']               = $this->web;
         $assign['miniapp']           = $this->miniapp;
         $assign['member_miniapp_id'] = $this->member_miniapp_id;
         $assign['ucode']             = $this->ucode;
@@ -55,7 +53,7 @@ class Official extends Base{
      * @return boolean
      */
     protected function backUrl(){
-        $url     = input('backurl','','strip_tags'); 
+        $url     = $this->request->param('backurl','','strip_tags'); 
         $referer = Request::header('referer');
         if (empty($url) && isset($referer)) {
             return $referer;
@@ -68,8 +66,8 @@ class Official extends Base{
      * 接口认证
      * @return void
      */
-    protected function apiAccess() {
-        $app = Request::param('app/d',0);
-        return model('MemberMiniapp')->where(['id' => $app,'is_lock' => 0])->field('id,appname,service_id,create_time,update_time,mp_appid,miniapp_appid')->cache(360)->find();
+    protected function apiAccess(int $app = 0) {
+        return MemberMiniapp::where(['id' => $app,'is_lock' => 0])->field('id,appname,service_id,create_time,update_time,mp_appid,miniapp_appid')->cache(360)->find();
     }
+
 }

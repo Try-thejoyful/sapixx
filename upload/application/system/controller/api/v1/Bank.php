@@ -19,17 +19,17 @@ class Bank extends Base{
     }
 
     /**
-     * 提交个人提现信息
+     * 绑定个人应用信息
      **/ 
     public function bind(){
         if (request()->isPost()) {
             $data = [
-                'name'              => $this->request->param('name/s', '', 'htmlspecialchars'),
-                'bankname'          => $this->request->param('bankname/s', '','htmlspecialchars'),
-                'idcard'            => $this->request->param('idcard/s', '', 'htmlspecialchars'),
-                'bankid'            => $this->request->param('bankid/s', '', 'htmlspecialchars'),
+                'name'              => $this->request->param('name/s'),
+                'bankname'          => $this->request->param('bankname/s'),
+                'idcard'            => $this->request->param('idcard/s'),
+                'bankid'            => $this->request->param('bankid/s'),
                 'bankid_confirm'    => $this->request->param('bankid_confirm/s'),
-                'safepassword'      => $this->request->param('safepassword/s', '','htmlspecialchars'),
+                'safepassword'      => $this->request->param('safepassword/s'),
             ];
             $validate = $this->validate($data, 'Bank.bind');
             if (true !== $validate) {

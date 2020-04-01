@@ -6,26 +6,14 @@
  * 浏览器无权限访问控制基类
  */
 namespace app\common\controller;
-use app\common\model\ConfigWeb;
 
 class Home extends Base{
 
-    protected $web; //站点参数
-    
-    /**
+     /**
      * 初始化类
      */
-    protected function initialize(){
-        $this->web     = ConfigWeb::config();
-        $assign['web'] = $this->web;
-        $this->assign($assign);
-    }
-
-    /**
-     * 方法不存在
-     */
-    public function _empty(){
-        return $this->error('访问的页面不存在');
-    }
+    protected function initialize(){ 
+        parent::initialize();
+    } 
 
 }

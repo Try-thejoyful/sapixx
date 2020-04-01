@@ -21,6 +21,7 @@
             <a href="{:url('system/passport.bank/bill')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-chuzhijine"></use></svg><p>财务</p></li></a>
         {/if} 
         <a href="{:url('system/passport.message/index')}" target="iframe"><li id="message"><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-wodefankui"></use></svg><p>消息</p></li></a>
+        <a href="{:url('system/passport.support/index')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-service_icon"></use></svg><p>工单</p></li></a>
     </ul>
     <div class="user">
         <ul>
@@ -35,10 +36,10 @@
 <div id="main" style="left:{$member_miniapp_id?214:74}px"><iframe id="iframe" name="iframe" src="{$welcome}" frameborder="0"></iframe></div>
 <div id="layer">
     {if !$user->parent_id}
-    <div class="item"><a href="{:url('system/passport.bank/index')}" target="iframe"><i class="iconfont icon-chuzhijine"></i> 财务管理</a></div>
-    <div class="item"><a href="{:url('system/passport.member/index')}" target="iframe"><i class="iconfont icon-my_icon"></i> 个人资料</a></div>
+    <div class="item"><a href="{:url('system/passport.member/index')}" target="iframe"><i class="iconfont icon-my_icon"></i> 帐号设置</a></div>
+    <div class="item fn-cp password divider" url="{:url('system/passport.member/safepassword')}"><i class="iconfont icon-security"></i> 安全密码</div>
     {/if}
-    <div class="item divider password fn-cp" url="{:url('system/passport.index/password')}"><i class="iconfont icon-xiugaidenglumima"></i> 修改密码</div>
+    <div class="item fn-cp password divider" url="{:url('system/passport.index/password')}"><i class="iconfont icon-xiugaidenglumima"></i> 登录密码</div>
     <div class="item"><a href="{:url('system/passport.login/logout')}" target="main"><i class="iconfont icon-shutdown_icon"></i> 退出管理</a></div>
 </div>
 <div class="leftlayer" id="applayer" class="fn-hide">
@@ -97,14 +98,14 @@ Do('base','layer','tip','tpl',function(){
     $(".shortcut").powerFloat({offsets:{x:0,y:5},showDelay: 100,hoverHold: false,targetMode: "remind",targetAttr: "tip",position: "2-1"});
     $(".userinfo").powerFloat({eventType:"hover",targetMode:'common',targetAttr:"rel",position:"3-4"});
     //定时访问
-    setInterval(function(){$.ajax({
-        url:"{:url('system/passport.message/count')}",
-        success:function(req){
+    setInterval(function(){
+        $.getJSON("{:url('system/passport.message/count')}",function(req){
             if(req.data > 0){
-                layer.tips('您有一条新的信息', '#message',{tips: [2, '#f4615c']});
+                layer.tips('您有一条新的信息','#message',{tips: [2,'#f4615c']});
             }
-        }
-    })},10000);
+        })
+    },10000);
+    {if !$user.phone_id}$('#navtpl').popup({area:['600px','350px'],reload:1,url:"{:url('system/passport.member/phone')}"}){/if}
 });
 function nav(app,url) {
     $.getJSON(url,{id: app},function (data) {

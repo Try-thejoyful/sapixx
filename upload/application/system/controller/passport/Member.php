@@ -8,6 +8,7 @@
 namespace app\system\controller\passport;
 use app\common\model\Member as AppMember;
 use app\system\model\MemberBank;
+use app\common\facade\Alisms;
 
 class Member extends Common{
 
@@ -83,8 +84,9 @@ class Member extends Common{
         }
         if(request()->isPost()){
             $data = [
-                'id'                   => $this->user['id'],
-                'login_password'       => $this->user->safe_password ? $this->request->param('safe_password/s') : $this->request->param('login_password/s'),
+                'id'                   => $this->user->id,
+                'phone_id'             => $this->request->param('phone_id/s'),
+                'sms_code'             => $this->request->param('sms_code/s'),
                 'safepassword'         => $this->request->param('password/s'),
                 'safepassword_confirm' => $this->request->param('repassword/s'),
             ];
@@ -93,17 +95,11 @@ class Member extends Common{
                 return json(['code'=>0,'msg'=>$validate]);
             }
             //验证密码
-            if($this->user->safe_password){
-                if(!password_verify(md5($data['login_password']),$this->user->safe_password)) {
-                    return json(['code'=>0,'msg'=>"安全密码错误"]);
-                }
-            }else{
-                if(!password_verify(md5($data['login_password']),$this->user->password)) {
-                    return json(['code'=>0,'msg'=>"登录密码错误"]);
-                }
+            if(!password_verify(md5($data['login_password']),$this->user->safe_password)) {
+                return json(['code'=>0,'msg'=>"安全密码错误"]);
             }
             //验证码通过
-            $result = AppMember::updateSafePasspord($data['id'],$data['safepassword']);
+            $result = AppMember::updateSafePasspord($this->user->id,$data['safepassword']);
             if($result){
                 return json(['code'=>200,'msg'=>'修改成功','url' => url('system/passport.member/index')]);
             }else{
@@ -236,6 +232,33 @@ class Member extends Common{
             return json(['code' => 0,'msg'=>'操作失败']);
         }else{
             return json(['code' =>200,'msg'=>'操作成功']);
+        }
+    }
+
+    /**
+     * 获取登录/找回密码等验证码
+     */
+    public function getLoginSms(){
+        if(request()->isPost()){
+            $data = [
+                'phone_id' => $this->request->param('phone/s')
+            ];
+            $validate = $this->validate($data,'AliSms.getsms');
+            if(true !== $validate){
+                return json(['code'=>0,'message'=>$validate]);
+            }
+            //判断是否登录
+            if($data['phone_id'] != $this->user->phone_id){
+                return json(['code'=>0,'message'=>"请输入正确的手机号"]);
+            }
+            $user  = AppMember::where(['phone_id' => $this->user->phone_id])->find();
+            if(empty($user)) {
+                return json(['code'=>0,'message'=>"用户不存在"]);
+            }
+            $sms = Alisms::putSms($this->user->phone_id);
+            return json($sms);
+        }else{
+            return $this->error("404 NOT FOUND");
         }
     }
 }

@@ -60,6 +60,7 @@ class Index extends Common{
             $view['appname'] = '应用中心';
             $view['welcome'] = url('system/passport.appshop/index');
         }
+        //判断帐号是否设置手机号
         return view('passport/index/index')->assign($view);
     }
 
@@ -110,32 +111,23 @@ class Index extends Common{
         if(request()->isAjax()){
             $data = [
                 'id'               => $this->user->id,
-                'login_password'   => $this->user->safe_password ? Request::param('safe_password') : Request::param('login_password'),
+                'login_password'   => Request::param('safe_password'),
                 'password'         => Request::param('password/s'),
                 'password_confirm' => Request::param('repassword/s'),
             ];
             $validate = $this->validate($data,'Member.password');
             if(true !== $validate){
-                return json(['code'=>0,'msg'=>$validate]);
+                return enjson(0,$validate);
             }
             //验证密码
-            if($this->user->safe_password){
-                if(!password_verify(md5($data['login_password']),$this->user->safe_password)) {
-                    return json(['code'=>0,'msg'=>"安全密码错误"]);
-                }
-            }else{
-                if(!password_verify(md5($data['login_password']),$this->user->password)) {
-                    return json(['code'=>0,'msg'=>"登录密码错误"]);
-                }
+            if(!password_verify(md5($data['login_password']),$this->user->safe_password)) {
+                return enjson(0,"安全密码错误");
             }
-            //验证码通过
-            $data['login'] = Passport::getUser();
-            $result = Member::upDatePasspowrd($data['id'],$data['password']);
+            $result = Member::upDatePasspowrd($this->user->id,$data['password']);
             if($result){
-                return json(['code'=>200,'msg'=>'修改成功','url' => url('system/passport.login/logout')]);
-            }else{
-                return json(['code'=>0,'msg'=>'修改失败']);
+                return enjson(200,"修改成功",['url' => url('system/passport.login/logout')]);
             }
+            return enjson(0);
         }else{
             return view();
         }
@@ -170,7 +162,6 @@ class Index extends Common{
             return json(['code'=>200,'msg'=>'操作成功','url'=>url('system/passport.index/index')]);
         }
     }
-
 
    /**
      * 用户已经开通的应用（弹窗选项）

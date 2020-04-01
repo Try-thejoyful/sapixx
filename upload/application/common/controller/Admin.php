@@ -6,27 +6,20 @@
  * 后台管理基础控制器
  */
 namespace app\common\controller;
-use app\common\model\ConfigWeb;
 use app\common\model\Miniapp;
 use app\common\event\Admin as AdminLogin;
 class Admin extends Base {
 
-
-    protected $web;      //站点参数
-    protected $miniapp;  //当前管理应用
+    protected $miniapp = [];  //当前管理应用
 
     protected function initialize(){
+        parent::initialize();
         self::isLogin(); //判断是否登录
         $miniapp_id = AdminLogin::getMiniapp();
-        $miniapp    = [];
         if($miniapp_id){
-            $miniapp = Miniapp::where(['id' => $miniapp_id])->field('id,title,is_openapp,miniapp_dir')->find();
+            $this->miniapp = Miniapp::where(['id' => $miniapp_id])->field('id,title,is_openapp,miniapp_dir')->find();
         }
-        $this->web         = ConfigWeb::config();  //当前站点配置
-        $this->miniapp     = $miniapp;  //当前站点配置
-        $assign['web']     = $this->web;
-        $assign['miniapp'] = $miniapp;
-        $this->assign($assign);
+        $this->assign(['miniapp'=> $this->miniapp]);
     }
 
     /**
@@ -49,15 +42,8 @@ class Admin extends Base {
         }
         if(!AdminLogin::getLoginSession()){
             AdminLogin::setlogoutSession(); 
-            $this->redirect(url('system/admin.index/logout'),302);
+            return redirect('system/admin.index/logout',302);
         }
         return true;
-    }
-
-    /**
-     * 方法不存在
-     */
-    public function _empty(){
-        return $this->error('访问的页面不存在');
     }
 }

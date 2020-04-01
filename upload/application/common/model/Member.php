@@ -7,6 +7,7 @@
  * 用户管理 Table<ai_member>
  */
 namespace app\common\model;
+use app\common\model\MemberMiniapp;
 use think\Model;
 
 class Member extends Model{
@@ -32,12 +33,17 @@ class Member extends Model{
         $data['login_ip']    = request()->ip();
         $data['login_time']  = time();
         $data['update_time'] = time();
-        $data['password']    = password_hash(md5($param['password']),PASSWORD_DEFAULT);
+        if(!empty($param['login_password'])){
+            $data['password']  = password_hash(md5($param['login_password']),PASSWORD_DEFAULT);
+        }
+        if(!empty($param['safe_password'])){
+            $data['safe_password'] = password_hash(md5($param['safe_password']),PASSWORD_DEFAULT);
+        }
         if(isset($param['id']) && $param['id'] > 0){
             return self::where('id',$param['id'])->update($data);
         }else{
-            $data['create_time']  = time();
-            $data['parent_id']    = 0;
+            $data['create_time']   = time();
+            $data['parent_id']     = 0;
             return self::insert($data);
         }
     }
@@ -91,13 +97,14 @@ class Member extends Model{
             return ['code'=>0,'message'=>'帐号已被注册'];
         }
         //验证码通过
-        $data['phone_id']    = $param['phone_id'];
-        $data['username']    = $param['username'];
-        $data['password']    = password_hash(md5($param['login_password']),PASSWORD_DEFAULT);
-        $data['login_time']  = time();
-        $data['login_ip']    = request()->ip();
-        $data['update_time'] = time();
-        $data['create_time'] = time();
+        $data['phone_id']      = $param['phone_id'];
+        $data['username']      = $param['username'];
+        $data['password']      = password_hash(md5($param['login_password']),PASSWORD_DEFAULT);
+        $data['safe_password'] = password_hash(md5('123456'),PASSWORD_DEFAULT);  //设置初始安全密码
+        $data['login_time']    = time();
+        $data['login_ip']      = request()->ip();
+        $data['update_time']   = time();
+        $data['create_time']   = time();
         $last_id =  self::insertGetId($data);
         if($last_id){
             return ['code'=>200,'message'=>'注册成功','data' => ['id' => $last_id]];
@@ -162,6 +169,19 @@ class Member extends Model{
     } 
 
     /**
+     * 验证登录密码
+     * @param  int $user_id 用户ID
+     * @param  string $password 验证的安全密码
+     */
+    public static function checkPasspord(int $uid,string $password){
+        $info = self::where(['id' => $uid])->find();
+        if(password_verify(md5($password),$info->getAttr('password'))) {
+            return true;
+        }
+        return false;
+    } 
+
+    /**
      * 更新安全密码
      * @param  array $param 更新的用户信息
      */
@@ -194,6 +214,9 @@ class Member extends Model{
     public static function lock(int $id){
         $result = self::where(['id' => $id])->find();
         $result->is_lock = $result->is_lock ? 0 : 1;
+        if($result->is_lock){
+            MemberMiniapp::where(['member_id' => $id])->update(['is_lock' => 1]);
+        }
         return $result->save();
     } 
 }

@@ -9,9 +9,8 @@ namespace app\system\controller\admin;
 use app\common\controller\Admin;
 use app\common\model\ConfigApis;
 use app\common\model\ConfigWeb;
-use app\system\model\MemberCloudProduct;
 use think\facade\Request;
-use app\common\model\Miniapp;
+
 class Setting extends Admin{
 
     public function initialize() {
@@ -45,10 +44,9 @@ class Setting extends Admin{
                 $result = ConfigWeb::create($data);
             }
             if($result){
-                return json(['code'=>200,'data' => ['url' => url('system/admin.setting/webConfig')],'msg'=>'操作成功']);
-            }else{
-                return json(['code'=>0,'msg'=>'操作失败']);
+                return enjson(200,'成功',['url'=>url('system/admin.setting/webConfig')]);
             }
+            return enjson(0);
         }else{
             $view['pathMaps']  = [['name' => '站点配置','url' => url("system/admin.setting/webConfig")]];
             $view['info']  = ConfigWeb::config();
@@ -75,26 +73,28 @@ class Setting extends Admin{
             }
             $result  = ConfigApis::edit($apiname,$data);
             if($result){
-                return json(['code'=>200,'msg'=>'操作成功','url'=>url('system/admin.setting/wechatPay')]);
-            }else{
-                return json(['code'=>0,'msg'=>'操作失败']);
+                return enjson(200,'成功',['url'=>url('system/admin.setting/wechatPay')]);
             }
+            return enjson(0);
         }else{
             $view['info']      = ConfigApis::config($apiname);
             $view['pathMaps']  = [['name' => '微信支付配置','url' => url("system/admin.setting/wechatPay")]];
             return view()->assign($view); 
         }
     }
- 
-    /**
-     * 微信接口配置
+
+     /**
+     * 微信服务号
      */
-    public function wechatOpenLogin() {
-        $apiname = 'wechatlogin';
+    public function wechatAccount() {
+        $apiname = 'wechataccount';
         if(request()->isPost()){
             $data = [
+                'qrcode'  => $this->request->param('qrcode/s'),
                 'app_id'  => $this->request->param('app_id/s'),
                 'secret'  => $this->request->param('secret/s'),
+                'token'   => $this->request->param('token/s'),
+                'aes_key' => $this->request->param('aes_key/s'),
             ];
             $validate = $this->validate($data,'Config.'.$apiname);
             if(true !== $validate){
@@ -102,17 +102,16 @@ class Setting extends Admin{
             }
             $result  = ConfigApis::edit($apiname,$data);
             if($result){
-                return json(['code'=>200,'msg'=>'操作成功','url'=>url('system/admin.setting/wechatopenlogin')]);
-            }else{
-                return json(['code'=>0,'msg'=>'操作失败']);
+                return enjson(200,'成功',['url'=>url('system/admin.setting/wechatAccount')]);
             }
+            return enjson(0);
         }else{
             $view['info']      = ConfigApis::config($apiname);
-            $view['pathMaps']  = [['name' => '扫码登录','url' => url("system/admin.setting/wechatopenlogin")]];
+            $view['pathMaps']  = [['name' => '微信服务号','url' => url("system/admin.setting/wechatAccount")]];
             return view()->assign($view); 
         }
     }
-
+    
     /**
      * 云市场
      */
@@ -132,10 +131,9 @@ class Setting extends Admin{
             }
             $result  = ConfigApis::edit($apiname,$data);
             if($result){
-                return json(['code'=>200,'msg'=>'操作成功','url'=>url('system/admin.setting/wechatCloud')]);
-            }else{
-                return json(['code'=>0,'msg'=>'操作失败']);
+                return enjson(200,'成功',['url'=>url('system/admin.setting/wechatCloud')]);
             }
+            return enjson(0);
         }else{
             $view['info']      = ConfigApis::config($apiname);
             $view['pathMaps']  = [['name' => '云市场','url' => url("system/admin.setting/wechatCloud")]];
@@ -162,10 +160,9 @@ class Setting extends Admin{
             }
             $result  = ConfigApis::edit($apiname,$data);
             if($result){
-                return json(['code'=>200,'msg'=>'操作成功','url'=>url('system/admin.setting/wechatOpen')]);
-            }else{
-                return json(['code'=>0,'msg'=>'操作失败']);
+                return enjson(200,'成功',['url'=>url('system/admin.setting/wechatOpen')]);
             }
+            return enjson(0);
         }else{
             $view['info']      = ConfigApis::config($apiname);
             $view['pathMaps']  = [['name' => '开放平台配置','url' => url("system/admin.setting/wechatOpen")]];
@@ -184,6 +181,7 @@ class Setting extends Admin{
                 'aes_key'   => $this->request->param('aes_key/s'),
                 'secret'    => $this->request->param('secret/s'),
                 'sign_name' => $this->request->param('sign_name/s'),
+                'product'   => $this->request->param('product/s'),
                 'tpl_id'    => $this->request->param('tpl_id/s'),
                 'price'     => $this->request->param('price/s'),
             ];
@@ -193,10 +191,9 @@ class Setting extends Admin{
             }
             $result  = ConfigApis::edit($apiname,$data);
             if($result){
-                return json(['code'=>200,'msg'=>'操作成功','url'=>url('system/admin.setting/aliSms')]);
-            }else{
-                return json(['code'=>0,'msg'=>'操作失败']);
+                return enjson(200,'成功',['url'=>url('system/admin.setting/aliSms')]);
             }
+            return enjson(0);
         }else{
             $view['info']      = ConfigApis::config($apiname);
             $view['pathMaps']  = [['name' => '短信模板','url' => url("system/admin.setting/aliSms")]];
@@ -205,7 +202,7 @@ class Setting extends Admin{
     }
 
     /**
-     * 阿里短信接口配置
+     * 阿里云市场配置
      */
     public function aliApi() {
         $apiname = 'aliapi';
@@ -220,13 +217,12 @@ class Setting extends Admin{
             }
             $result  = ConfigApis::edit($apiname,$data);
             if($result){
-                return json(['code'=>200,'msg'=>'操作成功','url'=>url('system/admin.setting/aliApi')]);
-            }else{
-                return json(['code'=>0,'msg'=>'操作失败']);
+                return enjson(200,'成功',['url'=>url('system/admin.setting/aliApi')]);
             }
+            return enjson(0);
         }else{
             $view['info']      = ConfigApis::config($apiname);
-            $view['pathMaps']  = [['name' => '短信模板','url' => url("system/admin.setting/aliApi")]];
+            $view['pathMaps']  = [['name' => '阿里云市场配置','url' => url("system/admin.setting/aliApi")]];
             return view()->assign($view); 
         }
     }

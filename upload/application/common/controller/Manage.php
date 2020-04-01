@@ -7,39 +7,33 @@
  */
 namespace app\common\controller;
 use app\common\model\MemberMiniapp;
-use app\common\model\ConfigWeb;
 use app\common\event\Passport;
 
 class Manage extends Base {
 
-    protected $web;                   //站点参数
     protected $user;                  //用户信息
-    protected $member_miniapp_id = 0;     //当前管理用户小程序ID
-    protected $member_miniapp;       //当前管理的小程序信息
+    protected $member_miniapp_id = 0; //当前管理用户小程序ID
+    protected $member_miniapp;        //当前管理的小程序信息
     
     /**
      * 初始化类
      */
     protected function initialize(){ 
+        parent::initialize();
         $this->user = self::isLogin();      //如果登录返回当前登录的用户信息
-        $this->web  = ConfigWeb::config();  //当前站点配置
         if(Passport::getMiniapp()){
             $this->member_miniapp_id = Passport::getMiniapp()['member_miniapp_id'];
             $this->member_miniapp    = MemberMiniapp::where(['id' => $this->member_miniapp_id])->find();
+            if(!$this->member_miniapp){
+                Passport::clearMiniapp();
+            }
         }
         $assign['member_miniapp_id'] = $this->member_miniapp_id;
         $assign['member_miniapp']    = $this->member_miniapp;
         $assign['user']              = $this->user;
-        $assign['web']               = $this->web;
         $this->assign($assign);
     }
     
-    /**
-     * 方法不存在
-     */
-    public function _empty(){
-        return $this->error('访问的页面不存在');
-    }
     
     /**
      * 判断管理员是否登录

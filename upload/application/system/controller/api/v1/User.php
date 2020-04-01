@@ -3,7 +3,7 @@
  * @copyright   Copyright (c) 2017 https://www.sapixx.com All rights reserved.
  * @license     Licensed (http://www.apache.org/licenses/LICENSE-2.0).
  * @author      pillar<ltmn@qq.com>
- * 平台用户小接口
+ * 平台用户接口
  */
 namespace app\system\controller\api\v1;
 use app\system\controller\api\Base;

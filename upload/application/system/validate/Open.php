@@ -11,20 +11,20 @@ use think\Validate;
 class Open extends Validate{
 
     protected $rule = [
-        'page' => 'require|array',
-        'cate' => 'require|array',
-        'name' => 'require|array',
-        'tag'  => 'require|array',
+        'page'                 => 'require|array',
+        'cate'                 => 'require|array',
+        'name'                 => 'require|array',
+        'tag'                  => 'require|array',
     ];
     
     protected $message = [
-        'page' => '页面路径必须填写',
-        'cate' => '页面目录必须填写',
-        'name' => '页面名称必须填写',
-        'tag'  => '页面标签必须填写',
+        'page'                 => '页面路径必须填写',
+        'cate'                 => '页面目录必须填写',
+        'name'                 => '页面名称必须填写',
+        'tag'                  => '页面标签必须填写',
     ];
 
     protected $scene = [
-        'addpass' => ['cate','page','name','tag'],
+        'addpass' => ['cate','page','name','tag']
     ];
 }
