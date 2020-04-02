@@ -26,7 +26,7 @@ class Official extends Base{
         //读取应用
         $this->miniapp  = self::apiAccess();
         if(!$this->miniapp){
-            $this->error('访问公众号服务出错');
+            $this->error('应用停止服务');
         }
         //判断是否授权登录
         $this->user = User::getUser();
@@ -66,8 +66,9 @@ class Official extends Base{
      * 接口认证
      * @return void
      */
-    protected function apiAccess(int $app = 0) {
-        return MemberMiniapp::where(['id' => $app,'is_lock' => 0])->field('id,appname,service_id,create_time,update_time,mp_appid,miniapp_appid')->cache(360)->find();
+    protected function apiAccess() {
+        $appid = $this->request->param('app/d',0);
+        return MemberMiniapp::where(['id' => $appid,'is_lock' => 0])->field('id,appname,service_id,create_time,update_time,mp_appid,miniapp_appid')->cache(360)->find();
     }
 
 }
