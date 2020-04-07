@@ -17,7 +17,7 @@ use app\system\event\AppConfig;
 use app\system\event\Install;
 use think\facade\Config;
 use think\facade\Request;
-use think\facade\Validate;
+use think\Validate;
 use think\Db;
 use Exception;
 
@@ -271,7 +271,7 @@ class Miniapp extends Common{
         $condition[] = ['member_miniapp.is_lock','=',$types];
         if(!empty($keyword)){
             $data['keyword'] = $keyword;
-            $is_mobile = Validate::make()->rule('keyword', 'mobile')->check($data);
+            $is_mobile = Validate::make()->rule('keyword','mobile')->check($data);
             if($is_mobile){
                 $condition[] = ['member.phone_id','=',$keyword];   
             }else{

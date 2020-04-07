@@ -134,13 +134,13 @@ ul.pagination li.disabled:hover{background-color:#fff;}
 .loading{width: 200px;height: 60px;text-align: center;vertical-align: middle;display: table-cell;overflow: hidden;background-color: #FFF;border: dashed 1px #e5e5e5;}
 /*进度条*/
 .crumbs {height: 42px;overflow: hidden;line-height: 42px;display: flex}
-.crumbs li {flex: 1;overflow: visible;text-align: center;position: relative;font-size: 14px;background: #666;color: #f1f1f1;}
+.crumbs li {flex: 1;overflow: visible;text-align: center;position: relative;font-size: 14px;background: #E9ECF3;color: #333;}
 .crumbs li.pass {background: #3399ff;color: #fff;}
 .crumbs li.pass i {border-color: transparent transparent transparent #3399ff;z-index: 102;}
 .crumbs li.off {background: #DD514C;color: #fff;}
 .crumbs li.off i {border-color: transparent transparent transparent #DD514C;z-index: 102;}
 .crumbs li em {position: absolute;right: -26px;top: -5px;width: 0;height: 0;line-height: 0;border-width: 26px 0 26px 26px;border-color: transparent transparent transparent #fff;border-style: dashed dashed dashed solid;z-index: 101;}
-.crumbs li i {position: absolute;right: -20px;top: 0px;width: 0;height: 0;line-height: 0;border-width: 21px 0 21px 21px;border-color: transparent transparent transparent #666;border-style: dashed dashed dashed solid;z-index: 102;}
+.crumbs li i {position: absolute;right: -20px;top: 0px;width: 0;height: 0;line-height: 0;border-width: 21px 0 21px 21px;border-color: transparent transparent transparent #E9ECF3;border-style: dashed dashed dashed solid;z-index: 102;}
 /* 信息统计 */
 .cards{display: -webkit-box;display: -ms-flexbox;display: flex;-webkit-box-align: start;-ms-flex-align: start;align-items: flex-start;;}
 .cards a.card{color: #4c5161;}

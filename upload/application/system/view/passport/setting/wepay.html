@@ -1,15 +1,5 @@
 {layout name="passport:layout" /}
-<div class="titlebar">
-    <svg class="icon fn-f18" aria-hidden="true"><use xlink:href="#icon-wechat"></use></svg> 微信支付
-</div>
-<div class="tipbox tipbox-message mb5">友情提示：<br />
-    <span class="gray">
-        1、您的微信支付证书和证书密钥是您的安全凭证,平台承诺不做任何其它用途,但任何应用不是绝对安全,若出现证书被黑客非法使用造成损失的,平台将不承担任何损失,所以请谨慎上传您的支付证书和证书密钥。<br />
-        {if $member_miniapp.is_psp == 1}
-        2、微信服务商模式下,请配置您的微信服务商商户号。
-        {/if}
-    </span>
-</div>
+
 <div class="tabs">
 <ul class="tab_menu">
     <a href="{:url('passport.setting/index')}"><li>关于应用</li></a>
@@ -18,6 +8,14 @@
     {if $member_miniapp.miniapp.is_alipay_pay}<a href="{:url('passport.setting/alipay')}"><li>支付宝</li></a>{/if}
     {if !empty($member_miniapp->mp_appid) || !empty($member_miniapp->miniapp_appid)}<a href="{:url('passport.setting/tplmsg')}"><li>模板消息</li></a>{/if}
 </ul>
+</div>
+<div class="tipbox tipbox-message mt5">友情提示：<br />
+    <span class="gray">
+        1、您的微信支付证书和证书密钥是您的安全凭证,平台承诺不做任何其它用途,但任何应用不是绝对安全,若出现证书被黑客非法使用造成损失的,平台将不承担任何损失,所以请谨慎上传您的支付证书和证书密钥。<br />
+        {if $member_miniapp.is_psp == 1}
+        2、微信服务商模式下,请配置您的微信服务商商户号。
+        {/if}
+    </span>
 </div>
 <form id="form" action="{:url('system/passport.setting/wepay',['id'=>$member_miniapp.id])}">
 <input type="hidden" name="id" value="{$member_miniapp.id}" /> 

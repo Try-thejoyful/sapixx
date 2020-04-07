@@ -30,7 +30,8 @@ class Official extends Common{
         }
         if($this->member_miniapp->miniapp->is_openapp == 0){
             if(empty(WechatMp::isTypes($this->member_miniapp_id))){
-                $this->redirect('system/passport.setting/pushAuth',['id' => $this->member_miniapp_id,'types'=>'mp']);exit;
+                $this->redirect('system/passport.setting/pushAuth',['id' => $this->member_miniapp_id,'types'=>'mp']);
+                exit;
             }
         }
         $this->assign('pathMaps',[['name'=>$this->member_miniapp->appname,'url'=>'javascript:;'],['name'=>'应用管理','url'=>url("system/passport.setting/index")],['name'=>'公众号管理','url'=>url("system/passport.official/index")]]);

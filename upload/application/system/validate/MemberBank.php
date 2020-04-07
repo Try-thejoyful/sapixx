@@ -25,7 +25,7 @@ class MemberBank extends Validate{
     ];
 
     protected $scene = [
-        'buy'      => ['id','member_id','safepassword'], //购买应用
+        'buy'      => ['id','title','member_id','safepassword'], //购买应用
         'recharge' => ['member_id','money'], //充值
     ];
 }

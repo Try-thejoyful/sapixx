@@ -7,20 +7,18 @@
  */
 namespace app\system\controller\event;
 use think\Controller;
-use app\common\event\User;
-use app\common\model\User as ModelUser;
-use app\common\facade\Inform;
 use app\common\facade\WechatMp;
 use app\common\facade\WechatProgram;
 use app\common\model\MemberMiniapp;
 use app\common\model\MemberKeyword;
+use app\common\model\MemberMiniappToken;
 use EasyWeChat\OpenPlatform\Server\Guard;
 use EasyWeChat\Kernel\Messages\Text;
 use EasyWeChat\Kernel\Messages\Image;
 use EasyWeChat\Kernel\Messages\News;
 use EasyWeChat\Kernel\Messages\NewsItem;
 use EasyWeChat\Kernel\Messages\Media;
-use app\allwin\model\AllwinEcardUser;
+use think\facade\Log;
 use Exception;
 
 class WechatOpen extends Controller{
@@ -35,15 +33,16 @@ class WechatOpen extends Controller{
             $server = WechatMp::openConfig()->server;
             // 处理授权成功事件
             $server->push(function ($message) {
-
+                Log::write($message,'EVENT_AUTHORIZED');
             }, Guard::EVENT_AUTHORIZED);
             // 处理授权更新事件
             $server->push(function ($message) {
-
+                Log::write($message,'EVENT_UPDATE_AUTHORIZED');
             }, Guard::EVENT_UPDATE_AUTHORIZED);
-            // 处理授权取消事件
+            //处理授权取消事件
             $server->push(function ($message) {
-
+                MemberMiniappToken::where(['authorizer_appid' => $message['AuthorizerAppid']])->delete();
+                Log::write($message,'EVENT_UNAUTHORIZED');
             }, Guard::EVENT_UNAUTHORIZED);
             $server->serve();
             return response("success");
@@ -75,17 +74,17 @@ class WechatOpen extends Controller{
                             }
                             break;
                         default;
-                            return '平台验证';
+                            return new Text("wecaht open account verify");
                             break;
                     }
                 });
             } else {
                 $miniapp = MemberMiniapp::whereOr(['miniapp_appid' => $appid,'mp_appid' => $appid])->field('id,miniapp_appid,mp_appid')->find();
                 if(empty($miniapp)){
-                    return response("未找到应用");
+                    return response("app not found");
                 }
                 $member_miniapp_id = $miniapp->id;
-                $is_miniapp        = 0;
+                $is_miniapp = 0;
                 if($miniapp->mp_appid == $appid){
                     $app = WechatMp::isTypes($member_miniapp_id);
                 }else{
@@ -98,71 +97,40 @@ class WechatOpen extends Controller{
                     }else{
                         $keyword = $message['Content'];
                     }
-                    switch ($keyword) {
-                        case 'user_del_card': //用户删除会员卡
-                            AllwinEcardUser::where(['code' => $message['UserCardCode']])->update(['is_del' => 1]);
-                            break;
-                        case 'card_sku_remind': //会员卡库存不足100
-                            //后台管理员微信通知
-                            Inform::sms(User::isFounder($member_miniapp_id)->user_id,$member_miniapp_id,['title' =>'业务进展通知','type' => '会员卡','content' =>'会员卡库存不足，请尽快补充']);
-                            break;
-                        case 'user_get_card': //用户领取会员卡
-                            if($message['IsRestoreMemberCard'] == 1){ //用户删除后找回卡片
-                                AllwinEcardUser::where(['code' => $message['UserCardCode']])->update(['is_del' => 0]);
-                            }else{ //用户领取新卡片
-                                $info = ModelUser::where(['official_uid' => $message['FromUserName']])->find();
-                                $ecardUser = AllwinEcardUser::where(['member_miniapp_id' => $member_miniapp_id,'uid' => $info['id'],'card_id' => $message['CardId'],'is_del' => 0])->find();
-                                if($ecardUser){
-                                    return;
-                                }
-                                AllwinEcardUser::create(['member_miniapp_id' => $member_miniapp_id,'card_id' => $message['CardId'],'code' => $message['UserCardCode'],'uid' => $info['id'],'outer_str' => isset($message['OuterStr']) ? $message['OuterStr'] : '','create_time' => time()]);
+                    $rel = MemberKeyword::where(['member_miniapp_id' => $member_miniapp_id,'is_miniapp' => $is_miniapp,'keyword' => $keyword])->find();
+                    if(empty($rel)){
+                        return;
+                    }
+                    switch ($rel->type) {
+                        case 'link':
+                            $item = ['title' => $rel->title,'description' => $rel->content,'url' => $rel->url];
+                            if($is_miniapp){
+                                $item['thumb_url'] = $rel->image;
+                            }else{
+                                $item['image'] = $rel->image;
                             }
-                            return;
+                            $items = [new NewsItem($item)];
+                            $msg = new News($items);
                             break;
-                        case 'card_pass_check'://会员卡通过审核
-                            //后台管理员微信通知
-                            Inform::sms(User::isFounder($member_miniapp_id)->user_id,$member_miniapp_id,['title' =>'业务进展通知','type' => '会员卡','content' =>'会员卡已过审核']);
+                        case 'image':
+                            $msg = new Image($rel->media_id);
                             break;
-                        case 'card_not_pass_check'://会员卡未通过审核
-                            //后台管理员微信通知
-                            Inform::sms(User::isFounder($member_miniapp_id)->user_id,$member_miniapp_id,['title' =>'业务进展通知','type' => '会员卡','content' =>'会员卡未通过审核']);
+                        case 'media':
+                            $msg = new Media($rel->media_id,'mpnews'); //mpnews、mpvideo、voice、image
                             break;
                         default:
-                            $rel = MemberKeyword::where(['member_miniapp_id' => $member_miniapp_id,'is_miniapp' => $is_miniapp,'keyword' => $keyword])->find();
-                            if(empty($rel)){
-                                return;
-                            }
-                            switch ($rel->type) {
-                                case 'link':
-                                    $item = ['title' => $rel->title,'description' => $rel->content,'url' => $rel->url];
-                                    if($is_miniapp){
-                                        $item['thumb_url'] = $rel->image;
-                                    }else{
-                                        $item['image'] = $rel->image;
-                                    }
-                                    $items = [new NewsItem($item)];
-                                    $msg = new News($items);
-                                    break;
-                                case 'image':
-                                    $msg = new Image($rel->media_id);
-                                    break;
-                                case 'media':
-                                    $msg = new Media($rel->media_id,'mpnews'); //mpnews、 mpvideo、voice、image
-                                    break;
-                                default:
-                                    $msg = new Text($rel->content);
-                                    break;
-                            }
-                            if($is_miniapp){
-                                WechatProgram::isTypes($member_miniapp_id)->customer_service->message($msg)->to($message['FromUserName'])->send();
-                            }else{
-                                return $msg;
-                            }
+                            $msg = new Text($rel->content);
                             break;
+                    }
+                    if($is_miniapp){
+                        WechatProgram::isTypes($member_miniapp_id)->customer_service->message($msg)->to($message['FromUserName'])->send();
+                    }else{
+                        return $msg;
                     }
                 });
             }
             $app->server->serve()->send();
+            return response("wechat event message");
         }catch (Exception $e) {
             $this->error($e->getMessage());
         }

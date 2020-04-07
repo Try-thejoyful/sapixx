@@ -11,6 +11,7 @@ use app\common\model\MemberPayment;
 use app\common\model\MemberMiniappToken;
 use app\common\model\MemberMiniappOrder;
 use app\common\model\MemberWechatTpl;
+use app\common\model\MemberMiniappCode;
 use app\common\facade\WechatMp;
 use app\common\facade\WechatProgram;
 use think\facade\Request;
@@ -57,6 +58,45 @@ class Setting extends Common{
         }
         $view['logo']    = empty($head_img) ? "/static/{$this->member_miniapp->miniapp->miniapp_dir}/logo.png" : $head_img;
         $view['miniapp'] = MemberMiniappOrder::where(['member_id' => $this->user->id,'miniapp_id' => $this->member_miniapp->miniapp->id])->count(); 
+        $view['is_authorize'] = 0;
+        /**
+         * 开放平台信息小程序管理 
+         * is_commit = 1、2、3、4
+         * 1、基础信息设置
+         * 2、上传代码
+         * 3、提交审核
+         * 4、发布小程序
+         */
+        if(!$this->member_miniapp->miniapp->is_openapp && $this->member_miniapp->miniapp_appid){
+            $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
+            if($miniapp){
+                $view['is_authorize']      = 1;
+                $view['auditid']['status'] = 0;  //审核通过
+                //查询状态
+                $view['code'] = MemberMiniappCode::where(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' => $this->user->id])->find();
+                //查询审核状态 is_commit = 3 
+                if($view['code']['is_commit'] == 3){
+                    $rel = $miniapp->code->getLatestAuditStatus();
+                    if($rel['errcode']  == 0){
+                        $view['auditid'] = $rel;
+                    }
+                }
+                //已发布的代码
+                $view['update_var'] = 0;
+                if($view['code']['is_commit'] == 4){
+                    $var = MemberMiniappOrder::where(['id' => $this->member_miniapp->miniapp_order_id])->field('update_var')->find();
+                    if($this->member_miniapp->miniapp->template_id > $var->update_var){
+                        $view['update_var']        = 1;
+                        $view['code']['is_commit'] = 1;
+                    }
+                }
+                if(!file_exists(PATH_PUBLIC.$view['code']['trial_qrcode'])){
+                    $view['code']['trial_qrcode'] = '';
+                }
+            }
+        }else{
+            $view['code']['is_commit'] = 0;
+        }
         return view()->assign($view);
     }
     

@@ -85,25 +85,24 @@ class Member extends Common{
         if(request()->isPost()){
             $data = [
                 'id'                   => $this->user->id,
-                'phone_id'             => $this->request->param('phone_id/s'),
-                'sms_code'             => $this->request->param('sms_code/s'),
-                'safepassword'         => $this->request->param('password/s'),
-                'safepassword_confirm' => $this->request->param('repassword/s'),
+                'login_password'       => $this->request->param('login_password/s'),
+                'safepassword'         => $this->request->param('safepassword/s'),
+                'safepassword_confirm' => $this->request->param('safepassword_confirm/s'),
             ];
             $validate = $this->validate($data,'Member.safepassword');
             if(true !== $validate){
-                return json(['code'=>0,'msg'=>$validate]);
+                return enjson(0,$validate);
             }
             //验证密码
             if(!password_verify(md5($data['login_password']),$this->user->safe_password)) {
-                return json(['code'=>0,'msg'=>"安全密码错误"]);
+                return enjson(0,'安全密码错误');
             }
             //验证码通过
             $result = AppMember::updateSafePasspord($this->user->id,$data['safepassword']);
             if($result){
-                return json(['code'=>200,'msg'=>'修改成功','url' => url('system/passport.member/index')]);
+                return json(200,'修改成功',['url' => url('system/passport.member/index')]);
             }else{
-                return json(['code'=>0,'msg'=>'修改失败']);
+                return enjson(0,'修改失败');
             } 
         }else{
             return view();
