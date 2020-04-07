@@ -13,11 +13,11 @@
                         <th>应用类型:</th>
                         <td>
                             <select datatype="*" name="types" class="select w400">
-                                <option value="mp" {if $info.types=='mp' } selected="selected" {/if}>公众号 </option>
-                                <option value="program" {if $info.types=='program' } selected="selected" {/if}>小程序 </option>
-                                <option value="app" {if $info.types=='app'} selected="selected" {/if}>APP </option>
-                                <option value="mp_program" {if $info.types=='mp_program' }selected="selected" {/if}>小程序/公众号 </option>
-                                <option value="mp_program_app" {if $info.types=='mp_program_app'} selected="selected" {/if}>小程序/公众号/APP </option>
+                                <option value="mp" {if $info.types=='mp' } selected="selected" {/if}>公众号</option>
+                                <option value="program" {if $info.types=='program' } selected="selected" {/if}>小程序</option>
+                                <option value="app" {if $info.types=='app'} selected="selected" {/if}>轻应用</option>
+                                <option value="mp_program" {if $info.types=='mp_program' }selected="selected" {/if}>小程序/公众号</option>
+                                <option value="mp_program_app" {if $info.types=='mp_program_app'} selected="selected" {/if}>小程序/公众号/轻应用</option>
                             </select>
                         </td>
                     </tr>
@@ -41,13 +41,13 @@
                     </tr>
                     <tr><th>应用名称:</th><td>
                         <label>中文：</label><input datatype="*" class="input w150" type="text" name="title" value="{$info.title}" />
-                        <label>目录：</label><input datatype="s" class="input w150" type="text" name="miniapp_dir" value="{$info.miniapp_dir}" /></td>
+                        <label>目录名：</label><input datatype="s" class="input w130" type="text" name="miniapp_dir" value="{$info.miniapp_dir}" /></td>
                     </tr>
                     <tr>
                         <th><span class="red">*</span> 微信开发平台:</th>
                         <td>
                             <label>版本：</label><input datatype="*" class="input w150" type="text" name="version" value="{$info.version}"/>
-                            <label>模板：</label><input placeholder="TemplateID" class="input w150" datatype="npot" type="text" name="template_id" value="{$info.template_id}" />
+                            <label>模板ID：</label><input placeholder="TemplateID" class="input w130" datatype="npot" type="text" name="template_id" value="{$info.template_id}" />
                         </td>
                     </tr>
                     <tr>
@@ -57,17 +57,17 @@
                                 <option value="0" {if $info.is_wechat_pay==0} selected="selected" {/if}>禁用 </option>
                                 <option value="1" {if $info.is_wechat_pay==1} selected="selected" {/if}>启用 </option>
                             </select>
-                            <label>支付宝付：</label><select datatype="*" name="is_alipay_pay" class="select w120">
+                            <label>支付宝：</label><select datatype="*" name="is_alipay_pay" class="select w130">
                                 <option value="0" {if $info.is_alipay_pay==0} selected="selected" {/if}>禁用 </option>
                                 <option value="1" {if $info.is_alipay_pay==1} selected="selected" {/if}>启用 </option>
                             </select>
                         </td>
                     </tr>
                     <tr>
-                        <th><span class="red">*</span> 价格(￥):</th>
+                        <th><span class="red">*</span> 开通价格(￥):</th>
                         <td>
-                            <label>销售价格：</label><input placeholder="销售价(￥)" class="input w120" datatype="npot" type="text" name="sell_price" value="{$info.sell_price}"/>
-                            <label>市场价格：</label><input placeholder="市场价(￥)" class="input w120" datatype="npot" type="text" name="market_price" value="{$info.market_price}"/>                       
+                            <label>销售价：</label><input placeholder="销售价(￥)" class="input w130" datatype="npot" type="text" name="sell_price" value="{$info.sell_price}"/>
+                            <label>市场价：</label><input placeholder="市场价(￥)" class="input w130" datatype="npot" type="text" name="market_price" value="{$info.market_price}"/>                       
                         </td>
                     </tr>
                     <tr>
@@ -86,10 +86,7 @@
                     </td>
                     </tr>
                     <tr class="imgs">
-                        <th>
-                            <button url="{:url('system/admin.common/upload',['close' => 1])}" type="button" class="button win"><i class="iconfont icon-pic"></i>应用截图</button>
-                            <input  type="hidden" name="view_pic" id="img_index" value="{$info.view_pic}" />
-                        </th>
+                        <th>应用展示<input  type="hidden" name="view_pic" id="img_index" value="{$info.view_pic}" /></th>
                         <td id="imgbox">
                         <div class="box-view fn-left fn-cp win selectimg" url="{:url('system/admin.common/upload',['close' => 1])}"></div>
                         {foreach $info.style_pic as $pic}<div class="box-view fn-left{if $info.view_pic == $pic} current{/if}">
