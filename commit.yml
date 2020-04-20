@@ -2,55 +2,1168 @@
 branches: {
   }
 fileChange:
+  /mini_program:
+    newFile: !uuid 'e87d436e77f39f6c942cca522217f2ee46bb90e9'
+    oldFile: !uuid 'ac562ecc9975f74c92a216f4c2bd6c176964ad30'
+  /mini_program/fastshop:
+    newFile: !uuid '3df3dbb06b4d79135c6b49eec6cad0fe78cb1fbf'
+    oldFile: !uuid 'c1b11e290ff78130a94f1c955fbe34364857f5f0'
+  /mini_program/fastshop/component:
+    newFile: !uuid '42c902b94189cf9cdee71cc7200489b8578ef853'
+    oldFile: !uuid '637ee97be83cfa207e516e8a1032ff5519f2002e'
+  /mini_program/fastshop/component/loading.wxml:
+    newFile: !uuid '642c00bf39809d00583d6393607cfc07c62e727f'
+    oldFile: !uuid '31ce97faa955260be9aadd34a495375e7c25adbb'
+  /mini_program/fastshop/ext.json:
+    newFile: !uuid '9d30f9e9fd5cf90338b55778d31a513bc3ce5d4a'
+    oldFile: !uuid '03cf49f74c57c56e797508876f5b0379a9e36414'
+  /mini_program/fastshop/pages:
+    newFile: !uuid '68e5616419222284ed0038c130eb92e19b1ed255'
+    oldFile: !uuid '30a33ac5c1aa10f0a31376d59effee51eba13695'
+  /mini_program/fastshop/pages/shop:
+    newFile: !uuid '24a6b500ab3877d75dca5471f5f06f3b3d79d0b2'
+    oldFile: !uuid '8c02cd98ae52c6723263887b38a1a9742c0041b2'
+  /mini_program/fastshop/pages/shop/cate.js:
+    newFile: !uuid 'c613193016bc874e7c8c7dcf9adc0ee372b6020f'
+    oldFile: !uuid 'c6c029b54456fa467d490163438387e299c8e241'
+  /mini_program/fastshop/project.config.json:
+    newFile: !uuid '0a0750d09c1f862ecea321d672ba4a0af4b83c2e'
+    oldFile: !uuid 'd33d2dbf380dc817a4b7188bfc0d4609b70e7d0a'
+  /mini_program/fastshop/utils:
+    newFile: !uuid 'f210c08bf40cd63008d6d5208cc9e4ffa2d469ca'
+    oldFile: !uuid 'b938347d539a91ee9c3ea8f58d830ec1acc3c9b1'
+  /mini_program/fastshop/utils/request.js:
+    newFile: !uuid '7bb2662ced7eb5b8cda0b72502a060ec6298c96e'
+    oldFile: !uuid '05031cb516d96a666c99939165984b5de98058b4'
+  /mini_program/fastshop/version.json:
+    newFile: !uuid '545846b24cfea114b054f6e13e5c140a17ebf27b'
+    oldFile: !uuid 'ad097b01f896388ecfc091eb912294363289524e'
+  /mini_program/popupshop:
+    newFile: !uuid '7010448bfe41126afea7df5fd781820e3b510d0b'
+    oldFile: !uuid 'a963c2f179823c6f4c295f2ef2aee8880eddd85d'
+  /mini_program/popupshop/component:
+    newFile: !uuid 'c0bc6af13f2d3010ae8e657e67dfa5be69ee771c'
+    oldFile: !uuid '18b219cd673a16312cb59ce25fb036c8a2ca8be4'
+  /mini_program/popupshop/component/loading.wxml:
+    newFile: !uuid '642c00bf39809d00583d6393607cfc07c62e727f'
+    oldFile: !uuid '31ce97faa955260be9aadd34a495375e7c25adbb'
+  /mini_program/popupshop/ext.json:
+    newFile: !uuid 'eb0edb2b5d976c0ba1418aed762b34fd842e5e58'
+    oldFile: !uuid 'cae54a95fb3491c0004501ec718f729610d28759'
+  /mini_program/popupshop/project.config.json:
+    newFile: !uuid '9824fab10073f3681fc86c7dc3dc164e5dc6a337'
+    oldFile: !uuid '1e4e492d2d14f9d89fdae0aa9bf2c5e152e518af'
+  /mini_program/popupshop/utils:
+    newFile: !uuid '2006c6f026b0200851c2d8d9c3b74999f25de552'
+    oldFile: !uuid '01959ba41246e42b2589e0feb5fc1016263703e3'
+  /mini_program/popupshop/utils/request.js:
+    newFile: !uuid '2273ea93f9ce30ad0c3b3618c22b3276bdbc0ac1'
+    oldFile: !uuid '6d9033fad9cfad82a577ccaa93a2b474e3322e81'
   /upload:
-    newFile: !uuid '75d6b2988eb84ce8d90bb34b9044792140648d8e'
-    oldFile: !uuid 'ebcd57c2325fdc1186d6eb52ce875d2d8c0b0812'
+    newFile: !uuid '3038e508a986ee3147263c9d78dd303f62e9b061'
+    oldFile: !uuid '75d6b2988eb84ce8d90bb34b9044792140648d8e'
   /upload/application:
-    newFile: !uuid '989fbc4a87e4d8706f1c0a2f7cb51a6eae4c37ce'
-    oldFile: !uuid '7c0804b2ced9bfd6ac92d39842f768bd9aca229c'
+    newFile: !uuid 'e58326edbef3aa53d10be08bd37bd294a89a085e'
+    oldFile: !uuid '989fbc4a87e4d8706f1c0a2f7cb51a6eae4c37ce'
+  /upload/application/common:
+    newFile: !uuid 'ae3566c9b43bdbea2b8408be642c1c41093580f7'
+    oldFile: !uuid 'c9c6ee9438ca65b63ba50a675fd8cd11a46f09e7'
+  /upload/application/common/controller:
+    newFile: !uuid 'e28fcf5055bd13fc35658c93ff365b9dee2fbb32'
+    oldFile: !uuid '67afc9a7465bd969c08574da9c8f5d93e47e491b'
+  /upload/application/common/controller/Admin.php:
+    newFile: !uuid '25932adfee74d877039b8d29b14b312dfbd8e4c0'
+    oldFile: !uuid 'cdda98184f906d2e89dd8836be97b1a95f0640cb'
+  /upload/application/common/controller/Api.php:
+    newFile: !uuid '07c3392adfb408e58674e2a0b9d21ab118342a64'
+    oldFile: !uuid 'f8792dc43fc335f528b5dd03991b8eea7f07edb8'
+  /upload/application/common/controller/Base.php:
+    newFile: !uuid 'd1d320e93b4baa81f4cdbe30cf9c9ced0b30f86a'
+    oldFile: !uuid '832a07f7667e77d4f4f6f31e78bb924c9a609deb'
+  /upload/application/common/controller/Manage.php:
+    newFile: !uuid 'a68736b01658e60870c91bc7c47bea8ab6f96e1a'
+    oldFile: !uuid '9fe0c65083ae96f81ee219cd848735dd07f62415'
+  /upload/application/common/controller/Official.php:
+    newFile: !uuid 'c34548f7fd360acc65457ff2a0b85e1edacc4cdb'
+    oldFile: !uuid '1e6d4a6891d066f6abf0453ded9cee7c59953122'
+  /upload/application/common/event:
+    newFile: !uuid 'dbf78b97313f6959bf186acd37314e0065a21ac5'
+    oldFile: !uuid 'b76c3af583c85360fb80e54356b8e07db7410b0c'
+  /upload/application/common/event/Admin.php:
+    newFile: !uuid '2e5fc0c9d9ed4d1c99e7ea5e397de5d327c6ee8c'
+    oldFile: !uuid '27014e31329a6882116f40ba1dceb5dcd7f2059b'
+  /upload/application/common/event/Passport.php:
+    newFile: !uuid '16d0d89a63d252d487c0cac4614b2008f64d13c4'
+    oldFile: !uuid 'df8c3a0a06197315204cf411995c43b97c878aeb'
+  /upload/application/common/event/User.php:
+    newFile: !uuid '4c0f90eed09287c5e4db9c4753579941ca0b9b16'
+    oldFile: !uuid '4391625777eb3ff1beab798619f74555456df1d3'
+  /upload/application/common/facade:
+    newFile: !uuid '432b3006639081df689b063fc7afe8e26dbbad12'
+    oldFile: !uuid 'fae75be94941d3d6fdc39b28451c38b74809883e'
+  /upload/application/common/facade/AliApi.php:
+    newFile: !uuid 'b000abc5f45c0ae2db174a9bc85eb6cee46c19a9'
+    oldFile: !uuid '350b8527372be079d36d151fead2438ef5747624'
+  /upload/application/common/facade/Alisms.php:
+    newFile: !uuid '35788cc62ee2836597303cdb5e4ca6c3c89fa2e4'
+    oldFile: !uuid '2c3e617f5512d8016d17667f9eec3c7b6dc02bfb'
+  /upload/application/common/facade/Inform.php:
+    newFile: !uuid '685dbcdba501155c8139a685f73ba364fad7cd19'
+    oldFile: !uuid 'aced1e16a9d472ae964ff6c4f609753afc9f1595'
+  /upload/application/common/facade/Qrcode.php:
+    newFile: !uuid '1cba4195c0416d81752eadba08beb4844d8e6d23'
+    oldFile: !uuid '46084d63a7266b6e0a36724f67fb1d31a4a868fc'
+  /upload/application/common/facade/Subscribe.php:
+    newFile: !uuid '7ffdfa52ce897ee9780c77b522d0603f0bde00e9'
+    oldFile: !uuid '19d5d10f6e772c9434ab47b679fe4c2cac638920'
+  /upload/application/common/facade/Upload.php:
+    newFile: !uuid '9e7417a15f04956f381ecc5c6daa490e031c5357'
+    oldFile: !uuid 'a0887eeed8e3bbc28995bca376135adccfc71d4f'
+  /upload/application/common/facade/WechatMp.php:
+    newFile: !uuid '6fe1741110db16f334905ebdf7d4f65c0c2a0002'
+    oldFile: !uuid '0f204fb5189d036b64f3fd1fae923001a121024b'
+  /upload/application/common/facade/WechatPay.php:
+    newFile: !uuid 'ce24a69302474f8a7cfd107db2dc1e895b232340'
+    oldFile: !uuid 'd465f4c01d4941c4d1d2bdc986a1df95a9c31974'
+  /upload/application/common/facade/WechatProgram.php:
+    newFile: !uuid '04c6cd481581cf797bfe733caf9fa6febfdedd73'
+    oldFile: !uuid '67f7ad2c32e08b8a8d3582c11afe058eb47c4dc1'
+  /upload/application/common/facade/library:
+    newFile: !uuid 'b41a547e661a350a826c1df657648ba2c22465d1'
+    oldFile: null
+  /upload/application/common/facade/library/Aliapi.php:
+    newFile: !uuid '0d3fe35a860d117d93e002e324b70fa0298db439'
+    oldFile: null
+  /upload/application/common/facade/library/Alisms.php:
+    newFile: !uuid '5e55d457e6407b96d1de4a204805eb81276014c3'
+    oldFile: null
+  /upload/application/common/facade/library/Inform.php:
+    newFile: !uuid '9fa239cae145a16bacccdd04835a1a3dc207ddc1'
+    oldFile: null
+  /upload/application/common/facade/library/Qrcode.php:
+    newFile: !uuid '6613319e5bf80d2f7b9943093cabad5258feb899'
+    oldFile: null
+  /upload/application/common/facade/library/Subscribe.php:
+    newFile: !uuid '69febead7f3bbbec6e56e1cfdac10c2b0f4618f5'
+    oldFile: null
+  /upload/application/common/facade/library/Upload.php:
+    newFile: !uuid 'b9608daa9a9a9901edfeabf487be97598454795b'
+    oldFile: null
+  /upload/application/common/facade/library/WechatMp.php:
+    newFile: !uuid '4c864f994c0f53bb64e6e47a7d963b4c4bdfe606'
+    oldFile: null
+  /upload/application/common/facade/library/WechatPay.php:
+    newFile: !uuid 'b6ec99ddf59872a86061ba9b111c288d0949cf1a'
+    oldFile: null
+  /upload/application/common/facade/library/WechatProgram.php:
+    newFile: !uuid '2bd6ad1e81891117a6358b2a8228dbb2116c545e'
+    oldFile: null
+  /upload/application/common/model:
+    newFile: !uuid 'b509a3dfdfed86e61e7d6d6e0995ff8618d599ce'
+    oldFile: !uuid '20615f73cdfa1a8772e23e9a70102125f2886685'
+  /upload/application/common/model/MemberMiniapp.php:
+    newFile: !uuid 'edda778643df6b3df42c69c8454f18e6b8504053'
+    oldFile: !uuid 'cbf1af30f26139970ca72affddf0886d89168fd0'
+  /upload/application/common/model/SystemAdmin.php:
+    newFile: !uuid '1dbb617f24dece0f3a35eeefab52fad39841cc12'
+    oldFile: null
+  /upload/application/common/model/SystemApis.php:
+    newFile: !uuid '43d3ff942370081ca75ad4e1ebf00f5e34793dc5'
+    oldFile: null
+  /upload/application/common/model/SystemMember.php:
+    newFile: !uuid '4708000cdafbd78c84928106d8a68b1df3e319c9'
+    oldFile: null
+  /upload/application/common/model/SystemMemberBank.php:
+    newFile: !uuid '00ca5dbb4fe9e3b800e1072e561afa528128cfce'
+    oldFile: null
+  /upload/application/common/model/SystemMemberBankBill.php:
+    newFile: !uuid '791939ceca5ff0b39f19e86a2525d0c7d372bdc6'
+    oldFile: null
+  /upload/application/common/model/SystemMemberBankRecharge.php:
+    newFile: !uuid '50e3201a4ab1c5f4b978ec09ac09d6b219ff0fb9'
+    oldFile: null
+  /upload/application/common/model/SystemMemberCloud.php:
+    newFile: !uuid '04cbd20983f423e0f8efb8a0a946eccf46a5a0d6'
+    oldFile: null
+  /upload/application/common/model/SystemMemberCloudProduct.php:
+    newFile: !uuid '9ef00bcbef77b9a8918c7986c4518a3345ec9857'
+    oldFile: null
+  /upload/application/common/model/SystemMemberForm.php:
+    newFile: !uuid '4a465c4a5c9a262773ef54631e0f73df1ab90382'
+    oldFile: null
+  /upload/application/common/model/SystemMemberKeyword.php:
+    newFile: !uuid '8e5f39edd5b9659d69e5d6dfb8252165f08bb110'
+    oldFile: null
+  /upload/application/common/model/SystemMemberMiniapp.php:
+    newFile: !uuid '4cc8a111fa1c6b638ea193b51247b6106d6b0b99'
+    oldFile: null
+  /upload/application/common/model/SystemMemberMiniappCloud.php:
+    newFile: !uuid 'b9049fce436909327c64c88396484d02b3c7bcf9'
+    oldFile: null
+  /upload/application/common/model/SystemMemberMiniappCode.php:
+    newFile: !uuid 'f8b0cdef89edc14a4c0aec7ea68781ae42942687'
+    oldFile: null
+  /upload/application/common/model/SystemMemberMiniappOrder.php:
+    newFile: !uuid 'c983c052ba6cf6db7bf5cb797aef2fc09bfa9255'
+    oldFile: null
+  /upload/application/common/model/SystemMemberMiniappToken.php:
+    newFile: !uuid 'f74e630fb808839b72cdd10996db7a37a1c227b3'
+    oldFile: null
+  /upload/application/common/model/SystemMemberOfficialMenu.php:
+    newFile: !uuid 'bff87447ebe3ffa1e9528009126450f2c707fca6'
+    oldFile: null
+  /upload/application/common/model/SystemMemberPayment.php:
+    newFile: !uuid 'b0f2484a2eae9ed670da5246f98ca68db08c8294'
+    oldFile: null
+  /upload/application/common/model/SystemMemberSms.php:
+    newFile: !uuid '2e3fbdbfff48dc24077ddf14b3535b56a14c6724'
+    oldFile: null
+  /upload/application/common/model/SystemMemberSmsQueue.php:
+    newFile: !uuid '510be66c34ce600a30094d64dbf21ed24518983f'
+    oldFile: null
+  /upload/application/common/model/SystemMemberSubscribeQueue.php:
+    newFile: !uuid '2b92ab23a6df4eeabf792d21c642bdcc9b8cc38a'
+    oldFile: null
+  /upload/application/common/model/SystemMemberWechatTpl.php:
+    newFile: !uuid '3accdb6504071684d2f0115004d6d4da4d2d4c99'
+    oldFile: null
+  /upload/application/common/model/SystemMiniapp.php:
+    newFile: !uuid '205afca169077e4a9ad4843f3b8441ad9c172c3f'
+    oldFile: null
+  /upload/application/common/model/SystemUser.php:
+    newFile: !uuid 'c73b5b870de6e659f4a3031decb4329c1eaabfa3'
+    oldFile: null
+  /upload/application/common/model/SystemUserAddress.php:
+    newFile: !uuid '85c376b1075444c4319482ecd447ce787ba47391'
+    oldFile: null
+  /upload/application/common/model/SystemUserBank.php:
+    newFile: !uuid '9dd6fbfd76a7f97b5259537c2339c601fdfa60f9'
+    oldFile: null
+  /upload/application/common/model/SystemUserLevel.php:
+    newFile: !uuid 'dfdc87e85a121fd9d2fe2cbf542d27cbc9cd7802'
+    oldFile: null
+  /upload/application/common/model/SystemWeb.php:
+    newFile: !uuid '3dd0d82c6ac9a15d0dca8f29d3e9b65fe8d58629'
+    oldFile: null
+  /upload/application/fastshop:
+    newFile: !uuid '96c45ab2d46b5ef50cf4e88d38b99463028efc14'
+    oldFile: !uuid '136d75f6fcbc80e5616224cb46d30c2ee1374480'
+  /upload/application/fastshop/config:
+    newFile: !uuid '1aae925af6f08de623f10019c1f3feb02aa8ed6e'
+    oldFile: !uuid '26d9a185072b65cf3f1465ff00f39e587ad0a2cd'
+  /upload/application/fastshop/config/version.php:
+    newFile: !uuid '7c861af69809fe6953b2877cae4aa73c0418e66d'
+    oldFile: !uuid '4a1a88d1d29f48b49566e12e13443ec9dbf71346'
+  /upload/application/fastshop/controller:
+    newFile: !uuid '9040c7530fed77ae36438f054a75b8b82f69b61d'
+    oldFile: !uuid 'fa4bdee147dc0e55534806c97705ee3830ea0e3d'
+  /upload/application/fastshop/controller/Bank.php:
+    newFile: !uuid '52aa5ec2e57d1273db0c82fb4d58ec17610361a7'
+    oldFile: !uuid '0cc3f24358c6602fefc0844d073fb245f8de0bf9'
+  /upload/application/fastshop/controller/Entrust.php:
+    newFile: !uuid '746e298fef767a2a17234079e1c52e62da225f4f'
+    oldFile: !uuid '237b09d7ca3d7bc8f0dcdcc2f3f1d95c2a61c0a7'
+  /upload/application/fastshop/controller/User.php:
+    newFile: !uuid 'd1284d3dac3386ae4c95e6833dc6af4c5c94b860'
+    oldFile: !uuid '700d2c827e1bdb616902e070de718674f232da5e'
+  /upload/application/fastshop/controller/api:
+    newFile: !uuid 'b2863ddc8cffb15bf41453a18dfd279968a2b2ea'
+    oldFile: !uuid '99e5d3f6fb33a69a606d24408ee715db181a3544'
+  /upload/application/fastshop/controller/api/Base.php:
+    newFile: !uuid '9d6932238fcd3645c90699a3cb243e6156396df8'
+    oldFile: !uuid '454077bf18603735417f156329407bc80dd2b7e8'
+  /upload/application/fastshop/controller/api/v3:
+    newFile: !uuid 'd9a781342a7a3be5c0f2c58f54b3f1a66875b8bf'
+    oldFile: !uuid '9d2d9e6c4989548806295b1801319024c8b3c816'
+  /upload/application/fastshop/controller/api/v3/Bank.php:
+    newFile: !uuid '4645e6920ca4d669d8eab6f6f6708e7cf5298151'
+    oldFile: !uuid '29f2726d0acb9c73631a0c6f68aef62bea0e6406'
+  /upload/application/fastshop/controller/api/v3/Cart.php:
+    newFile: !uuid '743eebd62214e5cb5ba7255cb518ba302aee2494'
+    oldFile: !uuid 'dd244f6adbd2a038bb6a397fd3d5eb862a5f0338'
+  /upload/application/fastshop/controller/api/v3/Goodpay.php:
+    newFile: !uuid '02d2dab9d5bbc7fd9f7fe993f9bdd1983ca86f4d'
+    oldFile: !uuid '757a2c5597a1108b62b2b8c6927b07f25077c7bc'
+  /upload/application/fastshop/controller/api/v3/Group.php:
+    newFile: !uuid '6f8e99430eea8ad241c7d9c13c53e399f02d2b06'
+    oldFile: !uuid 'ad84a1e51c8aee8ba816aab4809dd1902915e404'
+  /upload/application/fastshop/controller/api/v3/Order.php:
+    newFile: !uuid 'f713c9851559dd94f919a529afdb16de1e21ebba'
+    oldFile: !uuid '0b4215e4f18b1ae22c28ceb72f432ddcad1669a9'
+  /upload/application/fastshop/controller/api/v3/Store.php:
+    newFile: !uuid 'cf97b0ea53bd5ba4e20e9be15547e9209c1b3479'
+    oldFile: !uuid '689bb9c441db2502a987314c068ff4fdb51d8f5f'
+  /upload/application/fastshop/controller/manage:
+    newFile: !uuid '9ce9e37912595af912a3457eb83438694ea9642e'
+    oldFile: !uuid 'be81ed2595118ee76a9a59b0a04cba359d848abe'
+  /upload/application/fastshop/controller/manage/Index.php:
+    newFile: !uuid 'be028e09db85bda8e6d54616bdbd8ac3ff598d0d'
+    oldFile: !uuid 'c1a6f0cc9e0b0333bdcc18b3989947cf7e4ef9bc'
+  /upload/application/fastshop/model:
+    newFile: !uuid 'd4ada3bae64c8395a1dba8b2cf0676ca9c618e5b'
+    oldFile: !uuid '8ee3bf648989dc8b1b9516a3e919941f4756738c'
+  /upload/application/fastshop/model/Agent.php:
+    newFile: !uuid '6bdbcefe42baa6cacc731d902236e9404f6c8a00'
+    oldFile: !uuid '368c7d7b3aa7c9f3b459cb7980df86b9b09f80ab'
+  /upload/application/fastshop/model/Bank.php:
+    newFile: !uuid 'd5fab75c6fe7b9525253eb16b5e5e2704f64acc4'
+    oldFile: !uuid '80d067cc30ba235aeeffdd25c334287b5eea61fc'
+  /upload/application/fastshop/model/BankAll.php:
+    newFile: !uuid '9c8ba57da7e2bdac1998d91964f7c49fe1a817a7'
+    oldFile: !uuid '79d31f22a47c24244170267ec40055c2b6e6b2fa'
+  /upload/application/fastshop/model/BankCash.php:
+    newFile: !uuid '94c95d7722a398d555b9068d3af79c7feedf4f2b'
+    oldFile: !uuid '3925d2f081c16d368fbc122b9f0fbd86cc350f74'
+  /upload/application/fastshop/model/BankInfo.php:
+    newFile: !uuid 'b6ee91698d98d7e646072eaf8e19d9b554ad2fdf'
+    oldFile: !uuid 'c29032e0de1db0278d761fc3b57819c2e45f2867'
+  /upload/application/fastshop/model/BankLogs.php:
+    newFile: !uuid '7f1eeccc001a0de2fec597568e22df65273e87f6'
+    oldFile: !uuid '246301336a8a147956364967ede274d803a8d43a'
+  /upload/application/fastshop/model/Entrust.php:
+    newFile: !uuid '6b9b95e627f2d769c439021de2841c3e104c02bf'
+    oldFile: !uuid '222857359e8d6ce64fa5c601eb46f00db358dc48'
+  /upload/application/fastshop/model/EntrustList.php:
+    newFile: !uuid '2451281699364bce977ab44412bbb0edc98dacc8'
+    oldFile: !uuid '12b72304a43497f1af4bd892542a74145d5d39dd'
+  /upload/application/fastshop/model/RegNum.php:
+    newFile: !uuid '4f9bf6e2835596a574c6441c9e7c26c3fa5bc1c2'
+    oldFile: !uuid 'e4400f1d7f197067de5be528afba97f5ce2103be'
+  /upload/application/fastshop/model/Store.php:
+    newFile: !uuid '1360c285977d137606eca7f15418112b002b32e7'
+    oldFile: !uuid '19736f7c426bdfb7f6fbc6764c4c6d5e57464305'
+  /upload/application/fastshop/view:
+    newFile: !uuid 'daf721924366490f9fdc474dc54cb14b3ad7d1bb'
+    oldFile: !uuid 'd10535c799c519903a943e33c9aa415fe79f40e5'
+  /upload/application/fastshop/view/banner:
+    newFile: !uuid 'e317f926336cd5fe6e9ef3c7a479c5e1524df211'
+    oldFile: !uuid '25f7f372a5ac26dc7dd4df2bb66c33e1a15947fb'
+  /upload/application/fastshop/view/banner/add.html:
+    newFile: !uuid '15ad2aba88d0cdc6fe026b6dd3d73c943ed7b969'
+    oldFile: !uuid '2f00748a1a277c538c4d617a45b6026cf1854304'
+  /upload/application/fastshop/view/sale:
+    newFile: !uuid '6bde09503235e39633f432ce323a8ecd4c2bf0fa'
+    oldFile: !uuid '7b09aa6d521a27789e6be85c824031a48809806f'
+  /upload/application/fastshop/view/sale/index.html:
+    newFile: !uuid '2d399c60c011bc09a81d63488e8cc02b193d7fb9'
+    oldFile: !uuid 'ff4703ac222858426d41955f26e15fb4b1f4bbd2'
+  /upload/application/fastshop/widget:
+    newFile: !uuid '600c542d7fce9a345f404a12c205d99edc956b55'
+    oldFile: !uuid '1458bea243b8cba07fbdc34730397df1c036081e'
+  /upload/application/fastshop/widget/Order.php:
+    newFile: !uuid '687a8d9ea89371ddaa3010cfd4291993d03f3fcc'
+    oldFile: !uuid '1e77b76eaff8e79e2fc9395b4a7ccb2ee07c1b72'
+  /upload/application/fastshop/widget/Reward.php:
+    newFile: !uuid 'd7e2ef2afbbe21c334138572ecc8be9c00aa42a4'
+    oldFile: !uuid '32f04c429e4b711c8470deba550ab2f8a832f759'
+  /upload/application/fastshop/widget/Vip.php:
+    newFile: !uuid 'dd091899cd586c55dd5fc42d1b2db348df78b025'
+    oldFile: !uuid 'dfe9a9910e02c2258c02a87411a0dcbc3a7739f3'
+  /upload/application/popupshop:
+    newFile: !uuid '76489a759c817d99bcbc0e87f9729b41fa82260a'
+    oldFile: !uuid '6d9baa010f3ab321a2f70c2eac57ebc2f6ecc45a'
+  /upload/application/popupshop/config:
+    newFile: !uuid 'db077f6f4bfb885b72667a5694478682ea9bc0db'
+    oldFile: !uuid '1d3a837b96e296bc7481a76cd40fc1a8eb9fe8a1'
+  /upload/application/popupshop/config/version.php:
+    newFile: !uuid 'e3423ec4d06f3857e1146f22051b93a6027b729d'
+    oldFile: !uuid 'e7bfc3672386e798be422d9537f2917c30cfc7f5'
+  /upload/application/popupshop/controller:
+    newFile: !uuid '83c108427f89307759a7d311c993aa7cdf6247a8'
+    oldFile: !uuid 'c07ee60af155a89d32c795a50b32bdb4fa0dfbff'
+  /upload/application/popupshop/controller/Auth.php:
+    newFile: !uuid 'a602afcbf27d3c31e5da2d6cdb709d37f2bf6d6b'
+    oldFile: !uuid 'c2df02f5d7509e9ad98a066623a61d3d0f83edf9'
+  /upload/application/popupshop/controller/Bank.php:
+    newFile: !uuid '041d51bc3232e2c52792da8ffffd07eef84d1828'
+    oldFile: !uuid 'c749819bcab5990754caaedb420a92e928c88a57'
+  /upload/application/popupshop/controller/User.php:
+    newFile: !uuid '73dde28cc96e0906f78735119c840269dbc5221f'
+    oldFile: !uuid '70b61fc69a03c85039098756296c428205e4d332'
+  /upload/application/popupshop/controller/api:
+    newFile: !uuid '629c68303da4c41979c2355d28f195505872a1cc'
+    oldFile: !uuid '9aadb672a590f9809468f78fa528854957697723'
+  /upload/application/popupshop/controller/api/v1:
+    newFile: !uuid '2cde89b2aec3b409cb1156d16aa7ed42d0953526'
+    oldFile: !uuid '202efd43b5ad4376cb7a4c0682ec38dcab7a836e'
+  /upload/application/popupshop/controller/api/v1/Bank.php:
+    newFile: !uuid '15ac07008f57e429d0825b3d03957b6e086d5cee'
+    oldFile: !uuid '5eec43b7e9ecb4262bae86d4219340a4efed36d2'
+  /upload/application/popupshop/controller/api/v1/Cart.php:
+    newFile: !uuid '69493435b470dd3e3d40811009f5615b68ee7956'
+    oldFile: !uuid '84f65b483a6da12cf9b8650241d2bac7d37aad5a'
+  /upload/application/popupshop/controller/api/v1/Notify.php:
+    newFile: !uuid '4119a3f17b1a7258846e8e25a2a0c307ddfd525c'
+    oldFile: !uuid 'cc475603cb45c1494009f92fcc9e7f6102d1fb11'
+  /upload/application/popupshop/controller/api/v1/Sale.php:
+    newFile: !uuid '6c35135f0913049d9514f23b28ced1f7d52ba3ad'
+    oldFile: !uuid '38abe34602dae560ad2a02093fb9c0ba2165f86a'
+  /upload/application/popupshop/controller/api/v1/Store.php:
+    newFile: !uuid '2aa8f4e067e9520ea772e616517fdf49fe0eb5d8'
+    oldFile: !uuid '9f8253e240fa932c0a6622c2bcea7a2c3315e7c5'
+  /upload/application/popupshop/model:
+    newFile: !uuid '129e8d11623a16702fd457f3050d987e7fec3249'
+    oldFile: !uuid 'f72104a553666f0bacd0174b1c21ad73c0ab5f65'
+  /upload/application/popupshop/model/Agent.php:
+    newFile: !uuid '530b4d6ff772a827cb41ab9b61192e443f6e84cf'
+    oldFile: !uuid '4aa550538f0e119307e060bc4fa012a75e5102b1'
+  /upload/application/popupshop/model/Bank.php:
+    newFile: !uuid '53097d62466683fe6b1fa517f9b3591d2a98ccfd'
+    oldFile: !uuid '1605a38a9e2018593f15c063132b8a34cc6bb8de'
+  /upload/application/popupshop/model/BankBill.php:
+    newFile: !uuid '50c391f87b8807e8e0e9ea9e219e8487a13221b9'
+    oldFile: !uuid 'e52e6acbbe968bce7ead9630bb816ecfe9ef88b8'
+  /upload/application/popupshop/model/BankCash.php:
+    newFile: !uuid '831553ed858d66daa365ec435d332d1dfea02fac'
+    oldFile: !uuid '6fc0181cfc993ae9469a2edebb69c0635c70e694'
+  /upload/application/popupshop/model/BankInfo.php:
+    newFile: !uuid '7657e3b1c986bcdab603188a2831b4110cde0419'
+    oldFile: !uuid '183ad56d6679a9222a22dd413c620dbc681bdddb'
+  /upload/application/popupshop/model/Sale.php:
+    newFile: !uuid 'dcef3d894d4469e1fd66858e48d784d824d64c66'
+    oldFile: !uuid '9a64d7e230929d6237d4e38660d7e062eeb3c694'
+  /upload/application/popupshop/model/SaleUser.php:
+    newFile: !uuid '3f3f7bab250d9cedf9acdeecf3dc02c8f0cb3798'
+    oldFile: !uuid '8d61609d0b49b13c196036dc0572fb9b05ee7fd3'
+  /upload/application/popupshop/model/Store.php:
+    newFile: !uuid '4ee7bf7848c09297c1a25bab4e295bcea4b4a050'
+    oldFile: !uuid 'e28e0b03b216757c6d04699feecae9d83b511250'
   /upload/application/system:
-    newFile: !uuid '84e7d2e8290f3e16a695367e12422e09b606d371'
-    oldFile: !uuid 'f7b3509b35dc14d49a3275f49db85599a06f37fb'
+    newFile: !uuid 'da515fcfab01a9d4ef880b205339de8b1ab4df3e'
+    oldFile: !uuid '84e7d2e8290f3e16a695367e12422e09b606d371'
+  /upload/application/system/config:
+    newFile: !uuid 'f7658dbb266663a59082f7cd3917a32546cbc9eb'
+    oldFile: !uuid '3559cc4fd714022b91485f40459dd54b8ea475be'
+  /upload/application/system/config/admin.php:
+    newFile: !uuid '2d7d023086e5c31f3bf1bf9e94655c7183bdc97b'
+    oldFile: !uuid 'f31cf8b1041cb6cbee30e0686c8851c41964473f'
+  /upload/application/system/config/version.php:
+    newFile: !uuid 'f0c3701db01ded80b145be6c8b6cf31b36877473'
+    oldFile: !uuid '5c0be96280a329c15c5cf2d2183cd01e6a2612b8'
+  /upload/application/system/controller:
+    newFile: !uuid '9428935d6e47a4bb68111a38beca5f19bcccaf28'
+    oldFile: !uuid 'dfcaf0495cca6b67c531a65dccb9d168e38e67ae'
+  /upload/application/system/controller/admin:
+    newFile: !uuid '5b33417c55ffa80d88c1f670343e6341d7720916'
+    oldFile: !uuid '8a20bdb2bbaf48d9affa1e019cb79034c04318c5'
+  /upload/application/system/controller/admin/Index.php:
+    newFile: !uuid 'cfc3afc5914c19942378a2a6a3b3ffcca698cb46'
+    oldFile: !uuid 'e1eb8aaadbc295edb2147007a7429224c409e38a'
+  /upload/application/system/controller/admin/Member.php:
+    newFile: !uuid 'dd830724df9ac389d48629b9984f6355e18e5f61'
+    oldFile: !uuid '0f46e53797b4f313e831be8757faea523c8120f2'
+  /upload/application/system/controller/admin/MemberCloud.php:
+    newFile: !uuid 'f34db86aa7abd051ac8bd1aadad5680dd3f0b182'
+    oldFile: !uuid 'c5e98a2edc0f20f32a0c5a42bae65e5fddb45718'
+  /upload/application/system/controller/admin/Miniapp.php:
+    newFile: !uuid '9c13b79ff418ee88c8d86c67354cc51e06b1c106'
+    oldFile: !uuid '1652ff1f9fee199eb328b678fef26960e670c8da'
+  /upload/application/system/controller/admin/Setting.php:
+    newFile: !uuid '8691eb00fbd0b2ad4ba6c6dcd469e8e90b6f170d'
+    oldFile: !uuid '9cccf873efc19a10fc3f669c7be493e808ed51e3'
+  /upload/application/system/controller/admin/User.php:
+    newFile: !uuid '5ca9da591cf743efce373594ae26c1179e6ca8e0'
+    oldFile: !uuid '34652d4d476198e1b1a10d8881b960d3b67d5fe3'
+  /upload/application/system/controller/api:
+    newFile: !uuid '965f19f6ef06f255c19e9c1943816cdeafdc9b69'
+    oldFile: !uuid '9add5166208e8f98e809d156a4885bab3bab004d'
+  /upload/application/system/controller/api/Base.php:
+    newFile: !uuid 'efeaeefdd7f57b3e7e04bf0afc30d28aceec7753'
+    oldFile: !uuid '39737cc6894f45a06762d4d18e551f0df1c5b9cb'
+  /upload/application/system/controller/api/v1:
+    newFile: !uuid 'e0a09a0c9a1bd3e55790babdfd2a5e17074b0e67'
+    oldFile: !uuid '305460d06277a0c3907b65469180dc65219c799c'
+  /upload/application/system/controller/api/v1/Alisms.php:
+    newFile: !uuid 'c778a1b558c4113f05dcacb535b257db9ef592de'
+    oldFile: !uuid '8d70681063b5dfd8f2a1833b8af30a0629382928'
+  /upload/application/system/controller/api/v1/Bank.php:
+    newFile: !uuid '0bdf96626e1a8c31e05bdd4d894198fbc27c536b'
+    oldFile: !uuid '871f18945e6d0b6789c53f7a2620adb29a339be2'
+  /upload/application/system/controller/api/v1/MiniProgram.php:
+    newFile: !uuid 'aa5f025186c66710569396f1f6c94eea01d5adb7'
+    oldFile: !uuid '223f188f1ea0e311f0752cf6a6e6bdb18c87e5d5'
+  /upload/application/system/controller/api/v1/Notify.php:
+    newFile: !uuid '7c7cb611638a99bf1b809a488343f6dfee0b859d'
+    oldFile: !uuid '0ce68af05d290211dba69f1d19738b48ce05369d'
+  /upload/application/system/controller/api/v1/User.php:
+    newFile: !uuid 'bcf991dc5100876bd8c702702e39cb87315319cc'
+    oldFile: !uuid '924c3aac3727530ae5103280ad84c90a1bafab35'
+  /upload/application/system/controller/event:
+    newFile: !uuid '1e505fbb5e9e5a95f968878b801e9cd2e9231e79'
+    oldFile: !uuid '2c722c042fc240659080b3dcecdd2f46932fe997'
+  /upload/application/system/controller/event/TencentMarket.php:
+    newFile: !uuid 'd480b304fd8a8d592479185b2a7822155137678a'
+    oldFile: !uuid '91047437c010c39d435899238ecf0347f38ef664'
+  /upload/application/system/controller/event/WechatAccount.php:
+    newFile: !uuid '7ef931659ef42a13621ee824db5a41b0e09abdee'
+    oldFile: !uuid 'e5e52ce946af58a8069969d85b05dc0a35188b2f'
+  /upload/application/system/controller/event/WechatMp.php:
+    newFile: !uuid 'f7c1e206ee64fec116a15406e5df2ee4d09a74a1'
+    oldFile: !uuid '6f8a335bbac089d577c8ed0025d03765d7bd388f'
+  /upload/application/system/controller/event/WechatOpen.php:
+    newFile: !uuid 'd9c9cbd9f328b52d1d717d12e83a67a81ad65b89'
+    oldFile: !uuid '869c448d2a6a796ef62501ccee95e8839fdf8934'
+  /upload/application/system/controller/home:
+    newFile: !uuid 'f60a6df1631b91465f9750d4403192adbd498ba2'
+    oldFile: !uuid 'b1cc90e5d597c8b052dc9dba0dc6f145c4925703'
+  /upload/application/system/controller/home/Index.php:
+    newFile: !uuid '7887fa15e8075e5908535b43c27740de84372a03'
+    oldFile: !uuid 'c377c51db7be90acd5724f812433c970d3d65dc3'
+  /upload/application/system/controller/passport:
+    newFile: !uuid 'e4076138a9bd60d55bd26b5b574d3b15e710e1fe'
+    oldFile: !uuid '6ada9978dd90bce978ce131340b82b76b6ca2599'
+  /upload/application/system/controller/passport/Appshop.php:
+    newFile: !uuid 'e9a3027ebd97a90b7a328d3c0f376ad9ffb8dd45'
+    oldFile: !uuid '4a2318dee00f2f1f5cfcb2bcaa4a8303f651545c'
+  /upload/application/system/controller/passport/Bank.php:
+    newFile: !uuid '447252cef27f9d4f3347c83193dce7be33bf17cc'
+    oldFile: !uuid '0367d95c54ec3b7640060c1debda76f8d77d9131'
+  /upload/application/system/controller/passport/Index.php:
+    newFile: !uuid '2ec84b828fbb7786780c0b0a07b31d655feb748d'
+    oldFile: !uuid '70e7b0caf993ac77846a7cd96c64d4a9c7409c08'
+  /upload/application/system/controller/passport/Keyword.php:
+    newFile: !uuid '4ead49b4272db7876e30ac8739681adec0b4bcc8'
+    oldFile: !uuid '31cee7086354e22cfb718eb974f93a63205fbd28'
+  /upload/application/system/controller/passport/Login.php:
+    newFile: !uuid '9e07c8e6d26f6149fb3e6319403ca6851c9495ea'
+    oldFile: !uuid 'f4298977f73d3e20a2fdfce1fcbdf64b17833b2a'
+  /upload/application/system/controller/passport/Member.php:
+    newFile: !uuid '0e309f0823f3766ce32da4e650cc121b23724ad4'
+    oldFile: !uuid '61c15db82ecaf6be834d0a9cd5a85d0f4f258ed8'
+  /upload/application/system/controller/passport/Message.php:
+    newFile: !uuid 'af066499e94b2792e6fd9381e93ee40c4d72c468'
+    oldFile: !uuid 'b9941bd96ff1de4e3291cd2b9c79c83146f72f6a'
+  /upload/application/system/controller/passport/Miniapp.php:
+    newFile: !uuid '378789133eee20f466533a6af648c24b3f968510'
+    oldFile: !uuid 'c1a68175717385fc72cc05ea2017b8d48b93b158'
+  /upload/application/system/controller/passport/Official.php:
+    newFile: !uuid 'eeec87e1d2f3d5370c5c2b1f799a5651371f2747'
+    oldFile: !uuid '8a07f019acd2fc48562848b9317cf0e74f9ce553'
+  /upload/application/system/controller/passport/Setting.php:
+    newFile: !uuid 'd038c37641c659dfb3de4e5658171b6daec1aeb0'
+    oldFile: !uuid '4e8d5be7b91796a56711eca04339e7da39196dee'
+  /upload/application/system/controller/passport/User.php:
+    newFile: !uuid 'fcccf750be4d1dd1bb569b4daa87c98e36d5e026'
+    oldFile: !uuid '61664ee8a9557ccadcc143c1364b33a9b364fd71'
+  /upload/application/system/validate:
+    newFile: !uuid '6b10f8c8a9972a8880020d46ccfc87980040a141'
+    oldFile: !uuid '758566478b99d8573b921a0e04068b5c7f94ef1a'
+  /upload/application/system/validate/Address.php:
+    newFile: !uuid '3eebea9098efada9c5350e2879ceffb74da40840'
+    oldFile: null
+  /upload/application/system/validate/Admin.php:
+    newFile: !uuid '76c22cd886045150555e1628aaab3564f07e428c'
+    oldFile: null
+  /upload/application/system/validate/Config.php:
+    newFile: !uuid '0f4fa185fb3246be42173ec1f72d758d734fe481'
+    oldFile: !uuid '47852237d24f0d9f312555a62fe2b5a3306a85e9'
+  /upload/application/system/validate/Keyword.php:
+    newFile: !uuid 'eb1c762296603b15f401249df287d59892d56c5f'
+    oldFile: null
+  /upload/application/system/validate/Member.php:
+    newFile: !uuid '4228948cec47f5edfb76853848dba542dec38e51'
+    oldFile: null
+  /upload/application/system/validate/MemberBank.php:
+    newFile: !uuid '8dc68ce16fe5fdc703d9388ad66512cd2935f4a1'
+    oldFile: !uuid 'd77f7e3319b5a2b6e0bcbaa8d3cd26a1b6a9dcbf'
+  /upload/application/system/validate/Miniapp.php:
+    newFile: !uuid '8e538687572927306a57e7d5eb1e363ad14701ff'
+    oldFile: null
+  /upload/application/system/validate/Official.php:
+    newFile: !uuid '0bc29dc46e7425391cac8344105a0a3745f51b93'
+    oldFile: !uuid '10ed6d3b2ec46c1f10b30683ab840946108b5751'
+  /upload/application/system/validate/Payment.php:
+    newFile: !uuid '6bfff768f9bdf6af0f8cfee47c3bc5d53da512e1'
+    oldFile: null
+  /upload/application/system/validate/Sms.php:
+    newFile: !uuid 'c3b03378924695cd68440650120f265c82a0c699'
+    oldFile: null
+  /upload/application/system/validate/User.php:
+    newFile: !uuid 'fd4337c63e2c82a8a3bb01b8fade26e7f5d2b21a'
+    oldFile: null
+  /upload/application/system/validate/UserBank.php:
+    newFile: !uuid 'f00ff3055121e82e3ad35d40f5d23fdf5fe537de'
+    oldFile: null
   /upload/application/system/view:
-    newFile: !uuid '8bcd2afa19d8d6df0f7d62854c6214217c44208f'
-    oldFile: !uuid 'ae4089c2629ba342002659174e7481d81a7b2b7d'
+    newFile: !uuid 'd2d1932c026cbd04caf82ffc3c0efd735c19d9ee'
+    oldFile: !uuid '8bcd2afa19d8d6df0f7d62854c6214217c44208f'
   /upload/application/system/view/admin:
-    newFile: !uuid 'a0a18caaa00b177604e5091b0b13c1565ebbf62e'
-    oldFile: !uuid '369caeceaaf92a4d9258cad04f68c11c910f915d'
+    newFile: !uuid 'ed2e30012ac269152cd6a93f27e226d721f63cd4'
+    oldFile: !uuid 'a0a18caaa00b177604e5091b0b13c1565ebbf62e'
   /upload/application/system/view/admin/member:
-    newFile: !uuid 'a8cc54894aa7703a15f2f11a5c83213e64f99b7d'
-    oldFile: !uuid 'bba3b2ed803ed44cd0a4a0d7baa2106c5b55e5f7'
+    newFile: !uuid '2cd97642ccf24feba6042e6ba43c633782ef041a'
+    oldFile: !uuid 'a8cc54894aa7703a15f2f11a5c83213e64f99b7d'
   /upload/application/system/view/admin/member/index.html:
-    newFile: !uuid 'a26c0b4cd1d7135d39fdd5d29f3cc904f1aad18e'
-    oldFile: !uuid '1a4c756d82d68ad3f54d46981bcda8387d207405'
+    newFile: !uuid 'e3408c5d1e4ab02be17fb5a824c141c9d02d1eff'
+    oldFile: !uuid 'a26c0b4cd1d7135d39fdd5d29f3cc904f1aad18e'
   /upload/application/system/view/admin/miniapp:
-    newFile: !uuid 'c81ca828bfc6f10740dc5dfedd61c67766f45531'
-    oldFile: !uuid '91d6095f93f020d2405e25e637acfe1a4220fae3'
-  /upload/application/system/view/admin/miniapp/add.html:
-    newFile: !uuid '52dd6021e9a25dcc1e3205081e90d662e6e3cc18'
-    oldFile: !uuid '40d85e7b785d49efac62cbdcc91b6565bc811396'
+    newFile: !uuid '6de15246da92d94c9802b7bc7ef68a7fcf39c8ca'
+    oldFile: !uuid 'c81ca828bfc6f10740dc5dfedd61c67766f45531'
   /upload/application/system/view/admin/miniapp/authorizar.html:
-    newFile: !uuid '023cd9de0a2c0a786d28b33749e928f0bf4f6b79'
-    oldFile: !uuid '66a4674ad212a02d5a8fd6a412d9d35b3e544dab'
-  /upload/application/system/view/admin/miniapp/edit.html:
-    newFile: !uuid '5a81a364d2f2a7f6b420ca2468d9c4ef3ad21bab'
-    oldFile: !uuid '77dea94bf7aa0ff2ee0e2455cfc91e183378eca9'
+    newFile: !uuid '4bfd98746608b311024e40384f9ef4551a79125d'
+    oldFile: !uuid '023cd9de0a2c0a786d28b33749e928f0bf4f6b79'
   /upload/application/system/view/admin/miniapp/index.html:
-    newFile: !uuid '92c5f9e11f19410867598550db83a055aa512625'
-    oldFile: !uuid '966a53d8044089abf973e5a6a0234a9beba084a9'
+    newFile: !uuid '2d28758faaeb70fc418fea35211aaafe2b81090e'
+    oldFile: !uuid '92c5f9e11f19410867598550db83a055aa512625'
+  /upload/application/system/view/admin/setting:
+    newFile: !uuid '6f2191141965151c963d48cbe8f0a0772223d472'
+    oldFile: !uuid 'ddf2799f8e162c35c2c8ab1ea7decc8a0d7f9f6b'
+  /upload/application/system/view/admin/setting/ali_oss.html:
+    newFile: !uuid '7e95fb9291e2323c6c2186332e51ccc880e38350'
+    oldFile: null
+  /upload/application/system/view/admin/setting/wechat_account.html:
+    newFile: !uuid '792d4e5165071d8ea3bdba35d2f5bde223b600f7'
+    oldFile: !uuid '47ff4335659fc49438a170faa82ac005b3b5928e'
+  /upload/application/system/view/error:
+    newFile: !uuid '1b3ed7d558a298df1a43000affc6432081083968'
+    oldFile: null
+  /upload/application/system/view/error/dispatch_jump.tpl:
+    newFile: !uuid 'c20cbeb566c331f71d00595a59e23e0c1708ee48'
+    oldFile: null
+  /upload/application/system/view/error/exception.tpl:
+    newFile: !uuid '38b11edf8dd562fc17bd87c69ed53303c8c04bf5'
+    oldFile: null
+  /upload/application/system/view/passport:
+    newFile: !uuid '0cd153db0bc1a9bde1d250a7cfc97dcfa3c2ca9f'
+    oldFile: !uuid '71dcd97e151635bec757db9a10dc8b54c9559391'
+  /upload/application/system/view/passport/setting:
+    newFile: !uuid '91e46b3704b582036a35c710d2178238f236d793'
+    oldFile: !uuid '7e4bf327b5adfe62a551798c9dd70923078f064a'
+  /upload/application/system/view/passport/setting/index.html:
+    newFile: !uuid '9ae8129d0af8715ccf17abaebcb5f51296f0e07a'
+    oldFile: !uuid 'bc35733f16fad6c27c0f5dae999b19fa05478900'
+  /upload/composer.json:
+    newFile: !uuid 'c47bd83f0250d0f2b4838ef3c45cf60bdda48e8c'
+    oldFile: !uuid '62f3141de270b0626e8a20b276e1d8d9916d2da3'
+  /upload/composer.lock:
+    newFile: !uuid 'c29887a685d705697edc5199924a342274e50938'
+    oldFile: !uuid 'd5179d471a0e7af42eec592e6778fafce57e28c7'
+  /upload/config:
+    newFile: !uuid '1407d89d45ebd2f9482392513f6f1472fad19a5b'
+    oldFile: !uuid '004c776c0823793eb363e63f6f81ca44e62e8772'
+  /upload/config/app.php:
+    newFile: !uuid 'ff35f4552bb85c4cb0a320d42637156c541a1032'
+    oldFile: !uuid '3ca6bc94fae109b5b7362b4ec0bb59c8ab0d36c4'
+  /upload/config/upload.php:
+    newFile: !uuid '9345ae7725ce56c38bceeddf84d8f4fc13d5ae79'
+    oldFile: !uuid 'fe53754ff2ba0e4de362d44a0f5640a3e372d8ca'
+  /upload/extend:
+    newFile: !uuid 'df3efced891eba0227200d2edf1144609b684d1e'
+    oldFile: !uuid '20e03ebf098ff085269505b96806ef6df2ec6bf2'
+  /upload/extend/qrcode:
+    newFile: null
+    oldFile: !uuid 'f954e0a7dbad5cc473ad26dffcd3f8963a847688'
+  /upload/extend/qrcode/QRcode.php:
+    newFile: null
+    oldFile: !uuid '62079f14ac67f90214167e346c6e72492012ece7'
+  /upload/framework:
+    newFile: !uuid '92316af2f24d53794ae477fadc29cdab1dcc8401'
+    oldFile: !uuid '18d941f8c3d6f08ac34ae5eebf15a7c9b1a70a5f'
+  /upload/framework/composer.json:
+    newFile: !uuid '33477b1d7c9f14c82f1cd4276221ce01d50731c3'
+    oldFile: !uuid 'cc4fca9121543c469c53686b5c4d466e48afdf3f'
+  /upload/framework/helper.php:
+    newFile: !uuid '72b9e9fde8ee260497b2403f59419c3e37bafaa6'
+    oldFile: !uuid 'fc2ca8c85ebb808ba636941c599d042eaa1ce675'
+  /upload/framework/library:
+    newFile: !uuid '644bb5e598e4c79602f80c320443e9be694a4bff'
+    oldFile: !uuid 'b200ded2469dcff61a77dd91614e3175ff9372ed'
+  /upload/framework/library/think:
+    newFile: !uuid '5e8cf7ce89ae4aea17fb6f68b52aaa954dfbee12'
+    oldFile: !uuid 'ff3a1cb93d58d615a0bf1a544295a967e7716180'
+  /upload/framework/library/think/App.php:
+    newFile: !uuid '5cd55a8b7508e33471ec93f923aaf13222461cec'
+    oldFile: !uuid '7766555eb563a61cb6cf0a77efd9624184dec6d2'
+  /upload/framework/library/think/Model.php:
+    newFile: !uuid '93be3dc01bb4f66581b40018af6966469413a1d7'
+    oldFile: !uuid '65e543d9febfff058b21ed62f64e14676d999219'
+  /upload/framework/library/think/Request.php:
+    newFile: !uuid '92a401d73a2dc78a9c637d04abc9c6d9c0f28c45'
+    oldFile: !uuid 'e0488e77f285b3cf1b0b74b28491daf44a15d0a9'
+  /upload/framework/library/think/Url.php:
+    newFile: !uuid 'acd510aa60521d4f363615d9b280aae0a2474a0b'
+    oldFile: !uuid 'cccabc2228057a725d37dcb5343d3738aea15d39'
+  /upload/framework/library/think/Validate.php:
+    newFile: !uuid 'f58d7a88d4178b68471eea29478665895ddfde00'
+    oldFile: !uuid 'd4f6d236f91b7320ec1189bae58a309eb10ece96'
+  /upload/framework/library/think/cache:
+    newFile: !uuid 'fd9418ff9cd667ef54163029f135123050dcd8d5'
+    oldFile: !uuid 'b2f0d2ad202b71630434201a2c37a5645156922f'
+  /upload/framework/library/think/cache/driver:
+    newFile: !uuid 'f4b9e99c1a335f2f47bce426210048139179031c'
+    oldFile: !uuid '0d093880f9e25843867f12750c7b1a0d4e2e28e9'
+  /upload/framework/library/think/cache/driver/File.php:
+    newFile: !uuid '60be08db4b1a3ff43b39387ea623ea3b623faa1e'
+    oldFile: !uuid '93d321f2324a02ed5dbd2101843da740b8817af8'
+  /upload/framework/library/think/cache/driver/Memcached.php:
+    newFile: !uuid '4533e78ac6e409f74eb33b7e08d7be25a0a5351a'
+    oldFile: !uuid '6af60d19b79867cc64220a6e5817bfd8fb17e5f6'
+  /upload/framework/library/think/db:
+    newFile: !uuid '9f5d17de0359453c3426a21283c76c1e7e0815de'
+    oldFile: !uuid '679e60ce859a7b33a0028a064ecaab0c9e98fcef'
+  /upload/framework/library/think/db/Builder.php:
+    newFile: !uuid 'a0faada876d20ce5e13c8409aea8abd4e501be2b'
+    oldFile: !uuid '09df1a0724e5e7d07fc1afdcafc030711dc9c5f2'
+  /upload/framework/library/think/db/Query.php:
+    newFile: !uuid '0c3df89959c1c6b396c3eaee88cd33c5eb0be54e'
+    oldFile: !uuid '4d63290994704eacc7f972e11dfae3af4248451b'
+  /upload/framework/library/think/db/builder:
+    newFile: !uuid 'f269458cf5529b503df55de166ddaf5db0920c38'
+    oldFile: !uuid 'be3c631aa2d9624741ef407491479af11dac3012'
+  /upload/framework/library/think/db/builder/Mysql.php:
+    newFile: !uuid 'af364dff0ef6dd036b04b949f5a182505d7478e2'
+    oldFile: !uuid 'c715aa34f32a561353f331c8d0b2afb40c5b1c90'
+  /upload/framework/library/think/model:
+    newFile: !uuid '225e1e276b9b25e41bb126af7fd1fa2e20263e14'
+    oldFile: !uuid '204c3f05e5cee8b314a2753e7d2c96f926c06a4a'
+  /upload/framework/library/think/model/relation:
+    newFile: !uuid 'e8d6a1ad124e05b4afaa8b8880ccc96d319b51c2'
+    oldFile: !uuid '5f54e17b52ae8771aae78f5c95df1a2dde62d3c6'
+  /upload/framework/library/think/model/relation/BelongsTo.php:
+    newFile: !uuid '056c7d766cf98fe7e7d9541b4c3dccc161f03600'
+    oldFile: !uuid '1dea3b3b56f7d04c2e19f8852650c516af3320b2'
+  /upload/framework/library/think/model/relation/BelongsToMany.php:
+    newFile: !uuid '2d64f683c0c940c1835c8dc0e32ac31b1620a96f'
+    oldFile: !uuid '54df68b0c538a7353ecf17379e44f767e4aac189'
+  /upload/framework/library/think/model/relation/HasMany.php:
+    newFile: !uuid 'e4df5c4b4e5cfd1dd2e27ab494fd2a34c5834ef5'
+    oldFile: !uuid '728ca1818ab57ae98df4f4e6d62be437ebfb490a'
+  /upload/framework/library/think/model/relation/HasManyThrough.php:
+    newFile: !uuid '6e39f2ad53141f5799ce187305d7afdd5f4e203c'
+    oldFile: !uuid 'c048eb911d47a69b9a9d7dad9928cf7f717f0ae5'
+  /upload/framework/library/think/model/relation/HasOne.php:
+    newFile: !uuid 'e036bba4ec828df64f305a1479f0bcfc24b5d46d'
+    oldFile: !uuid '7d582a142d68cc0a4ff2fbd1f77fcfbd17af2a55'
+  /upload/framework/library/think/model/relation/MorphMany.php:
+    newFile: !uuid 'd2af66e9b4d578bc7e34eb0f8d6ce9862e27de8e'
+    oldFile: !uuid 'a1f54889bbf38966825a7c8e4f0a84eee718fcf2'
+  /upload/framework/library/think/model/relation/MorphOne.php:
+    newFile: !uuid '6bc205c5bfcb428a23c925679749abd01d5fed53'
+    oldFile: !uuid '775b2dfd7c43ca424acf1ae3b60b6acadf93f18d'
+  /upload/framework/library/think/model/relation/MorphTo.php:
+    newFile: !uuid '17771ce866424c1816c9682364fc3544fc7bd402'
+    oldFile: !uuid '6da6a0252b5c3d82767434046380fbc97975e495'
+  /upload/framework/library/think/model/relation/OneToOne.php:
+    newFile: !uuid 'a0333c863c1a330eba4f576b918d577356cd7eb8'
+    oldFile: !uuid '59fce77fb007df69f64d6f263404bc5a83dcf762'
+  /upload/framework/library/think/route:
+    newFile: !uuid '03db933a02de822b38f480a8284829bc1d18cc1b'
+    oldFile: !uuid 'aa28f3428b7be2ae011eccefdb1a0286cfb1a269'
+  /upload/framework/library/think/route/dispatch:
+    newFile: !uuid '4acf51492a8356a31a36708167ebd6287028de2d'
+    oldFile: !uuid '23c8efa02ad9faaed39de40eb490f9ca7d16978f'
+  /upload/framework/library/think/route/dispatch/Url.php:
+    newFile: !uuid 'acc524e3e0b89f445ca2eda184fe9957a2a9c032'
+    oldFile: !uuid '00dc8cca3c7b2dd7fac7fd477ee73ae18cb8b615'
+  /upload/framework/library/think/session:
+    newFile: !uuid '5a1132055cf9251cd57be85f957f5f11e85b9990'
+    oldFile: !uuid '81124cac3e906dad89a851198aa77c519bae29a5'
+  /upload/framework/library/think/session/driver:
+    newFile: !uuid '564ed0263c2439a967dfcff30b27a67f5634fd9a'
+    oldFile: !uuid '7794255c8ee4ac926d07af613e1a01f19b6c0160'
+  /upload/framework/library/think/session/driver/Redis.php:
+    newFile: !uuid '5a0e7bc7345431939ea13fcc3972d4de637ad887'
+    oldFile: !uuid '646700bd6f169094dc69cd22f12327e76e5519a8'
   /upload/public:
-    newFile: !uuid '1f6a01d66cdf9303855d07c5fa52a39ced3f252d'
-    oldFile: !uuid '47ae17a7cc03a7040f4bea3659ad5e196a66e858'
-  /upload/public/common:
-    newFile: !uuid '5f34c4c3ae52ae56d69e354e2cba0c068a1d8ab3'
-    oldFile: !uuid 'd60944a45928658ebe6ee73ed32330a9e9f92c47'
-  /upload/public/common/base:
-    newFile: !uuid '9ddf75d62d72870130e5130aae0c2978f7ccca19'
-    oldFile: !uuid '36244cb922dcade7ce6f71dc4aa1b7a7547235c7'
-  /upload/public/common/base/ui.css:
-    newFile: !uuid '66e2bdd43f44c71ee26772d584866c7a5087fef2'
-    oldFile: !uuid 'b953db24cc654475d1db4954e9ee3e25150991f5'
-gitCommitId: !uuid '043a00dab4e6bda1a1a2d46ccec6e611f956ac79'
+    newFile: !uuid '099efb257d24521ba0f09e91d969671ba734775f'
+    oldFile: !uuid '1f6a01d66cdf9303855d07c5fa52a39ced3f252d'
+  /upload/public/install:
+    newFile: !uuid '1617bb3f16376e021995c82be64185e370be24ff'
+    oldFile: !uuid '6a8d5dd3978b6baca2b4db1d19e046beba30d477'
+  /upload/public/install/db:
+    newFile: !uuid 'a7c83802f982814f6f69c7fc2ebcc3c3570c0ac3'
+    oldFile: !uuid 'b975e758da8bc6621e58da9d851329531a67a076'
+  /upload/public/install/db/install.sql:
+    newFile: !uuid '25ed65e5907d3bec362ef5f357ceded9cca61bc8'
+    oldFile: !uuid '475efaad5a88abfd906d171f35f4cd4b7a7ae3ad'
+  /upload/vendor:
+    newFile: !uuid 'ff454733e63ae92a2025ea3abb454d56536b994e'
+    oldFile: !uuid '90dbdb32098ed1702884aac8586124fc5c2292a2'
+  /upload/vendor/composer:
+    newFile: !uuid '249bb154ec4a08ed64343b35ed1d9d4d5ba1a422'
+    oldFile: !uuid 'ae803c95c83349493ce7b7399d8c363f66340c2c'
+  /upload/vendor/composer/installed.json:
+    newFile: !uuid '82e73d92d0b861bf2b1490b5e353be53dc512f9f'
+    oldFile: !uuid '506dd0134df60e2e4fe591ec803645a2cfde20a5'
+  /upload/vendor/easywechat-composer:
+    newFile: !uuid 'e5954aafddb48225c4f43abb9b3c6cf1edf3bce6'
+    oldFile: !uuid '2401ecf762278b1c5bb11b78a697c30ee857f00e'
+  /upload/vendor/easywechat-composer/easywechat-composer:
+    newFile: !uuid '6a85117be2669af57f419cb60635bff487d6375a'
+    oldFile: !uuid 'ea719b38b944683aacac8a0674c5d93b58a7e028'
+  /upload/vendor/easywechat-composer/easywechat-composer/composer.json:
+    newFile: !uuid '32d7c94d1eee7c93a757bf69ee97c37c680254b9'
+    oldFile: !uuid '032e0d817012cdb0be806f789256f4d044601129'
+  /upload/vendor/easywechat-composer/easywechat-composer/src:
+    newFile: !uuid 'edf44b74f431d2381f911e531608b98f2a1dd632'
+    oldFile: !uuid 'c5e1aa92c0ec0ca721193da39bd81bcbd45c32a1'
+  /upload/vendor/easywechat-composer/easywechat-composer/src/Laravel:
+    newFile: !uuid '45ec8eae2357ff90008b87179f449f5438c74427'
+    oldFile: !uuid '5379dcac15776d540670f9532228dfed6aaea02b'
+  /upload/vendor/easywechat-composer/easywechat-composer/src/Laravel/ServiceProvider.php:
+    newFile: !uuid '4c43b044951e9f233e235b624f7c48b92e6daf54'
+    oldFile: !uuid '5b6c55f51b38071fbdca947caced82202efce9d1'
+  /upload/vendor/easywechat-composer/easywechat-composer/src/Plugin.php:
+    newFile: !uuid 'cd9e5040dea0216535d827e71729170998da454d'
+    oldFile: !uuid 'ca48099683ed207b7f31215a6372ea9d9a238ce4'
+  /upload/vendor/overtrue:
+    newFile: !uuid '9b31199d9412a46d781439a1bbc27cff6be2ea85'
+    oldFile: !uuid '448aeb3ada9c1956681ed44fc3eef0a3da87f7c7'
+  /upload/vendor/overtrue/wechat:
+    newFile: !uuid 'cdf2e507da07c5d8f2ad0621eef15c3b22cca786'
+    oldFile: !uuid 'c77df39038651cccb570141c40919bf5a6b4705e'
+  /upload/vendor/overtrue/wechat/src:
+    newFile: !uuid '6cdbea1a642b7865437b9cb5475f891097907015'
+    oldFile: !uuid 'e191d8a932645e44f2db36f8cc94f173681614c6'
+  /upload/vendor/overtrue/wechat/src/MiniProgram:
+    newFile: !uuid 'cb6c990ec690f97e1783eb04adeb29bc1b03dcd0'
+    oldFile: !uuid '86f7544d6aaf9e6c7edd36f73931d296e90d3064'
+  /upload/vendor/overtrue/wechat/src/MiniProgram/Application.php:
+    newFile: !uuid 'a3f74d1ab03393951ad393ca7fbd40309b31bc2e'
+    oldFile: !uuid '8a8b76bfad9c4b39ad80db4f742338b65dad96f5'
+  /upload/vendor/overtrue/wechat/src/MiniProgram/Encryptor.php:
+    newFile: !uuid '60d46426d277b1145afa79335af14c75364d08ef'
+    oldFile: !uuid '167a2a087f604c1ec2b0cf99bb4aa0f6674bb75a'
+  /upload/vendor/overtrue/wechat/src/MiniProgram/Express:
+    newFile: !uuid '746e6ad823f305f6115e820aee01f4207a0dba22'
+    oldFile: !uuid 'fc3da2cbaf2cb6edddcde2bd2d53fb467f584c16'
+  /upload/vendor/overtrue/wechat/src/MiniProgram/Express/Client.php:
+    newFile: !uuid '9d85efe15d2f29cbc6557c475a9b905ac792964c'
+    oldFile: !uuid 'a0311c88fc8e78f3e397ca22de3013fe25261d17'
+  /upload/vendor/overtrue/wechat/src/MiniProgram/Live:
+    newFile: !uuid '9bb66738ece8e0629dd010a7bc5546a067e61268'
+    oldFile: null
+  /upload/vendor/overtrue/wechat/src/MiniProgram/Live/Client.php:
+    newFile: !uuid '72f4db2a048b53ea73bacc027fbc3368589e277a'
+    oldFile: null
+  /upload/vendor/overtrue/wechat/src/MiniProgram/Live/ServiceProvider.php:
+    newFile: !uuid '6d6dff61f69411af37c0a14d149bd357d8bf77e4'
+    oldFile: null
+  /upload/vendor/overtrue/wechat/src/OfficialAccount:
+    newFile: !uuid '9bc07476e1feb85dd6e045b4e1487d8de2f9add5'
+    oldFile: !uuid '0d16ab750eb31f51852270747fd8190ec58246b2'
+  /upload/vendor/overtrue/wechat/src/OfficialAccount/Card:
+    newFile: !uuid 'ddf2bb1949881bbac8de10876e2312e2fc23afc0'
+    oldFile: !uuid 'fd010e045df1fe8bd1c30d3ca95bf3709807f561'
+  /upload/vendor/overtrue/wechat/src/OfficialAccount/Card/SubMerchantClient.php:
+    newFile: !uuid '77cfad2dc5d47cc62391bcd584bc9b641d416adb'
+    oldFile: !uuid 'f0584920dd2bb99a26f193f7d711345bba19c9c4'
+  /upload/vendor/overtrue/wechat/src/OfficialAccount/Material:
+    newFile: !uuid 'dfb352b7f6b848ff62c1f4ccaa6ccd52b0a82934'
+    oldFile: !uuid '541f3fd71463c9a9c493c46c26bca21e546deed0'
+  /upload/vendor/overtrue/wechat/src/OfficialAccount/Material/Client.php:
+    newFile: !uuid '592689c15b93d2b9c1d282c7fb553d3edcb4d2d9'
+    oldFile: !uuid 'a62fded49c39f411ef4a9e74dcd3c36dbd5fde72'
+  /upload/vendor/overtrue/wechat/src/OpenPlatform:
+    newFile: !uuid 'a21f7b75592c613fc2ef5739a3d55d59b9b8af1e'
+    oldFile: !uuid '42a6e6993423c619e34db37670cf4e201e40b375'
+  /upload/vendor/overtrue/wechat/src/OpenPlatform/Authorizer:
+    newFile: !uuid '5bf759f818fd9a41f7b4728feaeadf1e804273a7'
+    oldFile: !uuid '10c5af32cc3bf26146da37b973afc3b92b5fb1b8'
+  /upload/vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram:
+    newFile: !uuid '543739f08a6357f15817cdbb26134d47aaed4cb4'
+    oldFile: !uuid 'fc9112934591fbd492bbfb318b894ec5011ca035'
+  /upload/vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Setting:
+    newFile: !uuid 'ca24adb154dfca400353349566ab1eb5e299f19d'
+    oldFile: !uuid '5d4875f34649f39fd73aa09bbcc2be67a22eedfd'
+  /upload/vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Setting/Client.php:
+    newFile: !uuid '8d979b019e291eddfdd3ebc97bfbc84b7c3594e2'
+    oldFile: !uuid '77be09976523bf3c1deed896b30e4b1130246651'
+  /upload/vendor/overtrue/wechat/src/Payment:
+    newFile: !uuid '5a7df425018980c33325c0454614cf08463be53c'
+    oldFile: !uuid '2cfa50619bf473839bd247e6f4c5fe96e726d6ca'
+  /upload/vendor/overtrue/wechat/src/Payment/Notify:
+    newFile: !uuid '4d7356e4e10200c26585ae0285fe1ffb7d276013'
+    oldFile: !uuid 'dd7ad56b6a4b30d9f6deed691b685eb43014a63f'
+  /upload/vendor/overtrue/wechat/src/Payment/Notify/Handler.php:
+    newFile: !uuid '062978637aca3d7380a2a99ca5ce3f760c6d4351'
+    oldFile: !uuid 'c657433a97eeb90964c941aeb86fe850016c8b2e'
+  /upload/vendor/overtrue/wechat/src/Payment/ProfitSharing:
+    newFile: !uuid '65926f5e81ff0265b05216a747c923a2aa85c651'
+    oldFile: !uuid '9c45eba5baf5b5a2955479989123b0298eafbf02'
+  /upload/vendor/overtrue/wechat/src/Payment/ProfitSharing/Client.php:
+    newFile: !uuid 'c051a3d66daf787b7baefb689904ad95abea8d73'
+    oldFile: !uuid 'd16ca2b1a290c0dd7d159226f4fe9e931755e453'
+  /upload/vendor/overtrue/wechat/src/Work:
+    newFile: !uuid '59a674e0c0665bb6f40f7400ff5bcabef0b15041'
+    oldFile: !uuid 'c2d39c4c148e81e075bc07d29a6e838d95d37b09'
+  /upload/vendor/overtrue/wechat/src/Work/Application.php:
+    newFile: !uuid 'ebe9b70ff347d3641c09f7a9570c5fa190c7468e'
+    oldFile: !uuid '1aac05850fb456f7ce1daa2b053a21a4258797a5'
+  /upload/vendor/psr:
+    newFile: !uuid '2ece892122391b940c4bc0fbc3203ef325d75c91'
+    oldFile: !uuid 'c33d32754f437b4faba720fcc5bbef608669d51a'
+  /upload/vendor/psr/log:
+    newFile: !uuid '72bfb9c66e1276a5817b55db4ba50f7124ef0de8'
+    oldFile: !uuid 'a7871f5da51833b991e49467a00c509373967d77'
+  /upload/vendor/psr/log/.gitignore:
+    newFile: null
+    oldFile: !uuid '22d0d82f8095e9c0ed572776afb47f9ca293ce00'
+  /upload/vendor/psr/log/Psr:
+    newFile: !uuid 'd2cb31f4dd97c0656ddf8ea53dee0e35f1163b4b'
+    oldFile: !uuid 'a02f849c4c3c7e3f31869567112fa35a1d45941b'
+  /upload/vendor/psr/log/Psr/Log:
+    newFile: !uuid '8aa5f1b19fe72447318ddd2a72403dd47121689e'
+    oldFile: !uuid 'cab0ab19cf53f44921d9a47caa3ab22bc7639a98'
+  /upload/vendor/psr/log/Psr/Log/LoggerInterface.php:
+    newFile: !uuid '2206cfde41aec794089817f90269a03d251db018'
+    oldFile: !uuid 'e695046e30f737120f794e171a607c8226bfd390'
+  /upload/vendor/psr/log/Psr/Log/Test:
+    newFile: !uuid '809f84ffbffd9a8972feef07dcd9da6d76724801'
+    oldFile: !uuid '9ce514aca164dc6aea3803a4da96093fd012b0fe'
+  /upload/vendor/psr/log/Psr/Log/Test/DummyTest.php:
+    newFile: !uuid '9638c11018611d55562401c5159513211ca1c377'
+    oldFile: null
+  /upload/vendor/psr/log/Psr/Log/Test/LoggerInterfaceTest.php:
+    newFile: !uuid 'e1e5354d2c8b008e46aa93fdac3a2c9a824fc451'
+    oldFile: !uuid '9ecb6c4b07323dd52c110a940489484165e59296'
+  /upload/vendor/symfony:
+    newFile: !uuid '5022cbabe39339b164804e73777361edf8aac6d5'
+    oldFile: !uuid '4a5a0cff016d5d2472f3667537ce313cd4220f5c'
+  /upload/vendor/symfony/cache:
+    newFile: !uuid '0f49d340910bd58a5f20d570e0a2410479441040'
+    oldFile: !uuid '33cd63814a95c8f38c662ccb52dbe53d9f88b8e2'
+  /upload/vendor/symfony/cache/.gitattributes:
+    newFile: null
+    oldFile: !uuid 'ebb9287043dc41c186b8f0515f349c363f199e23'
+  /upload/vendor/symfony/cache/Adapter:
+    newFile: !uuid 'f6f290c57b4655e44df9660623cbebe3ca0aa06e'
+    oldFile: !uuid '1c90bb2ae7c4d2949c8da8ae1192c429e210c0ee'
+  /upload/vendor/symfony/cache/Adapter/AbstractAdapter.php:
+    newFile: !uuid '79ecf3ce995d9b5b83d632ee258d7eacf6ba4705'
+    oldFile: !uuid '98b42a49152556d8b473310d52eeed385ce90c12'
+  /upload/vendor/symfony/cache/Adapter/AbstractTagAwareAdapter.php:
+    newFile: !uuid '5a9f94bb9a6a25a45ef132ca1c0ef3b692b5b8a5'
+    oldFile: !uuid '10aca3bdf8db73016f2960aea481b1fd6dbf7000'
+  /upload/vendor/symfony/cache/Adapter/AdapterInterface.php:
+    newFile: !uuid 'fbc74cae7901439470bea2543e369a2a4ceb76b0'
+    oldFile: !uuid 'c40ae42b55fa9aef5bff45c42115344c40cc84dd'
+  /upload/vendor/symfony/cache/CacheItem.php:
+    newFile: !uuid '00661e09fdf1aa94051b39970acbeb4ebfc07a27'
+    oldFile: !uuid '3abd50e0a411bc50c0d37cc6620c00da7d0c4f7a'
+  /upload/vendor/symfony/cache/Psr16Cache.php:
+    newFile: !uuid '7358bf5184f6a5d4ebc98613b8e22e69db857f6e'
+    oldFile: !uuid '65015169b9a8ca9174dff5b88d6fbdba57eb8928'
+  /upload/vendor/symfony/cache/Simple:
+    newFile: !uuid 'b36db2b0b09e6eac565798c75c80a74146b9b53c'
+    oldFile: !uuid '6837752aee2041e80f27a487a1b51b17f5ca49d2'
+  /upload/vendor/symfony/cache/Simple/AbstractCache.php:
+    newFile: !uuid '85bbeb63c6c3633c92820c442de28c0b515f4f2f'
+    oldFile: !uuid 'b3477e94f36f06afc1caff8e24dce9668b7acfa1'
+  /upload/vendor/symfony/cache/Simple/ArrayCache.php:
+    newFile: !uuid 'a3d4c67e8c73c9d000aa550788128205eaa4fd25'
+    oldFile: !uuid '7174825707bb7e1be38abd1c9d9145d479e30a69'
+  /upload/vendor/symfony/cache/Simple/PhpArrayCache.php:
+    newFile: !uuid '92b79e3e2eff9930f03e60d59f145b60bd59dab1'
+    oldFile: !uuid '3711f462904c3c2fa8da11ae124062c48e94a521'
+  /upload/vendor/symfony/cache/Traits:
+    newFile: !uuid '7c770b06eb6761c8c82832ecef4322fd8a574825'
+    oldFile: !uuid '47b37c756811c1964102c5be4308e131424fdda7'
+  /upload/vendor/symfony/cache/Traits/AbstractTrait.php:
+    newFile: !uuid '5876c1c393e8d32148cd2735a6688f6856d4ae14'
+    oldFile: !uuid '7639424ea78cec50d6610a8b5d05ac9d4cec806a'
+  /upload/vendor/symfony/cache/Traits/ApcuTrait.php:
+    newFile: !uuid 'f681c0596f94e5a080586db6052f63efe3610d10'
+    oldFile: !uuid 'c55def6671a8d6aa60dc2cc9b00fa23e2bb45e98'
+  /upload/vendor/symfony/cache/Traits/FilesystemCommonTrait.php:
+    newFile: !uuid '67e2d61484e002c8b2f2170b0db77e9ab6456a2f'
+    oldFile: !uuid '15cc950e81a9b3187222105edb66211d000f276b'
+  /upload/vendor/symfony/cache/Traits/FilesystemTrait.php:
+    newFile: !uuid 'acf3ea0b9813f364006aa2ad86600a9006bba6b9'
+    oldFile: !uuid '185eb0006d657288384fff52c8e3c3ff1551823d'
+  /upload/vendor/symfony/cache/Traits/MemcachedTrait.php:
+    newFile: !uuid '507bc1fbfb123d1a7d8a671c643e6a65caa63ffe'
+    oldFile: !uuid '070eb0e1735934c8c96c177f415412b6e43a4130'
+  /upload/vendor/symfony/cache/Traits/PdoTrait.php:
+    newFile: !uuid '9b03f1cd2c083426e43a71fa7d7955ceb9e635ef'
+    oldFile: !uuid 'f927b4ec47d31bdfd68910ed00a1b1fe19ad8457'
+  /upload/vendor/symfony/cache/Traits/PhpArrayTrait.php:
+    newFile: !uuid 'be352e0c43d460f2f76b293167e01737be36542c'
+    oldFile: !uuid '6e7c72ca7d93ae8750ea28cb80509e422f5b1017'
+  /upload/vendor/symfony/cache/Traits/PhpFilesTrait.php:
+    newFile: !uuid '6f8c45ee513b8e045c611f6d1683787dcef9e2a6'
+    oldFile: !uuid '05b9d8843394df72496a1717bf21b1efadacb6e9'
+  /upload/vendor/symfony/cache/Traits/RedisTrait.php:
+    newFile: !uuid 'd934a5f8adb8d7076b07ae71cb70615afb4d667a'
+    oldFile: !uuid '9b65ccb987f0e1e0252e131a70dac7d0f64da695'
+  /upload/vendor/symfony/event-dispatcher:
+    newFile: !uuid 'f1b98c22e80ff14ae04d214acd74f8253d4f4e1a'
+    oldFile: !uuid '1ad255165374cad08f52d262a2c32e77a737078e'
+  /upload/vendor/symfony/event-dispatcher/.gitattributes:
+    newFile: null
+    oldFile: !uuid 'ebb9287043dc41c186b8f0515f349c363f199e23'
+  /upload/vendor/symfony/event-dispatcher/Debug:
+    newFile: !uuid '9cfbf3613dcacc81c142448056ad7314a8d68291'
+    oldFile: !uuid 'e1576f24a6ff496c5ecdea5bfd8ebd5b10c7d171'
+  /upload/vendor/symfony/event-dispatcher/Debug/TraceableEventDispatcher.php:
+    newFile: !uuid '4c556c8a4e04a7d6d7b574dfd79e1fd06cbec36f'
+    oldFile: !uuid 'fdc65fd31280b2de080b070b81fa0e115dcecfa0'
+  /upload/vendor/symfony/event-dispatcher/EventDispatcher.php:
+    newFile: !uuid '9f523dca3d8ff9b2e990446e963ca7409fd4c4a3'
+    oldFile: !uuid 'bd2874ba6c484d21d1b2908421c588ae8090dafc'
+  /upload/vendor/symfony/event-dispatcher/LegacyEventDispatcherProxy.php:
+    newFile: !uuid '0a8fa16d33cb6b8f05e59605bef96a792ed07a97'
+    oldFile: !uuid '513e260e98106440f5da0268d4565516b67723b8'
+  /upload/vendor/symfony/http-foundation:
+    newFile: !uuid '1f072c288fd1c216f77f8825c4824a9a83b3d6f1'
+    oldFile: !uuid '6028f103bb94cc4f1c9205a059a0f4902079dc36'
+  /upload/vendor/symfony/http-foundation/.gitattributes:
+    newFile: null
+    oldFile: !uuid 'ebb9287043dc41c186b8f0515f349c363f199e23'
+  /upload/vendor/symfony/http-foundation/AcceptHeader.php:
+    newFile: !uuid 'c3c8d0c3560e19708e7a8c1640a941ca7632c3c1'
+    oldFile: !uuid 'bbbd62a6d28ab996b5610eff888565b03832322e'
+  /upload/vendor/symfony/http-foundation/File:
+    newFile: !uuid '8214efd6b4d34ac666b2357e598fbdcf83e8c4ae'
+    oldFile: !uuid '04a98184292c3342f712693b279b09d6e99230f7'
+  /upload/vendor/symfony/http-foundation/File/File.php:
+    newFile: !uuid 'c72a6d991b04162efda8da6535c67b4ea57a5903'
+    oldFile: !uuid '4906588a72aa1a8718da883940f506d55f3c74d8'
+  /upload/vendor/symfony/http-foundation/File/MimeType:
+    newFile: !uuid 'b0029fa6c1aaeafa51bf37b9cee64e968776ec1a'
+    oldFile: !uuid '982f17b20eec099a2d0329cfc5f53ee8078aa9ad'
+  /upload/vendor/symfony/http-foundation/File/MimeType/MimeTypeGuesser.php:
+    newFile: !uuid '65b4b25beb0b2ba356ea781f73d84c63e4f30b5b'
+    oldFile: !uuid 'ece2109caee08fa74869833cf80c687f529dc78d'
+  /upload/vendor/symfony/http-foundation/File/UploadedFile.php:
+    newFile: !uuid '36fd1e65cfec3d84d3024c82b61bcd172d02009d'
+    oldFile: !uuid '0c67f89077d5212ae57a396342b0b3adadbd0e79'
+  /upload/vendor/symfony/http-foundation/HeaderBag.php:
+    newFile: !uuid 'da794554b45dcca048caa859a42a6a77966c54f1'
+    oldFile: !uuid '9ffe6f4fe3b5cb4587e3e02b00ef1c19c435291f'
+  /upload/vendor/symfony/http-foundation/Request.php:
+    newFile: !uuid '33f4efb5ed9e10d9a6ef80f601c53ce731ca2b65'
+    oldFile: !uuid '6690b9b22165b0e976b60934cc522f1942d16969'
+  /upload/vendor/symfony/http-foundation/Response.php:
+    newFile: !uuid 'b9177934a47ab421d8031b8c1828e77445595de2'
+    oldFile: !uuid 'b267cd8ceb57b9c3e6a13ed431f65f68a1eaa80b'
+  /upload/vendor/symfony/http-foundation/ResponseHeaderBag.php:
+    newFile: !uuid 'e71034abac98b1bd616fa98a330ec2f9487cef1d'
+    oldFile: !uuid 'cdc66990488d01dc56f6cc6e06db1793f72b07e6'
+  /upload/vendor/symfony/http-foundation/Session:
+    newFile: !uuid '6ffff8102fe561bca2fce168b6f4d1d4f570f3d2'
+    oldFile: !uuid 'd60dd8a74126d67dbd81e49822406b87d0ef1446'
+  /upload/vendor/symfony/http-foundation/Session/Session.php:
+    newFile: !uuid 'b6973aaabb9892a8c4b6efe0c81f61c5bb78b1e5'
+    oldFile: !uuid '2192c629e8963754d9db3bb8fba85e59df24c50e'
+  /upload/vendor/symfony/http-foundation/Session/Storage:
+    newFile: !uuid '201ff723679a0bf1b8efcf695346cfd0f9bf2e3f'
+    oldFile: !uuid 'bc4f3490f803d9f30a5c43704fbaffbef066c82b'
+  /upload/vendor/symfony/http-foundation/Session/Storage/Handler:
+    newFile: !uuid 'ea49abb9ae385a7bd3eca8c86ae168aecb56acca'
+    oldFile: !uuid 'c36782b445577b61604a6b293744527347e4fe6f'
+  /upload/vendor/symfony/http-foundation/Session/Storage/Handler/MemcachedSessionHandler.php:
+    newFile: !uuid '6711e0a55f9d7246088da9ae96bb160296397575'
+    oldFile: !uuid 'a399be5fd8ee7d62463dcf613a153bca764e93c3'
+  /upload/vendor/symfony/http-foundation/Session/Storage/Handler/MongoDbSessionHandler.php:
+    newFile: !uuid '6cb8847786538c2cc8b9d3c3028011f27008ff3b'
+    oldFile: !uuid '27e08002155bf09f79b78071a34a836004160078'
+  /upload/vendor/symfony/http-foundation/Session/Storage/Handler/NativeFileSessionHandler.php:
+    newFile: !uuid 'effc9db544bcfb835966645c033d61ff3ae9a6a4'
+    oldFile: !uuid 'bdfc9d819e8128ff404a88f67bdf824bb69260b6'
+  /upload/vendor/symfony/http-foundation/Session/Storage/Handler/PdoSessionHandler.php:
+    newFile: !uuid '330ac7f2a4da752f89c178ee1f210572cb6cfd58'
+    oldFile: !uuid '034c02e5c5911044af3fb033a13c6bebca53f269'
+  /upload/vendor/symfony/http-foundation/Session/Storage/Handler/RedisSessionHandler.php:
+    newFile: !uuid '699d6da6f65efa5b5931b23bedfad3243ffd04f3'
+    oldFile: !uuid 'e5be90d5f3b537b5a146f006bb475d149b8e834b'
+  /upload/vendor/symfony/http-foundation/Session/Storage/Handler/SessionHandlerFactory.php:
+    newFile: !uuid 'a5ebd29ebaa73b711255bf4762cecaf3bf4076be'
+    oldFile: !uuid 'b92bd0ffde3b39ba109ae67e9040d93248d9007a'
+  /upload/vendor/symfony/http-foundation/Session/Storage/MockArraySessionStorage.php:
+    newFile: !uuid 'db8f85e75d1793ce0b50614937eac79b5041843f'
+    oldFile: !uuid '37b6f145b87cc60d81f86ac25c389b898442915d'
+  /upload/vendor/symfony/http-foundation/Session/Storage/MockFileSessionStorage.php:
+    newFile: !uuid 'c96b3cd9dc5684a151c0f7a79feb6d267684cf37'
+    oldFile: !uuid '02fe4dad48dd67886a1c5fd379691bcf6708ba81'
+  /upload/vendor/symfony/http-foundation/Session/Storage/NativeSessionStorage.php:
+    newFile: !uuid '54933d953af3a728113544b8cd03ca6b6997e87f'
+    oldFile: !uuid '4085bd6ef549c68b1c6ef953a8d45b754365f143'
+  /upload/vendor/symfony/http-foundation/Session/Storage/Proxy:
+    newFile: !uuid '5cb3fb6f06eeb77796a8f56d8cc9b766d976d33e'
+    oldFile: !uuid 'af682d1c9eb5b3a5a451494710167919873fb0f9'
+  /upload/vendor/symfony/http-foundation/Session/Storage/Proxy/AbstractProxy.php:
+    newFile: !uuid 'b9c2682b3c2997bee7739b63546db6e840437592'
+    oldFile: !uuid 'cd0635a1684d7c369ffae5575576b9630bacebea'
+  /upload/vendor/symfony/mime:
+    newFile: !uuid 'e8316c78906ac8497c53c081e48e81821922489e'
+    oldFile: !uuid '4b6682500c49a9dd2e8044e0a5023289da83581b'
+  /upload/vendor/symfony/mime/.gitattributes:
+    newFile: null
+    oldFile: !uuid 'ebb9287043dc41c186b8f0515f349c363f199e23'
+  /upload/vendor/symfony/mime/Crypto:
+    newFile: !uuid '6b7c8f53e6a2f0d2b7261205ac02860a04a0c721'
+    oldFile: !uuid '18dd8bf352f86a64d9399dac258f23e97bb42b64'
+  /upload/vendor/symfony/mime/Crypto/SMime.php:
+    newFile: !uuid 'c6317a6bb11f253c4276ce67ad763cf155a4f880'
+    oldFile: !uuid '55941be9f4f294d2af1fd9b1bc1c575b4a011ca2'
+  /upload/vendor/symfony/mime/Encoder:
+    newFile: !uuid '425bb6208c55955efb756b1803dbcf88e2c217c5'
+    oldFile: !uuid '659313d586bef41c1ce1eecb76309d5e097aec4e'
+  /upload/vendor/symfony/mime/Encoder/IdnAddressEncoder.php:
+    newFile: !uuid 'cdd5d4cade8150b9c7ab3129b01abfa1d1395a82'
+    oldFile: !uuid '1c5e32c0694125a25fdb3605b765eeda87b10de5'
+  /upload/vendor/symfony/mime/Part:
+    newFile: !uuid 'a02c11bece379969dfd9c90f6263138eefc96bbd'
+    oldFile: !uuid 'd86899e07021006a61e75426af00ec2a3fa50980'
+  /upload/vendor/symfony/mime/Part/AbstractMultipartPart.php:
+    newFile: !uuid '685d250627e432f1ef53ba04a3cce465e83934ae'
+    oldFile: !uuid '48b8620232c491cb551da1966562dc3be1d0a5fa'
+  /upload/vendor/symfony/mime/Part/DataPart.php:
+    newFile: !uuid 'c6f1cb9742effe31298c571d8cc3d5107bf6acbd'
+    oldFile: !uuid '423185fef2a9267f7998a84f888e46e3472945f5'
+  /upload/vendor/symfony/polyfill-ctype:
+    newFile: !uuid 'a1c81829c32a8835681fb23140a7f88fd32561de'
+    oldFile: !uuid '03cb808bbbeb58ee2d03c6a7b9cfaec0aa2db8e6'
+  /upload/vendor/symfony/polyfill-ctype/composer.json:
+    newFile: !uuid '71d436ed51cc9c2b80f97d4c864be1f4dcecf0ac'
+    oldFile: !uuid '2596c745d52577c4f8b0b924926984f5dd37977c'
+  /upload/vendor/symfony/polyfill-intl-idn:
+    newFile: !uuid '33ce6cffe30b7375210ebe453215db1bebc26bdb'
+    oldFile: !uuid '2f065c8bee2849dd60ed3993a35e032046ab398d'
+  /upload/vendor/symfony/polyfill-intl-idn/README.md:
+    newFile: !uuid '2e75f2e520a45d87c6d17fd9b0fbef839b2fd5f8'
+    oldFile: !uuid '5fd8c6e97834a0bcbbaad627e34b8e35307a1de8'
+  /upload/vendor/symfony/polyfill-intl-idn/bootstrap.php:
+    newFile: !uuid 'b29d4e509d3e5cc18582c6e9f8900fb49b9e9148'
+    oldFile: !uuid 'c6e3921d764c903257ed9cde7000e1751f5537c0'
+  /upload/vendor/symfony/polyfill-intl-idn/composer.json:
+    newFile: !uuid 'ef2c00682c1017d8408ec047797078d1aaee54b8'
+    oldFile: !uuid '403f4aa713c4a884e5439eff888c4426524b340e'
+  /upload/vendor/symfony/polyfill-mbstring:
+    newFile: !uuid 'bbe210dab6e560432a18ab3709eadf99fe2764b2'
+    oldFile: !uuid 'cd5c83da6e83df4d056f5f5d8045ee5048c65779'
+  /upload/vendor/symfony/polyfill-mbstring/README.md:
+    newFile: !uuid '4efb599d81fcc2374cbf42273628660f40c6c683'
+    oldFile: !uuid '342e8286dbf694422c31e61b1a5bdf16f71785b4'
+  /upload/vendor/symfony/polyfill-mbstring/bootstrap.php:
+    newFile: !uuid '8c8225c5249e01038e71f6ec714cf51de352b28e'
+    oldFile: !uuid '204a41ba271e343369ecf9a63d617aae7f5271bc'
+  /upload/vendor/symfony/polyfill-mbstring/composer.json:
+    newFile: !uuid '02b8896f740318e00b6c7a34451615a2b5461f7b'
+    oldFile: !uuid '1a8bec5c012f5f143f1ee077bfa398bf4e3f5679'
+  /upload/vendor/symfony/polyfill-php72:
+    newFile: !uuid 'ead616a9208ed7af3bac3790c1e01cf1258fa1a2'
+    oldFile: !uuid '8407abc332cfa4c2bf90439ec3df58e57dae3c3b'
+  /upload/vendor/symfony/polyfill-php72/README.md:
+    newFile: !uuid '8ac181e43ef494ece4df99b1837bfbd1b15b4166'
+    oldFile: !uuid '82c45f7a58609564f91c44767789c3ee0664991c'
+  /upload/vendor/symfony/polyfill-php72/composer.json:
+    newFile: !uuid '27901f2a37dbe2bf34dfc70c7e044308c0fdc772'
+    oldFile: !uuid 'd2f8464154386ea26323ff1f72db87046f999547'
+  /upload/vendor/symfony/var-exporter:
+    newFile: !uuid '2a3c5304e1d95b6a4325a521b79daabc119693c6'
+    oldFile: !uuid '90bdb8c2cde74cb2085a0e9a3b000e517ebb1e9b'
+  /upload/vendor/symfony/var-exporter/.gitattributes:
+    newFile: null
+    oldFile: !uuid 'ebb9287043dc41c186b8f0515f349c363f199e23'
+  /upload/vendor/symfony/var-exporter/Internal:
+    newFile: !uuid '94a2c97ec1d0373f1b8016e03296c485b76b20f4'
+    oldFile: !uuid '6368a53b95a0bd5abeab368a136021c32445e000'
+  /upload/vendor/symfony/var-exporter/Internal/Exporter.php:
+    newFile: !uuid 'a737012d15b6babb9fed22cebf44be7bec5fde8d'
+    oldFile: !uuid 'd1ee9879b76f5b9fd56de56f4c933c6f2450c5e2'
+gitCommitId: !uuid '36217ee9480f1a0bf21c7c189b63d232857379ed'
 renames: {
   }
-revisionId: 55
+revisionId: 56
