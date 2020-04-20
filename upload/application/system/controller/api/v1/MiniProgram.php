@@ -7,8 +7,8 @@
  */
 namespace app\system\controller\api\v1;
 use app\system\controller\api\Base;
-use app\common\model\MemberMiniapp;
-use app\common\model\User;
+use app\common\model\SystemMemberMiniapp;
+use app\common\model\SystemUser;
 use app\common\facade\WechatMp;
 use app\common\facade\WechatProgram;
 use app\common\facade\Alisms;
@@ -42,7 +42,7 @@ class MiniProgram extends Base{
      */
     public function isManage(){
         if ($this->user) {
-            $result = MemberMiniapp::field('uid')->where(['id'=>$this->miniapp_id])->find();
+            $result = SystemMemberMiniapp::field('uid')->where(['id'=>$this->miniapp_id])->find();
             if ($result->uid == $this->user->id) {
                 return enjson(200,'是管理员',['status'=>1]);
             }
@@ -101,12 +101,12 @@ class MiniProgram extends Base{
                         if ($this->user->phone_uid == $phone) {
                             return enjson(403,'手机号相同不用更换');
                         }
-                        $rel = User::where(['member_miniapp_id' => $this->miniapp_id,'phone_uid' => $phone])->field('id')->count();
+                        $rel = SystemUser::where(['member_miniapp_id' => $this->miniapp_id,'phone_uid' => $phone])->field('id')->count();
                         if($rel){
                             return enjson(403,'手机号已被占用');
                         }
                         //验证码通过
-                        $result  = User::where(['id' =>$this->user->id])->update(['phone_uid' => $phone]);
+                        $result  = SystemUser::where(['id' =>$this->user->id])->update(['phone_uid' => $phone]);
                         if ($result) {
                             return enjson(200,'手机号绑定成功',['phone_uid' => $phone]);
                         }

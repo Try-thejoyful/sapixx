@@ -6,9 +6,10 @@
  * 用户公众号登录Cookie事件处理
  */
 namespace app\common\event;
+use app\common\model\SystemMemberMiniapp;
 use think\facade\Cookie;
 use think\facade\Session;
-use app\common\model\MemberMiniapp;
+use think\facade\Request;
 use encrypter\Encrypter;
 use filter\Filter;
 
@@ -16,7 +17,7 @@ class User{
 
     const session_scope = 'sapixx#com/user/scope';        //SESSION作用域
     const session_name  = 'sapixx#com/user/value';        //SESSION值
-    const key           = 'sapixx#com@n3gy1NbxJDSX5im3OqteUCk2HPiSnZ7P';  //加密秘钥
+    const key           = 'sapixx#com@rXtvCz4E75Ai';  //加密秘钥
 
    /**
      * ##########################################
@@ -34,7 +35,7 @@ class User{
      */
     public static function getUser(){
         if(self::isLogin()){
-            $user = model('User')->get(self::getLogin('uid'));
+            $user = model('SystemUser')->get(self::getLogin('uid'));
             if(empty($user)) return false;
             if($user['is_lock'] == 0){
                 return $user;
@@ -86,7 +87,7 @@ class User{
      * @access public
      */
     public static function setUcode(){
-        $ucode = input('get.ucode','','htmlspecialchars');
+        $ucode = Request::param('ucode');
         if(isset($ucode)){
             return Cookie::set('ucode',Filter::filter_escape($ucode),3600);
         }
@@ -116,7 +117,7 @@ class User{
      * @access public
      */
     public static function isFounder($miniapp_id){
-        $miniapp = MemberMiniapp::where(['id' => $miniapp_id])->field('uid')->find();
+        $miniapp = SystemMemberMiniapp::where(['id' => $miniapp_id])->field('uid')->find();
         if(empty($miniapp->user)){
             $data['user_id'] = 0;
         }else{

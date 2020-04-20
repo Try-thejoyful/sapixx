@@ -12,6 +12,6 @@ class WechatMp extends Facade{
 
     protected static function getFacadeClass()
     {
-    	return 'app\common\widget\WechatMp';
+        return 'app\common\facade\library\WechatMp';
     }
 }

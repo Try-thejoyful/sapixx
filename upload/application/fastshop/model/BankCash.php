@@ -36,7 +36,7 @@ class BankCash extends Model{
      */
     public function lists($miniapp_id,$condition){
         return self::view('fastshop_bank_cash','*')
-        ->view('user','nickname,phone_uid','fastshop_bank_cash.user_id = user.id')
+        ->view('system_user','nickname,phone_uid','fastshop_bank_cash.user_id = system_user.id')
         ->where(['fastshop_bank_cash.member_miniapp_id' => $miniapp_id])
         ->where($condition)
         ->order('id desc');
@@ -47,7 +47,7 @@ class BankCash extends Model{
      */
     public function finds($where){
         return self::view('fastshop_bank_cash','*')
-        ->view('user','nickname,face','fastshop_bank_cash.user_id = user.id')
+        ->view('system_user','nickname,face','fastshop_bank_cash.user_id = system_user.id')
         ->where($where)->find();
     } 
 }

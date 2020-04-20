@@ -18,7 +18,7 @@ class Vip{
      * @return void
      */
     public function level(int $miniapp_id,int $uid,int $cash_fee){    
-        $level = model('UserLevel')->where(['user_id' => $uid,'level'=>[1,2]])->select();
+        $level = model('SystemUserLevel')->where(['user_id' => $uid,'level'=>[1,2]])->select();
         $level1 = 0;
         $level2 = 0;
         foreach ($level as $key => $value) {

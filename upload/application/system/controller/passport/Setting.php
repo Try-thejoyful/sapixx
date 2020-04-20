@@ -6,12 +6,12 @@
  * 应用设置
  */
 namespace app\system\controller\passport;
-use app\common\model\MemberMiniapp;
-use app\common\model\MemberPayment;
-use app\common\model\MemberMiniappToken;
-use app\common\model\MemberMiniappOrder;
-use app\common\model\MemberWechatTpl;
-use app\common\model\MemberMiniappCode;
+use app\common\model\SystemMemberMiniapp;
+use app\common\model\SystemMemberPayment;
+use app\common\model\SystemMemberMiniappToken;
+use app\common\model\SystemMemberMiniappOrder;
+use app\common\model\SystemMemberWechatTpl;
+use app\common\model\SystemMemberMiniappCode;
 use app\common\facade\WechatMp;
 use app\common\facade\WechatProgram;
 use think\facade\Request;
@@ -57,8 +57,7 @@ class Setting extends Common{
             $head_img = $this->member_miniapp->head_img;;
         }
         $view['logo']    = empty($head_img) ? "/static/{$this->member_miniapp->miniapp->miniapp_dir}/logo.png" : $head_img;
-        $view['miniapp'] = MemberMiniappOrder::where(['member_id' => $this->user->id,'miniapp_id' => $this->member_miniapp->miniapp->id])->count(); 
-        $view['is_authorize'] = 0;
+        $view['miniapp'] = SystemMemberMiniappOrder::where(['member_id' => $this->user->id,'miniapp_id' => $this->member_miniapp->miniapp->id])->count(); 
         /**
          * 开放平台信息小程序管理 
          * is_commit = 1、2、3、4
@@ -67,35 +66,44 @@ class Setting extends Common{
          * 3、提交审核
          * 4、发布小程序
          */
+        $view['is_authorize'] = 0;
+        $view['code']['is_commit'] = 1;
+        $view['code']['state']     = 0;
         if(!$this->member_miniapp->miniapp->is_openapp && $this->member_miniapp->miniapp_appid){
             $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
             if($miniapp){
                 $view['is_authorize']      = 1;
-                $view['auditid']['status'] = 0;  //审核通过
-                //查询状态
-                $view['code'] = MemberMiniappCode::where(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' => $this->user->id])->find();
-                //查询审核状态 is_commit = 3 
-                if($view['code']['is_commit'] == 3){
-                    $rel = $miniapp->code->getLatestAuditStatus();
-                    if($rel['errcode']  == 0){
-                        $view['auditid'] = $rel;
+                $view['auditid']['status'] = -1;
+                $view['code'] = SystemMemberMiniappCode::where(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' => $this->user->id])->find(); //查询状态
+                if($view['code']){
+                    //查询审核状态 is_commit = 3 && state = 1
+                    if($view['code']['is_commit'] == 3 && $view['code']['state'] == 1){
+                        $rel = $miniapp->code->getLatestAuditStatus();
+                        if($rel['errcode']  == 0){
+                            $view['auditid'] = $rel;
+                            if($rel['status'] == 1){
+                                $view['code']->state = 0;
+                                $view['code']->is_commit = 2;
+                                $view['code']->save();
+                            }
+                        }
                     }
-                }
-                //已发布的代码
-                $view['update_var'] = 0;
-                if($view['code']['is_commit'] == 4){
-                    $var = MemberMiniappOrder::where(['id' => $this->member_miniapp->miniapp_order_id])->field('update_var')->find();
-                    if($this->member_miniapp->miniapp->template_id > $var->update_var){
-                        $view['update_var']        = 1;
-                        $view['code']['is_commit'] = 1;
+                    //已发布的代码 is_commit = 4 && state = 0
+                    $view['update_var'] = 0;
+                    if($view['code']['is_commit'] == 4 && $view['code']['state'] == 0){
+                        $var = SystemMemberMiniappOrder::where(['id' => $this->member_miniapp->miniapp_order_id])->field('update_var')->find();
+                        if($this->member_miniapp->miniapp->template_id > $var->update_var){
+                            $view['update_var']        = 1;
+                            $view['code']['is_commit'] = 2;
+                        }
                     }
-                }
-                if(!file_exists(PATH_PUBLIC.$view['code']['trial_qrcode'])){
-                    $view['code']['trial_qrcode'] = '';
+                    if(!file_exists(PATH_PUBLIC.$view['code']['trial_qrcode'])){
+                        $view['code']['trial_qrcode'] = '';
+                    }
+                }else{
+                    $view['code']['state'] = 0;
                 }
             }
-        }else{
-            $view['code']['is_commit'] = 0;
         }
         return view()->assign($view);
     }
@@ -149,7 +157,7 @@ class Setting extends Common{
             }else{
                 $data['psp_appid'] = '0';
             }
-            $result  = MemberMiniapp::editer($data);
+            $result  = SystemMemberMiniapp::editer($data);
             if($result){
                 return enjson(200,'成功',['url' => url('system/passport.setting/edit')]);
             }
@@ -179,7 +187,7 @@ class Setting extends Common{
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $rel = MemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->member_miniapp_id])->find();
+            $rel = SystemMemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->member_miniapp_id])->find();
             $config = json_encode(['mch_id' => $rules['mch_id'],'key'=>$rules['key'],'cert_path' => $rules['cert_path'],'key_path' => $rules['key_path']]);
             if($rel){
                 $rel->config      = $config;
@@ -191,14 +199,14 @@ class Setting extends Common{
                 $data['member_miniapp_id'] = $this->member_miniapp_id;
                 $data['member_id']         = $this->user->id;
                 $data['apiname']           = 'wepay';
-                $result  = MemberPayment::insert($data);
+                $result  = SystemMemberPayment::insert($data);
             }
             if($result){
                 return enjson(200,'成功',['url' => url('system/passport.setting/wepay')]);
             }
             return enjson(0);
         }else{
-            $rel = MemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->member_miniapp_id])->find();
+            $rel = SystemMemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->member_miniapp_id])->find();
             $view['config'] = json_decode($rel['config'],true);
             return view()->assign($view);
         }
@@ -223,7 +231,7 @@ class Setting extends Common{
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $rel = MemberPayment::where(['apiname'=>'alipay','member_miniapp_id'=>$this->member_miniapp_id])->find();
+            $rel = SystemMemberPayment::where(['apiname'=>'alipay','member_miniapp_id'=>$this->member_miniapp_id])->find();
             $config = json_encode(['app_id' => $rules['app_id'],'public_key'=>$rules['public_key'],'private_key' => $rules['private_key']]);
             if($rel){
                 $rel->config      = $config;
@@ -235,14 +243,14 @@ class Setting extends Common{
                 $data['member_id']         = $this->user->id;
                 $data['apiname']           = 'alipay';
                 $data['update_time']       = time();  
-                $result  = MemberPayment::insert($data);
+                $result  = SystemMemberPayment::insert($data);
             }
             if($result){
                 return enjson(200,'成功',['url' => url('system/passport.setting/alipay')]);
             }
             return enjson(0);
         }else{
-            $rel = MemberPayment::where(['apiname'=>'alipay','member_miniapp_id'=>$this->member_miniapp_id])->find();
+            $rel = SystemMemberPayment::where(['apiname'=>'alipay','member_miniapp_id'=>$this->member_miniapp_id])->find();
             $view['config'] = json_decode($rel['config'],true);
             return view()->assign($view);
         }
@@ -255,20 +263,20 @@ class Setting extends Common{
                 'tplmsg_common_wechat' => $this->request->param('tplmsg_common_wechat/s'),
                 'tplmsg_common_app'    => $this->request->param('tplmsg_common_app/s'),
             ];
-            $rel = MemberWechatTpl::where(['member_miniapp_id'=>$this->member_miniapp_id])->find();
+            $rel = SystemMemberWechatTpl::where(['member_miniapp_id'=>$this->member_miniapp_id])->find();
             if($rel){
                 $rel->tplmsg_common_wechat  = $rules['tplmsg_common_wechat'];
                 $rel->tplmsg_common_app     = $rules['tplmsg_common_app'];
                 $result = $rel->save();
             }else{
-                $result = MemberWechatTpl::create(['member_miniapp_id'=>$this->member_miniapp_id,'tplmsg_common_wechat' => $rules['tplmsg_common_wechat'],'tplmsg_common_app' => $rules['tplmsg_common_app']]);
+                $result = SystemMemberWechatTpl::create(['member_miniapp_id'=>$this->member_miniapp_id,'tplmsg_common_wechat' => $rules['tplmsg_common_wechat'],'tplmsg_common_app' => $rules['tplmsg_common_app']]);
             }
             if($result){
                 return enjson(200,'成功',['url' => url('system/passport.setting/tplmsg')]);
             }
             return enjson(0);
         }else{
-            $view['info'] = MemberWechatTpl::where(['member_miniapp_id'=>$this->member_miniapp_id])->find();
+            $view['info'] = SystemMemberWechatTpl::where(['member_miniapp_id'=>$this->member_miniapp_id])->find();
             return view()->assign($view);
         }
     }
@@ -291,7 +299,7 @@ class Setting extends Common{
         $appid  = $types == 'mp' ? $this->member_miniapp->mp_appid : $this->member_miniapp->miniapp_appid;
         if(!empty($appid)){
             try {
-                $assess = MemberMiniappToken::accessToken($this->member_miniapp_id,$appid);
+                $assess = SystemMemberMiniappToken::accessToken($this->member_miniapp_id,$appid);
             }catch (Exception $e) {
                 $this->error($e->getMessage());
             }
@@ -362,14 +370,14 @@ class Setting extends Common{
             $app_data['miniapp_qrcode_url'] = $miniProgram['authorizer_info']['qrcode_url'];
         }
         $app_data['is_open'] = 1;
-        MemberMiniapp::where(['id' => $this->member_miniapp_id])->update($app_data);
+        SystemMemberMiniapp::where(['id' => $this->member_miniapp_id])->update($app_data);
         //更新授权信息
         $at['member_miniapp_id'] = $this->member_miniapp_id;
         $at['appid']             = $appid;
         $at['access_token']      = $appinfo['authorization_info']['authorizer_access_token'];
         $at['expires_in']        = $appinfo['authorization_info']['expires_in'];
         $at['refresh_token']     = $appinfo['authorization_info']['authorizer_refresh_token'];
-        MemberMiniappToken::edit($at);
+        SystemMemberMiniappToken::edit($at);
         //设置授权域名
         if(!empty($miniProgram['authorizer_info']['MiniProgramInfo'])){
             $url['action'] = 'set';

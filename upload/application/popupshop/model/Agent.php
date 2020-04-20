@@ -7,8 +7,8 @@
  */
 namespace app\popupshop\model;
 use think\Model;
-use app\common\model\User;
-use app\common\model\UserLevel;
+use app\common\model\SystemUser;
+use app\common\model\SystemUserLevel;
 
 class Agent extends Model{
     
@@ -20,7 +20,7 @@ class Agent extends Model{
      * @return void
      */
     public function User(){
-        return $this->hasOne('app\common\model\User','id','user_id');
+        return $this->hasOne('app\common\model\SystemUser','id','user_id');
     }
 
     /**
@@ -32,14 +32,14 @@ class Agent extends Model{
         if(!empty($user)){
             $user_id = array_column($user,'user_id');
         } 
-        return User::where($condition)->whereNotIn('id',$user_id)->order('id desc')->paginate(10,false);
+        return SystemUser::where($condition)->whereNotIn('id',$user_id)->order('id desc')->paginate(10,false);
     }
 
     /**
       * 读取代理用户ID(API使用)
      */
     public static function agentUid(array $condition,$miniapp_id){
-        $level = UserLevel::where($condition)->field('parent_id,level,user_id')->select()->toArray();
+        $level = SystemUserLevel::where($condition)->field('parent_id,level,user_id')->select()->toArray();
         if(empty($level)){
             return;
         }

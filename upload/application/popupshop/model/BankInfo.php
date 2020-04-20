@@ -18,7 +18,7 @@ class BankInfo extends Model{
     
     //用户
     public function user(){
-        return $this->hasOne('app\common\model\User','id','user_id');
+        return $this->hasOne('app\common\model\SystemUser','id','user_id');
     }
     
     //修改信息

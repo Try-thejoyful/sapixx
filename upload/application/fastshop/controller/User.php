@@ -7,7 +7,7 @@
  */
 namespace app\fastshop\controller;
 use app\common\controller\Manage;
-use app\common\model\UserLevel;
+use app\common\model\SystemUserLevel;
 use think\facade\Validate;
 
 class User extends Manage
@@ -39,7 +39,7 @@ class User extends Manage
             }  
         }
         $view['keyword'] = input('get.keyword');
-        $view['list']    = model('User')->where($condition)->where($search)->order('id desc')->paginate(20,false,['query'=>['types'=>$types]]);
+        $view['list']    = model('SystemUser')->where($condition)->where($search)->order('id desc')->paginate(20,false,['query'=>['types'=>$types]]);
         $view['types']   = $types;
         return view()->assign($view);   
     }
@@ -80,7 +80,7 @@ class User extends Manage
         $keyword = trim(input('get.keyword','','htmlspecialchars'));
         $condition['fastshop_agent.member_miniapp_id'] = $this->member_miniapp_id;
         if(!empty($keyword)){
-            $condition['user.phone_uid'] = $keyword;
+            $condition['system_user.phone_uid'] = $keyword;
         }
         $view['keyword']   = input('get.keyword');
         $view['list']    = model('Agent')->lists($condition);
@@ -112,7 +112,7 @@ class User extends Manage
             if(empty($data['password']) && empty($data['password'])){
                 return json(['code'=>0,'msg'=>'操作失败']);
             }
-            $result  = model('User')->edit($updata,$data['id']);
+            $result  = model('SystemUser')->edit($updata,$data['id']);
             if(!$result){
                 return json(['code'=>0,'msg'=>'操作失败']);
             }else{
@@ -120,7 +120,7 @@ class User extends Manage
             }
         }else{
             $id = input('id/d');
-            $view['info'] = model('User')->get(['member_miniapp_id' => $this->member_miniapp_id,'id' => $id]);
+            $view['info'] = model('SystemUser')->get(['member_miniapp_id' => $this->member_miniapp_id,'id' => $id]);
             if(!$view['info']){
                 return $this->error("404 NOT FOUND");
             } 
@@ -150,8 +150,8 @@ class User extends Manage
             if(!$view['agent']){
                 return $this->error("404 NOT FOUND");
             } 
-            $view['info'] = model('User')->get(['member_miniapp_id' => $this->member_miniapp_id,'id' =>  $view['agent']['user_id']]);
-            $view['user_number'] = model('UserLevel')->where(['parent_id' => $view['agent']['user_id']])->count();
+            $view['info'] = model('SystemUser')->get(['member_miniapp_id' => $this->member_miniapp_id,'id' =>  $view['agent']['user_id']]);
+            $view['user_number'] = model('SystemUserLevel')->where(['parent_id' => $view['agent']['user_id']])->count();
             return view()->assign($view);
         }
     }
@@ -161,7 +161,7 @@ class User extends Manage
      * @param integer $id 用户ID
      */
     public function islock(int $id){
-        $result = model('User')->lock($id);
+        $result = model('SystemUser')->lock($id);
         if(!$result){
             return json(['code'=>0,'message'=>'操作失败']);
         }else{
@@ -186,11 +186,11 @@ class User extends Manage
     public function pyramid(int $id){
         $view['pathMaps']   = [['name'=>'用户管理','url'=>url('passport.user/index')],['name'=>'伞下用户','url'=>'javascript:;']];
         $view['uid']        = $id;
-        $view['people_num'] = UserLevel::where(['parent_id' => $id])->count();
+        $view['people_num'] = SystemUserLevel::where(['parent_id' => $id])->count();
         $config = model('Config')->where(['member_miniapp_id' => $this->member_miniapp_id])->find(); 
         $allmoney = 0;
         if($config->reward_types == 1){
-            $uid = UserLevel::where(['parent_id' => $id])->column('user_id');
+            $uid = SystemUserLevel::where(['parent_id' => $id])->column('user_id');
             $uid[] = $id;
             $allmoney = Model('BankAll')->where(['uid' => $uid])->sum('account');
         }

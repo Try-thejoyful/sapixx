@@ -5,6 +5,7 @@
 <table class="table">
     <thead>
         <tr>
+            <th class="fn-tac w60">#</th>
             <th class="fn-tac w60">排序</th>
             <th>商品名称</th>
             <th class="fn-tac w180">活动类型</th>
@@ -19,6 +20,7 @@
     <tbody>
         {foreach $lists as $vo}
         <tr>
+            <td class="fn-tac">{$vo.id}</td>
             <td class="fn-tac"><input name="sort" class="fn-tac w40 input input-mini" type="text" value="{$vo['sort']}" id="{$vo.id}" /></td>
             <td>
                 {if $vo.types}<span class="badge bg-green m5">上线</span>{else}<span class="badge">下线</span>{/if}

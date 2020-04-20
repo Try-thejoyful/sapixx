@@ -7,14 +7,14 @@
  */
 namespace app\common\controller;
 use think\Controller;
-use app\common\model\ConfigWeb;
+use app\common\model\SystemWeb;
 
 class Base extends Controller{
 
     protected $web;      //站点参数
 
     protected function initialize(){
-        $this->web      = ConfigWeb::config();  //当前站点配置
+        $this->web      = SystemWeb::config();  //当前站点配置
         $this->assign(['web'=> $this->web]);
     }
     

@@ -113,7 +113,7 @@ class Order{
          */
         $entrust = [];
         if($config['is_priority'] == 1){
-            $level = model('UserLevel')->field('parent_id')->where(['user_id' => $uid,'level' => 1])->find();
+            $level = model('SystemUserLevel')->field('parent_id')->where(['user_id' => $uid,'level' => 1])->find();
             if (!empty($level)) {
                 $entrust = model('EntrustList')->where($where_entrust)->where(['user_id' => $level->parent_id])->order('id asc')->find(); 
             }

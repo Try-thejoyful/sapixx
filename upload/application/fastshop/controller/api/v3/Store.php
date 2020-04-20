@@ -15,9 +15,9 @@ use app\fastshop\model\Config;
 use app\fastshop\model\Store as AppStore;
 use app\fastshop\model\Bank;
 use app\common\facade\WechatPay;
-use app\common\model\MemberPayment;
-use app\common\model\UserAddress;
-use app\system\model\MemberBank;
+use app\common\model\SystemMemberPayment;
+use app\common\model\SystemUserAddress;
+use app\common\model\SystemMemberBank;
 use think\facade\Request;
 
 class Store extends Base{
@@ -138,12 +138,12 @@ class Store extends Base{
                 return json(['code'=>403,'msg'=>'宝贝未找到或未下架']);
             }
             //读取发货地址
-            $address = UserAddress::where(['user_id'=>$this->user->id,'is_first' => 1])->find();
+            $address = SystemUserAddress::where(['user_id'=>$this->user->id,'is_first' => 1])->find();
             if(empty($address)){
                 return json(['code'=>403,'msg'=>'请重新选择收货地址']);
             }
             //支付接口
-            $payment = MemberPayment::where(['apiname' => 'wepay','member_miniapp_id'=>$this->miniapp_id])->find();
+            $payment = SystemMemberPayment::where(['apiname' => 'wepay','member_miniapp_id'=>$this->miniapp_id])->find();
             if(empty($payment)){
                 return json(['code'=>403,'msg'=>'未开通微信支付功能']);
             }
@@ -174,7 +174,7 @@ class Store extends Base{
             //判断云收银台
             if($config->is_pay_types == 1 && $config->goodpay_tax > 0){
                 $goodpay_tax = $param['money']*$config->goodpay_tax/100;
-                $bank_rel = MemberBank::moneyJudge($this->miniapp->member_id,$goodpay_tax);
+                $bank_rel = SystemMemberBank::moneyJudge($this->miniapp->member_id,$goodpay_tax);
                 if($bank_rel){
                     return ['code'=>0,'message'=>'官方帐号余额不足,请联系管理员'];
                 }

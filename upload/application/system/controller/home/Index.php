@@ -7,7 +7,7 @@
  */
 namespace app\system\controller\home;
 use app\common\controller\Home;
-use app\common\model\Miniapp;
+use app\common\model\SystemMiniapp;
 
 class Index extends Home{
 
@@ -16,7 +16,7 @@ class Index extends Home{
      * @return void
      */
     public function index(){
-        $view['list']  = Miniapp::where(['is_lock' => 0])->order('id desc')->paginate(9);
+        $view['list']  = SystemMiniapp::where(['is_lock' => 0])->order('id desc')->paginate(9);
         return view('home/index')->assign($view);
     }
 
@@ -25,7 +25,7 @@ class Index extends Home{
      * @return void
      */
     public function review(int $id){
-        $view['info']  = Miniapp::where(['id' => $id,'is_lock' => 0])->find();
+        $view['info']  = SystemMiniapp::where(['id' => $id,'is_lock' => 0])->find();
         if(!$view['info']){
             return $this->error("404 NOT FOUND");
         }

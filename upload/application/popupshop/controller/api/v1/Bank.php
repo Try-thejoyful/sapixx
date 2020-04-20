@@ -12,7 +12,7 @@ use app\popupshop\model\BankBill;
 use app\popupshop\model\BankRecharge;
 use app\popupshop\model\BankCash;
 use app\popupshop\model\BankInfo;
-use app\common\model\User;
+use app\common\model\SystemUser;
 use app\popupshop\model\Config;
 use app\common\facade\WechatPay;
 use think\facade\Request;
@@ -185,7 +185,7 @@ class Bank extends Base
                 return enjson(403,'安全密码不正确');
             }
             //查找接收方用户存在不存在
-            $info = User::where(['member_miniapp_id' => $this->miniapp_id,'phone_uid'=>$data['phone_id']])->field('id')->find();
+            $info = SystemUser::where(['member_miniapp_id' => $this->miniapp_id,'phone_uid'=>$data['phone_id']])->field('id')->find();
             if($info->isEmpty()){
                 return enjson(403,'未找到好友账户');
             }

@@ -7,8 +7,8 @@
  */
 namespace app\system\controller\event;
 use think\Controller;
-use app\common\model\MemberMiniapp;
-use app\common\model\User as ModelUser;
+use app\common\model\SystemMemberMiniapp;
+use app\common\model\SystemUser;
 use app\common\event\User;
 use app\common\facade\WechatMp as Mp;
 use encrypter\Encrypter;
@@ -46,7 +46,7 @@ class WechatMp extends Controller{
             return $this->redirect('system/event.wechatMp/putWechat',['app' => $app,'url' => $url]);
         }
         //判断是否开放平台应用
-        $miniapp = MemberMiniapp::where(['id' => $app])->find();
+        $miniapp = SystemMemberMiniapp::where(['id' => $app])->find();
         if(!$miniapp){
             $this->error('未找到已授权应用');
         }
@@ -55,7 +55,7 @@ class WechatMp extends Controller{
             $this->error('请先授权您的公众号');
         }
         $rel = $official->oauth->user();
-        $result = ModelUser::where(['member_miniapp_id' => $miniapp->miniapp_id,'official_uid' => $rel->getID()])->find();
+        $result = SystemUser::where(['member_miniapp_id' => $miniapp->miniapp_id,'official_uid' => $rel->getID()])->find();
         if(empty($result)){
             $nickName = Filter::filter_Emoji($rel->getName());
             $data['miniapp_id']   = $app;
@@ -65,7 +65,7 @@ class WechatMp extends Controller{
             $data['official_uid'] = $rel->getID();
             $data['nickname']     = $nickName ?? '微信-'.time();
             $data['avatar']       = $rel->getAvatar();
-            $uid = ModelUser::wechatReg($data,false);
+            $uid = SystemUser::wechatReg($data,false);
             if(!$uid){
                 return $this->redirect(Encrypter::cpDecode($url));
             }

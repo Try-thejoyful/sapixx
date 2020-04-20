@@ -19,7 +19,7 @@ class BankCash extends Model{
      * @return void
      */
     public function User(){
-        return $this->hasOne('app\common\model\User','id','user_id');
+        return $this->hasOne('app\common\model\SystemUser','id','user_id');
     }
 
     /**

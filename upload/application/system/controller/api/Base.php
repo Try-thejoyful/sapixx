@@ -7,7 +7,7 @@
  */
 namespace app\system\controller\api;
 use app\common\controller\Api;
-use app\common\model\User;
+use app\common\model\SystemUser;
 
 class Base extends Api{
     
@@ -20,7 +20,7 @@ class Base extends Api{
         if(empty($ucode)){
             return json(['code'=>204,'msg'=>'邀请码为空']);
         }
-        $result = User::where(['id'=> $ucode])->field('nickname,invite_code,face')->find();
+        $result = SystemUser::where(['id'=> $ucode])->field('nickname,invite_code,face')->find();
         if(empty($result)){
             return json(['code'=>204,'msg'=>'没有内容了']);
         }else{

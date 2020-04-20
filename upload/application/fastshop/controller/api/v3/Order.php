@@ -8,10 +8,10 @@
 namespace app\fastshop\controller\api\v3;
 use app\fastshop\controller\api\Base;
 use app\common\facade\WechatPay;
-use app\common\model\UserAddress;
-use app\common\model\MemberPayment;
-use app\common\model\UserLevel;
-use app\system\model\MemberBank;
+use app\common\model\SystemUserAddress;
+use app\common\model\SystemMemberPayment;
+use app\common\model\SystemUserLevel;
+use app\common\model\SystemMemberBank;
 use app\fastshop\model\Sale;
 use app\fastshop\model\Order as AppOrder;
 use app\fastshop\model\OrderCache;
@@ -149,7 +149,7 @@ class Order extends Base{
                 $entrust_list = EntrustList::where(['member_miniapp_id' => $this->miniapp_id,'user_id' => $this->user->id,'is_rebate' => 0])->field('user_id,order_no,is_rebate')->select();
                 $entrust_num  = count(Util::unique_array($entrust_list->toArray()));
                 //统计推荐人数
-                $peple_num = UserLevel::where(['parent_id' => $this->user->id,'level'=>1])->count();
+                $peple_num = SystemUserLevel::where(['parent_id' => $this->user->id,'level'=>1])->count();
                 if($peple_num <= 0){
                     return enjson(403,"最少邀请['.$config->num_referee_people.']朋友才允许抢购");
                 }else{
@@ -204,12 +204,12 @@ class Order extends Base{
                 }
             }
             //读取发货地址
-            $address = UserAddress::where(['user_id'=>$this->user->id,'id' => $this->request->param('address/d',0)])->find();
+            $address = SystemUserAddress::where(['user_id'=>$this->user->id,'id' => $this->request->param('address/d',0)])->find();
             if (empty($address)) {
                 return enjson(403,'请重新选择收货地址');
             }
             //支付接口
-            $payment = MemberPayment::where(['apiname' => 'wepay','member_miniapp_id'=>$this->miniapp_id])->find();
+            $payment = SystemMemberPayment::where(['apiname' => 'wepay','member_miniapp_id'=>$this->miniapp_id])->find();
             if (empty($payment)) {
                 return enjson(403,'未开通微信支付功能');
             }
@@ -248,7 +248,7 @@ class Order extends Base{
             //判断云收银台
             if($config->is_pay_types == 1 && $config->goodpay_tax > 0){
                 $goodpay_tax = $order_amount*$config->goodpay_tax/100;
-                $bank_rel = MemberBank::moneyJudge($this->miniapp->member_id,$goodpay_tax);
+                $bank_rel = SystemMemberBank::moneyJudge($this->miniapp->member_id,$goodpay_tax);
                 if($bank_rel){
                     return enjson(403,'账户余额不足,暂停交易');
                 }

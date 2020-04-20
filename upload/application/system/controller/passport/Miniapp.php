@@ -7,9 +7,10 @@
  */
 namespace app\system\controller\passport;
 use app\common\facade\WechatProgram;
-use app\common\model\MemberMiniappOrder;
-use app\common\model\Miniapp as ModelMiniapp;
-use app\common\model\MemberMiniappCode;
+use app\common\model\SystemMemberMiniappOrder;
+use app\common\model\SystemMiniapp;
+use app\common\model\SystemMemberMiniappCode;
+use app\common\facade\Qrcode;
 use think\facade\Request;
 
 class Miniapp extends Common{
@@ -71,6 +72,10 @@ class Miniapp extends Common{
      */
     public function domain(){
         if(request()->isAjax()){
+            $rel = SystemMemberMiniappCode::where(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' => $this->user->id])->find();
+            if(!empty($rel) && $rel->is_commit == 3 && $rel->state == 1){
+                return enjson(0,'审核中小程序禁止设置业务域名'); 
+            }
             $url['action'] = 'set';
             $url['requestdomain']   = ['https://res.'.Request::rootDomain(),'https://'.$this->web['url']];
             $url['wsrequestdomain'] = ['wss://res.'.Request::rootDomain(),'wss://'.$this->web['url']];
@@ -78,18 +83,18 @@ class Miniapp extends Common{
             $url['downloaddomain']  = $url['requestdomain'];
             $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
             if(!$miniapp){
-                return json(['code'=>0,'msg'=>'小程序还未授权,禁止操作']); 
+                return enjson(0,'小程序还未授权,禁止操作'); 
             }
             $rel = $this->program->domain->modify($url);
             if($rel['errcode'] > 0){
-                return json(['code'=>0,'msg'=>'服务器域名:'.$rel['errmsg']]);
+                return enjson(0,'服务器域名:'.$rel['errmsg']); 
             }
             $this->program->domain->setWebviewDomain([Request::scheme().'://'.Request::rootDomain()]);  //设置业务域名
             $data['is_commit']         = 2;
             $data['member_miniapp_id'] = $this->member_miniapp_id;
             $data['member_id']         = $this->user['id'];
-            MemberMiniappCode::edit(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' =>$this->user['id']],$data);
-            return json(['code'=>200,'msg'=>'设置域名成功']);
+            SystemMemberMiniappCode::edit(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' =>$this->user->id],$data);
+            return enjson(200,'设置域名成功'); 
         }
     }
 
@@ -98,8 +103,12 @@ class Miniapp extends Common{
      */
     public function upCode(){
         if(request()->isAjax()){
+            $rel = SystemMemberMiniappCode::where(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' => $this->user->id])->find();
+            if(!empty($rel) && $rel->is_commit == 3 && $rel->state == 1){
+                return enjson(0,'审核中小程序禁止上传代码'); 
+            }
             //读取小程序信息
-            $app = ModelMiniapp::where(['id'=>$this->member_miniapp->miniapp_id,'is_lock'=>0])->find();
+            $app = SystemMiniapp::where(['id'=>$this->member_miniapp->miniapp_id,'is_lock'=>0])->find();
             if(empty($app)){
                 return json(['code'=>200,'msg'=>'小程序不存在或暂停服务']);
             }
@@ -124,7 +133,7 @@ class Miniapp extends Common{
             $data['is_commit']         = 3;
             $data['member_miniapp_id'] = $this->member_miniapp_id;
             $data['member_id']         = $this->user->id;
-            MemberMiniappCode::edit(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' =>$this->user->id],$data);
+            SystemMemberMiniappCode::edit(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' =>$this->user->id],$data);
             return json(['code'=>200,'msg'=>'上传代码成功']);
         }
     }
@@ -136,16 +145,20 @@ class Miniapp extends Common{
         if(request()->isAjax()){
             $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
             if(!$miniapp){
-                return json(['code'=>0,'msg'=>'小程序还未授权,禁止操作']); 
+                return enjson(0,'小程序还未授权,禁止操作');  
             }
-            $qrcode = $this->program->code->getQrCode();
-            $data['trial_qrcode']      = widget('common/Qrcode/saveQcode',['str' => $qrcode,'qrname' => 'miniapp_'.$this->member_miniapp_id]);
+            try {
+                $qrcode = $this->program->code->getQrCode();
+            } catch (\Exception $e) {
+                return enjson(0,'小程序还未授权,禁止操作'); 
+            }
+            $data['trial_qrcode']      = Qrcode::saveQcode($qrcode,'miniapp_'.$this->member_miniapp_id);
             $data['member_miniapp_id'] = $this->member_miniapp_id;
             $data['member_id']         = $this->user->id;
-            MemberMiniappCode::edit(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' =>$this->user->id],$data);
-            return json(['code'=>200,'msg'=>'读取体验二维码成功']);
+            SystemMemberMiniappCode::edit(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' =>$this->user->id],$data);
+            return enjson(200,'读取体验二维码成功'); 
         }else{
-            return json(['code'=>0,'msg'=>'读取体验二维码失败']); 
+            return enjson(0,'读取体验二维码失败'); 
         }
     }
 
@@ -182,10 +195,11 @@ class Miniapp extends Common{
                 return json(['code'=>0,'msg'=>'提交审核:'.$rel['errmsg']]);
             }
             $code_data['is_commit']         = 3;
+            $code_data['state']             = 1;
             $code_data['member_miniapp_id'] = $this->member_miniapp_id;
             $code_data['member_id']         = $this->user->id;
             $code_data['auditid']           = $rel['auditid'];
-            MemberMiniappCode::edit(['member_miniapp_id' => $this->member_miniapp_id,'member_id' => $this->user->id],$code_data);
+            SystemMemberMiniappCode::edit(['member_miniapp_id' => $this->member_miniapp_id,'member_id' => $this->user->id],$code_data);
             return json(['code'=>200,'msg'=>'提交审核了','url'=>url('system/passport.setting/index')]);
         }else{
             return json(['code'=>0,'msg'=>'读取体验二维码失败']); 
@@ -205,9 +219,10 @@ class Miniapp extends Common{
             $rel = $this->program->code->withdrawAudit();
             if($rel['errcode'] == 0){
                 $data['is_commit']         = 2;
+                $data['state']             = 0;
                 $data['member_miniapp_id'] = $this->member_miniapp_id;
                 $data['member_id']         = $this->user->id;
-                MemberMiniappCode::edit(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' => $this->user->id],$data);
+                SystemMemberMiniappCode::edit(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' => $this->user->id],$data);
                 return json(['code'=>200,'msg'=>'撤回成功']);
             }else{
                 return json(['code'=>0,'msg'=>'撤回失败:'.$rel['errmsg']]);
@@ -226,9 +241,9 @@ class Miniapp extends Common{
             switch ($rel['errcode']) {
                 case 0:
                     //修改发布状态
-                    MemberMiniappCode::edit(['member_miniapp_id' => $this->member_miniapp_id,'member_id' =>$this->user->id],['is_commit' => 4,'member_miniapp_id'=>$this->member_miniapp_id,'member_id'=>$this->user->id]);
+                    SystemMemberMiniappCode::edit(['member_miniapp_id' => $this->member_miniapp_id,'member_id' =>$this->user->id],['is_commit' => 4,'state' => 0,'member_miniapp_id'=>$this->member_miniapp_id,'member_id'=>$this->user->id]);
                     //同步本地版本
-                    MemberMiniappOrder::where(['id' => $this->member_miniapp->miniapp_order_id])->update(['update_var' => $this->member_miniapp->miniapp->template_id]);
+                    SystemMemberMiniappOrder::where(['id' => $this->member_miniapp->miniapp_order_id])->update(['update_var' => $this->member_miniapp->miniapp->template_id]);
                     return json(['code'=>200,'msg'=>'发布成功']);
                     break;
                 case 85019:

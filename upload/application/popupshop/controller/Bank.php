@@ -200,7 +200,7 @@ class Bank extends Manage
                 $this->error('无权限,非【创始人】身份');
             }
             $view['uid'] = $input;
-            $view['info'] = model('User')->get(['member_miniapp_id' => $this->member_miniapp_id,'id' => $input]);
+            $view['info'] = model('SystemUser')->get(['member_miniapp_id' => $this->member_miniapp_id,'id' => $input]);
             return view()->assign($view);
         }
     }

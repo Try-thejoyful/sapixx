@@ -7,9 +7,9 @@
  */
 namespace app\system\controller\passport;
 use app\common\event\Passport;
-use app\common\model\MemberMiniapp;
-use app\common\model\Member;
-use app\common\model\Miniapp;
+use app\common\model\SystemMemberMiniapp;
+use app\common\model\SystemMember;
+use app\common\model\SystemMiniapp;
 use app\system\event\AppConfig;
 use think\facade\Request;
 
@@ -26,7 +26,7 @@ class Index extends Common{
         }else{
             $condition['member_id'] = $this->user->id;
         }
-        $lists = MemberMiniapp::where($condition)->field('id,miniapp_id,appname,head_img,miniapp_head_img,mp_head_img,is_lock')->order('id desc')->select();
+        $lists = SystemMemberMiniapp::where($condition)->field('id,miniapp_id,appname,head_img,miniapp_head_img,mp_head_img,is_lock')->order('id desc')->select();
         $apps = [];
         foreach ($lists as $key => $value) {
             $apps[$key]['id']      = $value->id;
@@ -73,7 +73,7 @@ class Index extends Common{
         $miniapp_dir = 'system';
         if ($this->member_miniapp_id) {
             if($this->member_miniapp->is_lock == 0){
-                $miniapp = Miniapp::field('miniapp_dir,types,is_wechat_pay,is_alipay_pay,is_openapp')->where(['id' => $this->member_miniapp->miniapp_id])->find();
+                $miniapp = SystemMiniapp::field('miniapp_dir,types,is_wechat_pay,is_alipay_pay,is_openapp')->where(['id' => $this->member_miniapp->miniapp_id])->find();
                 if($miniapp){
                     $miniapp_dir = $miniapp->miniapp_dir;
                     if($this->user->parent_id == 0 && $this->user->lock_config == 0){
@@ -118,7 +118,7 @@ class Index extends Common{
             if(!password_verify(md5($data['login_password']),$this->user->safe_password)) {
                 return enjson(0,"安全密码错误");
             }
-            $result = Member::upDatePasspowrd($this->user->id,$data['password']);
+            $result = SystemMember::upDatePasspowrd($this->user->id,$data['password']);
             if($result){
                 return enjson(200,"修改成功",['url' => url('system/passport.login/logout')]);
             }
@@ -141,7 +141,7 @@ class Index extends Common{
             $condition['id']        = $id;
             $condition['member_id'] = $this->user->id;
         }
-        $rel = MemberMiniapp::where($condition)->find();
+        $rel = SystemMemberMiniapp::where($condition)->find();
         if(empty($rel)){
             return json(['code'=>0,'msg'=>'操作失败']);
         }else{
@@ -167,7 +167,7 @@ class Index extends Common{
             $this->error('你不是创始人,禁止访问.');
         }
         $view['input'] = Request::param('input/s');
-        $view['list']  = MemberMiniapp::where(['member_id'=>$this->user->id])->order('id desc')->select();
+        $view['list']  = SystemMemberMiniapp::where(['member_id'=>$this->user->id])->order('id desc')->select();
         return view()->assign($view);
     } 
 }

@@ -13,9 +13,9 @@ use app\fastshop\model\Config;
 use app\fastshop\model\Shopping;
 use app\fastshop\model\ShoppingCache;
 use app\common\facade\WechatPay;
-use app\common\model\MemberPayment;
-use app\common\model\UserAddress;
-use app\system\model\MemberBank;
+use app\common\model\SystemMemberPayment;
+use app\common\model\SystemUserAddress;
+use app\common\model\SystemMemberBank;
 
 class Group extends Base{
 
@@ -64,7 +64,7 @@ class Group extends Base{
         if(!empty($rel)){
             $data['face'] = [];
             if(!empty($rel->uids)){
-                $data['face'] = model('User')->where(['id' => json_decode($rel->uids,true)])->field('face')->select()->toArray();
+                $data['face'] = model('SystemUser')->where(['id' => json_decode($rel->uids,true)])->field('face')->select()->toArray();
             }
             $data['group_price'] = money($rel->amount);
             $data['sale_price']  = money($rel->item->sell_price);
@@ -137,12 +137,12 @@ class Group extends Base{
             return enjson(403,'购物车是空的');
         }
         //读取发货地址
-        $address = UserAddress::where(['user_id'=>$this->user->id,'id' =>$param['address']])->find();
+        $address = SystemUserAddress::where(['user_id'=>$this->user->id,'id' =>$param['address']])->find();
         if(empty($address)){
             return enjson(403,'请选择收货地址');
         }
         //支付接口
-        $payment = MemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->miniapp_id])->find();
+        $payment = SystemMemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->miniapp_id])->find();
         if(empty($payment)){
             return enjson(403,'未开通微信支付功能');
         }
@@ -177,7 +177,7 @@ class Group extends Base{
         //判断云收银台
         if($config->is_pay_types == 1 && $config->goodpay_tax > 0){
             $goodpay_tax = $param['money']*$config->goodpay_tax/100;
-            $bank_rel = MemberBank::moneyJudge($this->miniapp->member_id,$goodpay_tax);
+            $bank_rel = SystemMemberBank::moneyJudge($this->miniapp->member_id,$goodpay_tax);
             if($bank_rel){
                 return ['code'=>0,'message'=>'官方帐号余额不足,请联系管理员'];
             }

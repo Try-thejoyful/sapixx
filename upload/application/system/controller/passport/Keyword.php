@@ -6,12 +6,12 @@
  * 应答服务
  */
 namespace app\system\controller\passport;
-use app\common\model\MemberKeyword;
+use app\common\model\SystemMemberKeyword;
 use app\common\facade\WechatMp;
 use app\common\facade\WechatProgram;
 use think\facade\Config;
-use util\Util;
 use Yurun\Util\HttpRequest;
+use util\Util;
 use Exception;
 
 class Keyword extends Common{
@@ -45,7 +45,7 @@ class Keyword extends Common{
      */
     public function official(){
         $this->assign('pathMaps', [['name'=>'应答服务','url'=>'javascript::'],['name'=>'公众号应答','url'=>url('passport.keyword/official')]]);
-        $view['list'] = MemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 0])->order('id desc')->paginate(20);
+        $view['list'] = SystemMemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 0])->order('id desc')->paginate(20);
         return view()->assign($view);;
     }
 
@@ -55,7 +55,7 @@ class Keyword extends Common{
      */
     public function selectOfficial(){
         $view['input'] = $this->request->param('input');
-        $view['list'] = MemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 0])->order('id desc')->paginate(20);
+        $view['list'] = SystemMemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 0])->order('id desc')->paginate(20);
         return view()->assign($view);;
     }
 
@@ -66,7 +66,7 @@ class Keyword extends Common{
         $id = $this->request->param('id/d',0);
         $condition['member_miniapp_id'] = $this->member_miniapp_id;
         $condition['id']                = $id;
-        $info = MemberKeyword::where($condition)->find();
+        $info = SystemMemberKeyword::where($condition)->find();
         if(request()->isPost()){
             $data = [
                 'id'         => $id,
@@ -81,9 +81,9 @@ class Keyword extends Common{
                 $data['member_miniapp_id'] = $this->member_miniapp_id;
                 $data['type']              = 'text';
                 $data['is_miniapp']        = 0;
-                $result = MemberKeyword::create($data);
+                $result = SystemMemberKeyword::create($data);
             }else{
-                $result = MemberKeyword::update($data);
+                $result = SystemMemberKeyword::update($data);
             }
             if($result){
                 return enjson(200);
@@ -103,7 +103,7 @@ class Keyword extends Common{
         $id = $this->request->param('id/d',0);
         $condition['member_miniapp_id'] = $this->member_miniapp_id;
         $condition['id']                = $id;
-        $info = MemberKeyword::where($condition)->find();
+        $info = SystemMemberKeyword::where($condition)->find();
         if(request()->isPost()){
             try {
                 $data = [
@@ -147,9 +147,9 @@ class Keyword extends Common{
                     $data['member_miniapp_id'] = $this->member_miniapp_id;
                     $data['type']              = 'image';
                     $data['is_miniapp']        = 0;
-                    $result = MemberKeyword::create($data);
+                    $result = SystemMemberKeyword::create($data);
                 }else{
-                    $result = MemberKeyword::update($data);
+                    $result = SystemMemberKeyword::update($data);
                 }
                 if($result){
                     return enjson(200,'成功',['url' => url('system/passport.keyword/official')]);
@@ -172,7 +172,7 @@ class Keyword extends Common{
         $id = $this->request->param('id/d',0);
         $condition['member_miniapp_id'] = $this->member_miniapp_id;
         $condition['id']                = $id;
-        $info = MemberKeyword::where($condition)->find();
+        $info = SystemMemberKeyword::where($condition)->find();
         if(request()->isPost()){
             try {
                 $data = [
@@ -220,9 +220,9 @@ class Keyword extends Common{
                     $data['member_miniapp_id'] = $this->member_miniapp_id;
                     $data['type']              = 'link';
                     $data['is_miniapp']        = 0;
-                    $result = MemberKeyword::create($data);
+                    $result = SystemMemberKeyword::create($data);
                 }else{
-                    $result = MemberKeyword::update($data);
+                    $result = SystemMemberKeyword::update($data);
                 }
                 if($result){
                     return enjson(200,'成功',['url' => url('system/passport.keyword/official')]);
@@ -245,7 +245,7 @@ class Keyword extends Common{
         $id = $this->request->param('id/d',0);
         $condition['member_miniapp_id'] = $this->member_miniapp_id;
         $condition['id']                = $id;
-        $info = MemberKeyword::where($condition)->find();
+        $info = SystemMemberKeyword::where($condition)->find();
         if(request()->isPost()){
             $data = [
                 'id'         => $id,
@@ -260,9 +260,9 @@ class Keyword extends Common{
                 $data['member_miniapp_id'] = $this->member_miniapp_id;
                 $data['type']              = 'media';
                 $data['is_miniapp']        = 0;
-                $result = MemberKeyword::create($data);
+                $result = SystemMemberKeyword::create($data);
             }else{
-                $result = MemberKeyword::update($data);
+                $result = SystemMemberKeyword::update($data);
             }
             if($result){
                 return json(['code'=>200,'msg'=>'修改成功','url' => url('system/passport.keyword/official')]);
@@ -282,7 +282,7 @@ class Keyword extends Common{
         $id = $this->request->param('id/d',0);
         $condition['member_miniapp_id'] = $this->member_miniapp_id;
         $condition['id']                = $id;
-        $info = MemberKeyword::where($condition)->find();
+        $info = SystemMemberKeyword::where($condition)->find();
         if(request()->isPost()){
             $data = [
                 'id'         => $id,
@@ -297,9 +297,9 @@ class Keyword extends Common{
                 $data['member_miniapp_id'] = $this->member_miniapp_id;
                 $data['type']              = 'text';
                 $data['is_miniapp']        = 1;
-                $result = MemberKeyword::create($data);
+                $result = SystemMemberKeyword::create($data);
             }else{
-                $result = MemberKeyword::update($data);
+                $result = SystemMemberKeyword::update($data);
             }
             if($result){
                 return json(['code'=>200,'msg'=>'修改成功','url' => url('system/passport.keyword/miniapp')]);
@@ -319,7 +319,7 @@ class Keyword extends Common{
         $id = $this->request->param('id/d',0);
         $condition['member_miniapp_id'] = $this->member_miniapp_id;
         $condition['id']                = $id;
-        $info = MemberKeyword::where($condition)->find();
+        $info = SystemMemberKeyword::where($condition)->find();
         if(request()->isPost()){
             try {
                 $data = [
@@ -364,9 +364,9 @@ class Keyword extends Common{
                     $data['member_miniapp_id'] = $this->member_miniapp_id;
                     $data['type']              = 'image';
                     $data['is_miniapp']        = 1;
-                    $result = MemberKeyword::create($data);
+                    $result = SystemMemberKeyword::create($data);
                 }else{
-                    $result = MemberKeyword::update($data);
+                    $result = SystemMemberKeyword::update($data);
                 }
                 if($result){
                     return enjson(200,'成功',['url' => url('system/passport.keyword/miniapp')]);
@@ -389,7 +389,7 @@ class Keyword extends Common{
         $id = $this->request->param('id/d',0);
         $condition['member_miniapp_id'] = $this->member_miniapp_id;
         $condition['id']                = $id;
-        $info = MemberKeyword::where($condition)->find();
+        $info = SystemMemberKeyword::where($condition)->find();
         if(request()->isPost()){
             try {
                 $data = [
@@ -437,9 +437,9 @@ class Keyword extends Common{
                     $data['member_miniapp_id'] = $this->member_miniapp_id;
                     $data['type']              = 'link';
                     $data['is_miniapp']        = 1;
-                    $result = MemberKeyword::create($data);
+                    $result = SystemMemberKeyword::create($data);
                 }else{
-                    $result = MemberKeyword::update($data);
+                    $result = SystemMemberKeyword::update($data);
                 }
                 if($result){
                     return enjson(200,'成功',['url' => url('system/passport.keyword/miniapp')]);
@@ -460,7 +460,7 @@ class Keyword extends Common{
      */
     public function miniapp(){
         $this->assign('pathMaps', [['name'=>'应答服务','url'=>'javascript::'],['name'=>'小程序应答','url'=>url('passport.keyword/miniapp')]]);
-        $view['list'] = MemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 1])->order('id desc')->paginate(20);
+        $view['list'] = SystemMemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 1])->order('id desc')->paginate(20);
         return view()->assign($view);;
     }
 
@@ -469,7 +469,7 @@ class Keyword extends Common{
      */
     public function selectMiniapp(){
         $view['input'] = $this->request->param('input');
-        $view['list']  = MemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 1])->order('id desc')->paginate(20);
+        $view['list']  = SystemMemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 1])->order('id desc')->paginate(20);
         return view()->assign($view);;
     }
 
@@ -482,7 +482,7 @@ class Keyword extends Common{
         $condition[] = ['member_miniapp_id','=',$this->member_miniapp_id];
         $condition[] = ['keyword','=',$this->request->param('param/s')];
         $condition[] = ['id','<>',$this->request->param('id/d',0)];
-        $result = MemberKeyword::where($condition)->count();
+        $result = SystemMemberKeyword::where($condition)->count();
         if($result){
             return json(['status'=>'n','info'=>'关键字重复']);
         }else{
@@ -496,7 +496,7 @@ class Keyword extends Common{
     public function delete(int $id){
         $condition['member_miniapp_id'] = $this->member_miniapp_id;
         $condition['id']                = $id;
-        $result = MemberKeyword::where( $condition)->delete();
+        $result = SystemMemberKeyword::where( $condition)->delete();
         if(!$result){
             return json(['code'=>0,'message'=>'操作失败']);
         }else{

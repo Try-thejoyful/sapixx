@@ -18,14 +18,14 @@ class BankBill extends Model{
      * 当前所属用户
      */
     public function user(){
-        return $this->hasOne('app\common\model\User','id','user_id');
+        return $this->hasOne('app\common\model\SystemUser','id','user_id');
     } 
 
     /**
      * 来源用户
      */
     public function formuser(){
-        return $this->hasOne('app\common\model\User','id','from_uid');
+        return $this->hasOne('app\common\model\SystemUser','id','from_uid');
     } 
 
    /**

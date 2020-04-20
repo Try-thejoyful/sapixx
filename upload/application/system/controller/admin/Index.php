@@ -7,8 +7,8 @@
  */
 namespace app\system\controller\admin;
 use filter\Filter;
-use app\common\model\Miniapp;
-use app\common\model\ConfigUser;
+use app\common\model\SystemMiniapp;
+use app\common\model\SystemAdmin;
 use app\system\event\AppConfig;
 use app\common\event\Admin;
 
@@ -28,7 +28,7 @@ class Index extends Common{
         $miniapp = Admin::getMiniapp();
         $ary = [];
         if($miniapp ){
-            $menu = Miniapp::where(['is_manage' => 1,'id' => $miniapp['miniapp_id']])->find();
+            $menu = SystemMiniapp::where(['is_manage' => 1,'id' => $miniapp['miniapp_id']])->find();
             if(!empty($menu)){
                 $ary['name']   = $menu['title'];
                 $ary['wechat'] = $menu['miniapp_dir'];
@@ -56,11 +56,11 @@ class Index extends Common{
                 'login_password' => $this->request->param('login_password/s'),
                 'captcha'        => $this->request->param('captcha/s')
             ];
-            $validate = $this->validate($data,'AdminUser.login');
+            $validate = $this->validate($data,'Admin.login');
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $result  = ConfigUser::login($data);
+            $result  = SystemAdmin::login($data);
             if($result){
                 Admin::setLoginSession($result);
                 return json(['code'=>200,'msg'=>'登录成功','url' => url('system/admin.index/index')]);

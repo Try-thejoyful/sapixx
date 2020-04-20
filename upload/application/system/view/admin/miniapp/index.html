@@ -6,7 +6,7 @@
 <thead>
     <tr>
         <th class="w100 fn-tac">应用类型</th>
-        <th class="w70"></th>
+        <th class="w80"></th>
         <th>应用名称</th>
         <th class="w100 fn-tar">价格</th>
         <th class="w100 fn-tar">版本</th>
@@ -34,7 +34,7 @@
             {default /}<span class="badge">应用异常</span>
             {/switch}  
         </td>
-        <td><img class="w60 logo" src="__STATIC__/{$rs['miniapp_dir']}/logo.png"></td>
+        <td class="fn-tac"><img class="w60" src="__STATIC__/{$rs['miniapp_dir']}/logo.png"  style="border-radius: 10px;"></td>
         <td>{$rs.name}<p class="gray">{$rs.describe}</p></td>
         <td class="fn-tar"><sub>￥</sub>0.00</td>
         <td class="fn-tar">{$rs.version}</td>
@@ -65,7 +65,11 @@
             {default /}<span class="badge">应用异常</span>
             {/switch}  
         </td>
-        <td class="fn-tac"><img class="w60 logo" src="__STATIC__/{$rs.miniapp_dir}/logo.png" ></td>
+        <td class="fn-tac">
+            <a href="{:url('system/admin.miniapp/authorizar',['miniapp_id' => $rs->id])}">
+                <img class="w60" src="__STATIC__/{$rs.miniapp_dir}/logo.png"  style="border-radius: 10px;">
+            </a>
+        </td>
         <td><a href="{:url('system/admin.miniapp/authorizar',['miniapp_id' => $rs->id])}">{$rs.title}</a><p class="gray">{$rs.describe}</p></td>
         <td class="fn-tar"><sub>￥</sub>{$rs.sell_price}<br /><del class="gray"><sub>￥</sub>{$rs.market_price}</del></td>
         <td class="fn-tar">v{$rs.version}</td>
@@ -85,9 +89,6 @@
 </tbody>
 </table>
 <div class="page">{$list|raw}</div>
-<style type="text/css">
-    .logo{border-radius: 10px;}
-</style>
 <script type="text/javascript">
 Do('base','layer',function(){
     $('.isDel').isDel();

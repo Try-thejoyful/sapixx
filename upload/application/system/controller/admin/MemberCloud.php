@@ -7,8 +7,8 @@
  */
 namespace app\system\controller\admin;
 use app\common\controller\Admin;
-use app\system\model\MemberCloudProduct;
-use app\common\model\Miniapp;
+use app\common\model\SystemMemberCloudProduct;
+use app\common\model\SystemMiniapp;
 
 class MemberCloud extends Admin{
 
@@ -16,7 +16,7 @@ class MemberCloud extends Admin{
      * 列表
      */
     public function index(){
-        $view['lists'] = MemberCloudProduct::order('id')->select();
+        $view['lists'] = SystemMemberCloudProduct::order('id')->select();
         $view['pathMaps']  = [['name' => '市场列表','url' => url("system/admin.memberCloud/index")]];
         return view()->assign($view);
     }
@@ -34,7 +34,7 @@ class MemberCloud extends Admin{
             if(true !== $validate){
                 return enjson(0,$validate);
             }
-            $result =  MemberCloudProduct::create(['product_id' => $data['product_id'],'miniapp_id' => $data['miniapp_id']]);
+            $result =  SystemMemberCloudProduct::create(['product_id' => $data['product_id'],'miniapp_id' => $data['miniapp_id']]);
             if($result){
                 return enjson(200,'操作成功',['url' => url('system/admin.memberCloud/index')]);
             }else{
@@ -42,7 +42,7 @@ class MemberCloud extends Admin{
             }
         }else{
             $this->view->engine->layout('admin/main');
-            $view['lists'] = Miniapp::order('id desc')->select();
+            $view['lists'] = SystemMiniapp::order('id desc')->select();
             return view()->assign($view);
         }
     }
@@ -61,7 +61,7 @@ class MemberCloud extends Admin{
             if(true !== $validate){
                 return enjson(0,$validate);
             }
-            $result =  MemberCloudProduct::where(['id' => $data['id']])->update(['product_id' => $data['product_id'],'miniapp_id' => $data['miniapp_id']]);
+            $result =  SystemMemberCloudProduct::where(['id' => $data['id']])->update(['product_id' => $data['product_id'],'miniapp_id' => $data['miniapp_id']]);
             if($result){
                 return enjson(200,'操作成功',['url' => url('system/admin.memberCloud/index')]);
             }else{
@@ -69,8 +69,8 @@ class MemberCloud extends Admin{
             }
         }else{
             $id  = input('get.id/d');
-            $view['info'] = MemberCloudProduct::where(['id' => $id])->find();
-            $view['lists'] = Miniapp::order('id desc')->select();
+            $view['info'] = SystemMemberCloudProduct::where(['id' => $id])->find();
+            $view['lists'] = SystemMiniapp::order('id desc')->select();
             $this->view->engine->layout('admin/main');
             return view()->assign($view);
         }
@@ -80,7 +80,7 @@ class MemberCloud extends Admin{
      * 删除
      */
     public function delete(int $id){
-        $result = MemberCloudProduct::destroy(['id' => $id]);
+        $result = SystemMemberCloudProduct::destroy(['id' => $id]);
         if($result){
             return enjson(200,'操作成功');
         }

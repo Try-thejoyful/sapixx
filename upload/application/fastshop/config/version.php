@@ -1,6 +1,5 @@
 <?php
 /**
- * 古德网络版权所有 https://www.sapixx.com
  * types 应用类型 参数：mp、mp_program_app、mp_program、app、program
  * version    应用版本好
  * name 应用名称
@@ -12,7 +11,7 @@
  */
 return [
     'types'         => 'program',  //mp、mp_program_app、mp_program、app、program
-    'version'       => '3.1.0',
+    'version'       => '3.2.0',
     'name'          => '闪客商城',
     'describe'      => "模式商城,针对有团队的特定群体,把产品组合抢购,一次抢购多个产品组合套餐,多余的产品可以二次委托平台寄卖。",
     'is_openapp'    => 0,

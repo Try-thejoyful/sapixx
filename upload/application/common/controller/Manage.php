@@ -6,7 +6,7 @@
  * 商户登录基础控制器
  */
 namespace app\common\controller;
-use app\common\model\MemberMiniapp;
+use app\common\model\SystemMemberMiniapp;
 use app\common\event\Passport;
 
 class Manage extends Base {
@@ -23,7 +23,7 @@ class Manage extends Base {
         $this->user = self::isLogin();      //如果登录返回当前登录的用户信息
         if(Passport::getMiniapp()){
             $this->member_miniapp_id = Passport::getMiniapp()['member_miniapp_id'];
-            $this->member_miniapp    = MemberMiniapp::where(['id' => $this->member_miniapp_id])->find();
+            $this->member_miniapp    = SystemMemberMiniapp::where(['id' => $this->member_miniapp_id])->find();
             if(!$this->member_miniapp){
                 Passport::clearMiniapp();
             }

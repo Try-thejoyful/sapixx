@@ -43,7 +43,7 @@ class Index extends Manage{
         $view['shopping']        = model('shopping')->where($whereorder)->where(['member_miniapp_id' => $this->member_miniapp_id,'paid_at' => 1])->count();
         $view['shoppingexpress'] = model('shopping')->where($whereorder)->where(['member_miniapp_id' => $this->member_miniapp_id,'express_status' => 1])->count();
         $view['agent']           = model('Agent')->where(['member_miniapp_id' => $this->member_miniapp_id])->count();
-        $view['countuser']      =  model('User')->where(['member_miniapp_id' => $this->member_miniapp_id])->count();
+        $view['countuser']      =  model('SystemUser')->where(['member_miniapp_id' => $this->member_miniapp_id])->count();
         $view['starttime']       = $starttime;
         $view['endtime']         = $endtime;
         return view('/manage/index')->assign($view);

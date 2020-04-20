@@ -16,7 +16,7 @@ class BankAll extends Model{
 
       //用户
     public function user(){
-        return $this->hasOne('app\common\model\User','id','uid');
+        return $this->hasOne('app\common\model\SystemUser','id','uid');
     } 
 
     /**

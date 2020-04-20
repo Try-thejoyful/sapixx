@@ -27,7 +27,7 @@ class EntrustList extends Model{
      * @return void
      */
     public function user(){
-        return $this->hasOne('app\common\model\User','id','user_id');
+        return $this->hasOne('app\common\model\SystemUser','id','user_id');
     }
 
     /**

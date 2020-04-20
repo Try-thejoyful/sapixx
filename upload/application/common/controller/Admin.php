@@ -6,7 +6,7 @@
  * 后台管理基础控制器
  */
 namespace app\common\controller;
-use app\common\model\Miniapp;
+use app\common\model\SystemMiniapp;
 use app\common\event\Admin as AdminLogin;
 class Admin extends Base {
 
@@ -17,7 +17,7 @@ class Admin extends Base {
         self::isLogin(); //判断是否登录
         $miniapp_id = AdminLogin::getMiniapp();
         if($miniapp_id){
-            $this->miniapp = Miniapp::where(['id' => $miniapp_id])->field('id,title,is_openapp,miniapp_dir')->find();
+            $this->miniapp = SystemMiniapp::where(['id' => $miniapp_id])->field('id,title,is_openapp,miniapp_dir')->find();
         }
         $this->assign(['miniapp'=> $this->miniapp]);
     }

@@ -7,11 +7,11 @@
  */
 namespace app\common\controller;
 use think\facade\Request;
-use app\common\model\User;
-use app\common\model\MemberMiniapp;
-use app\common\model\MemberWechatTpl;
+use app\common\model\SystemUser;
+use app\common\model\SystemMemberMiniapp;
+use app\common\model\SystemMemberWechatTpl;
 use app\common\facade\WechatProgram;
-use app\common\event\User as UserLogin;
+use app\common\event\User;
 use filter\Filter;
 use sign\Sign;
 
@@ -57,7 +57,7 @@ class Api extends Base {
             'navbar_color' => $this->miniapp->navbar_color ? $this->miniapp->navbar_color : '#ffffff',
             'navbar_style' => $this->miniapp->navbar_style ? $this->miniapp->navbar_style : '#000000',
         ];
-        $tpl =  MemberWechatTpl::getConfig($this->miniapp_id);
+        $tpl =  SystemMemberWechatTpl::getConfig($this->miniapp_id);
         if($tpl){
             $wxconfig['tplmsg'][] = $tpl->tplmsg_common_app;
         }
@@ -121,12 +121,12 @@ class Api extends Base {
             $regdata['miniapp_id']   = $this->miniapp_id;
             $regdata['invite_code']  = $data['invite_code'];  //邀请码
             //判断是登录还是注册
-            $uid = User::wechatReg($regdata);
+            $uid = SystemUser::wechatReg($regdata);
             if(!$uid){
                 return enjson(403,'用户认证失败',[],$type);
             }
             //保持注册记录
-            UserLogin::setLogin(['id'=> $uid,'nickname' => $nickName]);
+            User::setLogin(['id'=> $uid,'nickname' => $nickName]);
             //返回信息
             $return_data['token']      = WechatProgram::createToken(['miniapp_id' => $this->miniapp_id,'uid' => $uid,'miniapp_uid' => $miniapp['openid'],'service_id' => $this->miniapp->service_id]);
             $return_data['uid']        = $uid;
@@ -202,7 +202,7 @@ class Api extends Base {
         }
         $condition['is_lock'] = 0;
         $this->token = !empty($header['request-token']) ? $header['request-token'] : 0;
-        return MemberMiniapp::where($condition)->field('id,member_id,appname,service_id,navbar_color,navbar_style,create_time,update_time,miniapp_appid,miniapp_id,mp_appid')->cache(360)->find();
+        return SystemMemberMiniapp::where($condition)->field('id,member_id,appname,service_id,navbar_color,navbar_style,create_time,update_time,miniapp_appid,miniapp_id,mp_appid')->cache(360)->find();
     }
 
     /**
@@ -254,7 +254,7 @@ class Api extends Base {
     protected function getUser(){
         $rel = WechatProgram::checkToken(['service_id' => $this->miniapp->service_id,'token'=>$this->token]);
         if($rel){
-            return User::where(['id' => $rel['uid'],'is_lock' => 0])->find();
+            return SystemUser::where(['id' => $rel['uid'],'is_lock' => 0])->find();
         }
         return;
     }

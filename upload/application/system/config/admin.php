@@ -15,22 +15,23 @@ return [
         'menu' => [
             ['name' => '开放平台', 'url' => url('system/admin.setting/wechatOpen')],
             ['name' => '微信支付', 'url' => url('system/admin.setting/wechatPay')],
-            ['name' => '服务号', 'url' => url('system/admin.setting/wechatAccount')],
-            ['name' => '腾讯云市场','url' => url('system/admin.memberCloud/index')],
+            ['name' => '扫码登录', 'url' => url('system/admin.setting/wechatAccount')],
+            ['name' => '云市场','url' => url('system/admin.memberCloud/index')],
         ]
     ],
     [
-        'name' => '阿里服务',
-        'icon' => 'zhifubao',
+        'name' => '阿里云服务',
+        'icon' => 'data',
         'menu' => [
             ['name' => '短信服务','url' => url('system/admin.setting/aliSms')],
-            ['name' => '阿里云市场','url' => url('system/admin.setting/aliApi')]
+            ['name' => '云市场','url' => url('system/admin.setting/aliApi')]
         ]
     ],
     [
         'name' => '系统配置',
         'icon' => 'tools-hardware',
         'menu' => [
+            ['name' => '远程附件','url' => url('system/admin.setting/aliOss')],
             ['name' => '管理员','url' => url('system/admin.user/index')],
             ['name' => '站点管理','url' => url('system/admin.setting/webConfig')],
         ]

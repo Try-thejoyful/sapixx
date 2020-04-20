@@ -8,7 +8,7 @@
 namespace app\common\controller;
 use think\facade\Request;
 use app\common\event\User;
-use app\common\model\MemberMiniapp;
+use app\common\model\SystemMemberMiniapp;
 use encrypter\Encrypter;
 
 class Official extends Base{
@@ -68,7 +68,7 @@ class Official extends Base{
      */
     protected function apiAccess() {
         $appid = $this->request->param('app/d',0);
-        return MemberMiniapp::where(['id' => $appid,'is_lock' => 0])->field('id,appname,service_id,create_time,update_time,mp_appid,miniapp_appid')->cache(360)->find();
+        return SystemMemberMiniapp::where(['id' => $appid,'is_lock' => 0])->field('id,appname,service_id,create_time,update_time,mp_appid,miniapp_appid')->cache(360)->find();
     }
 
 }

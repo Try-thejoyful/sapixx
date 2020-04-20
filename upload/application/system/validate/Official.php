@@ -5,7 +5,6 @@
  * @author      pillar<ltmn@qq.com>
  * 公众号菜单管理
  */
-
 namespace app\system\validate;
 use think\Validate;
 

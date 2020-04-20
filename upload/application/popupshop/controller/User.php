@@ -7,8 +7,8 @@
  */
 namespace app\popupshop\controller;
 use app\common\controller\Manage;
-use app\common\model\User as AppUser;
-use app\common\model\UserLevel;
+use app\common\model\SystemUser;
+use app\common\model\SystemUserLevel;
 use app\popupshop\model\Agent;
 use think\facade\Request;
 use think\facade\Validate;
@@ -82,8 +82,8 @@ class User extends Manage
             if(!$view['agent']){
                 return $this->error("404 NOT FOUND");
             } 
-            $view['info'] = AppUser::where(['member_miniapp_id' => $this->member_miniapp_id,'id' =>  $view['agent']['user_id']])->find();
-            $view['user_number'] = UserLevel::where(['parent_id' => $view['agent']['user_id']])->count();
+            $view['info']        = SystemUser::where(['member_miniapp_id' => $this->member_miniapp_id,'id' =>  $view['agent']['user_id']])->find();
+            $view['user_number'] = SystemUserLevel::where(['parent_id' => $view['agent']['user_id']])->count();
             return view()->assign($view);
         }
     }

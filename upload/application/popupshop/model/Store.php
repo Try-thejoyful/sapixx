@@ -19,6 +19,6 @@ class Store extends Model{
      */
     Public function user()
     {
-        return $this->hasOne('app\common\model\User','id','uid');
+        return $this->hasOne('app\common\model\SystemUser','id','uid');
     }
 }

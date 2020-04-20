@@ -6,17 +6,17 @@
  * 前台管理切换Cookie事件
  */
 namespace app\common\event;
-use app\common\model\Member;
+use app\common\model\SystemMember;
 use think\facade\Cookie;
 use encrypter\Encrypter;
 
 class Passport{
 
-    const cookie_login       = 'wechat_siteplus';  //Cookie名称
-    const cookie_login_key   = 'wechat_siteplus_key';  //Cookie名称
+    const cookie_login          = 'passport_sapixx';  //Cookie名称
+    const cookie_login_key      = 'passport_sapixx_TMaHtsBJ55bA';  //Cookie名称
 
-    const cookie_miniapp        = 'miniapp';  //Cookie名称
-    const cookie_miniappe_key   = 'miniapp_sapixx#com';  //Cookie名称
+    const cookie_miniapp        = 'miniapp';         //Cookie名称
+    const cookie_miniappe_key   = 'miniapp_sapixx';  //Cookie名称
     const cookie_miniapp_times  = 86400;  //Cookie名称
 
 
@@ -36,7 +36,7 @@ class Passport{
      */
     public static function getUser(){
         if(self::isLogin()){
-            $user = Member::where(['id' => self::getLogin('user_id'),'is_lock' => 0])->find();
+            $user = SystemMember::where(['id' => self::getLogin('user_id'),'is_lock' => 0])->find();
             if (empty($user)) {
                 return false;
             }

@@ -7,7 +7,7 @@
  */
 namespace app\system\controller\admin;
 use app\common\controller\Admin;
-use app\common\model\ConfigUser;
+use app\common\model\SystemAdmin;
 use app\common\event\Admin as AdminUser;
 use think\facade\Request;
 
@@ -26,7 +26,7 @@ class User extends Admin{
      * @access public
      */
     public function index(){
-        $view['list']  = ConfigUser::order('id desc')->paginate(10,true);
+        $view['list']  = SystemAdmin::order('id desc')->paginate(10,true);
         return view()->assign($view);
     }
 
@@ -43,11 +43,11 @@ class User extends Admin{
                 'password_confirm' => $this->request->param('repassword/s'),
                 'about'            => $this->request->param('about/s'),
             ];
-            $validate = $this->validate($data,'AdminUser.add');
+            $validate = $this->validate($data,'Admin.add');
             if(true !== $validate){
                 return json(['code'=>1,'msg'=>$validate]);
             }
-            $result  = ConfigUser::updateUser($data);
+            $result  = SystemAdmin::updateUser($data);
             if(!$result){
                 return json(['code'=>1,'msg'=>'操作失败']);
             }else{
@@ -71,11 +71,11 @@ class User extends Admin{
                 'password_confirm' => $this->request->param('repassword/s'),
                 'about'            => $this->request->param('about/s'),
             ];
-            $validate = $this->validate($data,'AdminUser.edit');
+            $validate = $this->validate($data,'Admin.edit');
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $result  = ConfigUser::updateUser($data);
+            $result  = SystemAdmin::updateUser($data);
             if(!$result){
                 return json(['code'=>0,'msg'=>'操作失败']);
             }else{
@@ -83,7 +83,7 @@ class User extends Admin{
             }
         }else{
             $id = Request::param('id/d');
-            $view['info'] = ConfigUser::where(['id' => $id])->find();;
+            $view['info'] = SystemAdmin::where(['id' => $id])->find();;
             if(empty($view['info'])){
                 return $this->error("404 NOT FOUND");
             }
@@ -102,7 +102,7 @@ class User extends Admin{
         if($id == $this->login['admin_id']){
             return json(['code' => 0,'msg' => lang('lock_user')]);
         }
-        $result  = ConfigUser::destroy($id);
+        $result  = SystemAdmin::destroy($id);
         if(!$result){
             return json(['code' => 0,'msg'=>'操作失败']);
         }else{
@@ -122,18 +122,18 @@ class User extends Admin{
                 'about'            => $this->request->param('about/s'),
                 'login'            => $this->login
             ];
-            $validate = $this->validate($data,'AdminUser.password');
+            $validate = $this->validate($data,'Admin.password');
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $result  = ConfigUser::upDatePasspowrd($data);
+            $result  = SystemAdmin::upDatePasspowrd($data);
             if(!$result){
                 return json(['code'=>1,'msg'=>'操作失败']);
             }else{
                 return json(['code'=>0,'msg'=>'操作成功','url'=>url('system/admin.index/logout')]);
             }
         }else{
-            $view['info'] = ConfigUser::where(['id' => $this->login['admin_id']])->find();
+            $view['info'] = SystemAdmin::where(['id' => $this->login['admin_id']])->find();
             return view()->assign($view);
         }
     } 
@@ -146,7 +146,7 @@ class User extends Admin{
     public function isPass(){
         $condition[] = ['username','=',$this->request->param('param/s')];
         $condition[] = ['id','<>',$this->request->param('id/d',0)];
-        $result = ConfigUser::where($condition)->count();
+        $result = SystemAdmin::where($condition)->count();
         if($result){
             return json(['status'=>'n','info'=>'用户名重复']);
         }else{

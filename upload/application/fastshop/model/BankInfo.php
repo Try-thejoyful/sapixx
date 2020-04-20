@@ -34,6 +34,6 @@ class BankInfo extends Model{
 
     //修改信息
     public function finds(array $param){
-        return self::view('ai_fastshop_bank_info','*')->view('user','nickname,phone_uid','ai_fastshop_bank_info.user_id = user.id','left')->where($param)->find();
+        return self::view('ai_fastshop_bank_info','*')->view('system_user','nickname,phone_uid','ai_fastshop_bank_info.user_id = system_user.id','left')->where($param)->find();
     }   
 }

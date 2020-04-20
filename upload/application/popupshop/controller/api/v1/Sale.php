@@ -8,10 +8,10 @@
 namespace app\popupshop\controller\api\v1;
 use app\popupshop\controller\api\Base;
 use app\common\facade\WechatPay;
-use app\common\model\MemberPayment;
-use app\common\model\UserAddress;
-use app\common\model\UserLevel;
-use app\system\model\MemberBank;
+use app\common\model\SystemMemberPayment;
+use app\common\model\SystemUserAddress;
+use app\common\model\SystemUserLevel;
+use app\common\model\SystemMemberBank;
 use app\popupshop\model\Sale as AppSale;
 use app\popupshop\model\SaleHouse;
 use app\popupshop\model\SaleOrder;
@@ -83,7 +83,7 @@ class Sale extends Base{
         //读取我的推荐人
         $condition_user = [];
         if($this->user){
-            $level_user = UserLevel::where(['user_id' => $this->user->id,'level'=>1])->field('parent_id')->find();
+            $level_user = SystemUserLevel::where(['user_id' => $this->user->id,'level'=>1])->field('parent_id')->find();
             if(!empty($level_user)){
                 $condition_user[] = ['user_id','=',$level_user->parent_id];
                 $condition_user[] = ['user_id','<>',$this->user->id];
@@ -257,7 +257,7 @@ class Sale extends Base{
         $config  = Config::where(['member_miniapp_id' => $this->miniapp_id])->find();
         //下单次数
         if($config->num_referee_people > 0){
-            $peple_num = UserLevel::where(['parent_id' => $this->user->id,'level'=>1])->count();
+            $peple_num = SystemUserLevel::where(['parent_id' => $this->user->id,'level'=>1])->count();
             $sale_user    = SaleUser::where(['member_miniapp_id' => $this->miniapp_id,'user_id' => $this->user->id,'is_rebate' => 0,'is_out' => 0])->field('user_id,order_no,is_rebate')->select();
             $entrust_num  = count(Util::unique_array($sale_user->toArray()));
             $num = ceil($peple_num/$config->num_referee_people);
@@ -266,12 +266,12 @@ class Sale extends Base{
             }
         }
         //读取发货地址
-        $address = UserAddress::where(['user_id'=>$this->user->id,'id' => $rule['address']])->find();
+        $address = SystemUserAddress::where(['user_id'=>$this->user->id,'id' => $rule['address']])->find();
         if(empty($address)){
             return enjson(204,'请重新选择收货地址');
         }
         //支付接口
-        $payment = MemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->miniapp_id])->field('id')->find();
+        $payment = SystemMemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->miniapp_id])->field('id')->find();
         if(empty($payment)){
             return enjson(204,'未开通微信支付功能');
         } 
@@ -286,7 +286,7 @@ class Sale extends Base{
             return enjson(204,'空内容');
         }
         //查询应用帐号余额
-        if(MemberBank::moneyJudge($this->miniapp->member_id,$item->user_sale_price*0.05)){
+        if(SystemMemberBank::moneyJudge($this->miniapp->member_id,$item->user_sale_price*0.05)){
             return enjson(204,'官方帐号余额不足,请联系管理员');
         }
         $house_ids = array_column(json_decode($item->gift),'house_id');

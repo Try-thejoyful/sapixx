@@ -1,9 +1,9 @@
 <?php
 namespace app\system\controller\api\v1;
 use app\common\facade\WechatPay;
-use app\system\model\MemberBank;
-use app\system\model\MemberBankBill;
-use app\system\model\MemberBankRecharge;
+use app\common\model\SystemMemberBank;
+use app\common\model\SystemMemberBankBill;
+use app\common\model\SystemMemberBankRecharge;
 use think\Controller;
 use Exception;
 
@@ -16,7 +16,7 @@ class Notify extends Controller{
     public function index(){
         try {
             $response = WechatPay::doPay()->handlePaidNotify(function($message,$fail){
-                $rel = MemberBankRecharge::where(['order_sn' => $message['out_trade_no'],'state' => 0])->find();
+                $rel = SystemMemberBankRecharge::where(['order_sn' => $message['out_trade_no'],'state' => 0])->find();
                 if (empty($rel)) {
                     return true;
                 }
@@ -26,19 +26,19 @@ class Notify extends Controller{
                         if ($ispay['return_code'] === 'SUCCESS') {
                             if ($ispay['result_code'] === 'SUCCESS') {
                                 if ($ispay['trade_state'] === 'SUCCESS'){
-                                    $memberBankBill = new MemberBankBill();
                                     if($ispay['total_fee'] == $rel->money * 100){
-                                        $data['state']     = 1;
+                                        $data['state']          = 1;
                                         $data['update_time']    = time();
                                         $data['transaction_id'] = $message['transaction_id'];
-                                        MemberBankRecharge::where(['id' => $rel->id])->update($data);
+                                        SystemMemberBankRecharge::where(['id' => $rel->id])->update($data);
                                     }
+                                    $memberBankBill = new SystemMemberBankBill();
                                     $memberBankBill->money       = $ispay['total_fee']/100;
                                     $memberBankBill->member_id   = $rel->member_id;
                                     $memberBankBill->update_time = time();
-                                    $memberBankBill->state = 0;
+                                    $memberBankBill->state       = 0;
                                     $memberBankBill->save();
-                                    MemberBank::moneyUpdate($rel->member_id,$ispay['total_fee']/100);
+                                    SystemMemberBank::moneyUpdate($rel->member_id,$ispay['total_fee']/100);
                                 }
                             }
                         }

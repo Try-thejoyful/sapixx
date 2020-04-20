@@ -12,6 +12,6 @@ class WechatProgram extends Facade{
 
    protected static function getFacadeClass()
    {
-       return 'app\common\widget\WechatProgram';
+       return 'app\common\facade\library\WechatProgram';
    }
 }

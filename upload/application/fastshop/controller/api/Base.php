@@ -7,7 +7,6 @@
  */
 namespace app\fastshop\controller\api;
 use app\common\controller\Api;
-use app\common\model\MemberPayment;
 
 class Base extends Api{
 

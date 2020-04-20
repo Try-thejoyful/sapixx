@@ -1,6 +1,5 @@
 <?php
 /**
- * 古德网络版权所有 https://www.sapixx.com
  * types 应用类型 参数：mp、mp_program_app、mp_program、app、program
  * version    应用版本好
  * name 应用名称

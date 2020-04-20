@@ -6,8 +6,7 @@
  * 公众号管理
  */
 namespace app\system\controller\passport;
-use app\common\model\MemberOfficialMenu;
-use think\facade\Request;
+use app\common\model\SystemMemberOfficialMenu;
 use app\common\facade\WechatMp;
 
 class Official extends Common{
@@ -41,8 +40,8 @@ class Official extends Common{
      * 导航菜单 
      */
     public function index(int $parent_id = 0){
-        $view['lists']     = MemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id,'parent_id' => $parent_id])->order('sort asc,id desc')->select(); 
-        $view['menu']      = MemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id])->order('sort asc,id desc')->select(); 
+        $view['lists']     = SystemMemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id,'parent_id' => $parent_id])->order('sort asc,id desc')->select(); 
+        $view['menu']      = SystemMemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id])->order('sort asc,id desc')->select(); 
         $view['parent_id'] = $parent_id;
         $view['action_btn'] = count($view['lists']) >= ($parent_id ? 5 : 3) ? false : true;
         return view('menu')->assign($view);;
@@ -69,20 +68,20 @@ class Official extends Common{
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $count = MemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id,'parent_id' =>$data['parent_id']])->count();
+            $count = SystemMemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id,'parent_id' =>$data['parent_id']])->count();
             if($data['parent_id']){
                 if($count >= 5) return json(['code'=>0,'msg'=>'二级菜单禁止超过5个']);
             }else{
                 if($count >= 3) return json(['code'=>0,'msg'=>'一级菜单禁止超过3个']);
             }
-            $result =  MemberOfficialMenu::insert($data);
+            $result =  SystemMemberOfficialMenu::insert($data);
             if($result){
                 return json(['code'=>200,'url'=>url('passport.official/index',['parent_id'=>$data['parent_id']]),'msg'=>'操作成功']);
             }else{
                 return json(['code'=>0,'msg'=>'操作失败']);
             }
         }else{
-            $view['menu']      = MemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id])->order('sort asc,id desc')->select(); 
+            $view['menu']      = SystemMemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id])->order('sort asc,id desc')->select(); 
             $view['parent_id'] = $parent_id;
             return view()->assign($view);
         } 
@@ -108,18 +107,18 @@ class Official extends Common{
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $result =  MemberOfficialMenu::update($data);
+            $result =  SystemMemberOfficialMenu::update($data);
             if($result){
                 return json(['code'=>200,'url'=>url('passport.official/index',['parent_id' => $data['parent_id']]),'msg'=>'操作成功']);
             }else{
                 return json(['code'=>0,'msg'=>'操作失败']);
             }
         }else{
-            $view['info'] = MemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id,'id' => $id])->find();
+            $view['info'] = SystemMemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id,'id' => $id])->find();
             if(empty($view['info'])){
                 $this->error("404 NOT FOUND");
             } 
-            $view['menu'] = MemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id])->order('sort asc,id desc')->select(); 
+            $view['menu'] = SystemMemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id])->order('sort asc,id desc')->select(); 
             return view()->assign($view);
         }    
     }
@@ -130,11 +129,11 @@ class Official extends Common{
      * @access public
      */
     public function menuDel(int $id){
-        $info = MemberOfficialMenu::where(['parent_id' => $id])->find();
+        $info = SystemMemberOfficialMenu::where(['parent_id' => $id])->find();
         if($info){
             return json(['code'=>403,'msg'=>'删除失败,请查看是否包含子菜单']);
         }
-        $result = MemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id,'id' => $id])->delete();
+        $result = SystemMemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id,'id' => $id])->delete();
         if($result){
             return json(['code'=>200,'msg'=>'操作成功','url' => url('system/passport.official/index')]);
         }else{
@@ -156,7 +155,7 @@ class Official extends Common{
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $result = MemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id,'id' => $data['id']])->update(['sort' => $data['sort']]);
+            $result = SystemMemberOfficialMenu::where(['member_miniapp_id' => $this->member_miniapp_id,'id' => $data['id']])->update(['sort' => $data['sort']]);
             if($result){
                 return json(['code'=>200,'msg'=>'操作成功']);
             }else{
@@ -171,7 +170,7 @@ class Official extends Common{
      */
     public function menuSync(){
         if(request()->isAjax()){
-            $menu = MemberOfficialMenu::official_menu($this->member_miniapp_id);
+            $menu = SystemMemberOfficialMenu::official_menu($this->member_miniapp_id);
             if(empty($menu)){
                 return json(['code'=>204,'msg'=>'微信菜单没有创建']);
             }

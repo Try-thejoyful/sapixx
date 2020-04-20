@@ -12,6 +12,6 @@ class Inform extends Facade{
 
    protected static function getFacadeClass()
    {
-       return 'app\common\widget\Inform';
+       return 'app\common\facade\library\Inform';
    }
 }

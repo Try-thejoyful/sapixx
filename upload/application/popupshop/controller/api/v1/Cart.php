@@ -12,8 +12,8 @@ use app\popupshop\model\Fare;
 use app\popupshop\model\Order;
 use app\popupshop\model\OrderCache;
 use app\common\facade\WechatPay;
-use app\common\model\MemberPayment;
-use app\common\model\UserAddress;
+use app\common\model\SystemMemberPayment;
+use app\common\model\SystemUserAddress;
 use think\facade\Request;
 use filter\Filter;
 
@@ -128,12 +128,12 @@ class Cart extends Base{
             return enjson(403,'购物车是空的');
         }
         //读取发货地址
-        $address = UserAddress::where(['user_id'=>$this->user->id,'id' =>$rule['address']])->find();
+        $address = SystemUserAddress::where(['user_id'=>$this->user->id,'id' =>$rule['address']])->find();
         if(empty($address)){
             return enjson(403,'请选择收货地址');
         }
         //支付接口
-        $payment = MemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->miniapp_id])->field('id')->find();
+        $payment = SystemMemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->miniapp_id])->field('id')->find();
         if(empty($payment)){
             return enjson(403,'未开通微信支付功能');
         }

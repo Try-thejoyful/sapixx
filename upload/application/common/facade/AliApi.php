@@ -8,10 +8,10 @@
 namespace app\common\facade;
 use think\Facade;
 
-class AliApi extends Facade{
+class Aliapi extends Facade{
 
     protected static function getFacadeClass()
     {
-    	return 'app\common\widget\AliApi';
+    	return 'app\common\facade\library\Aliapi';
     }
 }

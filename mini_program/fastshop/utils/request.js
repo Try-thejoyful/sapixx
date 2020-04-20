@@ -44,7 +44,6 @@ function request(url, method, data, success, fail) {
       console.log("传递参数类型不正确");
     }
   }
-  console.log("https://www.sapixx.com [古德网络版权所有]");
   var wxtask = wx.request({
     url: BASE_URL + url,
     header: {

@@ -27,9 +27,9 @@ class Entrust extends Manage{
         $keyword = trim(input('get.keyword','','htmlspecialchars'));
         $view['keyword'] = input('get.keyword');
         $view['types']   = $types;
-        $condition['user.member_miniapp_id'] = $this->member_miniapp_id;   
+        $condition['system_user.member_miniapp_id'] = $this->member_miniapp_id;   
         if(!empty($keyword)){
-            $condition['user.phone_uid'] = $keyword;     
+            $condition['system_user.phone_uid'] = $keyword;     
         }
         $lists = model('Entrust')->giftManagelist($condition,$types,$keyword);
         $data = [];
@@ -97,7 +97,7 @@ class Entrust extends Manage{
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $rebate_user = model('User')->where(['phone_uid' => $data['phone_id'],'member_miniapp_id' => $this->member_miniapp_id])->find();
+            $rebate_user = model('SystemUser')->where(['phone_uid' => $data['phone_id'],'member_miniapp_id' => $this->member_miniapp_id])->find();
             if(empty($rebate_user)){
                 return json(['code'=>0,'msg'=>'未找到用户']);
             }

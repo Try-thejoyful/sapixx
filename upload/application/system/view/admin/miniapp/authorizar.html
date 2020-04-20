@@ -39,21 +39,25 @@
     <tr>
         <th class="fn-tac w50">#</th>
         <th class="w120">手机号</th>
-        <th class="w100 fn-tac">应用类型</th>
+        <th class="w80"></th>
         <th>应用名称</th>
         <th>客户端ID</th>
+        <th class="w100 fn-tac">应用类型</th>
         <th class="w70 fn-tac">状态</th>
         <th class="w160">创建时间</th>
-        <th class="w150">管理</th>
+        <th class="w80 fn-tac">管理</th>
     </tr>
 </thead>
 <tbody>
-{foreach $list as $rs}
+{foreach $apps as $rs}
     <tr>
         <th class="fn-tac">{$rs->id}</th>
-        <td>{$rs.phone_id}</td>
+        <td><a href="{:url('system/admin.miniapp/authorizar',['keyword' => $rs.member.phone_id])}">{$rs.member.phone_id}</a></td>
+        <td class="fn-tac"><a href="{:url('system/admin.member/manage',['id' => $rs->id])}"  target="_blank"><img class="w60" src="{$rs.logo}" style="border-radius: 10px;"></a></td>
+        <td><a href="{:url('system/admin.member/manage',['id' => $rs->id])}"  target="_blank">{$rs.appname}</a></td>
+        <td>{$rs.service_id}</td>
         <td class="fn-tac">
-            {switch $rs.types}
+            {switch $rs.miniapp.types}
             {case mp}<svg class="icon" aria-hidden="true"><use xlink:href="#icon-gonggaoxinxi"></use></svg> 公众号{/case}
             {case program}<svg class="icon" aria-hidden="true"><use xlink:href="#icon-xiaochengxu"></use></svg> 小程序{/case}
             {case app}APP{/case}
@@ -68,9 +72,7 @@
             {default /}<span class="badge">应用异常</span>
             {/switch}  
         </td>
-        <td><a href="{:url('system/admin.member/manage',['id' => $rs->id])}"  target="_blank">{$rs.appname}</a></td>
-        <td>{$rs.service_id}</td>
-        <td class="fn-tac li">
+        <td class="fn-tac">
             <a class="isLock" url="{:url('system/admin.miniapp/islockAuthorizar',array('id'=>$rs.id))}" href="javascript:;" title="锁定/解锁">
             {if $rs.is_lock}
                 <span class="badge bg-red">锁定</span>
@@ -80,8 +82,7 @@
             </a>
         </td>
         <td>{$rs.create_time|date='Y-m-d H:i'}</td>
-        <td class="button-group">
-            <a class="button button-green" href="{:url('system/admin.member/manage',['id' => $rs->id])}"  target="_blank"><i class="iconfont icon-text_icon"></i>管理</a>
+        <td class="fn-tac">
             <a class="button" href="{:url('system/admin.miniapp/editAuthorizar',['id'=>$rs->id])}"><i class="iconfont icon-edit"></i>设置</a>
         </td> 
     </tr>

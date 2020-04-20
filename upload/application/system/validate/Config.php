@@ -85,14 +85,13 @@ class Config extends Validate{
     ];
 
     protected $scene = [
-        'web'           => ['name', 'title', 'url', 'logo', 'keywords', 'description', 'icp', 'contacts', 'address'],
-        'wepay'         => ['app_id', 'mch_id', 'key', 'cert_path', 'key_path'], //微信支付
-        'wechatopen'    => ['app_id', 'secret', 'token', 'aes_key'],      //微信开放平台
-        'alisms'        => ['aes_key', 'secret', 'sign_name', 'tpl_id', 'price'],  //阿里云短信
-        'aliapi'        => ['appcode', 'price'], //阿里云市场
-        'wechatcloud'   => ['app_id', 'secret_id', 'secret_key', 'encry_key', 'token'], //腾讯云市场
-        'cloud'         => ['miniapp_id', 'product_id'], //腾讯云市场项目关联
-        'wechataccount' => ['app_id', 'secret', 'token', 'aes_key'],   //腾讯云市场项目关联
-        'wechatregminiapp'  => ['price'], //小程序申请价格配置
+        'web'              => ['name', 'title', 'url', 'logo', 'keywords', 'description', 'icp', 'contacts', 'address'],
+        'wepay'            => ['app_id', 'mch_id', 'key', 'cert_path', 'key_path'], //微信支付
+        'wechatopen'       => ['app_id', 'secret', 'token', 'aes_key'],      //微信开放平台
+        'alisms'           => ['aes_key', 'secret', 'sign_name', 'tpl_id', 'price'],  //阿里云短信
+        'aliapi'           => ['appcode', 'price'], //阿里云市场
+        'wechatcloud'      => ['app_id', 'secret_id', 'secret_key', 'encry_key', 'token'], //腾讯云市场
+        'cloud'            => ['miniapp_id', 'product_id'], //腾讯云市场项目关联
+        'wechataccount'    => ['app_id', 'secret', 'token', 'aes_key'],   //腾讯云市场项目关联
     ];
 }

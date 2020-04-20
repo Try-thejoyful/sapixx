@@ -7,7 +7,7 @@
  */
 namespace app\system\controller\api\v1;
 use app\system\controller\api\Base;
-use app\common\model\UserBank;
+use app\common\model\SystemUserBank;
 
 class Bank extends Base{
 
@@ -31,7 +31,7 @@ class Bank extends Base{
                 'bankid_confirm'    => $this->request->param('bankid_confirm/s'),
                 'safepassword'      => $this->request->param('safepassword/s'),
             ];
-            $validate = $this->validate($data, 'Bank.bind');
+            $validate = $this->validate($data, 'UserBank.bind');
             if (true !== $validate) {
                 return json(['code'=>403,'msg'=>$validate]);
             }
@@ -40,7 +40,7 @@ class Bank extends Base{
                 return json(['code'=>403,'msg'=>'安全密码不正确']);
             }
             //更新银行信息
-            $rel = UserBank::editer($this->miniapp_id,$this->user->id,$data);
+            $rel = SystemUserBank::editer($this->miniapp_id,$this->user->id,$data);
             if($rel){
                 return json(['code'=>200,'msg'=>"成功绑定"]);
             }else{
@@ -57,7 +57,7 @@ class Bank extends Base{
             return json(['code'=>302,'msg'=>'请先设置您的安全密码','url'=>'/pages/user/safe']);
         }
         //更新银行信息
-        $rel = UserBank::field('name,idcard,bankname,bankid')->where(['member_miniapp_id'=>$this->miniapp_id,'user_id' => $this->user->id])->find();
+        $rel = SystemUserBank::field('name,idcard,bankname,bankid')->where(['member_miniapp_id'=>$this->miniapp_id,'user_id' => $this->user->id])->find();
         if($rel){
             $data['name']     = $rel['name'];
             $data['idcard']   = $rel['idcard'];

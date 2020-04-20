@@ -9,16 +9,16 @@ namespace app\system\controller\event;
 use think\Controller;
 use think\Request;
 use think\helper\Time;
-use app\common\model\ConfigApis;
-use app\common\model\ConfigWeb;
-use app\common\model\Member;
-use app\common\model\MemberMiniapp;
-use app\common\model\MemberMiniappOrder;
-use app\common\model\Miniapp;
-use app\common\model\MemberCloud;
-use app\common\model\MemberMiniappCloud;
-use app\system\model\MemberBankBill;
-use app\system\model\MemberCloudProduct;
+use app\common\model\SystemApis;
+use app\common\model\SystemWeb;
+use app\common\model\SystemMember;
+use app\common\model\SystemMemberMiniapp;
+use app\common\model\SystemMemberMiniappOrder;
+use app\common\model\SystemMiniapp;
+use app\common\model\SystemMemberCloud;
+use app\common\model\SystemMemberMiniappCloud;
+use app\common\model\SystemMemberBankBill;
+use app\common\model\SystemMemberCloudProduct;
 
 class TencentMarket extends Controller{
 
@@ -29,7 +29,7 @@ class TencentMarket extends Controller{
                 if(!$param['signature'] || !$param['timestamp'] || !$param['eventId']){
                     return 'param is miss';
                 }
-                $config = ConfigApis::config('wechatcloud');
+                $config = SystemApis::config('wechatcloud');
                 if(empty($config)){
                     return 'config is miss';
                 }
@@ -45,7 +45,7 @@ class TencentMarket extends Controller{
                 }
                 break;
             case 'createInstance': //购买应用
-                $memberCloudProduct = MemberCloudProduct::where(['product_id' => $param['productId']])->find();
+                $memberCloudProduct = SystemMemberCloudProduct::where(['product_id' => $param['productId']])->find();
                 if(empty($memberCloudProduct)){
                     return json(['success'=>"false"]);
                 }
@@ -56,7 +56,7 @@ class TencentMarket extends Controller{
                 $openId      = $param['openId'];
                 $productInfo = json_decode(htmlspecialchars_decode($param['productInfo']), true);
                 //创建云市场用户
-                $info = MemberCloud::where(['openId' => $openId])->find();
+                $info = SystemMemberCloud::where(['openId' => $openId])->find();
                 if(empty($info)){
                     $data['username']      = '腾讯云'.getcode(5);
                     $data['password']      = password_hash(md5($openId),PASSWORD_DEFAULT);
@@ -65,12 +65,12 @@ class TencentMarket extends Controller{
                     $data['update_time']   = time();
                     $data['create_time']   = time();
                     $data['login_ip']      = request()->ip();
-                    $last_id =  Member::insertGetId($data);
-                    MemberCloud::create(['member_id'=>$last_id,'openId' => $openId,'create_time'=> time()]);
+                    $last_id =  SystemMember::insertGetId($data);
+                    SystemMemberCloud::create(['member_id'=>$last_id,'openId' => $openId,'create_time'=> time()]);
                 }else{
                     $last_id = $info->member_id;
                 }
-                $miniapp  = Miniapp::where(['id' => $miniapp_id,'is_lock' => 0])->field('id,sell_price,template_id,title')->find();
+                $miniapp  = SystemMiniapp::where(['id' => $miniapp_id,'is_lock' => 0])->field('id,sell_price,template_id,title')->find();
                 if(empty($miniapp)){
                     return 'product is miss';
                 }
@@ -84,20 +84,20 @@ class TencentMarket extends Controller{
                 }else{
                     $order['end_time'] = self::formatDate($productInfo['timeUnit'],$productInfo['timeSpan']); //正式版
                 }
-                $member_order_id   = MemberMiniappOrder::insertGetId($order);
-                $member_miniapp_id = MemberMiniapp::insertGetId([
+                $member_order_id   = SystemMemberMiniappOrder::insertGetId($order);
+                $member_miniapp_id = SystemMemberMiniapp::insertGetId([
                     'miniapp_order_id' => $member_order_id,
                     'member_id'        => $last_id,
                     'miniapp_id'       => $miniapp_id,
                     'appname'          => $miniapp->title,
                     'create_time'      => time()
                 ]);
-                MemberMiniapp::where(['id' => $member_miniapp_id])->update(['service_id' => uuid(3,true,$member_miniapp_id)]); //更新服务ID
+                SystemMemberMiniapp::where(['id' => $member_miniapp_id])->update(['service_id' => uuid(3,true,$member_miniapp_id)]); //更新服务ID
                 self::createBill($last_id,$miniapp);
                 //同时我们需要向腾讯云返回一个免登后台地址，在这里我选用signid作为免登的token
                 $signid = create_code(time()); 
                 //创建云产品
-                MemberMiniappCloud::create([
+                SystemMemberMiniappCloud::create([
                     'member_id'         => $last_id,
                     'signId'            => $signid,
                     'orderId'           => $orderId,
@@ -111,11 +111,11 @@ class TencentMarket extends Controller{
                     'member_miniapp_id' => $member_miniapp_id
                 ]);
                 //这里构造个腾讯云接口规定的返回参数，返回
-                $configWeb = ConfigWeb::config();
+                $SystemWeb = SystemWeb::config();
                 $post_data = [
                     'signId'=> $signid,//返回给腾讯云实例标识，之后的接口腾讯云会带着这个参数
                     'appInfo'=>[
-                        'website'=> $configWeb->url, //网站地址
+                        'website'=> $SystemWeb->url, //网站地址
                         'authUrl'=> url('system/passport.login/cloud',['token' => $signid],'html',true) //后台免登地址
                     ],
                 ];
@@ -124,10 +124,10 @@ class TencentMarket extends Controller{
             case 'renewInstance': //实例续费通知接口
                 $signid = $param['signId'];
                 $instanceExpireTime = $param['instanceExpireTime'];//这个参数是datetime格式的实例到期日期，我们通过此参数修改数据库内的商家到期时间
-                $userCloud = MemberMiniappCloud::where(['signId' => $signid])->find();
+                $userCloud = SystemMemberMiniappCloud::where(['signId' => $signid])->find();
                 if($userCloud){
-                    MemberMiniappOrder::where(['id' => $userCloud->member_order_id])->update(['end_time' => strtotime($instanceExpireTime)]);
-                    self::createBill($userCloud->member_id,Miniapp::where(['id' => $userCloud->productId])->find());
+                    SystemMemberMiniappOrder::where(['id' => $userCloud->member_order_id])->update(['end_time' => strtotime($instanceExpireTime)]);
+                    self::createBill($userCloud->member_id,SystemMiniapp::where(['id' => $userCloud->productId])->find());
                     return json(['success'=>"true"]);
                 }else{
                     return json(['success'=>"false"]);
@@ -136,11 +136,11 @@ class TencentMarket extends Controller{
             case 'modifyInstance':  //实例配置变更通知接口 这个接口是在商家试用转正式版支付完成时调用的
                 $signid = $param['signId'];
                 $instanceExpireTime = $param['instanceExpireTime'];
-                $userCloud = MemberMiniappCloud::where(['signId' => $signid])->find();
+                $userCloud = SystemMemberMiniappCloud::where(['signId' => $signid])->find();
                 if($userCloud){
-                    MemberMiniappOrder::where(['id' => $userCloud->member_order_id])->update(['end_time' => strtotime($instanceExpireTime)]);
+                    SystemMemberMiniappOrder::where(['id' => $userCloud->member_order_id])->update(['end_time' => strtotime($instanceExpireTime)]);
                     //创建帐单
-                    self::createBill($userCloud->member_id,Miniapp::where(['id' => $userCloud->productId])->find());
+                    self::createBill($userCloud->member_id,SystemMiniapp::where(['id' => $userCloud->productId])->find());
                     return json(['success'=>"true"]);
                 }else{
                     return json(['success'=>"false"]);
@@ -154,9 +154,9 @@ class TencentMarket extends Controller{
                 break;
             case 'destroyInstance':  //实例销毁通知接口
                 $signid = $param['signId'];
-                $userCloud = MemberMiniappCloud::where(['signId' => $signid])->find();
+                $userCloud = SystemMemberMiniappCloud::where(['signId' => $signid])->find();
                 if($userCloud){
-                    MemberMiniapp::where(['id' => $userCloud->member_miniapp_id])->update(['is_lock' => 1]);
+                    SystemMemberMiniapp::where(['id' => $userCloud->member_miniapp_id])->update(['is_lock' => 1]);
                     return json(['success'=>"true"]);
                 }else{
                     return json(['success'=>"false"]);
@@ -226,6 +226,6 @@ class TencentMarket extends Controller{
             'message'     => '通过云市场购买应用程序' . $miniapp->title,
             'update_time' => time(),
         ];
-        MemberBankBill::create($billData);
+        SystemMemberBankBill::create($billData);
     }
 }

@@ -25,8 +25,35 @@
             <span class="gray">仅支持微信小程序端</span>
         </td>
     </tr>    
-    <tr><th>广告标题:</th><td><input class="input w500" datatype="*" type="text" name="title" value="" /></td></tr>
-    <tr><th>广告地址(url):</th><td><input class="input w500" datatype="*" ignore="ignore" type="text" name="link" value="" /></td></tr>
+    <tr><th>广告标题:</th><td><input class="input" datatype="*" type="text" name="title" value="" /></td></tr>
+    <tr><th>广告地址(url):</th><td class="input-group">
+        <select id="miniapp_apge" class="select">
+        <option value="">小程序路径</option>
+        <optgroup label="首页[switchTab]">
+            <option value="/pages/index/index">应用首页</option>
+            <option value="/pages/market/index">抢购首页</option>
+            <option value="/pages/shop/cart">购物车</option>
+            <option value="/pages/user/index">我的首页</option>
+        </optgroup>
+        <optgroup label="好店模块">
+            <option value="/pages/shop/cate">商品分类</option>
+            <option value="/pages/shop/list?id=栏目ID">栏目商品</option>
+            <option value="/pages/shop/item?id=商品ID">普通商品页</option>
+            <option value="/pages/shop/top">推荐商品</option>
+            <option value="/pages/shop/search">商品搜索</option>
+        </optgroup>
+        <optgroup label="活动模块">
+            <option value="/pages/market/item?id=活动ID">抢购商品</option>
+        </optgroup>
+        <optgroup label="其它模块">
+            <option value="/pages/order/index">我的订单</option>
+            <option value="/pages/money/index">我的钱包</option>
+            <option value="/pages/store/index">管理小店</option>
+            <option value="/pages/user/vip">会员开通</option>
+            <option value="/pages/user/qrcode">扫码邀请</option>
+        </optgroup>
+        <input class="input w380" datatype="*" ignore="ignore" type="text" name="link" value="" />
+    </td></tr>
     <tr class="imgs"><th><input type="button" value="选择广告图" class="button button-blank select_img" /></th><td class="review"></td></tr>
     <tr>
         <th></th>
@@ -42,6 +69,9 @@
 Do('base','layer','form', function () {
     $('#form').isForm();
     $(".select_img").click(function(){openwin('{:url("system/passport.common/upload")}')}); 
+    $("#miniapp_apge").change(function(){
+        $("input[name='link']").val($(this).val());
+    }); 
 })
 //添加图片
 function setImg(show_src){

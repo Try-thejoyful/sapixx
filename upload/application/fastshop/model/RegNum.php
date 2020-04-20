@@ -7,7 +7,7 @@
  */
 namespace app\fastshop\model;
 use think\Model;
-use app\common\model\UserLevel;
+use app\common\model\SystemUserLevel;
 
 class RegNum extends Model{
     
@@ -17,15 +17,15 @@ class RegNum extends Model{
 
     //用户
     public function user(){
-        return $this->hasOne('app\common\model\User','id','uid');
+        return $this->hasOne('app\common\model\SystemUser','id','uid');
     } 
 
     /**
      * 统计人数
      */
     public static function countMum(int $appid,int $uid){
-        $people_num = UserLevel::where(['parent_id' => $uid,'level' => 1])->count();
-        $allnum     = UserLevel::where(['parent_id' => $uid])->count();
+        $people_num = SystemUserLevel::where(['parent_id' => $uid,'level' => 1])->count();
+        $allnum     = SystemUserLevel::where(['parent_id' => $uid])->count();
         $info = self::where(['uid' => $uid])->find();
         if(empty($info)){
             $data['member_miniapp_id'] = $appid;

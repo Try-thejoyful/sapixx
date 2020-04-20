@@ -11,7 +11,13 @@
 {layout name="admin:layout" /}
 <form id="form" action="{:url('system/admin.setting/wechatAccount')}">
 <table class="formtable">
-    <tr><th class="w150">服务器地址(URL):</th><td>{:url('system/event.wechatAccount/index',['appid' => $info.app_id?$info.app_id:'$APPID$'],true,true)}<br /> </td></tr>
+    <tr><th class="w150">服务器地址(URL):</th><td>{:url('system/event.wechatAccount/index',['appid' => $info.app_id?$info.app_id:'$APPID$'],true,true)}</td></tr>
+    <tr><th class="w150">开启扫码:</th>
+        <td>
+            <label>关闭</label> <input class="radio" type="radio" name="qrcode_login"" value="0" {$info.qrcode_login?'':'checked'}/> 
+            <label>开启</label><input class="radio" type="radio" name="qrcode_login" value="1"  {$info.qrcode_login?'checked':''}/>
+        </td>
+    </tr>
     <tr><th>AppID(公众号):</th><td><input class="input w160" datatype="*" type="text" name="app_id" value="{$info.app_id?$info.app_id:''}" /> <span class="gray pl5">把服务器地址(URL)中$APPID$替换为你的AppID</span></td></tr>
     <tr><th>AppSecret(公众号):</th><td class="input-group"><input id="mp_secret" class="input w400" datatype="*" type="text" name="secret" value="{$info.secret?$info.secret:''}" /><button type="button" class="mp_create button ">随机生成</button> </td></tr>
     <tr><th>Token(公众号):</th>

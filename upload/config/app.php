@@ -99,14 +99,11 @@ return [
     'request_cache'          => false,
     // 请求缓存有效期
     'request_cache_expire'   => null,
-
     // 默认跳转页面对应的模板文件
-    'dispatch_success_tmpl'  => Env::get('app_path') . 'common/view/tpl/dispatch_jump.tpl',
-    'dispatch_error_tmpl'    => Env::get('app_path') . 'common/view/tpl/dispatch_jump.tpl',
-
+    'dispatch_success_tmpl'  => Env::get('app_path') . 'system/view/error/dispatch_jump.tpl',
+    'dispatch_error_tmpl'    => Env::get('app_path') . 'system/view/error/dispatch_jump.tpl',
     // 异常页面的模板文件
-    'exception_tmpl'         => Env::get('app_path') . 'common/view/tpl/exception.tpl',
-
+    'exception_tmpl'         => Env::get('app_path') . 'system/view/error/exception.tpl',
     // 错误显示信息,非调试模式有效
     'error_message'          => '页面错误！请稍后再试～',
     // 显示错误信息

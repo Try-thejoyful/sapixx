@@ -8,10 +8,10 @@
 namespace app\system\controller\passport;
 use app\common\facade\Alisms;
 use app\common\event\Passport;
-use app\common\model\ConfigApis;
-use app\common\model\Member;
-use app\common\model\MemberMiniapp;
-use app\common\model\MemberCloud;
+use app\common\model\SystemApis;
+use app\common\model\SystemMember;
+use app\common\model\SystemMemberMiniapp;
+use app\common\model\SystemMemberCloud;
 use Yurun\Util\HttpRequest;
 
 class Login extends Common{
@@ -31,7 +31,7 @@ class Login extends Common{
             if(true !== $validate){
                 return json(['code'=>0,'message'=>$validate]);
             }
-            $result  = Member::login($data);
+            $result  = SystemMember::login($data);
             if($result){
                 Passport::clearMiniapp();
                 Passport::setlogout();
@@ -43,7 +43,7 @@ class Login extends Common{
                 }else{
                     $condition['member_id'] = $result->id;
                 }
-                $miniapp = MemberMiniapp::where($condition)->order('id desc')->find();
+                $miniapp = SystemMemberMiniapp::where($condition)->order('id desc')->find();
                 if(!empty($miniapp)){
                     $param = [
                         'member_id'         => $result->parent_id,
@@ -58,7 +58,8 @@ class Login extends Common{
                 return json(['code'=>0,'message'=>'密码错误或账户已被锁定']);
             }
         }else{
-            $view['wechataccount'] =  empty(ConfigApis::Config('wechataccount')) ? 0 : 1;
+            $wechataccount = SystemApis::Config('wechataccount');
+            $view['wechataccount'] =  empty($wechataccount) || $wechataccount['qrcode_login'] == 0 ? 0 : 1;
             return view('passport/login/index')->assign($view);
         }
     }
@@ -71,7 +72,7 @@ class Login extends Common{
     public function cloud(){
         $code      = $this->request->param('code');
         $signature = $this->request->param('signature');
-        $config    = ConfigApis::config('wechatcloud');
+        $config    = SystemApis::config('wechatcloud');
         if(empty($config) || empty($this->web)){
             return $this->error('腾讯云授权配置错误,请联系客服.');
         }
@@ -106,9 +107,9 @@ class Login extends Common{
         Passport::clearMiniapp();
         Passport::setlogout();
         $userinfo  = [];
-        $userCloud = MemberCloud::where(['openId' => $json->data->userOpenId])->find();
+        $userCloud = SystemMemberCloud::where(['openId' => $json->data->userOpenId])->find();
         if(!empty($userCloud)){
-            $userinfo  = Member::where(['id' => $userCloud->member_id])->find();
+            $userinfo  = SystemMember::where(['id' => $userCloud->member_id])->find();
         }
         if(empty($userCloud) && empty($userinfo)){
             $data['username']    = '腾讯云'.getcode(5);
@@ -117,14 +118,14 @@ class Login extends Common{
             $data['login_ip']    = request()->ip();
             $data['update_time'] = time();
             $data['create_time'] = time();
-            $userinfo =  Member::create($data);
+            $userinfo =  SystemMember::create($data);
             if($userinfo){
-                MemberCloud::create(['member_id'=>$userinfo->id,'openId'=>$json->data->userOpenId,'unionId'=>$json->data->userUnionId,'create_time'=> time()]);
+                SystemMemberCloud::create(['member_id'=>$userinfo->id,'openId'=>$json->data->userOpenId,'unionId'=>$json->data->userUnionId,'create_time'=> time()]);
             }
         }else{
             $condition['is_lock'] = 0;
             $condition['member_id'] = $userinfo->id;
-            $miniapp = MemberMiniapp::where($condition)->order('id desc')->find();
+            $miniapp = SystemMemberMiniapp::where($condition)->order('id desc')->find();
             if(!empty($miniapp)){
                 $param = [
                     'member_id'         => $userinfo->parent_id,
@@ -154,9 +155,9 @@ class Login extends Common{
             if(true !== $validate){
                 return json(['code'=>0,'message'=>$validate]);
             }
-            $result  = Member::reg($data);
+            $result  = SystemMember::reg($data);
             if($result['code'] == 200){
-                $userinfo = Member::where(['id' => $result['data']['id']])->find();
+                $userinfo = SystemMember::where(['id' => $result['data']['id']])->find();
                 Passport::clearMiniapp();
                 Passport::setlogout();
                 Passport::setLogin($userinfo);
@@ -185,14 +186,11 @@ class Login extends Common{
                 return json(['code'=>0,'message'=>$validate]);
             }
             //判断验证码
-            $sms['phone_id'] = $data['phone_id'];
-            $sms['sms_code'] = $data['sms_code'];
-            $is_sms = widget('common/alisms/isSms',$sms);
-            if(!$is_sms){
+            if(!Alisms::isSms($data['phone_id'],$data['sms_code'])){
                 return json(['code'=>0,'message'=>"验证码错误"]);
             }
             //验证码通过
-            $result  = Member::getPasspord($data);
+            $result  = SystemMember::getPasspord($data);
             if($result){
                 Passport::clearMiniapp();
                 Passport::setlogout();
@@ -222,11 +220,11 @@ class Login extends Common{
             $data = [
                 'phone_id'  => $this->request->param('phone/s')
             ];
-            $validate = $this->validate($data,'AliSms.getsms');
+            $validate = $this->validate($data,'Sms.getsms');
             if(true !== $validate){
                 return json(['code'=>0,'message'=>$validate]);
             }
-            $user  = Member::where(['phone_id' => $data['phone_id']])->find();
+            $user  = SystemMember::where(['phone_id' => $data['phone_id']])->find();
             if(isset($user)) {
                 return json(['code'=>0,'message' => "手机已被注册"]);
             }
@@ -245,7 +243,7 @@ class Login extends Common{
             $data = [
                 'phone_id' => $this->request->param('phone/s')
             ];
-            $validate = $this->validate($data,'AliSms.getsms');
+            $validate = $this->validate($data,'Sms.getsms');
             if(true !== $validate){
                 return json(['code'=>0,'message'=>$validate]);
             }
@@ -256,7 +254,7 @@ class Login extends Common{
                     return json(['code'=>0,'message'=>"请确认手机号输入正确"]);
                 }
             }
-            $user  = Member::where(['phone_id' => $data['phone_id']])->find();
+            $user  = SystemMember::where(['phone_id' => $data['phone_id']])->find();
             if(empty($user)) {
                 return json(['code'=>0,'message'=>"用户不存在"]);
             }

@@ -7,7 +7,7 @@
  */
 namespace app\popupshop\controller;
 use app\common\controller\Manage;
-use app\common\model\Member;
+use app\common\model\SystemMember;
 use app\fastshop\model\Auth as AppAuth;
 use think\facade\Request;
 
@@ -28,7 +28,7 @@ class Auth extends Manage
      * 员工管理
      */
     public function index(){
-        $view['list'] = Member::where(['bind_member_miniapp_id' => $this->member_miniapp_id,'parent_id' => $this->user->id])->order('id desc')->paginate(20);
+        $view['list'] = SystemMember::where(['bind_member_miniapp_id' => $this->member_miniapp_id,'parent_id' => $this->user->id])->order('id desc')->paginate(20);
         return view()->assign($view);
     }
 

@@ -6,8 +6,8 @@
  * 帐号管理
  */
 namespace app\system\controller\passport;
-use app\common\model\Member as AppMember;
-use app\system\model\MemberBank;
+use app\common\model\SystemMember;
+use app\common\model\SystemMemberBank;
 use app\common\facade\Alisms;
 
 class Member extends Common{
@@ -28,7 +28,7 @@ class Member extends Common{
      * 我的帐号信息
      */
     public function index(){
-        $bank = MemberBank::where(['member_id' => $this->user->id])->find();
+        $bank = SystemMemberBank::where(['member_id' => $this->user->id])->find();
         if(empty($bank)){
             $bank['money']      = money(0);
             $bank['lack_money'] = money(0);
@@ -50,25 +50,22 @@ class Member extends Common{
             ];
             $validate = $this->validate($data,'Member.updatephone');
             if(true !== $validate){
-                return json(['code'=>0,'msg'=>$validate]);
+                return enjson(0,$validate);
             }
             //判断验证码
-            $sms['phone_id'] = $data['phone_id'];
-            $sms['sms_code'] = $data['sms_code'];
-            $is_sms = widget('common/alisms/isSms',$sms);
-            if(!$is_sms){
-                return json(['code'=>0,'msg'=>"验证码错误"]);
+            if(!Alisms::isSms($data['phone_id'],$data['sms_code'])){
+                return enjson(0,'验证码错误');
             }
             //验证安全密码
             if(!password_verify(md5($data['login_password']),$this->user->safe_password)) {
-                return json(['code'=>0,'msg'=>"安全密码错误"]);
+                return enjson(0,'安全密码错误');
             }
             //验证码通过
-            $result = AppMember::editPhone($data);
+            $result = SystemMember::editPhone($data);
             if($result){
-                return json(['code'=>200,'msg'=>'修改成功','url' => url('system/passport.member/index')]);
+                return enjson(200,'修改成功',['url' => url('system/passport.member/index')]);
             }else{
-                return json(['code'=>0,'msg'=>'修改失败']);
+                return enjson(0,'修改失败');
             } 
         }else{
             return view();
@@ -98,7 +95,7 @@ class Member extends Common{
                 return enjson(0,'安全密码错误');
             }
             //验证码通过
-            $result = AppMember::updateSafePasspord($this->user->id,$data['safepassword']);
+            $result = SystemMember::updateSafePasspord($this->user->id,$data['safepassword']);
             if($result){
                 return json(200,'修改成功',['url' => url('system/passport.member/index')]);
             }else{
@@ -113,7 +110,7 @@ class Member extends Common{
      * 员工管理
      */
     public function staff(){
-        $view['list'] = AppMember::where(['parent_id' => $this->user->id])->order('id desc')->paginate(20);
+        $view['list'] = SystemMember::where(['parent_id' => $this->user->id])->order('id desc')->paginate(20);
         return view()->assign($view);
     }
 
@@ -134,11 +131,11 @@ class Member extends Common{
                 return json(['code'=>0,'msg'=>$validate]);
             }
             //判断手机号是否重复
-            $info = AppMember::where(['phone_id' => $data['phone_id']])->find();
+            $info = SystemMember::where(['phone_id' => $data['phone_id']])->find();
             if(!empty($info)){
                 return json(['code'=>0,'msg'=>'手机账号已存在']);
             }
-            $result = AppMember::bindEdit($data);
+            $result = SystemMember::bindEdit($data);
             if($result){
                 return json(['code'=>200,'msg'=>'修改成功','url' => url('passport.member/staff')]);
             }else{
@@ -167,11 +164,11 @@ class Member extends Common{
                 return json(['code'=>0,'msg'=>$validate]);
             }
             //判断手机号是否重复
-            $info = AppMember::where(['phone_id' => $data['phone_id']])->where('id','<>',$data['id'])->find();
+            $info = SystemMember::where(['phone_id' => $data['phone_id']])->where('id','<>',$data['id'])->find();
             if(!empty($info)){
                 return json(['code'=>0,'msg'=>'手机账号已存在']);
             }
-            $result = AppMember::bindEdit($data);
+            $result = SystemMember::bindEdit($data);
             if($result){
                 return json(['code'=>200,'msg'=>'修改成功','url' => url('passport.member/staff')]);
             }else{
@@ -179,7 +176,7 @@ class Member extends Common{
             } 
         }else{
             $id   = $this->request->param('id/d');
-            $info = AppMember::where(['parent_id' => $this->user->id,'id' => $id])->find();
+            $info = SystemMember::where(['parent_id' => $this->user->id,'id' => $id])->find();
             if(!$info){
                 return $this->error("404 NOT FOUND");
             }
@@ -195,9 +192,9 @@ class Member extends Common{
         $userid = $this->request->param('id/d');
         $value  = $this->request->param('param/s');
         if($userid){
-            $result = AppMember::where('id','<>',$userid)->where(['phone_id' => $value])->find();
+            $result = SystemMember::where('id','<>',$userid)->where(['phone_id' => $value])->find();
         }else{
-            $result = AppMember::where(['phone_id' => $value])->find();
+            $result = SystemMember::where(['phone_id' => $value])->find();
         }
         if($result){
             return json(['status'=>'n','info'=>'手机号已存在']);
@@ -211,7 +208,7 @@ class Member extends Common{
      * @param integer $id 用户ID
      */
     public function staffLock(int $id){
-        $result = AppMember::lock($id);
+        $result = SystemMember::lock($id);
         if(!$result){
             return json(['code'=>0,'message'=>'操作失败']);
         }else{
@@ -226,7 +223,7 @@ class Member extends Common{
      */
     public function staffDelete(){
         $id      = $this->request->param('id/d');
-        $result  = AppMember::where(['parent_id' => $this->user->id,'id' => $id])->delete();
+        $result  = SystemMember::where(['parent_id' => $this->user->id,'id' => $id])->delete();
         if(!$result){
             return json(['code' => 0,'msg'=>'操作失败']);
         }else{
@@ -242,7 +239,7 @@ class Member extends Common{
             $data = [
                 'phone_id' => $this->request->param('phone/s')
             ];
-            $validate = $this->validate($data,'AliSms.getsms');
+            $validate = $this->validate($data,'Sms.getsms');
             if(true !== $validate){
                 return json(['code'=>0,'message'=>$validate]);
             }
@@ -250,7 +247,7 @@ class Member extends Common{
             if($data['phone_id'] != $this->user->phone_id){
                 return json(['code'=>0,'message'=>"请输入正确的手机号"]);
             }
-            $user  = AppMember::where(['phone_id' => $this->user->phone_id])->find();
+            $user  = SystemMember::where(['phone_id' => $this->user->phone_id])->find();
             if(empty($user)) {
                 return json(['code'=>0,'message'=>"用户不存在"]);
             }

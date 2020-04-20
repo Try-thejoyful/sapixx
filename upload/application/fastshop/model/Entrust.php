@@ -50,7 +50,7 @@ class Entrust extends Model{
                 break;
         }
         return self::view('fastshop_entrust_list','id,item_id,entrust_price,rebate,is_rebate,user_id,create_time,is_under,update_time')
-        ->view('user','nickname,face','fastshop_entrust_list.user_id = user.id','left')
+        ->view('system_user','nickname,face','fastshop_entrust_list.user_id = system_user.id','left')
         ->view('fastshop_item','img,name','fastshop_entrust_list.item_id = fastshop_item.id')->where($condition)->order('fastshop_entrust_list.id desc')
         ->paginate(10,false,['query' =>['types' => $types,'keyword' => $keyword]]);
     }

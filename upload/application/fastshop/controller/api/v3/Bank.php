@@ -15,8 +15,8 @@ use app\fastshop\model\Vip;
 use app\fastshop\model\Bank as BankModel;
 use app\fastshop\model\Config;
 use app\common\facade\WechatPay;
-use app\common\model\MemberPayment;
-use app\system\model\MemberBank;
+use app\common\model\SystemMemberPayment;
+use app\common\model\SystemMemberBank;
 use think\facade\Request;
 
 class Bank extends Base{
@@ -183,13 +183,13 @@ class Bank extends Base{
                 //判断云收银台
                 if($config->goodpay_tax > 0){
                     $goodpay_tax = $param['money']*$config->goodpay_tax/100;
-                    $bank_rel = MemberBank::moneyJudge($this->miniapp->member_id,$goodpay_tax);
+                    $bank_rel = SystemMemberBank::moneyJudge($this->miniapp->member_id,$goodpay_tax);
                     if($bank_rel){
                         return ['code'=>0,'message'=>'官方帐号余额不足,请联系管理员'];
                     }
                 }
                 //支付接口
-                $payment = MemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->miniapp_id])->find();
+                $payment = SystemMemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->miniapp_id])->find();
                 if(empty($payment)){
                     return enjson(403,'未开通微信支付功能');
                 }
@@ -252,7 +252,7 @@ class Bank extends Base{
                 return json(['code'=>403,'msg'=>'安全密码不正确']);
             }
             //查找接收方用户存在不存在
-            $info = model('User')->where(['member_miniapp_id' => $this->miniapp_id,'phone_uid'=>$param['phone_id']])->field('id')->find();
+            $info = model('SystemUser')->where(['member_miniapp_id' => $this->miniapp_id,'phone_uid'=>$param['phone_id']])->field('id')->find();
             if($info->isEmpty()){
                 return json(['code'=>403,'msg'=>"未找到好友账户"]);
             }
@@ -369,12 +369,12 @@ class Bank extends Base{
             //判断云收银台
             if($config->goodpay_tax > 0){
                 $goodpay_tax = $config->regvip_price*$config->goodpay_tax/100;
-                $bank_rel = MemberBank::moneyJudge($this->miniapp->member_id,$goodpay_tax);
+                $bank_rel = SystemMemberBank::moneyJudge($this->miniapp->member_id,$goodpay_tax);
                 if($bank_rel){
                     return ['code'=>0,'message'=>'官方帐号余额不足,请联系管理员'];
                 }
             }
-            $payment = MemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->miniapp_id])->find();
+            $payment = SystemMemberPayment::where(['apiname'=>'wepay','member_miniapp_id'=>$this->miniapp_id])->find();
             if(empty($payment)){
                 return enjson(403,'未开通微信支付功能');
             }

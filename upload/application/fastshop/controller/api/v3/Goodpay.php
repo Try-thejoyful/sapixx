@@ -6,13 +6,13 @@
  * 商城小程序支付回调
  */
 namespace app\fastshop\controller\api\v3;
-use app\common\model\MemberPayment;
 use app\fastshop\controller\api\Base;
 use app\fastshop\model\Shopping;
 use app\fastshop\model\Vip;
 use app\fastshop\model\Config;
-use app\system\model\MemberBankBill;
-use app\system\model\MemberBank;
+use app\common\model\SystemMemberPayment;
+use app\common\model\SystemMemberBankBill;
+use app\common\model\SystemMemberBank;
 use sign\Sign;
 use filter\Filter;
 
@@ -36,7 +36,7 @@ class Goodpay extends Base{
                 exit('FAIL');
             }
             //支付接口
-            $payment = MemberPayment::config($this->miniapp_id,'wepay');
+            $payment = SystemMemberPayment::config($this->miniapp_id,'wepay');
             if(empty($payment)){
                 exit('FAIL');
             }
@@ -59,8 +59,8 @@ class Goodpay extends Base{
             $this->config = Config::where(['member_miniapp_id' => $this->miniapp_id])->find();
             if($this->config->is_pay_types == 1 && $this->config->goodpay_tax > 0){
                 $goodpay_tax = $this->param['cash_fee']/100*$this->config->goodpay_tax/100;
-                MemberBankBill::create(['state' => 1,'money' => $goodpay_tax,'member_id' => $this->miniapp->member_id,'message'=> '云收银台','update_time' => strtotime($this->param['time_end'])]);
-                MemberBank::moneyUpdate($this->miniapp->member_id,-$goodpay_tax);
+                SystemMemberBankBill::create(['state' => 1,'money' => $goodpay_tax,'member_id' => $this->miniapp->member_id,'message'=> '云收银台','update_time' => strtotime($this->param['time_end'])]);
+                SystemMemberBank::moneyUpdate($this->miniapp->member_id,-$goodpay_tax);
             }
         }else{
             exit('FAIL');

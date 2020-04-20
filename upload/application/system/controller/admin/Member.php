@@ -6,12 +6,12 @@
  * 用户管理
  */
 namespace app\system\controller\admin;
-use app\common\model\Member as AppMember;
-use app\common\model\MemberMiniapp;
 use app\common\controller\Admin;
+use app\common\model\SystemMember;
+use app\common\model\SystemMemberMiniapp;
+use app\common\model\SystemMemberBank;
+use app\common\model\SystemMemberBankBill;
 use app\common\event\Passport;
-use app\system\model\MemberBank;
-use app\system\model\MemberBankBill;
 use think\facade\Request;
 
 class Member extends Admin{
@@ -32,10 +32,10 @@ class Member extends Admin{
             $condition['phone_id'] = $keyword;     
         }
         $view['keyword']     = $this->request->param('keyword');
-        $view['list']        = AppMember::where($condition)->order('id desc')->paginate(20,false,['query'=>['types'=>$types]]);
-        $view['money']       = MemberBank::sum('money');
-        $view['lack_money']  = MemberBank::sum('lack_money');
-        $view['consume']     = MemberBankBill::where(['state' => 1])->sum('money');
+        $view['list']        = SystemMember::where($condition)->order('id desc')->paginate(20,false,['query'=>['types'=>$types]]);
+        $view['money']       = SystemMemberBank::sum('money');
+        $view['lack_money']  = SystemMemberBank::sum('lack_money');
+        $view['consume']     = SystemMemberBankBill::where(['state' => 1])->sum('money');
         $view['types'] = $types;
         return view()->assign($view);   
     }
@@ -51,7 +51,7 @@ class Member extends Admin{
         }
         $view['keyword'] = $this->request->param('keyword');
         $view['input']   = $this->request->param('input');
-        $view['list']    = AppMember::where($condition)->order('id desc')->paginate(20);
+        $view['list']    = SystemMember::where($condition)->order('id desc')->paginate(20);
         return view()->assign($view);   
     }    
 
@@ -72,11 +72,11 @@ class Member extends Admin{
                 return json(['code'=>0,'msg'=>$validate]);
             }
             //判断手机号是否重复
-            $info = AppMember::where(['phone_id' => $data['phone_id']])->find();
+            $info = SystemMember::where(['phone_id' => $data['phone_id']])->find();
             if(!empty($info)){
                 return json(['code'=>0,'msg'=>'注册手机账号已存在']);
             }
-            $result  = AppMember::edit($data);
+            $result  = SystemMember::edit($data);
             if(!$result){
                 return json(['code'=>0,'msg'=>'操作失败']);
             }else{
@@ -106,7 +106,7 @@ class Member extends Admin{
             }
             $data['login_password'] = $data['edit_login_password'];
             $data['safe_password']  = $data['edit_safe_password'];
-            $result  = AppMember::edit($data);
+            $result  = SystemMember::edit($data);
             if(!$result){
                 return json(['code'=>0,'msg'=>'操作失败']);
             }else{
@@ -114,7 +114,7 @@ class Member extends Admin{
             }
         }else{
             $id   = $this->request->param('id/d');
-            $info = AppMember::where(['id'=>$id])->find();
+            $info = SystemMember::where(['id'=>$id])->find();
             if(!$info){
                 return $this->error("404 NOT FOUND");
             }
@@ -130,9 +130,9 @@ class Member extends Admin{
         $userid = $this->request->param('id/d');
         $value  = $this->request->param('param/s');
         if($userid){
-            $result = AppMember::where('id','<>',$userid)->where(['phone_id' => $value])->find();
+            $result = SystemMember::where('id','<>',$userid)->where(['phone_id' => $value])->find();
         }else{
-            $result = AppMember::where(['phone_id' => $value])->find();
+            $result = SystemMember::where(['phone_id' => $value])->find();
         }
         if($result){
             return json(['status'=>'n','info'=>'手机号已存在']);
@@ -146,7 +146,7 @@ class Member extends Admin{
      * @param integer $id 用户ID
      */
     public function islock(int $id){
-        $result = AppMember::lock($id);
+        $result = SystemMember::lock($id);
         if(!$result){
             return json(['code'=>0,'message'=>'操作失败']);
         }else{
@@ -173,7 +173,7 @@ class Member extends Admin{
         Passport::clearMiniapp();
         Passport::setlogout();
         if($id){
-            $rel = MemberMiniapp::where($condition)->find();
+            $rel = SystemMemberMiniapp::where($condition)->find();
             if(empty($rel)){
                 return $this->error("当前用户未开通任何应用");
             }
@@ -182,7 +182,7 @@ class Member extends Admin{
                 Passport::setMiniapp(['member_id' => $rel['member_id'],'miniapp_id' => $rel['miniapp_id'],'member_miniapp_id' => $rel['id']]);
             }
         }
-        $member = AppMember::where(['id' => $uid])->find();
+        $member = SystemMember::where(['id' => $uid])->find();
         if(empty($member) || $member['is_lock'] == 1){
             Passport::clearMiniapp();
             $this->error("帐号已被锁定,禁止管理");
@@ -197,9 +197,9 @@ class Member extends Admin{
      */
     public function bill(){
         $uid = Request::param('uid/d',0);
-        $view['bank'] = MemberBank::where(['member_id' =>$uid])->find();
-        $view['consume'] = MemberBankBill::where(['member_id' => $uid,'state' => 1])->sum('money');
-        $view['list'] = MemberBankBill::where(['member_id' => $uid])->order('update_time desc')->paginate(20,false,['query'=>['uid' => $uid]]);
+        $view['bank']    = SystemMemberBank::where(['member_id' =>$uid])->find();
+        $view['consume'] = SystemMemberBankBill::where(['member_id' => $uid,'state' => 1])->sum('money');
+        $view['list']    = SystemMemberBankBill::where(['member_id' => $uid])->order('update_time desc')->paginate(20,false,['query'=>['uid' => $uid]]);
         $view['pathMaps'] = [['name'=>'用户管理','url'=>'javascript:;'],['name'=>'财务管理','url'=>'javascript:;']];
         return view()->assign($view);
     }

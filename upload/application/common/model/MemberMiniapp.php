@@ -59,7 +59,7 @@ class MemberMiniapp extends Model{
         ->where($param)
         ->where(['miniapp.is_lock' => 0])
         ->order('id desc')
-        ->paginate(20,false,['query' => $pages]);
+        ->paginate(10,false,['query' => $pages]);
     } 
     
     /**

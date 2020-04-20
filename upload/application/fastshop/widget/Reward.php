@@ -54,7 +54,7 @@ class Reward{
      */
     public function level(int $miniapp_id,int $uid,$order,$config){
         $cash_fee = $order->real_amount;
-        $level = model('UserLevel')->where(['user_id' => $uid,'level'=>[1,2]])->select();
+        $level = model('SystemUserLevel')->where(['user_id' => $uid,'level'=>[1,2]])->select();
         $level1 = 0;
         $level2 = 0;
         foreach ($level as $value) {
@@ -117,7 +117,7 @@ class Reward{
         $money = numProgress($cash_fee,$config->reward_nth);
         $level = count($money);
         //查询曾经用户
-        $levelUser = model('UserLevel')->where(['user_id' => $uid])->where('level','<=',$level)->field('parent_id,level')->select()->toArray();
+        $levelUser = model('SystemUserLevel')->where(['user_id' => $uid])->where('level','<=',$level)->field('parent_id,level')->select()->toArray();
         if(!empty($levelUser)){
             $temp_key  = array_column($levelUser,'level');  //键值
             $levelUser = array_combine($temp_key,$levelUser) ;
@@ -185,7 +185,7 @@ class Reward{
             return;
         }
         //查询溯源用户
-        $level  = model('UserLevel')->children_user($uid);
+        $level  = model('SystemUserLevel')->children_user($uid);
         if(empty($level)){
             return;
         }
@@ -247,12 +247,12 @@ class Reward{
      */
     protected function selectMoney(int $uid,$rules){
         //统计推荐人数
-        $peple_num = model('UserLevel')->where(['parent_id' => $uid,'level'=>1])->count();
+        $peple_num = model('SystemUserLevel')->where(['parent_id' => $uid,'level'=>1])->count();
         if($peple_num <= 0){
             return ['num' => 0,'money' => 0,'ratio' => 0];
         }
         //查询伞下业绩
-        $uids = model('UserLevel')->where(['parent_id' => $uid])->column('user_id');
+        $uids = model('SystemUserLevel')->where(['parent_id' => $uid])->column('user_id');
         $uids[] = $uid;
         $account = BankAll::where(['uid' => $uids])->sum('account');
         $account = intval($account);

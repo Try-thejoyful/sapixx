@@ -18,7 +18,7 @@ class Agent extends Model{
      */
     public function lists($condition){
         return self::view('fastshop_agent','user_id,rebate,id as agent_id')
-        ->view('user','*','fastshop_agent.user_id = user.id')->order('fastshop_agent.id desc')
+        ->view('system_user','*','fastshop_agent.user_id = system_user.id')->order('fastshop_agent.id desc')
         ->where($condition)
         ->paginate(20);
     }
@@ -32,14 +32,14 @@ class Agent extends Model{
         if(!empty($user)){
             $user_id = array_column($user,'user_id');
         } 
-        return model('User')->where($condition)->whereNotIn('id',$user_id)->order('id desc')->paginate(10,false);
+        return model('SystemUser')->where($condition)->whereNotIn('id',$user_id)->order('id desc')->paginate(10,false);
     }
 
     /**
       * 读取代理用户ID(API使用)
      */
     public function agentUid(array $condition,$miniapp_id){
-        $level = model('UserLevel')->where($condition)->field('parent_id,level,user_id')->select()->toArray();
+        $level = model('SystemUserLevel')->where($condition)->field('parent_id,level,user_id')->select()->toArray();
         if(empty($level)){
             return;
         }

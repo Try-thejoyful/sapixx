@@ -61,8 +61,8 @@
 			"list": [
 				{
 					"id": 0,
-					"name": "pages/group/item",
-					"pathName": "pages/user/gift",
+					"name": "pages/shop/top",
+					"pathName": "pages/shop/top",
 					"query": "id=15",
 					"scene": null
 				}

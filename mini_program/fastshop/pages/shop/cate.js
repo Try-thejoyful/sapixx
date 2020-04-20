@@ -10,7 +10,6 @@ Page({
   },
   //载入
   onLoad: function () {
-    let that = this;
     this.selectNav();
   },
   onShow: function () {

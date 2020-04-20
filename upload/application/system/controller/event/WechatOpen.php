@@ -9,9 +9,9 @@ namespace app\system\controller\event;
 use think\Controller;
 use app\common\facade\WechatMp;
 use app\common\facade\WechatProgram;
-use app\common\model\MemberMiniapp;
-use app\common\model\MemberKeyword;
-use app\common\model\MemberMiniappToken;
+use app\common\model\SystemMemberMiniapp;
+use app\common\model\SystemMemberKeyword;
+use app\common\model\SystemMemberMiniappToken;
 use EasyWeChat\OpenPlatform\Server\Guard;
 use EasyWeChat\Kernel\Messages\Text;
 use EasyWeChat\Kernel\Messages\Image;
@@ -41,7 +41,7 @@ class WechatOpen extends Controller{
             }, Guard::EVENT_UPDATE_AUTHORIZED);
             //处理授权取消事件
             $server->push(function ($message) {
-                MemberMiniappToken::where(['authorizer_appid' => $message['AuthorizerAppid']])->delete();
+                SystemMemberMiniappToken::where(['authorizer_appid' => $message['AuthorizerAppid']])->delete();
                 Log::write($message,'EVENT_UNAUTHORIZED');
             }, Guard::EVENT_UNAUTHORIZED);
             $server->serve();
@@ -79,9 +79,9 @@ class WechatOpen extends Controller{
                     }
                 });
             } else {
-                $miniapp = MemberMiniapp::whereOr(['miniapp_appid' => $appid,'mp_appid' => $appid])->field('id,miniapp_appid,mp_appid')->find();
+                $miniapp = SystemMemberMiniapp::whereOr(['miniapp_appid' => $appid,'mp_appid' => $appid])->field('id,miniapp_appid,mp_appid')->find();
                 if(empty($miniapp)){
-                    return response("app not found");
+                    return response("fail");
                 }
                 $member_miniapp_id = $miniapp->id;
                 $is_miniapp = 0;
@@ -97,7 +97,7 @@ class WechatOpen extends Controller{
                     }else{
                         $keyword = $message['Content'];
                     }
-                    $rel = MemberKeyword::where(['member_miniapp_id' => $member_miniapp_id,'is_miniapp' => $is_miniapp,'keyword' => $keyword])->find();
+                    $rel = SystemMemberKeyword::where(['member_miniapp_id' => $member_miniapp_id,'is_miniapp' => $is_miniapp,'keyword' => $keyword])->find();
                     if(empty($rel)){
                         return;
                     }
@@ -130,7 +130,6 @@ class WechatOpen extends Controller{
                 });
             }
             $app->server->serve()->send();
-            return response("wechat event message");
         }catch (Exception $e) {
             $this->error($e->getMessage());
         }

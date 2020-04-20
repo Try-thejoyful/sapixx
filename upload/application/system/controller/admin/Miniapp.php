@@ -7,12 +7,13 @@
  */
 namespace app\system\controller\admin;
 use app\common\event\Admin;
-use app\common\model\Miniapp as AppMiniapp;
-use app\common\model\MemberMiniapp;
-use app\common\model\MemberMiniappOrder;
-use app\common\model\User;
-use app\system\model\MemberBank;
-use app\system\model\MemberBankBill;
+use app\common\model\SystemMember;
+use app\common\model\SystemMiniapp;
+use app\common\model\SystemMemberMiniapp;
+use app\common\model\SystemMemberMiniappOrder;
+use app\common\model\SystemUser;
+use app\common\model\SystemMemberBank;
+use app\common\model\SystemMemberBankBill;
 use app\system\event\AppConfig;
 use app\system\event\Install;
 use think\facade\Config;
@@ -33,9 +34,9 @@ class Miniapp extends Common{
      * @access public
      */
     public function index(){
-        $view['list'] = AppMiniapp::order('id desc')->paginate(10);
+        $view['list'] = SystemMiniapp::order('id desc')->paginate(10);
         //查询已安装程序
-        $dir          = AppMiniapp::column('miniapp_dir');
+        $dir          = SystemMiniapp::column('miniapp_dir');
         //返回差集
         $install_app = array_diff(Install::getDir(PATH_APP,['system','common','install']),$dir);
         $i = 0;
@@ -64,7 +65,7 @@ class Miniapp extends Common{
             if(empty($param)){
                 return json(['code' => 0, 'msg' => '未找到应用配置']);
             }
-            $app = AppMiniapp::column('miniapp_dir');
+            $app = SystemMiniapp::column('miniapp_dir');
             if(in_array($dir,$app)){
                 return json(['code' => 0, 'msg' => '应用已安装,禁止重复安装']);
             }
@@ -98,7 +99,7 @@ class Miniapp extends Common{
                 foreach ($array as $sql) {
                     Db::query($sql);
                 }
-                AppMiniapp::edit($data);
+                SystemMiniapp::edit($data);
                 return json(['code' => 200, 'msg' => '操作成功']);
             }else{
                 return json(['code' => 0, 'msg' => '未找到数据库脚本']);
@@ -120,7 +121,7 @@ class Miniapp extends Common{
         }
         $view['keyword'] = $this->request->param('keyword');
         $view['input']   = $this->request->param('input');
-        $view['list']    = AppMiniapp::where($condition)->order('id desc')->paginate(10);
+        $view['list']    = SystemMiniapp::where($condition)->order('id desc')->paginate(10);
         return view()->assign($view);   
     } 
     
@@ -128,7 +129,7 @@ class Miniapp extends Common{
      * 切换应用管理
      * */
     public function manage(){
-        $info = AppMiniapp::where(['id' => $this->request->param('id/d')])->find();
+        $info = SystemMiniapp::where(['id' => $this->request->param('id/d')])->find();
         if(!$info){
             return json(['code'=>0,'msg'=>'操作失败']);
         }
@@ -169,7 +170,7 @@ class Miniapp extends Common{
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $result  = AppMiniapp::edit($data);
+            $result  = SystemMiniapp::edit($data);
             if(!$result){
                 return json(['code'=>0,'msg'=>'操作失败']);
             }else{
@@ -209,7 +210,7 @@ class Miniapp extends Common{
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $result  = AppMiniapp::edit($data);
+            $result  = SystemMiniapp::edit($data);
             if(!$result){
                 return json(['code'=>0,'msg'=>'操作失败']);
             }else{
@@ -217,7 +218,7 @@ class Miniapp extends Common{
             }
         }else{
             $id   = $this->request->param('id/d');
-            $info = AppMiniapp::where(['id' => $id])->find();
+            $info = SystemMiniapp::where(['id' => $id])->find();
             if(!$info){
                 return $this->error("404 NOT FOUND");
             }
@@ -233,7 +234,7 @@ class Miniapp extends Common{
      * @param integer $id 用户ID
      */
     public function islock(int $id){
-        $result = AppMiniapp::lock($id);
+        $result = SystemMiniapp::lock($id);
         if(!$result){
             return json(['code'=>0,'message'=>'操作失败']);
         }else{
@@ -247,11 +248,11 @@ class Miniapp extends Common{
      * @return bool
      */
     public function delete(int $id){
-        $member = MemberMiniapp::where(['miniapp_id' => $id])->count();
+        $member = SystemMemberMiniapp::where(['miniapp_id' => $id])->count();
         if($member){
             return json(['code' => 0,'msg'=>'用户已开通当前应用,建议禁用']);
         }
-        $result  = AppMiniapp::destroy($id);
+        $result  = SystemMiniapp::destroy($id);
         if(!$result){
             return json(['code' => 0,'msg'=>'操作失败']);
         }else{
@@ -265,31 +266,52 @@ class Miniapp extends Common{
      * @return bool
      */
     public function authorizar(int $types = 0,int $miniapp_id = 0){
-        $keyword = $this->request->param('keyword');
         $types = $types ? 1 : 0;
         $condition   = [];
-        $condition[] = ['member_miniapp.is_lock','=',$types];
+        $condition[] = ['is_lock','=',$types];
+        $keyword = $this->request->param('keyword');
         if(!empty($keyword)){
             $data['keyword'] = $keyword;
             $is_mobile = Validate::make()->rule('keyword','mobile')->check($data);
             if($is_mobile){
-                $condition[] = ['member.phone_id','=',$keyword];   
+                $member = SystemMember::where(['phone_id' => $keyword])->field('id')->find();
+                $condition[] = ['member_id','=',$member ? $member->id : 0];
             }else{
-                $condition[] = ['member_miniapp.appname','like','%'.$keyword.'%'];
+                $condition[] = ['appname','like','%'.$keyword.'%'];
             }
         }
         if($miniapp_id){
-            $condition[] = ['member_miniapp.miniapp_id','=',$miniapp_id];  
+            $condition[] = ['miniapp_id','=',$miniapp_id];  
         }
         $view['keyword'] = $this->request->param('keyword');
-        $view['list']    = MemberMiniapp::lists($condition,['types' => $types,'miniapp_id' => $miniapp_id]);
-        $view['miniapp_num']  = AppMiniapp::where(['is_lock' => 0])->count();
-        $view['member_miniapp_num']   = MemberMiniapp::where(['is_lock' => 0])->count();
-        $view['consume'] = MemberBankBill::where(['state' => 1])->sum('money');
-        $view['money']   = MemberBank::sum('money');
-        $view['consume'] = MemberBankBill::where(['state' => 1])->sum('money');
-        $view['types']      = $types;
-        $view['miniapp_id'] = $miniapp_id;
+        $view['list']    = SystemMemberMiniapp::where($condition)->order('id desc')->paginate(10,false);
+        $apps = [];
+        foreach ($view['list'] as $key => $value) {
+            $apps[$key] = $value;
+            switch ($value->miniapp->types) {
+                case 'mp':
+                    $head_img = $value->mp_head_img;
+                    break;
+                case 'program':
+                    $head_img = $value->miniapp_head_img;
+                    break;
+                case 'app':
+                    $head_img = $value->head_img;
+                    break;
+                default:
+                    $head_img = empty($value->mp_head_img) ? $value->miniapp_head_img : $value->mp_head_img;
+                    break;
+            }
+            $apps[$key]['logo'] = empty($head_img) ? "/static/{$value->miniapp->miniapp_dir}/logo.png" : $head_img;
+        }
+        $view['apps']               = $apps;
+        $view['miniapp_num']        = SystemMiniapp ::where(['is_lock' => 0])->count();
+        $view['member_miniapp_num'] = SystemMemberMiniapp ::where(['is_lock' => 0])->count();
+        $view['consume']            = SystemMemberBankBill::where(['state'   => 1])->sum('money');
+        $view['money']              = SystemMemberBank    ::sum('money');
+        $view['consume']            = SystemMemberBankBill::where(['state'   => 1])->sum('money');
+        $view['types']              = $types;
+        $view['miniapp_id']         = $miniapp_id;
         return view()->assign($view);
     }   
 
@@ -309,15 +331,15 @@ class Miniapp extends Common{
                 return json(['code'=>0,'msg'=>$validate]);
             }
             //新增购买列表
-            $miniapp  = AppMiniapp::where(['id' => $data['miniapp_id']])->find();
+            $miniapp  = SystemMiniapp::where(['id' => $data['miniapp_id']])->find();
             $order['member_id']  = $data['member_id'];
             $order['miniapp_id'] = $data['miniapp_id'];
             $order['start_time'] = time();
             $order['end_time']   = time()+31536000;
             $order['is_lock']    = 1;
-            $data['miniapp_order_id'] = MemberMiniappOrder::insertGetId($order);
+            $data['miniapp_order_id'] = SystemMemberMiniappOrder::insertGetId($order);
             if($data['miniapp_order_id']){
-                $result  = MemberMiniapp::edit($data);
+                $result  = SystemMemberMiniapp::edit($data);
                 if($result){
                     return json(['code'=>200,'msg'=>'操作成功','url'=>url('system/admin.miniapp/Authorizar')]);
                 }
@@ -343,7 +365,7 @@ class Miniapp extends Common{
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             }
-            $result  = MemberMiniapp::where(['id'=>$data['id']])->update($data);
+            $result  = SystemMemberMiniapp::where(['id'=>$data['id']])->update($data);
             if(!$result){
                 return json(['code'=>0,'msg'=>'操作失败']);
             }else{
@@ -351,13 +373,13 @@ class Miniapp extends Common{
             }
         }else{
             $id   = $this->request->param('id/d');
-            $info = MemberMiniapp::where(['id' => $id])->find();
+            $info = SystemMemberMiniapp::where(['id' => $id])->find();
             if(!$info){
                 return $this->error("404 NOT FOUND");
             }
-            $view['info'] = $info;
-            $view['user'] = User::where(['id' => $info->uid])->find();
-            $view['miniapp'] = AppMiniapp::where(['id' => $info->miniapp_id])->find();
+            $view['info']    = $info;
+            $view['user']    = SystemUser::where(['id' => $info->uid])->find();
+            $view['miniapp'] = SystemMiniapp::where(['id' => $info->miniapp_id])->find();
             return view()->assign($view);
         }
     }
@@ -368,7 +390,7 @@ class Miniapp extends Common{
      * @param integer $id 用户ID
      */
     public function islockAuthorizar(int $id){
-        $result = MemberMiniapp::lock($id);
+        $result = SystemMemberMiniapp::lock($id);
         if($result){
             return enjson(200);
         }
@@ -386,7 +408,7 @@ class Miniapp extends Common{
         $view['id']      = $this->request->param('id');
         $view['list']    = [];
         if(!empty($keyword)){
-            $view['list'] = User::where(['member_miniapp_id' => $view['id']])->whereLike('nickname','%'.$keyword.'%')->order('id desc')->limit(10)->select();
+            $view['list'] = SystemUser::where(['member_miniapp_id' => $view['id']])->whereLike('nickname','%'.$keyword.'%')->order('id desc')->limit(10)->select();
         }        
         return view()->assign($view);
     }

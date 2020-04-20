@@ -44,10 +44,10 @@ class Bank extends Manage
         }
         $keyword = trim(input('get.keyword','','htmlspecialchars'));
         if(!empty($keyword)){
-            $condition['user.phone_uid'] = $keyword;
+            $condition['system_user.phone_uid'] = $keyword;
         }
         $condition['fastshop_bank.member_miniapp_id'] = $this->member_miniapp_id;
-        $view['list']     = model('Bank')->view('fastshop_bank','*')->view('user','nickname','fastshop_bank.user_id = user.id')->where($condition)->order($order)->paginate(20);
+        $view['list']     = model('Bank')->view('fastshop_bank','*')->view('system_user','nickname','fastshop_bank.user_id = system_user.id')->where($condition)->order($order)->paginate(20);
         $view['keyword']  = $keyword;
         $view['types']    = $types;
         return view()->assign($view);
@@ -270,7 +270,7 @@ class Bank extends Manage
                 $this->error('无权限,非【创始人】身份');
             }
             $view['uid'] = $input;
-            $view['info'] = model('User')->get(['member_miniapp_id' => $this->member_miniapp_id,'id' => $input]);
+            $view['info'] = model('SystemUser')->get(['member_miniapp_id' => $this->member_miniapp_id,'id' => $input]);
             return view()->assign($view);
         }
     }

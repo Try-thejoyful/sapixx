@@ -16,8 +16,8 @@ use app\popupshop\model\Bank;
 use app\popupshop\model\BankBill;
 use app\popupshop\model\BankRecharge;
 use app\popupshop\model\Order;
-use app\system\model\MemberBankBill;
-use app\system\model\MemberBank;
+use app\common\model\SystemMemberBankBill;
+use app\common\model\SystemMemberBank;
 use Exception;
 
 class Notify extends Base{
@@ -63,8 +63,8 @@ class Notify extends Base{
                                     }
                                     //扣款交易服务费
                                     $goodpay_tax = $result->order_amount*0.05;
-                                    MemberBankBill::create(['state' => 1,'money' => $goodpay_tax,'member_id' => $this->miniapp->member_id,'message'=> '平台服务费','update_time' => $result->paid_time]);
-                                    MemberBank::moneyUpdate($this->miniapp->member_id,-$goodpay_tax);
+                                    SystemMemberBankBill::create(['state' => 1,'money' => $goodpay_tax,'member_id' => $this->miniapp->member_id,'message'=> '平台服务费','update_time' => $result->paid_time]);
+                                    SystemMemberBank::moneyUpdate($this->miniapp->member_id,-$goodpay_tax);
                                     return true;
                                 }
                             }

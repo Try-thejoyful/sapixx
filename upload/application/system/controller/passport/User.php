@@ -7,8 +7,8 @@
  */
 namespace app\system\controller\passport;
 use app\common\controller\Manage;
-use app\common\model\User as Users;
-use app\common\model\UserLevel;
+use app\common\model\SystemUser;
+use app\common\model\SystemUserLevel;
 use think\facade\Validate;
 use think\facade\Request;
 
@@ -40,7 +40,7 @@ class User extends Manage
             }
         }
         $view['keyword'] = $keyword;
-        $view['list']    = Users::where($condition)->where($search)->order('id desc')->paginate(20,false,['query'=>['keyword' => $keyword,'types' => $types]]);
+        $view['list']    = SystemUser::where($condition)->where($search)->order('id desc')->paginate(20,false,['query'=>['keyword' => $keyword,'types' => $types]]);
         $view['types']   = $types;
         return view()->assign($view);   
     }
@@ -49,7 +49,7 @@ class User extends Manage
      * 邀请关系
      */
     public function level(int $id){
-        $user = Users::field('id,nickname,face,phone_uid,invite_code,create_time')->where(['id' => $id])->find();
+        $user = SystemUser::field('id,nickname,face,phone_uid,invite_code,create_time')->where(['id' => $id])->find();
         if(!$user){
             return $this->error("404 NOT FOUND");
         }
@@ -59,7 +59,7 @@ class User extends Manage
         $data['face']        = $user['face'];
         $data['level']       = 0;
         $view['user']        = $data;
-        $view['level']       = UserLevel::children_user($id);
+        $view['level']       = SystemUserLevel::children_user($id);
         return view()->assign($view);
     }
 
@@ -69,7 +69,7 @@ class User extends Manage
     public function pyramid(int $id){
         $view['pathMaps']   = [['name'=>'用户管理','url'=>url('passport.user/index')],['name'=>'伞下用户','url'=>'javascript:;']];
         $view['uid']        = $id;
-        $view['people_num'] =UserLevel::where(['parent_id' => $id])->count();
+        $view['people_num'] = SystemUserLevel::where(['parent_id' => $id])->count();
         return view()->assign($view);
     }
     /**
@@ -81,7 +81,7 @@ class User extends Manage
         if (request()->isAjax()) {
             $id = $this->request->param('id/d',0);
             $parent_uid =  $id ? $id : $uid;
-            $info = UserLevel::pyramid($parent_uid);
+            $info = SystemUserLevel::pyramid($parent_uid);
             if(empty($info)){
                 $info = [['id' => $uid,'name'=>'无用户']];
             }
@@ -104,7 +104,7 @@ class User extends Manage
                 $condition[] = ['nickname','like','%'.$keyword.'%'];
             }
         }
-        $view['list'] = Users::where($condition)->order('id desc')->paginate(10,false,['query'=>['keyword' => $keyword]]);
+        $view['list'] = SystemUser::where($condition)->order('id desc')->paginate(10,false,['query'=>['keyword' => $keyword]]);
         $view['keyword'] = $keyword;
         $view['input']   = $input;
         $view['id']      = $this->member_miniapp_id;
@@ -115,7 +115,7 @@ class User extends Manage
      * 用户预览
      */
     public function review(int $uid){
-        $view['user'] = Users::where(['id' => $uid])->find();
+        $view['user'] = SystemUser::where(['id' => $uid])->find();
         return view()->assign($view);
     }
 
@@ -147,7 +147,7 @@ class User extends Manage
             if(empty($data['password']) && empty($data['password'])){
                 return json(['code'=>0,'msg'=>'操作失败']);
             }
-            $result  = Users::edit($updata,$data['id']);
+            $result  = SystemUser::edit($updata,$data['id']);
             if(!$result){
                 return json(['code'=>0,'msg'=>'操作失败']);
             }else{
@@ -155,7 +155,7 @@ class User extends Manage
             }
         }else{
             $id = $this->request->param('id/d');
-            $view['info'] = Users::where(['member_miniapp_id' => $this->member_miniapp_id,'id' => $id])->find();
+            $view['info'] = SystemUser::where(['member_miniapp_id' => $this->member_miniapp_id,'id' => $id])->find();
             if(!$view['info']){
                 return $this->error("404 NOT FOUND");
             } 
@@ -171,7 +171,7 @@ class User extends Manage
         if($this->user->parent_id){
             return json(['code'=>0,'msg'=>'仅创始人有权限访问.']);
         }
-        $result = Users::lock($this->member_miniapp_id,$id);
+        $result = SystemUser::lock($this->member_miniapp_id,$id);
         if(!$result){
             return json(['code'=>0,'message'=>'操作失败']);
         }else{
@@ -187,7 +187,7 @@ class User extends Manage
         if($this->user->parent_id){
             return json(['code'=>0,'msg'=>'仅创始人有权限访问.']);
         }
-        $result = Users::isDelete($this->member_miniapp_id,$id);
+        $result = SystemUser::isDelete($this->member_miniapp_id,$id);
         if(!$result){
             return json(['code'=>0,'message'=>'操作失败']);
         }else{

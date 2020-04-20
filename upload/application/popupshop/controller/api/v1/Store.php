@@ -6,9 +6,6 @@
  * 小程序公共API服务
  */
 namespace app\popupshop\controller\api\v1;
-use app\common\facade\WechatPay;
-use app\common\model\MemberPayment;
-use app\common\model\UserAddress;
 use app\popupshop\controller\api\Base;
 use app\popupshop\model\Store as AppStore;
 use app\popupshop\model\Sale;
@@ -20,8 +17,12 @@ use app\popupshop\model\SaleHouse;
 use app\popupshop\model\Order;
 use app\popupshop\model\OrderCache;
 use app\popupshop\model\Config;
+use app\popupshop\model\BankBill;
 use app\popupshop\widget\Reward;
 use app\popupshop\model\Bank;
+use app\common\facade\WechatPay;
+use app\common\model\SystemMemberPayment;
+use app\common\model\SystemUserAddress;
 use think\facade\Request;
 
 class Store extends Base{
@@ -349,12 +350,12 @@ class Store extends Base{
                 return enjson(403,'宝贝未找到或未下架');
             }
             //读取发货地址
-            $address = UserAddress::where(['user_id'=>$this->user->id,'is_first' => 1])->find();
+            $address = SystemUserAddress::where(['user_id'=>$this->user->id,'is_first' => 1])->find();
             if(empty($address)){
                 return enjson(403,'请重新选择收货地址');
             }
             //支付接口
-            $payment = MemberPayment::where(['apiname' => 'wepay','member_miniapp_id'=>$this->miniapp_id])->find();
+            $payment = SystemMemberPayment::where(['apiname' => 'wepay','member_miniapp_id'=>$this->miniapp_id])->find();
             if(empty($payment)){
                 return enjson(403,'未开通微信支付功能');
             }

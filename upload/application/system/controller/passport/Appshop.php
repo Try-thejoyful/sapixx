@@ -7,12 +7,12 @@
  */
 namespace app\system\controller\passport;
 use app\common\event\Passport;
-use app\common\model\Member;
-use app\common\model\MemberMiniapp;
-use app\common\model\Miniapp;
-use app\common\model\MemberMiniappOrder;
-use app\system\model\MemberBank;
-use app\system\model\MemberBankBill;
+use app\common\model\SystemMember;
+use app\common\model\SystemMemberMiniapp;
+use app\common\model\SystemMiniapp;
+use app\common\model\SystemMemberMiniappOrder;
+use app\common\model\SystemMemberBank;
+use app\common\model\SystemMemberBankBill;
 
 class Appshop extends Common{
 
@@ -28,7 +28,7 @@ class Appshop extends Common{
     * @access public
     */
    public function index(){
-       $view['list']  = Miniapp::where(['is_lock' => 0])->order('id desc')->paginate(10,true);
+       $view['list']  = SystemMiniapp::where(['is_lock' => 0])->order('id desc')->paginate(10,true);
        return view()->assign($view);
    }
    
@@ -37,12 +37,12 @@ class Appshop extends Common{
     * @return void
     */
    public function review(int $id){
-        $view['info']  = Miniapp::where(['id' => $id,'is_lock' => 0])->find();
+        $view['info']  = SystemMiniapp::where(['id' => $id,'is_lock' => 0])->find();
         if(!$view['info']){
             return $this->error("404 NOT FOUND");
         }
         $view['style_pic'] =  empty($view['info']['style_pic']) ? [] :json_decode($view['info']['style_pic'],true);
-        $view['miniapp']   =  MemberMiniappOrder::where(['member_id' => $this->user['id'],'miniapp_id' => $id])->count(); 
+        $view['miniapp']   =  SystemMemberMiniappOrder::where(['member_id' => $this->user['id'],'miniapp_id' => $id])->count(); 
         $view['pathMaps'] =  [['name'=>'应用商店','url'=>url('system/passport.appshop/index')],['name'=>$view['info']['title'],'url'=>url('passport.appshop/review',['id' => $id])]];
         return view()->assign($view);
    }
@@ -63,17 +63,17 @@ class Appshop extends Common{
                 return json(['code'=>0,'msg'=>$validate]);
             }
             //判断安全密码是否正确
-            $isPass = empty($this->user->safepassword) ? Member::checkPasspord($this->user->id,$data['safepassword']) : Member::checkSafePasspord($this->user->id,$data['safepassword']);
+            $isPass = empty($this->user->safepassword) ? SystemMember::checkPasspord($this->user->id,$data['safepassword']) : Member::checkSafePasspord($this->user->id,$data['safepassword']);
             if(!$isPass){
                 return enjson(0,'密码不正确');
             }
-            $miniapp  = Miniapp::where(['id' => $data['id'],'is_lock' => 0])->field('id,sell_price,template_id')->find();
+            $miniapp  = SystemMiniapp::where(['id' => $data['id'],'is_lock' => 0])->field('id,sell_price,template_id')->find();
             if(empty($miniapp)){
                 return json(['code'=>0,'msg'=>'未找到应用']);
             }
             //如果价格<=0，就不在查询数据库
             if($miniapp->sell_price > 0){
-                $rel = MemberBank::moneyJudge($this->user->id,$miniapp->sell_price);
+                $rel = SystemMemberBank::moneyJudge($this->user->id,$miniapp->sell_price);
                 if($rel){
                     return json(['code'=>0,'msg'=>'余额不足,请充值']);
                 }
@@ -84,20 +84,20 @@ class Appshop extends Common{
             $order['update_var'] = (int)$miniapp->template_id;
             $order['start_time'] = time();
             $order['end_time']   = time() + 31536000;
-            $id = MemberMiniappOrder::insertGetId($order);
-            MemberBank::moneyUpdate($this->user->id,-$miniapp->sell_price);
-            MemberBankBill::create(['state' => 1,'money' => $miniapp->sell_price,'member_id' => $this->user['id'],'message' => '购买应用程序' . $data['title'],'update_time' => time()]);
-            $member_miniapp_id = MemberMiniapp::insertGetId(['miniapp_order_id' => $id,'member_id' => $this->user['id'],'miniapp_id' => $data['id'],'appname' => $data['title'],'create_time' => time()]);
-            MemberMiniapp::where(['id' => $member_miniapp_id])->update(['service_id' => uuid(3,true,$member_miniapp_id)]); //生成应用服务ID
+            $id = SystemMemberMiniappOrder::insertGetId($order);
+            SystemMemberBank::moneyUpdate($this->user->id,-$miniapp->sell_price);
+            SystemMemberBankBill::create(['state' => 1,'money' => $miniapp->sell_price,'member_id' => $this->user['id'],'message' => '购买应用程序' . $data['title'],'update_time' => time()]);
+            $member_miniapp_id = SystemMemberMiniapp::insertGetId(['miniapp_order_id' => $id,'member_id' => $this->user['id'],'miniapp_id' => $data['id'],'appname' => $data['title'],'create_time' => time()]);
+            SystemMemberMiniapp::where(['id' => $member_miniapp_id])->update(['service_id' => uuid(3,true,$member_miniapp_id)]); //生成应用服务ID
             Passport::setMiniapp(['member_id' => $this->user['id'],'miniapp_id' => $miniapp->id,'member_miniapp_id' => $member_miniapp_id]);  //设置登录
             return json(['code'=>200,'msg'=>'开通成功,授权你的公众号或小程序即可开始使用','parent' => 1]);
         }else{
-            $view['info']  = Miniapp::where(['id' => $input,'is_lock' => 0])->find();
+            $view['info']  = SystemMiniapp::where(['id' => $input,'is_lock' => 0])->find();
             if(!$view['info']){
                 return $this->error("404 NOT FOUND");
             }
-            $view['bank']    = MemberBank::where(['member_id' => $this->user['id']])->find();
-            $view['miniapp'] = MemberMiniappOrder::where(['member_id' => $this->user['id'],'miniapp_id' => $input])->count(); 
+            $view['bank']    = SystemMemberBank::where(['member_id' => $this->user['id']])->find();
+            $view['miniapp'] = SystemMemberMiniappOrder::where(['member_id' => $this->user['id'],'miniapp_id' => $input])->count(); 
             return view()->assign($view);
         }
    }

@@ -1,12 +1,12 @@
 {
   "extEnable": true,
   "directCommit": false,
-  "extAppid": "APPID",
+  "extAppid": "wx91a6d37ac423a4b6",
   "ext": {
     "name": "闪客多店",
     "attr": {
-      "host": "https://www.sapixx.com",
-      "miniapp": "服务端秘钥"
+      "host": "http://dev.sapixx.com",
+      "miniapp": "0e3b230a050955d896a09875f387a2be"
     }
   },
   "window": {

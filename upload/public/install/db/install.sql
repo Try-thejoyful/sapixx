@@ -1,34 +1,9 @@
-/*
-Navicat MySQL Data Transfer
-
-Source Server         : 本地开发
-Source Server Version : 50721
-Source Host           : localhost:3306
-Source Database       : wechat
-
-Target Server Type    : MYSQL
-Target Server Version : 50721
-File Encoding         : 65001
-
-Date: 2020-03-11 14:53:07
-*/
-
 SET FOREIGN_KEY_CHECKS=0;
 
 -- ----------------------------
--- Table structure for ai_config_apis
+-- Table structure for ai_system_admin
 -- ----------------------------
-CREATE TABLE `ai_config_apis` (
-  `id` tinyint(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(50) DEFAULT NULL,
-  `apikey` text,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='阿里API市场接口配置';
-
--- ----------------------------
--- Table structure for ai_config_user
--- ----------------------------
-CREATE TABLE `ai_config_user` (
+CREATE TABLE `ai_system_admin` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT '用户id',
   `locks` tinyint(1) DEFAULT '0',
   `username` varchar(20) NOT NULL,
@@ -43,34 +18,24 @@ CREATE TABLE `ai_config_user` (
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 COMMENT='管理员';
 
 -- ----------------------------
--- Records of ai_config_user
+-- Records of ai_system_admin
 -- ----------------------------
-INSERT INTO `ai_config_user` VALUES ('1', '0', 'sapixx', '$2y$10$0jvxTZaCOdODeJcyrVLSw.EANfX0rPFReMjmCLJOomdtSoggDXpBm', '管理员', '1583138081', '127.0.0.1', '1516258124', '1574394237');
+INSERT INTO `ai_system_admin` VALUES ('1', '0', 'sapixx', '$2y$10$G76YqiPX1iYLmPVrjsx57ufpz5uX8nBr.6dW2.9deKH/vz/nhIanC', '管理员', '1587001030', '127.0.0.1', '1516258124', '1586673973');
 
 -- ----------------------------
--- Table structure for ai_config_web
+-- Table structure for ai_system_apis
 -- ----------------------------
-CREATE TABLE `ai_config_web` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) DEFAULT NULL,
-  `title` varchar(100) DEFAULT NULL,
-  `logo` varchar(255) DEFAULT NULL,
-  `url` varchar(200) DEFAULT NULL,
-  `keywords` varchar(200) DEFAULT NULL,
-  `description` varchar(250) DEFAULT NULL,
-  `icp` varchar(50) DEFAULT NULL,
-  `contacts` varchar(50) DEFAULT NULL,
-  `address` varchar(100) DEFAULT NULL,
-  `update_time` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `id` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='站点管理';
-
+CREATE TABLE `ai_system_apis` (
+  `id` tinyint(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) DEFAULT NULL,
+  `apikey` text,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='公共接口配置';
 
 -- ----------------------------
--- Table structure for ai_member
+-- Table structure for ai_system_member
 -- ----------------------------
-CREATE TABLE `ai_member` (
+CREATE TABLE `ai_system_member` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `bind_member_miniapp_id` int(11) DEFAULT '0',
   `open_id` varchar(250) DEFAULT NULL,
@@ -90,9 +55,9 @@ CREATE TABLE `ai_member` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='小程序成员管理';
 
 -- ----------------------------
--- Table structure for ai_member_bank
+-- Table structure for ai_system_member_bank
 -- ----------------------------
-CREATE TABLE `ai_member_bank` (
+CREATE TABLE `ai_system_member_bank` (
   `id` int(20) NOT NULL AUTO_INCREMENT,
   `member_id` int(20) DEFAULT '0',
   `money` decimal(10,2) DEFAULT '0.00' COMMENT '帐号余额',
@@ -103,9 +68,9 @@ CREATE TABLE `ai_member_bank` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='个人资金';
 
 -- ----------------------------
--- Table structure for ai_member_bank_bill
+-- Table structure for ai_system_member_bank_bill
 -- ----------------------------
-CREATE TABLE `ai_member_bank_bill` (
+CREATE TABLE `ai_system_member_bank_bill` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `money` decimal(10,2) DEFAULT '0.00' COMMENT '分',
   `member_id` int(11) DEFAULT '0',
@@ -118,9 +83,9 @@ CREATE TABLE `ai_member_bank_bill` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='财务变动记录';
 
 -- ----------------------------
--- Table structure for ai_member_bank_recharge
+-- Table structure for ai_system_member_bank_recharge
 -- ----------------------------
-CREATE TABLE `ai_member_bank_recharge` (
+CREATE TABLE `ai_system_member_bank_recharge` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `member_id` int(11) DEFAULT NULL,
   `order_sn` varchar(255) DEFAULT NULL,
@@ -134,9 +99,31 @@ CREATE TABLE `ai_member_bank_recharge` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
--- Table structure for ai_member_form
+-- Table structure for ai_system_member_cloud
 -- ----------------------------
-CREATE TABLE `ai_member_form` (
+CREATE TABLE `ai_system_member_cloud` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `member_id` int(11) DEFAULT NULL,
+  `unionId` varchar(100) DEFAULT NULL,
+  `openId` varchar(100) DEFAULT NULL,
+  `create_time` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for ai_system_member_cloud_product
+-- ----------------------------
+CREATE TABLE `ai_system_member_cloud_product` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `miniapp_id` int(11) DEFAULT NULL,
+  `product_id` int(11) DEFAULT '1',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for ai_system_member_form
+-- ----------------------------
+CREATE TABLE `ai_system_member_form` (
   `id` bigint(11) NOT NULL AUTO_INCREMENT,
   `member_miniapp_id` int(11) DEFAULT NULL,
   `form_id` varchar(100) DEFAULT NULL,
@@ -147,9 +134,9 @@ CREATE TABLE `ai_member_form` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='小程序模板消息ID';
 
 -- ----------------------------
--- Table structure for ai_member_keyword
+-- Table structure for ai_system_member_keyword
 -- ----------------------------
-CREATE TABLE `ai_member_keyword` (
+CREATE TABLE `ai_system_member_keyword` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `member_miniapp_id` int(11) DEFAULT NULL,
   `is_miniapp` tinyint(1) DEFAULT '0',
@@ -166,9 +153,9 @@ CREATE TABLE `ai_member_keyword` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='微信公众号关键字服务';
 
 -- ----------------------------
--- Table structure for ai_member_miniapp
+-- Table structure for ai_system_member_miniapp
 -- ----------------------------
-CREATE TABLE `ai_member_miniapp` (
+CREATE TABLE `ai_system_member_miniapp` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `uid` bigint(20) DEFAULT '0' COMMENT '前台管理员ID',
   `service_id` varchar(200) DEFAULT NULL,
@@ -201,22 +188,42 @@ CREATE TABLE `ai_member_miniapp` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
--- Table structure for ai_member_miniapp_code
+-- Table structure for ai_system_member_miniapp_cloud
 -- ----------------------------
-CREATE TABLE `ai_member_miniapp_code` (
+CREATE TABLE `ai_system_member_miniapp_cloud` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `member_id` int(11) DEFAULT NULL,
+  `signId` varchar(255) DEFAULT NULL,
+  `orderId` varchar(255) DEFAULT NULL,
+  `accountId` varchar(255) DEFAULT NULL,
+  `openId` varchar(255) DEFAULT NULL,
+  `productId` varchar(255) DEFAULT NULL,
+  `requestId` varchar(255) DEFAULT NULL,
+  `productInfo` varchar(255) DEFAULT NULL,
+  `member_miniapp_id` int(11) DEFAULT NULL,
+  `member_order_id` int(11) DEFAULT NULL,
+  `create_time` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for ai_system_member_miniapp_code
+-- ----------------------------
+CREATE TABLE `ai_system_member_miniapp_code` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `member_id` int(11) DEFAULT NULL,
   `member_miniapp_id` int(11) DEFAULT NULL,
-  `is_commit` tinyint(1) DEFAULT NULL COMMENT '0上传2已提交3审核',
+  `is_commit` tinyint(1) DEFAULT NULL COMMENT '1、信息设置2、上传代码3、提交审核4、发布小程序',
+  `state` tinyint(1) DEFAULT '0',
   `trial_qrcode` varchar(255) DEFAULT NULL,
   `auditid` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
--- Table structure for ai_member_miniapp_order
+-- Table structure for ai_system_member_miniapp_order
 -- ----------------------------
-CREATE TABLE `ai_member_miniapp_order` (
+CREATE TABLE `ai_system_member_miniapp_order` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `is_lock` tinyint(1) DEFAULT '0',
   `member_id` int(11) NOT NULL,
@@ -228,9 +235,9 @@ CREATE TABLE `ai_member_miniapp_order` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
--- Table structure for ai_member_miniapp_token
+-- Table structure for ai_system_member_miniapp_token
 -- ----------------------------
-CREATE TABLE `ai_member_miniapp_token` (
+CREATE TABLE `ai_system_member_miniapp_token` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `member_miniapp_id` int(11) DEFAULT NULL,
   `authorizer_appid` varchar(255) DEFAULT NULL,
@@ -242,9 +249,9 @@ CREATE TABLE `ai_member_miniapp_token` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
--- Table structure for ai_member_official_menu
+-- Table structure for ai_system_member_official_menu
 -- ----------------------------
-CREATE TABLE `ai_member_official_menu` (
+CREATE TABLE `ai_system_member_official_menu` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `member_miniapp_id` int(11) DEFAULT NULL,
   `types` varchar(20) DEFAULT NULL,
@@ -259,9 +266,9 @@ CREATE TABLE `ai_member_official_menu` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='公众号菜单关联';
 
 -- ----------------------------
--- Table structure for ai_member_payment
+-- Table structure for ai_system_member_payment
 -- ----------------------------
-CREATE TABLE `ai_member_payment` (
+CREATE TABLE `ai_system_member_payment` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `apiname` char(20) DEFAULT NULL,
   `member_id` int(11) DEFAULT NULL,
@@ -272,9 +279,9 @@ CREATE TABLE `ai_member_payment` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
--- Table structure for ai_member_sms
+-- Table structure for ai_system_member_sms
 -- ----------------------------
-CREATE TABLE `ai_member_sms` (
+CREATE TABLE `ai_system_member_sms` (
   `id` bigint(11) NOT NULL AUTO_INCREMENT,
   `is_new` tinyint(1) DEFAULT NULL,
   `member_miniapp_id` int(11) DEFAULT NULL,
@@ -286,9 +293,9 @@ CREATE TABLE `ai_member_sms` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='站内信';
 
 -- ----------------------------
--- Table structure for ai_member_sms_queue
+-- Table structure for ai_system_member_sms_queue
 -- ----------------------------
-CREATE TABLE `ai_member_sms_queue` (
+CREATE TABLE `ai_system_member_sms_queue` (
   `id` bigint(11) NOT NULL AUTO_INCREMENT,
   `uid` bigint(11) DEFAULT NULL,
   `member_miniapp_id` int(11) DEFAULT NULL,
@@ -300,9 +307,9 @@ CREATE TABLE `ai_member_sms_queue` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='站内信';
 
 -- ----------------------------
--- Table structure for ai_member_subscribe_queue
+-- Table structure for ai_system_member_subscribe_queue
 -- ----------------------------
-CREATE TABLE `ai_member_subscribe_queue` (
+CREATE TABLE `ai_system_member_subscribe_queue` (
   `id` bigint(11) NOT NULL AUTO_INCREMENT,
   `uid` bigint(11) DEFAULT NULL,
   `member_miniapp_id` int(11) DEFAULT NULL,
@@ -314,95 +321,20 @@ CREATE TABLE `ai_member_subscribe_queue` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='订阅消息';
 
 -- ----------------------------
--- Table structure for ai_member_wechat_tpl
+-- Table structure for ai_system_member_wechat_tpl
 -- ----------------------------
-CREATE TABLE `ai_member_wechat_tpl` (
+CREATE TABLE `ai_system_member_wechat_tpl` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `member_miniapp_id` int(11) DEFAULT NULL,
   `tplmsg_common_app` varchar(255) DEFAULT NULL,
   `tplmsg_common_wechat` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
-
-
--- ----------------------------
--- Table structure for ai_user
--- ----------------------------
-CREATE TABLE `ai_user` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `invite_code` varchar(50) DEFAULT NULL,
-  `member_miniapp_id` int(11) DEFAULT '0',
-  `password` varchar(255) DEFAULT NULL,
-  `phone_uid` varchar(20) DEFAULT NULL,
-  `wechat_uid` varchar(255) DEFAULT NULL,
-  `miniapp_uid` varchar(255) DEFAULT NULL,
-  `official_uid` varchar(255) DEFAULT NULL,
-  `session_key` varchar(255) DEFAULT NULL,
-  `safe_password` varchar(255) DEFAULT NULL,
-  `nickname` varchar(255) DEFAULT NULL,
-  `face` varchar(255) DEFAULT NULL,
-  `login_ip` varchar(20) DEFAULT NULL,
-  `login_time` int(11) DEFAULT NULL,
-  `is_lock` tinyint(1) DEFAULT '0',
-  `is_delete` tinyint(1) DEFAULT '0',
-  `create_time` int(11) DEFAULT NULL,
-  `update_time` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `CODE` (`invite_code`),
-  KEY `MINIAPP_ID` (`member_miniapp_id`),
-  KEY `WECHAT_ID` (`miniapp_uid`),
-  KEY `OPEN_ID` (`official_uid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户基础ID';
-
--- ----------------------------
--- Table structure for ai_user_address
--- ----------------------------
-CREATE TABLE `ai_user_address` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `member_miniapp_id` int(11) DEFAULT NULL,
-  `user_id` int(11) NOT NULL,
-  `name` varchar(50) DEFAULT NULL,
-  `is_first` tinyint(1) NOT NULL DEFAULT '0',
-  `address` varchar(255) DEFAULT NULL,
-  `telphone` varchar(50) DEFAULT NULL,
-  `create_time` int(11) DEFAULT NULL,
-  `update_time` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
--- Table structure for ai_user_bank
+-- Table structure for ai_system_miniapp
 -- ----------------------------
-CREATE TABLE `ai_user_bank` (
-  `member_miniapp_id` bigint(20) NOT NULL,
-  `user_id` bigint(20) NOT NULL,
-  `name` varchar(255) DEFAULT NULL,
-  `idcard` varchar(20) DEFAULT NULL,
-  `bankname` varchar(255) DEFAULT NULL,
-  `bankid` varchar(50) DEFAULT NULL,
-  `update_time` int(11) DEFAULT NULL,
-  PRIMARY KEY (`user_id`),
-  UNIQUE KEY `UID` (`user_id`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='银行账号';
-
--- ----------------------------
--- Table structure for ai_user_level
--- ----------------------------
-CREATE TABLE `ai_user_level` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `user_id` bigint(20) NOT NULL DEFAULT '0',
-  `parent_id` bigint(20) NOT NULL DEFAULT '0',
-  `level` int(11) NOT NULL DEFAULT '0',
-  PRIMARY KEY (`id`),
-  KEY `level` (`level`),
-  KEY `parent_id` (`parent_id`),
-  KEY `user_id` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户关系表';
-
--- ----------------------------
--- Table structure for ai_miniapp
--- ----------------------------
-CREATE TABLE `ai_miniapp` (
+CREATE TABLE `ai_system_miniapp` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) DEFAULT NULL,
   `view_pic` varchar(255) DEFAULT NULL,
@@ -429,25 +361,114 @@ CREATE TABLE `ai_miniapp` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
--- Table structure for ai_member_cloud
+-- Table structure for ai_system_user
 -- ----------------------------
-CREATE TABLE `ai_member_cloud` (
+CREATE TABLE `ai_system_user` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `invite_code` varchar(50) DEFAULT NULL,
+  `member_miniapp_id` int(11) DEFAULT '0',
+  `password` varchar(255) DEFAULT NULL,
+  `phone_uid` varchar(20) DEFAULT NULL,
+  `wechat_uid` varchar(255) DEFAULT NULL,
+  `miniapp_uid` varchar(255) DEFAULT NULL,
+  `official_uid` varchar(255) DEFAULT NULL,
+  `session_key` varchar(255) DEFAULT NULL,
+  `safe_password` varchar(255) DEFAULT NULL,
+  `nickname` varchar(255) DEFAULT NULL,
+  `face` varchar(255) DEFAULT NULL,
+  `login_ip` varchar(20) DEFAULT NULL,
+  `login_time` int(11) DEFAULT NULL,
+  `is_lock` tinyint(1) DEFAULT '0',
+  `is_delete` tinyint(1) DEFAULT '0',
+  `create_time` int(11) DEFAULT NULL,
+  `update_time` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `CODE` (`invite_code`),
+  KEY `MINIAPP_ID` (`member_miniapp_id`),
+  KEY `WECHAT_ID` (`miniapp_uid`),
+  KEY `OPEN_ID` (`official_uid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户基础ID';
+
+-- ----------------------------
+-- Table structure for ai_system_user_address
+-- ----------------------------
+CREATE TABLE `ai_system_user_address` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
+  `member_miniapp_id` int(11) DEFAULT NULL,
+  `user_id` int(11) NOT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `is_first` tinyint(1) NOT NULL DEFAULT '0',
+  `address` varchar(255) DEFAULT NULL,
+  `telphone` varchar(50) DEFAULT NULL,
+  `create_time` int(11) DEFAULT NULL,
+  `update_time` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for ai_system_user_bank
+-- ----------------------------
+CREATE TABLE `ai_system_user_bank` (
+  `member_miniapp_id` bigint(20) NOT NULL,
+  `user_id` bigint(20) NOT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `idcard` varchar(20) DEFAULT NULL,
+  `bankname` varchar(255) DEFAULT NULL,
+  `bankid` varchar(50) DEFAULT NULL,
+  `update_time` int(11) DEFAULT NULL,
+  PRIMARY KEY (`user_id`),
+  UNIQUE KEY `UID` (`user_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='银行账号';
+
+-- ----------------------------
+-- Table structure for ai_system_user_cloud
+-- ----------------------------
+CREATE TABLE `ai_system_user_cloud` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `uid` int(11) DEFAULT NULL,
+  `signId` varchar(255) DEFAULT NULL,
+  `orderId` varchar(255) DEFAULT NULL,
+  `accountId` varchar(255) DEFAULT NULL,
+  `openId` varchar(255) DEFAULT NULL,
+  `productId` varchar(255) DEFAULT NULL,
+  `requestId` varchar(255) DEFAULT NULL,
+  `productInfo` varchar(255) DEFAULT NULL,
   `member_id` int(11) DEFAULT NULL,
-  `unionId` varchar(100) DEFAULT NULL,
-  `openId` varchar(100) DEFAULT NULL,
+  `member_order_id` int(11) DEFAULT NULL,
   `create_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
--- Table structure for ai_member_cloud_product
+-- Table structure for ai_system_user_level
 -- ----------------------------
+CREATE TABLE `ai_system_user_level` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `user_id` bigint(20) NOT NULL DEFAULT '0',
+  `parent_id` bigint(20) NOT NULL DEFAULT '0',
+  `level` int(11) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `level` (`level`),
+  KEY `parent_id` (`parent_id`),
+  KEY `user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户关系表';
 
-CREATE TABLE `ai_member_cloud_product` (
+-- ----------------------------
+-- Table structure for ai_system_web
+-- ----------------------------
+CREATE TABLE `ai_system_web` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `miniapp_id` int(11) DEFAULT NULL,
-  `product_id` int(11) DEFAULT '1',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  `name` varchar(255) DEFAULT NULL,
+  `title` varchar(100) DEFAULT NULL,
+  `logo` varchar(255) DEFAULT NULL,
+  `url` varchar(200) DEFAULT NULL,
+  `keywords` varchar(200) DEFAULT NULL,
+  `description` varchar(250) DEFAULT NULL,
+  `icp` varchar(50) DEFAULT NULL,
+  `contacts` varchar(50) DEFAULT NULL,
+  `address` varchar(100) DEFAULT NULL,
+  `update_time` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='站点管理';
 SET FOREIGN_KEY_CHECKS=1;

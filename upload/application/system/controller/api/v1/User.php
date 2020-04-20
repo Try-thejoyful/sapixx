@@ -7,9 +7,9 @@
  */
 namespace app\system\controller\api\v1;
 use app\system\controller\api\Base;
-use app\common\model\UserAddress;
-use app\common\model\UserLevel;
-use app\common\model\User as AppUser;
+use app\common\model\SystemUserAddress;
+use app\common\model\SystemUserLevel;
+use app\common\model\SystemUser;
 use app\common\facade\Alisms;
 use think\facade\Request;
 
@@ -31,7 +31,7 @@ class User extends Base{
         if($rel['code'] != 200){
             return enjson(204,'签名失败');
         }
-        $result  = UserAddress::field('name,telphone,is_first,address,id')->where(['user_id'=>$this->user->id,'is_first'=>1])->find();
+        $result  = SystemUserAddress::field('name,telphone,is_first,address,id')->where(['user_id'=>$this->user->id,'is_first'=>1])->find();
         if(empty($result)){
             return json(['code'=>204,'msg'=>'没有内容了']);
         }else{
@@ -70,8 +70,8 @@ class User extends Base{
             $data['member_miniapp_id'] = $this->miniapp_id;
             $data['create_time']       = time();
             $data['update_time']       = time();
-            UserAddress::where(['user_id' => $this->user->id])->update(['is_first' => 0]);
-            $result  = UserAddress::insertGetId($data);
+            SystemUserAddress::where(['user_id' => $this->user->id])->update(['is_first' => 0]);
+            $result  = SystemUserAddress::insertGetId($data);
             if($result){
                 $data['id'] = $result;
                 return json(['code'=>200,'data'=>$data,'msg'=>'获取成功']);
@@ -104,7 +104,7 @@ class User extends Base{
                 return json(['code'=>403,'msg'=>"验证码错误"]);
             }
             //验证码通过
-            $result  = AppUser::where(['id' =>$this->user->id])->update(['phone_uid' => $data['phone']]);
+            $result  = SystemUser::where(['id' =>$this->user->id])->update(['phone_uid' => $data['phone']]);
             if ($result) {
                 return json(['code'=>200,'msg'=>'绑定成功']);
             }
@@ -133,7 +133,7 @@ class User extends Base{
                 }
             } else {
                 //新绑定
-                $rel = AppUser::where(['member_miniapp_id'=>$this->miniapp_id,'phone_uid' => $data['phone']])->field('phone_uid')->find();
+                $rel = SystemUser::where(['member_miniapp_id'=>$this->miniapp_id,'phone_uid' => $data['phone']])->field('phone_uid')->find();
                 if(!empty($rel)){
                     return json(['code'=>403,'msg'=>'手机号已绑定']);
                 }
@@ -181,7 +181,7 @@ class User extends Base{
                 return json(['code'=>403,'msg'=>'非好友手机号']);
             }
             //查找所属用户
-            $user = AppUser::field('phone_uid')->where(['member_miniapp_id'=>$this->miniapp_id,'phone_uid' => $data['phone']])->find();
+            $user = SystemUser::field('phone_uid')->where(['member_miniapp_id'=>$this->miniapp_id,'phone_uid' => $data['phone']])->find();
             if(empty($user)){
                 return json(['code'=>403,'msg'=>'未找到当前用户']);
             }    
@@ -265,7 +265,7 @@ class User extends Base{
             if (!$is_sms) {
                 return json(['code'=>403,'msg'=>"验证码错误"]);
             }
-            $result =  AppUser::updateSafePasspord($this->user->id,$data['safepassword']);
+            $result =  SystemUser::updateSafePasspord($this->user->id,$data['safepassword']);
             if($result){
                 return json(['code'=>200,'msg'=>'修改成功']);
             }else{
@@ -279,7 +279,7 @@ class User extends Base{
      * @return void
      */
     public function levelUser(){
-        $info = UserLevel::levelUser($this->user->id,1);
+        $info = SystemUserLevel::levelUser($this->user->id,1);
         if($info){
             return json(['code'=>200,'msg'=>'成功','data' => $info]);  
         }

@@ -7,7 +7,7 @@
  */
 namespace app\system\controller\api\v1;
 use app\system\controller\api\Base;
-use app\common\model\Member;
+use app\common\model\SystemMember;
 use app\common\event\Passport;
 use app\common\facade\Alisms as AppAlisms;
 
@@ -21,7 +21,7 @@ class Alisms extends Base {
             $data = [
                 'phone_id'  => $this->request->param('phone/s')
             ];
-            $validate = $this->validate($data,'AliSms.getsms');
+            $validate = $this->validate($data,'Sms.getsms');
             if(true !== $validate){
                 return json(['code'=>0,'message'=>$validate]);
             }
@@ -40,11 +40,11 @@ class Alisms extends Base {
             $data = [
                 'phone_id'  => $this->request->param('phone/s')
             ];
-            $validate = $this->validate($data,'AliSms.getsms');
+            $validate = $this->validate($data,'Sms.getsms');
             if(true !== $validate){
                 return json(['code'=>0,'message'=>$validate]);
             }
-            $user  = Member::where(['phone_id' => $data['phone_id']])->find();
+            $user  = SystemMember::where(['phone_id' => $data['phone_id']])->find();
             if(isset($user)) {
                 return json(['code'=>0,'message' => "手机已被注册"]);
             }
@@ -63,7 +63,7 @@ class Alisms extends Base {
             $data = [
                 'phone_id'  => $this->request->param('phone/s')
             ];
-            $validate = $this->validate($data,'AliSms.getsms');
+            $validate = $this->validate($data,'Sms.getsms');
             if(true !== $validate){
                 return json(['code'=>0,'message'=>$validate]);
             }
@@ -74,7 +74,7 @@ class Alisms extends Base {
                     return json(['code'=>0,'message'=>"请确认手机号输入正确"]);
                 }
             }
-            $user  = Member::where(['phone_id' => $data['phone_id']])->find();
+            $user  = SystemMember::where(['phone_id' => $data['phone_id']])->find();
             if(empty($user)) {
                 return json(['code'=>0,'message'=>"用户不存在"]);
             }
