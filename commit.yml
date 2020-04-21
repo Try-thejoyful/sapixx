@@ -3,72 +3,12 @@ branches: {
   }
 fileChange:
   /update:
-    newFile: !uuid 'ab77a8597c0dcc6555afa56380af05b3b5c4ce7a'
-    oldFile: null
-  /update/1.8.1:
-    newFile: !uuid '07756c26b8e3fbc73d51a29d14be8e3656fc6573'
-    oldFile: null
-  /update/1.8.1/application:
-    newFile: !uuid 'ff3b230633f27594ba91eb6cd258ccab7d88740b'
-    oldFile: null
-  /update/1.8.1/application/common:
-    newFile: !uuid '82dae06e6506d9b2561b103210ab58b2296e4a33'
-    oldFile: null
-  /update/1.8.1/application/common/model:
-    newFile: !uuid '1b16b21ea30b4a581b5d00f3c5ba08736412604e'
-    oldFile: null
-  /update/1.8.1/application/common/model/SystemMemberBank.php:
-    newFile: !uuid 'af85130a316e34922e51bd545e5db7b673156135'
-    oldFile: null
-  /update/1.8.1/application/common/model/SystemMemberBankBill.php:
-    newFile: !uuid 'adff7ace013a51e93331688ae0570b7658fd4292'
-    oldFile: null
-  /update/1.8.1/application/common/model/SystemMemberMiniappOrder.php:
-    newFile: !uuid 'e98a39007d221e01e8814a1c3739ae66fcae4ad3'
-    oldFile: null
-  /update/1.8.1/application/system:
-    newFile: !uuid 'ab3ecd4fff7fc1fab65721463f48a080327d5999'
-    oldFile: null
-  /update/1.8.1/application/system/controller:
-    newFile: !uuid '8a2a6c7cc956e3596ecb799b6d3b065390b4a675'
-    oldFile: null
-  /update/1.8.1/application/system/controller/api:
-    newFile: !uuid 'cac5d2dba4e373046f86b5bafae2c820a7a2db1f'
-    oldFile: null
-  /update/1.8.1/application/system/controller/api/v1:
-    newFile: !uuid '1b4eee5c86fd37933697c19533775fbc0dc11439'
-    oldFile: null
-  /update/1.8.1/application/system/controller/api/v1/Notify.php:
-    newFile: !uuid '2eea03c4019bb99a31be37e478fc97ec0ae2bfe3'
-    oldFile: null
-  /update/1.8.1/application/system/controller/passport:
-    newFile: !uuid '9a537f452b5bd6a993298615171d06cee8fe78ac'
-    oldFile: null
-  /update/1.8.1/application/system/controller/passport/Appshop.php:
-    newFile: !uuid '8529ecfef76debac2bec6e2e6b74d38e495f5153'
-    oldFile: null
-  /update/1.8.1/application/system/controller/passport/Bank.php:
-    newFile: !uuid '0c79821b4af34a0396c8c2be59c4234267d14c20'
-    oldFile: null
-  /update/1.8.1/application/system/controller/passport/Login.php:
-    newFile: !uuid '15b8e517bf3e14fc14a83fe61f96d0d53f6710bf'
-    oldFile: null
-  /update/1.8.1/application/system/controller/passport/Member.php:
-    newFile: !uuid '644e09d0da8cdcfcf03fc1305476516fbf9af99b'
-    oldFile: null
-  /update/1.8.1/application/system/controller/passport/Setting.php:
-    newFile: !uuid 'd038c37641c659dfb3de4e5658171b6daec1aeb0'
-    oldFile: null
-  /update/1.8.1/application/system/validate:
-    newFile: !uuid '283864175d608b4baf179826e6b3edda784c21ee'
-    oldFile: null
-  /update/1.8.1/application/system/validate/MemberBank.php:
-    newFile: !uuid 'ca4fc8fb3dae7baa4c60e8b3eb6d6487b50299be'
-    oldFile: null
+    newFile: !uuid 'b37706b11149a12f21f5628fafc7c8fefa743e07'
+    oldFile: !uuid 'ab77a8597c0dcc6555afa56380af05b3b5c4ce7a'
   /update/README.md:
-    newFile: !uuid 'ef751e920f0973a80e04eb6a48a55e57192b02fd'
-    oldFile: null
-gitCommitId: !uuid '3f3b30b91807253183aba6a3e8351d63900a02e3'
+    newFile: !uuid 'c28b33e36f0461cb3132ae9a8025903f076a1d71'
+    oldFile: !uuid 'ef751e920f0973a80e04eb6a48a55e57192b02fd'
+gitCommitId: !uuid '71621e59bc9fb084b39da64471fd8edf04b89d19'
 renames: {
   }
-revisionId: 58
+revisionId: 59
