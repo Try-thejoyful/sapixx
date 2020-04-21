@@ -22,13 +22,12 @@ class Alisms{
     /**
      * 默认短信发送接口
      */
-    public function putSms($phone_id,$member_id = 0,$appname = null){
+    public function putSms($phone_id,$member_id = 0){
         //手机号验证码
         $info = SystemApis::config('alisms');
         if(!$info){
             return ['code'=>0,'message'=>'服务商未配置短信服务'];
         }
-        $data['product']  = empty($appname) ? $info['product'] : $appname;
         $data['phone_id'] = $phone_id;
         $data['code']     = getcode(6);
         if($member_id > 0 && !empty($info['price'])){

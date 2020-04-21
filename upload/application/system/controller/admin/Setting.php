@@ -183,7 +183,6 @@ class Setting extends Admin{
                 'aes_key'   => $this->request->param('aes_key/s'),
                 'secret'    => $this->request->param('secret/s'),
                 'sign_name' => $this->request->param('sign_name/s'),
-                'product'   => $this->request->param('product/s'),
                 'tpl_id'    => $this->request->param('tpl_id/s'),
                 'price'     => $this->request->param('price/s'),
             ];
