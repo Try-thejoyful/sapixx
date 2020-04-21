@@ -13,5 +13,4 @@ class SystemMemberBankBill extends Model{
 
     protected $pk = 'id';
 
-
 }

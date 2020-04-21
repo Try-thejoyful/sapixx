@@ -12,7 +12,7 @@ use app\common\model\SystemMemberBank;
 use app\common\model\SystemMemberBankBill;
 use app\common\model\SystemMemberBankRecharge;
 use app\common\facade\WechatPay;
-use think\facade\Request;
+
 
 class Bank extends Common{
 
@@ -54,47 +54,41 @@ class Bank extends Common{
      */
     public function pay(){
         if(request()->isAjax()) {
-            $payType = Request::param('payType/d');
-            $money   = Request::param('money/d');
-            if(empty($money) || $money < 10){
-                return enjson(204, '最小大于10元');
-            }
-            $data = [
-                'money'     => $money,
-                'member_id' => $this->user->id,
+            $param = [
+                'payType'   => $this->request->param('payType/d',0),
+                'money'     => $this->request->param('money/d',10),
                 'order_sn'  => order_no(),
             ];
-            $rel = SystemMemberBankRecharge::order($data);
-            if ($rel) {
-                if($payType == 0){
-                    $config = SystemApis::Config('wepay');
-                    $order = [
-                        'trade_type'   => 'NATIVE',
-                        'body'         => '充值',
-                        'out_trade_no' => $data['order_sn'],
-                        'total_fee'    => $data['money'] * 100,   //分
-                        'mch_id'       => $config['mch_id'],
-                        'appid'        => $config['app_id'],
-                        'notify_url'   => api(1,'system/notify/index'),
-                    ];
-                    $result = WechatPay::doPay()->order->unify($order);
-                    if($result['return_code'] == 'SUCCESS'){
-                        if($result['result_code'] == 'SUCCESS'){
-                            return enjson(200,'操作成功',$result);
-                        }else{
-                            return enjson(0,$result['return_msg']);
-                        }
-                    }else{
-                        return enjson(0,$result['return_msg']);
-                    }
-                }elseif($payType == 1){
-                    //支付宝
-                }else{
-                    return enjson(0);
-                }
-            } else {
-                return enjson(0);
+            $validate = $this->validate($param,'MemberBank.recharge');
+            if(true !== $validate){
+                return json(['code'=>0,'msg'=>$validate]);
             }
+            $rel = SystemMemberBankRecharge::order(['money' => $param['money'],'member_id' => $this->user->id,'order_sn'  => $param['order_sn']]);
+            if ($rel) {
+                switch ($param['payType']) {
+                    case 1:
+                        # 支付宝
+                        break;
+                    default:
+                        $config = SystemApis::Config('wepay');
+                        $order = [
+                            'trade_type'   => 'NATIVE',
+                            'body'         => '充值',
+                            'out_trade_no' => $param['order_sn'],
+                            'total_fee'    => $param['money'] * 100,//分
+                            'mch_id'       => $config['mch_id'],
+                            'appid'        => $config['app_id'],
+                            'notify_url'   => api(1,'system/notify/index'),
+                        ];
+                        $result = WechatPay::doPay()->order->unify($order);
+                        if($result['return_code'] == 'SUCCESS' && $result['result_code'] == 'SUCCESS'){
+                            return enjson(200,'操作成功',$result);
+                        }
+                        return enjson(0,$result['return_msg']);
+                        break;
+                }
+            }
+            return enjson(0);
         }else{
             $view['pathMaps'] = [['name'=>'财务管理','url'=>'javascript:;'],['name'=>'账户充值','url'=>'javascript:;']];   
             return view()->assign($view);

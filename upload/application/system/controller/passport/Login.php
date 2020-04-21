@@ -112,12 +112,13 @@ class Login extends Common{
             $userinfo  = SystemMember::where(['id' => $userCloud->member_id])->find();
         }
         if(empty($userCloud) && empty($userinfo)){
-            $data['username']    = '腾讯云'.getcode(5);
-            $data['password']    = password_hash(md5($json->data->userOpenId),PASSWORD_DEFAULT);
-            $data['login_time']  = time();
-            $data['login_ip']    = request()->ip();
-            $data['update_time'] = time();
-            $data['create_time'] = time();
+            $data['username']      = '腾讯云'.getcode(5);
+            $data['password']      = password_hash(md5($json->data->userOpenId),PASSWORD_DEFAULT);
+            $data['safe_password'] = password_hash(md5('123456'),PASSWORD_DEFAULT);  
+            $data['login_time']    = time();
+            $data['login_ip']      = request()->ip();
+            $data['update_time']   = time();
+            $data['create_time']   = time();
             $userinfo =  SystemMember::create($data);
             if($userinfo){
                 SystemMemberCloud::create(['member_id'=>$userinfo->id,'openId'=>$json->data->userOpenId,'unionId'=>$json->data->userUnionId,'create_time'=> time()]);

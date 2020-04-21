@@ -84,20 +84,23 @@ class Appshop extends Common{
             $order['update_var'] = (int)$miniapp->template_id;
             $order['start_time'] = time();
             $order['end_time']   = time() + 31536000;
+            //创建订单、账单、扣费
             $id = SystemMemberMiniappOrder::insertGetId($order);
             SystemMemberBank::moneyUpdate($this->user->id,-$miniapp->sell_price);
-            SystemMemberBankBill::create(['state' => 1,'money' => $miniapp->sell_price,'member_id' => $this->user['id'],'message' => '购买应用程序' . $data['title'],'update_time' => time()]);
-            $member_miniapp_id = SystemMemberMiniapp::insertGetId(['miniapp_order_id' => $id,'member_id' => $this->user['id'],'miniapp_id' => $data['id'],'appname' => $data['title'],'create_time' => time()]);
+            SystemMemberBankBill::create(['state' => 1,'money' => $miniapp->sell_price,'member_id' => $this->user->id,'message' => '购买应用程序' . $data['title'],'update_time' => time()]);
+            //同步创建客户应用并生成服务ID
+            $member_miniapp_id = SystemMemberMiniapp::insertGetId(['miniapp_order_id' => $id,'member_id' => $this->user->id,'miniapp_id' => $data['id'],'appname' => $data['title'],'create_time' => time()]);
             SystemMemberMiniapp::where(['id' => $member_miniapp_id])->update(['service_id' => uuid(3,true,$member_miniapp_id)]); //生成应用服务ID
-            Passport::setMiniapp(['member_id' => $this->user['id'],'miniapp_id' => $miniapp->id,'member_miniapp_id' => $member_miniapp_id]);  //设置登录
+            //设置当前管理的应用ID
+            Passport::setMiniapp(['member_id' => $this->user->id,'miniapp_id' => $miniapp->id,'member_miniapp_id' => $member_miniapp_id]);  //设置登录
             return json(['code'=>200,'msg'=>'开通成功,授权你的公众号或小程序即可开始使用','parent' => 1]);
         }else{
             $view['info']  = SystemMiniapp::where(['id' => $input,'is_lock' => 0])->find();
             if(!$view['info']){
                 return $this->error("404 NOT FOUND");
             }
-            $view['bank']    = SystemMemberBank::where(['member_id' => $this->user['id']])->find();
-            $view['miniapp'] = SystemMemberMiniappOrder::where(['member_id' => $this->user['id'],'miniapp_id' => $input])->count(); 
+            $view['bank']    = SystemMemberBank::where(['member_id' => $this->user->id])->find();
+            $view['miniapp'] = SystemMemberMiniappOrder::where(['member_id' => $this->user->id,'miniapp_id' => $input])->count(); 
             return view()->assign($view);
         }
    }

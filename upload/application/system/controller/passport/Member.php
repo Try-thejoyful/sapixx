@@ -97,7 +97,7 @@ class Member extends Common{
             //验证码通过
             $result = SystemMember::updateSafePasspord($this->user->id,$data['safepassword']);
             if($result){
-                return json(200,'修改成功',['url' => url('system/passport.member/index')]);
+                return enjson(200,'修改成功',['url' => url('system/passport.member/index')]);
             }else{
                 return enjson(0,'修改失败');
             } 

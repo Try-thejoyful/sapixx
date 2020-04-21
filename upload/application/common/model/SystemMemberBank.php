@@ -19,13 +19,6 @@ class SystemMemberBank extends Model{
     }
 
     /**
-     * 帐号余额
-     */
-    public function bank(){
-        return self::view('member_bank','*')->view('member','username','member_bank.user_id = member.id')->order('id desc')->paginate(10);
-    }
-
-    /**
      * 查询账号金额够不够
      *
      * @param int $member_id
@@ -53,16 +46,13 @@ class SystemMemberBank extends Model{
      * @return void
      */
     public static function moneyUpdate($member_id,$money){
-        $bank = MemberBank::where(['member_id' => $member_id])->find();
+        $bank = self::where(['member_id' => $member_id])->find();
         if ($bank) {
-            MemberBank::where(['member_id' => $member_id])->update(['money' => $money + $bank->money, 'update_time' => time()]);
+            $bank->money =  ['inc',$money];
+            $bank->update_time = time();
+            return $bank->save();
         } else {
-            $data = [
-                'member_id'   => $member_id,
-                'money'       => $money,
-                'update_time' => time(),
-            ];
-            MemberBank::create($data);
+            return self::create(['member_id' => $member_id,'money' => $money,'update_time' => time()]);
         }
     }
 }

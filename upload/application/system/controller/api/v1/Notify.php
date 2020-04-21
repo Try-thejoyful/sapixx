@@ -1,4 +1,10 @@
 <?php
+/**
+ * @copyright   Copyright (c) 2017 https://www.sapixx.com All rights reserved.
+ * @license     Licensed (http://www.apache.org/licenses/LICENSE-2.0).
+ * @author      pillar<ltmn@qq.com>
+ * 系统支付回调
+ */
 namespace app\system\controller\api\v1;
 use app\common\facade\WechatPay;
 use app\common\model\SystemMemberBank;
@@ -15,8 +21,8 @@ class Notify extends Controller{
      */
     public function index(){
         try {
-            $response = WechatPay::doPay()->handlePaidNotify(function($message,$fail){
-                $rel = SystemMemberBankRecharge::where(['order_sn' => $message['out_trade_no'],'state' => 0])->find();
+             $response = WechatPay::doPay()->handlePaidNotify(function($message,$fail){
+                $rel = SystemMemberBankRecharge::where(['order_sn' =>$message['out_trade_no'],'state' => 0])->find();
                 if (empty($rel)) {
                     return true;
                 }
@@ -27,10 +33,10 @@ class Notify extends Controller{
                             if ($ispay['result_code'] === 'SUCCESS') {
                                 if ($ispay['trade_state'] === 'SUCCESS'){
                                     if($ispay['total_fee'] == $rel->money * 100){
-                                        $data['state']          = 1;
-                                        $data['update_time']    = time();
-                                        $data['transaction_id'] = $message['transaction_id'];
-                                        SystemMemberBankRecharge::where(['id' => $rel->id])->update($data);
+                                        $rel->state =1;
+                                        $rel->update_time = time();
+                                        $rel->transaction_id = $ispay['transaction_id'];;
+                                        $rel->save();
                                     }
                                     $memberBankBill = new SystemMemberBankBill();
                                     $memberBankBill->money       = $ispay['total_fee']/100;
