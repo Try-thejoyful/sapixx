@@ -7,6 +7,7 @@
  */
 namespace app\fastshop\controller;
 use app\common\controller\Manage;
+use app\common\model\SystemMember;
 
 class Auth extends Manage
 {
@@ -25,7 +26,7 @@ class Auth extends Manage
      * 员工管理
      */
     public function index(){
-        $view['list'] = model('Member')->where(['bind_member_miniapp_id' => $this->member_miniapp_id,'parent_id' => $this->user->id])->order('id desc')->paginate(20);
+        $view['list'] = SystemMember::where(['bind_member_miniapp_id' => $this->member_miniapp_id,'parent_id' => $this->user->id])->order('id desc')->paginate(20);
         return view()->assign($view);
     }
 
