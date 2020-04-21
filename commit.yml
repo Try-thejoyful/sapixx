@@ -3,48 +3,21 @@ branches: {
   }
 fileChange:
   /upload:
-    newFile: !uuid '54e282c1c64d126d23f4d70affdc6bc902889b1f'
-    oldFile: !uuid 'a8275366f107778da64ef6d6f4c4f01e013d7307'
+    newFile: !uuid '49119810c35256a4425fd3c41c3f4074f89a4c4c'
+    oldFile: !uuid '54e282c1c64d126d23f4d70affdc6bc902889b1f'
   /upload/application:
-    newFile: !uuid 'a70ae745c7634d6c85c1852efd266360a8e60103'
-    oldFile: !uuid '190a9ac246e65d0314f331740113cce09fbd13af'
-  /upload/application/common:
-    newFile: !uuid 'e8baf25c0d0fafe1d24e20e65efac50bf3bfeaf5'
-    oldFile: !uuid 'e91e0c8dea28db9900301e9cb855cc144dce6a54'
-  /upload/application/common/facade:
-    newFile: !uuid 'e75473053fe2b61ea7fcbe17748409980b803366'
-    oldFile: !uuid '432b3006639081df689b063fc7afe8e26dbbad12'
-  /upload/application/common/facade/library:
-    newFile: !uuid 'ce90687d7dc9c627d5c113d92a0f62c2af2238d4'
-    oldFile: !uuid 'b41a547e661a350a826c1df657648ba2c22465d1'
-  /upload/application/common/facade/library/Alisms.php:
-    newFile: !uuid '31b5b8946403932f01c91b0d16997c030c2105b7'
-    oldFile: !uuid '5e55d457e6407b96d1de4a204805eb81276014c3'
-  /upload/application/system:
-    newFile: !uuid 'f6097b1bdd771ebe49cc3eb884f2bc1ca29f76d8'
-    oldFile: !uuid '853385603486d9e05dc1d4eda7f95afb147dc7cc'
-  /upload/application/system/controller:
-    newFile: !uuid 'a0d319d9df3abfcd66e2dc1c52c32b9a251b9ec0'
-    oldFile: !uuid '6a9ee627ec779c146a55cbc212efab14ddb91a1d'
-  /upload/application/system/controller/admin:
-    newFile: !uuid 'b0a6a42547618b484ad39de60f8860abeac1d6ff'
-    oldFile: !uuid '5b33417c55ffa80d88c1f670343e6341d7720916'
-  /upload/application/system/controller/admin/Setting.php:
-    newFile: !uuid 'ce9d31338ee8ee0b576a8791b9a35a90f9840d54'
-    oldFile: !uuid '8691eb00fbd0b2ad4ba6c6dcd469e8e90b6f170d'
-  /upload/application/system/view:
-    newFile: !uuid '9a92e1a1b5160f2d605fc316438305a43f52e728'
-    oldFile: !uuid 'd2d1932c026cbd04caf82ffc3c0efd735c19d9ee'
-  /upload/application/system/view/admin:
-    newFile: !uuid '6aa9b125b8f6d8071b0009ce9e0dc02e82f6e5d7'
-    oldFile: !uuid 'ed2e30012ac269152cd6a93f27e226d721f63cd4'
-  /upload/application/system/view/admin/setting:
-    newFile: !uuid 'a1d76e4b225f6771eadf5c31537d2daea75b1e91'
-    oldFile: !uuid '6f2191141965151c963d48cbe8f0a0772223d472'
-  /upload/application/system/view/admin/setting/ali_sms.html:
-    newFile: !uuid '03c086713bd80e90d5adadf23429b816f17c7141'
-    oldFile: !uuid 'f5ee3189a74e4bbcaf23ebc0b23d10d823e7bd79'
-gitCommitId: !uuid 'cec6102545ad5ed48af44c99e60b5c7465e5d200'
+    newFile: !uuid '98cdc1acd81a550fea0d0f9c4e9b8d77f020d00b'
+    oldFile: !uuid 'a70ae745c7634d6c85c1852efd266360a8e60103'
+  /upload/application/fastshop:
+    newFile: !uuid '8166000074e4d6ea309820324efdb11eade1ad6e'
+    oldFile: !uuid '96c45ab2d46b5ef50cf4e88d38b99463028efc14'
+  /upload/application/fastshop/controller:
+    newFile: !uuid 'df4f6411729819f74df019c00d80eb863f5a939d'
+    oldFile: !uuid '9040c7530fed77ae36438f054a75b8b82f69b61d'
+  /upload/application/fastshop/controller/Auth.php:
+    newFile: !uuid 'b93ea319d7d488a8e99405ab43d01f230c4f2371'
+    oldFile: !uuid 'c211d9c0f45316b2e289edf5e3c830bd702cb0ab'
+gitCommitId: !uuid 'a42bb77f90c2422c1b735da565d45c598f2f974e'
 renames: {
   }
-revisionId: 60
+revisionId: 61
