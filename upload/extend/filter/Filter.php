@@ -119,8 +119,18 @@ class Filter {
      * @return array
      */
     public static function filter_path($path) {
-        $path = str_replace(array("'",'#','=','`','$','%','&',';'), '', $path);
+        $path = str_replace(array("'",'#','=','`','$','%','&',';','>'), '', $path);
         return rtrim(preg_replace('/(\/){2,}|(\\\){1,}/', '/', $path), '/');
+    }
+
+    /**
+     * 严格过滤目录（任意路径参数）
+     * @param string $path
+     * @return void
+     */
+    public static function  filter_path_strict($path){
+        $path = self::filter_str(str_replace(array('\\','../','./','..','\'','//'),array('/','','','','',''),self::filter_path($path)));
+        return self::filter_sql($path);
     }
 
     /**
