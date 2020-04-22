@@ -25,7 +25,7 @@ class AppInit{
         define('PATH_TOOT',Env::get('root_path'));
         define('PATH_APP',Env::get('app_path'));
         define('PATH_PUBLIC', PATH_TOOT.'public'.DS);
-        define('PATH_THEMES', PATH_PUBLIC.'themes'.DS);
+        define('PATH_THEMES', PATH_TOOT.'themes'.DS);
         define('PATH_RES', PATH_PUBLIC.'res'.DS); 
         define('PATH_STATIC', PATH_PUBLIC.'static'.DS); 
     }

@@ -33,6 +33,8 @@ return [
     // 静态资源
     'tpl_replace_string'  =>  [
         '__STATIC__' => '/static',
+        '__RES__'    => '/res',
+        '__THEMES__' => '/themes',
         '__PUBLIC__' => '/common',
     ]
 ];
