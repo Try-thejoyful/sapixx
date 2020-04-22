@@ -3,21 +3,33 @@ branches: {
   }
 fileChange:
   /upload:
-    newFile: !uuid '49119810c35256a4425fd3c41c3f4074f89a4c4c'
-    oldFile: !uuid '54e282c1c64d126d23f4d70affdc6bc902889b1f'
+    newFile: !uuid 'eac6adca3eed5d83c84792e41d9db9e2f29cd7df'
+    oldFile: !uuid '49119810c35256a4425fd3c41c3f4074f89a4c4c'
   /upload/application:
-    newFile: !uuid '98cdc1acd81a550fea0d0f9c4e9b8d77f020d00b'
-    oldFile: !uuid 'a70ae745c7634d6c85c1852efd266360a8e60103'
-  /upload/application/fastshop:
-    newFile: !uuid '8166000074e4d6ea309820324efdb11eade1ad6e'
-    oldFile: !uuid '96c45ab2d46b5ef50cf4e88d38b99463028efc14'
-  /upload/application/fastshop/controller:
-    newFile: !uuid 'df4f6411729819f74df019c00d80eb863f5a939d'
-    oldFile: !uuid '9040c7530fed77ae36438f054a75b8b82f69b61d'
-  /upload/application/fastshop/controller/Auth.php:
-    newFile: !uuid 'b93ea319d7d488a8e99405ab43d01f230c4f2371'
-    oldFile: !uuid 'c211d9c0f45316b2e289edf5e3c830bd702cb0ab'
-gitCommitId: !uuid 'a42bb77f90c2422c1b735da565d45c598f2f974e'
+    newFile: !uuid '1597169b1ae8657aa19cd3f01d7e88cd16e8a0b2'
+    oldFile: !uuid '98cdc1acd81a550fea0d0f9c4e9b8d77f020d00b'
+  /upload/application/common:
+    newFile: !uuid '92c295eb154f218adebbfff4479bbf7547e62ae7'
+    oldFile: !uuid 'e8baf25c0d0fafe1d24e20e65efac50bf3bfeaf5'
+  /upload/application/common/behavior:
+    newFile: !uuid 'b5ebe6bb4409bb88209e19e04f51c12710d2d822'
+    oldFile: !uuid '8f16a1c33ce71d4d5693ddd7f8a97fabd6309755'
+  /upload/application/common/behavior/AppInit.php:
+    newFile: !uuid '22e30bcabcb5d27b765a110df7bc014de6c6e4d3'
+    oldFile: !uuid 'c9fe385528fb808ce131b41402d37a69c65d0bcf'
+  /upload/extend:
+    newFile: !uuid 'aab75625e4a162c14bb14963a8348d2559715dd4'
+    oldFile: !uuid 'df3efced891eba0227200d2edf1144609b684d1e'
+  /upload/extend/filter:
+    newFile: !uuid 'd18696f409ecc4322035ff013a66b12f59ccbe06'
+    oldFile: !uuid '8ef7227ee74bf5c9e4e6bdfe6fc02f4575ce06f6'
+  /upload/extend/filter/Filter.php:
+    newFile: !uuid 'b8f7d0d2dfedb2318cda4a09d4c83132ba33db96'
+    oldFile: !uuid 'df5de3aab399b9491edbcfe2832ac793a8eaa8f5'
+  /upload/template.php:
+    newFile: !uuid '6e6c57189df6291aa5b83abb5ce5518530e45cbd'
+    oldFile: null
+gitCommitId: !uuid '9097d6eeccb9172a093d8ab00ff63b274a97fd0d'
 renames: {
   }
-revisionId: 61
+revisionId: 62
