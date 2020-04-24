@@ -42,7 +42,7 @@ class Admin extends Base {
         }
         if(!AdminLogin::getLoginSession()){
             AdminLogin::setlogoutSession(); 
-            return redirect('system/admin.index/logout',302);
+            return $this->redirect('system/admin.index/logout',302);
         }
         return true;
     }

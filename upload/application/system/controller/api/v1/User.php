@@ -33,9 +33,9 @@ class User extends Base{
         }
         $result  = SystemUserAddress::field('name,telphone,is_first,address,id')->where(['user_id'=>$this->user->id,'is_first'=>1])->find();
         if(empty($result)){
-            return json(['code'=>204,'msg'=>'没有内容了']);
+            return enjson(204);
         }else{
-            return json(['data'=>$result,'code'=>200,'msg'=>'成功']);
+            return enjson(200,$result);
         }
     }
     

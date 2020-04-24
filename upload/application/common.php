@@ -10,12 +10,11 @@ if (!function_exists('enjson')) {
     /**
      * 接口参数返回
      * @param mixed   $var  返回的数据
+     * @param string  $msg  返回提示语,如果是数组就自动代替未返回的参数
      * @param integer $code 状态码 200
-     * @param string  $msg  返回提示语
      * @return \think\response\Json
      */
     function enjson($code = 200,$msg = '',$var = [],$type = 'json'){
-        $data['code'] = $code;
         switch ($code) {
             case 200:
                 $error = '成功';
@@ -30,11 +29,17 @@ if (!function_exists('enjson')) {
                 $error = '失败';
                 break;
         }
-        $data['msg']  = empty($msg) ? $error : $msg;
+        if(is_array($msg) || is_object($msg)){
+            $var = $msg;
+            $data['msg'] = $error;
+        }else{
+            $data['msg'] = empty($msg) ? $error : $msg;
+        }
         if(isset($var['url'])){
             $data['url'] = $var['url'];
             unset($var['url']);
         }
+        $data['code'] = $code;
         $data['data'] = $var;
         if($type == 'array'){
             return $data;

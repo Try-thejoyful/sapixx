@@ -43,7 +43,13 @@ class Index extends Common{
      * @return json
      */
     public function appmenu($app = 'system'){
-        return json(AppConfig::menu(Filter::filter_escape($app),false));  
+        $app  = Filter::filter_escape($app);
+        $menu = null;
+        if($app == 'systemcms'){
+            $app  = 'system';
+            $menu = 'cms';
+        }
+        return json(AppConfig::menu($app,false,$menu));
     }
     /**
      * 后台登录
@@ -52,20 +58,20 @@ class Index extends Common{
         if(request()->isPost()){
             $data = [
                 '__token__'      => $this->request->param('__token__/s'),
+                'captcha'        => $this->request->param('captcha/s'),
                 'login_id'       => $this->request->param('login_id/s'),
-                'login_password' => $this->request->param('login_password/s'),
-                'captcha'        => $this->request->param('captcha/s')
+                'login_password' => $this->request->param('login_password/s')
             ];
             $validate = $this->validate($data,'Admin.login');
             if(true !== $validate){
-                return json(['code'=>0,'msg'=>$validate]);
+                return enjson(0,$validate);
             }
             $result  = SystemAdmin::login($data);
             if($result){
                 Admin::setLoginSession($result);
-                return json(['code'=>200,'msg'=>'登录成功','url' => url('system/admin.index/index')]);
+                return enjson(200,'登录成功',['url' => url('system/admin.index/index')]);
             }else{
-                return json(['code'=>0,'msg'=>'管理帐号登录失败']);
+                return enjson(0,'管理帐号登录失败');
             }
         }else{
             return view('admin/index/login'); 

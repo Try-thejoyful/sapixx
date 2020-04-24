@@ -290,6 +290,22 @@ class Util {
         return true;
     }
 
+      /**
+     * 创建文件
+     * @param string $path
+     * @param int $mode
+     */
+    public static function mkfile($path,$filecontent,$mode = 0777){
+        try {
+            $file = fopen($path,"w");
+            fwrite($file,$filecontent);
+            fclose($file);
+            return true;
+        }catch (\Exception $e) {
+            return false;
+        }
+    }  
+
     /**
      * newResponseData 下载证书接口返回数据对比后最新的一次响应数据
      * @param $key

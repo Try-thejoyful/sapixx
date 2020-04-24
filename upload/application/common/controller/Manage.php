@@ -54,6 +54,6 @@ class Manage extends Base {
             }
         }
         $getUser = Passport::getUser();
-        return $getUser ? $getUser : $this->redirect(url('system/passport.login/logout'),302);
+        return $getUser ? $getUser : $this->redirect('system/passport.login/logout',302);
     }
 }
