@@ -2,1504 +2,1528 @@
 branches: {
   }
 fileChange:
-  /upload:
-    newFile: !uuid '55cf43f2a6f419d74798ce80084dc28222c89b63'
-    oldFile: !uuid '27ae13b262bee44f08bc3b35038b60196340c937'
-  /upload/application:
-    newFile: !uuid '22cf1415567e29dd0b73c1e64a252bd37a0f9a3f'
-    oldFile: !uuid '6c69d204257cbadbc6ff1c353be564e41aabb704'
-  /upload/application/common:
-    newFile: !uuid '496b542ab39360bf8db2eef506a410d99aeb8b4a'
-    oldFile: !uuid 'fa5dbe90dd24cde05fe28be43b95d48143802399'
-  /upload/application/common.php:
-    newFile: !uuid 'ade4321d0cf74ea30c5213bcb4549abd5d6a0685'
-    oldFile: !uuid '6f5c94bf5cc97c3cd6625868847c17c34746e7a3'
-  /upload/application/common/controller:
-    newFile: !uuid '65b1d5362b9d5e2caec99cf23087b7b59e023b13'
-    oldFile: !uuid '4f252539e0d1ce1f7ece0e25cf4abd57dc7afb54'
-  /upload/application/common/controller/Admin.php:
-    newFile: !uuid '4c32a2feefaedaf53c912995b99e60d59dd0d50f'
-    oldFile: !uuid 'ff1456caef82071c14478ca1c2df181c89f6042d'
-  /upload/application/common/controller/Api.php:
-    newFile: !uuid 'c1226c5e951ed7bc35afbd015ed60616c0765fe4'
-    oldFile: !uuid '07c3392adfb408e58674e2a0b9d21ab118342a64'
-  /upload/application/common/controller/Base.php:
-    newFile: !uuid 'e1a99b47c3144a0a50a74e4370655cb811bfcb7e'
-    oldFile: !uuid 'd1d320e93b4baa81f4cdbe30cf9c9ced0b30f86a'
-  /upload/application/common/controller/Home.php:
-    newFile: !uuid '16e72c2341797668572d427e784cf72a04ec7861'
-    oldFile: !uuid '393a5257e5193fdd309832988e257ee32fbedc5e'
-  /upload/application/common/controller/Manage.php:
-    newFile: !uuid 'c8bdc03616bae9e31cd48be4176404c293a543c8'
-    oldFile: !uuid '1b8d14a66aeec265e26c035098dd85938168a8f5'
-  /upload/application/common/controller/Official.php:
-    newFile: !uuid '46aa6d565a2905aac20182b0fe69e9c24ebed651'
-    oldFile: !uuid 'c34548f7fd360acc65457ff2a0b85e1edacc4cdb'
-  /upload/application/common/event:
-    newFile: !uuid 'f8bfc35813e66ae2463d38f141417fff0ddca575'
-    oldFile: !uuid 'dbf78b97313f6959bf186acd37314e0065a21ac5'
-  /upload/application/common/event/User.php:
-    newFile: !uuid '2d67110c8f8ed69da8041c3e9cac78e1b6a4cb31'
-    oldFile: !uuid '4c0f90eed09287c5e4db9c4753579941ca0b9b16'
-  /upload/application/common/facade:
-    newFile: !uuid '1109b2fe7864606e453b375eb0dba5f35f2e5e2f'
-    oldFile: !uuid 'e75473053fe2b61ea7fcbe17748409980b803366'
-  /upload/application/common/facade/library:
-    newFile: !uuid '4f01115d81fdbed48f6c022890d71a28577c8027'
-    oldFile: !uuid 'ce90687d7dc9c627d5c113d92a0f62c2af2238d4'
-  /upload/application/common/facade/library/Alisms.php:
-    newFile: !uuid '0f728c73a90cf9ecfe71c0391daa4624f21fe166'
-    oldFile: !uuid '31b5b8946403932f01c91b0d16997c030c2105b7'
-  /upload/application/common/model:
-    newFile: !uuid 'a7d1995f66c166071a1fd822711a628150bbc3ca'
-    oldFile: !uuid '5c24bdb94415d5784b7f65778065b20f80502f27'
-  /upload/application/common/model/SystemMember.php:
-    newFile: !uuid 'a21b62ccc1c1bc7c26ffcb7b03ddc07ad2e53ec1'
-    oldFile: !uuid '4708000cdafbd78c84928106d8a68b1df3e319c9'
-  /upload/application/common/model/SystemMiniapp.php:
-    newFile: !uuid 'c1c86b97c04aa3b04a174fc61cfe580e44d7d344'
-    oldFile: !uuid '205afca169077e4a9ad4843f3b8441ad9c172c3f'
-  /upload/application/common/model/SystemUser.php:
-    newFile: !uuid '44f260d5666d1b06736d3c2059d0c36bd7c113f6'
-    oldFile: !uuid 'c73b5b870de6e659f4a3031decb4329c1eaabfa3'
-  /upload/application/demo:
-    newFile: !uuid '0331c4671109d11f25e817d1d9b1e2471e1773f8'
-    oldFile: null
-  /upload/application/demo/common.php:
-    newFile: !uuid 'e4258c75ba7ffcdeff6221c46af0aa5744a5fd07'
-    oldFile: null
-  /upload/application/demo/config:
-    newFile: !uuid 'f0d461d23497a099ff5c03d35dbb3c60a41480d8'
-    oldFile: null
-  /upload/application/demo/config/admin.php:
-    newFile: !uuid 'ae18f1e703ca8863dd2dcad3845e4a952c1ab16b'
-    oldFile: null
-  /upload/application/demo/config/auth.php:
-    newFile: !uuid '68742cbf5b63fb322579c99a5561d865d0ab52ec'
-    oldFile: null
-  /upload/application/demo/config/menu.php:
-    newFile: !uuid '8f2defe7e1dab95649308db67c8045778b039774'
-    oldFile: null
-  /upload/application/demo/config/template.php:
-    newFile: !uuid '98e44a6a75ec8824f07c04243faab33d067a6c8c'
-    oldFile: null
-  /upload/application/demo/config/version.php:
-    newFile: !uuid '676912ad4c90deb8a3d0ca7515866b7df3352b3a'
-    oldFile: null
-  /upload/application/demo/controller:
-    newFile: !uuid '5273a6787ffbfe11b2cea1d15346943eb01d977c'
-    oldFile: null
-  /upload/application/demo/controller/admin:
-    newFile: !uuid 'c0f413a06849f1bf27744b9e8ab95225bc01bd06'
-    oldFile: null
-  /upload/application/demo/controller/admin/Index.php:
-    newFile: !uuid '33c1ba5f4ac6df61def875f046412436b96022cb'
-    oldFile: null
-  /upload/application/demo/controller/api:
-    newFile: !uuid 'c8e8b0d3eff334baced63eb9dd176f1cf6997df4'
-    oldFile: null
-  /upload/application/demo/controller/api/Base.php:
-    newFile: !uuid 'fa60e387e2a632d80d5f0b45ff20d4e4f8e81b7c'
-    oldFile: null
-  /upload/application/demo/controller/api/v1:
-    newFile: !uuid 'd2e18f53992cd0ae62489fb2d4303f3e1face2ea'
-    oldFile: null
-  /upload/application/demo/controller/api/v1/Index.php:
-    newFile: !uuid 'd4aa671c17471681692b8f78adce108deae6f530'
-    oldFile: null
-  /upload/application/demo/controller/home:
-    newFile: !uuid '40b3d2f29555a4d0878d0e1d8c5e4f3a8ac09718'
-    oldFile: null
-  /upload/application/demo/controller/home/Index.php:
-    newFile: !uuid '51a54015a1e18a9b66b1ef7ca98aaaf567aab0e4'
-    oldFile: null
-  /upload/application/demo/controller/home/Mp.php:
-    newFile: !uuid '7f986ecbafe79301064bacaddc63ce75f2c6fc0b'
-    oldFile: null
-  /upload/application/demo/controller/manage:
-    newFile: !uuid 'ad3cbe2e3429fddcb4356eb002d271fb32b864b9'
-    oldFile: null
-  /upload/application/demo/controller/manage/Index.php:
-    newFile: !uuid 'ce31a9a6a1577f04b84035150f25f8c0d419d03b'
-    oldFile: null
-  /upload/application/demo/model:
-    newFile: !uuid 'eb2451c589c6a3f408140ba1786794febe9c0188'
-    oldFile: null
-  /upload/application/demo/model/DemoHello.php:
-    newFile: !uuid '3d98bcac4ed96e7221e5b91a102bdf4d4fd6c927'
-    oldFile: null
-  /upload/application/demo/validate:
-    newFile: !uuid '2f9bd5da3e0d26571972502921db5211afde3632'
+  /README.md:
+    newFile: !uuid 'b7ebb93cf4e4b3e4579efc0dc9b3ee1574bc233a'
+    oldFile: !uuid '7f728f97363fa808c265eb5c87b46eec18fb2a2c'
+  /mini_program:
+    newFile: !uuid '46ca22a2c8eff4bf69d0a34b0c32f56d1aad572b'
+    oldFile: !uuid 'e87d436e77f39f6c942cca522217f2ee46bb90e9'
+  /mini_program/README.md:
+    newFile: !uuid '880780af5879877164236c5633236a02f85c5274'
+    oldFile: !uuid '1f7e8e94d2caa8a8854cc81f2e7989554e69b533'
+  /mini_program/fastshop:
+    newFile: !uuid '1cc1d8e5f55411a808e80418a5f2aac07e69ffe5'
+    oldFile: !uuid '3df3dbb06b4d79135c6b49eec6cad0fe78cb1fbf'
+  /mini_program/fastshop/ext.json:
+    newFile: !uuid '921bb52043ca3146b976ff6aada68322192924ba'
+    oldFile: !uuid '9d30f9e9fd5cf90338b55778d31a513bc3ce5d4a'
+  /mini_program/fastshop/project.config.json:
+    newFile: !uuid '5a024a3f2066eaff6f88e01aabf416ad793f1850'
+    oldFile: !uuid '0a0750d09c1f862ecea321d672ba4a0af4b83c2e'
+  /mini_program/green:
+    newFile: !uuid '189190ce6ac7de05f2892af33728fa1dac2278af'
     oldFile: null
-  /upload/application/demo/validate/Hello.php:
-    newFile: !uuid 'b62017fcc303527e6fd3d3dc74d3bd8408a238e5'
+  /mini_program/green/app.js:
+    newFile: !uuid 'ca1cafd3c3bd848e0988f4c09c714d4ece51ad2d'
     oldFile: null
-  /upload/application/demo/view:
-    newFile: !uuid 'd408f71b13d062846ab55bd2cd033dd706d2b9c6'
+  /mini_program/green/app.json:
+    newFile: !uuid '382b5393348fc6c701352375bdaf1ae8de271eed'
     oldFile: null
-  /upload/application/demo/view/admin:
-    newFile: !uuid '2c93b8edbe89ef04cd991341d698e9f2646ddb3c'
+  /mini_program/green/app.wxss:
+    newFile: !uuid 'c7b94d9171b3fd785b43b1d995c394df89314199'
     oldFile: null
-  /upload/application/demo/view/admin/index:
-    newFile: !uuid '64118796757cc07d166620cc9c434a15a6899d79'
+  /mini_program/green/component:
+    newFile: !uuid '1cd28da7dcab6e449aa0a01bd8cff1f4516f25f7'
     oldFile: null
-  /upload/application/demo/view/admin/index/index.html:
-    newFile: !uuid '8924c97514a85310e0b0205a81515bef8e3a840b'
+  /mini_program/green/component/error:
+    newFile: !uuid '12c3a8a7a289437198dddf9bf962a29ea2824c5b'
     oldFile: null
-  /upload/application/demo/view/layout.html:
-    newFile: !uuid '035e6602c5681bd55648aefd9ca8486fbdd34f8e'
+  /mini_program/green/component/error/index.js:
+    newFile: !uuid 'cd7dbdbd46871a6125c0640a6e71099261fd58e1'
     oldFile: null
-  /upload/application/demo/view/manage:
-    newFile: !uuid '2c93b8edbe89ef04cd991341d698e9f2646ddb3c'
+  /mini_program/green/component/error/index.json:
+    newFile: !uuid '32640e0dc44a0e9b160f85b9124714ea071ae7b6'
     oldFile: null
-  /upload/application/demo/view/manage/index:
-    newFile: !uuid '64118796757cc07d166620cc9c434a15a6899d79'
+  /mini_program/green/component/error/index.wxml:
+    newFile: !uuid 'd10c8e87621c4f7a0132ae7e46c4b0ea8172dc1a'
     oldFile: null
-  /upload/application/demo/view/manage/index/index.html:
-    newFile: !uuid '8924c97514a85310e0b0205a81515bef8e3a840b'
+  /mini_program/green/component/error/index.wxss:
+    newFile: !uuid 'c65fe655afa04bd10370de348999f1d61e737d1b'
     oldFile: null
-  /upload/application/fastshop:
-    newFile: !uuid '112e183b0f165e1da9b18e356968ea772eda3b3f'
-    oldFile: !uuid '8166000074e4d6ea309820324efdb11eade1ad6e'
-  /upload/application/fastshop/view:
-    newFile: !uuid '8532069002fae914cf0e3503f703320b7d46f1ed'
-    oldFile: !uuid 'daf721924366490f9fdc474dc54cb14b3ad7d1bb'
-  /upload/application/fastshop/view/bank:
-    newFile: !uuid '4c97ca3201fc8be343c1891c7833adcc5b2dfc57'
-    oldFile: !uuid 'e8e736ef32363930d392e9733629e9d93ca06eb2'
-  /upload/application/fastshop/view/bank/logs.html:
-    newFile: !uuid '8b52ab753b6c2ebc64674e2444ac84f5dae79c38'
-    oldFile: !uuid 'd44bcbb8cb0f79be849589458d7a62efa431ae08'
-  /upload/application/fastshop/view/group:
-    newFile: !uuid '1c829c22fc0e0fa830bac47313d0f74c85b0fbba'
-    oldFile: !uuid '70c313d79590f4a2dfbdc466030a4f365b14823a'
-  /upload/application/fastshop/view/group/add.html:
-    newFile: !uuid '35e4ab232b09e980d86166d8ee32254e23a27172'
-    oldFile: !uuid '49a0d8062c523d0cb8bd1cec39b658f2be378e89'
-  /upload/application/fastshop/view/layout.html:
-    newFile: !uuid '035e6602c5681bd55648aefd9ca8486fbdd34f8e'
-    oldFile: !uuid 'f2fa88e7815b4a248111abbd82a20c18d1820c3d'
-  /upload/application/fastshop/view/order:
-    newFile: !uuid 'dd2e0920877a52f1a7e409d0f7fd1bb7e17a0a70'
-    oldFile: !uuid '87c198c87b2b3263fcf644760e0744f92c0fdb86'
-  /upload/application/fastshop/view/order/usergift.html:
-    newFile: !uuid 'c20add9dc034a0a3018c5575a50752def9c1671d'
-    oldFile: !uuid '61e944b32cdd0ab25515ae7ce939bcfac2d3c61d'
-  /upload/application/fastshop/view/user:
-    newFile: !uuid 'd3ed585c2a82acec361e10651d78333fd976fcc3'
-    oldFile: !uuid '9bf55a09770364fa1df94fb48cd3262f47a13609'
-  /upload/application/fastshop/view/user/pyramid.html:
-    newFile: !uuid '3c0dba84fbdf8e682de9627e3a7194755a77dc86'
-    oldFile: !uuid '5131a2e6737f97066f8a2dc4dcfac8dfe7f3cd29'
-  /upload/application/green:
-    newFile: !uuid 'ee8f802b55ffb1f80fd906a53234266ae3fad392'
+  /mini_program/green/component/loading.wxml:
+    newFile: !uuid '6daccfb71fa6a6740f216a068712f0ac2f5a80da'
     oldFile: null
-  /upload/application/green/common.php:
-    newFile: !uuid '6ac35357cce1bcb6b286d4d0e063305e4a429dc0'
+  /mini_program/green/component/send:
+    newFile: !uuid '3e39300b12c25abfadabb8aabbb636da5fff9cee'
     oldFile: null
-  /upload/application/green/config:
-    newFile: !uuid '134a6bc0590d26affc4bd855946170d2ea77d0b6'
+  /mini_program/green/component/send/index.js:
+    newFile: !uuid 'cd7dbdbd46871a6125c0640a6e71099261fd58e1'
     oldFile: null
-  /upload/application/green/config/admin.php:
-    newFile: !uuid '05e0b10ebb30307622422e592b0e15902e818bcb'
+  /mini_program/green/component/send/index.json:
+    newFile: !uuid '32640e0dc44a0e9b160f85b9124714ea071ae7b6'
     oldFile: null
-  /upload/application/green/config/manage.php:
-    newFile: !uuid '0c7e95a0e1710f6ca9c971d443decfba8af1c124'
+  /mini_program/green/component/send/index.wxml:
+    newFile: !uuid 'e44e1d1e30cbf221671582a2a0d7c49c9e0cc0ee'
     oldFile: null
-  /upload/application/green/config/menu.php:
-    newFile: !uuid 'aee1260222fd92c1254f4dd6866469614e3c66d9'
+  /mini_program/green/component/send/index.wxss:
+    newFile: !uuid '539c97d3244d20927af7ec419195ec8d7b1925fc'
     oldFile: null
-  /upload/application/green/config/passport.php:
-    newFile: !uuid '80289eecb0abf8fc66e77e550b11432c9e64807c'
+  /mini_program/green/component/skeleton:
+    newFile: !uuid 'c2343babff6f7d9b181cd65e6f58377d3dcd80bc'
     oldFile: null
-  /upload/application/green/config/template.php:
-    newFile: !uuid '98e44a6a75ec8824f07c04243faab33d067a6c8c'
+  /mini_program/green/component/skeleton/index.js:
+    newFile: !uuid '3babbfa543376fc787b99e14d668537059d21748'
     oldFile: null
-  /upload/application/green/config/version.php:
-    newFile: !uuid 'd75ba75af334df17785b34156b1b58426901ea51'
+  /mini_program/green/component/skeleton/index.json:
+    newFile: !uuid '1edff93874a7d4f8634e9a78cd381b881a9d4c9a'
     oldFile: null
-  /upload/application/green/controller:
-    newFile: !uuid '2f0bc4c692a41ba4b770838a12761954752a89fe'
+  /mini_program/green/component/skeleton/index.wxml:
+    newFile: !uuid '68aff90b8d44a058db7b387e4d05b3b89cf9c79d'
     oldFile: null
-  /upload/application/green/controller/Adwords.php:
-    newFile: !uuid 'f8d7874f698115e9d61696d97e2930357803c7a4'
+  /mini_program/green/component/skeleton/index.wxss:
+    newFile: !uuid '8773b9a7c38f4058c1a4161be07aba3195b72f57'
     oldFile: null
-  /upload/application/green/controller/Bank.php:
-    newFile: !uuid 'ce15a562836b027d4caf74b2255b9d0e82f5be67'
+  /mini_program/green/component/water:
+    newFile: !uuid '4bd5389d2b2d40a66297d3ddd4acf3cb9e0822f6'
     oldFile: null
-  /upload/application/green/controller/Category.php:
-    newFile: !uuid 'c7a7ab03d37ce18b62e651c5b2c8c574b620f711'
+  /mini_program/green/component/water/index.js:
+    newFile: !uuid '462be4089b9a47e091adf30c42a46710f880a27a'
     oldFile: null
-  /upload/application/green/controller/Common.php:
-    newFile: !uuid 'b1ea0aa4ee50c1225c3047b3d63744bb19f6d348'
+  /mini_program/green/component/water/index.json:
+    newFile: !uuid '1edff93874a7d4f8634e9a78cd381b881a9d4c9a'
     oldFile: null
-  /upload/application/green/controller/Config.php:
-    newFile: !uuid '2032edfeb3119cd70077443cf49f47806bef0410'
+  /mini_program/green/component/water/index.wxml:
+    newFile: !uuid '72728fb2a0f9d9edd981c49d8a635e4d1d0da12c'
     oldFile: null
-  /upload/application/green/controller/Device.php:
-    newFile: !uuid '068bb16e09a3ad35a27a89a257df57bfba1e2bbe'
+  /mini_program/green/component/water/index.wxss:
+    newFile: !uuid '2bd36995f8f651c109988d4d5e7c0528b00cb898'
     oldFile: null
-  /upload/application/green/controller/Job.php:
-    newFile: !uuid 'e1c049c63d9b57cc8e371d3e6d77922ccb80a2e0'
+  /mini_program/green/config.js:
+    newFile: !uuid '361905e7e671bb11f06f0d01b6f1150ccf58671d'
     oldFile: null
-  /upload/application/green/controller/News.php:
-    newFile: !uuid '4b4851baf5b2a3cd7aaf6f0242ec064c655da481'
+  /mini_program/green/ext.json:
+    newFile: !uuid '7bb6c0de9d2dcc9613eda025744e0c4105636f89'
     oldFile: null
-  /upload/application/green/controller/Newscate.php:
-    newFile: !uuid 'ad4889307a23ea3cf54449318c233f72051856fd'
+  /mini_program/green/img:
+    newFile: !uuid 'ea1b1a1d5638934a37233ecd450c013c6fc278ad'
     oldFile: null
-  /upload/application/green/controller/Operate.php:
-    newFile: !uuid '380c75eaa144da609b0e92db89e2446843dcc19b'
+  /mini_program/green/img/backspace.png:
+    newFile: !uuid '84e60285191ca4eea6cc55b002a2bb267bd348bf'
     oldFile: null
-  /upload/application/green/controller/Order.php:
-    newFile: !uuid '9ce280c2aab0d54077235a8cd4e3def0a55bdbee'
+  /mini_program/green/img/bill.png:
+    newFile: !uuid '0edf446e2997d8a47ae0b79b4f910c4b5f4088b9'
     oldFile: null
-  /upload/application/green/controller/Recruit.php:
-    newFile: !uuid '4a7da3a9f1d997c7c0ea9a3b7805a3da460860ea'
+  /mini_program/green/img/card-face.png:
+    newFile: !uuid '4ba586966abeffce7d016c9b57707a68464b9e39'
     oldFile: null
-  /upload/application/green/controller/Retrieve.php:
-    newFile: !uuid '345e1c8961c46b231b719a037ab384b87fa84908'
+  /mini_program/green/img/cardbg.png:
+    newFile: !uuid '075709be55ce22659e1c3c643a4eacbab0137876'
     oldFile: null
-  /upload/application/green/controller/Shop.php:
-    newFile: !uuid '80050d2a61b2bc85f1882700c6cd83b6068e56e1'
+  /mini_program/green/img/home-hover.png:
+    newFile: !uuid '5b8f3a8e2e6f31c577e87edae213dd9115f579bc'
     oldFile: null
-  /upload/application/green/controller/Sign.php:
-    newFile: !uuid '51f41bf76d16892ee90c5524f0ee87b8559825b4'
+  /mini_program/green/img/home.png:
+    newFile: !uuid 'c619af094f90803f6633bef67287a9ad4838b870'
     oldFile: null
-  /upload/application/green/controller/Staff.php:
-    newFile: !uuid 'b4097110bd25c47cafdeec22278a6c1deec6a732'
+  /mini_program/green/img/hot.png:
+    newFile: !uuid 'dcb8106dd08f9d43cc34b0b261c173a62ea2b5bc'
     oldFile: null
-  /upload/application/green/controller/User.php:
-    newFile: !uuid '3e06d8fe0b837a280ff1b2b5226eb08c10e65c75'
+  /mini_program/green/img/icon_add.jpg:
+    newFile: !uuid 'b6500117af8dfbd4f74a2b9306931ed68cd224fc'
     oldFile: null
-  /upload/application/green/controller/api:
-    newFile: !uuid '5495bcd46fa3faa04b43ffd0aae615ce3ffdffcb'
+  /mini_program/green/img/me-hover.png:
+    newFile: !uuid 'bdeb623b7325704aa910c27f16af4af8420d6abd'
     oldFile: null
-  /upload/application/green/controller/api/Base.php:
-    newFile: !uuid '0282f2ad39a9267d551fdbac1e03f467a70759d0'
+  /mini_program/green/img/me.png:
+    newFile: !uuid 'e406b7c9913489ec488ea198481e42b8e1ef8f33'
     oldFile: null
-  /upload/application/green/controller/api/v1:
-    newFile: !uuid '4d702ecafe7cc05471ec6f2e5dd045166236496d'
+  /mini_program/green/img/minicardbg.png:
+    newFile: !uuid '0bac15d455c11d55c25bdb84aa65f2bd93949403'
     oldFile: null
-  /upload/application/green/controller/api/v1/Adwords.php:
-    newFile: !uuid 'f09170b851812fc22012addebd76bf14cc644e7a'
+  /mini_program/green/img/null.png:
+    newFile: !uuid '9409a77b94a350363706458c78cc7eb9a40db1b5'
     oldFile: null
-  /upload/application/green/controller/api/v1/Config.php:
-    newFile: !uuid '3a92a4dd3a2ea07c27fc1473dcef290ecbdd3948'
+  /mini_program/green/img/popup_order.png:
+    newFile: !uuid '8e5d065854e4b4cb7f84b74b5e46fa8af062d94b'
     oldFile: null
-  /upload/application/green/controller/api/v1/Index.php:
-    newFile: !uuid 'ed78a518e95317e0b97626c60367fddbeafa7b64'
+  /mini_program/green/img/share.png:
+    newFile: !uuid '09a356ec92e80c84c2641f30027e8c2aa5b16f53'
     oldFile: null
-  /upload/application/green/controller/api/v1/Job.php:
-    newFile: !uuid '5fea2d41f435d1f12269fc4fad5bcbcd7ed30b39'
+  /mini_program/green/img/store-hover.png:
+    newFile: !uuid 'a07816191efa5a25b3578826e3844a2d35fc8793'
     oldFile: null
-  /upload/application/green/controller/api/v1/News.php:
-    newFile: !uuid '492118cf3d385637b136a13ab7868c2c3ee3a371'
+  /mini_program/green/img/store.png:
+    newFile: !uuid '6e95ea4882943cf26fc5bda3f6afba82bf6b1983'
     oldFile: null
-  /upload/application/green/controller/api/v1/Notify.php:
-    newFile: !uuid '5efa0d733c53d9d3d228025ce7565ef709b54d70'
+  /mini_program/green/pages:
+    newFile: !uuid '210df72b82639be59accbd07d235413c20e34b02'
     oldFile: null
-  /upload/application/green/controller/api/v1/Shop.php:
-    newFile: !uuid '5d496a0c67ab38b62eae1c625a8a5043bf5a9d71'
+  /mini_program/green/pages/helper:
+    newFile: !uuid '34493ca494058ebbd03ec2044e4e2f694f104d16'
     oldFile: null
-  /upload/application/green/controller/api/v1/Sign.php:
-    newFile: !uuid 'd2674f2a4705e21eb479c506138ce308708e3e91'
+  /mini_program/green/pages/helper/bindbank.js:
+    newFile: !uuid '82b2dd5e6a6b28146e9fd9ccc3472b6dddf4f7b1'
     oldFile: null
-  /upload/application/green/controller/api/v1/User.php:
-    newFile: !uuid '3ebbf58eba0f8ce9a727dd828e6a0a056f3a3a24'
+  /mini_program/green/pages/helper/bindbank.json:
+    newFile: !uuid '1cd9315802a5b61dc8614f725ef7cac0ba47d426'
     oldFile: null
-  /upload/application/green/controller/home:
-    newFile: !uuid '1efbcf8bd5d11d662e46e1877c56d0da2c6bf26f'
+  /mini_program/green/pages/helper/bindbank.wxml:
+    newFile: !uuid '17f391a335ff75af92f1a14d7254ef0e2503dc24'
     oldFile: null
-  /upload/application/green/controller/home/Iot.php:
-    newFile: !uuid '1444d46bd8db806984296be901c0fdf6ae5b80a0'
+  /mini_program/green/pages/helper/bindbank.wxss:
+    newFile: !uuid 'f31dfc972d8d3c1626908ff6a16d91f21966bfaa'
     oldFile: null
-  /upload/application/green/controller/manage:
-    newFile: !uuid 'beedba777504872ccc6d76d0d6a9baaac5972da3'
+  /mini_program/green/pages/helper/bindphone.js:
+    newFile: !uuid '08d3a948a0c924468bf7ceef0fdc25f80938825a'
     oldFile: null
-  /upload/application/green/controller/manage/Index.php:
-    newFile: !uuid '238243a52b97ef1596edf71b833d437427a356cf'
+  /mini_program/green/pages/helper/bindphone.json:
+    newFile: !uuid 'b99d059a08965f211ffa9a5b98281ed63064a18a'
     oldFile: null
-  /upload/application/green/install.sql:
-    newFile: !uuid '89d2c4d9552627ea86597e57d5d026ef3cba7810'
+  /mini_program/green/pages/helper/bindphone.wxml:
+    newFile: !uuid 'ae84c017c4d80b019a9a836d24d39c0b09820773'
     oldFile: null
-  /upload/application/green/model:
-    newFile: !uuid 'b43bd66ffa99269bf734aac0f218d006e8de84c4'
+  /mini_program/green/pages/helper/bindphone.wxss:
+    newFile: !uuid '2861339efe57fac31be6aa4bd97856aa0d1e33b9'
     oldFile: null
-  /upload/application/green/model/GreenAdwords.php:
-    newFile: !uuid 'dc4cc14fa4890206f618663941d5a4b8323ff791'
+  /mini_program/green/pages/helper/error.js:
+    newFile: !uuid '811b5fc1da8f65586544007b3b82a58eb7a95c9a'
     oldFile: null
-  /upload/application/green/model/GreenAlarm.php:
-    newFile: !uuid '9bfd796c0be236ef5c6ffeb1c02e974fbce10d57'
+  /mini_program/green/pages/helper/error.json:
+    newFile: !uuid '8a58cb03b820ef5dee45e73e4b4e744a1b53083f'
     oldFile: null
-  /upload/application/green/model/GreenBankCash.php:
-    newFile: !uuid 'cb9a043fd39646bd8f5512e30a12485666f777ad'
+  /mini_program/green/pages/helper/error.wxml:
+    newFile: !uuid '543d5b6db6f29fdc456c149a1cb2a2a0168f95c9'
     oldFile: null
-  /upload/application/green/model/GreenCategory.php:
-    newFile: !uuid '0387664c1643f092480d17d39bde0cc549ace8d3'
+  /mini_program/green/pages/helper/error.wxss:
+    newFile: !uuid '9f40d0b4a6ee07a25a02bc8ba37fac2bea258fc1'
     oldFile: null
-  /upload/application/green/model/GreenConfig.php:
-    newFile: !uuid '62b18ab570bc67b88c1c722568de02238628d2ea'
+  /mini_program/green/pages/helper/login.js:
+    newFile: !uuid '6d0f276958c36769b8a52273872e59e056c4d747'
     oldFile: null
-  /upload/application/green/model/GreenDevice.php:
-    newFile: !uuid '4f138fab24f28c47c3708867e6aeeffa2c7b07eb'
+  /mini_program/green/pages/helper/login.json:
+    newFile: !uuid '444ef54a585bb1a29566c8ccd718a418b9460132'
     oldFile: null
-  /upload/application/green/model/GreenDeviceState.php:
-    newFile: !uuid '8c77287a6f272dc714fb97ba3189fe7377c3e427'
+  /mini_program/green/pages/helper/login.wxml:
+    newFile: !uuid '675397220d621f872b6b2ec7cd8bd100944162e8'
     oldFile: null
-  /upload/application/green/model/GreenJob.php:
-    newFile: !uuid '4819eca441e5acb7da7a8caae516afe7e53170d2'
+  /mini_program/green/pages/helper/login.wxss:
+    newFile: !uuid '51cbb9417a4a95805f5f830c8ecad1ee1df66737'
     oldFile: null
-  /upload/application/green/model/GreenMember.php:
-    newFile: !uuid '9d80bebe05fe18debacbd261193448eb4a73f7dc'
+  /mini_program/green/pages/helper/safepasspord.js:
+    newFile: !uuid 'f6686292c443df824f82d5b00fe987bf9f01e339'
     oldFile: null
-  /upload/application/green/model/GreenNews.php:
-    newFile: !uuid '30213ff7c4291bd77802f5d2d84444c523c52d5b'
+  /mini_program/green/pages/helper/safepasspord.json:
+    newFile: !uuid 'b353a79fae29076909ff70e66463e7bb532ff623'
     oldFile: null
-  /upload/application/green/model/GreenNewsCate.php:
-    newFile: !uuid '4fc1d263d2c8262ae50146a1fe0bb4105b69e9b4'
+  /mini_program/green/pages/helper/safepasspord.wxml:
+    newFile: !uuid 'ab92147a12e156127a7e8af42cd38e536d998c83'
     oldFile: null
-  /upload/application/green/model/GreenOperate.php:
-    newFile: !uuid '1293cd4bb7a1f110ea26eb2a8d0adf6db9aa2928'
+  /mini_program/green/pages/helper/safepasspord.wxss:
+    newFile: !uuid '4009e386de09e16b6b903e98575c7dbf5f309623'
     oldFile: null
-  /upload/application/green/model/GreenOrder.php:
-    newFile: !uuid '993459377700a4fbd600ff70dfc105a01fd87660'
+  /mini_program/green/pages/helper/setting.js:
+    newFile: !uuid '9eb4fd624da197688b4db3802971f37ec4f03d9a'
     oldFile: null
-  /upload/application/green/model/GreenRecruit.php:
-    newFile: !uuid '75e9cd804937d01e26869e14e0c982f788fce99a'
+  /mini_program/green/pages/helper/setting.json:
+    newFile: !uuid '18b6a734df923dcd9e7f79f581f415c632336f9d'
     oldFile: null
-  /upload/application/green/model/GreenRetrieve.php:
-    newFile: !uuid 'd33039e0b349e54a7deb9d902b6efbe25588a03d'
+  /mini_program/green/pages/helper/setting.wxml:
+    newFile: !uuid 'e598615b79883f286879be5da0de7e1a99eecffa'
     oldFile: null
-  /upload/application/green/model/GreenShop.php:
-    newFile: !uuid '0b044f39e1a1002383921dc3c378cf719d226d69'
+  /mini_program/green/pages/helper/setting.wxss:
+    newFile: !uuid '303a5e1d5d5dbe6c2842a099fa04928c97641d1a'
     oldFile: null
-  /upload/application/green/model/GreenSign.php:
-    newFile: !uuid '01b7310362f95f76d9266814993cc17a85fc370e'
+  /mini_program/green/pages/helper/webview.js:
+    newFile: !uuid 'cb5416835a8de630aa14c4510b73335e26458a4a'
     oldFile: null
-  /upload/application/green/model/GreenSignConfig.php:
-    newFile: !uuid '481f2b3600d1e21c838f9552146aa09acb6bb496'
+  /mini_program/green/pages/helper/webview.json:
+    newFile: !uuid '595d0d9599c8aea5cf8906db6a4a0cd4b2f4d4ca'
     oldFile: null
-  /upload/application/green/model/GreenStaff.php:
-    newFile: !uuid '4c1469b98bdcd5bdf747e5c75c46315d1a25aba5'
+  /mini_program/green/pages/helper/webview.wxml:
+    newFile: !uuid '268ccd24daaf3e9b626b66cba0c6b2e6ab6d1155'
     oldFile: null
-  /upload/application/green/model/GreenUser.php:
-    newFile: !uuid '754f5d89a0b76b483784909e97686ada3ab4fcf9'
+  /mini_program/green/pages/helper/webview.wxss:
+    newFile: !uuid '9f40d0b4a6ee07a25a02bc8ba37fac2bea258fc1'
     oldFile: null
-  /upload/application/green/model/GreenUserLog.php:
-    newFile: !uuid 'ff119400c2117dd2c9e98b55ffa4d3a30e8a7dc1'
+  /mini_program/green/pages/index.js:
+    newFile: !uuid '03289daafcf00146baa1aff1ff701ea5368ed63f'
     oldFile: null
-  /upload/application/green/swoole:
-    newFile: !uuid 'd414cf64c8eb8fdc2d64447cb2c6466016d029d4'
+  /mini_program/green/pages/index.json:
+    newFile: !uuid '7cb41c96ebe72eaec993ac545dc4d7ca9576faee'
     oldFile: null
-  /upload/application/green/swoole/Test.php:
-    newFile: !uuid '7ab22cf5880206099427d0c2e5d6ca4ab5730245'
+  /mini_program/green/pages/index.wxml:
+    newFile: !uuid '9ff46695c958c0a6a6555eeba97e66d6ab9ed6e2'
     oldFile: null
-  /upload/application/green/validate:
-    newFile: !uuid '1f3fb8f721ca0c64189651262a6e08ddc31af96c'
+  /mini_program/green/pages/index.wxss:
+    newFile: !uuid '513f8c8b37430f8b06f0304acc86ed4169ac0b51'
     oldFile: null
-  /upload/application/green/validate/Adwords.php:
-    newFile: !uuid '74d331fe599fcf77262144c8afd3ab40c1b71aaf'
+  /mini_program/green/pages/scan.js:
+    newFile: !uuid '1d10c8a3e98552f9b34ac76ed1baa4b766387daa'
     oldFile: null
-  /upload/application/green/validate/Bank.php:
-    newFile: !uuid '95bbc9af1ce43de437c28f2f51fc1d5b17f198e8'
+  /mini_program/green/pages/scan.json:
+    newFile: !uuid 'c03e93ec03ccbafbfb54059b70a070de388c05ff'
     oldFile: null
-  /upload/application/green/validate/Cate.php:
-    newFile: !uuid 'fec3915112220a0b936a5d49539df473c9bbf06a'
+  /mini_program/green/pages/scan.wxml:
+    newFile: !uuid 'da6ba4c655cadbaffaf79fc3c153e69a8438227a'
     oldFile: null
-  /upload/application/green/validate/Category.php:
-    newFile: !uuid '7a087dec50a86493b679bd3ec338dd1a205c85da'
+  /mini_program/green/pages/scan.wxss:
+    newFile: !uuid 'b3012e668805ad7cfb35a727a40ce0a33c132ce7'
     oldFile: null
-  /upload/application/green/validate/GreenDevice.php:
-    newFile: !uuid 'b1e7bdb4b790fe847bff6f69d5cd0baf044bb4f9'
+  /mini_program/green/pages/shop:
+    newFile: !uuid '6176a9ca4ee6051537b75e088ee312a6a38e4409'
     oldFile: null
-  /upload/application/green/validate/GreenOperate.php:
-    newFile: !uuid '27453830f49d91e4d747c4b9ebef8649ff199a25'
+  /mini_program/green/pages/shop/cart.js:
+    newFile: !uuid '451d1eaabeb9ce459e78bd47c689139d98458b51'
     oldFile: null
-  /upload/application/green/validate/Job.php:
-    newFile: !uuid '89b27a78990e575c0096a068958d9b313ebf8ae7'
+  /mini_program/green/pages/shop/cart.json:
+    newFile: !uuid 'a102aea29f18fa56dd26646622ab8f234e2f73ce'
     oldFile: null
-  /upload/application/green/validate/News.php:
-    newFile: !uuid '33ec110e89fdabb70f69fa48b59cef582078fc1b'
+  /mini_program/green/pages/shop/cart.wxml:
+    newFile: !uuid '783d73eb68779207f530a6ab330d94f6f32a0882'
     oldFile: null
-  /upload/application/green/validate/Order.php:
-    newFile: !uuid 'f6544ae2b69806173286731f6ea2481906cb0d61'
+  /mini_program/green/pages/shop/cart.wxss:
+    newFile: !uuid '4184f9cd81d9008528874b111ba072b327d405b9'
     oldFile: null
-  /upload/application/green/validate/Recruit.php:
-    newFile: !uuid '80367fd85c148c1d533ee1589a4e75ae40367659'
+  /mini_program/green/pages/shop/index.js:
+    newFile: !uuid '10388bf4e8f3163068943bd6602b495744aa0844'
     oldFile: null
-  /upload/application/green/validate/Shop.php:
-    newFile: !uuid 'a301dc3154933944e2e757c884543e0e71533422'
+  /mini_program/green/pages/shop/index.json:
+    newFile: !uuid 'f3d4da671909efd89ffbf6397ee914b8ddd1500b'
     oldFile: null
-  /upload/application/green/validate/Sign.php:
-    newFile: !uuid '2cdcb892a852b9a7526f142f36c978f46308ad74'
+  /mini_program/green/pages/shop/index.wxml:
+    newFile: !uuid 'b75164d5538642c9499eddf85718c5fac253eb1f'
     oldFile: null
-  /upload/application/green/validate/Staff.php:
-    newFile: !uuid 'ddd4079604d99ee1d876ecf281bb544e3338b0ca'
+  /mini_program/green/pages/shop/index.wxss:
+    newFile: !uuid '22f37a92f7d872270746cb7016f2e30612dd649b'
     oldFile: null
-  /upload/application/green/view:
-    newFile: !uuid '361b8cf040fedff1148f888b2da0c481cfe39d63'
+  /mini_program/green/pages/shop/item.js:
+    newFile: !uuid 'c1af878b80b694f708d9a8cdbc7d3a9ac15a2876'
     oldFile: null
-  /upload/application/green/view/adwords:
-    newFile: !uuid '324416f4f980f21f16b97dc9c2fbf298bd3c02ca'
+  /mini_program/green/pages/shop/item.json:
+    newFile: !uuid '25c3a436b7312c6d3369907dc89097b34264ab37'
     oldFile: null
-  /upload/application/green/view/adwords/add.html:
-    newFile: !uuid '51b74e73904fc3e66c52b82e3084fa2aecac9659'
+  /mini_program/green/pages/shop/item.wxml:
+    newFile: !uuid '7b96cc5546b83c763be0f174d5e6980f2a2aa18d'
     oldFile: null
-  /upload/application/green/view/adwords/edit.html:
-    newFile: !uuid '22b3f04b7c7e8e61bd7ca919f6204d72d4de37b5'
+  /mini_program/green/pages/shop/item.wxss:
+    newFile: !uuid '6e321d004a2e356613105b1ea5f7d45053c96b45'
     oldFile: null
-  /upload/application/green/view/adwords/index.html:
-    newFile: !uuid '19660b2e8af8d751d9fc945f36dfc8243014b606'
+  /mini_program/green/pages/user:
+    newFile: !uuid 'cddb642a53f551f4645768aee319cae17142b048'
     oldFile: null
-  /upload/application/green/view/bank:
-    newFile: !uuid 'd3a2fe21ef601275c4311e628c936eced4dd5bd0'
+  /mini_program/green/pages/user/bill.js:
+    newFile: !uuid 'e5c60569f7fcfbc5730be949ccbd62476d508b0f'
     oldFile: null
-  /upload/application/green/view/bank/cash.html:
-    newFile: !uuid '3993b0c5404b357c3e84f28a187c0436277da543'
+  /mini_program/green/pages/user/bill.json:
+    newFile: !uuid 'a93c8c9eebcc0eaf9cef964d1bb8add2f825d923'
     oldFile: null
-  /upload/application/green/view/bank/cashpass.html:
-    newFile: !uuid '498fe4621f13c4226dd8a65737b36c5e8d2c6843'
+  /mini_program/green/pages/user/bill.wxml:
+    newFile: !uuid 'a1c9e00091d7ab67993d23a5b99e0e533ec0096d'
     oldFile: null
-  /upload/application/green/view/category:
-    newFile: !uuid 'b7a35712682a66dfcf8549f5fb475469bb85058b'
+  /mini_program/green/pages/user/bill.wxss:
+    newFile: !uuid '5513148776fca9334d4fedbe1fccb47a5604abb9'
     oldFile: null
-  /upload/application/green/view/category/add.html:
-    newFile: !uuid 'fa786c098e81ef587ad15128b6d228d807a17c05'
+  /mini_program/green/pages/user/cash.js:
+    newFile: !uuid '852b4a8bd92091b39daab46365410ee2fbcb098e'
     oldFile: null
-  /upload/application/green/view/category/edit.html:
-    newFile: !uuid '529377b60a55055b36f361f7034ed2be0be71ce5'
+  /mini_program/green/pages/user/cash.json:
+    newFile: !uuid 'ccb34861e9579dce4e70b05189b7dbe2fd868d20'
     oldFile: null
-  /upload/application/green/view/category/index.html:
-    newFile: !uuid 'f742edff08df37beac804ba8e39ead026762c9e4'
+  /mini_program/green/pages/user/cash.wxml:
+    newFile: !uuid '1fb03e5c72356654bb9d47f31a8ebdb36905db58'
     oldFile: null
-  /upload/application/green/view/config:
-    newFile: !uuid '9eb39f50673aae260bcf4284c6b5e8ecda4fef74'
+  /mini_program/green/pages/user/cash.wxss:
+    newFile: !uuid '87d96b65fcf4653d373ce988d963159c239024dd'
     oldFile: null
-  /upload/application/green/view/config/help.html:
-    newFile: !uuid '75bc1ae9cb64936e4b401c4a961c3b8a79b6700d'
+  /mini_program/green/pages/user/help.js:
+    newFile: !uuid '0f6ba175b0f79c78a061ace9ee9da5e53ac1d615'
     oldFile: null
-  /upload/application/green/view/config/index.html:
-    newFile: !uuid '6a6f4815dd1d6f446bedf22fd7133a70104b5e57'
+  /mini_program/green/pages/user/help.json:
+    newFile: !uuid '8835af0699ccec004cbe685ef938cd2d63ea7037'
     oldFile: null
-  /upload/application/green/view/device:
-    newFile: !uuid '2d26298c6ff7cf473be954b22bc1e64aa22475b4'
+  /mini_program/green/pages/user/help.wxml:
+    newFile: !uuid '327ead940651e76b562a291beafd8942ef28f089'
     oldFile: null
-  /upload/application/green/view/device/alarm.html:
-    newFile: !uuid 'ec4f27f82bd4930bd51e0e784f0f97ac5c972acb'
+  /mini_program/green/pages/user/help.wxss:
+    newFile: !uuid '3e0e249b557cf1dd861beded9b52d9bd327e446f'
     oldFile: null
-  /upload/application/green/view/device/baidu.html:
-    newFile: !uuid 'da0440e3499ab08256d6f6ae97f035dc72144d48'
+  /mini_program/green/pages/user/index.js:
+    newFile: !uuid '4b88c62fa916cd8b24a6e0a91c9dbaa40f62e587'
     oldFile: null
-  /upload/application/green/view/device/device_map.html:
-    newFile: !uuid '85e6b8bf74b701445a0a58a802c02ac150072a29'
+  /mini_program/green/pages/user/index.json:
+    newFile: !uuid '8379a9892e67e178adc76c061df960ca0d1fba4a'
     oldFile: null
-  /upload/application/green/view/device/edit.html:
-    newFile: !uuid '116d38112428d883cc34a5e2a7f97682e7b58d05'
+  /mini_program/green/pages/user/index.wxml:
+    newFile: !uuid '0e6c941c1d3972b9ab92407258e373a973b7e0e0'
     oldFile: null
-  /upload/application/green/view/device/index.html:
-    newFile: !uuid '33da853d16de7a0e663f3f62269fde4598a34907'
+  /mini_program/green/pages/user/index.wxss:
+    newFile: !uuid 'bede4ae4ff4c1c310ba03eefc796a8cd517b78e8'
     oldFile: null
-  /upload/application/green/view/device/select_manage.html:
-    newFile: !uuid 'fb65e82562a133b1cb66e6177388e9e850bff5cd'
+  /mini_program/green/pages/user/order.js:
+    newFile: !uuid '01ca176d10cfee5b2abcdeaa64dccc3453dd5897'
     oldFile: null
-  /upload/application/green/view/job:
-    newFile: !uuid 'c43ff580cc8a9859676febf51765d8d595e98f92'
+  /mini_program/green/pages/user/order.json:
+    newFile: !uuid 'cef03fd798af28789959acc9cce45b95f9123925'
     oldFile: null
-  /upload/application/green/view/job/detail.html:
-    newFile: !uuid '7b1ff81c83bb339469474eb7046ccb2be30ec2a1'
+  /mini_program/green/pages/user/order.wxml:
+    newFile: !uuid 'bc2e803df7ac93f1ed822a0c6e440384b3606622'
     oldFile: null
-  /upload/application/green/view/job/index.html:
-    newFile: !uuid 'ce524d773791b1b00e19c15da90bf2cfc457056f'
+  /mini_program/green/pages/user/order.wxss:
+    newFile: !uuid '5a43e69807c6c440371270379e89badc242285fc'
     oldFile: null
-  /upload/application/green/view/layout.html:
-    newFile: !uuid '035e6602c5681bd55648aefd9ca8486fbdd34f8e'
+  /mini_program/green/pages/user/viewOrder.js:
+    newFile: !uuid '5864cfef7a4a31bf4dd299dac6f1601e5e8e0ade'
     oldFile: null
-  /upload/application/green/view/news:
-    newFile: !uuid '4dfd406b4eb0df19c0788ddcde9291aa728c0b13'
+  /mini_program/green/pages/user/viewOrder.json:
+    newFile: !uuid 'd576bffb688489fe6aab3e930c263167676cbcdd'
     oldFile: null
-  /upload/application/green/view/news/add.html:
-    newFile: !uuid 'feb7461eb702f102ca87dcde17c03a6d7d2efda2'
+  /mini_program/green/pages/user/viewOrder.wxml:
+    newFile: !uuid '413621ca0ea58e4a502e10752badb8d84e197c33'
     oldFile: null
-  /upload/application/green/view/news/edit.html:
-    newFile: !uuid '31133353fe03c856695d142cff24711105f64ca3'
+  /mini_program/green/pages/user/viewOrder.wxss:
+    newFile: !uuid 'e76c0d20e1f9ace8ecb27e274d3da3b81ce5e439'
     oldFile: null
-  /upload/application/green/view/news/index.html:
-    newFile: !uuid '7f065cceb6633da012dfe2268e2a469b8391de5b'
+  /mini_program/green/project.config.json:
+    newFile: !uuid 'c64eb29dcdd3fc29f90c1b651fe4cec4c90a35d3'
     oldFile: null
-  /upload/application/green/view/newscate:
-    newFile: !uuid 'd32bfa9bbfa189b57eab3bed80366131931b7504'
+  /mini_program/green/sitemap.json:
+    newFile: !uuid 'd1a3538922648a2606c2adeb84b53ea0d8e27983'
     oldFile: null
-  /upload/application/green/view/newscate/add.html:
-    newFile: !uuid '5d852afea890322b8d4e0aa56805b7fb08517026'
+  /mini_program/green/style:
+    newFile: !uuid '7b3d5ae167db3be97dbd444c9650953e8354bfec'
     oldFile: null
-  /upload/application/green/view/newscate/edit.html:
-    newFile: !uuid '0355919b23f739fa06a1274ffa571c3886bd0d6a'
+  /mini_program/green/style/base.wxss:
+    newFile: !uuid '3492b8e1d2e2e9df022bfdce66b7e4f5781dceb3'
     oldFile: null
-  /upload/application/green/view/newscate/index.html:
-    newFile: !uuid '1993623404c615695662d2f9e885e5ffccc03b79'
+  /mini_program/green/style/weui.wxss:
+    newFile: !uuid '0f09085a03e249b2af928275fa55bf356eec2f4e'
     oldFile: null
-  /upload/application/green/view/operate:
-    newFile: !uuid '9db3d8d2e7f554f9f7314157c60b0cb8f0f94c1f'
+  /mini_program/green/utils:
+    newFile: !uuid '032dc408a77525b03f8960873dad199eed2a5857'
     oldFile: null
-  /upload/application/green/view/operate/edit.html:
-    newFile: !uuid '4686d2464c17a3e140763a84a0d48880cec7e1f2'
+  /mini_program/green/utils/common.js:
+    newFile: !uuid 'cd2441e0a7c830928dc0bfe28b3e645dfb4b044a'
     oldFile: null
-  /upload/application/green/view/operate/index.html:
-    newFile: !uuid 'dccb667fada2e6dc24d0a529c51254d3244ab4d0'
+  /mini_program/green/utils/md5.js:
+    newFile: !uuid 'f1132c8e5758cf930d8ed57fde1f7f5043e09476'
     oldFile: null
-  /upload/application/green/view/operate/select_user.html:
-    newFile: !uuid 'f2621754cf2b11fc2bdee6a2b46ddcf6aff600d7'
+  /mini_program/green/utils/request.js:
+    newFile: !uuid '75b1faf429c90d6c0903a0c46121b4f1534dbc61'
     oldFile: null
-  /upload/application/green/view/operate/user.html:
-    newFile: !uuid 'bc6b0c6bc823f5dca203b24640be9cc6dfc1e752'
+  /mini_program/green/utils/upload.js:
+    newFile: !uuid '69d73965f0f8138813e379b47e834ec7cbef60dc'
     oldFile: null
-  /upload/application/green/view/operate/win_user.html:
-    newFile: !uuid '1aa065a9a7f6172299ee8a59899393e3221357e1'
+  /mini_program/green/utils/util.js:
+    newFile: !uuid 'cd0a62959527bf16cf59f5442a468de6ca687573'
     oldFile: null
-  /upload/application/green/view/order:
-    newFile: !uuid '00a94e39a5c0ad80325860c3773549b7d84de71d'
+  /mini_program/green/vant:
+    newFile: !uuid '8ec20f5d87150f7e07a0cfd471c9715629cc22e1'
     oldFile: null
-  /upload/application/green/view/order/index.html:
-    newFile: !uuid 'b9d19a3c611ba75a069ea6466a80d75107999984'
+  /mini_program/green/vant/action-sheet:
+    newFile: !uuid '40149ada4a050d4ea91d0e6656555f3cc8078822'
     oldFile: null
-  /upload/application/green/view/order/sendgoods.html:
-    newFile: !uuid 'ee698f30a3d8ce4594bb13bdefd7c7617c53b3ee'
+  /mini_program/green/vant/action-sheet/index.js:
+    newFile: !uuid '8065c833cd0516d1323509d1533ee281992c3604'
     oldFile: null
-  /upload/application/green/view/order/view.html:
-    newFile: !uuid '3953c3a615de5c965b894b089b78d8afd7e814df'
+  /mini_program/green/vant/action-sheet/index.json:
+    newFile: !uuid '19bf98915f6b60674e153fca262fc9e6dd595ea1'
     oldFile: null
-  /upload/application/green/view/recruit:
-    newFile: !uuid '17630f49c145e061e9091e013c0f0a2a87048bd3'
+  /mini_program/green/vant/action-sheet/index.wxml:
+    newFile: !uuid 'bed9b06b4402c7873609dca9c21a411ba1360813'
     oldFile: null
-  /upload/application/green/view/recruit/add.html:
-    newFile: !uuid '7ba00a2f90b9af76d0059495ecf770348a5fe6fa'
+  /mini_program/green/vant/action-sheet/index.wxss:
+    newFile: !uuid 'dc54840c93b6209e18a54c4c2a39630a303e7721'
     oldFile: null
-  /upload/application/green/view/recruit/edit.html:
-    newFile: !uuid 'dcaa440c3463ff6a2aef8f34f00ada197553acdd'
+  /mini_program/green/vant/area:
+    newFile: !uuid '002b912d0a65d815752b7ba17d1b8fc8e996a332'
     oldFile: null
-  /upload/application/green/view/recruit/index.html:
-    newFile: !uuid 'cdb7ac888fb144fc03f254edc849624d8059353b'
+  /mini_program/green/vant/area/index.js:
+    newFile: !uuid '5601d7782b6a0fddd2ec61488f39187e726dca0a'
     oldFile: null
-  /upload/application/green/view/retrieve:
-    newFile: !uuid '3d8fce717b3fa70ea94f1c55a7c824cb557a1ff0'
+  /mini_program/green/vant/area/index.json:
+    newFile: !uuid 'a778e91cce16edbb1fd2af764415c4f8d2f0a0ea'
     oldFile: null
-  /upload/application/green/view/retrieve/index.html:
-    newFile: !uuid '1781297c8036f89311eca25b63524f63478fb97d'
+  /mini_program/green/vant/area/index.wxml:
+    newFile: !uuid '607579419032e1e565a2228980eed384183a498d'
     oldFile: null
-  /upload/application/green/view/shop:
-    newFile: !uuid 'be65765d1c7dec840689993fb5d743317dc3dc9c'
+  /mini_program/green/vant/area/index.wxss:
+    newFile: !uuid '99694d603361421fe8f1acfc76a09eae443cb3aa'
     oldFile: null
-  /upload/application/green/view/shop/add.html:
-    newFile: !uuid 'd7597cc30ddcd06a22e8297f5d3237749c382868'
+  /mini_program/green/vant/button:
+    newFile: !uuid '771afd35075628fbf6caff3e331f7d57dc2f494b'
     oldFile: null
-  /upload/application/green/view/shop/edit.html:
-    newFile: !uuid 'e1da85b54d0f128ef90bbdad07f07688191067fd'
+  /mini_program/green/vant/button/index.js:
+    newFile: !uuid 'e32509e8c11d57408a800d7fb97a499e0d499d3c'
     oldFile: null
-  /upload/application/green/view/shop/index.html:
-    newFile: !uuid '0dc9961829ec711e0cc1e8370e3c88a8d7f3bdf3'
+  /mini_program/green/vant/button/index.json:
+    newFile: !uuid 'e00a588702da8887bbe5f8261aea5764251d14ff'
     oldFile: null
-  /upload/application/green/view/shop/select.html:
-    newFile: !uuid '416262a3677d262d8a02818ba202adc3c80809cd'
+  /mini_program/green/vant/button/index.wxml:
+    newFile: !uuid '77b49429e3aae0880b533a567512f4251e40e0dc'
     oldFile: null
-  /upload/application/green/view/sign:
-    newFile: !uuid '6e4a46429890a296115b06f14d515d5269432854'
+  /mini_program/green/vant/button/index.wxss:
+    newFile: !uuid '0d302cb07509b9e0d82c5d2aaa62170ae3c4484b'
     oldFile: null
-  /upload/application/green/view/sign/add.html:
-    newFile: !uuid 'f2f59af088e0e2ef42170922dd7c7060e24bbc16'
+  /mini_program/green/vant/card:
+    newFile: !uuid '0da2155efd5f4b4f3829bcd6459e82af49287ca9'
     oldFile: null
-  /upload/application/green/view/sign/config.html:
-    newFile: !uuid 'd5e1c31de09a5a3e78e54d1190f6b06828c573ce'
+  /mini_program/green/vant/card/index.js:
+    newFile: !uuid 'ae6415174c0e129dd71b5f4d545645e3af54e1ba'
     oldFile: null
-  /upload/application/green/view/sign/edit.html:
-    newFile: !uuid 'ecb5fd7229a4cec0797f708320a30cc981a629e6'
+  /mini_program/green/vant/card/index.json:
+    newFile: !uuid 'e917407692d20b91dbe066e7e198db5e93ae474a'
     oldFile: null
-  /upload/application/green/view/sign/index.html:
-    newFile: !uuid '5181a9ef9024d27336b22aea04002eb9c0f83b5f'
+  /mini_program/green/vant/card/index.wxml:
+    newFile: !uuid 'a17b1d623e149468ed6d3edeee2ce6928b27eaa8'
     oldFile: null
-  /upload/application/green/view/staff:
-    newFile: !uuid 'c96d081e1f0760611b1aa5609f387ea2b203a288'
+  /mini_program/green/vant/card/index.wxss:
+    newFile: !uuid '8e86e452101284692ba2fcce9633c8363b41b805'
     oldFile: null
-  /upload/application/green/view/staff/edit.html:
-    newFile: !uuid '9a1cdc48c22135ed03b24b7d8c9ea5c75a54f0ad'
+  /mini_program/green/vant/cell:
+    newFile: !uuid 'a07cee67eeea39cf3a37c60d9ce76471a92f80cc'
     oldFile: null
-  /upload/application/green/view/staff/index.html:
-    newFile: !uuid 'ffd1f2bcaafdbba7c6b146da2b6169c9b1c983a1'
+  /mini_program/green/vant/cell-group:
+    newFile: !uuid '3884dc9a899bf10370ef359e2add12687b5c2715'
     oldFile: null
-  /upload/application/green/view/user:
-    newFile: !uuid '97b538379390889f2270c15641ca4e8ae7918b91'
+  /mini_program/green/vant/cell-group/index.js:
+    newFile: !uuid '3611e09733dc8e4bf5be4491083c1d4ff5c68536'
     oldFile: null
-  /upload/application/green/view/user/index.html:
-    newFile: !uuid '0bd8a33379f8d1f521d796ce9edd3d6fd53388c4'
+  /mini_program/green/vant/cell-group/index.json:
+    newFile: !uuid '32640e0dc44a0e9b160f85b9124714ea071ae7b6'
     oldFile: null
-  /upload/application/green/view/user/user_log.html:
-    newFile: !uuid '2241c871cad2e36fa90cae1c3406317f972563d2'
+  /mini_program/green/vant/cell-group/index.wxml:
+    newFile: !uuid '6e0b471df92a41a2110e7481263f539a5d69430d'
     oldFile: null
-  /upload/application/guard:
-    newFile: !uuid 'c93b4578be3764aedad7655e3d9f3913c56573c7'
+  /mini_program/green/vant/cell-group/index.wxss:
+    newFile: !uuid 'edbccd5958c63dccfd0b9c3a53630e63d1ef483c'
     oldFile: null
-  /upload/application/guard/common.php:
-    newFile: !uuid '6fd199e66e1314ab4fa4f4a743233f210959ec8e'
+  /mini_program/green/vant/cell/index.js:
+    newFile: !uuid '11cd042fb77d63d19ec135d93ebf095cc556c93a'
     oldFile: null
-  /upload/application/guard/config:
-    newFile: !uuid 'c84d651f7e0e20136e0d3bcb5933933a0fd1e6ee'
+  /mini_program/green/vant/cell/index.json:
+    newFile: !uuid 'a9ab393a5d78a6d7bab1cfe62e2191ea28319fe1'
     oldFile: null
-  /upload/application/guard/config/admin.php:
-    newFile: !uuid 'dc09655920ebbf22d98d4dcf379842bd1eac747e'
+  /mini_program/green/vant/cell/index.wxml:
+    newFile: !uuid 'afaaaf86a0b57cb35fe55c7f19febbe7d3dadf8c'
     oldFile: null
-  /upload/application/guard/config/auth.php:
-    newFile: !uuid '9ac2bc74e0d474900f2a9eb10668b7b993da929b'
+  /mini_program/green/vant/cell/index.wxss:
+    newFile: !uuid 'f0bdd3a112ba0cd7aa1d2985f8eb9afe159272a4'
     oldFile: null
-  /upload/application/guard/config/menu.php:
-    newFile: !uuid 'f3b72485f8673baa830da9103e3bf222ab53645d'
+  /mini_program/green/vant/checkbox:
+    newFile: !uuid '078634d201739898fb76b8b227e79af4ad628048'
     oldFile: null
-  /upload/application/guard/config/template.php:
-    newFile: !uuid '98e44a6a75ec8824f07c04243faab33d067a6c8c'
+  /mini_program/green/vant/checkbox-group:
+    newFile: !uuid 'ebd77f09869b3471292bf5fa428118a1c0b289e8'
     oldFile: null
-  /upload/application/guard/config/version.php:
-    newFile: !uuid '55ba3e647ae8652a9430b90207de8cdfd89ca347'
+  /mini_program/green/vant/checkbox-group/index.js:
+    newFile: !uuid '92438e79050ebedb74787f66674284eb15c54525'
     oldFile: null
-  /upload/application/guard/controller:
-    newFile: !uuid 'a0359ab322e2462b16806780a2342e09d3b86dec'
+  /mini_program/green/vant/checkbox-group/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
     oldFile: null
-  /upload/application/guard/controller/api:
-    newFile: !uuid '5523cd1b1dc839ad9e3f3d82837912cb708030a0'
+  /mini_program/green/vant/checkbox-group/index.wxml:
+    newFile: !uuid '4fa864ce7aa9d8b620269649779b40fda753c36f'
     oldFile: null
-  /upload/application/guard/controller/api/Base.php:
-    newFile: !uuid 'c77e0a442e0a043632fa4fc76d149d38c972b7ed'
+  /mini_program/green/vant/checkbox-group/index.wxss:
+    newFile: !uuid '99694d603361421fe8f1acfc76a09eae443cb3aa'
     oldFile: null
-  /upload/application/guard/controller/home:
-    newFile: !uuid 'aad23e9ee33bb79f71419eb5f868118bce8bbd3d'
+  /mini_program/green/vant/checkbox/index.js:
+    newFile: !uuid '4810123acf76bdbae909961cb9b848eae635da7a'
     oldFile: null
-  /upload/application/guard/controller/home/Index.php:
-    newFile: !uuid '8a446acb16138d0ed78d991270d846f1e27f83f2'
+  /mini_program/green/vant/checkbox/index.json:
+    newFile: !uuid '0a336c083ec7c8f87af66097dd241c13b3f6dc2e'
     oldFile: null
-  /upload/application/guard/controller/home/Manage.php:
-    newFile: !uuid 'a7470f48a4e1ab079d65c6f201e37e93af2997c4'
+  /mini_program/green/vant/checkbox/index.wxml:
+    newFile: !uuid '19a89260713a1e4fd2e29e95b920b1bd86205fe0'
     oldFile: null
-  /upload/application/guard/controller/manage:
-    newFile: !uuid '2bf87fe1bbeb310b275e149a1844c4d71e28d533'
+  /mini_program/green/vant/checkbox/index.wxss:
+    newFile: !uuid 'afaf37bec1fdd0db46f6e8521e46a44f07e8cb1f'
     oldFile: null
-  /upload/application/guard/controller/manage/Index.php:
-    newFile: !uuid '94c4a4898cb248542acfa59139bc208653686be2'
+  /mini_program/green/vant/circle:
+    newFile: !uuid 'e287bd346e96218c7523139fe3b177d1723cec5e'
     oldFile: null
-  /upload/application/guard/install.sql:
-    newFile: !uuid '436c7ffb8faae2298a090f6566a4181c1648a339'
+  /mini_program/green/vant/circle/index.js:
+    newFile: !uuid '08c7eb4da798e1e298a36deeb3ed993933466aaf'
     oldFile: null
-  /upload/application/guard/model:
-    newFile: !uuid 'a8b7bbb8b517db5666c862d4bad3435057f8c004'
+  /mini_program/green/vant/circle/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
     oldFile: null
-  /upload/application/guard/model/Guard.php:
-    newFile: !uuid '1bf4ada64310031792db35bacc01520011c72af1'
+  /mini_program/green/vant/circle/index.wxml:
+    newFile: !uuid '215122ffacb51c1ff11034aa788691730906bec2'
     oldFile: null
-  /upload/application/guard/model/GuardHistory.php:
-    newFile: !uuid '43bd923f987c9388ac12cde65f2756a93a9645cc'
+  /mini_program/green/vant/circle/index.wxss:
+    newFile: !uuid '3ab63dfd1e7220e500bd44170a7368236f93949d'
     oldFile: null
-  /upload/application/guard/model/GuardUser.php:
-    newFile: !uuid '5ab7cbd4842c1a0cbc9650067341a986abfe523d'
+  /mini_program/green/vant/col:
+    newFile: !uuid '4b0e91cb4ac38d0950a62089d3bc872d43887ff9'
     oldFile: null
-  /upload/application/guard/validate:
-    newFile: !uuid '89a94457c927d536a6d84349508139bed9850dc9'
+  /mini_program/green/vant/col/index.js:
+    newFile: !uuid '2d1d85ee4dd1041e9d6cb1d9fef95f9c22c01a66'
     oldFile: null
-  /upload/application/guard/validate/Send.php:
-    newFile: !uuid '89d75708d35ef965f26f9880d329f7ebc4576460'
+  /mini_program/green/vant/col/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
     oldFile: null
-  /upload/application/guard/view:
-    newFile: !uuid 'f4db5ccc241e0e2757cace836bc5cb1a6fa90f5f'
+  /mini_program/green/vant/col/index.wxml:
+    newFile: !uuid 'a759aac5dda6fce0874832ddfe76914ecd05c867'
     oldFile: null
-  /upload/application/guard/view/home:
-    newFile: !uuid '9d868b8152672f60e0fd98502d341cb74b1e4fec'
+  /mini_program/green/vant/col/index.wxss:
+    newFile: !uuid '44c896a3ea71de650188e5d7c02ac697db680110'
     oldFile: null
-  /upload/application/guard/view/home/index:
-    newFile: !uuid '4716a07fae3b66d1002e83b504e84ef14de5c1d3'
+  /mini_program/green/vant/collapse:
+    newFile: !uuid 'd26d4f954fbfb14e14bd573ec4599ffcfd6bf678'
     oldFile: null
-  /upload/application/guard/view/home/index/index.html:
-    newFile: !uuid '97f1296a55f32c8a7c5f98b718af97e622f2bb28'
+  /mini_program/green/vant/collapse-item:
+    newFile: !uuid '692abf29bf39084776cb5b41f8330fcbbb5df7ef'
     oldFile: null
-  /upload/application/guard/view/home/manage:
-    newFile: !uuid 'aeba2fa5b0d236eff07c1231eec82d88db895338'
+  /mini_program/green/vant/collapse-item/index.js:
+    newFile: !uuid 'a869be00b1262b335fe3d4f860a8e58ddbd9c434'
     oldFile: null
-  /upload/application/guard/view/home/manage/excel.html:
-    newFile: !uuid 'd5caee49c5cd3e5483e93b4cbebe729754d77ac2'
+  /mini_program/green/vant/collapse-item/index.json:
+    newFile: !uuid '0e5425cdfdb74071904957ca8bcfddb70782b1b4'
     oldFile: null
-  /upload/application/guard/view/home/manage/index.html:
-    newFile: !uuid '047a2fe0ee61b570f481c2de71e5a36f082c3c2e'
+  /mini_program/green/vant/collapse-item/index.wxml:
+    newFile: !uuid '91afbc2debab7f9ab5f9fb75e5e5f613649424e7'
     oldFile: null
-  /upload/application/guard/view/layout.html:
-    newFile: !uuid '035e6602c5681bd55648aefd9ca8486fbdd34f8e'
+  /mini_program/green/vant/collapse-item/index.wxss:
+    newFile: !uuid '6ca214e846eac486ce40e569f136e77bb953cc92'
     oldFile: null
-  /upload/application/guard/view/manage:
-    newFile: !uuid '0386b9650160bccde808d5c683f14f00656ae5d4'
+  /mini_program/green/vant/collapse/index.js:
+    newFile: !uuid 'c6efb6ab2eb49c02bfa5092eeaaafccbc51fa2df'
     oldFile: null
-  /upload/application/guard/view/manage/index:
-    newFile: !uuid '0fccedebc72c0f997ec63dc228cacdd47efd0a49'
+  /mini_program/green/vant/collapse/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
     oldFile: null
-  /upload/application/guard/view/manage/index/index.html:
-    newFile: !uuid 'a857a3fd4885ced5fa5940fde25851f65ffcfe09'
+  /mini_program/green/vant/collapse/index.wxml:
+    newFile: !uuid 'fd4e171944a18874bd214effc5001a89bc38fafe'
     oldFile: null
-  /upload/application/popupshop:
-    newFile: !uuid 'd7acc0761224ee27f0070667579b9518dbb2cd64'
-    oldFile: !uuid '76489a759c817d99bcbc0e87f9729b41fa82260a'
-  /upload/application/popupshop/config:
-    newFile: !uuid '72e10eac2035aa1f43045c2b1e66923deed0feda'
-    oldFile: !uuid 'db077f6f4bfb885b72667a5694478682ea9bc0db'
-  /upload/application/popupshop/config/template.php:
-    newFile: !uuid '98e44a6a75ec8824f07c04243faab33d067a6c8c'
+  /mini_program/green/vant/collapse/index.wxss:
+    newFile: !uuid '99694d603361421fe8f1acfc76a09eae443cb3aa'
     oldFile: null
-  /upload/application/popupshop/controller:
-    newFile: !uuid 'c25a743c02cf8333b0fd0f5e7d09741057e156e8'
-    oldFile: !uuid '83c108427f89307759a7d311c993aa7cdf6247a8'
-  /upload/application/popupshop/controller/Auth.php:
-    newFile: !uuid '6a8960e5938794c4fa9b9c241f8d6e6cf1cd9379'
-    oldFile: !uuid 'a602afcbf27d3c31e5da2d6cdb709d37f2bf6d6b'
-  /upload/application/popupshop/view:
-    newFile: !uuid '5fea6de3118a9057a16ae197c1f3f7a51b79d9a7'
-    oldFile: !uuid 'c0d222efb9bfcb78292fd8ec5139900ae8a5c101'
-  /upload/application/popupshop/view/adwords:
-    newFile: !uuid 'de27e4befe8a92642712882b22de9ea4495ffe89'
-    oldFile: !uuid 'e71433e688752fb3ec232b31910ac9fd8ad8e11a'
-  /upload/application/popupshop/view/adwords/add.html:
-    newFile: !uuid 'c6cd9bd691c10fdf788b04f6258daf10d01fd852'
-    oldFile: !uuid '2b0c0a3094db74df3b3c316df58ea4e5617ce86d'
-  /upload/application/popupshop/view/adwords/edit.html:
-    newFile: !uuid 'c7b5e33143a7d9d587415acf11a4164669294a35'
-    oldFile: !uuid '319fba15848230f9ab266e774cb7a2a88d467a5c'
-  /upload/application/popupshop/view/adwords/index.html:
-    newFile: !uuid '749de9ece6736faf92b0ede44823c91894a6c9b9'
-    oldFile: !uuid '5447256e3661dc38c9598ad12622299bce7713af'
-  /upload/application/popupshop/view/article:
-    newFile: !uuid 'f8fa6ea820844bfeb3ce27b4ee36503ef1289c60'
-    oldFile: !uuid '1473d014c1fd22da28e3f8b1ddbca9461dbbbbf4'
-  /upload/application/popupshop/view/article/add.html:
-    newFile: !uuid 'dcc40dcb65022da534c3f8135277dae17fdfc109'
-    oldFile: !uuid '415a370785c5d282a08d22176dbdb0cdae90cdb8'
-  /upload/application/popupshop/view/article/edit.html:
-    newFile: !uuid '243851d66f5a31f0f9063a04eb0d869f8e0748de'
-    oldFile: !uuid '9fed4d09e253dc28d34906b703d8e855b565ec45'
-  /upload/application/popupshop/view/article/index.html:
-    newFile: !uuid '2261d059088a235738e2077e3cfb295a725b43c0'
-    oldFile: !uuid '73e3393d67e3b87ca5272a44362240f4810f635a'
-  /upload/application/popupshop/view/auth:
-    newFile: !uuid 'cf1c17f75948b3b1a617da92abcdd779b817c411'
-    oldFile: !uuid 'a74dd848eeb9dce078c782fd3b5cbc82efaa1d5b'
-  /upload/application/popupshop/view/auth/edit.html:
-    newFile: !uuid 'd91d9ea21851f989e791b257a36826d500bf5b57'
-    oldFile: !uuid 'c8812d6d5b48dcc5d816a278ee1f24561ce46e2f'
-  /upload/application/popupshop/view/auth/index.html:
-    newFile: !uuid '33c986d074aa2f613cd1065c2987c3b0d7ae1d79'
-    oldFile: !uuid '2e653995efe91586f911427ce2ed21dc5eedbf25'
-  /upload/application/popupshop/view/bank:
-    newFile: !uuid '2e445891ace7084ca6fd3b70236cb5dabce9935b'
-    oldFile: !uuid '38b0196374f208d0bb146408308d728537ada65e'
-  /upload/application/popupshop/view/bank/bankcount.html:
-    newFile: !uuid '52450a2e11d0c10cf12f0caccac4ea2e1e3017b7'
-    oldFile: !uuid '85df63aeedf40107065c7b3dc770d2850eccaf3a'
-  /upload/application/popupshop/view/bank/bill.html:
-    newFile: !uuid '624bd68ab8fb655e20c898f24dd39c490d525fb9'
-    oldFile: !uuid 'affdaeb263f455cc56b6288fc417cf8a020e3232'
-  /upload/application/popupshop/view/bank/cash.html:
-    newFile: !uuid 'a2214b3a4f41aa90fd7c6bb9a47e07d0d7ceaaea'
-    oldFile: !uuid '6a3c4c774b11efcf83f5036438bfb7da0e29c89d'
-  /upload/application/popupshop/view/bank/cashpass.html:
-    newFile: !uuid '32132b0445a8452b8396a4ad7ce8313ab9c05e1c'
-    oldFile: !uuid 'cd11425213cd04dcd0052beb8b3355e73cbbacd1'
-  /upload/application/popupshop/view/bank/index.html:
-    newFile: !uuid 'ddd8c412ecab2b626486db97cd5418b1031b8fb5'
-    oldFile: !uuid 'dc7b54a8aae4c6162f37179923d47dbfdebb2bf8'
-  /upload/application/popupshop/view/bank/recharge.html:
-    newFile: !uuid '7bcac5751b9c825ed8a5bc1bbf583e5a17cb2aba'
-    oldFile: !uuid 'b7079f6fcb6bec23e8b30964c1d3a8646ae6f964'
-  /upload/application/popupshop/view/bank/statistics.html:
-    newFile: !uuid '55d8351a2769663a8bbf16457a27d4cd7282d8a2'
-    oldFile: !uuid 'f7904bade79e4efebf4e05d53c1f09ab7cf89010'
-  /upload/application/popupshop/view/category:
-    newFile: !uuid 'becd19b52ca9dd0b655b0d22d6cfff62db4e224a'
-    oldFile: !uuid 'b7756f18f56bca5939b6f0669e892f0ea838d1f3'
-  /upload/application/popupshop/view/category/add.html:
-    newFile: !uuid 'd433ab005fff3443916ef2eef39adc4eb379afdc'
-    oldFile: !uuid 'e5538f03fbc3b9143382a024c6a11ae3388eaf3e'
-  /upload/application/popupshop/view/category/edit.html:
-    newFile: !uuid 'b1284448aaaa975b48a65faf82e6319de97a8244'
-    oldFile: !uuid 'c7fcc1b0ccfad989117cea2e0d28b7b08321e004'
-  /upload/application/popupshop/view/category/index.html:
-    newFile: !uuid '8c5ac508ff330bdd5743803f6457d177e8abd343'
-    oldFile: !uuid '11086756a897bab31191ec09e68019413d4b6b66'
-  /upload/application/popupshop/view/config:
-    newFile: !uuid 'd54e4959d00cc2f96d75787cbfd35af9c00e5788'
-    oldFile: !uuid '56c2ed8fb805945a7563b4aa8a771a98ae48fca9'
-  /upload/application/popupshop/view/config/index.html:
-    newFile: !uuid '3ef30d2c0f6da9d32e9c005f606d1e9fb1584546'
-    oldFile: !uuid 'b32f030491039f8e377f1db015425621d5ed0e9a'
-  /upload/application/popupshop/view/fare:
-    newFile: !uuid '842a37d4597d0382471f981baa7a9159c97deb38'
-    oldFile: !uuid 'e1181d84c6bb3ecc5e580fd04d95a44855579c44'
-  /upload/application/popupshop/view/fare/index.html:
-    newFile: !uuid 'e8b329a0a4a6b09e7de0cfd0910ab105a35f671b'
-    oldFile: !uuid 'd19c62d830ce76a85070faaf7db2f2f8c5142a43'
-  /upload/application/popupshop/view/index.html:
-    newFile: !uuid '75a4fb4c8aa7238f14f7e345e062d3db320b4552'
-    oldFile: !uuid 'f3ac5b1a681b56e3cd565a60369ebea41857d280'
-  /upload/application/popupshop/view/item:
-    newFile: !uuid '3aec25ae1949a65a6708f3ca0c18c1c3f31b5937'
-    oldFile: !uuid 'eed7448bb96df6f625f27ae8378e9a0696eba54b'
-  /upload/application/popupshop/view/item/add.html:
-    newFile: !uuid '94bc71076c4269938f000187dcd4c6b2dc97946d'
-    oldFile: !uuid '447e38cd3b7fae5c7d10fa5064be3dfd13b86e91'
-  /upload/application/popupshop/view/item/edit.html:
-    newFile: !uuid 'b3514d35c2827b2fc560491015fe42d37dab8318'
-    oldFile: !uuid '51f7b403ffd041923c5c1a36dcf7fde0fe0ce32d'
-  /upload/application/popupshop/view/item/index.html:
-    newFile: !uuid '2195a8df3f5f2380d9f7b06319ceef450048610b'
-    oldFile: !uuid '184b2b7be43c3b3b85d39ce304c8aa189784da13'
-  /upload/application/popupshop/view/item/select.html:
-    newFile: !uuid 'd23385ae130767bb9f8392adc9bdc53b2d99c1ae'
-    oldFile: !uuid '22d0aca5cb9aa893906b432be10249a7a6385fce'
-  /upload/application/popupshop/view/layout.html:
-    newFile: !uuid '035e6602c5681bd55648aefd9ca8486fbdd34f8e'
-    oldFile: !uuid 'b4a7c1b017f79f413aa70ea9f69ed131a316eb1c'
-  /upload/application/popupshop/view/order:
-    newFile: !uuid '4f92214ba473cad4548a9b88713bdb0deda5eaed'
-    oldFile: !uuid 'ccf9daacee3e58e40103761b49c55d8f3261d0f2'
-  /upload/application/popupshop/view/order/index.html:
-    newFile: !uuid 'c7ce3c097c1c0571988e494554daceca249de94c'
-    oldFile: !uuid 'eb3c808cd18f2416a6c04b212c88a68654db4d6e'
-  /upload/application/popupshop/view/order/sendgoods.html:
-    newFile: !uuid '9375de89df0b5a2c60bf5b03b403c33ce19d6333'
-    oldFile: !uuid '456659772a974352ddcd47604a84d1982134ffe0'
-  /upload/application/popupshop/view/order/view.html:
-    newFile: !uuid '9a520f5134e986c0d5a189a102cb7d2904cb757c'
-    oldFile: !uuid '8c8a1ff9427c022e51a7f82bbcdb64cb324ff5dc'
-  /upload/application/popupshop/view/sale:
-    newFile: !uuid 'ca62232c1979273826ae486f737f1f41f39ed0d5'
-    oldFile: !uuid '1bfb6d26c5074fbf687ea03ef7a1d0d86d3d2eaf'
-  /upload/application/popupshop/view/sale/add.html:
-    newFile: !uuid '70e05bf508521d93139630627644b604f1e6114f'
-    oldFile: !uuid '41b519218e77aa4147c59e16aea30d459022f4d7'
-  /upload/application/popupshop/view/sale/edit.html:
-    newFile: !uuid '2f8a4ff17d5521da3970fa3e333c2860913f815e'
-    oldFile: !uuid '7f2bee18589615b37b3d409e0c9b02fa37261580'
-  /upload/application/popupshop/view/sale/index.html:
-    newFile: !uuid '5b4ec5c7825a1631e67ea817b5c084484329954c'
-    oldFile: !uuid 'a70590ca4dc5ec2f6a1e11e962f65ca27096dc46'
-  /upload/application/popupshop/view/sale_category:
-    newFile: !uuid '3d63f9f8fb4570466901a6d474d060f161c04478'
-    oldFile: !uuid '2df739ef425c06f0eb9b1f81de57fca33be976bf'
-  /upload/application/popupshop/view/sale_category/add.html:
-    newFile: !uuid '623f951e38ada8cade72d5d8319e67daaa29e46a'
-    oldFile: !uuid 'e75254f25c1ee4d69a72a326069e282851a6e629'
-  /upload/application/popupshop/view/sale_category/edit.html:
-    newFile: !uuid '2cba4cbb9041725453666e710fdc85f48782bfb9'
-    oldFile: !uuid '35d2908de530ab2a7523daeb075a0132c8e3a7a7'
-  /upload/application/popupshop/view/sale_category/index.html:
-    newFile: !uuid 'd30233e29a431045bc6afce77c8f38153b8a7c90'
-    oldFile: !uuid 'ef7c896023943d5577285d2c0387466d575d0641'
-  /upload/application/popupshop/view/sale_house:
-    newFile: !uuid '4dd0418c01636292135c5cbf6e3ba4cb8a4f8dd0'
-    oldFile: !uuid '3b225cf8751ce16867a3c47a0e653ec6fafc808a'
-  /upload/application/popupshop/view/sale_house/add.html:
-    newFile: !uuid '5ce487afccf6d98e7841c1ed5c80c8de0aaf76d7'
-    oldFile: !uuid '882e79c524899d9a657365de2b8fa78d768d5e6f'
-  /upload/application/popupshop/view/sale_house/edit.html:
-    newFile: !uuid 'd0ed3833d385fc2e01c3cbb97b83a1b13f97d5f3'
-    oldFile: !uuid '855343531b6fb0ca8b96f629330b593c66db7850'
-  /upload/application/popupshop/view/sale_house/index.html:
-    newFile: !uuid '4065086eabe2f44416a97ec1a22c056ad1b46a83'
-    oldFile: !uuid '3024ad0c7ca0ce28f1d336081a4ecec9d80da0ce'
-  /upload/application/popupshop/view/sale_house/select.html:
-    newFile: !uuid 'ce1cb07ee1c4d53942307bdc4714571815cdd11c'
-    oldFile: !uuid 'a7468997b9d0e228c5cfb4fc1a8f4463fbc7160c'
-  /upload/application/popupshop/view/sale_order:
-    newFile: !uuid 'e6fe08177003216e83e7a0694af4996d37c41ad5'
-    oldFile: !uuid 'ad9300ebb7d0642bf17bcea3bd12f1dafdf8318a'
-  /upload/application/popupshop/view/sale_order/index.html:
-    newFile: !uuid '16330f489ddb3dfbf4f122d91f20306926a3ed91'
-    oldFile: !uuid 'e6fac0c829ed52f70282476059021d98bde2ecf0'
-  /upload/application/popupshop/view/sale_order/sendgoods.html:
-    newFile: !uuid '1b87a6283c3745d820b89e275815fb04be7da6fe'
-    oldFile: !uuid '421b03181cb352a6b83eff05065feba99e7f3ffc'
-  /upload/application/popupshop/view/sale_order/view.html:
-    newFile: !uuid '87c6c4eefc81f2bcd0c265cf37a19dd8d90f2f74'
-    oldFile: !uuid '54aacebebe858327fb3302341cdf103eb0a1fff4'
-  /upload/application/popupshop/view/sale_user:
-    newFile: !uuid '6e1611325964df744dc01ab563ad2923975a0039'
-    oldFile: !uuid 'a4899c05604ce6386f4521fe1d417ea98a6bc5e7'
-  /upload/application/popupshop/view/sale_user/index.html:
-    newFile: !uuid '4d9bb696bb36ad3361535d7ada6ff9f1fde4c162'
-    oldFile: !uuid 'b95eaa5d2940c3b0c214553515f984ac442f4d20'
-  /upload/application/popupshop/view/user:
-    newFile: !uuid '148b8d21cab9964f1e2373f6de9f2de4fb0fd352'
-    oldFile: !uuid 'd2f3e7d2f6aba82dc7a134f94d0255108717181f'
-  /upload/application/popupshop/view/user/agent.html:
-    newFile: !uuid '4edaed9378e97677e1a18a22ad16dcbdad5a5a96'
-    oldFile: !uuid '40d735da0ad44547e9ccc8e52fa7600b74784533'
-  /upload/application/popupshop/view/user/agentedit.html:
-    newFile: !uuid '28208b5ec86c14c46ff11b26066546f42acc9c9e'
-    oldFile: !uuid 'd7364cfbe691f32d54bf05f82daa84d040fc4008'
-  /upload/application/popupshop/view/user/select.html:
-    newFile: !uuid '9db742d38c25df60cca2c45f66f29513d961c917'
-    oldFile: !uuid '9dc8c9b2b0dc4e7965b5573efa7c4daf61f32cc3'
-  /upload/application/system:
-    newFile: !uuid '4326a6c5b5e809bc6be2e0ce302292d81bc4da36'
-    oldFile: !uuid '85a22fd579b4dc86feaa01d92af0736a5b66966f'
-  /upload/application/system/config:
-    newFile: !uuid '76763b47dea03a5977b2f01b09f12b76e2705055'
-    oldFile: !uuid '31b5b8cf68a924a223b218dfe8a1ab8b9a8b4f68'
-  /upload/application/system/config/admin.php:
-    newFile: !uuid 'a683bc165cfebf6e5f608c26bc1a8b5929818d67'
-    oldFile: !uuid '2d7d023086e5c31f3bf1bf9e94655c7183bdc97b'
-  /upload/application/system/config/cms.php:
-    newFile: !uuid 'e2116b3d8dd325790b9b0cb02212e45d5b86e8df'
-    oldFile: null
-  /upload/application/system/config/version.php:
-    newFile: !uuid '45b250967684ac5f34b31a05478d856df40d65dc'
-    oldFile: !uuid '4dfc1cc727fb1fef9ebd7fcb849d80997d0856cc'
-  /upload/application/system/controller:
-    newFile: !uuid '8ba9aedd0877cf66a6ee46ccd5b8af8af7932b86'
-    oldFile: !uuid '1fbbbca92d907c30517585583bf1bf52fb0e72fa'
-  /upload/application/system/controller/admin:
-    newFile: !uuid 'd17f74c9ba9f1c25e3eac1de55bfa2998ab9b43d'
-    oldFile: !uuid 'd73d81d97d6bfabb6a7dff6eb6f889b8911393ce'
-  /upload/application/system/controller/admin/Miniapp.php:
-    newFile: !uuid '14a6b7e10beee0e9c233b794fbf18bc89a1628b0'
-    oldFile: !uuid '9c13b79ff418ee88c8d86c67354cc51e06b1c106'
-  /upload/application/system/controller/api:
-    newFile: !uuid 'a5caba64655f01064bd98ba4b0376ca41d669d8d'
-    oldFile: !uuid '4f746bf5d0576843c6609f7f76dec56145202cb3'
-  /upload/application/system/controller/api/v1:
-    newFile: !uuid '284bae67f8b7b54e94a658820da63e4b434b5d25'
-    oldFile: !uuid '819f4af6b69fba63de7210ae9e985dad3b6bfad4'
-  /upload/application/system/controller/api/v1/Ip.php:
-    newFile: null
-    oldFile: !uuid '3e776ad36bddfded1ef046f321688afc16f0b566'
-  /upload/application/system/controller/api/v1/MiniProgram.php:
-    newFile: null
-    oldFile: !uuid 'aa5f025186c66710569396f1f6c94eea01d5adb7'
-  /upload/application/system/controller/api/v1/Miniapp.php:
-    newFile: !uuid '9512ceffe61b4b1bd6b4e31e9a57df9990cc791c'
-    oldFile: null
-  /upload/application/system/controller/api/v1/Notify.php:
-    newFile: null
-    oldFile: !uuid '2eea03c4019bb99a31be37e478fc97ec0ae2bfe3'
-  /upload/application/system/controller/cms:
-    newFile: !uuid '015d8bc0db232f0eb936518babc98d779222481e'
-    oldFile: null
-  /upload/application/system/controller/cms/Common.php:
-    newFile: !uuid '7444a9e160d2084cc02fddd4e2f2f111e1ba14f0'
-    oldFile: null
-  /upload/application/system/controller/cms/Themes.php:
-    newFile: !uuid '5e2d3fb6d552e820b5b546ad2a559c6b16368261'
-    oldFile: null
-  /upload/application/system/controller/event:
-    newFile: !uuid '4002a0bf75d88f98ac5d4c159cb8150fbcae43d9'
-    oldFile: !uuid '1e505fbb5e9e5a95f968878b801e9cd2e9231e79'
-  /upload/application/system/controller/event/RechargeNotify.php:
-    newFile: !uuid '0ea29e91192eedca24b7d810e929a1b0d6267d01'
-    oldFile: null
-  /upload/application/system/controller/event/WechatAccount.php:
-    newFile: !uuid '04341f5055af3f7efb9aff84257fee8252fc3b2c'
-    oldFile: !uuid '7ef931659ef42a13621ee824db5a41b0e09abdee'
-  /upload/application/system/controller/event/WechatMp.php:
-    newFile: !uuid '65245d3ef503e38a7717c2c31eec9f410da48467'
-    oldFile: !uuid 'f7c1e206ee64fec116a15406e5df2ee4d09a74a1'
-  /upload/application/system/controller/home:
-    newFile: !uuid '47719619cd7ad70599c69db7f0798e4e4f8fe9c9'
-    oldFile: !uuid 'f60a6df1631b91465f9750d4403192adbd498ba2'
-  /upload/application/system/controller/home/Common.php:
-    newFile: !uuid 'd33823167b4a19f045727efb5d63fe9895a87d71'
-    oldFile: null
-  /upload/application/system/controller/home/Index.php:
-    newFile: !uuid 'c57644ccfa258b2ff6b5f02d819cef80bd41cf21'
-    oldFile: !uuid '7887fa15e8075e5908535b43c27740de84372a03'
-  /upload/application/system/controller/passport:
-    newFile: !uuid '1320f066e7fdbad6a5f297d0028dc298f2344353'
-    oldFile: !uuid '7db7e9f6b17d51504a52ea6f60e6e44e983868f8'
-  /upload/application/system/controller/passport/Appshop.php:
-    newFile: !uuid 'a597f49a9c84c3e193113603ca81b2f11f8c4e9e'
-    oldFile: !uuid '8529ecfef76debac2bec6e2e6b74d38e495f5153'
-  /upload/application/system/controller/passport/Bank.php:
-    newFile: !uuid 'b71256ff8da99051d38c706bce3e80049ecb583d'
-    oldFile: !uuid '0c79821b4af34a0396c8c2be59c4234267d14c20'
-  /upload/application/system/controller/passport/Index.php:
-    newFile: !uuid '5f6895e0a790204b0c6cf06a2c6ca8bc9f1db5f2'
-    oldFile: !uuid '2ec84b828fbb7786780c0b0a07b31d655feb748d'
-  /upload/application/system/controller/passport/Keyword.php:
-    newFile: !uuid 'ba4274bca9718db02c4fe41b8a8e2322e84e4f45'
-    oldFile: !uuid '4ead49b4272db7876e30ac8739681adec0b4bcc8'
-  /upload/application/system/controller/passport/Member.php:
-    newFile: !uuid '36d6d2efb4e5ae44cb071d3ea5e254dea9edcdbe'
-    oldFile: !uuid '644e09d0da8cdcfcf03fc1305476516fbf9af99b'
-  /upload/application/system/controller/passport/Official.php:
-    newFile: !uuid '11ee55a3e03f5079e953e8433805be4b0fc04bd8'
-    oldFile: !uuid 'eeec87e1d2f3d5370c5c2b1f799a5651371f2747'
-  /upload/application/system/controller/passport/Setting.php:
-    newFile: !uuid 'b411da9c0d7c3787e4ffffab87da17f42373bd79'
-    oldFile: !uuid 'd038c37641c659dfb3de4e5658171b6daec1aeb0'
-  /upload/application/system/controller/passport/User.php:
-    newFile: !uuid '8d387d8ba5f6acf407323e3c3a66411a5538bc28'
-    oldFile: !uuid 'fcccf750be4d1dd1bb569b4daa87c98e36d5e026'
-  /upload/application/system/event:
-    newFile: !uuid 'fac757921dcac46e40588e9d7871afa10d3eac11'
-    oldFile: !uuid '202b9b9619b7b577dae7099f766fe628c4159c30'
-  /upload/application/system/event/AppConfig.php:
-    newFile: !uuid '6b4384170788b49283cd720f3ba007d5ab02e68e'
-    oldFile: !uuid 'c7ce0ac8d9526630654856837f06ba540204422a'
-  /upload/application/system/view:
-    newFile: !uuid 'b609e4a1744c43b87abd5efe68e8f9ebef0a8ee7'
-    oldFile: !uuid '9a92e1a1b5160f2d605fc316438305a43f52e728'
-  /upload/application/system/view/admin:
-    newFile: !uuid 'c8f69b9cabb8777c3cb797914f9d9e61c8abbb73'
-    oldFile: !uuid '6aa9b125b8f6d8071b0009ce9e0dc02e82f6e5d7'
-  /upload/application/system/view/admin/index:
-    newFile: !uuid 'edaa72ed793c25791295747420dbaaab4500c510'
-    oldFile: !uuid 'b3abed1ac2bb3fec2a12e49014e4666f38d9450d'
-  /upload/application/system/view/admin/index/index.html:
-    newFile: !uuid '32057e91fa1af7d64090a5ae0f99f973407278b4'
-    oldFile: !uuid '08bc79eb8312afe9c908e11ee93f61844c061d30'
-  /upload/application/system/view/admin/miniapp:
-    newFile: !uuid '3dc2fd7611824792f22feab779d9705825f7444f'
-    oldFile: !uuid '6de15246da92d94c9802b7bc7ef68a7fcf39c8ca'
-  /upload/application/system/view/admin/miniapp/add.html:
-    newFile: !uuid 'a23ed10c6dd1efae5f343c3bf62ad67c1390f90d'
-    oldFile: !uuid '52dd6021e9a25dcc1e3205081e90d662e6e3cc18'
-  /upload/application/system/view/admin/miniapp/edit.html:
-    newFile: !uuid 'ebc1f78a7ee3fce5090f20b2bd940b791d7fc470'
-    oldFile: !uuid '5a81a364d2f2a7f6b420ca2468d9c4ef3ad21bab'
-  /upload/application/system/view/admin/miniapp/index.html:
-    newFile: !uuid 'dd3dfcbdde63f0799a2e98a1b67d10c9d66b41ca'
-    oldFile: !uuid '2d28758faaeb70fc418fea35211aaafe2b81090e'
-  /upload/application/system/view/cms:
-    newFile: !uuid '1dd63fa870fc1d4b7e99b8c0bc1a3fe3dd4807d2'
-    oldFile: null
-  /upload/application/system/view/cms/themes:
-    newFile: !uuid 'cf71385370817fdac262f68f953c70a9d2d4ad7c'
-    oldFile: null
-  /upload/application/system/view/cms/themes/create_file.html:
-    newFile: !uuid '54dca6ea72216063ef964fee437375e1bc420489'
-    oldFile: null
-  /upload/application/system/view/cms/themes/create_folder.html:
-    newFile: !uuid 'b162b25a519d55c7368968af1ef4250f67f1b66f'
-    oldFile: null
-  /upload/application/system/view/cms/themes/edit_file.html:
-    newFile: !uuid '577554ef0544912a7526994503abe6eec3bdf291'
-    oldFile: null
-  /upload/application/system/view/cms/themes/edit_folder.html:
-    newFile: !uuid '6d57e5ac3de9789223950bd584052fc311454147'
-    oldFile: null
-  /upload/application/system/view/cms/themes/index.html:
-    newFile: !uuid 'b92d1e0feb363b16e401d4504696b423d95a16f7'
-    oldFile: null
-  /upload/application/system/view/passport:
-    newFile: !uuid '4568c6b84e7b9008876da12108a6e401acfb17db'
-    oldFile: !uuid '0cd153db0bc1a9bde1d250a7cfc97dcfa3c2ca9f'
-  /upload/application/system/view/passport/api:
-    newFile: !uuid '19bacc8a0d975e1517bd145703700ccf95102500'
-    oldFile: !uuid '394e6a617fa797766235d24d123e445c2835ee3e'
-  /upload/application/system/view/passport/api/miniapp:
-    newFile: !uuid '227b1552213940327f7937fe0f7edbb0cff76a48'
-    oldFile: null
-  /upload/application/system/view/passport/api/miniapp/bind_official.html:
-    newFile: !uuid '2059fc34c671533bf3b66fe0df1731a829a68f1e'
-    oldFile: null
-  /upload/application/system/view/passport/api/miniapp/bind_official_error.html:
-    newFile: !uuid 'e351248e0525ae9714770fcc5621a9f70a6d0eca'
-    oldFile: null
-  /upload/application/system/view/passport/api/miniprogram:
-    newFile: null
-    oldFile: !uuid '227b1552213940327f7937fe0f7edbb0cff76a48'
-  /upload/application/system/view/passport/api/miniprogram/bind_official.html:
-    newFile: null
-    oldFile: !uuid '2059fc34c671533bf3b66fe0df1731a829a68f1e'
-  /upload/application/system/view/passport/api/miniprogram/bind_official_error.html:
-    newFile: null
-    oldFile: !uuid 'e351248e0525ae9714770fcc5621a9f70a6d0eca'
-  /upload/application/system/view/passport/appshop:
-    newFile: !uuid '1036504d212b1bc8621bddf347369185be3a8d6d'
-    oldFile: !uuid '6fcef457935bb8fcb4cb880835d68022623f9890'
-  /upload/application/system/view/passport/appshop/buy.html:
-    newFile: !uuid '67adb86f17ecef3ead613d0cd0908ccb1fa4c5b3'
-    oldFile: !uuid '2902a89688c4a005f50ece0579758dde6dc83b8f'
-  /upload/application/system/view/passport/appshop/review.html:
-    newFile: !uuid 'e735cdd68da78ebccc92f4152abd507d1fc6b56d'
-    oldFile: !uuid '5110b025f8dcec16caec7bacd132fa5d96b448d9'
-  /upload/application/system/view/passport/index:
-    newFile: !uuid 'cc3844f4769226142598a45c94201316e6959c5d'
-    oldFile: !uuid '75fbf91e4067aa3aa9eee70ac63167b056be65fc'
-  /upload/application/system/view/passport/index/index.html:
-    newFile: !uuid 'cd856666f73e46f591ec0c35a840437c85f36a6c'
-    oldFile: !uuid '322fc9a396d7215757d2622b57c88476a6d5de93'
-  /upload/application/system/view/passport/index/password.html:
-    newFile: !uuid 'ddb7f38f4c3c9ada3558dbd0fe6b6fbe9eb32688'
-    oldFile: !uuid '13721dff78b15a97fcdf5cf8c230c4d1588986a9'
-  /upload/application/system/view/passport/index/select_member_miniapp.html:
-    newFile: !uuid 'f03fd10b2c2c38dfadb6af4fa4af66be1030ffda'
-    oldFile: !uuid '89bd4bfffdebe398a9f4375ea1749610820dbc27'
-  /upload/application/system/view/passport/keyword:
-    newFile: !uuid 'f783174d54c64e57c26fa99fc451c54278d73cb1'
-    oldFile: !uuid 'da741be5710dccb05202bb746ada6ec89d939cb2'
-  /upload/application/system/view/passport/keyword/image.html:
-    newFile: !uuid '454369a82c327be0360972013ceb6013957c10ba'
-    oldFile: !uuid '1372fc0507ebaffeebc7c452c3d86c802615e3f7'
-  /upload/application/system/view/passport/keyword/link.html:
-    newFile: !uuid '7c2992892133e01461fac01b1cde39e41ab4a784'
-    oldFile: !uuid '7577787a2e55280f524ee7a304fa39a2a5a5262d'
-  /upload/application/system/view/passport/keyword/media.html:
-    newFile: !uuid '719208092900debbddcc5ccefa7e44131e411c9e'
-    oldFile: !uuid '1ed6218fcd52553bb09c25d1594f2e0a7e3a6c4a'
-  /upload/application/system/view/passport/keyword/miniapp.html:
-    newFile: !uuid 'f0c7755d3b4410184041f2cf74b38e2085b23e86'
-    oldFile: !uuid '5938bd27b9a24d5f900fcfd8e9829faa7cbe7115'
-  /upload/application/system/view/passport/keyword/miniapp_image.html:
-    newFile: !uuid '5e6797fb5dd6343db033da88275d0a6f343ea1a5'
-    oldFile: !uuid '259916d4cc5da55520c021ac4fc084caa73fdcdc'
-  /upload/application/system/view/passport/keyword/miniapp_link.html:
-    newFile: !uuid '1c544d323f8e7776eb868718d6941b99665c7806'
-    oldFile: !uuid '66965b35d2bcb4bd79381fd985ff6a9b260d3a70'
-  /upload/application/system/view/passport/keyword/miniapp_text.html:
-    newFile: !uuid '1d12c6a42f8f90ed574cc3a9c338c8bf740d95ec'
-    oldFile: !uuid '323df20662792e3ff6e93977568aeef7b555b4a0'
-  /upload/application/system/view/passport/keyword/official.html:
-    newFile: !uuid '629b15bc6db74d25dd8aec917f99172587550665'
-    oldFile: !uuid '4b7fd9fa06916dd16ab83209446641c6fb34e60c'
-  /upload/application/system/view/passport/keyword/select_miniapp.html:
-    newFile: !uuid '7f56f85bcd0e8a618bd2650a22800dd2c0272179'
-    oldFile: !uuid '450168ed09e8cf91e6054b720ee90a06709c8eb0'
-  /upload/application/system/view/passport/keyword/select_official.html:
-    newFile: !uuid '029ad56662d3fd1fbd0729774604f1ca6f0b9e3d'
-    oldFile: !uuid '922508032443d741ae0b76e38cebca37ac04024d'
-  /upload/application/system/view/passport/keyword/text.html:
-    newFile: !uuid '33912746bf992fabe0e44b8b876b4b73e52d9117'
-    oldFile: !uuid 'ad7587baa71c7683300bd21cdcc96bf14281e2d4'
-  /upload/application/system/view/passport/layout.html:
-    newFile: !uuid '035e6602c5681bd55648aefd9ca8486fbdd34f8e'
-    oldFile: !uuid 'caed5ce8dac3cbcb367e12b9d719dccd96d8cbea'
-  /upload/application/system/view/passport/member:
-    newFile: !uuid 'f565d2f7b854fbdaa2c6c0d252975cffb8c29217'
-    oldFile: !uuid 'dc69f21744186b0a866a287a3bc001c429813d7a'
-  /upload/application/system/view/passport/member/phone.html:
-    newFile: !uuid 'f0bc5eaae208ecdd1f0821bbd779f98c208f9a56'
-    oldFile: !uuid 'a8bbec639d287eba1d2b29c67b4a9db9ba59272b'
-  /upload/application/system/view/passport/member/safepassword.html:
-    newFile: !uuid '1f7f0e281dbc6c4dfa34f354868437e1d7e01ee4'
-    oldFile: !uuid '57ae51615100e7084fe7f122e504a782923fd18b'
-  /upload/application/system/view/passport/member/staff.html:
-    newFile: !uuid 'd48c4634505c050622cef6959ca44c6da81fed1f'
-    oldFile: !uuid 'd5a2c48c2b1104a3d9e79ab0ff9ff47ccddeab0a'
-  /upload/application/system/view/passport/member/staff_add.html:
-    newFile: !uuid '8256cc217b4c82ec6f30755f83f60be3f2f23d09'
-    oldFile: !uuid '847c71e34b5779e3ee2f89f29d7499bd8d7886c5'
-  /upload/application/system/view/passport/member/staff_edit.html:
-    newFile: !uuid '1d54445603e9b8f8d04ffdb9e1f2d7f29fe73d00'
-    oldFile: !uuid 'e35eef922fbce4bb7b3d8af636947b27a5fa834c'
-  /upload/application/system/view/passport/miniapp:
-    newFile: !uuid 'f5d40cd543fe6b7877311081b31cc06a11002195'
-    oldFile: !uuid '599ce8f6540d1c30874d2948417649302039d2e9'
-  /upload/application/system/view/passport/miniapp/submit_pass.html:
-    newFile: !uuid '695630150618fb47412c31b952c5490db736b5b6'
-    oldFile: !uuid 'c6107d2aa4dc6a578821d78f06a950f07412eed0'
-  /upload/application/system/view/passport/official:
-    newFile: !uuid '50ac92043623bda29e74649775045ce005bc60c1'
-    oldFile: !uuid 'daf127944ed4be2e6b56e860db03097ea1ac36c2'
-  /upload/application/system/view/passport/official/menu.html:
-    newFile: !uuid '9e7281bc939685545f63d7ed92ef64d5b6742791'
-    oldFile: !uuid 'ad60071851bb7695b7cc46afe893d396530321df'
-  /upload/application/system/view/passport/official/menu_add.html:
-    newFile: !uuid '95f2d649d81c500e4a36b661b141a8e8c4c592d2'
-    oldFile: !uuid 'cf7a7172cdf327f3de35456f825e6370f5e5ddf7'
-  /upload/application/system/view/passport/official/menu_edit.html:
-    newFile: !uuid '553f62298823a0d7f3c12cf6221bb47a97bfc5a9'
-    oldFile: !uuid '707d5511e5b637269e53bcc2f07c7893f822d41e'
-  /upload/application/system/view/passport/setting:
-    newFile: !uuid '219656f7069d2337de075d2c82f067ae7cfc2b61'
-    oldFile: !uuid '91e46b3704b582036a35c710d2178238f236d793'
-  /upload/application/system/view/passport/setting/alipay.html:
-    newFile: !uuid '32b402026adb3b2bc3fa429c00b525b678cba16a'
-    oldFile: !uuid '4e23e1845846ef21abead5a0f1aaab20a1f85b82'
-  /upload/application/system/view/passport/setting/edit.html:
-    newFile: !uuid 'deeae2ce411af774098c7ca157d7716a8250ed02'
-    oldFile: !uuid '4c7b24c07b74115967883a510cd9477b7c601536'
-  /upload/application/system/view/passport/setting/index.html:
-    newFile: !uuid 'ee0ed9c4bdb468941d6233018bf709109e99f15d'
-    oldFile: !uuid '9ae8129d0af8715ccf17abaebcb5f51296f0e07a'
-  /upload/application/system/view/passport/setting/tplmsg.html:
-    newFile: !uuid '823f0450c683eebc9ae1a8cdc15b7ff845873c90'
-    oldFile: !uuid 'a97d8b1748b2e645fab65b5e6e750a59954a89a6'
-  /upload/application/system/view/passport/setting/wepay.html:
-    newFile: !uuid 'c4c4562d9b732ba90d271b7c3ed358b5c8bf0c5d'
-    oldFile: !uuid '3327fbb034fcde6f0f73a20b93430651cf5e4a6c'
-  /upload/application/system/view/passport/user:
-    newFile: !uuid 'd8222f8c05bb976e97160b0b8a5f2a0b6ec6e3a0'
-    oldFile: !uuid '7f832e65feb3b676c3670b6d55f42168333733eb'
-  /upload/application/system/view/passport/user/index.html:
-    newFile: !uuid '71aa4a5a2a6cd5e41228b0bf989c76d83278c81b'
-    oldFile: !uuid '8047e226485053bb6afefa00502aa65024ad3c49'
-  /upload/application/system/view/passport/user/level.html:
-    newFile: !uuid 'f78aaf4bee2fba835eaf925e8aa00c7084ed45fa'
-    oldFile: !uuid 'fc0ea2b4ab942b603f9f600f2976050bc646a7b9'
-  /upload/application/system/view/passport/user/pyramid.html:
-    newFile: !uuid '44f26b90061be1c6857ca256d9de2c6e3fa0572b'
-    oldFile: !uuid 'd00b1725b60a6c1d920caa9ac5d61d39ead5745d'
-  /upload/application/system/view/passport/user/review.html:
-    newFile: !uuid '2a5ffd3a7fa22d54d07e9e3a0ce0b5ac73f341ea'
-    oldFile: !uuid '76d3d2aaa8c2424fb4415907036245564c32e980'
-  /upload/application/system/view/passport/user/select_user.html:
-    newFile: !uuid '2f6dd0918595a566655042d90074f9841b5defc2'
-    oldFile: !uuid '662f60f4e5e7461529d524222b8c526a25d42da5'
-  /upload/common.php:
-    newFile: !uuid '2cbbce694505a42e7931ce19cb049c348d314394'
-    oldFile: null
-  /upload/extend:
-    newFile: !uuid '4aeb7fa566a4edc8d780fb86d787d360d51697ee'
-    oldFile: !uuid 'de95d4a0db889d11ad493ab945c9d10c0ddf2a54'
-  /upload/extend/category:
-    newFile: !uuid '39977926885a37f100914afc865f289022369d22'
-    oldFile: !uuid '577031cae88e8d4408524f19941a7853182011a9'
-  /upload/extend/category/Tree.php:
-    newFile: !uuid '7ceb03ca370fe5aef772269e131ec6f60c1f3267'
-    oldFile: !uuid '8c31ee069475a744fd5dec31a0d1872f29e0084b'
-  /upload/extend/encrypter:
-    newFile: !uuid '1103584d98ba85b200a5f7a3688b23a20b8ce620'
-    oldFile: !uuid '4d189b611d6a4d7d746469c7f71b75f8ca790fbb'
-  /upload/extend/encrypter/Encrypter.php:
-    newFile: !uuid '3984e13e06454a4fc17bac66333e460a2734ed65'
-    oldFile: !uuid '24dc47be11db094f28f1a6d1cf1469d921dea4f9'
-  /upload/extend/sign:
-    newFile: !uuid 'd4b8955dcfed063defb04304baa6c1f058775844'
-    oldFile: !uuid '0bd705f03e35e84de6247b1f6a965a89e4f2a380'
-  /upload/extend/sign/Sign.php:
-    newFile: !uuid '39ceb9a99e2015b38a6f67d31b23fc034b4c9eb5'
-    oldFile: !uuid 'fb233c906afdedfac92ac9bda72486a21a1678c3'
-  /upload/extend/sign/WxException.php:
-    newFile: !uuid 'afe672ddb8d54a543f47ade80eab32f68e9d46e4'
-    oldFile: !uuid '3cdcabcd8211727278d563d7c9c4e90a6a8a19b6'
-  /upload/extend/util:
-    newFile: !uuid 'a4aee9eac381f6b115631f04e814117eb220e543'
-    oldFile: !uuid 'e98aba4427b5e107d9f1e218739307db9e76b465'
-  /upload/extend/util/Util.php:
-    newFile: !uuid '94eda93fad527e62f867679a51a3ab2337c2a4f9'
-    oldFile: !uuid '8a20a3d7bef00dafda0fedbe1e424c619e332a05'
-  /upload/public:
-    newFile: !uuid 'fd59a56d47b4c938145f465e1dcae9688a3f87cb'
-    oldFile: !uuid '187e400a93613f5a64d19d97691943b3d970cbea'
-  /upload/public/common:
-    newFile: !uuid '66ccbc37c16eeeb5fe83d52c133ed9e6f4667d4c'
-    oldFile: !uuid '06196dd9618a95b1b972c5620585072bbd89a32d'
-  /upload/public/common/admin:
-    newFile: !uuid '6cf16c4c905f48449b6e9d0de2bb808c4ad84196'
-    oldFile: !uuid '45570a25af191ae9e1e99e485ff733d3f824138e'
-  /upload/public/common/admin/codeide:
-    newFile: !uuid 'c80a6f1ed9b27b6dc85bf95d83c55787696e7f91'
-    oldFile: null
-  /upload/public/common/admin/codeide/addon:
-    newFile: !uuid 'fc229baf95eda588eac7070f79f5d0f7c9bbeba4'
-    oldFile: null
-  /upload/public/common/admin/codeide/addon/edit:
-    newFile: !uuid 'e7e65fa7587d9528fdef02b678015d1a720b8e4a'
-    oldFile: null
-  /upload/public/common/admin/codeide/addon/edit/matchbrackets.js:
-    newFile: !uuid 'a5438ee4d8b5cf7803bf9680864243b07f55e450'
-    oldFile: null
-  /upload/public/common/admin/codeide/index.html:
-    newFile: !uuid '071c32b478c42c526f9bb24f39a41e165155fc24'
-    oldFile: null
-  /upload/public/common/admin/codeide/lib:
-    newFile: !uuid '4acc08a2144609f7a7706874b5e1a444bfe9c87a'
-    oldFile: null
-  /upload/public/common/admin/codeide/lib/codemirror.css:
-    newFile: !uuid '1ed22abee932aaff60ca9de4b31fb3d3805b1ea2'
-    oldFile: null
-  /upload/public/common/admin/codeide/lib/codemirror.js:
-    newFile: !uuid '0b9535faf36bc7ad59f0fedf484a66f3812d8a9b'
-    oldFile: null
-  /upload/public/common/admin/codeide/mode:
-    newFile: !uuid '7d95e07226e13d3c5ef5eda7c192b38961ca1852'
-    oldFile: null
-  /upload/public/common/admin/codeide/mode/css:
-    newFile: !uuid '45b233195ea5d92de1b194ff312531dfbf62213f'
-    oldFile: null
-  /upload/public/common/admin/codeide/mode/css/css.js:
-    newFile: !uuid '7887748308042dbf068a8bdbfc2b4a622ded593f'
-    oldFile: null
-  /upload/public/common/admin/codeide/mode/htmlmixed:
-    newFile: !uuid '5813c00436161ee6adbd254b729ce74a9c6e5b50'
-    oldFile: null
-  /upload/public/common/admin/codeide/mode/htmlmixed/htmlmixed.js:
-    newFile: !uuid '6b5a2f8d835ab61a54a16113a3b6b6bf4e466868'
-    oldFile: null
-  /upload/public/common/admin/codeide/mode/javascript:
-    newFile: !uuid '8487d62a8196cbbd5120dd635a9e9fc66eba5005'
-    oldFile: null
-  /upload/public/common/admin/codeide/mode/javascript/javascript.js:
-    newFile: !uuid '6638f49a4f27e71ae8ef131db646c67aa289cc45'
-    oldFile: null
-  /upload/public/common/admin/codeide/mode/meta.js:
-    newFile: !uuid '05c61f0bc8f680c8ddcfd29519e27058a5f46c0a'
-    oldFile: null
-  /upload/public/common/admin/codeide/mode/php:
-    newFile: !uuid 'b7532a6773a0e00b5ed345d82e7d5b747e666c66'
-    oldFile: null
-  /upload/public/common/admin/codeide/mode/php/php.js:
-    newFile: !uuid 'eeb11cf49f3910c2363241c840d096377576ee6f'
-    oldFile: null
-  /upload/public/common/admin/codeide/mode/xml:
-    newFile: !uuid 'bb78f4e442f2a60e2da32a8f92e54d49752eaaba'
-    oldFile: null
-  /upload/public/common/admin/codeide/mode/xml/xml.js:
-    newFile: !uuid '3b0271b39a5857187f0599eba6b63e9ba4777f11'
-    oldFile: null
-  /upload/public/common/admin/common.js:
-    newFile: !uuid 'db2b9ad70c4110d4f15da71d808fc4e6e5351d32'
-    oldFile: !uuid '775d0c55fcb2f9986821c2231e2a1e50adb2a3a4'
-  /upload/public/common/base:
-    newFile: !uuid '9f27afef46b4df98ee5e956bc15ef185c60e3178'
-    oldFile: !uuid '9ddf75d62d72870130e5130aae0c2978f7ccca19'
-  /upload/public/common/base/base.css:
-    newFile: !uuid '1bd82ef2827dc4757afa82085ff1900745ee5f90'
-    oldFile: !uuid 'fb5a23426144bb5178b92c916adbc51715f7462b'
-  /upload/public/common/base/demo.html:
-    newFile: !uuid '6de5e3f52b283e5de47efad49c7c21e27e7def68'
-    oldFile: !uuid 'f18aa3424e5811e4d8af2a305b4b521c496176d6'
-  /upload/public/common/base/iconfont:
-    newFile: !uuid '4d421d65bd82f4cde822359adb5e9fc6a8180056'
-    oldFile: !uuid '3223749790b174e91e30a0e4c302000ebc8a2d76'
-  /upload/public/common/base/iconfont.css:
-    newFile: !uuid '98b723c8c33ebad659886441682f78418cdf1fd0'
-    oldFile: !uuid '4663373bb5fe0cf1b8458defa4ca70cf4b5fc392'
-  /upload/public/common/base/iconfont.js:
-    newFile: !uuid '9b5877684ee9d5d974df413f6406f38bac77851e'
-    oldFile: !uuid '2a8a291d0b09352f495a3e9b106e038474c24dd0'
-  /upload/public/common/base/iconfont/iconfont.eot:
-    newFile: !uuid '7be2f4f18ff9bea7588b446760466051a59d15ec'
-    oldFile: !uuid '995b9790d87ec2d3478eafaf4b8b18be0541a219'
-  /upload/public/common/base/iconfont/iconfont.js:
-    newFile: !uuid '9b5877684ee9d5d974df413f6406f38bac77851e'
-    oldFile: !uuid '2a8a291d0b09352f495a3e9b106e038474c24dd0'
-  /upload/public/common/base/iconfont/iconfont.svg:
-    newFile: !uuid '3b21685edea8a9b952454944961f209f25ffc976'
-    oldFile: !uuid 'acfe54c3b4ad6665f9900a49ef1e046549d1b948'
-  /upload/public/common/base/iconfont/iconfont.ttf:
-    newFile: !uuid 'cc2907803604df6f60e5faf417efe57e5e99501c'
-    oldFile: !uuid 'a8bfe26ad4807028af7a33db635c3de05c05dc05'
-  /upload/public/common/base/iconfont/iconfont.woff:
-    newFile: !uuid '201433f709ba3098b7fbf65c3ac0e7f730f2d27a'
-    oldFile: !uuid '5ec8eb82d866dd71619cf02601cb686d5a04bd3e'
-  /upload/public/common/base/iconfont/iconfont.woff2:
-    newFile: !uuid '932bdfa6ae35303fe2000ec1e1a29df12dfdd16d'
-    oldFile: !uuid '2e6b7e38c712b2e4ef92dcd2470f5468bf8e0036'
-  /upload/public/common/base/miniapp_bar.jpg:
-    newFile: !uuid 'd4740ee80123c9eed2a7f880fbdd9107dd22eb3b'
-    oldFile: null
-  /upload/public/common/base/ui.css:
-    newFile: !uuid '72caefec1095aed717fd517ecdb3ff8e2c3cabd9'
-    oldFile: !uuid '66e2bdd43f44c71ee26772d584866c7a5087fef2'
-  /upload/public/common/js:
-    newFile: !uuid 'ee02c13905ca53f16890e141dbb0d83c2f04231a'
-    oldFile: !uuid '5e55515065b8cc8b9ae8543012b792945ad53874'
-  /upload/public/common/js/function.js:
-    newFile: !uuid 'add82101e8a50bf71223d78dede93eb40069cfbd'
-    oldFile: !uuid 'ae087b68b3acf04e24982e6ab973f6c9b394d40e'
-  /upload/public/common/manage:
-    newFile: !uuid '20be9bbaa13e59e5854d43877f0cd22c985271d8'
-    oldFile: !uuid '5c496b937d6b1b61d8a84c2a5adc642eba90f012'
-  /upload/public/common/manage/frame.css:
-    newFile: !uuid '05ef0f0e53c04ee625fa44d7589c646f4311b948'
-    oldFile: !uuid '6268f69313d53eb7d110f116c88c43439d28a7c8'
-  /upload/public/common/manage/style.css:
-    newFile: !uuid '64abea1e76490709bad9ace18faf224325d106d9'
-    oldFile: !uuid '24391024586a3873af4b194f673002107af9affa'
-  /upload/public/install:
-    newFile: !uuid '41c2441ed925aba912e599d0444902e2d34c2ad6'
-    oldFile: !uuid '1617bb3f16376e021995c82be64185e370be24ff'
-  /upload/public/install/db:
-    newFile: !uuid '01742a334d9365a5886fb929a887caefefd70fed'
-    oldFile: !uuid 'a7c83802f982814f6f69c7fc2ebcc3c3570c0ac3'
-  /upload/public/install/db/install.sql:
-    newFile: !uuid '5bd76cf025046f637d5f1d26e618d8628d5dca6d'
-    oldFile: !uuid '25ed65e5907d3bec362ef5f357ceded9cca61bc8'
-  /upload/public/static:
-    newFile: !uuid 'efe9d545aef9e8b35a6d1c4ef738adf59efbc7c7'
-    oldFile: !uuid 'bcc517b8afbefa8e1144879b8a619cccc5be9b73'
-  /upload/public/static/demo:
-    newFile: !uuid '78e82f590b6ddbab406413d5cd59bf99f70e444f'
-    oldFile: null
-  /upload/public/static/demo/logo.png:
-    newFile: !uuid '96c3375aceb716d7247259646e405e9185141783'
-    oldFile: null
-  /upload/public/static/green:
-    newFile: !uuid '630fba550c71e6b5921219c5697505aea893098b'
-    oldFile: null
-  /upload/public/static/green/common.js:
-    newFile: !uuid '321ea560c146ab5139a4ce97941f972dac2d9abd'
-    oldFile: null
-  /upload/public/static/green/logo.png:
-    newFile: !uuid '688d66d6864efe168ec85c937ef75126b7f6ee2f'
-    oldFile: null
-  /upload/public/static/guard:
-    newFile: !uuid 'a810dff00a48a77abaf5df547a6ccff356ae7e82'
-    oldFile: null
-  /upload/public/static/guard/bg.jpg:
-    newFile: !uuid '16c2f22cf81937bd8d5d21ce0ff736f50f8bc8b7'
-    oldFile: null
-  /upload/public/static/guard/logo.png:
-    newFile: !uuid '1a092e5cca7da9747a014ccc72617638564f03ba'
-    oldFile: null
-  /upload/public/static/guard/style.css:
-    newFile: !uuid 'cffe739e27dc6ff417a792f056cfa5eacf0b1124'
-    oldFile: null
-  /upload/public/themes:
-    newFile: !uuid 'd8e02c10b267b5feaa9e782710b8f3430e708a5b'
-    oldFile: null
-  /upload/public/themes/gdcode.jpg:
-    newFile: !uuid 'befb5d8e7d9a31e77fa7268f44839631d79270cf'
-    oldFile: null
-  /upload/public/themes/gdlogo.png:
-    newFile: !uuid '62edaa60ae83d59f7fa784d3c502f9ac3eebeec4'
-    oldFile: null
-  /upload/public/themes/grid_bg2.png:
-    newFile: !uuid '719888d1c3cea297d868c3897817f95ef0864e39'
-    oldFile: null
-  /upload/public/themes/kefu.png:
-    newFile: !uuid 'f88a1440649eeb62927df1aaa844d6f6828d34ed'
-    oldFile: null
-  /upload/public/themes/logo1.png:
-    newFile: !uuid '8058ec6cc127b3508272295462f23125b0051880'
-    oldFile: null
-  /upload/public/themes/logo2.png:
-    newFile: !uuid '1901a4fb20102d025f2a863db29d5d59838ac031'
-    oldFile: null
-  /upload/public/themes/style.css:
-    newFile: !uuid '4e68adb6bc763ee97e749667886d966921a3dbce'
-    oldFile: null
-  /upload/public/themes/wave.png:
-    newFile: !uuid 'f55edfe4cc671b0f98463bf895a5b6641f1818c1'
-    oldFile: null
-  /upload/public/themes/yw-db-arr.png:
-    newFile: !uuid '2f8a7b45258525fd89de62ea8dd6fdc2dd9d06a8'
-    oldFile: null
-  /upload/route:
-    newFile: !uuid 'ccb47b2313e0f12c2de24d130e9cd361388dc0fe'
-    oldFile: !uuid '0076aea514bdaa780643a9241f84842d2c5b8e64'
-  /upload/route/api.php:
-    newFile: !uuid '1954473eb92c9653a75126c242a18243b0e51f3b'
-    oldFile: !uuid '45794c2541a02cbd91b2d6700fca149bb2d227d1'
-  /upload/route/route.php:
-    newFile: !uuid '32306afd0fffb771de64f11576ba769962a11442'
-    oldFile: !uuid '4c8705b4990cff2a69e86ecc06b42a6fac4230d1'
-  /upload/themes:
-    newFile: !uuid '6bfaf661b2bda5d8b7d23777a3497274ae167ca2'
-    oldFile: null
-  /upload/themes/index.html:
-    newFile: !uuid 'e3543411f8f4888db3b8c0d141e3048bf8fb9ea6'
-    oldFile: null
-  /upload/themes/layout.html:
-    newFile: !uuid '2442007d47d4f85592317806f2021fd84ed60513'
-    oldFile: null
-  /upload/themes/review.html:
-    newFile: !uuid 'c1c3b52081ed6beb5fe31fd5be61c8a77ed7b5cd'
-    oldFile: null
-gitCommitId: !uuid '0ae349834e342a26d10fd5e2a44215a7107b2ac6'
-renames:
-  /upload/application/system/controller/api/v1/Miniapp.php: /upload/application/system/controller/api/v1/MiniProgram.php
-  /upload/application/system/controller/event/RechargeNotify.php: /upload/application/system/controller/api/v1/Notify.php
-  /upload/application/system/view/passport/api/miniapp/bind_official.html: /upload/application/system/view/passport/api/miniprogram/bind_official.html
-  /upload/application/system/view/passport/api/miniapp/bind_official_error.html: /upload/application/system/view/passport/api/miniprogram/bind_official_error.html
-revisionId: 68
+  /mini_program/green/vant/common:
+    newFile: !uuid '9171a71fca026cffcf4bea749813feb38f597963'
+    oldFile: null
+  /mini_program/green/vant/common/color.js:
+    newFile: !uuid '6b285bd6cddc616bf2fd65528217808876c5c603'
+    oldFile: null
+  /mini_program/green/vant/common/component.js:
+    newFile: !uuid '63ef1a9d0c7c6bd1a2dfa078d6571079abce7247'
+    oldFile: null
+  /mini_program/green/vant/common/index.wxss:
+    newFile: !uuid '6e6891ffba5e66c79538db5ed6a7ae444a3a1ac4'
+    oldFile: null
+  /mini_program/green/vant/common/style:
+    newFile: !uuid '90ff7c532af8d00d35dd4f4487e0411ac4a12111'
+    oldFile: null
+  /mini_program/green/vant/common/style/clearfix.wxss:
+    newFile: !uuid 'a0ca83843c90df59e257b60edac727b42dd94c90'
+    oldFile: null
+  /mini_program/green/vant/common/style/ellipsis.wxss:
+    newFile: !uuid '1e9dbc9e0952cef028b287b07744fa8b3343e980'
+    oldFile: null
+  /mini_program/green/vant/common/style/hairline.wxss:
+    newFile: !uuid 'f64e2f83e7c0bede6de7954f7a4f02faae4aaa16'
+    oldFile: null
+  /mini_program/green/vant/common/style/mixins:
+    newFile: !uuid 'f9dd570f1d2e50c4e6280c7a7bb2f05440ddefa6'
+    oldFile: null
+  /mini_program/green/vant/common/style/mixins/clearfix.wxss:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /mini_program/green/vant/common/style/mixins/ellipsis.wxss:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /mini_program/green/vant/common/style/mixins/hairline.wxss:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /mini_program/green/vant/common/style/theme.wxss:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /mini_program/green/vant/common/style/var.wxss:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /mini_program/green/vant/common/utils.js:
+    newFile: !uuid 'cc0f8f11b40c0ab5e636b111e5de16b2b11aa27a'
+    oldFile: null
+  /mini_program/green/vant/count-down:
+    newFile: !uuid '65fcd5d197aa00c42a38fff21c5f56b2410af13e'
+    oldFile: null
+  /mini_program/green/vant/count-down/index.js:
+    newFile: !uuid '54a01fe10755309e07b40e8e51537d40d1b82e3f'
+    oldFile: null
+  /mini_program/green/vant/count-down/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/count-down/index.wxml:
+    newFile: !uuid 'e206e1677070434f2bd7d07cffb36e1365d5e476'
+    oldFile: null
+  /mini_program/green/vant/count-down/index.wxss:
+    newFile: !uuid 'bc33f5dc8faedad81144c8c4fac06c831727e29f'
+    oldFile: null
+  /mini_program/green/vant/count-down/utils.js:
+    newFile: !uuid '32379881c637ad3d4e4d663984a1fcd48c95e93a'
+    oldFile: null
+  /mini_program/green/vant/datetime-picker:
+    newFile: !uuid '70616393f8392c7a8de35f7de8bdc83b5ef2d976'
+    oldFile: null
+  /mini_program/green/vant/datetime-picker/index.js:
+    newFile: !uuid 'd350d11746894a1bcc39d5b68b80298d7d4e8152'
+    oldFile: null
+  /mini_program/green/vant/datetime-picker/index.json:
+    newFile: !uuid 'a778e91cce16edbb1fd2af764415c4f8d2f0a0ea'
+    oldFile: null
+  /mini_program/green/vant/datetime-picker/index.wxml:
+    newFile: !uuid 'ade22024e970d0981e02ee902fcc0cc053d80ef7'
+    oldFile: null
+  /mini_program/green/vant/datetime-picker/index.wxss:
+    newFile: !uuid '99694d603361421fe8f1acfc76a09eae443cb3aa'
+    oldFile: null
+  /mini_program/green/vant/definitions:
+    newFile: !uuid '07ab2b070f1f2b43c852e625603a919d51280ff5'
+    oldFile: null
+  /mini_program/green/vant/definitions/index.js:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /mini_program/green/vant/definitions/weapp.js:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /mini_program/green/vant/dialog:
+    newFile: !uuid 'bdf34fca8f63778f70a7aa70a0781fa476d51b6e'
+    oldFile: null
+  /mini_program/green/vant/dialog/dialog.js:
+    newFile: !uuid '4c4f7e47af1769a8d88806726852cd2f2980120a'
+    oldFile: null
+  /mini_program/green/vant/dialog/index.js:
+    newFile: !uuid '66ea2e69c68cded93c85532f98959fc7ddaa4890'
+    oldFile: null
+  /mini_program/green/vant/dialog/index.json:
+    newFile: !uuid 'e2ee09ae8e17a8956c8a03f5335055f50a610af8'
+    oldFile: null
+  /mini_program/green/vant/dialog/index.wxml:
+    newFile: !uuid '5442c7990fb1a9201bb4b0210a71bdb4ae93a891'
+    oldFile: null
+  /mini_program/green/vant/dialog/index.wxss:
+    newFile: !uuid 'e5f6cbbfa2a9aa2aae5b40d296d7830909e160fe'
+    oldFile: null
+  /mini_program/green/vant/divider:
+    newFile: !uuid 'db956bd6650a71401038732ae16712fe042f5f29'
+    oldFile: null
+  /mini_program/green/vant/divider/index.js:
+    newFile: !uuid '73f833d60530dc42c2657027a90c3b407303370b'
+    oldFile: null
+  /mini_program/green/vant/divider/index.json:
+    newFile: !uuid 'e8cfaaf80c404eb97d3cf8b6277ec15f37e6905e'
+    oldFile: null
+  /mini_program/green/vant/divider/index.wxml:
+    newFile: !uuid '412e73f2c18d26d038797b234efdc795226aa687'
+    oldFile: null
+  /mini_program/green/vant/divider/index.wxss:
+    newFile: !uuid 'c055e3af96b3f03d78fefbcc8405efa234bcc84b'
+    oldFile: null
+  /mini_program/green/vant/dropdown-item:
+    newFile: !uuid '9d145f6994bb39c67623fe381269e4a3707e66a8'
+    oldFile: null
+  /mini_program/green/vant/dropdown-item/index.js:
+    newFile: !uuid 'f2b6c481f32aa222b2865f83de4f80485e1ff1a9'
+    oldFile: null
+  /mini_program/green/vant/dropdown-item/index.json:
+    newFile: !uuid '88d540990b8eb84cabe720e54930e910490c6715'
+    oldFile: null
+  /mini_program/green/vant/dropdown-item/index.wxml:
+    newFile: !uuid '07bca8d5921286e9a112e4f72dd96bb983aa4460'
+    oldFile: null
+  /mini_program/green/vant/dropdown-item/index.wxss:
+    newFile: !uuid 'e06c28742ee67642d9e0e584a8b78ad799496276'
+    oldFile: null
+  /mini_program/green/vant/dropdown-menu:
+    newFile: !uuid '8d521895a2fcace6cb4caddc8ba84639ededc16d'
+    oldFile: null
+  /mini_program/green/vant/dropdown-menu/index.js:
+    newFile: !uuid '889387be38dbf0e3a88be6baf6e3088a9463ad59'
+    oldFile: null
+  /mini_program/green/vant/dropdown-menu/index.json:
+    newFile: !uuid '32640e0dc44a0e9b160f85b9124714ea071ae7b6'
+    oldFile: null
+  /mini_program/green/vant/dropdown-menu/index.wxml:
+    newFile: !uuid '037ac3b6eaf90cb48ffeb7b5b5a59706aa75355c'
+    oldFile: null
+  /mini_program/green/vant/dropdown-menu/index.wxs:
+    newFile: !uuid '65388549c6d2168b32ee11ac2074e095c0804fab'
+    oldFile: null
+  /mini_program/green/vant/dropdown-menu/index.wxss:
+    newFile: !uuid '43efd7795854e065b6234201857b1259fe956b46'
+    oldFile: null
+  /mini_program/green/vant/field:
+    newFile: !uuid '21ea02bd47d60b228708a92ead03a4c102c2d2a4'
+    oldFile: null
+  /mini_program/green/vant/field/index.js:
+    newFile: !uuid 'a44f1e1255162576d78d115d77ad5ef65611e2db'
+    oldFile: null
+  /mini_program/green/vant/field/index.json:
+    newFile: !uuid '8809c46b05c00845418154f204173d613024506e'
+    oldFile: null
+  /mini_program/green/vant/field/index.wxml:
+    newFile: !uuid '2d9585f04cf5cc2f5788fd8ddf76c816df56d6c0'
+    oldFile: null
+  /mini_program/green/vant/field/index.wxss:
+    newFile: !uuid '9297f8d987d7a23b589b5e7ad500a8b24394d06b'
+    oldFile: null
+  /mini_program/green/vant/goods-action:
+    newFile: !uuid '7489029a8fe20d4092ce74a858cfbee40b92d22a'
+    oldFile: null
+  /mini_program/green/vant/goods-action-button:
+    newFile: !uuid '18b78a3994f832e1ba11dec27cf8e7b98601e916'
+    oldFile: null
+  /mini_program/green/vant/goods-action-button/index.js:
+    newFile: !uuid '5f5836dd8ace02cb93f8d56bbd35124c216d4186'
+    oldFile: null
+  /mini_program/green/vant/goods-action-button/index.json:
+    newFile: !uuid 'b567686850ec6f95a2a40e909f5dd112d2d03b62'
+    oldFile: null
+  /mini_program/green/vant/goods-action-button/index.wxml:
+    newFile: !uuid '392b96d999086673b1cd2e6fde603a300f6ba4cd'
+    oldFile: null
+  /mini_program/green/vant/goods-action-button/index.wxss:
+    newFile: !uuid 'c37f9b070b0496b8a6224786b50565efc56b1c20'
+    oldFile: null
+  /mini_program/green/vant/goods-action-icon:
+    newFile: !uuid '02984b2bf43711849b7cc97bcc9ffdfbcf47d405'
+    oldFile: null
+  /mini_program/green/vant/goods-action-icon/index.js:
+    newFile: !uuid '5a32e70ff76f50c21435e5e30ea736cabfaad039'
+    oldFile: null
+  /mini_program/green/vant/goods-action-icon/index.json:
+    newFile: !uuid '93bfe8abb60e11baa5ebf4aa2402203c430db0ac'
+    oldFile: null
+  /mini_program/green/vant/goods-action-icon/index.wxml:
+    newFile: !uuid 'f3f005223dbfe125d9cf818b1a8a4d859689b429'
+    oldFile: null
+  /mini_program/green/vant/goods-action-icon/index.wxss:
+    newFile: !uuid '30fff3d8fc1d6c3cc8c7142f6811d061fa530d46'
+    oldFile: null
+  /mini_program/green/vant/goods-action/index.js:
+    newFile: !uuid '4a07ba819b5516104d934a2c5994a55851b53799'
+    oldFile: null
+  /mini_program/green/vant/goods-action/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/goods-action/index.wxml:
+    newFile: !uuid '569450c738b936a2a39785eda9778c0efa6c83c4'
+    oldFile: null
+  /mini_program/green/vant/goods-action/index.wxss:
+    newFile: !uuid '22b779ef287fb51d2c606b781d4d276c9846e66c'
+    oldFile: null
+  /mini_program/green/vant/grid:
+    newFile: !uuid '1d0903c7790d0ef366378c724dc76b8ac3230eec'
+    oldFile: null
+  /mini_program/green/vant/grid-item:
+    newFile: !uuid '19a3d0945bcaacd05785f058313dc9ac8d556ede'
+    oldFile: null
+  /mini_program/green/vant/grid-item/index.js:
+    newFile: !uuid '756996cbb4b9221a86a8a72d46f069da405ab803'
+    oldFile: null
+  /mini_program/green/vant/grid-item/index.json:
+    newFile: !uuid '0a336c083ec7c8f87af66097dd241c13b3f6dc2e'
+    oldFile: null
+  /mini_program/green/vant/grid-item/index.wxml:
+    newFile: !uuid '2fb189b8b0e75f51e70489f0ec37bcd8880cfd2f'
+    oldFile: null
+  /mini_program/green/vant/grid-item/index.wxss:
+    newFile: !uuid '7f2e8182f304c8fc3657d9d436cb71ab1d16b603'
+    oldFile: null
+  /mini_program/green/vant/grid/index.js:
+    newFile: !uuid '97f3eb0825bf38d0404b67d5a31cf4a03ae526d8'
+    oldFile: null
+  /mini_program/green/vant/grid/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/grid/index.wxml:
+    newFile: !uuid 'fc76cc30ad567a6a9c64bda0786a89ee499bf5e4'
+    oldFile: null
+  /mini_program/green/vant/grid/index.wxss:
+    newFile: !uuid '327fc5efd0a95e2527496046f24c6028cf86d7b9'
+    oldFile: null
+  /mini_program/green/vant/icon:
+    newFile: !uuid '6706fe8f8e2bd4238daae501189325729dc9d3ed'
+    oldFile: null
+  /mini_program/green/vant/icon/index.js:
+    newFile: !uuid '2cfe253bbf0da3c86820349f7c0db35f07db5d07'
+    oldFile: null
+  /mini_program/green/vant/icon/index.json:
+    newFile: !uuid 'bf0ebe009c3904229ff4005710f4136b55cf57aa'
+    oldFile: null
+  /mini_program/green/vant/icon/index.wxml:
+    newFile: !uuid 'fe4065a41eded7078000c0f64360552b3b1db513'
+    oldFile: null
+  /mini_program/green/vant/icon/index.wxss:
+    newFile: !uuid 'cf2c506cf0115f7fb1ead3a44f8fb7d3b7b4aba6'
+    oldFile: null
+  /mini_program/green/vant/image:
+    newFile: !uuid '1ac921100b57ff8197e205b654425e5142ad4fa4'
+    oldFile: null
+  /mini_program/green/vant/image/index.js:
+    newFile: !uuid '95650f710ef58f6528204db80d7cb5072fd4ccb6'
+    oldFile: null
+  /mini_program/green/vant/image/index.json:
+    newFile: !uuid 'e00a588702da8887bbe5f8261aea5764251d14ff'
+    oldFile: null
+  /mini_program/green/vant/image/index.wxml:
+    newFile: !uuid '4724ca22e3abf83f444993d56b75ce967b59a7d6'
+    oldFile: null
+  /mini_program/green/vant/image/index.wxss:
+    newFile: !uuid 'e5f1637a29e6b2d9042a466a32310b597364e1c8'
+    oldFile: null
+  /mini_program/green/vant/index-anchor:
+    newFile: !uuid '1c027b7dbff89d50ab2a98216ce3650fd191fc1b'
+    oldFile: null
+  /mini_program/green/vant/index-anchor/index.js:
+    newFile: !uuid 'caaf19112f086fac978e2311e8f6b77338c8c333'
+    oldFile: null
+  /mini_program/green/vant/index-anchor/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/index-anchor/index.wxml:
+    newFile: !uuid '49affa7c456f035d7698b11e94f2c11294ed4c97'
+    oldFile: null
+  /mini_program/green/vant/index-anchor/index.wxss:
+    newFile: !uuid 'b8c3c0a48f9e0cfe5d4871038bb5daed1a02a298'
+    oldFile: null
+  /mini_program/green/vant/index-bar:
+    newFile: !uuid 'c5cc943f1addc38858d0d7cdc88ae5fe0c207397'
+    oldFile: null
+  /mini_program/green/vant/index-bar/index.js:
+    newFile: !uuid '453a443fcb960722de6d48098743fda912af87b2'
+    oldFile: null
+  /mini_program/green/vant/index-bar/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/index-bar/index.wxml:
+    newFile: !uuid '19a59cf9d4b29e1a17e0d70fb082b0d6e4efb901'
+    oldFile: null
+  /mini_program/green/vant/index-bar/index.wxss:
+    newFile: !uuid 'dba5dc071f0a5c048806a8b1ee7b17a14a6e0651'
+    oldFile: null
+  /mini_program/green/vant/info:
+    newFile: !uuid '30013399dd8d9b4d3cf2581c4a276c69aee58d0a'
+    oldFile: null
+  /mini_program/green/vant/info/index.js:
+    newFile: !uuid '8e34c0f7da18157f1c0fd49f1ee985368f6e934b'
+    oldFile: null
+  /mini_program/green/vant/info/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/info/index.wxml:
+    newFile: !uuid '3112dfc9d0c753a416e9ee91d613c9903006b838'
+    oldFile: null
+  /mini_program/green/vant/info/index.wxss:
+    newFile: !uuid '16e3f329a624b081a0e96db6fb99bd81ffe1e8a0'
+    oldFile: null
+  /mini_program/green/vant/loading:
+    newFile: !uuid '79a785834fcd8c053d48ddb23324e12f72d72784'
+    oldFile: null
+  /mini_program/green/vant/loading/index.js:
+    newFile: !uuid '6f1097253f40a97d59e8140e3db37f61e5a8ab32'
+    oldFile: null
+  /mini_program/green/vant/loading/index.json:
+    newFile: !uuid '32640e0dc44a0e9b160f85b9124714ea071ae7b6'
+    oldFile: null
+  /mini_program/green/vant/loading/index.wxml:
+    newFile: !uuid '25016e552a02b271e01fceb21a81e743c29e41a2'
+    oldFile: null
+  /mini_program/green/vant/loading/index.wxss:
+    newFile: !uuid 'f28a6b46fd4eac7258261e5ef72f692d75341394'
+    oldFile: null
+  /mini_program/green/vant/mixins:
+    newFile: !uuid '88783c7bef07251be00203beb8acd05fe055fc83'
+    oldFile: null
+  /mini_program/green/vant/mixins/basic.js:
+    newFile: !uuid '2fdd634f7db72c7f70f1568361c758c87a562de3'
+    oldFile: null
+  /mini_program/green/vant/mixins/button.js:
+    newFile: !uuid '5d3b4dc48531666e7a0ceac0ae80b38e2d4c1bf2'
+    oldFile: null
+  /mini_program/green/vant/mixins/link.js:
+    newFile: !uuid 'd7aed0c9d4953ea2ba9cd7a9175f71e6e9c05bba'
+    oldFile: null
+  /mini_program/green/vant/mixins/observer:
+    newFile: !uuid '0e1af920da1d7bb9feff77980322522e142c153a'
+    oldFile: null
+  /mini_program/green/vant/mixins/observer/behavior.js:
+    newFile: !uuid '4f4d7f3b4ca528ae3d1a14c6e83e2a77c8d3b758'
+    oldFile: null
+  /mini_program/green/vant/mixins/observer/index.js:
+    newFile: !uuid 'd6f608d1d941bd77478280fbad35e2495b019fdc'
+    oldFile: null
+  /mini_program/green/vant/mixins/open-type.js:
+    newFile: !uuid '514517e0ec04827882a50e53797e4e4193727b21'
+    oldFile: null
+  /mini_program/green/vant/mixins/touch.js:
+    newFile: !uuid '2a794267e5993709d36c5f5ddff87dc1155ccb2e'
+    oldFile: null
+  /mini_program/green/vant/mixins/transition.js:
+    newFile: !uuid 'a64df6abd0f9f16202cff5c99ab672c44aadbe4b'
+    oldFile: null
+  /mini_program/green/vant/nav-bar:
+    newFile: !uuid 'e6fa434f4aa81aa7501e9eeff2440608d5f77019'
+    oldFile: null
+  /mini_program/green/vant/nav-bar/index.js:
+    newFile: !uuid '3acf41a8693737dd3e781edf55b8305b11a65495'
+    oldFile: null
+  /mini_program/green/vant/nav-bar/index.json:
+    newFile: !uuid '0a336c083ec7c8f87af66097dd241c13b3f6dc2e'
+    oldFile: null
+  /mini_program/green/vant/nav-bar/index.wxml:
+    newFile: !uuid '9ed4446f62f405c1eec0d4c9c51c6b62d9c0d152'
+    oldFile: null
+  /mini_program/green/vant/nav-bar/index.wxss:
+    newFile: !uuid 'be4ebb5d5d693b2e34f9bf8c06c41088f2fca955'
+    oldFile: null
+  /mini_program/green/vant/notice-bar:
+    newFile: !uuid 'b19607b0ceffb3edb44653d75c9700889d96c389'
+    oldFile: null
+  /mini_program/green/vant/notice-bar/index.js:
+    newFile: !uuid '299a6892ab269d41d66e84d2bebbf5656df72a8a'
+    oldFile: null
+  /mini_program/green/vant/notice-bar/index.json:
+    newFile: !uuid 'a9ab393a5d78a6d7bab1cfe62e2191ea28319fe1'
+    oldFile: null
+  /mini_program/green/vant/notice-bar/index.wxml:
+    newFile: !uuid 'eb0851c374455f9443c09eb0e92cf7e1215f8665'
+    oldFile: null
+  /mini_program/green/vant/notice-bar/index.wxss:
+    newFile: !uuid '6a498587043ddd40ed218e8e3f68cdf3f2958dbf'
+    oldFile: null
+  /mini_program/green/vant/notify:
+    newFile: !uuid '439281a4bf3e8a7cbafc5096e1795455798f53fb'
+    oldFile: null
+  /mini_program/green/vant/notify/index.js:
+    newFile: !uuid '4ba095cd55d66581f8f975dc5b5d9e13a65f15b7'
+    oldFile: null
+  /mini_program/green/vant/notify/index.json:
+    newFile: !uuid 'c14a65f6c3f924bd824f5813b33cebd96e005e1a'
+    oldFile: null
+  /mini_program/green/vant/notify/index.wxml:
+    newFile: !uuid '5ef0d8c4ef867f75c97db5c083b4cf81611265b1'
+    oldFile: null
+  /mini_program/green/vant/notify/index.wxss:
+    newFile: !uuid '3b4aba683b353dd3568b431a09f32bf53d0f78b1'
+    oldFile: null
+  /mini_program/green/vant/notify/notify.js:
+    newFile: !uuid 'bbb7222caa9e01892678a4967c8f51c495336d4e'
+    oldFile: null
+  /mini_program/green/vant/overlay:
+    newFile: !uuid '6c514617a1a57142431c5bf1fd7f532d71c46a62'
+    oldFile: null
+  /mini_program/green/vant/overlay/index.js:
+    newFile: !uuid 'f57911304820a4fc5de102fd362abff484b110de'
+    oldFile: null
+  /mini_program/green/vant/overlay/index.json:
+    newFile: !uuid 'c14a65f6c3f924bd824f5813b33cebd96e005e1a'
+    oldFile: null
+  /mini_program/green/vant/overlay/index.wxml:
+    newFile: !uuid '9212348b0896c2cc5f208082d04eddd2066793c1'
+    oldFile: null
+  /mini_program/green/vant/overlay/index.wxss:
+    newFile: !uuid '0f9df0e864d79070785805775fcdca7637fb2da1'
+    oldFile: null
+  /mini_program/green/vant/panel:
+    newFile: !uuid '2b8a1dcc3768d3c5faf5f071a285183ef053fa40'
+    oldFile: null
+  /mini_program/green/vant/panel/index.js:
+    newFile: !uuid 'e624d5ebd5365b62878f0f1006bddab4e9d912b8'
+    oldFile: null
+  /mini_program/green/vant/panel/index.json:
+    newFile: !uuid '0e5425cdfdb74071904957ca8bcfddb70782b1b4'
+    oldFile: null
+  /mini_program/green/vant/panel/index.wxml:
+    newFile: !uuid '3f135d23daa06e22df8ccbac0786044efd2fe0ea'
+    oldFile: null
+  /mini_program/green/vant/panel/index.wxss:
+    newFile: !uuid 'ffd9df91e8d913b4c48d38eae94435d0130b19d0'
+    oldFile: null
+  /mini_program/green/vant/picker:
+    newFile: !uuid '01d75dbcabe1803aa9be0eae1c653edc8be5c13e'
+    oldFile: null
+  /mini_program/green/vant/picker-column:
+    newFile: !uuid '13578e1c37007936667f10b0aa83aa33ad380ad3'
+    oldFile: null
+  /mini_program/green/vant/picker-column/index.js:
+    newFile: !uuid '4a782993738d979bb167dfe9eebeac31246089b1'
+    oldFile: null
+  /mini_program/green/vant/picker-column/index.json:
+    newFile: !uuid '32640e0dc44a0e9b160f85b9124714ea071ae7b6'
+    oldFile: null
+  /mini_program/green/vant/picker-column/index.wxml:
+    newFile: !uuid 'f052ed992479442c3f2dcee6ad4372bd8e0f8e4a'
+    oldFile: null
+  /mini_program/green/vant/picker-column/index.wxs:
+    newFile: !uuid '3c8fc6819aae417565c7d1815aa28c3d0de41c18'
+    oldFile: null
+  /mini_program/green/vant/picker-column/index.wxss:
+    newFile: !uuid 'c5c69100146f3c6d22bf0fd7206caf0143de5a55'
+    oldFile: null
+  /mini_program/green/vant/picker/index.js:
+    newFile: !uuid '8e78e664fdb25fd84772cf3794b0d1052a643a64'
+    oldFile: null
+  /mini_program/green/vant/picker/index.json:
+    newFile: !uuid '2fcec8991bd56bdb28b347a80db78be1a96c2822'
+    oldFile: null
+  /mini_program/green/vant/picker/index.wxml:
+    newFile: !uuid '6631a73674612d166d6a995e2bbd94a26ba18a48'
+    oldFile: null
+  /mini_program/green/vant/picker/index.wxss:
+    newFile: !uuid 'f23a940786ce94ab9f2a0b06a347a2b7c31ad5c9'
+    oldFile: null
+  /mini_program/green/vant/picker/shared.js:
+    newFile: !uuid 'cf57d1d4d37c6607cb91accd50d655ab0857aa36'
+    oldFile: null
+  /mini_program/green/vant/popup:
+    newFile: !uuid '1ffa42c4a56aa4bfdc8bfa4f31dbcae0ac271017'
+    oldFile: null
+  /mini_program/green/vant/popup/index.js:
+    newFile: !uuid '4a2e7af311e63077a8b948dc6d8c6d7198c58aab'
+    oldFile: null
+  /mini_program/green/vant/popup/index.json:
+    newFile: !uuid '88a6eab2a3d39616b3407376f926947017857a80'
+    oldFile: null
+  /mini_program/green/vant/popup/index.wxml:
+    newFile: !uuid 'a3846862d8fd9007e4acf672531dc9efef4e4560'
+    oldFile: null
+  /mini_program/green/vant/popup/index.wxss:
+    newFile: !uuid '6e477ac564ee6686182db01403d00af1a7e07387'
+    oldFile: null
+  /mini_program/green/vant/progress:
+    newFile: !uuid '15891917be97424a71a8921af5b5e9fdb6cc8279'
+    oldFile: null
+  /mini_program/green/vant/progress/index.js:
+    newFile: !uuid 'c1615fc81737b14b5a3f25a09573bb7828c5471f'
+    oldFile: null
+  /mini_program/green/vant/progress/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/progress/index.wxml:
+    newFile: !uuid 'e5981f09261f48fb773f782fa96e26223166e473'
+    oldFile: null
+  /mini_program/green/vant/progress/index.wxs:
+    newFile: !uuid 'd6853452ffad60bc4bf3d84940031718c8789588'
+    oldFile: null
+  /mini_program/green/vant/progress/index.wxss:
+    newFile: !uuid '33c62c7a97a22380078d8cef66559d4fa65d0af4'
+    oldFile: null
+  /mini_program/green/vant/radio:
+    newFile: !uuid '1fa711d72c984d37a2e936f8c0fb734f5744951f'
+    oldFile: null
+  /mini_program/green/vant/radio-group:
+    newFile: !uuid '6de12419899f27d54e89b682307a931ceb5257a1'
+    oldFile: null
+  /mini_program/green/vant/radio-group/index.js:
+    newFile: !uuid 'e4c69e3c42edfa7805c136c06ed90d8850587dbb'
+    oldFile: null
+  /mini_program/green/vant/radio-group/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/radio-group/index.wxml:
+    newFile: !uuid '4fa864ce7aa9d8b620269649779b40fda753c36f'
+    oldFile: null
+  /mini_program/green/vant/radio-group/index.wxss:
+    newFile: !uuid '99694d603361421fe8f1acfc76a09eae443cb3aa'
+    oldFile: null
+  /mini_program/green/vant/radio/index.js:
+    newFile: !uuid '8d374aba0936193cac5fc30158e81b7f3439c063'
+    oldFile: null
+  /mini_program/green/vant/radio/index.json:
+    newFile: !uuid '0a336c083ec7c8f87af66097dd241c13b3f6dc2e'
+    oldFile: null
+  /mini_program/green/vant/radio/index.wxml:
+    newFile: !uuid '0b748eff8ee218e8e55cc1a52330561ee4795a62'
+    oldFile: null
+  /mini_program/green/vant/radio/index.wxss:
+    newFile: !uuid '96c81f0f8130fca7db0c07d2840ee48e75c2faba'
+    oldFile: null
+  /mini_program/green/vant/rate:
+    newFile: !uuid 'bfbd3dcb8bb7747522f699dce90b38603c04805c'
+    oldFile: null
+  /mini_program/green/vant/rate/index.js:
+    newFile: !uuid 'c595312849056c95b63e73989793103734bf1a25'
+    oldFile: null
+  /mini_program/green/vant/rate/index.json:
+    newFile: !uuid '0a336c083ec7c8f87af66097dd241c13b3f6dc2e'
+    oldFile: null
+  /mini_program/green/vant/rate/index.wxml:
+    newFile: !uuid '9233c10a7b502f645d6d4266121dcbefce38cc5a'
+    oldFile: null
+  /mini_program/green/vant/rate/index.wxss:
+    newFile: !uuid '6fd343546d19f25e492a5b217daec17fa37848a5'
+    oldFile: null
+  /mini_program/green/vant/row:
+    newFile: !uuid '1aade35b60201426accf9e6a7a560ec9438e9790'
+    oldFile: null
+  /mini_program/green/vant/row/index.js:
+    newFile: !uuid 'd7c8ba4694974bdba2ec1ea41a24dc086f60df2c'
+    oldFile: null
+  /mini_program/green/vant/row/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/row/index.wxml:
+    newFile: !uuid '20c536615ea582721b85243cb58f4dc53c997586'
+    oldFile: null
+  /mini_program/green/vant/row/index.wxss:
+    newFile: !uuid '32a098b0ad5df7dbbb02a894c344379d00e5b3b0'
+    oldFile: null
+  /mini_program/green/vant/search:
+    newFile: !uuid 'da560b761f018d4fff728bf1fc42c2b787e7ac47'
+    oldFile: null
+  /mini_program/green/vant/search/index.js:
+    newFile: !uuid '931dd6c1272118e860a06eea51f3224d5ec5f352'
+    oldFile: null
+  /mini_program/green/vant/search/index.json:
+    newFile: !uuid 'b4cfe918beacb1fe29d9c7bc488a9fc44968fcf1'
+    oldFile: null
+  /mini_program/green/vant/search/index.wxml:
+    newFile: !uuid '1d0e6f1f1177a9a39a324ae314b7c75de5118065'
+    oldFile: null
+  /mini_program/green/vant/search/index.wxss:
+    newFile: !uuid '32247c56deb1977ab7701ea95156c22157ccba76'
+    oldFile: null
+  /mini_program/green/vant/sidebar:
+    newFile: !uuid 'fe5e031c16cfeebbb9c9874e5d4dafce697e96d1'
+    oldFile: null
+  /mini_program/green/vant/sidebar-item:
+    newFile: !uuid '680b916b1d4315e46c471397c61a38858793bdf5'
+    oldFile: null
+  /mini_program/green/vant/sidebar-item/index.js:
+    newFile: !uuid 'ecdaa08b0234e2ece5c93df83ed0b8dbb13b40ff'
+    oldFile: null
+  /mini_program/green/vant/sidebar-item/index.json:
+    newFile: !uuid 'bf0ebe009c3904229ff4005710f4136b55cf57aa'
+    oldFile: null
+  /mini_program/green/vant/sidebar-item/index.wxml:
+    newFile: !uuid 'f68e8644f197b7ac024499b54c1b98f63454c954'
+    oldFile: null
+  /mini_program/green/vant/sidebar-item/index.wxss:
+    newFile: !uuid '36d2bf4e058349bcdb5f4bc598a7a33530688258'
+    oldFile: null
+  /mini_program/green/vant/sidebar/index.js:
+    newFile: !uuid '326faf5c49a77f80ce1533cb958ea28af3a74a9e'
+    oldFile: null
+  /mini_program/green/vant/sidebar/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/sidebar/index.wxml:
+    newFile: !uuid 'e64c19c23c90062c38a3e5ee9b02e7582abbbe79'
+    oldFile: null
+  /mini_program/green/vant/sidebar/index.wxss:
+    newFile: !uuid 'ba3ba942033bc5a4807578372d48103a845c7561'
+    oldFile: null
+  /mini_program/green/vant/skeleton:
+    newFile: !uuid '8f003996059fd7a2b90f6142077c7e29883b3e4f'
+    oldFile: null
+  /mini_program/green/vant/skeleton/index.js:
+    newFile: !uuid 'ea5bb96603522ffcca6651bc287768d2dcaf388d'
+    oldFile: null
+  /mini_program/green/vant/skeleton/index.json:
+    newFile: !uuid 'e8cfaaf80c404eb97d3cf8b6277ec15f37e6905e'
+    oldFile: null
+  /mini_program/green/vant/skeleton/index.wxml:
+    newFile: !uuid '6f07a219c8740b03228909fcf07e7ba282fb28a8'
+    oldFile: null
+  /mini_program/green/vant/skeleton/index.wxss:
+    newFile: !uuid '565b26e498348dd798c570c4abb86b9cc9fad90a'
+    oldFile: null
+  /mini_program/green/vant/slider:
+    newFile: !uuid '55c9b88aa6da5c581d9f40ccca7e42ff8839ec53'
+    oldFile: null
+  /mini_program/green/vant/slider/index.js:
+    newFile: !uuid '971e15e01f08e3858e84eabfc0a36fdc1e5a35ef'
+    oldFile: null
+  /mini_program/green/vant/slider/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/slider/index.wxml:
+    newFile: !uuid 'd30d078b8426fd381b382aaa7e6b8adbbb6d9d5c'
+    oldFile: null
+  /mini_program/green/vant/slider/index.wxss:
+    newFile: !uuid '7886b6065739a504747bc8aa5bab339b83748fb7'
+    oldFile: null
+  /mini_program/green/vant/stepper:
+    newFile: !uuid '092ca40c51359e94469c741bcbf393dca5d2672c'
+    oldFile: null
+  /mini_program/green/vant/stepper/index.js:
+    newFile: !uuid 'c24258893cf2ed361965650ac4f6c8e0008666de'
+    oldFile: null
+  /mini_program/green/vant/stepper/index.json:
+    newFile: !uuid '32640e0dc44a0e9b160f85b9124714ea071ae7b6'
+    oldFile: null
+  /mini_program/green/vant/stepper/index.wxml:
+    newFile: !uuid '456ccced09490b98e63c7f24ad6bdcc72a8a0078'
+    oldFile: null
+  /mini_program/green/vant/stepper/index.wxss:
+    newFile: !uuid '5da5b7938d48e1b5aef5073cf8d6ff27c728125b'
+    oldFile: null
+  /mini_program/green/vant/steps:
+    newFile: !uuid '7fd4c9df4ddd5e4c5e5d5490996b44fd32beb212'
+    oldFile: null
+  /mini_program/green/vant/steps/index.js:
+    newFile: !uuid '86459f249bfdc6270b26c143c82ed7bbce325c9e'
+    oldFile: null
+  /mini_program/green/vant/steps/index.json:
+    newFile: !uuid '0a336c083ec7c8f87af66097dd241c13b3f6dc2e'
+    oldFile: null
+  /mini_program/green/vant/steps/index.wxml:
+    newFile: !uuid '08a5f2d61aaac58c00daa8d68fdea418dd0eb928'
+    oldFile: null
+  /mini_program/green/vant/steps/index.wxss:
+    newFile: !uuid '2c50b1abedd7a082e3ce52d2d416a54ca87dc437'
+    oldFile: null
+  /mini_program/green/vant/sticky:
+    newFile: !uuid '283ec135782f32401997eeb6104f32bb7193abe5'
+    oldFile: null
+  /mini_program/green/vant/sticky/index.js:
+    newFile: !uuid '6b904a9fd2983b6645374d95448ae3118bfcef53'
+    oldFile: null
+  /mini_program/green/vant/sticky/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/sticky/index.wxml:
+    newFile: !uuid '2f95359a0c0d402f49ad32d4a3a1dc053894efdd'
+    oldFile: null
+  /mini_program/green/vant/sticky/index.wxss:
+    newFile: !uuid '526938754d16df9f292dcddb7a2ac9f6d0431422'
+    oldFile: null
+  /mini_program/green/vant/submit-bar:
+    newFile: !uuid '34a817dea78d99f742ba1e39d63b15c445379806'
+    oldFile: null
+  /mini_program/green/vant/submit-bar/index.js:
+    newFile: !uuid '23a34daef4fb0aaa2fa43e722b3d45db80394c90'
+    oldFile: null
+  /mini_program/green/vant/submit-bar/index.json:
+    newFile: !uuid 'bda9b8d338609dd3ae9b10a6dc46a6f649d52b17'
+    oldFile: null
+  /mini_program/green/vant/submit-bar/index.wxml:
+    newFile: !uuid '4cdbd18d833ce96ccc510e638ff2e7bcfbad585f'
+    oldFile: null
+  /mini_program/green/vant/submit-bar/index.wxss:
+    newFile: !uuid 'c21838e8ddc5838eef75a45395fc3fc0fa92b90e'
+    oldFile: null
+  /mini_program/green/vant/swipe-cell:
+    newFile: !uuid 'bb9c840cd8b504430e219ba9117ebd4fad2fb44d'
+    oldFile: null
+  /mini_program/green/vant/swipe-cell/index.js:
+    newFile: !uuid 'b6c512ee974928c3a759bc34f9f8c15b5fff6bf0'
+    oldFile: null
+  /mini_program/green/vant/swipe-cell/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/swipe-cell/index.wxml:
+    newFile: !uuid '72936199fde527d7d69c0639406feceaf6321705'
+    oldFile: null
+  /mini_program/green/vant/swipe-cell/index.wxss:
+    newFile: !uuid 'd6152709db7ca52744270fff39cfdf819af51847'
+    oldFile: null
+  /mini_program/green/vant/switch:
+    newFile: !uuid '8d845ad31b8925c358a280924869033ddcbade10'
+    oldFile: null
+  /mini_program/green/vant/switch/index.js:
+    newFile: !uuid '4009817736eb636d0a9ce5223122bc6317506938'
+    oldFile: null
+  /mini_program/green/vant/switch/index.json:
+    newFile: !uuid '01077f5dafe4ea3780999933518963b8b6551d8d'
+    oldFile: null
+  /mini_program/green/vant/switch/index.wxml:
+    newFile: !uuid '31a104dfbd2512ba5e6269cc4e516f4c2481989a'
+    oldFile: null
+  /mini_program/green/vant/switch/index.wxss:
+    newFile: !uuid 'e32a72ad3e9b6d1e6b7d7a4052afc7f7978f9e31'
+    oldFile: null
+  /mini_program/green/vant/tab:
+    newFile: !uuid '39bbae2ff48b2871a28131761ae9041db6476fdd'
+    oldFile: null
+  /mini_program/green/vant/tab/index.js:
+    newFile: !uuid '555086be6940c70bc481f9b946159301dc470646'
+    oldFile: null
+  /mini_program/green/vant/tab/index.json:
+    newFile: !uuid '32640e0dc44a0e9b160f85b9124714ea071ae7b6'
+    oldFile: null
+  /mini_program/green/vant/tab/index.wxml:
+    newFile: !uuid 'f5e99f2145b12c53b3c91150d9bb742ece67d0d9'
+    oldFile: null
+  /mini_program/green/vant/tab/index.wxss:
+    newFile: !uuid '76ddf068482c2ffdd462e37aa0659a7975e813b5'
+    oldFile: null
+  /mini_program/green/vant/tabbar:
+    newFile: !uuid '6752f853988ac0c3322adbb2b832663e37ea45c9'
+    oldFile: null
+  /mini_program/green/vant/tabbar-item:
+    newFile: !uuid 'da04e559ae4b2ef74580bffd1f86025788a1d1d4'
+    oldFile: null
+  /mini_program/green/vant/tabbar-item/index.js:
+    newFile: !uuid 'bd5fccfbf9bf8eed9380008da01511f17c5d6c41'
+    oldFile: null
+  /mini_program/green/vant/tabbar-item/index.json:
+    newFile: !uuid '16f174c55fee5e53021a59136c62bc968295a379'
+    oldFile: null
+  /mini_program/green/vant/tabbar-item/index.wxml:
+    newFile: !uuid 'd83b061f8a1085f7ed79e97410356c116fecbc58'
+    oldFile: null
+  /mini_program/green/vant/tabbar-item/index.wxss:
+    newFile: !uuid '85bb21cbeed1659458b99bf8e2e88a3f815dd910'
+    oldFile: null
+  /mini_program/green/vant/tabbar/index.js:
+    newFile: !uuid 'b2276444669059da1f4e1c613a9f102af26c3a8b'
+    oldFile: null
+  /mini_program/green/vant/tabbar/index.json:
+    newFile: !uuid '467ce2945f917ae0035594117b51f5304cdcdfa6'
+    oldFile: null
+  /mini_program/green/vant/tabbar/index.wxml:
+    newFile: !uuid 'c49b9d985283f446633fda0588fb42e8d9d2b687'
+    oldFile: null
+  /mini_program/green/vant/tabbar/index.wxss:
+    newFile: !uuid '65fad1e38a3cf0d1c27bc1873cb97baec2c35ff3'
+    oldFile: null
+  /mini_program/green/vant/tabs:
+    newFile: !uuid '7d20232cfc25b14a4b4fcb14167fe60d116ccad8'
+    oldFile: null
+  /mini_program/green/vant/tabs/index.js:
+    newFile: !uuid '8ba4002ef84c547109e746c2eea2f33f9e0ca15a'
+    oldFile: null
+  /mini_program/green/vant/tabs/index.json:
+    newFile: !uuid '19c0bc3a0830569890b895d1da038f64f981879c'
+    oldFile: null
+  /mini_program/green/vant/tabs/index.wxml:
+    newFile: !uuid 'ed8f0d9c153d882f9b1103fee430b6c6f11f7490'
+    oldFile: null
+  /mini_program/green/vant/tabs/index.wxs:
+    newFile: !uuid 'aa117ce73f934bab701f21eb64da9e9c91a304fe'
+    oldFile: null
+  /mini_program/green/vant/tabs/index.wxss:
+    newFile: !uuid '1bb6922a1fc1e6d86d2b70c4f8960df15676cd3a'
+    oldFile: null
+  /mini_program/green/vant/tag:
+    newFile: !uuid '55effe8e44732af93b7c54a4ac27f06a8f85c9ef'
+    oldFile: null
+  /mini_program/green/vant/tag/index.js:
+    newFile: !uuid '093acb5610b40c7050ef3f37de3a24f55ba660b6'
+    oldFile: null
+  /mini_program/green/vant/tag/index.json:
+    newFile: !uuid '0a336c083ec7c8f87af66097dd241c13b3f6dc2e'
+    oldFile: null
+  /mini_program/green/vant/tag/index.wxml:
+    newFile: !uuid '8c7868652435dc81d6e64912b96c765665f1691a'
+    oldFile: null
+  /mini_program/green/vant/tag/index.wxss:
+    newFile: !uuid '211e3769f463f05c7066b161fb07ce6a6a43459f'
+    oldFile: null
+  /mini_program/green/vant/toast:
+    newFile: !uuid '2ff5e75c46abfde107b5c59a0eabd2c6e28d9840'
+    oldFile: null
+  /mini_program/green/vant/toast/index.js:
+    newFile: !uuid 'a9fe16291222f68d955f0c3ed92f000a974cf368'
+    oldFile: null
+  /mini_program/green/vant/toast/index.json:
+    newFile: !uuid '9b1b78c4aa37d522149a65979bb4f4786ecbf2ed'
+    oldFile: null
+  /mini_program/green/vant/toast/index.wxml:
+    newFile: !uuid '635e7d617ea23a55db57542d79e0ae99423ce16b'
+    oldFile: null
+  /mini_program/green/vant/toast/index.wxss:
+    newFile: !uuid 'da946c9bdb627268b98b3cfd87f51dfe36c32386'
+    oldFile: null
+  /mini_program/green/vant/toast/toast.js:
+    newFile: !uuid 'ed5a89439b2f6875ad2f04b8d21cfebe112670ce'
+    oldFile: null
+  /mini_program/green/vant/transition:
+    newFile: !uuid '306ac271591fec2ee30d907d57fb98cbfa0c8c9c'
+    oldFile: null
+  /mini_program/green/vant/transition/index.js:
+    newFile: !uuid 'a920f1f29c0c444ee9091aff7e0052a87904bb13'
+    oldFile: null
+  /mini_program/green/vant/transition/index.json:
+    newFile: !uuid '32640e0dc44a0e9b160f85b9124714ea071ae7b6'
+    oldFile: null
+  /mini_program/green/vant/transition/index.wxml:
+    newFile: !uuid '412e8afcaf09dbc242989c8bc6ee62f5c13297d9'
+    oldFile: null
+  /mini_program/green/vant/transition/index.wxss:
+    newFile: !uuid 'd459f5c123f6044f5c8944f4310efa29ab490eb4'
+    oldFile: null
+  /mini_program/green/vant/tree-select:
+    newFile: !uuid 'd16c4c990d59c1eb0d926f22c8f3ec13535ef2d4'
+    oldFile: null
+  /mini_program/green/vant/tree-select/index.js:
+    newFile: !uuid '2630e35ee58e2768284c269ed4a7e0dcf09bf5e3'
+    oldFile: null
+  /mini_program/green/vant/tree-select/index.json:
+    newFile: !uuid '42991a2ad544f292b23eb72b2a95fa823349daed'
+    oldFile: null
+  /mini_program/green/vant/tree-select/index.wxml:
+    newFile: !uuid '547a94afdb77d6ddec9dff9621f56b5ebaab796a'
+    oldFile: null
+  /mini_program/green/vant/tree-select/index.wxs:
+    newFile: !uuid 'b1cbb39b2d01d296acee604ad0135aed8234cdc5'
+    oldFile: null
+  /mini_program/green/vant/tree-select/index.wxss:
+    newFile: !uuid '654e55a6203a626f56dfa82171927d3984bed509'
+    oldFile: null
+  /mini_program/green/vant/uploader:
+    newFile: !uuid '2512cfd378a46ecbb6512ca663df654c73896e38'
+    oldFile: null
+  /mini_program/green/vant/uploader/index.js:
+    newFile: !uuid '2cfbb9f1aa9d6c9c083c8a1fbc89a26d172b5e5f'
+    oldFile: null
+  /mini_program/green/vant/uploader/index.json:
+    newFile: !uuid '0a336c083ec7c8f87af66097dd241c13b3f6dc2e'
+    oldFile: null
+  /mini_program/green/vant/uploader/index.wxml:
+    newFile: !uuid '81223fd18beeb3fba3f44ff95d09127bf83d2465'
+    oldFile: null
+  /mini_program/green/vant/uploader/index.wxss:
+    newFile: !uuid 'a1508ab53e2c25b8d55612723af83f59a4d3da76'
+    oldFile: null
+  /mini_program/green/vant/uploader/utils.js:
+    newFile: !uuid '37b1be01f242c4748f28d88430329ff837ee48bb'
+    oldFile: null
+  /mini_program/green/vant/wxs:
+    newFile: !uuid '3e0c6c3234617aefeb99ca3cf32b9dabaeacd361'
+    oldFile: null
+  /mini_program/green/vant/wxs/add-unit.wxs:
+    newFile: !uuid '27a22d82d1ba4b55e8305feb959a2dc354428b43'
+    oldFile: null
+  /mini_program/green/vant/wxs/array.wxs:
+    newFile: !uuid '610089cd5dc6395ff8355fa52550af2427c8dbe7'
+    oldFile: null
+  /mini_program/green/vant/wxs/bem.wxs:
+    newFile: !uuid '93b2777b163a84b2fbacd997ef6f54db42b7dd44'
+    oldFile: null
+  /mini_program/green/vant/wxs/memoize.wxs:
+    newFile: !uuid '261ae67df983342491c9b90ef477cbdae45a5533'
+    oldFile: null
+  /mini_program/green/vant/wxs/object.wxs:
+    newFile: !uuid 'e07710776c19c994e4859a30777741e51058c0f9'
+    oldFile: null
+  /mini_program/green/vant/wxs/utils.wxs:
+    newFile: !uuid 'd5c9d8c2c7f8e78218f38c817b424c1a6ed6773a'
+    oldFile: null
+  /mini_program/green/version.json:
+    newFile: !uuid '877ad82b4e143e377779685b1f3887c6bc534338'
+    oldFile: null
+  /mini_program/popupshop:
+    newFile: !uuid '9e16cb580e879ffc63392fc71ddcc4726f0dbb57'
+    oldFile: !uuid '7010448bfe41126afea7df5fd781820e3b510d0b'
+  /mini_program/popupshop/ext.json:
+    newFile: !uuid '2d4cd7673277b06bc582aa67873e83a383067406'
+    oldFile: !uuid 'eb0edb2b5d976c0ba1418aed762b34fd842e5e58'
+  /readme:
+    newFile: !uuid 'c1a7d047b620275bf9743aa4777033912a3b99c1'
+    oldFile: !uuid 'dd6dee6660c8a9f48402cf171c98028a14a74fb8'
+  /readme/update.sql:
+    newFile: !uuid '6e6f6fabe408bc4ceebc219f35b62542455b8a4b'
+    oldFile: !uuid 'c8c970c7f0c7247bfac21d794d36767c385ba3cd'
+  /update:
+    newFile: !uuid '39bf05e2c9a626ff91cefb7c2ef2165cf1415b43'
+    oldFile: !uuid 'c6a23d1f30fae04c6c91e2e911016aa71d2455a5'
+  /update/README.md:
+    newFile: !uuid '3b376bb3ffaea7beb19883fb6cb44e05e4220bba'
+    oldFile: !uuid 'bf76996f9e8e85371842104843aa81deff2c2395'
+gitCommitId: !uuid '830c1506117c5c0669a11ba0bfec5afb4b96fcb1'
+renames: {
+  }
+revisionId: 69
