@@ -16,9 +16,29 @@
  - 修正默认安全密码问题
  - 修复了一些已知问题
 ```
-##### v1.8.1 -> v1.8.2 
+
+#### 更新提示
+##### v1.8.1 -> v1.8.5
+
+```
+ 覆盖方式(更新文件比较多,全量覆盖以下目录)
+  - route
+  - application/system
+  - application/common
+  - public/common
+ 执行SQL语句更新数据库
+  - ALTER TABLE `ai_system_member` ADD COLUMN `auth` INT(11) NULL DEFAULT 0 AFTER `ticket`;
+  - ALTER TABLE `ai_system_miniapp` ADD COLUMN `is_diyapp` TINYINT(1) NULL DEFAULT 0 AFTER `is_lock`;
+```
 
 ```
  覆盖升级 
- - 修复由于TP5.1一个用函数的用法问题，造成的后台登录验证的严重BUG
+ - 统一用户的基础属性
+ - 增加应用的全局权限控制 在app/config/auth.php 中配置
+ - 增加用户管理菜单的权限判断（隐藏或显示）
+ - 优化模板布局 layout 的统一应用方式
+ - 调整优化用户管理的布局方式,简化应用开发流程
+ - 增加应用开发脚手架 Demo 开发实例
+ - 把平台官方的模板目录移动到根目录/themes,资源目录移动到/public/themes 利用常量 __THEMES__ 路径引入
+ - 优化和简化API的签名验证方式
 ```
