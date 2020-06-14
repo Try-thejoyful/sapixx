@@ -6,21 +6,23 @@
  * API默认继承类
  */
 namespace app\common\controller;
-use think\facade\Request;
 use app\common\model\SystemUser;
 use app\common\model\SystemMemberMiniapp;
 use app\common\model\SystemMemberWechatTpl;
 use app\common\facade\WechatProgram;
 use app\common\event\User;
+use think\facade\Request;
 use filter\Filter;
 use sign\Sign;
 
 class Api extends Base {
 
-    protected $miniapp;      //小程序配置   
-    protected $miniapp_id;   //访问小程序ID
-    protected $token;        //验证用户
-    protected $user;         //登录后用户
+    protected $miniapp;             //应用信息   
+    protected $miniapp_id;          //应用信息ID
+    protected $member_miniapp;      //应用信息(兼容处理)
+    protected $member_miniapp_id;   //应用信息ID(兼容处理)
+    protected $token;               //验证用户
+    protected $user;                //登录后用户
     
     /**
      * 初始化类
@@ -34,15 +36,17 @@ class Api extends Base {
         if(!$this->miniapp){
             exit(json_encode(['code'=>403,'msg'=>'应用停止服务']));
         }
-        $this->miniapp_id = $this->miniapp['id'];
-        $this->user       = self::getUser();
+        $this->member_miniapp    = $this->miniapp;     //兼容处理
+        $this->member_miniapp_id = $this->miniapp->id; //兼容处理
+        $this->miniapp_id        = $this->miniapp->id;
+        $this->user              = self::getUser();
     }
 
     /**
      * 方法不存在
      */
     public function _empty(){
-        return enjson(403,'未知访问路径');
+        return enjson(403,'未找到API地址');
     }
 
     /**
@@ -53,7 +57,6 @@ class Api extends Base {
         $wxconfig = [
             'app_name'     => $this->miniapp->appname,
             'app_id'       => $this->miniapp->id,
-            'service_id'   => $this->miniapp->service_id,
             'navbar_color' => $this->miniapp->navbar_color ? $this->miniapp->navbar_color : '#ffffff',
             'navbar_style' => $this->miniapp->navbar_style ? $this->miniapp->navbar_style : '#000000',
         ];
@@ -61,7 +64,7 @@ class Api extends Base {
         if($tpl){
             $wxconfig['tplmsg'][] = $tpl->tplmsg_common_app;
         }
-        return enjson(200,'应用配置',$wxconfig);
+        return enjson(200,$wxconfig);
     }
 
     /**
@@ -74,13 +77,13 @@ class Api extends Base {
             return json(['code'=>401,'msg'=>'用户认证失败']);
         }
         $data['invite_code'] = $this->user->invite_code;
-        $data['phone_uid']   = empty($this->user->phone_uid) ? '' :en_phone($this->user->phone_uid);
+        $data['phone_uid']   = empty($this->user->phone_uid) ? '' : en_phone($this->user->phone_uid);
         $data['telphone']    = $this->user->phone_uid;
         $data['invite_code'] = $this->user->invite_code;
         $data['face']        = $this->user->face;
         $data['nickname']    = $this->user->nickname;
         $data['login_time']  = date('Y-m-d',$this->user->login_time);
-        return enjson(200,'用户认证成功',$data);
+        return enjson(200,$data);
     }
 
     /**
@@ -133,7 +136,6 @@ class Api extends Base {
             $return_data['ucode']      = create_code($uid);
             $return_data['session_id'] = session_id();
             return enjson(200,'登录成功',$return_data,$type);
-
         }else{
             return $this->error("404 NOT FOUND");
         }
@@ -202,7 +204,7 @@ class Api extends Base {
         }
         $condition['is_lock'] = 0;
         $this->token = !empty($header['request-token']) ? $header['request-token'] : 0;
-        return SystemMemberMiniapp::where($condition)->field('id,member_id,appname,service_id,navbar_color,navbar_style,create_time,update_time,miniapp_appid,miniapp_id,mp_appid')->cache(360)->find();
+        return SystemMemberMiniapp::where($condition)->field('id,member_id,appname,service_id,navbar_color,navbar_style,create_time,update_time,miniapp_appid,miniapp_id,mp_appid')->find();
     }
 
     /**
@@ -211,15 +213,19 @@ class Api extends Base {
      * @return array
      */
     protected function apiSign($var = [],$signType = 'md5'){
-        if(empty($var['sign'])){
+        $sign      = Request::param('sign/s');      //获取签名
+        $publickey = Request::param('publickey/s'); //获取公钥
+        if(empty($sign)){
             $code = 401;
             $msg  = '没有验证签名';
         }else{
             $secret = $this->miniapp->service_id;
-            if(empty($var['publickey']) && empty($secret)){
+            if(empty($publickey) && empty($secret)){
                 $code  = 403;
                 $msg = '签名秘钥或公钥错误';
             }else{
+                $var['sign']      = $sign;
+                $var['publickey'] = $publickey;
                 $sign = Sign::makeSign($var,$secret,$signType);
                 if($var['sign'] == $sign){
                     $code = 200;

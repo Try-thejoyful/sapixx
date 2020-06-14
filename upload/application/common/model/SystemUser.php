@@ -36,67 +36,65 @@ class SystemUser extends Model{
      * @return 成功后返回用户的ID
      */
     public static function wechatReg(array $wechat,$is_miniapp = true){
-        //参数
-        $data   = [];
-        $updata = [];
-        $data['member_miniapp_id'] = $wechat['miniapp_id'];
-        $data['nickname']          = $wechat['nickname'];
-        $data['face']              = $wechat['avatar'];
-        $data['official_uid']      = $wechat['official_uid'];
-        $data['miniapp_uid']       = $wechat['miniapp_uid'];
-        $data['wechat_uid']        = $wechat['wechat_uid'];
-        $data['login_time']        = time();
-        $data['update_time']       = time();
-        $data['login_ip']          = request()->ip();
         //查询用户类型
-        $condition['member_miniapp_id']  = $wechat['miniapp_id'];
+        $condition['member_miniapp_id'] = $wechat['miniapp_id'];
         if($is_miniapp){
-            $data['session_key']       = $wechat['session_key'];
-            $updata['session_key']     = $wechat['session_key'];
-            $condition['miniapp_uid']  = $data['miniapp_uid'];
+            $condition['miniapp_uid']   = $wechat['miniapp_uid'];
         }else{
-            $condition['official_uid'] = $data['official_uid'];
+            $condition['official_uid']  = $wechat['official_uid'];
         }
         $info = self::where($condition)->find();
         if(empty($info)){
-            $data['create_time'] = time();
-            $is_insert = true;
-            //如果用户先进入公众号,后进入小程序保证账户同步
+            $data = [];
+            $data['member_miniapp_id'] = $wechat['miniapp_id'];
+            $data['nickname']          = $wechat['nickname'];
+            $data['face']              = $wechat['avatar'];
+            $data['official_uid']      = $wechat['official_uid'];
+            $data['miniapp_uid']       = $wechat['miniapp_uid'] ?: '';
+            $data['wechat_uid']        = $wechat['wechat_uid'] ?: '';
+            $data['create_time']       = time();
+            $data['login_time']        = time();
+            $data['update_time']       = time();
+            $data['login_ip']          = request()->ip();
+            if($is_miniapp){
+                $data['session_key']   = $wechat['session_key'];
+            }
+            //在小程序端进行公众号绑定操作
             if($is_miniapp && !empty($data['official_uid'])){ 
                 $official_info = self::where(['member_miniapp_id' => $wechat['miniapp_id'],'official_uid' => $data['official_uid']])->find();
                 if($official_info){
-                    $is_insert = false;  
-                    $last_id   = $official_info['id']; 
-                    self::update(['id' => $last_id,'miniapp_uid' => $data['miniapp_uid']]);             
+                    $official_info->miniapp_uid = $data['miniapp_uid'];
+                    $official_info->session_key = $data['session_key'];
+                    $official_info->save();
+                    return $official_info->id;
                 }
             }
-            //判断是否需要增加
-            if($is_insert){
-                $last_id = self::insertGetId($data);
-                if($last_id){
-                    self::where('id',$last_id)->data(['invite_code' => create_code($last_id)])->update();
-                }
-                //添加用户邀请来源
-                if(!empty($wechat['invite_code'])){
-                    $is_invite = self::isInvite($wechat['invite_code']);  //临时解决邀请问题
+            //创建
+            $last_id = self::insertGetId($data);
+            if($last_id){
+                self::where('id',$last_id)->data(['invite_code' => create_code($last_id)])->update();
+                if(!empty($wechat['invite_code'])){ //创建邀请欢喜
+                    $is_invite = self::isInvite($wechat['invite_code']);
                     if($is_invite){
                         SystemUserLevel::addLevel($last_id,$is_invite);
                     }
                 }
             }
+            return $last_id;
         }else{
-            $updata['nickname']     = $wechat['nickname'];
-            $updata['face']         = $wechat['avatar'];
-            $updata['login_time']   = time();
-            $updata['login_ip']     = request()->ip();
-            $updata['session_key'] = $wechat['session_key'];
-            if($is_miniapp && !empty($data['official_uid'])){
-                $updata['official_uid'] = $data['official_uid'];
+            $info->nickname     = $wechat['nickname'];
+            $info->face         = $wechat['avatar'];
+            $info->login_time   = time();
+            $info->login_ip     = request()->ip();
+            if(!empty($wechat['session_key'])){
+                $info->session_key  = $wechat['session_key'];
             }
-            self::where(['id' => $info->id])->data($updata)->update();  
-            $last_id = $info->id;
+            if($is_miniapp && !empty($wechat['official_uid'])){
+                $info->official_uid = $wechat['official_uid'];
+            }
+            $info->save();
+            return $info->id;
         }
-        return $last_id;
     }
 
     /**

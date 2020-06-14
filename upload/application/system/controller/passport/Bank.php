@@ -78,7 +78,7 @@ class Bank extends Common{
                             'total_fee'    => $param['money'] * 100,//分
                             'mch_id'       => $config['mch_id'],
                             'appid'        => $config['app_id'],
-                            'notify_url'   => api(1,'system/notify/index'),
+                            'notify_url'   => url('system/event.rechargeNotify/wechat',[],'html',true)
                         ];
                         $result = WechatPay::doPay()->order->unify($order);
                         if($result['return_code'] == 'SUCCESS' && $result['result_code'] == 'SUCCESS'){

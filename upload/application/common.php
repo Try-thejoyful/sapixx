@@ -73,6 +73,7 @@ if (!function_exists('dehtml')) {
         return htmlspecialchars_decode($str);
     }
 }
+
 if (!function_exists('is_wechat')) {
     /**
      * 判断是否在微信中打开
@@ -140,9 +141,9 @@ if (!function_exists('order_no')) {
     /**
      * 订单号
      */
-    function order_no()
+    function order_no($pre = '')
     {
-        return \uuid\Intuuid::generateParticle();
+        return $pre.\uuid\Intuuid::generateParticle();
     }
 }
 if (!function_exists('getcode')) {
@@ -316,31 +317,5 @@ if (!function_exists('urls')) {
         $vars  = empty($vars) ? '' : '?'.http_build_query($vars);
         $appid = $appid ? '-'.$appid : '';
         return Request::root(true).'/app'.$appid.'/'.strtolower($url).$id.$vars;
-    }
-}
-
-if (!function_exists('md5sign')) {
-    /**
-     * 把参数通过自然排序然后加密
-     * @param array $arrdata  加密的数组
-     * @param string $signkey 加密Key
-     * @return string
-     */
-    function md5sign($arrdata,$signkey){
-        try {
-            $arrdata = util\Util::array_remove_empty($arrdata);
-            ksort($arrdata);
-            $paramstring = "";
-            foreach ($arrdata as $key=>$value) {
-                if (isset($value) && !empty($value)) {
-                    $str[] = $key."=".trim($value);
-                }
-            }
-            $paramstring = join("&", $str);
-            $Sign = md5($paramstring."&key=".$signkey);
-            return $Sign;
-        } catch (\Exception $e) {
-            return $e;
-        }
     }
 }

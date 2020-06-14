@@ -7,15 +7,22 @@
 <title>{$web.name} - {$web.title}</title>
 <script src="__PUBLIC__/base/iconfont.js"></script>
 {load href="__PUBLIC__/base/base.css,__PUBLIC__/manage/style.css,__PUBLIC__/js/do.js,__PUBLIC__/js/package.js,__PUBLIC__/admin/common.js" /}
+{present name="pathMaps"}
+<script id="subnavtpl" type="text/html">
+    {foreach $pathMaps as $vo }<li><a href="{$vo.url}" target="iframe"> > {$vo.name|raw} </a></li>{/foreach}
+</script>
+<script type="text/javascript">
+    var nav = document.getElementById("subnavtpl");
+    parent.breadcrumb(nav.innerHTML)
+</script>
+{/present}
 </head>
 <body>
-<div id="infobar">
-    <ul>
-        <li><a href="javascript:;"><i class="iconfont icon-home_icon"></i>首页</a></li>
-        <li><a href="javascript:;"> > <span class="fn-fb blue">{$member_miniapp.appname}</span></a></li>
-        {present name="pathMaps"}{foreach $pathMaps as $vo }<li><a href="{$vo.url}"> > {$vo.name} </a></li>{/foreach}{/present}
-    </ul>
+<div id="wrapper">
+{present name="tabs"}
+<div class="tabs"><ul class="tab_menu mb5">{foreach $tabs as $vo }<a href="{$vo.url}"><li {$vo.url == url() ? "class='current'":''}>{$vo.name}</li></a>{/foreach}</ul></div>
+{/present}
+{__CONTENT__}
 </div>
-<div id="wrapper">{__CONTENT__}</div>
 </body>
 </html>

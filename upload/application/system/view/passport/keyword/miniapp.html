@@ -1,10 +1,4 @@
 {layout name="passport:layout" /}
-<div class="tabs">
-    <ul class="tab_menu mb5">
-        {if !empty($member_miniapp->mp_appid)}<a href="{:url('passport.keyword/official')}"><li>公众号应答</li></a>{/if}
-        {if !empty($member_miniapp->miniapp_appid)}<a href="{:url('passport.keyword/miniapp')}"><li class="current">小程序应答</li></a>{/if}
-    </ul>
-</div>
 <div class="tipbox tipbox-error mb5">
     <span class="fn-fb">小程序应答:</span>小程序应答服务是通过小程序客服系统关键字区配自动答复功能。
 </div>  

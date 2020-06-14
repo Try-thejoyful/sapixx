@@ -11,11 +11,10 @@
         <a href="{:url('system/passport.user/index',['types'=>1])}" class="button{if $types == 1} button-green{/if}">锁定</a>
     </div>
 </div>
-<table class="table">
+<table class="table table-border">
     <thead>
         <tr>
-            <th class="w80 fn-tac">#</th>
-            <th class="w{$user->parent_id?'190':'410'} fn-tac">操作</th>
+            <th class="w160 fn-tac">操作</th>
             <th class="w80">邀请码</th>
             <th class="w100">手机号</th>
             <th class="w80 fn-tac">微信昵称</th>
@@ -24,20 +23,15 @@
             <th class="w140">登录时间</th>
             <th class="w140">创建时间</th>
             <th class="w70 fn-tac">状态</th>
+            {if $user->parent_id == 0}<th class="w220 fn-tac">管理</th>{/if}
         </tr>
     </thead>
     <tbody>
         {foreach $list as $vo}
         <tr>
-            <td class="fn-tac">{$vo.id}</td>
-            <td class="fn-tac"> 
+            <td class="button-group"> 
                 <a class="button button-green review" href="javascript:;" url="{:url('system/passport.user/pyramid',['id'=>$vo.id])}" title="伞下"><i class="iconfont icon-iconset0280"></i>伞下</a>
                 <a class="button button-red review"  href="javascript:;" url="{:url('system/passport.user/level',['id'=>$vo.id])}" title="溯源"><i class="iconfont icon-lianjie"></i>溯源</a>
-                {if !$user->parent_id}
-                <a class="button" href="{:url('system/passport.user/edit',['id'=>$vo.id])}" title="编辑"><i class="iconfont icon-edit"></i>编辑</a>
-                <a class="button isLock" url="{:url('system/passport.user/islock',['id'=>$vo.id])}" href="javascript:;" title="锁定/解锁">{if $vo.is_lock}<i class="iconfont icon-xiugaidenglumima"></i>解锁{else}<i class="iconfont icon-password_icon"></i>锁定{/if}</a>
-                <a class="button isDelete" url="{:url('system/passport.user/delete',['id'=>$vo.id])}" href="javascript:;" title="作废"><i class="iconfont icon-reduce_icon"></i>作废</a>                            
-                {/if}
             </td>
             <td>{$vo.invite_code}</td>
             <td>{$vo.phone_uid}</td>
@@ -47,6 +41,13 @@
             <td>{$vo->login_time|date='Y-m-d H:i'}</td>
             <td>{$vo->create_time|date='Y-m-d H:i'}</td>
             <td class="fn-tac li">{if $vo.is_lock}<span class="badge bg-red">锁定</span>{else}<span class="badge">正常</span>{/if}</td>
+            {if $user->parent_id == 0}
+            <td class="button-group"> 
+                <a class="button" href="{:url('system/passport.user/edit',['id'=>$vo.id])}" title="编辑"><i class="iconfont icon-edit"></i>编辑</a>
+                <a class="button isLock" url="{:url('system/passport.user/islock',['id'=>$vo.id])}" href="javascript:;" title="锁定/解锁">{if $vo.is_lock}<i class="iconfont icon-xiugaidenglumima"></i>解锁{else}<i class="iconfont icon-password_icon"></i>锁定{/if}</a>
+                <a class="button isDelete" url="{:url('system/passport.user/delete',['id'=>$vo.id])}" href="javascript:;" title="作废"><i class="iconfont icon-reduce_icon"></i>作废</a>                            
+            </td>
+            {/if}
         </tr>
         {/foreach}
     </tbody>

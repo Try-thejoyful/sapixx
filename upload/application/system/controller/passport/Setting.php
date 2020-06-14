@@ -30,8 +30,21 @@ class Setting extends Common{
         if(!$this->member_miniapp_id){
             $this->error('未找到所属应用,请先开通应用.');
         }
-        $this->assign('pathMaps', [['name'=>$this->member_miniapp->appname,'url'=>'javascript:;'],['name'=>'应用管理','url'=>url("system/passport.setting/index")]]);
+        $tabs[] = ['name' =>'关于应用','url' =>url('passport.setting/index')];
+        $tabs[] = ['name' =>'应用配置','url' =>url('passport.setting/edit')];
+        if ($this->member_miniapp->miniapp->is_wechat_pay){
+            $tabs[] = ['name' =>'微信支付','url' =>url('passport.setting/wepay')];
+        }
+        if ($this->member_miniapp->miniapp->is_alipay_pay){
+            $tabs[] = ['name' =>'支付宝','url' =>url('passport.setting/alipay')];
+        }
+        if ($this->member_miniapp->mp_appid || $this->member_miniapp->miniapp_appid){
+            $tabs[] = ['name' =>'模板消息','url' =>url('passport.setting/tplmsg')];
+        }
+        $this->assign('tabs',$tabs);
+        $this->assign('pathMaps',[['name'=>$this->member_miniapp->appname,'url'=>'javascript:;'],['name'=>'应用管理','url'=>url("system/passport.setting/index")]]);
     }
+
 
     /**
      * 列表
@@ -74,8 +87,9 @@ class Setting extends Common{
             if($miniapp){
                 $view['is_authorize']      = 1;
                 $view['auditid']['status'] = -1;
-                $view['code'] = SystemMemberMiniappCode::where(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' => $this->user->id])->find(); //查询状态
-                if($view['code']){
+                $code = SystemMemberMiniappCode::where(['member_miniapp_id'=>$this->member_miniapp_id,'member_id' => $this->user->id])->find(); //查询状态
+                if($code){
+                    $view['code'] = $code;
                     //查询审核状态 is_commit = 3 && state = 1
                     if($view['code']['is_commit'] == 3 && $view['code']['state'] == 1){
                         $rel = $miniapp->code->getLatestAuditStatus();
@@ -100,8 +114,6 @@ class Setting extends Common{
                     if(!file_exists(PATH_PUBLIC.$view['code']['trial_qrcode'])){
                         $view['code']['trial_qrcode'] = '';
                     }
-                }else{
-                    $view['code']['state'] = 0;
                 }
             }
         }

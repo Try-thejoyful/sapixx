@@ -114,9 +114,7 @@ class Encrypter {
 	 * @return string
 	 */
 	public static function getId() {
-        if (function_exists('uuid_create') && !function_exists('uuid_make')) {
-            $id = uuid_create(UUID_TYPE_DEFAULT);
-        } elseif (function_exists('com_create_guid')) {
+        if (function_exists('com_create_guid')) {
             $id = strtolower(trim(com_create_guid(), '{}'));
         } else {
             $id = self::createId();

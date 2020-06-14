@@ -1,18 +1,26 @@
 {layout name="passport:layout" /}
-<div class="tipbox tipbox-message">
-    <span class="fn-f14 fn-fb red">注意：</span>用户绑定应用管理员后禁止修改。
-</div>
 <form id="form" action="{:url('passport.member/staffEdit')}">
 <input type="hidden" name="id" value="{$info.id}" />
 <table class="formtable">
+   {notempty name="auth"}
     <tr>
-        <th>授权应用ID:</th>
+        <th>权限设置:</th>
         <td>
-            <input readonly="readonly" id="bind_miniapp_id" class="readonly input" type="text" name="bind_miniapp_id" value="{$info.bind_member_miniapp_id}" />
-            <button url="{:url('passport.index/selectMemberMiniapp')}" data="bind_miniapp_id" type="button" class="bind_miniapp_id button">选择应用</button>
-            <span class="gray">应用绑定后禁止修改</span>
+            <select class="select w180" datatype="*" name="auth" class="select" id="authselect">
+                <option value="">- 请选择用户权限 -</option>
+                <option value="0" {$info.auth == 0?'selected':''}>超级管理员</option>
+                {foreach $auth as $vo}
+                <option value="{$vo.auth}" {$info.auth == $vo.auth?'selected':''}>{$vo.name}</option>
+                {/foreach}
+            </select>
         </td>
     </tr>
+    <tr><th></th><td id="authgroup">
+        {foreach $auth as $vo}
+            {if $info.auth == $vo.auth}{foreach $vo.group as $rs}{if isset($rs.name)}<span class="badge bg-green mr5">{$rs.name}</span>{/if}{/foreach}{/if}
+        {/foreach}
+    </td></tr>
+    {/notempty}
     <tr>
         <th>用户名称:</th>
         <td><input datatype="*" class="input" type="text" name="username" value="{$info.username}" /></td>
@@ -24,7 +32,7 @@
     <tr>
         <th>登录密码:</th>
         <td>
-            <input datatype="*" placeholder="请输入现登录密码" datatype="s6-18" class="input" type="password" name="login_password" />
+            <input placeholder="请输入现登录密码" datatype="s6-18" class="input" type="password" name="login_password" />
         </td>
     </tr>
     <tr>
@@ -36,10 +44,19 @@
     </tr>
 </table>
 </form>
-</div>
+{notempty name="auth"}
+<script id="authtpl" type="text/html">
+    {literal}{{each list value keys}}{{if value.name}}<span class="badge bg-green mr5">{{value.name}}</span>{{/if}}{{/each}}{/literal}
+</script>
+{/notempty}
 <script type="text/javascript">
-Do('base','layer','form','date',function () {
+Do('base','layer','form','tpl',function () {
     $('#form').isForm();
-    $(".bind_miniapp_id").win();
+    $("#authselect").change(function(){
+        var auth = $(this).val();
+        $.getJSON("{:url('passport.member/getuserAuth')}",{auth:auth},function (rel) {
+            $("#authgroup").html(template('authtpl',{list:rel.data}));
+        })
+    });
 });
 </script>

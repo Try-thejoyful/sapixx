@@ -8,6 +8,7 @@
 namespace app\system\controller\passport;
 use app\common\model\SystemMemberOfficialMenu;
 use app\common\facade\WechatMp;
+use Exception;
 
 class Official extends Common{
 
@@ -170,19 +171,23 @@ class Official extends Common{
      */
     public function menuSync(){
         if(request()->isAjax()){
-            $menu = SystemMemberOfficialMenu::official_menu($this->member_miniapp_id);
-            if(empty($menu)){
-                return json(['code'=>204,'msg'=>'微信菜单没有创建']);
-            }
-            $official  = WechatMp::isTypes($this->member_miniapp_id);
-            if(!$official){
-                return json(['code'=>0,'msg'=>'【'.$this->member_miniapp->appname.'】微信认证失败,请确认公众号是否已经授权']); 
-            }
-            $rel = $official->menu->create($menu);
-            if($rel['errcode'] == 0){
-                return json(['code'=>200,'msg'=>'【'.$this->member_miniapp->appname.'】同步成功']); 
-            }else{
-                return json(['code'=>0,'msg'=>'【'.$this->member_miniapp->appname.'】同步失败,'.$rel['errcode']]); 
+            try {
+                $menu = SystemMemberOfficialMenu::official_menu($this->member_miniapp_id);
+                if(empty($menu)){
+                    return json(['code'=>204,'msg'=>'微信菜单没有创建']);
+                }
+                $official  = WechatMp::isTypes($this->member_miniapp_id);
+                if(!$official){
+                    return json(['code'=>0,'msg'=>'【'.$this->member_miniapp->appname.'】微信认证失败,请确认公众号是否已经授权']); 
+                }
+                $rel = $official->menu->create($menu);
+                if($rel['errcode'] == 0){
+                    return json(['code'=>200,'msg'=>'【'.$this->member_miniapp->appname.'】同步成功']); 
+                }else{
+                    return json(['code'=>0,'msg'=>'【'.$this->member_miniapp->appname.'】同步失败,'.$rel['errcode']]); 
+                }
+            } catch (\Exception $e) {
+                return enjson(0,$e->getMessage());
             }
         }
     }

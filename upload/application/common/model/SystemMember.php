@@ -58,6 +58,7 @@ class SystemMember extends Model{
         $data['phone_id'] = $param['phone_id'];
         $data['username'] = $param['username'];
         $data['password'] = password_hash(md5($param['login_password']),PASSWORD_DEFAULT);
+        $data['auth']    = intval($param['auth']);
         $data['bind_member_miniapp_id'] = $param['miniapp_id'];
         if(isset($param['id']) && $param['id'] > 0){
             return self::where('id',$param['id'])->update($data);

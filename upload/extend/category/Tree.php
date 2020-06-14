@@ -37,11 +37,11 @@ class Tree {
 	 * 构建函数
 	 * @param array $field 字段映射
 	 */
-	public function __construct($field=array()) {	
-		$this->field['id']=isset($field['0'])?$field['0']:'id';
-		$this->field['pid']=isset($field['1'])?$field['1']:'pid';
-		$this->field['title']=isset($field['2'])?$field['2']:'title';
-		$this->field['fulltitle']=isset($field['3'])?$field['3']:'fulltitle';
+	public function __construct($field = array()) {
+		$this->field['id']        = isset($field['0'])?$field['0']: 'id';
+		$this->field['pid']       = isset($field['1'])?$field['1']: 'pid';
+		$this->field['title']     = isset($field['2'])?$field['2']: 'title';
+		$this->field['fulltitle'] = isset($field['3'])?$field['3']: 'fulltitle';
 	}
 
 	/**
@@ -51,15 +51,14 @@ class Tree {
 	 * @return array
 	 */
 	public function getChild($pid,$data=array()) {
-		$childs=array();
-		if(empty($data))
-		{
-			$data=$this->rawList;
+		$childs = [];
+		if(empty($data)){
+			$data = $this->rawList;
 		}
-		foreach($data as $Category)
-		{
-			if($Category[$this->field['pid']]==$pid)
-				$childs[]=$Category;
+		foreach($data as $Category){
+			if($Category[$this->field['pid']] == $pid){
+				$childs[] = $Category;
+			}
 		}
 		return $childs;
 	}
@@ -71,14 +70,30 @@ class Tree {
 	 * @return array
 	 */
 	public function getTree($data,$id=0) {
-		//数据为空，则返回
-		if(empty($data))
+		if(empty($data)){
 			return false;
-			
-		$this->rawList=array();
-		$this->formatList=array();
-		$this->rawList=$data;
+		}
+		$this->rawList    = [];
+		$this->formatList = [];
+		$this->rawList    = $data;
 		$this->_searchList($id);
+		return $this->formatList;
+	}
+
+	/**
+	 * 获取目录数
+	 * @param  array   $data 分类数组
+	 * @param  integer $id   起始上级分类
+	 * @return array
+	 */
+	public function getGroup($data,$id = 0) {
+		if(empty($data)){
+			return false;
+		}	
+		$this->rawList    = [];
+		$this->formatList = [];
+		$this->rawList    = $data;
+		$this->formatList = $this->_searchGroup($id);
 		return $this->formatList;
 	}
 
@@ -89,11 +104,10 @@ class Tree {
 	 * @return array
 	 */
 	public function getPath($data,$id) {
-
-		$this->rawList=$data;
+		$this->rawList = $data;
 		while(1){
-			$id=$this->_getPid($id);
-			if($id==0){
+			$id = $this->_getPid($id);
+			if($id == 0){
 				break;
 			}
 		}
@@ -106,29 +120,47 @@ class Tree {
 	 * @param  string  $space 空格
 	 * @return void
 	 */
+	private function _searchGroup($id = 0) {
+		//下级分类的数组
+		$childs = $this->getChild($id);
+		if(!($n = count($childs))){
+			return;
+		}
+		foreach ($childs as $key => $value) {
+			$children = $this->_searchGroup($value['id']);
+			if(!empty($children)){
+				$childs[$key][$this->field['fulltitle']] =  $children;
+			}
+		}
+		return $childs;
+	}
+
+	/**
+	 * 递归分类
+	 * @param  integer $id    上级分类ID
+	 * @param  string  $space 空格
+	 * @return void
+	 */
 	private function _searchList($id=0, $space="") {
 		//下级分类的数组
-		$childs=$this->getChild($id);
+		$childs = $this->getChild($id);
 		//如果没下级分类，结束递归
-		if(!($n=count($childs)))
+		if(!($n = count($childs))){
 			return;
-		$cnt=1;
+		}
+		$cnt = 1;
 		//循环所有的下级分类
-		for($i=0;$i<$n;$i++)
-		{
-			$pre="";
-			$pad="";
-			if($n==$cnt)
-			{
-				$pre=$this->icon[2];
+		for($i=0;$i<$n;$i++){
+			$pre = "";
+			$pad = "";
+			if($n == $cnt){
+				$pre = $this->icon[2];
+			}else{
+				$pre = $this->icon[1];
+				$pad = $space ? $this->icon[0] : "";
 			}
-			else
-			{
-				$pre=$this->icon[1];
-				$pad=$space?$this->icon[0]:"";
-			}
-			$childs[$i][$this->field['fulltitle']]=($space?$space.$pre:"").$childs[$i][$this->field['title']];
-			$this->formatList[]=$childs[$i];
+			$childs[$i][$this->field['fulltitle']] = ($space?$space.$pre:"").$childs[$i][$this->field['title']];
+			$this->formatList[] = $childs[$i];
 			//递归下一级分类
 			$this->_searchList($childs[$i][$this->field['id']],$space.$pad."&nbsp;&nbsp;&nbsp;&nbsp;");
 			$cnt++;

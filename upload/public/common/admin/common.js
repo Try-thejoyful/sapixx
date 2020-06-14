@@ -71,12 +71,14 @@ function tools_submit(obj){
     });
 }
 //添加图片
-function setImg(value) {
-    var show_src = value;
+function setImg(show_src) {
     if ($("#imgbox img[src='" + show_src + "']").get(0)) {
         parent.layer.msg("图片已经添加，请不要重复添加！");
     } else {
-        $("#imgbox").append('<div class="box-view fn-left"><input type="hidden" name="imgs[]" value="' + value + '" /><img src="' + show_src + '"  onclick="selectImg(this)"><div class="opera"><a class="imgbox-left" href="javascript:;"><i class="iconfont icon-arrowleft"></i></a><a class="imgbox-right" href="javascript:;"><i class="iconfont icon-arrowright"></i></a><a class="imgbox-link" href="javascript:;" onclick="linkImg(this)"><i class="iconfont icon-search_icon"></i></a><a class="imgbox-close" href="javascript:;" onclick="delImg(this)"><i class="iconfont icon-close_icon"></i></a></div></div>');
+        $("#imgbox").append('<div class="box-view fn-left"><input type="hidden" name="imgs[]" value="' + show_src + '" /><img src="' + show_src + '"  onclick="selectImg(this)"><div class="opera"><a class="imgbox-left" href="javascript:;"><i class="iconfont icon-arrowleft"></i></a><a class="imgbox-right" href="javascript:;"><i class="iconfont icon-arrowright"></i></a><a class="imgbox-link" href="javascript:;" onclick="linkImg(this)"><i class="iconfont icon-search_icon"></i></a><a class="imgbox-close" href="javascript:;" onclick="delImg(this)"><i class="iconfont icon-close_icon"></i></a></div></div>');
+        if ($("#img_index").val() == "") {
+            $("#img_index").val(show_src);
+        }
         bindEvent();
     }
 }
@@ -87,6 +89,10 @@ function delImg(id) {
 //显示图片URL
 function linkImg(id) {
     var src = $(id).parent().parent().find('img').attr('src');
+    layer.photos({photos:{"status":1,"title": "图片预览","id":8,"start": 0,"data":[{"alt":"layer","pid": 109,"src":src}]},anim:5});
+}
+//放大图片URL
+function bigImg(src) {
     layer.photos({photos:{"status":1,"title": "图片预览","id":8,"start": 0,"data":[{"alt":"layer","pid": 109,"src":src}]},anim:5});
 }
 //操作左右按钮事件绑定

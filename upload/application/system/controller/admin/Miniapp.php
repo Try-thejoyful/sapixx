@@ -35,15 +35,13 @@ class Miniapp extends Common{
      */
     public function index(){
         $view['list'] = SystemMiniapp::order('id desc')->paginate(10);
-        //查询已安装程序
-        $dir          = SystemMiniapp::column('miniapp_dir');
-        //返回差集
-        $install_app = array_diff(Install::getDir(PATH_APP,['system','common','install']),$dir);
+        $install_app = array_diff(Install::getDir(PATH_APP,['system','common','install']),SystemMiniapp::column('miniapp_dir')); //返回差集
         $i = 0;
         $app = [];
         foreach ($install_app as $value) {
             $app[$i] = AppConfig::version($value);
             $app[$i]['miniapp_dir'] = $value;
+            $app[$i]['is_diyapp']   = $app[$i]['is_diyapp'] ?? 0;
             $i++;
         }
         $view['diff'] = $app;
@@ -78,6 +76,7 @@ class Miniapp extends Common{
                 'is_wechat_pay' => $param['is_wechat_pay'],
                 'is_alipay_pay' => $param['is_alipay_pay'],
                 'is_openapp'    => $param['is_openapp'],
+                'is_diyapp'     => 0,
                 'describe'      => $param['describe'],
                 'view_pic'      => Request::root(true)."/static/{$dir}/logo.png",
                 'style_pic'     => [Request::root(true)."/static/{$dir}/logo.png"],
@@ -154,9 +153,10 @@ class Miniapp extends Common{
                 'style_pic'     => $this->request->param('imgs/a'),
                 'version'       => $this->request->param('version/s'),
                 'expire_day'    => $this->request->param('expire_day/d'),
-                'sell_price'    => $this->request->param('sell_price/f'),
-                'market_price'  => $this->request->param('market_price/f'),
-                'is_manage'     => $this->request->param('is_manage/d'),
+                'sell_price'    => $this->request->param('sell_price/f',0),
+                'market_price'  => $this->request->param('market_price/f',0),
+                'is_manage'     => $this->request->param('is_manage/d',0),
+                'is_diyapp'     => $this->request->param('is_diyapp/d',0),
                 'is_wechat_pay' => $this->request->param('is_wechat_pay/d'),
                 'is_alipay_pay' => $this->request->param('is_alipay_pay/d'),
                 'miniapp_dir'   => $this->request->param('miniapp_dir/s'),
@@ -194,9 +194,10 @@ class Miniapp extends Common{
                 'style_pic'     => $this->request->param('imgs/a'),
                 'version'       => $this->request->param('version/s'),
                 'expire_day'    => $this->request->param('expire_day/d'),
-                'sell_price'    => $this->request->param('sell_price/f'),
-                'market_price'  => $this->request->param('market_price/f'),
-                'is_manage'     => $this->request->param('is_manage/d'),
+                'sell_price'    => $this->request->param('sell_price/f',0),
+                'market_price'  => $this->request->param('market_price/f',0),
+                'is_manage'     => $this->request->param('is_manage/d',0),
+                'is_diyapp'     => $this->request->param('is_diyapp/d',0),
                 'is_wechat_pay' => $this->request->param('is_wechat_pay/d'),
                 'is_alipay_pay' => $this->request->param('is_alipay_pay/d'),
                 'miniapp_dir'   => $this->request->param('miniapp_dir/s'),
@@ -284,7 +285,7 @@ class Miniapp extends Common{
             $condition[] = ['miniapp_id','=',$miniapp_id];  
         }
         $view['keyword'] = $this->request->param('keyword');
-        $view['list']    = SystemMemberMiniapp::where($condition)->order('id desc')->paginate(10,false);
+        $view['list']    = SystemMemberMiniapp::where($condition)->order('id desc')->paginate(10,false,['query' =>['types' => $types]]);
         $apps = [];
         foreach ($view['list'] as $key => $value) {
             $apps[$key] = $value;

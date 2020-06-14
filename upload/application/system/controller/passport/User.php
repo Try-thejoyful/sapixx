@@ -104,7 +104,7 @@ class User extends Manage
                 $condition[] = ['nickname','like','%'.$keyword.'%'];
             }
         }
-        $view['list'] = SystemUser::where($condition)->order('id desc')->paginate(10,false,['query'=>['keyword' => $keyword]]);
+        $view['list'] = SystemUser::where($condition)->order('id desc')->paginate(10,false,['query'=>['keyword' => $keyword,'input' => $input]]);
         $view['keyword'] = $keyword;
         $view['input']   = $input;
         $view['id']      = $this->member_miniapp_id;

@@ -8,6 +8,8 @@
         <div class="tab_box">
             <div class="box1">
                 <table class="formtable">
+                    <tr><th>应用名称:</th><td><input datatype="*" class="input w400" type="text" name="title" /></td></tr>
+                    <tr><th>目录名:</th><td><input datatype="s" class="input w400" type="text" name="miniapp_dir"  /></td></tr>
                     <tr>
                         <th>应用类型:</th>
                         <td>
@@ -21,26 +23,26 @@
                         </td>
                     </tr>
                     <tr>
-                        <th>后台管理:</th>
+                        <th>管理中心:</th>
                         <td>
                             <select datatype="*" name="is_manage" class="select w400">
-                                <option value="0" selected="selected">禁用</option>
+                                <option value="0">关闭</option>
                                 <option value="1">启用</option>
                             </select>
                         </td>
                     </tr>
                     <tr>
-                        <th><span class="red">*</span> 接入方式</th>
-                        <td>
-                            <select datatype="*" name="is_openapp" class="select w400">
-                                <option value="0" selected="selected">平台应用</option>
-                                <option value="1">独立应用</option>
+                        <th>接入方式:</th>
+                        <td class="input-group">
+                            <select datatype="*" name="is_openapp" class="select w200">
+                                <option value="0">扫码授权</option>
+                                <option value="1">独立配置</option>
+                            </select>
+                            <select datatype="*" name="is_diyapp" class="select w200">
+                                <option value="0">公共应用</option>
+                                <option value="1">专属定制</option>
                             </select>
                         </td>
-                    </tr>
-                    <tr><th>应用名称:</th><td>
-                        <label>中文：</label><input datatype="*" class="input w150" type="text" name="title" />
-                        <label>目录名：</label><input datatype="s" class="input w130" type="text" name="miniapp_dir"  /></td>
                     </tr>
                     <tr>
                         <th><span class="red">*</span> 微信开发平台:</th>
@@ -77,17 +79,16 @@
                         <th>描述内容：</th>
                         <td><textarea datatype="*" datatype="*" name="describe" class="textarea w400 h60"></textarea></td>
                     </tr>
-                    <tr>
-                        <th>演示二维码:<input type="hidden" name="qrcode" id="qrcode" /></th>
-                        <td><div url="{:url('system/admin.common/upload')}" class="box-view fn-cp win selectimg" data="qrcode" id="review"></div></td>
-                    </tr>
                     <tr class="imgs">
                         <th>应用展示<input type="hidden" name="view_pic" id="img_index" /></th>
                         <td id="imgbox">
                             <div class="box-view fn-left fn-cp win" url="{:url('system/admin.common/upload',['close' => 1])}"></div>
                         </td>
                     </tr>
-                    <tr class="imgs"><th></th><td class="gray">点击选择默认图片</td></tr>
+                    <tr>
+                        <th>演示二维码:<input type="hidden" name="qrcode" id="qrcode" /></th>
+                        <td><div url="{:url('system/admin.common/upload')}" class="box-view fn-cp win selectimg" data="qrcode" id="review"></div></td>
+                    </tr>
                 </table>
             </div>
             <div class="box2 hide"><textarea class="textarea ui-editor" id="content" name="content"></textarea></div>

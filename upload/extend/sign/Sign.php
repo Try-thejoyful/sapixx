@@ -125,7 +125,7 @@ class Sign{
     public static function toUrlParams(array $data){
         $buff = "";
         foreach ($data as $k => $v) {
-            if ($k != "sign" && $v !== "" && $v !== "null" && !is_array($v)) {
+            if ($k != "sign" && $v !== "null" && $v !== "" && !is_null($v) && !is_array($v)) {
                 $buff .= $k . "=" . $v . "&";
             }
         }

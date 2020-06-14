@@ -18,23 +18,24 @@ class SystemMiniapp extends Model{
      * @param  array $param 
      */
     public static function edit(array $param){
-        $data['types']         = trim($param['types']);
-        $data['title']         = trim($param['title']);
-        $data['view_pic']      = trim($param['view_pic']);
+        $data['types']         = $param['types'];
+        $data['title']         = $param['title'];
+        $data['view_pic']      = $param['view_pic'];
         $data['style_pic']     = json_encode($param['style_pic']);
-        $data['version']       = trim($param['version']);
-        $data['expire_day']    = trim($param['expire_day']);
-        $data['sell_price']    = trim($param['sell_price']);
-        $data['market_price']  = trim($param['market_price']);
-        $data['is_manage']     = trim($param['is_manage']);
-        $data['is_wechat_pay'] = trim($param['is_wechat_pay']);
-        $data['is_alipay_pay'] = trim($param['is_alipay_pay']);
-        $data['miniapp_dir']   = trim($param['miniapp_dir']);
-        $data['is_openapp']    = trim($param['is_openapp']);
-        $data['template_id']   = trim($param['template_id']);
-        $data['describe']      = trim($param['describe']);
-        $data['qrcode']        = trim($param['qrcode']);
-        $data['content']       = trim($param['content']);
+        $data['version']       = $param['version'];
+        $data['expire_day']    = $param['expire_day'];
+        $data['sell_price']    = $param['sell_price'];
+        $data['market_price']  = $param['market_price'];
+        $data['is_manage']     = $param['is_manage'];
+        $data['is_diyapp']     = $param['is_diyapp'];
+        $data['is_wechat_pay'] = $param['is_wechat_pay'];
+        $data['is_alipay_pay'] = $param['is_alipay_pay'];
+        $data['miniapp_dir']   = $param['miniapp_dir'];
+        $data['is_openapp']    = $param['is_openapp'];
+        $data['template_id']   = $param['template_id'];
+        $data['describe']      = $param['describe'];
+        $data['qrcode']        = $param['qrcode'];
+        $data['content']       = $param['content'];
         $data['update_time']   = time();
         if(isset($param['id']) && $param['id'] > 0){
             return self::where('id',$param['id'])->update($data);

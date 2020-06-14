@@ -1,7 +1,7 @@
 //设置全局AJAX默认选项。
 $.ajaxSetup({cache : false});
 //jQuery常用函数封装
-(function ($){
+(function ($) {
     //删除
     $.fn.isDel = function (){
         return this.each(function() {
@@ -23,35 +23,81 @@ $.ajaxSetup({cache : false});
             })
         });
     };
-    //操作某URL并返回JSON
+    //点击URL请求
     $.fn.actUrl = function (options) {
+        $(this).click(function () {
+            $(this).requestUrl(options);
+        })
+    };
+    //表单改变值请求
+    $.fn.changeUrl = function (options) {
         var defaults = {
-            msg:'确认要操作当前资源?',
-            parent:false
+            ispost: true,
+            confirm: false,
         }
         var options = $.extend(defaults, options);
-        return this.each(function() {
-            $(this).click(function () {
-                var url = $(this).attr("url");
-                parent.layer.confirm(options.msg, { icon: 3, title: '友情提示' }, function (index) {
-                    parent.layer.close(index);
-                    var load = parent.layer.load(0, { shade: [0.3, '#393D49'], time: 3000 });
-                    $.getJSON(url, function (data) {
-                        if (data.code == 200) {
-                            if (options.parent) {
-                                $.isEmptyObject(data.url) ? window.parent.location.reload() : window.parent.location.replace(data.url);
-                            } else {
-                                $.isEmptyObject(data.url) ? window.location.reload() : window.location.replace(data.url);
-                            }
-                        }else{
-                            parent.layer.msg(data.msg,{icon:5,shade:0.5})
-                        }
-                        parent.layer.close(load);
-                    });
-                });
-            })
-        });
+        $(this).change(function () {
+            if ($.isEmptyObject(options.param)) {
+                options.param =  {
+                    id : $(this).attr('id'),
+                    sort: $(this).val(),
+                }
+            }
+            $(this).requestUrl(options);
+        })
     };
+    /**
+     * 通过AJAX请求
+     */
+    $.fn.requestUrl = function (options) {
+        var defaults = {
+            confirm: true,
+            parent:false,
+            ispost: false,
+            msg:'确认要操作当前资源?',
+        }
+        var options = $.extend(defaults, options);
+        console.log('actUrl默认参数');
+        console.log(options);
+        return this.each(function () {
+            if ((options.ispost && $.isEmptyObject(options.param)) || (options.ispost && $.isEmptyObject(options.url))) {
+                console.log('%cJQuery的actUrl参数在{ispost:true}下必须设置param和url对象参数\n{\n    ispost:true,\n    param:{}\n    url:"http://***"\n}',"color:red");
+                return;
+            }
+            var param = $.isEmptyObject(options.param) ? {} : options.param
+            var url  = $.isEmptyObject(options.url) ? $(this).attr("url") : options.url;
+            var load = 2
+            var callfun = function (data) {
+                parent.layer.close(load);
+                if (data.code == 200) {
+                    if (options.parent) {
+                        $.isEmptyObject(data.url) ? window.parent.location.reload() : window.parent.location.replace(data.url);
+                    } else {
+                        $.isEmptyObject(data.url) ? window.location.reload() : window.location.replace(data.url);
+                    }
+                }else{
+                    parent.layer.msg(data.msg,{icon:5,shade:0.5})
+                }
+            }
+            if (options.confirm) {
+                parent.layer.confirm(options.msg,{ icon: 3, title: '友情提示' },function (index) {
+                    parent.layer.close(index);
+                    load = parent.layer.load(0, { shade: [0.3, '#393D49'], time: 3000 }); 
+                    if (options.ispost) {
+                        $.post(url,param,callfun)
+                    } else {
+                        $.getJSON(url,callfun,"json");
+                    }
+                });   
+            } else {
+                if (options.ispost) {
+                    $.post(url,param,callfun)
+                } else {
+                    $.getJSON(url,callfun,"json");
+                }
+            }
+        });
+    }
     //弹出窗口
     $.fn.win = function (options) {
         $(this).click(function () {
@@ -65,7 +111,9 @@ $.ajaxSetup({cache : false});
             area: ['60%', '70%'],
             title:'快捷窗口',
             reload: 0
-        },options = $.extend(defaults,options);
+        }, options = $.extend(defaults, options);
+        console.log('popup默认参数');
+        console.log(options);
         return this.each(function () {
             options.input != void 0 && (options.url = options.url + '?input=' + options.input);
             parent.layer.open({
@@ -80,7 +128,9 @@ $.ajaxSetup({cache : false});
     //表单
     $.fn.isForm = function (options){
         var defaults = {types: 0,iframe:0,upload:''}
-        var options = $.extend(defaults,options);
+        var options = $.extend(defaults, options);
+        console.log('isForm默认参数');
+        console.log(options);
         return this.each(function (){
             $(this).validatorForm(options); //表单处理
             $(".ui-editor").length > 0 && $(this).find(".ui-editor").editor(options.upload);

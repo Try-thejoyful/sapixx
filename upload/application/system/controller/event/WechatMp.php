@@ -22,13 +22,14 @@ class WechatMp extends Controller{
      */
     public function putWechat(){
         try {
-            $app  = $this->request->param('app/d');
-            $url  = $this->request->param('url');
+            $app    = $this->request->param('app/d');
+            $scope  = $this->request->param('scope/d',1);
+            $url    = $this->request->param('url');
             $official = Mp::isTypes($app);
             if(!$official){
                 $this->error('请先授权您的公众号');
             }
-            $response = $official->oauth->scopes(['snsapi_base'])->redirect(url('system/event.wechatMp/getWechat',['app' => $app,'url' => $url],true,true));
+            $response = $official->oauth->scopes([$scope ? 'snsapi_userinfo' : 'snsapi_base'])->redirect(url('system/event.wechatMp/getWechat',['app' => $app,'url' => $url],true,true));
             return $response->send();
         }catch (Exception $e) {
             $this->error('授权失败');
@@ -59,12 +60,12 @@ class WechatMp extends Controller{
         if(empty($result)){
             $nickName = Filter::filter_Emoji($rel->getName());
             $data['miniapp_id']   = $app;
-            $data['miniapp_uid']  = '';
-            $data['session_key']  = '';
             $data['wechat_uid']   = empty($rel['unionid']) ? '' : $rel['unionid'];
             $data['official_uid'] = $rel->getID();
             $data['nickname']     = $nickName ?? '微信-'.time();
             $data['avatar']       = $rel->getAvatar();
+            $data['miniapp_uid']  = '';
+            $data['session_key']  = '';
             $uid = SystemUser::wechatReg($data,false);
             if(!$uid){
                 return $this->redirect(Encrypter::cpDecode($url));

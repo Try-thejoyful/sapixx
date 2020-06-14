@@ -3,23 +3,23 @@
  * @copyright   Copyright (c) 2017 https://www.sapixx.com All rights reserved.
  * @license     Licensed (http://www.apache.org/licenses/LICENSE-2.0).
  * @author      pillar<ltmn@qq.com>
- * 系统支付回调
+ * 服务商统一回调通知
  */
-namespace app\system\controller\api\v1;
+namespace app\system\controller\event;
+use think\Controller;
 use app\common\facade\WechatPay;
 use app\common\model\SystemMemberBank;
 use app\common\model\SystemMemberBankBill;
 use app\common\model\SystemMemberBankRecharge;
-use think\Controller;
 use Exception;
 
-class Notify extends Controller{
+class RechargeNotify extends Controller{
 
     /**
-     * 服务商统一回调通知
+     * 帐号充值微信回调通知
      * @return void
      */
-    public function index(){
+    public function wechat(){
         try {
              $response = WechatPay::doPay()->handlePaidNotify(function($message,$fail){
                 $rel = SystemMemberBankRecharge::where(['order_sn' =>$message['out_trade_no'],'state' => 0])->find();
@@ -45,6 +45,7 @@ class Notify extends Controller{
                                     $memberBankBill->state       = 0;
                                     $memberBankBill->save();
                                     SystemMemberBank::moneyUpdate($rel->member_id,$ispay['total_fee']/100);
+                                    return true;
                                 }
                             }
                         }

@@ -1,14 +1,4 @@
 {layout name="passport:layout" /}
-
-<div class="tabs">
-<ul class="tab_menu">
-    <a href="{:url('passport.setting/index')}"><li>关于应用</li></a>
-    <a href="{:url('passport.setting/edit')}"><li>应用配置</li></a>
-    {if $member_miniapp.miniapp.is_wechat_pay}<a href="{:url('passport.setting/wepay')}"><li class="current">微信支付</li></a>{/if}
-    {if $member_miniapp.miniapp.is_alipay_pay}<a href="{:url('passport.setting/alipay')}"><li>支付宝</li></a>{/if}
-    {if !empty($member_miniapp->mp_appid) || !empty($member_miniapp->miniapp_appid)}<a href="{:url('passport.setting/tplmsg')}"><li>模板消息</li></a>{/if}
-</ul>
-</div>
 <div class="tipbox tipbox-message mt5">友情提示：<br />
     <span class="gray">
         1、您的微信支付证书和证书密钥是您的安全凭证,平台承诺不做任何其它用途,但任何应用不是绝对安全,若出现证书被黑客非法使用造成损失的,平台将不承担任何损失,所以请谨慎上传您的支付证书和证书密钥。<br />

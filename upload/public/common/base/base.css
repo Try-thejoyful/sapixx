@@ -48,7 +48,7 @@ a{text-decoration:none;outline:none;blr:expression(this.onFocus=this.blur());}
 .fn-tin{text-indent:2em!important;}.fn-ptin p{text-indent:2em!important;}/* 首行缩进2个字符 */
 .fn-pngfix{background:#555 url(./png8_aphla.png) no-repeat 0 0;background:#555 none;filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='./png8_aphla.png', sizingMethod='scale');width:150px;height:150px;line-height:30px;text-align: center;margin-bottom: 10px;font-size:20px;color:#fff;}/* <IE8的PNG透明处理 */
 .fn-oh{overflow:hidden;}
-.fn-f12{font-size:12px;}.fn-f14{font-size:14px;}.fn-f16{font-size:16px;}.fn-f18{font-size:18px;}.fn-f20{font-size:20px;}.fn-f22{font-size:22px;}.fn-f24{font-size:24px;}
+.fn-f12{font-size:12px!important;}.fn-f14{font-size:14px!important;}.fn-f16{font-size:16px!important;}.fn-f18{font-size:18px!important;}.fn-f20{font-size:20px!important;}.fn-f22{font-size:22px!important;}.fn-f24{font-size:24px!important;}
 .fn-fn{font-weight:normal;}.fn-fb{font-weight:bold;}
 .fn-tal{text-align:left;}.fn-tac{text-align:center;}.fn-tar{text-align:right;}
 .fn-taj{text-align:justify;text-justify:inter-ideograph;}

@@ -14,7 +14,7 @@ use app\common\facade\WechatProgram;
 use app\common\facade\Alisms;
 use think\facade\Request;
 use Exception;
-class MiniProgram extends Base{
+class Miniapp extends Base{
     
     /**
      * 小程序登录接口
@@ -68,15 +68,15 @@ class MiniProgram extends Base{
         $app  = Request::param('app/d');
         $official = WechatMp::isTypes($app);
         if(empty($official)){
-            return view('passport/api/miniprogram/bind_official_error');
+            return view('passport/api/miniapp/bind_official_error');
         }
         if(empty($code)){
-            $response = $official->oauth->scopes(['snsapi_base'])->redirect(api(1,'system/MiniProgram/bindOfficial',$app));
+            $response = $official->oauth->scopes(['snsapi_base'])->redirect(api(1,'system/miniapp/bindOfficial',$app));
             return $response->send();
         }else{
             $view['openid'] = $official->oauth->user()->getID();
             $view['app']    = $app;
-            return view('passport/api/miniprogram/bind_official')->assign($view);
+            return view('passport/api/miniapp/bind_official')->assign($view);
         }
     }
 

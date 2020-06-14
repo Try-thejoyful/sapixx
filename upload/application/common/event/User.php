@@ -35,7 +35,7 @@ class User{
      */
     public static function getUser(){
         if(self::isLogin()){
-            $user = model('SystemUser')->get(self::getLogin('uid'));
+            $user = model('SystemUser')->where(['id' => self::getLogin('uid')])->find();
             if(empty($user)) return false;
             if($user['is_lock'] == 0){
                 return $user;

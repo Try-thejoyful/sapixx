@@ -3,13 +3,6 @@
     <div class="fn-left">
         <svg class="icon" aria-hidden="true"><use xlink:href="#icon-gongzuorizhi"></use></svg> 公众号管理
     </div>
-    <div class="fn-right button-group">
-        {if $member_miniapp.miniapp.is_openapp == 0}
-           <a href="{:url('system/passport.setting/pushAuth',['id' => $member_miniapp_id,'types'=>'mp'])}" type="button" class="button button-red" /> <i class="iconfont icon-license"></i>公众号授权</a>
-        {else}
-            <a href="{:url('system/passport.setting/edit')}" class="button button-red"> <i class="iconfont icon-setup_icon"></i>公众号配置</a>
-        {/if}
-    </div>
 </div>
 <div class="wechat_box">
     <div class="wechat">

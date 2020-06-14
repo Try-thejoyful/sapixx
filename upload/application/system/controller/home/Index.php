@@ -6,18 +6,17 @@
  * 官网首页
  */
 namespace app\system\controller\home;
-use app\common\controller\Home;
 use app\common\model\SystemMiniapp;
 
-class Index extends Home{
+class Index extends Common{
 
     /**
      * 首页
      * @return void
      */
     public function index(){
-        $view['list']  = SystemMiniapp::where(['is_lock' => 0])->order('id desc')->paginate(9);
-        return view('home/index')->assign($view);
+        $view['list']  = SystemMiniapp::where(['is_lock' => 0,'is_diyapp' => 0])->order('id desc')->paginate(9);
+        return view('/index')->assign($view);
     }
 
     /**
@@ -25,11 +24,11 @@ class Index extends Home{
      * @return void
      */
     public function review(int $id){
-        $view['info']  = SystemMiniapp::where(['id' => $id,'is_lock' => 0])->find();
+        $view['info']  = SystemMiniapp::where(['id' => $id,'is_lock' => 0,'is_diyapp' => 0])->find();
         if(!$view['info']){
             return $this->error("404 NOT FOUND");
         }
         $view['style_pic'] =  empty($view['info']['style_pic']) ? [] :json_decode($view['info']['style_pic'],true);
-        return view('home/review')->assign($view);
+        return view('/review')->assign($view);
     }
 }

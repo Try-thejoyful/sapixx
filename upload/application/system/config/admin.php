@@ -28,12 +28,10 @@ return [
         ]
     ],
     [
-        'name' => '系统配置',
-        'icon' => 'tools-hardware',
+        'name' => '基础设置',
+        'icon' => 'setup_icon',
         'menu' => [
             ['name' => '远程附件','url' => url('system/admin.setting/aliOss')],
-            ['name' => '管理员','url' => url('system/admin.user/index')],
-            ['name' => '站点管理','url' => url('system/admin.setting/webConfig')],
         ]
     ]
 ];

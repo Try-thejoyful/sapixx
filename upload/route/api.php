@@ -8,11 +8,16 @@
 //快捷访问
 use think\facade\Route;
 Route::rule('openapi-[:app]/:version/:controller/:action','system/api.:version.:controller/:action')->append(['sapixx'=>1]);
-Route::rule('openapi-[:app]/:version/:action','system/api.:version.miniProgram/:action')->append(['sapixx'=>1]);//小程序缩短路径
+Route::rule('openapi/[:app]/:version/:controller/:action','system/api.:version.:controller/:action')->append(['sapixx'=>1]);
+Route::rule('openapi-[:app]/:version/:action','system/api.:version.miniapp/:action')->append(['sapixx'=>1]); 
+Route::rule('openapi/[:app]/:version/:action','system/api.:version.miniapp/:action')->append(['sapixx'=>1]); 
 //API访问
 //路径1
-Route::rule('app-[:app]/:module-:controller-:action/[:id]',':module/home.:controller/:action')->append(['sapixx'=>1]);
+Route::rule('app-[:app]/:module-:controller-:action/[:id]',':module/home.:controller/:action')->append(['sapixx'=>1]); //兼容处理
 Route::rule('app-[:app]/:module/:controller/:action/[:id]',':module/home.:controller/:action')->append(['sapixx'=>1]);
-Route::rule('api-[:app]/:version/:module-:controller-:action/[:id]',':module/api.:version.:controller/:action')->append(['sapixx'=>1]);
+Route::rule('app/:app/:module/:controller/:action/[:id]',':module/home.:controller/:action')->append(['sapixx'=>1]);
+//API接口
+Route::rule('api-[:app]/:version/:module-:controller-:action/[:id]',':module/api.:version.:controller/:action')->append(['sapixx'=>1]); //兼容处理
 Route::rule('api-[:app]/:version/:module/:controller/:action/[:id]',':module/api.:version.:controller/:action')->append(['sapixx'=>1]);
+Route::rule('api/[:app]/:version/:module/:controller/:action/[:id]',':module/api.:version.:controller/:action')->append(['sapixx'=>1]);
 //路径2

@@ -14,7 +14,7 @@ class Base extends Controller{
     protected $web;      //站点参数
 
     protected function initialize(){
-        $this->web      = SystemWeb::config();  //当前站点配置
+        $this->web = SystemWeb::config();  //当前站点配置
         $this->assign(['web'=> $this->web]);
     }
     
@@ -24,5 +24,4 @@ class Base extends Controller{
     public function _empty(){
         return $this->error('访问的页面不存在');
     }
-
 }

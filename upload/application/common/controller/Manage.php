@@ -8,19 +8,23 @@
 namespace app\common\controller;
 use app\common\model\SystemMemberMiniapp;
 use app\common\event\Passport;
+use app\system\event\AppConfig;
 
 class Manage extends Base {
 
     protected $user;                  //用户信息
-    protected $member_miniapp_id = 0; //当前管理用户小程序ID
-    protected $member_miniapp;        //当前管理的小程序信息
+    protected $member;                //用户信息(兼容处理)
+    protected $member_miniapp_id = 0; //应用ID
+    protected $member_miniapp;        //应用信息
     
     /**
      * 初始化类
      */
     protected function initialize(){ 
         parent::initialize();
-        $this->user = self::isLogin();      //如果登录返回当前登录的用户信息
+        $this->user   = self::isLogin(); //如果登录返回当前登录的用户信息
+        $this->member = $this->user;  //兼容处理
+        //当前管理用户
         if(Passport::getMiniapp()){
             $this->member_miniapp_id = Passport::getMiniapp()['member_miniapp_id'];
             $this->member_miniapp    = SystemMemberMiniapp::where(['id' => $this->member_miniapp_id])->find();
@@ -28,9 +32,11 @@ class Manage extends Base {
                 Passport::clearMiniapp();
             }
         }
+        self::isAuth(); 
         $assign['member_miniapp_id'] = $this->member_miniapp_id;
         $assign['member_miniapp']    = $this->member_miniapp;
         $assign['user']              = $this->user;
+        $assign['member']            = $this->member; //兼容处理
         $this->assign($assign);
     }
     
@@ -55,5 +61,43 @@ class Manage extends Base {
         }
         $getUser = Passport::getUser();
         return $getUser ? $getUser : $this->redirect('system/passport.login/logout',302);
+    }
+
+    /**
+     * 登录成功以后判断是否有访问权限
+     * @access protected
+     * @return boolean
+     */
+    protected function isAuth(){
+        $module     = $this->request->module();
+        $controller = strtolower($this->request->controller());
+        $action     = $this->request->action();
+        //判断是否系统应用\是否登录\是否创始人
+        if($module == 'system' || !$this->member || $this->member->parent_id == 0 || $this->member->auth == 0){
+            return;
+        }
+        if(!$this->member_miniapp){
+            $this->error('你未开通任何应用');
+        }
+        if($module != $this->member_miniapp->miniapp->miniapp_dir){
+            $this->error('禁止跨应用管理,请先开通或切换管理应用。');
+        }
+        $authconfig = AppConfig::auth($this->member_miniapp->miniapp->miniapp_dir);
+        if(empty($authconfig)){
+            return;
+        }
+        //权限判断
+        foreach ($authconfig as $key => $value) {
+            if($this->member->auth == $value['auth'] && isset($value['group'])){
+                if(!isset($value['group'][$controller])){
+                    $this->error('你无权限访问当前功能,请联系创始人更改你的权限。');
+                }
+                if(!empty($value['group'][$controller]['action']) && !in_array($action,$value['group'][$controller]['action'])){
+                    $this->error('你无权限访问当前功能,请联系创始人更改你的权限。');
+                }
+                break;
+            }
+        }
+        return;
     }
 }

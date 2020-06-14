@@ -1,13 +1,4 @@
 {layout name="passport:layout" /}
-<div class="tabs">
-    <ul class="tab_menu mb5">
-        <a href="{:url('passport.setting/index')}"><li class="current">关于应用</li></a>
-        <a href="{:url('passport.setting/edit')}"><li>应用配置</li></a>
-        {if $member_miniapp.miniapp.is_wechat_pay}<a href="{:url('passport.setting/wepay')}"><li>微信支付</li></a>{/if}
-        {if $member_miniapp.miniapp.is_alipay_pay}<a href="{:url('passport.setting/alipay')}"><li>支付宝</li></a>{/if}
-        {if !empty($member_miniapp->mp_appid) || !empty($member_miniapp->miniapp_appid)}<a href="{:url('passport.setting/tplmsg')}"><li>模板消息</li></a>{/if}
-    </ul>
-</div>
 <table class="pure-table mb10 w100-100">
     <tbody>
         <tr>

@@ -13,10 +13,11 @@ use encrypter\Encrypter;
 
 class Official extends Base{
 
-    protected $miniapp;             //小程序配置   
-    protected $member_miniapp_id;   //访问小程序ID
-    protected $service_id;          //访问小程序的服务ID
-    protected $user;                //登录后用户
+    protected $miniapp           = []; //应用信息   
+    protected $member_miniapp    = []; //应用信息(兼容处理)
+    protected $member_miniapp_id = 0;  //应用信息ID
+    protected $service_id;             //应用信息服务ID
+    protected $user;                   //登录后用户
     
     /**
      * 初始化类
@@ -37,12 +38,14 @@ class Official extends Base{
         //设置常用参数
         $this->member_miniapp_id     = $this->miniapp->id;
         $this->service_id            = $this->miniapp->service_id;
+        $this->member                = $this->miniapp->member;
         $this->ucode                 = User::getUcode(); //邀请码
         //传参数到模板调用
         $assign['user']              = $this->user;
-        $assign['invite_code']       = $this->user ? $this->user['invite_code']:'';
         $assign['miniapp']           = $this->miniapp;
+        $assign['invite_code']       = $this->user ? $this->user['invite_code']:'';
         $assign['member_miniapp_id'] = $this->member_miniapp_id;
+        $assign['member']            = $this->member;
         $assign['ucode']             = $this->ucode;
         $this->assign($assign);
     }
@@ -68,7 +71,7 @@ class Official extends Base{
      */
     protected function apiAccess() {
         $appid = $this->request->param('app/d',0);
-        return SystemMemberMiniapp::where(['id' => $appid,'is_lock' => 0])->field('id,appname,service_id,create_time,update_time,mp_appid,miniapp_appid')->cache(360)->find();
+        return SystemMemberMiniapp::where(['id' => $appid,'is_lock' => 0])->field('id,appname,service_id,member_id,create_time,update_time,mp_appid,miniapp_appid')->cache(360)->find();
     }
 
 }

@@ -50,6 +50,7 @@ CREATE TABLE `ai_system_member` (
   `login_time` int(11) DEFAULT NULL,
   `create_time` int(11) DEFAULT NULL,
   `update_time` int(11) DEFAULT NULL,
+  `auth` int(11) DEFAULT '0',
   `ticket` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='小程序成员管理';
@@ -352,8 +353,9 @@ CREATE TABLE `ai_system_miniapp` (
   `is_lock` tinyint(1) DEFAULT '0',
   `is_manage` tinyint(1) DEFAULT '0' COMMENT '平台管理',
   `is_wechat_pay` tinyint(1) DEFAULT '0' COMMENT '0关闭支付1开启支付',
-  `is_alipay_pay` tinyint(1) DEFAULT NULL,
-  `is_openapp` tinyint(1) DEFAULT NULL,
+  `is_alipay_pay` tinyint(1) DEFAULT '0',
+  `is_openapp` tinyint(1) DEFAULT '0',
+  `is_diyapp` tinyint(1) DEFAULT '0',
   `template_id` int(11) DEFAULT NULL,
   `create_time` int(11) DEFAULT NULL,
   `update_time` int(11) DEFAULT NULL,

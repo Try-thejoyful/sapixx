@@ -1,4 +1,7 @@
 <?php
+/**
+ * 接口签名
+ */
 namespace sign;
 
 class WxException extends \Exception

@@ -28,7 +28,7 @@ class Appshop extends Common{
     * @access public
     */
    public function index(){
-       $view['list']  = SystemMiniapp::where(['is_lock' => 0])->order('id desc')->paginate(10,true);
+       $view['list']  = SystemMiniapp::where(['is_lock' => 0,'is_diyapp' => 0])->order('id desc')->paginate(10,true);
        return view()->assign($view);
    }
    
@@ -37,7 +37,7 @@ class Appshop extends Common{
     * @return void
     */
    public function review(int $id){
-        $view['info']  = SystemMiniapp::where(['id' => $id,'is_lock' => 0])->find();
+        $view['info']  = SystemMiniapp::where(['id' => $id,'is_lock' => 0,'is_diyapp' => 0])->find();
         if(!$view['info']){
             return $this->error("404 NOT FOUND");
         }
@@ -53,7 +53,7 @@ class Appshop extends Common{
    public function buy($input){
         if(request()->isPost()){
             $data = [
-                'member_id'    => $this->user['id'],
+                'member_id'    => $this->user->id,
                 'id'           => $this->request->param('miniapp_id/d'),
                 'title'        => $this->request->param('appname/s'),
                 'safepassword' => $this->request->param('safepassword/s'),
@@ -63,7 +63,7 @@ class Appshop extends Common{
                 return json(['code'=>0,'msg'=>$validate]);
             }
             //判断安全密码是否正确
-            $isPass = empty($this->user->safepassword) ? SystemMember::checkPasspord($this->user->id,$data['safepassword']) : Member::checkSafePasspord($this->user->id,$data['safepassword']);
+            $isPass = empty($this->user->safepassword) ? SystemMember::checkPasspord($this->user->id,$data['safepassword']) : SystemMember::checkSafePasspord($this->user->id,$data['safepassword']);
             if(!$isPass){
                 return enjson(0,'密码不正确');
             }

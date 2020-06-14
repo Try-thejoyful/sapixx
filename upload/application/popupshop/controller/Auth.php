@@ -50,7 +50,7 @@ class Auth extends Manage
             } 
         }else{
             $id   = Request::param('id/d',0);
-            $info = Member::where(['bind_member_miniapp_id' => $this->member_miniapp_id,'id' => $id])->find();
+            $info = SystemMember::where(['bind_member_miniapp_id' => $this->member_miniapp_id,'id' => $id])->find();
             if(!$info){
                 return $this->error("404 NOT FOUND");
             }

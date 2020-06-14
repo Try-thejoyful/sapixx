@@ -295,7 +295,7 @@ class Util {
      * @param string $path
      * @param int $mode
      */
-    public static function mkfile($path,$filecontent,$mode = 0777){
+    public static function mkfile($path,$filecontent){
         try {
             $file = fopen($path,"w");
             fwrite($file,$filecontent);
@@ -326,7 +326,7 @@ class Util {
     }
 
     /**
-     * U两个任意精度的数字计算
+     * 两个任意精度的数字计算
      *
      * @param [type] $n1  计算数字一
      * @param [type] $symbol 计算方式

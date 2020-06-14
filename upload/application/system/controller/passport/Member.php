@@ -7,7 +7,9 @@
  */
 namespace app\system\controller\passport;
 use app\common\model\SystemMember;
+use app\common\model\SystemMemberMiniapp;
 use app\common\model\SystemMemberBank;
+use app\system\event\AppConfig;
 use app\common\facade\Alisms;
 
 class Member extends Common{
@@ -110,7 +112,27 @@ class Member extends Common{
      * 员工管理
      */
     public function staff(){
-        $view['list'] = SystemMember::where(['parent_id' => $this->user->id])->order('id desc')->paginate(20);
+        $list = SystemMember::where(['parent_id' => $this->user->id,'bind_member_miniapp_id' => $this->member_miniapp_id])->order('id desc')->paginate(20);
+        foreach ($list as $key => $value) {
+            $list[$key] = $value;
+            switch ($value->miniapp->miniapp->types) {
+                case 'mp':
+                    $head_img = $value->miniapp->mp_head_img;
+                    break;
+                case 'program':
+                    $head_img = $value->miniapp->miniapp_head_img;
+                    break;
+                case 'app':
+                    $head_img = $value->miniapp->head_img;
+                    break;
+                default:
+                    $head_img = empty($value->miniapp->mp_head_img) ? $value->miniapp->miniapp_head_img : $value->miniapp->mp_head_img;
+                    break;
+            }
+            $list[$key]['logo'] = empty($head_img) ? "/static/{$value->miniapp->miniapp->miniapp_dir}/logo.png" : $head_img;
+            $list[$key]['auth_group'] = AppConfig::auth($value->miniapp->miniapp->miniapp_dir);
+        }
+        $view['list'] = $list;
         return view()->assign($view);
     }
 
@@ -121,9 +143,10 @@ class Member extends Common{
         if(request()->isPost()){
             $data = [
                 'user_id'        => $this->user->id,
-                'miniapp_id'     => $this->request->param('bind_miniapp_id/d'),
+                'miniapp_id'     => $this->member_miniapp_id,
                 'username'       => $this->request->param('username/s'),
                 'phone_id'       => $this->request->param('phone_id/d'),
+                'auth'           => $this->request->param('auth/d',0),
                 'login_password' => $this->request->param('login_password/s'),
             ];
             $validate = $this->validate($data,'Member.bindapp');
@@ -142,7 +165,9 @@ class Member extends Common{
                 return json(['code'=>0,'msg'=>'修改失败']);
             } 
         }else{
-            return view();
+            $miniapp = SystemMemberMiniapp::field('miniapp_id')->where(['id' => $this->member_miniapp_id])->find();
+            $view['auth']  = AppConfig::auth($miniapp->miniapp->miniapp_dir);
+            return view()->assign($view);
         }
     }
     
@@ -154,7 +179,8 @@ class Member extends Common{
             $data = [
                 'user_id'        => $this->user->id,
                 'id'             => $this->request->param('id/d'),
-                'miniapp_id'     => $this->request->param('bind_miniapp_id/d'),
+                'miniapp_id'     => $this->member_miniapp_id,
+                'auth'           => $this->request->param('auth/d',0),
                 'username'       => $this->request->param('username/s'),
                 'phone_id'       => $this->request->param('phone_id/d'),
                 'login_password' => $this->request->param('login_password/s'),
@@ -180,10 +206,35 @@ class Member extends Common{
             if(!$info){
                 return $this->error("404 NOT FOUND");
             }
+            $miniapp = SystemMemberMiniapp::field('miniapp_id')->where(['id' => $info->bind_member_miniapp_id])->find();
             $view['info']  = $info;
+            $view['auth']  = AppConfig::auth($miniapp->miniapp->miniapp_dir);
             return view()->assign($view);
         }
     }
+
+   /**
+     * 读取权限配置
+     */
+    public function getuserAuth(){
+        $auth = $this->request->param('auth/d');
+        $miniapp = SystemMemberMiniapp::field('miniapp_id')->where(['id' => $this->member_miniapp_id])->find();
+        if(!$miniapp){
+            return enjson(204);
+        }
+        $authconfig = AppConfig::auth($miniapp->miniapp->miniapp_dir);
+        if(!$authconfig){
+            return enjson(204);
+        }
+        foreach ($authconfig as $key => $value) {
+            if($auth == $value['auth'] && isset($value['group'])){
+                return enjson(200,$value['group']);
+                break;
+            }
+        }
+        return enjson(204);
+    } 
+    
 
    /**
      * 检测手机号是否重复

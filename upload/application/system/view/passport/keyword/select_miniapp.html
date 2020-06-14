@@ -1,10 +1,4 @@
-{layout name="passport:main" /}  
-<div class="tabs">
-    <ul class="tab_menu mb5">
-        {if !empty($member_miniapp->mp_appid)}<a href="{:url('passport.keyword/selectOfficial',['input' => $input])}"><li>公众号应答</li></a>{/if}
-        {if !empty($member_miniapp->miniapp_appid)}<a href="{:url('passport.keyword/selectMiniapp',['input' => $input])}"><li class="current">小程序应答</li></a>{/if}
-    </ul>
-</div>
+{layout name="passport:layout" /}  
 <div id="actionbar">
     <div class="fn-left button-group">
         <a href="javascript:;" url="{:url('passport.keyword/miniappText')}" class="button win"> <i class="iconfont icon-text_icon"></i>添加文字</a>

@@ -33,7 +33,7 @@ class Keyword extends Common{
         if(empty($this->member_miniapp->mp_appid) && empty($this->member_miniapp->miniapp_appid)){
             $this->error('请先授权你的应用',url('passport.setting/edit'),'立即授权应用');
         }
-        if($this->member_miniapp->miniapp->types == 'program'){
+        if($this->member_miniapp->miniapp->types == 'program' || $this->member_miniapp->miniapp->types == 'mp_program'){
             return redirect('passport.keyword/miniapp');
         }else{
             return redirect('passport.keyword/official');
@@ -44,9 +44,17 @@ class Keyword extends Common{
      * 公众号应答 
      */
     public function official(){
+        $tabs = [];
+        if ($this->member_miniapp->mp_appid){
+            $tabs[] = ['name' =>'公众号应答','url' =>url('passport.keyword/official')];
+        }
+        if ($this->member_miniapp->miniapp_appid){
+            $tabs[] = ['name' =>'小程序应答','url' =>url('passport.keyword/miniapp')];
+        }
+        $this->assign('tabs',$tabs);
         $this->assign('pathMaps', [['name'=>'应答服务','url'=>'javascript::'],['name'=>'公众号应答','url'=>url('passport.keyword/official')]]);
-        $view['list'] = SystemMemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 0])->order('id desc')->paginate(20);
-        return view()->assign($view);;
+        $this->assign('list',SystemMemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 0])->order('id desc')->paginate(20));
+        return view();
     }
 
 
@@ -459,9 +467,17 @@ class Keyword extends Common{
      * 小程序 
      */
     public function miniapp(){
+        $tabs = [];
+        if ($this->member_miniapp->mp_appid){
+            $tabs[] = ['name' =>'公众号应答','url' =>url('passport.keyword/official')];
+        }
+        if ($this->member_miniapp->miniapp_appid){
+            $tabs[] = ['name' =>'小程序应答','url' =>url('passport.keyword/miniapp')];
+        }
+        $this->assign('tabs',$tabs);
         $this->assign('pathMaps', [['name'=>'应答服务','url'=>'javascript::'],['name'=>'小程序应答','url'=>url('passport.keyword/miniapp')]]);
-        $view['list'] = SystemMemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 1])->order('id desc')->paginate(20);
-        return view()->assign($view);;
+        $this->assign('list',SystemMemberKeyword::where(['member_miniapp_id' => $this->member_miniapp_id,'is_miniapp' => 1])->order('id desc')->paginate(20));
+        return view();
     }
 
      /**

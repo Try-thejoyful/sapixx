@@ -167,7 +167,26 @@ class Index extends Common{
             $this->error('你不是创始人,禁止访问.');
         }
         $view['input'] = Request::param('input/s');
-        $view['list']  = SystemMemberMiniapp::where(['member_id'=>$this->user->id])->order('id desc')->select();
+        $apps  = SystemMemberMiniapp::where(['member_id'=>$this->user->id])->order('id desc')->select();
+        foreach ($apps as $key => $value) {
+            $apps[$key] = $value;
+            switch ($value->miniapp->types) {
+                case 'mp':
+                    $head_img = $value->mp_head_img;
+                    break;
+                case 'program':
+                    $head_img = $value->miniapp_head_img;
+                    break;
+                case 'app':
+                    $head_img = $value->head_img;
+                    break;
+                default:
+                    $head_img = empty($value->mp_head_img) ? $value->miniapp_head_img : $value->mp_head_img;
+                    break;
+            }
+            $apps[$key]['logo'] = empty($head_img) ? "/static/{$value->miniapp->miniapp_dir}/logo.png" : $head_img;
+        }
+        $view['list'] = $apps;
         return view()->assign($view);
     } 
 }

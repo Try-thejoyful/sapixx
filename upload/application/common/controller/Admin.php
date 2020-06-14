@@ -8,18 +8,23 @@
 namespace app\common\controller;
 use app\common\model\SystemMiniapp;
 use app\common\event\Admin as AdminLogin;
+
 class Admin extends Base {
 
-    protected $miniapp = [];  //当前管理应用
+    protected $member_miniapp    = []; //兼容处理
+    protected $member_miniapp_id = 0;  //当前管理用户小程序ID
 
     protected function initialize(){
         parent::initialize();
         self::isLogin(); //判断是否登录
         $miniapp_id = AdminLogin::getMiniapp();
         if($miniapp_id){
-            $this->miniapp = SystemMiniapp::where(['id' => $miniapp_id])->field('id,title,is_openapp,miniapp_dir')->find();
+            $this->member_miniapp    = SystemMiniapp::where(['id' => $miniapp_id])->field('id,title,is_openapp,miniapp_dir')->find();
+            $this->member_miniapp_id = $miniapp_id;
         }
-        $this->assign(['miniapp'=> $this->miniapp]);
+        $assign['member_miniapp_id'] = $this->member_miniapp_id;
+        $assign['member_miniapp']    = $this->member_miniapp;
+        $this->assign($assign);
     }
 
     /**
