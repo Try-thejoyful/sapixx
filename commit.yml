@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /upload:
-    newFile: !uuid 'e7b3efb288dbf7bd1c441f28dd0a19dec0b84160'
-    oldFile: !uuid '55cf43f2a6f419d74798ce80084dc28222c89b63'
+    newFile: !uuid '4736523b066c5a5e61e06e9ffdc2b2bd28b72e2b'
+    oldFile: !uuid 'e7b3efb288dbf7bd1c441f28dd0a19dec0b84160'
   /upload/application:
-    newFile: !uuid '3cf405fc693e866fb3c148c38733d1d3a957f4ca'
-    oldFile: !uuid '22cf1415567e29dd0b73c1e64a252bd37a0f9a3f'
+    newFile: !uuid 'a3444272bb5e3e2f8132d24a60877339730219ab'
+    oldFile: !uuid '3cf405fc693e866fb3c148c38733d1d3a957f4ca'
   /upload/application/system:
-    newFile: !uuid '03467e1ed757c68e014b1764b1209a320d886ca4'
-    oldFile: !uuid '4326a6c5b5e809bc6be2e0ce302292d81bc4da36'
+    newFile: !uuid '362ed59905e8a1c4b6e128253c820f8708e69615'
+    oldFile: !uuid '03467e1ed757c68e014b1764b1209a320d886ca4'
   /upload/application/system/controller:
-    newFile: !uuid 'eb206bacb898333d145b4d3eea178f137da70a9e'
-    oldFile: !uuid '8ba9aedd0877cf66a6ee46ccd5b8af8af7932b86'
+    newFile: !uuid '4430b24af62de3e4c20761f273d0e6ec6baa6df7'
+    oldFile: !uuid 'eb206bacb898333d145b4d3eea178f137da70a9e'
   /upload/application/system/controller/passport:
-    newFile: !uuid 'bce0876f061a030a832361d7743272b226d02409'
-    oldFile: !uuid '1320f066e7fdbad6a5f297d0028dc298f2344353'
+    newFile: !uuid '60d63881369edb857a1e815950d50023bcf55ddc'
+    oldFile: !uuid 'bce0876f061a030a832361d7743272b226d02409'
   /upload/application/system/controller/passport/Appshop.php:
-    newFile: !uuid 'f64eed6773fc5500a8ae45603cacac8530893a77'
-    oldFile: !uuid 'a597f49a9c84c3e193113603ca81b2f11f8c4e9e'
-gitCommitId: !uuid '1a8a8fbedb9d4e02f9ca34e2729fef658a06a6ed'
+    newFile: !uuid 'a15d8bab7913f34c176e243cc7d48c510a898e35'
+    oldFile: !uuid 'f64eed6773fc5500a8ae45603cacac8530893a77'
+gitCommitId: !uuid '3406e008fec20d17009272072c8ef3c9220c3198'
 renames: {
   }
-revisionId: 70
+revisionId: 71
