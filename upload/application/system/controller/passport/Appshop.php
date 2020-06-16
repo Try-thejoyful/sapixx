@@ -63,7 +63,7 @@ class Appshop extends Common{
                 return json(['code'=>0,'msg'=>$validate]);
             }
             //判断安全密码是否正确
-            $isPass = empty($this->user->safepassword) ? SystemMember::checkPasspord($this->user->id,$data['safepassword']) : SystemMember::checkSafePasspord($this->user->id,$data['safepassword']);
+            $isPass = empty($this->user->safe_password) ? SystemMember::checkPasspord($this->user->id,$data['safepassword']) : SystemMember::checkSafePasspord($this->user->id,$data['safepassword']);
             if(!$isPass){
                 return enjson(0,'密码不正确');
             }
