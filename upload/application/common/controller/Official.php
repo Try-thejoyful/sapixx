@@ -36,18 +36,20 @@ class Official extends Base{
         }
         User::setUcode();   //服务端缓冲邀请码
         //设置常用参数
+        $this->member_miniapp        = $this->miniapp;
         $this->member_miniapp_id     = $this->miniapp->id;
-        $this->service_id            = $this->miniapp->service_id;
         $this->member                = $this->miniapp->member;
+        $this->service_id            = $this->miniapp->service_id;
         $this->ucode                 = User::getUcode(); //邀请码
         //传参数到模板调用
-        $assign['user']              = $this->user;
         $assign['miniapp']           = $this->miniapp;
-        $assign['invite_code']       = $this->user ? $this->user['invite_code']:'';
         $assign['member_miniapp_id'] = $this->member_miniapp_id;
         $assign['member']            = $this->member;
+        $assign['user']              = $this->user;
+        $assign['invite_code']       = $this->user ? $this->user['invite_code'] : '';
         $assign['ucode']             = $this->ucode;
         $this->assign($assign);
+        $this->isAppTyes($this->member_miniapp->miniapp->types);
     }
 
      /**
@@ -65,13 +67,12 @@ class Official extends Base{
         }
     }
    
-    /**
+     /**
      * 接口认证
      * @return void
      */
     protected function apiAccess() {
         $appid = $this->request->param('app/d',0);
-        return SystemMemberMiniapp::where(['id' => $appid,'is_lock' => 0])->field('id,appname,service_id,member_id,create_time,update_time,mp_appid,miniapp_appid')->cache(360)->find();
+        return SystemMemberMiniapp::where(['id' => $appid,'is_lock' => 0])->field('id,appname,service_id,member_id,miniapp_id,create_time,update_time,mp_appid,miniapp_appid')->find();
     }
-
 }

@@ -99,7 +99,7 @@ class User extends Manage
         $condition[] =  ['member_miniapp_id','=',$this->member_miniapp_id];
         if(!empty($keyword)){
             if(Validate::isMobile($keyword)){
-                $condition[] = ['phone_uid','=',$keyword];                
+                $condition[] = ['phone_uid','=',$keyword];
             }else{
                 $condition[] = ['nickname','like','%'.$keyword.'%'];
             }

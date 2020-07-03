@@ -11,20 +11,20 @@ use think\Validate;
 class Open extends Validate{
 
     protected $rule = [
-        'page'                 => 'require|array',
-        'cate'                 => 'require|array',
-        'name'                 => 'require|array',
-        'tag'                  => 'require|array',
+        'cate'             => 'require',
+        'scene'            => 'require|array',
+        'method'           => 'require|array',
+        'has_audit_team'   => 'require',
     ];
     
     protected $message = [
-        'page'                 => '页面路径必须填写',
-        'cate'                 => '页面目录必须填写',
-        'name'                 => '页面名称必须填写',
-        'tag'                  => '页面标签必须填写',
+        'cate'           => '小程序类目必须填写',
+        'scene'          => 'UGC场景必须选择必须填写',
+        'method'         => 'UGC安全机制必须填写',
+        'has_audit_team' => 'UGC审核团队必须填写',  
     ];
 
     protected $scene = [
-        'addpass' => ['cate','page','name','tag']
+        'addpass' => ['cate','scene','method','has_audit_team']
     ];
 }

@@ -11,19 +11,20 @@ use app\common\event\Admin as AdminLogin;
 
 class Admin extends Base {
 
-    protected $member_miniapp    = []; //兼容处理
-    protected $member_miniapp_id = 0;  //当前管理用户小程序ID
+    protected $miniapp    = []; //管理的应用
+    protected $miniapp_id = 0;  //管理的应用ID
 
     protected function initialize(){
         parent::initialize();
         self::isLogin(); //判断是否登录
-        $miniapp_id = AdminLogin::getMiniapp();
-        if($miniapp_id){
-            $this->member_miniapp    = SystemMiniapp::where(['id' => $miniapp_id])->field('id,title,is_openapp,miniapp_dir')->find();
-            $this->member_miniapp_id = $miniapp_id;
+        $admin_miniapp = AdminLogin::getMiniapp(); //判断后台管理的应用
+        if($admin_miniapp){
+            $this->miniapp    = SystemMiniapp::where(['id' => $admin_miniapp['miniapp_id']])->field('id,title,types,is_openapp,miniapp_dir')->find();
+            $this->miniapp_id = $admin_miniapp['miniapp_id'];
+            $this->isAppTyes($this->miniapp->types);
         }
-        $assign['member_miniapp_id'] = $this->member_miniapp_id;
-        $assign['member_miniapp']    = $this->member_miniapp;
+        $assign['miniapp_id'] = $this->miniapp_id;
+        $assign['miniapp']    = $this->miniapp;
         $this->assign($assign);
     }
 

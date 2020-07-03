@@ -23,16 +23,17 @@ class Manage extends Base {
     protected function initialize(){ 
         parent::initialize();
         $this->user   = self::isLogin(); //如果登录返回当前登录的用户信息
-        $this->member = $this->user;  //兼容处理
-        //当前管理用户
+        $this->member = $this->user;     //兼容处理
+        //当前用户管理的应用
         if(Passport::getMiniapp()){
             $this->member_miniapp_id = Passport::getMiniapp()['member_miniapp_id'];
             $this->member_miniapp    = SystemMemberMiniapp::where(['id' => $this->member_miniapp_id])->find();
             if(!$this->member_miniapp){
                 Passport::clearMiniapp();
             }
+            $this->isAppTyes($this->member_miniapp->miniapp->types);
         }
-        self::isAuth(); 
+        self::isAuth();  //权限判断
         $assign['member_miniapp_id'] = $this->member_miniapp_id;
         $assign['member_miniapp']    = $this->member_miniapp;
         $assign['user']              = $this->user;
@@ -73,7 +74,7 @@ class Manage extends Base {
         $controller = strtolower($this->request->controller());
         $action     = $this->request->action();
         //判断是否系统应用\是否登录\是否创始人
-        if($module == 'system' || !$this->member || $this->member->parent_id == 0 || $this->member->auth == 0){
+        if($module == 'system' || !$this->member){
             return;
         }
         if(!$this->member_miniapp){
@@ -81,6 +82,9 @@ class Manage extends Base {
         }
         if($module != $this->member_miniapp->miniapp->miniapp_dir){
             $this->error('禁止跨应用管理,请先开通或切换管理应用。');
+        }
+        if($this->member->parent_id == 0 || $this->member->auth == 0){
+            return;
         }
         $authconfig = AppConfig::auth($this->member_miniapp->miniapp->miniapp_dir);
         if(empty($authconfig)){

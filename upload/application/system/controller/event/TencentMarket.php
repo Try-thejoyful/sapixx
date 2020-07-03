@@ -7,7 +7,6 @@
  */
 namespace app\system\controller\event;
 use think\Controller;
-use think\Request;
 use think\helper\Time;
 use app\common\model\SystemApis;
 use app\common\model\SystemWeb;
@@ -19,42 +18,43 @@ use app\common\model\SystemMemberCloud;
 use app\common\model\SystemMemberMiniappCloud;
 use app\common\model\SystemMemberBankBill;
 use app\common\model\SystemMemberCloudProduct;
+use think\facade\Log;
 
 class TencentMarket extends Controller{
 
-    public function auth(Request $request){
-        $param = $request->param();
+    public function auth(){
+        $param = $this->request->param();
+        if(empty($param['accountId']) || empty($param['action'])){
+            return json(['success' => "false",'msg' => 'accountId or action not is null']);
+        }
         switch ($param['action']){
             case 'verifyInterface': //身份校验接口
                 if(!$param['signature'] || !$param['timestamp'] || !$param['eventId']){
-                    return 'param is miss';
+                    return json(['success' => "false",'msg' => 'signature not is null']);
                 }
                 $config = SystemApis::config('wechatcloud');
                 if(empty($config)){
-                    return 'config is miss';
+                    return json(['success' => "false",'msg' => 'config not is null']);
                 }
-                $token  = $config['token'];
-                $check  = self::checkSignature($param['signature'], $token, $param['timestamp'], $param['eventId']);//这里使用的是腾讯云提供的签名校验函数
+                $token = $config['token'];
+                $check = self::checkSignature($param['signature'], $token, $param['timestamp'], $param['eventId']);//这里使用的是腾讯云提供的签名校验函数
                 if (!$check) {
-                    return 'Verification failed';
+                    return json(['success' => "false",'msg' => 'Verification failed']);
                 } else {
-                    $post_data = [
-                        'echoback' => $param['echoback']
-                    ];
-                    return json($post_data);
+                    return json(['echoback' => $param['echoback']]);
                 }
                 break;
             case 'createInstance': //购买应用
                 $memberCloudProduct = SystemMemberCloudProduct::where(['product_id' => $param['productId']])->find();
                 if(empty($memberCloudProduct)){
-                    return json(['success'=>"false"]);
+                    return json(['success' => "false"]);
                 }
                 $miniapp_id  = $memberCloudProduct->miniapp_id;
                 $orderId     = $param['orderId'];
                 $accountId   = $param['accountId'];
-                $requestId   = $param['requestId'];
+                //$requestId   = $param['requestId'];
                 $openId      = $param['openId'];
-                $productInfo = json_decode(htmlspecialchars_decode($param['productInfo']), true);
+                $productInfo = $param['productInfo'];
                 //创建云市场用户
                 $info = SystemMemberCloud::where(['openId' => $openId])->find();
                 if(empty($info)){
@@ -72,7 +72,7 @@ class TencentMarket extends Controller{
                 }
                 $miniapp  = SystemMiniapp::where(['id' => $miniapp_id,'is_lock' => 0])->field('id,sell_price,template_id,title')->find();
                 if(empty($miniapp)){
-                    return 'product is miss';
+                    return json(['success' => "false",'msg' => 'product is miss']);
                 }
                 //新增购买列表
                 $order['member_id']  = $last_id;
@@ -104,7 +104,7 @@ class TencentMarket extends Controller{
                     'accountId'         => $accountId,
                     'openId'            => $openId,
                     'productId'         => $miniapp_id,
-                    'requestId'         => $requestId,
+                   // 'requestId'         => $requestId,
                     'productInfo'       => json_encode($productInfo),
                     'create_time'       => time(),
                     'member_order_id'   => $member_order_id,
@@ -115,7 +115,7 @@ class TencentMarket extends Controller{
                 $post_data = [
                     'signId'=> $signid,//返回给腾讯云实例标识，之后的接口腾讯云会带着这个参数
                     'appInfo'=>[
-                        'website'=> $SystemWeb->url, //网站地址
+                        'website'=> 'https://'.$SystemWeb->url, //网站地址
                         'authUrl'=> url('system/passport.login/cloud',['token' => $signid],'html',true) //后台免登地址
                     ],
                 ];
@@ -128,9 +128,9 @@ class TencentMarket extends Controller{
                 if($userCloud){
                     SystemMemberMiniappOrder::where(['id' => $userCloud->member_order_id])->update(['end_time' => strtotime($instanceExpireTime)]);
                     self::createBill($userCloud->member_id,SystemMiniapp::where(['id' => $userCloud->productId])->find());
-                    return json(['success'=>"true"]);
+                    return json(['success' => "true"]);
                 }else{
-                    return json(['success'=>"false"]);
+                    return json(['success' => "false"]);
                 }
                 break;
             case 'modifyInstance':  //实例配置变更通知接口 这个接口是在商家试用转正式版支付完成时调用的
@@ -141,25 +141,22 @@ class TencentMarket extends Controller{
                     SystemMemberMiniappOrder::where(['id' => $userCloud->member_order_id])->update(['end_time' => strtotime($instanceExpireTime)]);
                     //创建帐单
                     self::createBill($userCloud->member_id,SystemMiniapp::where(['id' => $userCloud->productId])->find());
-                    return json(['success'=>"true"]);
+                    return json(['success' => "true"]);
                 }else{
-                    return json(['success'=>"false"]);
+                    return json(['success' => "false"]);
                 }
                 break;
             case 'expireInstance':  //实例过期通知接口
-                $post_data = [
-                    'success' => "true",
-                ];
-                return json($post_data);
+                return json(['success' => "true"]);
                 break;
             case 'destroyInstance':  //实例销毁通知接口
                 $signid = $param['signId'];
                 $userCloud = SystemMemberMiniappCloud::where(['signId' => $signid])->find();
                 if($userCloud){
                     SystemMemberMiniapp::where(['id' => $userCloud->member_miniapp_id])->update(['is_lock' => 1]);
-                    return json(['success'=>"true"]);
+                    return json(['success' => "true"]);
                 }else{
-                    return json(['success'=>"false"]);
+                    return json(['success' => "false"]);
                 }
                 break;
         }

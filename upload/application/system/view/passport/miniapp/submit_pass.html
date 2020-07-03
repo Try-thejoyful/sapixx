@@ -1,35 +1,56 @@
 {layout name="passport:layout" /}
 <div class="tipbox tipbox-message">
-    <span class="fn-f14 fn-fb">友情提示：</span>审核提交的数据全部由微信官方审核。
+    <p>1、审核提交的数据全部由微信官方审核。</p>
+    <p>2、小程序类目中包含"社交-社区/论坛"或其它由用户产生内容的类目,必须填写下面。</p>
 </div>
 <form id="form" action="{:url('system/passport.miniapp/addpass')}">
     <input type="hidden" name="id" value="{$id}" />
     <table class="pure-table">
         <tr>
-            <td>页面路径(一):</td>
+            <td>小程序类目:</td>
             <td>
-                <select datatype="*" name="page[0]" class="select w300">
-                    <option value="">请选择页面路径</option>
-                    {foreach $page as $path} <option value="{$path}">{$path}</option>{/foreach}
-                </select>
-            </td>
-        </tr>
-        <tr><td class="w120">页面名称:</td><td><input datatype="*" class="input fn-left" type="text" name="name[0]" value="" /></td></tr>
-        <tr>
-            <td>页面目录:</td>
-            <td>
-                <select datatype="*" name="cate[0]" class="select w300">
-                    <option value="">请选择页面路目录</option>
+                <select datatype="*" name="cate" class="select w300">
+                    <option value="">请选择小程序类目</option>
                     {foreach $cate as $key => $vo }<option value="{$key}">{$vo.name}</option>{/foreach}
                 </select>
             </td>
         </tr>
         <tr>
-            <td>页面标签:</td>
+            <td>UGC场景:</td>
             <td>
-                <input datatype="*" class="input w500" type="text" name="tag[0]" value="" /><br />
-                <span class="gray fn-f12">多个标签用空格分隔，标签不能多于10个，标签长度不超过20</span>
+                <span class="badge bg-blue"><input name="scene[]" type="checkbox" value="0" checked/>不涉内容</span>
+                <span class="badge bg-blue"><input name="scene[]" type="checkbox" value="1" />用户</span>
+                <span class="badge bg-blue"><input name="scene[]" type="checkbox" value="2" />图片</span>
+                <span class="badge bg-blue"><input name="scene[]" type="checkbox" value="3" />视频</span>
+                <span class="badge bg-blue"><input name="scene[]" type="checkbox" value="4" />文本</span>
+                <span class="badge bg-blue"><input name="scene[]" type="checkbox" value="5" />其他</span>
             </td>
+        </tr>
+        <tr>
+            <td>UGC说明:</td>
+            <td><input class="input w300" type="text" name="other_scene_desc" value="" />
+                <span class="gray fn-f12">选择其他UGC场景的必须填写</span>
+            </td>
+        </tr>
+        <tr>
+            <td>UGC安全机制:</td>
+            <td>
+                <span class="badge bg-blue"><input name="method[]" type="checkbox" value="1" checked/>微信官方安全API</span>
+                <span class="badge bg-blue"><input name="method[]" type="checkbox" value="2" />其它安全审核产</span>
+                <span class="badge bg-blue"><input name="method[]" type="checkbox" value="3" />通过人工审核把</span>
+                <span class="badge bg-blue"><input name="method[]" type="checkbox" value="4" />未做内容审核把</span>
+            </td>
+        </tr>
+        <tr>
+            <td>UGC审核团队:</td>
+            <td>
+                <span class="badge bg-blue"><input name="has_audit_team" type="radio" value="0" checked/>无团队</span>
+                <span class="badge bg-blue"><input name="has_audit_team" type="radio" value="1" />有团队</span>
+            </td>
+        </tr>
+        <tr>
+            <td>UGC其它机制:</td>
+            <td><input class="input w300" type="text" name="audit_desc" value="" /></td>
         </tr>
         <tr>
             <th></th>

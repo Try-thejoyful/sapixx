@@ -30,7 +30,9 @@ class Official extends Common{
         }
         if($this->member_miniapp->miniapp->is_openapp == 0){
             if(empty(WechatMp::isTypes($this->member_miniapp_id))){
-                $this->redirect('system/passport.setting/pushAuth',['id' => $this->member_miniapp_id,'types'=>'mp']);
+               // $this->redirect('system/passport.setting/pushAuth',['id' => $this->member_miniapp_id,'types'=>'mp']);
+
+                $this->error('请先授权公众号',url('passport.setting/index'),'去授权应用');
                 exit;
             }
         }

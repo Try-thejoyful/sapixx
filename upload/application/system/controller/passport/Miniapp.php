@@ -167,30 +167,52 @@ class Miniapp extends Common{
      */
     public function addPass(){
         if(request()->isAjax()){
-            $data = [
-                'cate' => $this->request->param('cate/a'),
-                'page' => $this->request->param('page/a'),
-                'name' => $this->request->param('name/a'),
-                'tag'  => $this->request->param('tag/a'),
+            $param = [
+                'cate'             => $this->request->param('cate'),
+                'scene'            => $this->request->param('scene/a'),
+                'other_scene_desc' => $this->request->param('other_scene_desc/s'),
+                'method'           => $this->request->param('method/a'),
+                'has_audit_team'   => $this->request->param('has_audit_team/d'),
+                'audit_desc'       => $this->request->param('has_audit_team/d'),
             ];
-            $validate = $this->validate($data,'open.addpass');
+            $validate = $this->validate($param,'open.addpass');
             if(true !== $validate){
                 return json(['code'=>0,'msg'=>$validate]);
             } 
+            //UGC内容生成
+            $ugc = [];
+            if($param['scene'][0] || ($param['scene'][0] == 0 && count($param['scene']) >= 2)){
+                $ugc['scene']  = $param['scene'];    
+                if(in_array(5,$param['scene']) && empty($param['other_scene_desc'])){
+                    return enjson(0,'其它UGC场景的必须填写UGC说明'); 
+                }
+                if(in_array(5,$param['scene'])){
+                    $ugc['other_scene_desc'] = $param['other_scene_desc'];
+                }
+                if($param['scene'][0] == 0){
+                    unset($param['scene'][0]);
+                    $param['scene'] = array_values($param['scene']);
+
+                }
+                $ugc['scene']          = $param['scene'];
+                $ugc['method']         = $param['method'];
+                $ugc['has_audit_team'] = $param['has_audit_team'];
+                $ugc['audit_desc']     = $param['audit_desc'];
+            }
             $miniapp = WechatProgram::isTypes($this->member_miniapp_id);
             if(!$miniapp){
                 return json(['code'=>0,'msg'=>'小程序还未授权,禁止操作']); 
-            }   
+            } 
             //读取分类
-            $getcate = $this->program->code->getCategory();
-            if($getcate['errcode'] == -1){
-                $this->error($getcate['errmsg']);
-            }
-            //页面一
-            $page[0] = ["address"=> $data['page'][0],"tag"=> $data['tag'][0],"title"=> $data['name'][0]];
-            $item[0] = array_merge($page[0],$getcate['category_list'][$data['cate']['0']]);
+            /**
+             * $getcate = $this->program->code->getCategory();
+             * if($getcate['errcode'] == -1){
+             *     $this->error($getcate['errmsg']);
+             * }
+             * $itemlist = [array_merge(["address"=> $param['page'],"tag"=> $param['tag'],"title"=> $param['name']],$getcate['category_list'][$param['cate']])];
+             */
             //提交审核单
-            $rel = $this->program->code->submitAudit($item);
+            $rel = $this->program->code->submitAudit([],$ugc);
             if($rel['errcode'] != 0){
                 return json(['code'=>0,'msg'=>'提交审核:'.$rel['errmsg']]);
             }

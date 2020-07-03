@@ -31,7 +31,7 @@ class Keyword extends Common{
      */
     public function index(){        
         if(empty($this->member_miniapp->mp_appid) && empty($this->member_miniapp->miniapp_appid)){
-            $this->error('请先授权你的应用',url('passport.setting/edit'),'立即授权应用');
+            $this->error('请先授权公众号或小程序',url('passport.setting/index'),'去授权应用');
         }
         if($this->member_miniapp->miniapp->types == 'program' || $this->member_miniapp->miniapp->types == 'mp_program'){
             return redirect('passport.keyword/miniapp');

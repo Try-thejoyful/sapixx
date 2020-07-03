@@ -32,7 +32,7 @@ class Api extends Base {
         if(!Request::param('sapixx/d',0)){
             exit(json_encode(['code'=>403,'msg'=>'禁止非法访问']));
         }
-        $this->miniapp  = self::apiAccess();
+        $this->miniapp  = $this->apiAccess();
         if(!$this->miniapp){
             exit(json_encode(['code'=>403,'msg'=>'应用停止服务']));
         }
@@ -40,6 +40,7 @@ class Api extends Base {
         $this->member_miniapp_id = $this->miniapp->id; //兼容处理
         $this->miniapp_id        = $this->miniapp->id;
         $this->user              = self::getUser();
+        $this->isAppTyes($this->miniapp->miniapp->types); //判断应用类型
     }
 
     /**
@@ -109,7 +110,11 @@ class Api extends Base {
                 return enjson(403,'用户登录失败',[],$type);
             }
             //判断是否开放平台应用(0是开发平台 1是独立应用)
-            $miniapp = WechatProgram::isTypes($this->miniapp_id)->auth->session($data['code']);
+            $rel = WechatProgram::isTypes($this->miniapp_id);
+            if(!$rel){
+                return enjson(403,'管理员未授权应用接入',[],$type);
+            }
+            $miniapp = $rel->auth->session($data['code']);
             if(!empty($miniapp['errcode'])){
                 return enjson(403,'Token无效,请联系管理员',[],$type);
             }
@@ -184,27 +189,6 @@ class Api extends Base {
         if(!$this->user){
             exit(json_encode(['code' => $code,'msg'=>'用户认证失败']));
         }
-    }
-    
-    /**
-     * 接口认证
-     * @return void
-     */
-    protected function apiAccess() {
-        $appid     = Request::param('app/d',0);
-        $condition = [];
-        if(empty($appid)){
-            $header = Request::header();
-            if(empty($header['request-miniapp']) && empty($header['request-time'])){
-                return false;
-            }
-            $condition['service_id'] = Filter::filter_escape($header['request-miniapp']);
-        }else{
-            $condition['id'] = (int)$appid;
-        }
-        $condition['is_lock'] = 0;
-        $this->token = !empty($header['request-token']) ? $header['request-token'] : 0;
-        return SystemMemberMiniapp::where($condition)->field('id,member_id,appname,service_id,navbar_color,navbar_style,create_time,update_time,miniapp_appid,miniapp_id,mp_appid')->find();
     }
 
     /**
