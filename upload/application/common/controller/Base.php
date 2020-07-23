@@ -44,22 +44,22 @@ class Base extends Controller{
     protected function isAppTyes($apptyes){
         switch ($apptyes) {
             case 'mp':
-                $this->is_mp       = true;
+                $this->is_mp    = true;
                 break;
             case 'program':
-                $this->is_minapp   = true;
+                $this->is_weapp = true;
                 break;
             case 'app':
-                $this->is_lightapp = true;
+                $this->is_lapp  = true;
                 break;
             case 'mp_program':
-                $this->is_mp       = true;
-                $this->is_minapp   = true;
+                $this->is_mp    = true;
+                $this->is_weapp = true;
                 break;
             case 'mp_program_app':
-                $this->is_mp       = true;
-                $this->is_lightapp = true;
-                $this->is_minapp   = true;
+                $this->is_mp    = true;
+                $this->is_lapp  = true;
+                $this->is_weapp = true;
                 break;
         }
     }
@@ -82,6 +82,6 @@ class Base extends Controller{
         }
         $condition['is_lock'] = 0;
         $this->token = $header['request-token'] ?? 0;
-        return SystemMemberMiniapp::where($condition)->field('id,member_id,appname,service_id,navbar_color,navbar_style,create_time,update_time,miniapp_appid,miniapp_id,mp_appid')->find();
+        return SystemMemberMiniapp::where($condition)->field('id,member_id,appname,service_id,navbar_color,navbar_style,create_time,update_time,miniapp_appid,miniapp_id,mp_appid,is_psp')->find();
     }
 }

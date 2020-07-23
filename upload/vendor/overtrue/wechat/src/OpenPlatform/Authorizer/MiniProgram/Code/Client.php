@@ -86,13 +86,14 @@ class Client extends BaseClient
      * @throws \EasyWeChat\Kernel\Exceptions\InvalidConfigException
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
-    public function submitAudit(array $itemList,array $ugc = [], string $feedbackInfo = null, string $feedbackStuff = null)
+    public function submitAudit(array $itemList,array $preview_info = [],array $ugc = [], string $feedbackInfo = null, string $feedbackStuff = null)
     {
         return $this->httpPostJson('wxa/submit_audit', [
-            'item_list' => $itemList,
-            'feedback_info' => $feedbackInfo,
+            'item_list'      => $itemList,
+            'preview_info'   => $preview_info,
+            'ugc_declare'    => $ugc,
+            'feedback_info'  => $feedbackInfo,
             'feedback_stuff' => $feedbackStuff,
-            'ugc_declare' => $ugc,
         ]);
     }
 

@@ -9,7 +9,7 @@
 {load href="__PUBLIC__/base/base.css,__PUBLIC__/manage/style.css,__PUBLIC__/js/do.js,__PUBLIC__/js/package.js,__PUBLIC__/admin/common.js" /}
 {present name="pathMaps"}
 <script id="subnavtpl" type="text/html">
-    {foreach $pathMaps as $vo }<li><a href="{$vo.url}" target="iframe"> > {$vo.name|raw} </a></li>{/foreach}
+    {foreach $pathMaps as $vo }<li><a href="{$vo.url}" target="iframe"> / {$vo.name|raw} </a></li>{/foreach}
 </script>
 <script type="text/javascript">
     var nav = document.getElementById("subnavtpl");

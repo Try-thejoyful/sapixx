@@ -47,7 +47,6 @@ class WechatPay{
                     if($app->is_psp && empty($app->psp_appid)){
                         return ['code'=>0,'msg'=>'未配置服务商APPID'];
                     }
-
                     //服务商模式
                     $config['app_id'] = $app->psp_appid;
                     $appid = empty($official) ? $app->miniapp_appid : $app->mp_appid; //判断发起支付的是小程序还是公众号
@@ -86,8 +85,8 @@ class WechatPay{
                 'total_fee'    => $data['total_fee'],   //分
                 'notify_url'   => $data['notify_url']
             ];
-            if(isset($data['note'])){
-                $order['attach'] = $data['note'];
+            if(isset($data['attach'])){
+                $order['attach'] = $data['attach'];
             }
             //服务商模式
             $sub_mchid = NULL;

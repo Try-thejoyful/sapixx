@@ -5,30 +5,31 @@
 /*公用*/
 html, body {font-family: "Source Sans Pro","Helvetica Neue", Helvetica, Arial,sans-serif, "Microsoft YaHei";font-size: 14px;color: #58666e;line-height: 1.42857143;}
 a{color:#4c5161}
-a:hover{color:#2486ff}
+a:hover{color:#1890ff}
 i{margin-right: 5px}
 /*布局*/
-#app-navbar {position: absolute;top:0px;left: 0;right: 0;bottom: 0;z-index:100;width:74px;background-color:#333744;}
+#app-navbar {position: absolute;top:0px;left: 0;right: 0;bottom: 0;z-index:100;width:74px;background-color:#333744;z-index:4;}
 #app-navbar li{display: block;overflow:hidden;cursor:pointer;text-align: center;padding: 12px 0px;}
 #app-navbar li p{color: #FFF}
 #app-navbar li .icon{font-size:24px}
 #app-navbar li:hover,#app-navbar li.focus{background: #282B35;}
 #app-navbar .user{position:absolute;bottom:2px;right:0px;left:0px;}
 #app-navbar a{display: block;color: #FFF}
-
-#app-title{position:fixed;z-index: 1;top:0px;bottom:0px;left:74px;right: 0px;background: #fff;height: 50px;border-bottom:1px #dadfe6 solid;}
-#app-title h1{float: left;text-align: center;line-height:50px;width:140px;font-size: 16px;padding:0px 10px;border-right: 1px solid #dadfe6;color: #3f4a56;overflow: hidden;white-space: nowrap;-o-text-overflow: ellipsis;text-overflow: ellipsis;}
-#app-title .breadcrumb{float: left;height: 50px;font-size: 14px;line-height:50px;padding:0px 10px;color: #3f4a56;overflow: hidden;white-space: nowrap;-o-text-overflow: ellipsis;text-overflow: ellipsis;}
+#app-title{position:fixed;z-index:3;top:0px;bottom:0px;left:74px;right: 0px;background: #fff;height: 50px;border-bottom:1px #dadfe6 solid;box-shadow: 0 1px 4px rgba(0,21,41,.08);}
+#app-title .appname{display: block;font-weight: 600;float: left;text-align: center;line-height:49px;height: 49px;background-color: #F2F6FF;width:140px;font-size: 16px;padding:0px 10px;border-right: 1px solid #dadfe6;color: #1890ff;overflow: hidden;white-space: nowrap;-o-text-overflow: ellipsis;text-overflow: ellipsis;}
+#app-title .breadcrumb{float: left;height: 50px;font-size: 14px;line-height:50px;padding:0px 10px;color: rgba(0, 0, 0, 0.45);;overflow: hidden;white-space: nowrap;-o-text-overflow: ellipsis;text-overflow: ellipsis;}
 #app-title .breadcrumb ul{display: inline-block;}
 #app-title .breadcrumb li {display: inline-block;padding-right: 5px;}
-#app-title .breadcrumb li a {color:#4c5161;} 
-#nav{position:fixed;top:50px;bottom:0px;left:74px;width:140px;overflow-y:auto;overflow-x:hidden;border: 1px solid #dadfe6;border-width: 0px 1px;background: #FFF;color: #1b212e;}
+#app-title .breadcrumb li a {color:rgba(0, 0, 0, 0.45);} 
+#app-title .appuser{float:right;line-height: 50px;cursor:pointer;line-height:49px;height: 49px;background-color: #F2F6FF;width: 140px;text-align: center;}
+#app-title .appuser span{padding-right: 10px;}
+#nav{position:fixed;top:50px;bottom:0px;left:74px;width:140px;z-index:2;overflow-y:auto;overflow-x:hidden;border: 1px solid #dadfe6;border-width: 0px 1px;background: #FFF;color: #1b212e;}
 #nav::-webkit-scrollbar {width: 10px;height: 10px;}
 #nav::-webkit-scrollbar-thumb {border-radius: 5px;background: rgba(0,0,0,0.2);}
 #nav::-webkit-scrollbar-track {border-radius: 0;background: rgba(0,0,0,0.1);}
-#main{position:fixed;top:50px;bottom:0px;right:0px;left:214px;overflow:hidden;background: #FfF;z-index:2;}
+#main{position:fixed;top:50px;bottom:0px;right:0px;left:214px;overflow:hidden;background: #FfF;z-index:1;}
 /*子菜单 */
-#subnav{position:fixed;top:50px;bottom:0px;left:214px;display: none;border:1px solid #dadfe6;border-width:0px 1px 0px 0px;width:100px;}
+#subnav{position:fixed;top:50px;bottom:0px;left:214px;z-index:2;display: none;border:1px solid #dadfe6;border-width:0px 1px 0px 0px;width:100px;}
 #subnav a{width:99px;line-height:40px;font-size:14px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;border-bottom: 1px #ebf2fe solid;color:#333;display: block;padding-left:20px;}
 #subnav a:hover,#subnav a.focus{background: #F2F6FF;color:#333744;}
 /*左侧菜单*/
@@ -52,7 +53,7 @@ background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAAB2CAMAAAAZbk
 /*嵌入框架*/
 #iframe{width: 100%;height: 100%;overflow:hidden;}
 /*弹出层*/
-#layer {display:none;background: #fff;width:140px;box-shadow: rgba(0, 0, 0, 0.15) 0 0.15rem 0.5rem, rgba(0, 0, 0, 0.25) 0 0.15rem 0.5rem;}
+#layer {display:none;background: #fff;width:140px;border: 1px #dadfe6 solid;border-width:0px 1px 1px 1px;box-shadow: 0 1px 4px rgba(0,21,41,.08);}
 #layer > .item {padding: 10px 20px;}
 #layer > .item:hover{background-color: #ebf2fe}
 #layer > .item.divider{border-bottom:1px solid #ebf2fe;}

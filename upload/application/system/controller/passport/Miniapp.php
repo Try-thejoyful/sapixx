@@ -12,6 +12,7 @@ use app\common\model\SystemMiniapp;
 use app\common\model\SystemMemberMiniappCode;
 use app\common\facade\Qrcode;
 use think\facade\Request;
+use app\common\facade\Upload;
 
 class Miniapp extends Common{
 
@@ -174,6 +175,8 @@ class Miniapp extends Common{
                 'method'           => $this->request->param('method/a'),
                 'has_audit_team'   => $this->request->param('has_audit_team/d'),
                 'audit_desc'       => $this->request->param('has_audit_team/d'),
+                'feedback_info'    => $this->request->param('feedback_info/s'),
+                'imgs'             => $this->request->param('imgs/a',[]),
             ];
             $validate = $this->validate($param,'open.addpass');
             if(true !== $validate){
@@ -203,6 +206,14 @@ class Miniapp extends Common{
             if(!$miniapp){
                 return json(['code'=>0,'msg'=>'小程序还未授权,禁止操作']); 
             } 
+            //上传小程序截图
+            $preview_info = [];
+            if(!empty($param['imgs'])){
+                $data = Upload::uploadWechatWeapp($this->member_miniapp_id,$param['imgs']);
+                if(!empty($data)){
+                    $preview_info['pic_id_list'] = array_column($data,'media_id');
+                }
+            }
             //读取分类
             /**
              * $getcate = $this->program->code->getCategory();
@@ -212,7 +223,7 @@ class Miniapp extends Common{
              * $itemlist = [array_merge(["address"=> $param['page'],"tag"=> $param['tag'],"title"=> $param['name']],$getcate['category_list'][$param['cate']])];
              */
             //提交审核单
-            $rel = $this->program->code->submitAudit([],$ugc);
+            $rel = $this->program->code->submitAudit([],$preview_info,$ugc,$param['feedback_info']);
             if($rel['errcode'] != 0){
                 return json(['code'=>0,'msg'=>'提交审核:'.$rel['errmsg']]);
             }
@@ -222,7 +233,7 @@ class Miniapp extends Common{
             $code_data['member_id']         = $this->user->id;
             $code_data['auditid']           = $rel['auditid'];
             SystemMemberMiniappCode::edit(['member_miniapp_id' => $this->member_miniapp_id,'member_id' => $this->user->id],$code_data);
-            return json(['code'=>200,'msg'=>'提交审核了','url'=>url('system/passport.setting/index')]);
+            return json(['code'=>200,'msg'=>'成功提交审核','url'=>url('system/passport.setting/index')]);
         }else{
             return json(['code'=>0,'msg'=>'读取体验二维码失败']); 
         }

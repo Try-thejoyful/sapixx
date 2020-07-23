@@ -9,45 +9,39 @@
 {load href="__PUBLIC__/base/base.css,__PUBLIC__/manage/frame.css,__PUBLIC__/js/do.js,__PUBLIC__/admin/common.js,__PUBLIC__/js/package.js" /}
 </head>
 <body>
+{if $user->parent_id == 0}
 <div id="app-navbar">
     <a id="homeLink" href="{:url('system/passport.index/index')}" target="_top"></a>
     <ul>
         <a href="javascript:;" class="apps"><li><svg class="icon" aria-hidden="true"><use xlink:href="#icon-classify_icon"></use></svg><p>应用</p></li></a>
-        {if !empty($member_miniapp_id)}
-        <a href="{:url('system/passport.user/index')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-my_icon"></use></svg><p>会员</p></li></a>
+        {if !empty($apps) && !empty($member_miniapp_id)}
+            <a href="{:url('system/passport.user/index')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-my_icon"></use></svg><p>会员</p></li></a>
+            <a href="{:url('system/passport.member/staff')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-license"></use></svg><p>账号</p></li></a>
+            <a href="{:url('system/passport.message/index')}" target="iframe"><li id="message"><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-wodefankui"></use></svg><p>消息</p></li></a>
         {/if} 
-        {if $user->parent_id == 0}
-            {if !empty($apps) && !empty($member_miniapp_id)}
-                <a href="{:url('system/passport.member/staff')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-license"></use></svg><p>账号</p></li></a>
-            {/if} 
-            <a href="{:url('system/passport.bank/bill')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-chuzhijine"></use></svg><p>财务</p></li></a>
-        {/if} 
-        {if !empty($member_miniapp_id)}
-        <a href="{:url('system/passport.message/index')}" target="iframe"><li id="message"><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-wodefankui"></use></svg><p>消息</p></li></a>
-        {/if}
+        <a href="{:url('system/passport.bank/bill')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-chuzhijine"></use></svg><p>财务</p></li></a>
         <!-- <a href="{:url('system/passport.support/index')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-service_icon"></use></svg><p>工单</p></li></a> -->
     </ul>
     <div class="user">
         <ul>
-        {if $user->parent_id == 0}
-        <a class="shortcut" tip="应用中心" href="{:url('system/passport.appshop/index')}" target="iframe"><li><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-store_icon"></use></svg><p>商店</p></li></a>
-        {/if}
-        <a class="userinfo" rel="layer" href="javascript:;"><li class="focus"><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-my_icon"></use></svg><p>我的</p></li></a>
+        <a class="shortcut" href="{:url('system/passport.appshop/index')}" target="iframe"><li class="focus"><svg class="icon white" aria-hidden="true"><use xlink:href="#icon-store_icon"></use></svg><p>商店</p></li></a>
         </ul>
     </div>
 </div>
-<div id="app-title">
-    <h1><a href="{:url('system/passport.setting/index')}" target="iframe">{$appname}</a></h1>
+{/if}
+<div id="app-title" style="left:{$user->parent_id?0:74}px">
+    <a href="{:url('system/passport.setting/index')}" target="iframe" class="appname">{$appname}</a>
     <div class="breadcrumb">
         <ul>
             <li><a href="javascript:;"><i class="iconfont icon-home_icon"></i>{$web.name}</a></li>
-            {if !empty($member_miniapp_id)}<li><a href="javascript:;"> > <span class="fn-fb blue">{$member_miniapp.appname}</span></a></li>{/if}
+            {if !empty($member_miniapp_id)}<li><a href="javascript:;"> / <span class="blue">{$member_miniapp.appname}</span></a></li>{/if}
         </ul>
-        <ul id="nav-breadcrumb"></ul>
+        <ul id="breadcrumb"></ul>
     </div>
+    <div class="appuser" rel="layer" href="javascript:;"><span>{$user->phone_id}</span><i class="iconfont icon-arrowdown"></i></div>
 </div>
-<div id="nav"></div>
-<div id="main" style="left:{$member_miniapp_id?214:74}px"><iframe id="iframe" name="iframe" src="{$welcome}" frameborder="0"></iframe></div>
+<div id="nav" style="left:{$user->parent_id?0:74}px"></div>
+<div id="main" style="left:{if $user->parent_id}140{else}{$member_miniapp_id?214:74}{/if}px"><iframe id="iframe" name="iframe" src="{$welcome}" frameborder="0"></iframe></div>
 <div id="layer">
     {if !$user->parent_id}
     <div class="item"><a href="{:url('system/passport.member/index')}" target="iframe"><i class="iconfont icon-my_icon"></i> 帐号设置</a></div>
@@ -118,8 +112,7 @@ Do('base','layer','tip','tpl',function(){
     $('.manageLock').click(function(){
         parent.layer.alert('当前应用已被锁定,禁止管理',{icon:5})
     });
-    $(".shortcut").powerFloat({offsets:{x:0,y:5},showDelay: 100,hoverHold: false,targetMode: "remind",targetAttr: "tip",position: "2-1"});
-    $(".userinfo").powerFloat({eventType:"hover",targetMode:'common',targetAttr:"rel",position:"3-4"});
+    $(".appuser").powerFloat({eventType:"hover",targetMode:'common',targetAttr:"rel",position:"4-1"});
     //定时访问
     setInterval(function(){
         $.getJSON("{:url('system/passport.message/count')}",function(req){
@@ -142,10 +135,10 @@ function nav(app,url) {
             $(this).parent().find('dd').slideToggle('fast');
         });
         $("dd").click(function (){$("dd").removeClass("focus");$(this).addClass('focus')});
-        $('.closemenu').click(function(){$('#subnav').hide();$('#main').css("left","214px")})
+        $('.closemenu').click(function(){$('#subnav').hide();$('#main').css("left","{$user->parent_id?140:214}px")})
         $('.submenu').click(function(){
             $('#subnav').show(); 
-            $('#main').css('left','314px');
+            $('#main').css('left','{$user->parent_id?240:314}px');
             $("#subnav").html(template('subnavtpl',{list:data[$(this).attr('ckey')].nav[$(this).attr('skey')].menu}));
             $("#subnav > a").click(function (){
                 $("#subnav > a").removeClass("focus");
@@ -156,7 +149,7 @@ function nav(app,url) {
 }
 //面包屑
 function breadcrumb(data){
-    $("#nav-breadcrumb").html(data);
+    $("#breadcrumb").html(data);
 }
 </script>
 </body>

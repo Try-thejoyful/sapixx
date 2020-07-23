@@ -103,7 +103,7 @@
     {if $code.is_commit == 3 && $code.state == 0}
     <tr class="setting addpass {if $code.is_commit==3}isnow{/if}">
         <td class="w120 fn-tar">提交审核：</td><td>
-            <button url="{:url('system/passport.miniapp/submitPass')}"  type="button" class="button button-violet win" id="{$member_miniapp_id}" /><i class="iconfont icon-add_icon"></i>提交审核</button>
+            <a href="{:url('system/passport.miniapp/submitPass')}"  type="button" class="button button-violet" /><i class="iconfont icon-add_icon"></i>提交审核</a>
         </td>
     </tr>
     {/if}

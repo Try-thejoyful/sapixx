@@ -18,7 +18,7 @@ class SystemUserLevel extends Model{
     * @return void
      */
     public function user(){
-        return $this->hasOne('User','id','user_id');
+        return $this->hasOne('SystemUser','id','user_id');
     }
 
      /**
@@ -26,7 +26,7 @@ class SystemUserLevel extends Model{
     * @return void
      */
     public function parentUser(){
-        return $this->hasOne('User','id','parent_id');
+        return $this->hasOne('SystemUser','id','parent_id');
     }
     
     /**

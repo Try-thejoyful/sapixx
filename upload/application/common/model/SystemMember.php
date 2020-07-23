@@ -55,20 +55,21 @@ class SystemMember extends Model{
      * @param  array $param 数组
      */
     public static function bindEdit(array $param){
-        $data['phone_id'] = $param['phone_id'];
-        $data['username'] = $param['username'];
-        $data['password'] = password_hash(md5($param['login_password']),PASSWORD_DEFAULT);
-        $data['auth']    = intval($param['auth']);
+        $data['id']                     = !empty($param['id']) ? $param['id'] : 0 ;
+        $data['phone_id']               = $param['phone_id'];
+        $data['username']               = $param['username'];
+        $data['password']               = password_hash(md5($param['login_password']), PASSWORD_DEFAULT);
+        $data['auth']                   = intval($param['auth']);
         $data['bind_member_miniapp_id'] = $param['miniapp_id'];
         if(isset($param['id']) && $param['id'] > 0){
-            return self::where('id',$param['id'])->update($data);
+            return self::update($data);
         }else{
             $data['parent_id']              = $param['user_id'];
             $data['login_ip']               = request()->ip();
             $data['login_time']             = time();
             $data['update_time']            = time();
             $data['create_time']            = time();
-            return self::insert($data);
+            return self::create($data);
         }
     }
 

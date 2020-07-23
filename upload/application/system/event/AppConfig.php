@@ -15,10 +15,13 @@ class AppConfig{
      * @return json
      */
     public static function menuAuth($group,int $auth){
-        if(empty($auth) || empty($group['auth'])){
+        if(empty($auth)){
             return true;
         }
-        return in_array($auth,ids($group['auth'],true)) ? true : false;
+        if(!empty($group['auth']) && in_array($auth,ids($group['auth'],true))){
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -64,6 +67,7 @@ class AppConfig{
             }
             return $nav;
         }
+
         return [];  
     }
 

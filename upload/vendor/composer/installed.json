@@ -2398,17 +2398,17 @@
     },
     {
         "name": "yurunsoft/yurun-http",
-        "version": "v3.5.3",
-        "version_normalized": "3.5.3.0",
+        "version": "v4.2.5",
+        "version_normalized": "4.2.5.0",
         "source": {
             "type": "git",
             "url": "https://github.com/Yurunsoft/YurunHttp.git",
-            "reference": "665b70c7e95abfa6d9b621abf78ccfd7b32da3e8"
+            "reference": "a1216479948b9f88daef126dee938b084743ee9d"
         },
         "dist": {
             "type": "zip",
-            "url": "https://api.github.com/repos/Yurunsoft/YurunHttp/zipball/665b70c7e95abfa6d9b621abf78ccfd7b32da3e8",
-            "reference": "665b70c7e95abfa6d9b621abf78ccfd7b32da3e8",
+            "url": "https://api.github.com/repos/Yurunsoft/YurunHttp/zipball/a1216479948b9f88daef126dee938b084743ee9d",
+            "reference": "a1216479948b9f88daef126dee938b084743ee9d",
             "shasum": "",
             "mirrors": [
                 {
@@ -2425,7 +2425,7 @@
             "phpunit/phpunit": ">=4 <8",
             "swoft/swoole-ide-helper": "~2.0"
         },
-        "time": "2020-02-17T11:11:19+00:00",
+        "time": "2020-04-29T05:25:00+00:00",
         "type": "library",
         "installation-source": "dist",
         "autoload": {
@@ -2437,6 +2437,6 @@
         "license": [
             "MIT"
         ],
-        "description": "一个基于PHP cURL的开源HTTP类库，支持链式操作，省去繁杂的cURL使用方法。(An open source HTTP class library based on PHP cURL, support chain operations, eliminating the use of miscellaneous cURL methods.)"
+        "description": "YurunHttp 是开源的 PHP HTTP 类库，支持链式操作，简单易用。支持 Curl、Swoole，支持 Http、Http2、WebSocket！"
     }
 ]

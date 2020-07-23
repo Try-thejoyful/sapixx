@@ -17,19 +17,17 @@ class Index extends Base{
      * @return json
      */
     public function adwords(){
-        $param['publickey'] = $this->request->param('publickey'); //公共秘钥(可不要)
-        $param['sign']      = $this->request->param('sign'); //签名
+        $param['id']        = $this->request->param('id'); //
+        $param['publickey'] = $this->request->param('publickey'); //已在签名中使用,不用重复传参
+        $param['sign']      = $this->request->param('sign'); //已在签名中使用,不用重复传参
         //签名验证
-        $rel = $this->apiSign($param);
-        if($rel['code'] != 200){
-            return enjson($rel['code'],'签名验证失败');
-        }
+        $this->apiSign($param); //$param 没有参数可留空
         /**
          * 第一个参数：返回的状态吗
          * 第二个参数：返回的提示文字,可不填写,第三方参数,返回的数组或对象直接用在第二个上
          * 第三个参数：,返回的数组或对象
-         * enjson(200,'成功',$data) / enjson(200,$adword)
+         * enjson(200,'成功',$data) / enjson(200,$data)
          */
-        return enjson(200,'成功',$data); //enjson(200,$adword)
+        return enjson(200,'成功',$data); //enjson(200,$data)
     }
 }

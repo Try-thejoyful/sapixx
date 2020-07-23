@@ -62,20 +62,20 @@ class Curl implements IHandler
     /**
      * 代理认证方式
      */
-    public static $proxyAuths = array(
+    public static $proxyAuths = [
         'basic' =>  CURLAUTH_BASIC,
         'ntlm'  =>  CURLAUTH_NTLM
-    );
+    ];
 
     /**
      * 代理类型
      */
-    public static $proxyType = array(
+    public static $proxyType = [
         'http'      =>  CURLPROXY_HTTP,
         'socks4'    =>  CURLPROXY_SOCKS4,
         'socks4a'   =>  6, // CURLPROXY_SOCKS4A
         'socks5'    =>  CURLPROXY_SOCKS5,
-    );
+    ];
 
     /**
      * 本 Handler 默认的 User-Agent
@@ -168,7 +168,7 @@ class Curl implements IHandler
                     $length = curl_getinfo($this->handler, CURLINFO_HEADER_SIZE);
                     $this->curlResult = fread($this->headerFileFp, $length);
                 }
-                $this->result = $this->getResponse($this->handler, $this->curlResult, !!$this->headerFileFp, $this->receiveHeaders);
+                $this->result = $this->getResponse($this->request, $this->handler, $this->curlResult, !!$this->headerFileFp, $this->receiveHeaders);
                 $statusCode = $this->result->getStatusCode();
                 // 状态码为5XX或者0才需要重试
                 if(!(0 === $statusCode || (5 === (int)($statusCode/100))))
@@ -176,12 +176,12 @@ class Curl implements IHandler
                     break;
                 }
             }
-            if($this->request->getAttribute(Attributes::FOLLOW_LOCATION, true) && ($statusCode >= 300 && $statusCode < 400))
+            if($this->request->getAttribute(Attributes::FOLLOW_LOCATION, true) && ($statusCode >= 300 && $statusCode < 400) && '' !== ($location = $this->result->getHeaderLine('location')))
             {
                 if(++$redirectCount <= ($maxRedirects = $this->request->getAttribute(Attributes::MAX_REDIRECTS, 10)))
                 {
                     $isLocation = true;
-                    $uri = $this->parseRedirectLocation($this->result->getHeaderLine('location'), $uri);
+                    $uri = $this->parseRedirectLocation($location, $uri);
                     continue;
                 }
                 else
@@ -312,9 +312,14 @@ class Curl implements IHandler
     /**
      * 获取响应对象
      *
+     * @param \Yurun\Util\YurunHttp\Http\Request $request
+     * @param resource $handler
+     * @param string $curlResult
+     * @param bool $isDownload
+     * @param array $receiveHeaders
      * @return \Yurun\Util\YurunHttp\Http\Response
      */
-    private function getResponse($handler, $curlResult, $isDownload, $receiveHeaders)
+    private function getResponse($request, $handler, $curlResult, $isDownload, $receiveHeaders)
     {
         // 分离header和body
         $headerSize = curl_getinfo($handler, CURLINFO_HEADER_SIZE);
@@ -361,7 +366,7 @@ class Curl implements IHandler
             $cookieItem = $this->cookieManager->addSetCookie($matches[1][$i]);
             $cookies[$cookieItem->name] = (array)$cookieItem;
         }
-        return $result->withRequest($this->request)
+        return $result->withRequest($request)
                       ->withCookieOriginParams($cookies)
                       ->withError(curl_error($handler))
                       ->withErrno(curl_errno($handler));
@@ -374,7 +379,7 @@ class Curl implements IHandler
      */
     private function parseHeaderOneRequest($piece)
     {
-        $tmpHeaders = array();
+        $tmpHeaders =[];
         $lines = explode("\r\n", $piece);
         $linesCount = count($lines);
         //从1开始，第0行包含了协议信息和状态信息，排除该行
@@ -397,10 +402,10 @@ class Curl implements IHandler
                 else
                 {
                     $tmp = $tmpHeaders[$key];
-                    $tmpHeaders[$key] = array(
+                    $tmpHeaders[$key] = [
                         $tmp,
                         $value,
-                    );
+                    ];
                 }
             }
             else
@@ -419,36 +424,36 @@ class Curl implements IHandler
     {
         if($request->getAttribute(Attributes::IS_VERIFY_CA, false))
         {
-            curl_setopt_array($handler, array(
+            curl_setopt_array($handler, [
                 CURLOPT_SSL_VERIFYPEER    => true,
                 CURLOPT_CAINFO            => $request->getAttribute(Attributes::CA_CERT),
                 CURLOPT_SSL_VERIFYHOST    => 2,
-            ));
+            ]);
         }
         else
         {
-            curl_setopt_array($handler, array(
+            curl_setopt_array($handler, [
                 CURLOPT_SSL_VERIFYPEER    => false,
                 CURLOPT_SSL_VERIFYHOST    => 0,
-            ));
+            ]);
         }
         $certPath = $request->getAttribute(Attributes::CERT_PATH, '');
         if('' !== $certPath)
         {
-            curl_setopt_array($handler, array(
+            curl_setopt_array($handler, [
                 CURLOPT_SSLCERT         => $certPath,
                 CURLOPT_SSLCERTPASSWD   => $request->getAttribute(Attributes::CERT_PASSWORD),
                 CURLOPT_SSLCERTTYPE     => $request->getAttribute(Attributes::CERT_TYPE, 'pem'),
-            ));
+            ]);
         }
         $keyPath = $request->getAttribute(Attributes::KEY_PATH, '');
         if('' !== $keyPath)
         {
-            curl_setopt_array($handler, array(
+            curl_setopt_array($handler, [
                 CURLOPT_SSLKEY          => $keyPath,
                 CURLOPT_SSLKEYPASSWD    => $request->getAttribute(Attributes::KEY_PASSWORD),
                 CURLOPT_SSLKEYTYPE      => $request->getAttribute(Attributes::KEY_TYPE, 'pem'),
-            ));
+            ]);
         }
     }
     
@@ -487,13 +492,11 @@ class Curl implements IHandler
                 $saveFilePath .= basename($this->url);
             }
             $saveFileFp = fopen($saveFilePath, $request->getAttribute(Attributes::SAVE_FILE_MODE, 'w+'));
-            $headerFileFp = fopen('php://memory', 'w+');
-            curl_setopt_array($handler, array(
+            curl_setopt_array($handler, [
                 CURLOPT_HEADER          => false,
                 CURLOPT_RETURNTRANSFER  => false,
                 CURLOPT_FILE            => $saveFileFp,
-                CURLOPT_WRITEHEADER     => $headerFileFp,
-            ));
+            ]);
         }
     }
 
@@ -506,13 +509,13 @@ class Curl implements IHandler
         if($request->getAttribute(Attributes::USE_PROXY, false))
         {
             $type = $request->getAttribute(Attributes::PROXY_TYPE, 'http');
-            curl_setopt_array($handler, array(
+            curl_setopt_array($handler, [
                 CURLOPT_PROXYAUTH    => self::$proxyAuths[$request->getAttribute(Attributes::PROXY_AUTH, 'basic')],
                 CURLOPT_PROXY        => $request->getAttribute(Attributes::PROXY_SERVER),
                 CURLOPT_PROXYPORT    => $request->getAttribute(Attributes::PROXY_PORT),
                 CURLOPT_PROXYUSERPWD => $request->getAttribute(Attributes::PROXY_USERNAME, '') . ':' . $request->getAttribute(Attributes::PROXY_PASSWORD, ''),
                 CURLOPT_PROXYTYPE    => 'socks5' === $type ? (defined('CURLPROXY_SOCKS5_HOSTNAME') ? CURLPROXY_SOCKS5_HOSTNAME : self::$proxyType[$type]) : self::$proxyType[$type],
-            ));
+            ]);
         }
     }
     
@@ -535,7 +538,7 @@ class Curl implements IHandler
      */
     private function parseHeadersFormat($request)
     {
-        $headers = array();
+        $headers =[];
         foreach($request->getHeaders() as $name => $value)
         {
             $headers[] = $name . ':' . implode(',', $value);
@@ -573,7 +576,7 @@ class Curl implements IHandler
         {
             $userPwd = '';
         }
-        curl_setopt_array($handler, array(
+        curl_setopt_array($handler, [
             // 连接超时
             CURLOPT_CONNECTTIMEOUT_MS       => $request->getAttribute(Attributes::CONNECT_TIMEOUT, 30000),
             // 总超时
@@ -584,7 +587,7 @@ class Curl implements IHandler
             CURLOPT_MAX_SEND_SPEED_LARGE    => $request->getAttribute(Attributes::UPLOAD_SPEED),
             // 连接中用到的用户名和密码
             CURLOPT_USERPWD                 => $userPwd,
-        ));
+        ]);
     }
 
     /**
@@ -672,7 +675,7 @@ class Curl implements IHandler
                         $curlResult = fread($headerFileFps[$k], $length);
                     }
                 }
-                $result[$k] = $this->getResponse($handler, $curlResult, $isDownload, $receiveHeaders);
+                $result[$k] = $this->getResponse($request, $handler, $curlResult, $isDownload, $receiveHeaders);
             }
             return $result;
         } finally {

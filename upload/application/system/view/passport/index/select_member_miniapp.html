@@ -20,7 +20,7 @@ Do('base','layer',function(){
     var index = parent.layer.getFrameIndex(window.name);
     $('.select').click(function(){
         var order_id = $(this).attr('data-id');
-        parent.$("#"+$('body').attr("class"))[0].contentWindow.{$input?$input:'bind_miniapp'}(order_id);
+        parent.$("#"+$('body').attr("class")).contents().find("#{$input}").val($(this).attr('data-id'));
         parent.layer.close(index); 
     });
 })

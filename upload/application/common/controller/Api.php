@@ -220,7 +220,10 @@ class Api extends Base {
                 }
             }
         }
-        return ['msg' => $msg,'code' => $code];
+        if($code != 200){
+            exit(json_encode(['code' => $code,'msg' => $msg]));
+        }
+        return ['code' => $code,'msg' => $msg];
     }
 
     /**

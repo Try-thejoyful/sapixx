@@ -6,10 +6,14 @@
  * 文件管理-分层控制器
  */
 namespace app\common\facade\library;
+use app\common\model\SystemApis;
+use app\common\facade\WechatMp;
+use app\common\facade\WechatProgram;
 use think\facade\Env;
 use think\facade\Config;
+use Yurun\Util\HttpRequest;
+use util\Util;
 use upload\Upload as upDriver;
-use app\common\model\SystemApis;
 
 class Upload {
 
@@ -99,6 +103,75 @@ class Upload {
         }
         return ['error'=>0,'message'=>'成功','url' => $rel['file']['savename']];
     } 
+
+    /**
+     * 上传资源到微信返回media_id 
+     * @param int     $weapp_id //应用ID
+     * @param array   $img      //图片地址,数组或字符串
+     * @return array
+     */
+    public function uploadWechatMp($weapp_id,$img){
+        $this->wechat = WechatMp::isTypes($weapp_id);
+        if(!$this->wechat){
+            return [];
+        }
+        return  self::uploadWechat($img,true);
+    }
+    /**
+     * 上传资源到微信返回media_id 
+     * @param int     $weapp_id //应用ID
+     * @param array   $img      //图片地址,数组或字符串
+     * @return array
+     */
+    public function uploadWechatWeapp($weapp_id,$img){
+        $this->wechat = WechatProgram::isTypes($weapp_id);
+        if(!$this->wechat){
+            return [];
+        }
+        return  self::uploadWechat($img,false);
+    }
+
+    /**
+     * 上传资源到微信返回media_id 
+     * @param array   $img      //图片地址,数组或字符串
+     */
+    private function uploadWechat($img,$is_mp){
+        $imgs = is_array($img) ? $img : [$img];
+        $data = [];
+        if($this->config['upload_driver'] == 'oss'){
+            foreach ($imgs as $key => $value) {
+                $thumb_img = substr(parse_url($value)['path'],1);
+                $thumb_path = PATH_PUBLIC.$thumb_img;
+                if (!file_exists($thumb_path)) {
+                    if(Util::mkdir(dirname($thumb_path))){
+                        $http = new HttpRequest;
+                        $http->download($thumb_path,$value);
+                    }
+                }
+                if(file_exists($thumb_path)){
+                    $thumb = $is_mp ? $this->wechat->material->uploadThumb($thumb_path) : $this->wechat->media->uploadImage($thumb_path);
+                    if(!empty($thumb['media_id'])){
+                        $data[$key]['media_id'] = $thumb['media_id'];
+                        $data[$key]['media']  = json_encode($thumb);
+                    }
+                }
+            }
+        }else{
+            foreach ($imgs as $key => $value) {
+                $thumb_img = substr(parse_url($value)['path'],1);
+                $thumb_path = PATH_PUBLIC.$thumb_img;
+                if(file_exists($thumb_path)){
+                    $thumb = $this->wechat->material->uploadThumb($thumb_path);
+                    if(!empty($thumb['media_id'])){
+                        $data[$key]['media_id'] = $thumb['media_id'];
+                        $data[$key]['media']  = json_encode($thumb);
+                    }
+                }
+            }
+        }
+        return $data;
+    }
+
 
     /**
      * 读取目录文件
