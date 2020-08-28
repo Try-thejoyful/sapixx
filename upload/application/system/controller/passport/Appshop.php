@@ -28,7 +28,7 @@ class Appshop extends Common{
     * @access public
     */
    public function index(){
-       $view['list']  = SystemMiniapp::where(['is_lock' => 0,'is_diyapp' => 0])->order('id desc')->paginate(10,true);
+       $view['list']  = SystemMiniapp::where(['is_lock' => 0,'is_diyapp' => 0])->order('id desc')->paginate(10);
        return view()->assign($view);
    }
    
@@ -63,7 +63,7 @@ class Appshop extends Common{
                 return json(['code'=>0,'msg'=>$validate]);
             }
             //判断安全密码是否正确
-            $isPass = empty($this->user->safe_password)?SystemMember::checkPasspord($this->user->id,$data['safepassword']) : SystemMember::checkSafePasspord($this->user->id,$data['safepassword']);
+            $isPass = empty($this->user->safe_password) ? SystemMember::checkPasspord($this->user->id,$data['safepassword']) : SystemMember::checkSafePasspord($this->user->id,$data['safepassword']);
             if(!$isPass){
                 return enjson(0,'密码不正确');
             }

@@ -29,7 +29,7 @@
     </div>
 </div>
 {/if}
-<div id="app-title" style="left:{$user->parent_id?0:74}px">
+<div id="app-title" style="left:{$user->parent_id?0:70}px">
     <a href="{:url('system/passport.setting/index')}" target="iframe" class="appname">{$appname}</a>
     <div class="breadcrumb">
         <ul>
@@ -38,10 +38,10 @@
         </ul>
         <ul id="breadcrumb"></ul>
     </div>
-    <div class="appuser" rel="layer" href="javascript:;"><span>{$user->phone_id}</span><i class="iconfont icon-arrowdown"></i></div>
+    <div class="appuser" rel="layer" href="javascript:;"><i class="iconfont icon-setup_icon"></i><span>帐号</span><i class="iconfont icon-arrowdown"></i></div>
 </div>
-<div id="nav" style="left:{$user->parent_id?0:74}px"></div>
-<div id="main" style="left:{if $user->parent_id}140{else}{$member_miniapp_id?214:74}{/if}px"><iframe id="iframe" name="iframe" src="{$welcome}" frameborder="0"></iframe></div>
+<div id="nav" style="left:{$user->parent_id?0:70}px"></div>
+<div id="main" style="left:{if $user->parent_id}140{else}{$member_miniapp_id?210:70}{/if}px"><iframe id="iframe" name="iframe" src="{$welcome}" frameborder="0"></iframe></div>
 <div id="layer">
     {if !$user->parent_id}
     <div class="item"><a href="{:url('system/passport.member/index')}" target="iframe"><i class="iconfont icon-my_icon"></i> 帐号设置</a></div>
@@ -90,7 +90,7 @@ Do('base','layer','tip','tpl',function(){
     });
     $('.password').win({'area':['600px','350px']})
     $(".apps").click(function(){
-        var index = layer.open({type: 1,content:$('#applayer'),title:false,closeBtn:false,shadeClose:true,area: ['320px','100%'],shade: 0.1,offset: ['0', '74px']});
+        var index = layer.open({type: 1,content:$('#applayer'),title:false,closeBtn:false,shadeClose:true,area: ['320px','100%'],shade: 0.1,offset: ['0', '70px']});
         $(".closeLayer").click(function(){
             parent.layer.close(index);
         });
@@ -135,7 +135,7 @@ function nav(app,url) {
             $(this).parent().find('dd').slideToggle('fast');
         });
         $("dd").click(function (){$("dd").removeClass("focus");$(this).addClass('focus')});
-        $('.closemenu').click(function(){$('#subnav').hide();$('#main').css("left","{$user->parent_id?140:214}px")})
+        $('.closemenu').click(function(){$('#subnav').hide();$('#main').css("left","{$user->parent_id?140:210}px")})
         $('.submenu').click(function(){
             $('#subnav').show(); 
             $('#main').css('left','{$user->parent_id?240:314}px');

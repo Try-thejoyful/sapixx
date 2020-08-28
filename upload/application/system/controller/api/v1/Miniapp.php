@@ -12,8 +12,10 @@ use app\common\model\SystemUser;
 use app\common\facade\WechatMp;
 use app\common\facade\WechatProgram;
 use app\common\facade\Alisms;
+use app\common\facade\Upload;
 use think\facade\Request;
 use Exception;
+
 class Miniapp extends Base{
     
     /**
@@ -68,7 +70,7 @@ class Miniapp extends Base{
         $app  = Request::param('app/d');
         $official = WechatMp::isTypes($app);
         if(empty($official)){
-            return view('passport/api/miniapp/bind_official_error');
+            return view('api/bind_official_error');
         }
         if(empty($code)){
             $response = $official->oauth->scopes(['snsapi_base'])->redirect(api(1,'system/miniapp/bindOfficial',$app));
@@ -76,7 +78,7 @@ class Miniapp extends Base{
         }else{
             $view['openid'] = $official->oauth->user()->getID();
             $view['app']    = $app;
-            return view('passport/api/miniapp/bind_official')->assign($view);
+            return view('api/bind_official')->assign($view);
         }
     }
 
@@ -147,6 +149,22 @@ class Miniapp extends Base{
                 $data['code']     = getcode(6);
                 Alisms::setSms($data);
                 return enjson(200,'验证成功',['session_id' =>session_id(),'sms' => $data['code']]);
+            }
+        }
+    }
+ 
+    /**
+     * 商城图片上传图片
+     * @return void
+     */
+    public function upload(){
+        $this->isUserAuth();
+        if(request()->isPost()){
+            $rel = Upload::index(strtolower(create_code($this->member_miniapp_id)).DS.'user');
+            if($rel['error'] == 0){
+                return enjson(200,'成功',$rel['url']);
+            }else{
+                return enjson(204);
             }
         }
     }
