@@ -3,33 +3,33 @@ branches: {
   }
 fileChange:
   /upload:
-    newFile: !uuid '0ae33e12b653dfcb80a3eea114f44af3be663460'
-    oldFile: !uuid '582eea6499b33955de5a2445039d0b15247f6b22'
+    newFile: !uuid 'a331f70b98d770b7b3c392c418b8bcb89ca2a492'
+    oldFile: !uuid '0ae33e12b653dfcb80a3eea114f44af3be663460'
   /upload/application:
-    newFile: !uuid '7a9c1dbd52933f296b30b54c519e42d9cafef78a'
-    oldFile: !uuid '38f8ee695506f9f96d7b80b80c324ef1e16c6b1a'
+    newFile: !uuid '86aa67bdf024c5ed4c383370ea09d7779472b80b'
+    oldFile: !uuid '7a9c1dbd52933f296b30b54c519e42d9cafef78a'
   /upload/application/system:
-    newFile: !uuid 'd34a451c7562604c732e4704da3de16c0e16ce8a'
-    oldFile: !uuid '00abb93f5fac0bed20df56df62ad3a26ea0af29d'
+    newFile: !uuid '54676e2183e0681b96903d36685049fac8866495'
+    oldFile: !uuid 'd34a451c7562604c732e4704da3de16c0e16ce8a'
   /upload/application/system/view:
-    newFile: !uuid 'feac613c0fa405db6f77607d2ec7397e209998fe'
-    oldFile: !uuid '6309f0d5410b9dd125e46b10e00e8d975a274670'
+    newFile: !uuid '13222245b4454199ddd3869f3c83ad7250378690'
+    oldFile: !uuid 'feac613c0fa405db6f77607d2ec7397e209998fe'
   /upload/application/system/view/passport:
-    newFile: !uuid '3f5cdfdb9add92ce11eb07070a037fb66278fb86'
-    oldFile: !uuid '1727e6bc83b947f64fc1cba1ba691be9a3aef17d'
+    newFile: !uuid '0d37a123f2a864f75502a99e6dfeda624b5adfb6'
+    oldFile: !uuid '3f5cdfdb9add92ce11eb07070a037fb66278fb86'
   /upload/application/system/view/passport/bank:
-    newFile: !uuid 'fcccd6d737738ef3fee1d635b195b93a31ea182d'
-    oldFile: !uuid 'f92da3d16a25293cff3f57a1c3b877092bd778f1'
+    newFile: !uuid 'd4677da9b9d84a99c55d037a36766d2d33c2a86c'
+    oldFile: !uuid 'fcccd6d737738ef3fee1d635b195b93a31ea182d'
   /upload/application/system/view/passport/bank/bill.html:
-    newFile: !uuid 'cd544f144931c1655c9512259de9ab8d9e2ec96d'
-    oldFile: !uuid '31f5c87aadbdd96207d4928ed2703de1ad94feb7'
+    newFile: !uuid '31f5c87aadbdd96207d4928ed2703de1ad94feb7'
+    oldFile: !uuid 'cd544f144931c1655c9512259de9ab8d9e2ec96d'
   /upload/application/system/view/passport/bank/index.html:
-    newFile: !uuid 'ca28bd29243ebfe10ea525cb8e6931483e74efc9'
-    oldFile: !uuid 'e5832c8a079edeb980cf3ae76b2925b278a2489b'
+    newFile: !uuid 'c56f8467f59dc923cd266becb2ee7ff4c7948d0a'
+    oldFile: !uuid 'ca28bd29243ebfe10ea525cb8e6931483e74efc9'
   /upload/application/system/view/passport/bank/pay.html:
-    newFile: !uuid '211faa10f0527478486a1d70a5cb526bc58fddf5'
-    oldFile: !uuid '2328192bef35f98c05c6418ad54d9bc522e1f0eb'
-gitCommitId: !uuid '37ece0849f9f06aae13120405cecdf603d1b7338'
+    newFile: !uuid '2328192bef35f98c05c6418ad54d9bc522e1f0eb'
+    oldFile: !uuid '211faa10f0527478486a1d70a5cb526bc58fddf5'
+gitCommitId: !uuid '5c1709f719585f616c39e4fe814c2e8d8480a782'
 renames: {
   }
-revisionId: 77
+revisionId: 78
