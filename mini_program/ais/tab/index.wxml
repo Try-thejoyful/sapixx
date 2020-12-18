@@ -1,0 +1,95 @@
+<skeleton />
+<wxs src="../utils/filter.wxs" module="filter" />
+<van-nav-bar fixed placeholder border="{{false}}" z-index="10" bind:click-left="restLocation" data-lbs="1" custom-class="nav-bar">
+  <view class="cityname" slot="left">
+    <van-icon name="/tab/img/position.png" size="18" custom-class="cityicon" /><text>{{location?address:title}}</text>
+  </view>
+</van-nav-bar>
+<view class="search">
+  <view class="search-input" bindtap="onSearch" ><van-icon name="search" /><text>试一试搜：自助、火锅、烧烤、饮品</text></view>
+</view>
+<!-- 搜索栏 -->
+<view style="margin-bottom:40px" wx:if="{{showbar}}"></view>
+<!-- 已定位 -->
+<block wx:if="{{location}}">
+  <view class="{{showbar?'showbar':''}}" style="top:{{navgationHeight}}px">
+    <van-tabs swipe-threshold="6" bind:change="onClickTab" border="{{ false }}" custom-class="van-tabs" wx:if="{{cate.length > 0}}">
+      <van-tab name="{{item.id}}" title="{{item.name}}" wx:for="{{cate}}" wx:key="this"/>
+    </van-tabs>
+  </view>
+  <!-- 默认首页 -->
+  <view hidden="{{cate_id == 0 ? false : true}}">
+    <view class="indexbg"></view>
+    <!-- Banner广告 -->
+    <swiper class="banner" wx:if="{{adwords.index.length > 0}}" autoplay="true" circular="true" interval="3000" indicator-dots="true">
+      <swiper-item wx:for="{{adwords.index}}" wx:key="this" >
+        <navigator url="{{item.link}}" open-type="{{item.open_type}}" hover-class="none">
+          <van-image width="100%" height="250rpx" src="{{item.picture}}" fit="cover" lazy-load="{{ture}}"/>
+        </navigator>
+      </swiper-item>
+    </swiper>
+    <!-- 图标导航 -->
+    <van-grid wx:if="{{adwords.icon.length > 0}}" column-num="{{adwords.icon.length >= 5 ? 5 : adwords.icon.length}}" border="{{false}}" custom-class="icon">
+      <van-grid-item link-type="{{item.open_type=='switchTab'?'switchTab':item.open_type+'To'}}" icon="{{item.picture}}" text="{{item.title}}" url="{{item.link}}" wx:for="{{adwords.icon}}" wx:key="this" />
+    </van-grid>
+      <!-- 优选推荐 -->
+      <view class="goodbox" wx:if="{{topshop.length > 0}}">
+        <view class="card_title flex">
+          <view class="h1">人气爆款 · 精选推荐</view>
+          <view class="more"><text class="action">{{goodboxCurrent}}</text> / {{topshop.length}}</view>
+        </view>
+        <swiper bindchange="goodbox_swiper" autoplay="true" circular="true" previous-margin="20px" next-margin="20px">
+          <swiper-item wx:for="{{ topshop }}" wx:key="this"><include src="/template/shop/swiper" /></swiper-item>
+        </swiper>
+      </view>
+      <!-- 产品专题 -->
+      <view class="special" wx:if="{{special.length > 0}}" wx:for="{{ special }}" wx:key="this">
+        <navigator url="/packageIndex/pages/shop/special?id={{item.id}}" hover-class="none" class="card_title">
+          <view class="h1">{{item.title}}</view>
+          <view class="h2">
+            <view class="text">{{item.content}}</view>
+            <view class="arrow">查看更多 <van-icon name="arrow" custom-style="top:2px" /></view>
+          </view>
+        </navigator>
+        <block wx:if="{{item.show_type}}">
+          <block wx:if="{{item.goods.length > 0}}">
+            <block wx:for="{{item.goods}}" wx:key="this"><include src="/template/shop/goodbig" /></block>
+          </block>
+        </block>
+        <block wx:else>
+          <van-row gutter="10" wx:if="{{item.goods.length > 0}}">
+            <van-col span="12" wx:for="{{item.goods}}" wx:key="this">
+              <include src="/template/shop/goods" />
+            </van-col>
+          </van-row>
+        </block>
+      </view>
+      <loading  />
+  </view>
+  <!-- 栏目好店 -->
+  <view hidden="{{cate_id == 0 ? true : false}}">
+    <van-grid wx:if="{{sub_cate.length > 0}}" column-num="{{sub_cate.length >= 5 ? 5 : sub_cate.length}}" border="{{false}}" custom-class="sub_icon">
+      <van-grid-item url="/packageIndex/pages/store/list?cate_id={{cate_id}}&cate_sid={{item.id}}&title={{item.title}}" icon="{{item.picture}}" text="{{item.title}}" wx:for="{{sub_cate}}" wx:key="this" />
+    </van-grid>
+    <block wx:if="{{stores.length > 0}}">
+      <view class="stores">
+        <block wx:for="{{stores}}" wx:key="this">
+          <include src="/template/store/list" />
+        </block>
+      </view>
+      <loading show="{{loading}}" />
+    </block>
+    <block wx:else>
+      <error msg="小主~换个栏目试试"/>
+    </block>
+  </view>
+</block>
+<!-- 未定位 -->
+<block wx:else>
+  <view class="error-msg">
+    <view class="weui-msg__desc-primary">未获取到定位<text>\n请检查权限,获得定位权限</text></view>
+    <view class="weui-btn-area">
+      <button bindtap="restLocation" class="weui-btn weui-btn_primary" data-lbs="0">重试</button>
+    </view>
+  </view>
+</block>

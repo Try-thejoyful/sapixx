@@ -1,0 +1,64 @@
+<skeleton />
+<form bindsubmit="onSubmit">
+  <view class="textarea">
+    <van-field name="content" type="textarea" placeholder="请输入内容...(不超过170个字)" autosize="{{ true }}" placeholder-style="padding:5px" custom-style="min-height:120px" border="{{false}}"/>
+    <view class="images">
+      <van-uploader bind:delete="deleteItem" file-list="{{ fileList }}" bind:after-read="afterRead" max-count="6" multiple="{{false}}"/>
+    </view>
+  </view>
+  <view class="textarea">
+    <van-cell size="large" title="选择类型" value="{{themes_name}}" bind:click="onThemes" is-link />
+    <block wx:for="{{tpl.fields}}" wx:key="this">
+    <block wx:if="{{item.types =='selector'}}">
+      <van-field size="large"  readonly="{{true}}" name="{{index}}" label="{{item.title}}" type="{{item.types}}" data-id="{{index}}" bindtap="selector" value="{{item.value}}" placeholder="{{item.placeholder}}" />
+    </block>
+    <block wx:elif="{{item.types =='date'}}">
+      <van-field size="large"  readonly="{{true}}" name="{{index}}" label="{{item.title}}" type="{{item.types}}" data-id="{{index}}" bindtap="selectDate"  value="{{item.value}}" placeholder="{{item.placeholder}}" />
+    </block> 
+    <block wx:else>
+      <van-field size="large" name="{{index}}" label="{{item.title}}" type="{{item.types}}"  value="{{item.value}}" placeholder="{{item.placeholder}}" bind:change="onIpunt" data-id="{{index}}"/>
+    </block> 
+    </block>
+    <block wx:if="{{isAndroid && tpl.is_shop}}">
+      <van-cell size="large" title="下单/预约" use-label-slot>
+        <van-switch name="hidephone" checked="{{ checked }}" bind:change="onChange" size="20px"/>
+      </van-cell>
+      <block wx:if="{{checked}}">
+        <van-field size="large" name="price" label="下单金额￥" placeholder="用户下单金额" type="number" use-button-slot />
+      </block>
+    </block>
+    <van-field size="large" name="telphone" label="联系手机" placeholder="你的联系手机" type="number" border="{{ false }}" />
+  </view>
+  <view class="textarea" wx:if="{{isAndroid}}">
+    <view class="info_title van-hairline--bottom">- 我要置顶 - </view>
+    <van-row>
+      <van-col span="6" wx:for="{{top}}" wx:key="this">
+        <view class="top{{top_day == item.day ? ' select_top':''}}" bindtap="selectTop" data-day="{{item.day}}" data-id="{{index}}" data-money="{{item.money}}">
+          <view class='money'>{{item.money}}元</view>{{item.day}}天
+        </view>
+      </van-col>
+    </van-row>
+  </view>
+  <view class="button">
+    <van-button custom-class="submit-van-button" disabled="{{disabled}}" loading="{{disabled}}" color="#FE6F4A" block round form-type="submit">立即发布</van-button>
+  </view>
+  <loading />
+</form>
+<van-action-sheet show="{{ showThemes }}" actions="{{ themes }}" cancel-text="取消" bind:cancel="onThemes"  bind:select="selectThemes"/>
+<van-popup show="{{ onDate }}" bind:close="selectDate" position="bottom">
+  <van-datetime-picker value="{{ currentDate }}"  min-date="{{ minDate }}"  max-date="{{ maxDate }}"  bind:confirm="onDateConfirm" bind:cancel="selectDate"/>
+</van-popup>
+<van-popup show="{{ onSelector }}" bind:close="selector" position="bottom">
+  <van-picker show-toolbar columns="{{ columns }}" bind:cancel="selector" bind:confirm="onSelector" />
+</van-popup>
+<van-overlay show="{{ vipauth }}">
+  <view class="wrapper">
+    <view class="popup_qun orders_img">
+      <view class="popup_text">认证你的 “<text class="red">城市号</text>” 即可提供下单/预约服务</view>
+      <view class="popup_button">
+        <van-button bind:click="onVipauth" size="small" color="#FFDD00" round custom-style="color:#333">去认证</van-button>
+      </view>
+      <view class="popup_close"><van-icon name="close" color="#FFFFFF" size="40px" bind:click="onClickHide" /></view>
+     </view>
+  </view>
+</van-overlay>

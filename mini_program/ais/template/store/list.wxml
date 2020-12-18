@@ -1,0 +1,17 @@
+<navigator class="store" url="/packageIndex/pages/store/read?store_id={{item.id}}" hover-class="none">
+  <view class="thumb">
+    <van-image width="80px" height="80px" src="{{item.img}}" fit="cover" lazy-load="{{ture}}" radius="5"/>
+  </view>
+  <view class="header">
+    <view class="info">
+      <view class="title">
+        <view class="name">{{item.name}}</view>
+        <view class="address">
+          <van-icon name="location" custom-style="top:2px"/> {{item.address}}
+        </view>
+      </view>
+    </view>
+    <view class="tags"><view class="tag6" wx:for="{{item.tags}}" wx:key="this" wx:for-item="tag">{{tag}}</view></view>
+    <view class="location">约 {{filter.distance(item.latitude,item.longitude,lat,lng)}}</view>
+  </view>
+</navigator>

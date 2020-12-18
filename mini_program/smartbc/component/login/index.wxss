@@ -1,0 +1,11 @@
+@import '../../style/base64.wxss';
+/*加载骨架*/
+.skeleton{
+  position:fixed;z-index: 999;height: 100%;width: 100%;bottom:0px;top:0px;box-sizing: border-box;background-color:rgba(0,0,0,.6)
+}
+/* 锁屏 */
+.login_wrapper {display: flex;align-items: center;justify-content: center;height: 100%;}
+.login_wrapper .login_popup{width:250px;height:250px;background-color: #fff;border-radius: 10px;background-repeat: no-repeat;background-size: 100% 100px;position: relative;font-size: #000;text-align: center;}
+.login_wrapper .login_text{position: absolute;top: 120px;left:10px;right: 10px;font-size: 14px;font-weight: 600;}
+.login_wrapper .login_time{position: absolute;top: 150px;left:10px;right: 10px;font-size: 12px;}.login_wrapper .login_button{position: absolute;bottom:20px;text-align: center;height:30px;left:40px;right: 40px;}
+.login_wrapper .login_btn{margin: 0px 6px;}

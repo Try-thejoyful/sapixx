@@ -22,9 +22,8 @@ class Base extends Api{
         }
         $result = SystemUser::where(['id'=> $ucode])->field('nickname,invite_code,face')->find();
         if(empty($result)){
-            return json(['code'=>204,'msg'=>'没有内容了']);
-        }else{
-            return json(['data'=>$result,'code'=>200,'msg'=>'成功']);
+            return enjson(204);
         }
+        return enjson(200,$result);
     }
 }

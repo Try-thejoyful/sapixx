@@ -1,0 +1,19 @@
+@import 'index.wxss';
+@import '/style/base64.wxss';
+.groupinfo .dis{white-space:normal;height: 60px;}
+.groupinfo .tip{height: 40px;}
+.groupinfo::after{border-bottom:none;}
+.van-image{vertical-align: middle;}
+.address{font-size: 14px; color: #888;}
+.weui-panel .weui-van-cell{--cell-font-size:15px;font-weight:700}
+/* 我的钱包 */
+.groupdata{background-color: #FFF;padding:0px 10px 10px 10px;}
+.monay{text-align: center;padding:10px 0px;background-color: #F2F6F9;border-radius:5px;}
+.monay .sub_monay{font-size:38rpx;height: 30px;}
+.monay .sub_monay text{font-size:24rpx;color: #888;font-weight:400;}
+.monay .sub_title{font-size: 24rpx;color: #888}
+/* 锁屏 */
+.wrapper {display: flex;align-items: center;justify-content: center;height: 100%;}
+.popup_qun{width:250px;height:250px;background-color: #fff;border-radius: 10px;background-repeat: no-repeat;background-size: 100% 120px;position: relative;}
+.popup_qrcode{position: absolute;top:40px;left:40px;right: 40px;font-size: #000;text-align: center;background-color: #FFF;}
+.popup_close{position: absolute;bottom:-60px;text-align: center;left:40px;right: 40px;}

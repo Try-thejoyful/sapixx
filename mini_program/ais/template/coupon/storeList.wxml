@@ -1,0 +1,20 @@
+<navigator class="coupon coupon_act" url="/packageIndex/pages/coupon/views?id={{item.id}}" hover-class="none">
+  <i class="sup_tag icon_blue" wx:if="{{item.types == 1}}">折扣券</i>
+  <i class="sup_tag icon_lime" wx:elif="{{item.types == 2}}">兑换券</i>
+  <i class="sup_tag" wx:else>代金券</i>
+  <view class="coupon_left">
+    <view class="money">
+      <block wx:if="{{item.types == 1}}"><view class="discount dis">{{item.discount}}</view></block>
+      <block wx:elif="{{item.types == 2}}"><view class="discount gift">{{item.amount}}</view></block>
+      <block wx:else><view class="discount rmb">{{item.price}}</view></block>
+      <view class="door">满{{item.howmuch}}元可用</view>
+    </view>
+  </view>
+  <view class="coupon_right">
+    <view class="coupon_info">
+      <view class="coupon_name">{{item.name}}</view>
+      <view class="coupon_tips"><van-icon name="label-o" /> {{item.tips}}</view>
+      <view class="coupon_endtime">创建日期: {{filter.formatDate(item.update_time,'M-D h:m')}}</view>
+    </view>
+  </view>
+</navigator>

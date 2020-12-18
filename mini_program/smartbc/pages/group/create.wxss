@@ -1,0 +1,9 @@
+
+.img image{width: 100%;vertical-align: middle;}
+.body{position: absolute;left:0px;right: 0px;top:180rpx;}
+.stores{margin:10px;background:#FFF;border-radius:10px;padding: 10px}
+.button{padding: 10px}
+/*图片上传*/
+.circle{margin-bottom: 10px;}
+.images{padding:10px 10px 0px 10px;}
+.card_title{padding-left:10px;}

@@ -1,0 +1,16 @@
+<skeleton />
+<view class="tabs">
+  <van-search shape="round" placeholder="输入好店关键词试一试" maxlength="10" bind:search="onSearch" />
+  <van-tabs active="{{cate_id}}" bind:change="onChange" border="{{ false }}">
+    <van-tab wx:for="{{icons}}" wx:key="this" name="{{item.id}}" title="{{item.name}}"></van-tab>
+  </van-tabs>
+</view>
+<view class="stores">
+  <block wx:if="{{stores.length > 0}}">
+    <include src="/component/stores" />
+    <include src="/component/loading" />
+  </block>
+  <block wx:else>
+    <error />
+  </block>
+</view>

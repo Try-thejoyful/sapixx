@@ -1,0 +1,30 @@
+.panel{margin: 0px;margin-bottom: 10px;}
+/* 评论列表 */
+.reply-panel{vertical-align: top;border-radius:5px;background:#FFFFFF;box-sizing: border-box;position:relative;
+display:-webkit-box;display:-webkit-flex;display:flex;padding:10px 10px 0px;}
+.reply-face{width:60rpx;}
+.reply-face .faceimg{width:60rpx;height:60rpx;border-radius:100%;border:1px #F3F3F3 solid;background:#fff;float: left;box-sizing: border-box;position: relative;}
+.reply-face .facevip{position: absolute;bottom: 0px;right:-3px;height:15px;width:15px;border-radius: 50%;}
+.reply-face .facevip .van-image{border:1px #FFf solid;}
+.reply-body{-webkit-box-flex:1;-webkit-flex:1;flex:1;border-bottom: 1px #f7f7f7 solid;}
+.reply-title{box-sizing: border-box;display:-webkit-box;display:-webkit-flex;display:flex;margin-left:20rpx;color: #888;}
+.reply-title .name{font-size:28rpx;-webkit-box-flex:1;-webkit-flex:1;flex:1;}
+.reply-title .time{font-size:26rpx;}
+.reply-text{margin: 0px 10px 10px 10px;position:relative;line-height:1.5;font-size:1rem;color: #333;}
+.reply-action{box-sizing: border-box;display:-webkit-box;display:-webkit-flex;display:flex;margin-left:20rpx;color: #888;
+  line-height: 1.5;padding:5px 5px 5px 0px;}
+.reply-action .name{font-size:28rpx;-webkit-box-flex:1;-webkit-flex:1;flex:1;}
+.reply-action .time{font-size:26rpx;}
+/* 评论 */
+.inputReply{position: fixed;bottom: 0px;left: 0px;right: 0;background: #F7F8FA;box-sizing: border-box;padding: 10px;}
+.inputReply .replyform{display:-webkit-box;display:-webkit-flex;display:flex;align-items:flex-end;background: #FFF;border-radius: 10px;}
+.inputReply .reply-textarea{-webkit-box-flex:1;-webkit-flex:1;flex:1;padding: 10px;}
+.inputReply .reply-textarea .textarea{height:60px;background: #FFF;border-radius: 10px 0px 0px 10px;width: 100%;}
+.inputReply .reply-button{margin:5px;}
+.inputReply .reply-button button{border-radius: 10px;}
+.van-button--default{--button-default-border-color:none}
+.van-button--danger{--button-danger-border-color:none}
+/* 重定义 */
+.van-submit-bar{border-top: 1px #f7f7f7 solid;}
+.submit-btn{box-sizing: border-box;display:-webkit-box;display:-webkit-flex;display:flex;padding: 10px;height: 50px;line-height:30px;font-size: 1rem;}
+.submit-btn text{padding-left: 5px;}

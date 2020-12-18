@@ -160,9 +160,9 @@ class Miniapp extends Base{
     public function upload(){
         $this->isUserAuth();
         if(request()->isPost()){
-            $rel = Upload::index(strtolower(create_code($this->member_miniapp_id)).DS.'user');
+            $rel = Upload::index(strtolower(create_code($this->miniapp_id)).DS.'user');
             if($rel['error'] == 0){
-                return enjson(200,'成功',$rel['url']);
+                return enjson(200,$rel['url']);
             }else{
                 return enjson(204);
             }

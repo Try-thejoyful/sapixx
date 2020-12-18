@@ -1,0 +1,100 @@
+<skeleton />
+<login loginstate="{{loginstate}}" bind:onState="onLoginState"/>
+<view class="header-bg">
+  <block wx:if="{{loginstate}}">
+    <view bindtap="isMp" class="faceimg">
+      <view class="userinfo-face"><open-data type="userAvatarUrl"></open-data></view>
+    </view>
+    <view class="nackname">
+      <view class="userLevel"><open-data type="userNickName"></open-data></view>
+      <view class="ucode">
+        <block wx:if="{{config.user_bindphone}}">邀请码: {{ucode}} <text class="tag" ontap="copyBtn">复制</text></block>
+        <block wx:else><van-tag bindtap="onPhone" size="large" type="success" plain round><van-icon name="phone-o" /> 未绑定手机</van-tag></block>
+      </view>
+    </view> 
+    <navigator url="qrcode" hover-class='none' class="qr"><van-icon name="qr" size="30px" color="#333" /></navigator> 
+  </block>
+  <block wx:else>
+    <view class="faceimg" bindtap="onLogin"><van-image width="100rpx" height="100rpx"  src="../../img/nickname.png" round /></view>
+    <view class="nologin" bindtap="onLogin">
+      <view class="nologintext">请登录/注册账户</view>
+      <van-button custom-class="van-button" size="mini" color="#FFF" custom-style="color:#FF503B" round>立即登录</van-button>
+    </view>
+  </block>
+  <water />
+</view>
+<view class="body">
+  <view class="cardtip">
+    <block wx:if="{{config.store.is_store}}">
+      <view class="text">{{config.group.is_group?'智慧商圈,店铺消费引流好帮手':'创建或加入商圈,让圈友帮你引流'}}</view>
+      <navigator  url="../group/index">立即管理 <van-icon name="arrow" custom-style="top:2px"/></navigator>
+    </block>
+    <block wx:else>
+      <view class="text">开通商家,创建自己的商业生态圈</view>
+      <navigator url="../manage/store/regstore">立即开通 <van-icon name="arrow" custom-style="top:2px"/></navigator>
+    </block>
+  </view>
+  <van-panel custom-class="mystats" wx:if="{{config.store.is_store}}" >
+    <view slot="header" wx:if="{{config.group.is_group == 0}}">
+      <van-cell custom-class="radius" title="我的商圈" is-link value="查看更多" url="../group/index" />
+    </view>
+    <van-row custom-class="monay" bindtap="onMonay">
+      <van-col span="8">
+        <view class="sub_monay"><van-icon name="balance-o" size="26rpx" color="#888"/> {{config.group.order}}</view>
+        <view class="sub_title">成交量</view>
+      </van-col>
+      <van-col span="8">
+        <view class="sub_monay"><van-icon name="sign" size="26rpx" color="#888"/> {{config.group.count}}</view>
+        <view class="sub_title">消费数</view>
+      </van-col>
+      <van-col span="8">
+        <view class="sub_monay"><van-icon name="friends-o" size="24rpx" color="#888"/> {{config.group.help}}</view>
+        <view class="sub_title">互助数</view>
+      </van-col>
+    </van-row>
+    <van-cell custom-class="tip" title-width="70%" title="找不到优惠券?绑定手机号试试" border="{{false}}" wx:if="{{!config.user_bindphone}}">
+      <van-tag bindtap="onPhone" size="large" type="danger" round>立即绑定</van-tag>
+    </van-cell>
+  </van-panel>
+  <van-panel custom-class="mystats" wx:else>
+    <view slot="header"><van-cell custom-class="radius" title="我的账单" is-link value="查看更多" url="../bank/index" /></view>
+    <van-row custom-class="monay" bindtap="onBill">
+      <van-col span="8">
+        <view class="sub_monay"><van-icon name="coupon-o" size="26rpx" color="#888"/> {{config.user_coupon_num}}</view>
+        <view class="sub_title">优惠券</view>
+      </van-col>
+      <van-col span="8">
+        <view class="sub_monay"><van-icon name="sign" size="26rpx" color="#888"/> {{config.user_order_num}}</view>
+        <view class="sub_title">买单数</view>
+      </van-col>
+      <van-col span="8">
+        <view class="sub_monay"><van-icon name="balance-o" size="24rpx" color="#888"/> {{config.user_save_money}}</view>
+        <view class="sub_title">已省钱</view>
+      </van-col>
+    </van-row>
+    <van-cell custom-class="tip" title-width="70%" title="找不到优惠券?绑定手机号试试" border="{{false}}" wx:if="{{!config.user_bindphone}}">
+      <van-tag bindtap="onPhone" size="large" type="danger" round>立即绑定</van-tag>
+    </van-cell>
+  </van-panel>
+  <van-cell-group>
+    <van-panel custom-class="mytool">
+     <view slot="header"><van-cell custom-class="radius" title="我的工具"  border="{{false}}"/></view>
+      <van-grid column-num="3">
+        <van-grid-item icon="../../img/consume.png" text="我的账单" url="../bank/index" wx:if="{{config.store.is_store}}"/>
+        <van-grid-item icon="../../img/pos.png" text="商家入驻" url="../manage/store/regstore" info="加盟" wx:else/>
+        <van-grid-item icon="../../img/coupon.png" text="优惠券" url="../coupon/user" info="{{config.user_coupon_num > 0?config.user_coupon_num:''}}"/>
+        <van-grid-item icon="../../img/iphone.png" text="手机号" url="../helper/bindphone" dot="{{config.user_bindphone?false:true}}" />
+      </van-grid>
+    </van-panel>
+  </van-cell-group>
+  <van-cell-group>
+   <van-cell title="商家管理" icon="../../img/store.png" url="../manage/index" is-link wx:if="{{config.store.is_store}}" border="{{false}}" />
+  </van-cell-group>
+  <van-cell-group>
+   <van-cell title="联系客服" value="{{config.service_telephone}}" icon="phone-o" bindtap="callPhone" data-phone="{{config.service_telephone}}" is-link />
+    <button class="openSetting" open-type="contact"><van-cell title="在线客服" icon="chat-o" is-link /></button>
+    <button class="openSetting" open-type="feedback"><van-cell title="意见反馈" icon="question-o" is-link/></button>
+    <button class="openSetting" open-type="openSetting"><van-cell title="微信权限" icon="info-o" is-link  border="{{false}}"/></button>
+  </van-cell-group>
+  <loading />
+</view>

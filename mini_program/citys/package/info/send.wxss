@@ -1,0 +1,25 @@
+.info{text-align: center;font-size: 12px;color:rgba(69,90,100,.6);line-height:40px}
+.textarea{margin:10px;background: #FFF;border-radius: 10px;}
+.textarea .van-cell{border-radius: 10px;}
+.van-field__input--textarea{--field-text-area-min-height:120px}
+.images{padding: 0px 10px;}
+.card_title{padding:10px 0px 0px 10px;margin-bottom:0px;}
+.submit-van-button{--button-normal-font-size:16px}
+/*置顶样式*/
+.top{border: 1px #888 dotted;color:#333;line-height:20px;background: #fff;margin:5px;font-size: 12px;text-align: center;padding:10px;border-radius:3px}
+.top .money{color:#ee0a24;font-size:16px;}
+.top .money::before{content:'￥';font-size:24rpx;}
+.select_top{background: #FE6F4A;color:#FFF;} 
+.select_top .money{color:#FFF;}
+.info_title{text-align: center;line-height:40px;font-size: 14px}
+/*按钮*/
+.button{margin:0px 10px}
+/* 锁屏 */
+.wrapper {display: flex;align-items: center;justify-content: center;height: 100%;}
+.popup_qun{width:250px;height:250px;background-color: #fff;border-radius: 10px;background-repeat: no-repeat;background-size: 100% 120px;position: relative;z-index:4;}
+.popup_text{position: absolute;top: 130px;left:40px;right: 40px;font-size: #000;text-align: center;}
+.popup_button{position: absolute;bottom:20px;text-align: center;height:30px;left:40px;right: 40px;}
+.popup_button .van-button{margin: 0px 3px;}
+.popup_time{position: absolute;top: 160px;left:40px;right: 40px;font-size: #000;text-align: center;}
+.popup_close{position: absolute;bottom:-60px;text-align: center;left:40px;right: 40px;}
+.van-goods-action{z-index: 5;}

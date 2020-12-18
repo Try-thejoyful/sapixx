@@ -1,0 +1,17 @@
+<skeleton />
+<van-search shape="round" placeholder="输入好店关键词试一试" bind:search="onSearch" />
+<!-- 图标链接 -->
+<view class="icon_row" wx:if="{{icons.length > 0}}">
+  <navigator wx:for="{{icons}}" wx:key="this" url="lists?cate_id={{item.id}}" class="icon_col">
+    <image src="{{item.picture}}" mode="widthFix" />
+    <view class="icon_title">{{item.title}}</view>
+  </navigator>
+</view>
+<!-- 好店 -->
+<view class="stores" wx:if="{{stores.length > 0}}">
+  <view class="card_title">
+    <view class="h1">附近好店</view>
+  </view>
+  <include src="/component/stores.wxml" />
+  <include src="/component/loading" />
+</view>

@@ -1,0 +1,22 @@
+
+<form id="form" action="{:url('citys/page/update')}" method="post">
+    <div class="titlebar"><i class="iconfont icon-license"></i>免责申明</div>
+    <input name="type" value="1" type="hidden">
+    <table class="formtable">
+        <tr>
+            <td colspan="2">
+                <textarea class="textarea ui-editor" name="disclaimer">{:dehtml($companyInfo->disclaimer??'')}</textarea>
+            </td>
+        </tr>
+        <tr><th></th>
+            <td>
+                <input type="submit" value="确定" class="button button-blue submit" />
+            </td>
+        </tr>
+    </table>
+</form>
+<script type="text/javascript">
+    Do('base','layer','form','editor',function () {
+        $('#form').isForm({'upload':'{:url("system/passport.common/upload")}'});
+    })
+</script>

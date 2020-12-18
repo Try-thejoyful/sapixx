@@ -1,0 +1,13 @@
+<skeleton />
+<wxs src="../../utils/filter.wxs" module="filter"/>
+<view class="showbar">
+  <van-tabs border="{{ false }}" active="{{ activeIndex }}" sticky color="#FFDD00" bind:change="onChange">
+    <van-tab title="全部券" /><van-tab title="满减券" /><van-tab title="满折券" /><van-tab title="已失效" />
+  </van-tabs>
+</view>
+<view class="body">
+  <block wx:for="{{coupon}}" wx:key="this" wx:if="{{coupon.length}}">
+    <include src="component/couponUser" />
+  </block>
+  <loading />
+</view>

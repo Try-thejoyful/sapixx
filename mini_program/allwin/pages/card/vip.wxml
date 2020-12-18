@@ -1,0 +1,111 @@
+<skeleton />
+<view class="topbg"></view>
+<view class='body'>
+  <view class="card_id gray">
+    <view class='card-face'><open-data type="userAvatarUrl"></open-data></view>
+    <view class='card-title'>
+      <view class='card-name'><open-data class="user-admin onelist-hidden" type="userNickName"></open-data></view>
+      <view class='card-text'>
+        <van-tag round wx:if="{{vip.isvip}}" type="success">{{vip.icard.name}}</van-tag>
+        <van-tag round wx:else>未加入会员</van-tag>
+      </view>
+    </view>
+    <view class="card-tr">
+      <text wx:if="{{vip.isvip}}"> {{vip.num}} 个粉丝\n贡献收益</text>
+      <text wx:else>已有 {{vip.num}} 人\n加入会员</text>
+    </view>
+    <view class="card-open" wx:if="{{onVip}}">
+      <view class="card-open-text">
+      <block wx:if="{{vip.isvip}}">粉丝已为你创造 {{vip.icard.income_money}} 元收益</block>
+      <block wx:else>{{config.vip_behind_text}}</block>
+      </view>
+      <van-button round plain type="warning" size="small" icon="qr" bind:click="qrcode">邀好友一起会员</van-button>
+    </view>
+    <view class="card-open" wx:else>
+      <view class="card-open-text">当前城市未开通会员服务</view>
+    </view>
+    <view class="card-bg"></view>
+  </view>
+  <view class="cardtip">
+    <view class="text" bindtap="onStore">{{vip.isvip ? vip.icard.title : config.vip_front_text}}</view>
+    <view bindtap="onRules">查看协议 <van-icon name="arrow" custom-style="top:2px"/> </view>
+  </view>
+  <view class="panel cell">
+    <van-cell title="专属客服" icon="service-o" border="{{ false }}" size="large">
+      <van-button type="primary" size="small" icon="chat-o" round  bind:click="onClickHide"> 添加专属客服 </van-button>
+    </van-cell>
+  </view>
+  <block wx:if="{{onVip}}">
+    <!-- 按钮状态 -->
+    <block wx:if="{{vip.isvip}}">
+      <view class="button" wx:if="{{vip.is_up}}">
+        <van-button bind:click="doPayment" size="small" type="primary" color="#FFDD00" custom-style="color:#333" round block>
+          <block wx:if="{{vip.card.price}}">{{vip.card.price}} 元 立即升级 {{vip.card.name}}</block>
+          <block wx:else>免费升级 {{vip.card.name}}</block>
+        </van-button>
+      </view>
+    </block>
+    <view class="button" wx:else>
+      <van-button bind:click="onClose" size="small" type="primary" color="#FFDD00" custom-style="color:#333" round block
+      >
+        <block wx:if="{{vip.card.price}}">{{vip.card.price}} 元 立即开通 {{vip.card.name}}</block>
+        <block wx:else>免费开通 {{vip.card.name}}</block>
+      </van-button>
+    </view>
+    <!-- 升级的会员特权 -->
+    <view class="panel" wx:if="{{vip.is_up}}">
+      <view class="panel_title">{{vip.card.name}}特权</view>
+      <view class="panel_rule"><rich-text nodes="{{vip.card.rule}}" space="nbsp"></rich-text></view>
+    </view>
+    <!-- 不升级的会员特权 -->
+    <view class="panel" wx:else>
+      <view class="panel_title">会员特权</view>
+      <view class="panel_rule"><rich-text nodes="{{vip.icard.rule}}" space="nbsp"></rich-text></view>
+    </view>
+    <block wx:if="{{vip.is_up}}">
+      <view class="panel_title">{{vip.isvip ? '升级就送' : '开通即送'}}</view>
+      <view class="panel-body">
+        <view class="coupon coupons" wx:for="{{coupon}}" wx:key="this">
+          <view class="coupon_text">
+            <navigator hover-class="none" class="coupon_left" url="../coupon/views?id={{item.id}}">
+              <view class="count_price"><text class="price">{{item.price}}</text></view>
+              <view class="coupon_name">{{item.name}}</view>
+              <view class="count_tips">{{item.tips}}</view>
+            </navigator>
+          </view>
+          <view class="status">
+            <text class="money">{{item.amount}}\n<text class="tip">{{item.types?'折扣券':'抵扣券'}}</text></text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+  <include src="/component/loading" />
+</view>
+<van-dialog title="邀请人" use-slot show="{{ show }}" show-cancel-button bind:close="onClose" bind:confirm="doPayment">
+  <view class="user">
+    <view class="faceimg"><image mode="widthFix" src="{{ucode_user.face}}"></image></view>
+    <view class="nackname">{{ucode_user.nickname}}</view> 
+  </view>
+  <view class='inputucode'>
+    <input name="ucode" class="input" value="{{ucode}}" placeholder="邀请码,没有可不填写" bindinput="inputCode" />
+  </view>
+</van-dialog>
+<van-overlay show="{{ overlay }}" z-index="10">
+  <view class="wrapper">
+    <view class="popup_qun qun_img">
+      <view class="popup_text"><text>点击“去回复”,发送“<text class="red">400</text>”\n立即添加我哦</text></view>
+      <view class="popup_button"><van-button round open-type="contact" size="small" color="#FFDD00" custom-style="color:#333">去回复</van-button></view>
+      <view class="popup_close"><van-icon name="close" color="#FFFFFF" size="40px" bind:click="onClickHide"/></view>
+     </view>
+  </view>
+</van-overlay>
+<van-overlay show="{{ coupon_show }}" wx:if="{{coupon_aumont}}">
+  <view class="wrapper">
+    <view class="popup_qun orders_img">
+      <view class="popup_text"><text>会员开通成功\n 赠价值 “<text class="red price">{{coupon_aumont}}</text>” 元礼包</text></view>
+      <view class="popup_button"><van-button round bind:click="onCoupon" size="small" color="#FFDD00" custom-style="color:#333">去查看</van-button></view>
+      <view class="popup_close"><van-icon name="close" color="#FFFFFF" size="40px" bind:click="onCouponHide"/></view>
+     </view>
+  </view>
+</van-overlay>
