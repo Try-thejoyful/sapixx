@@ -7,10 +7,10 @@ SAPI++是基于微信公众号小程序SaaS运营框架，已包含多个官方�
 
 ###### QQ群（703648789）
 
-![输入图片说明](https://images.gitee.com/uploads/images/2020/1218/115100_70539898_3889.jpeg "222.jpg")
+![QQ扫码加群](https://images.gitee.com/uploads/images/2020/1218/115309_1cb370a4_3889.jpeg "222.jpg")
 
 ###### 微信群
-![输入图片说明](https://images.gitee.com/uploads/images/2020/1218/114734_6577d4b4_3889.jpeg "111.jpg")
+![微信扫码加好友](https://images.gitee.com/uploads/images/2020/1218/114734_6577d4b4_3889.jpeg "111.jpg")
 
 ### 已开源应用 9个支持SaaS版本的应用
 
