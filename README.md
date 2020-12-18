@@ -4,9 +4,12 @@ SAPI++是基于微信公众号小程序SaaS运营框架，已包含多个官方�
 简单、方便、快捷 官方网站 https://www.sapixx.com
 
 ### 所有开源应用全是前后端未加密开源
+QQ群（703648789）
+![输入图片说明](https://images.gitee.com/uploads/images/2020/1218/114932_6a449114_3889.jpeg "222.jpg")
+微信群
+![输入图片说明](https://images.gitee.com/uploads/images/2020/1218/114734_6577d4b4_3889.jpeg "111.jpg")
 
 ### 已开源应用 9个支持SaaS版本的应用
-
 
 ##### 闪客多店[前后端开源] https://uc.sapixx.com/review/9.html
 > 模式商城、区别于传统商城,买一赠二、提一卖二、成交返利、分销推广
