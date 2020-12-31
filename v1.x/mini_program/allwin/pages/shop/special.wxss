@@ -1,0 +1,14 @@
+page{background: #FFF}
+/* 标题 */
+.special{position: relative;height:180px;}
+.goodbox{margin:10px;}
+.goods image{border-radius:5px;}
+.goods .goods-title{overflow: hidden;word-break: break-word;text-overflow: ellipsis;font-size:28rpx;font-weight:600;padding:5px 0px;height:70rpx;line-height:40rpx;}
+.goods .goods-price {height:30px;line-height:30px;padding:10px 0px}
+.goods .goods-price .sell{color:#f23030;font-size: 16px;font-weight:500}
+.goods .goods-price .market{color:#999;font-size: 12px;text-decoration:line-through;padding-left: 10px}
+.goods .goods-tags{display:-webkit-box;display:-webkit-flex;display:flex;margin:3px 0px;height:16px;}
+.vipprice{display:-webkit-box;display:-webkit-flex;display:flex;font-size:18rpx;line-height:36rpx;margin-right: 5px;}
+.vipprice .vipprice_title{background:#39332e;color: #fddeaf;padding:0px 5px;border-radius: 5rpx 0px 0px 5rpx;}
+.vipprice .vipprice_price{background:#fddeaf;padding:0px 5px;border-radius: 0rpx 5rpx 5rpx 0rpx;}
+.vipcoupon{border:1px #ff445d solid;color:#ff445d;font-size:18rpx;line-height:32rpx;padding: 0px 5px;border-radius: 5rpx}

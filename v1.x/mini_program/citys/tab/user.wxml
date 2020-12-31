@@ -1,0 +1,79 @@
+<skeleton show="{{skeleton}}"/>
+<login loginstate="{{loginstate}}" bind:onState="onLoginState"/>
+<view class="scroll-container">
+<van-nav-bar border="{{false}}" custom-class="{{showbar?'':'showbar'}}" fixed >
+  <view slot="left" class="nav-bar-left">
+    <view>{{showbar?mp.title:''}}</view>
+  </view>
+</van-nav-bar>
+<!-- 我登录城市号 -->
+<view class="header" style="padding-top:{{navgationHeight}}px" wx:if="{{!loginstate}}">
+  <view class="faceimg" bindtap="onLogin"><van-image width="100rpx" height="100rpx"  src="/tab/img/nickname.png" round /></view>
+  <view class="nologin" bindtap="onLogin">
+    <view class="nologintext">登录/注册账户</view>
+    <van-button custom-class="van-button" size="small" color="#FFF" custom-style="color:#FF503B" round>立即登录</van-button>
+  </view>
+</view>
+<!-- 未开通城市号 -->
+<view class="header" style="padding-top:{{navgationHeight}}px" wx:if="{{loginstate && !on_mp}}">
+  <view class="faceimg"><view class="userinfo-face"><open-data type="userAvatarUrl"></open-data></view></view>
+  <view class="nologin" catchtap="onUrl" data-url="/package/info/edit">
+    <view class="nologintext"><open-data type="userNickName"></open-data></view>
+    <van-button plain  custom-class="van-button" size="small" round>开通城市号</van-button>
+  </view>
+  <!-- <view class="qr" catchtap="onUrl" data-url="/package/info/edit">
+    <van-icon custom-class="qricon" name="more-o" size="30px" color="#FFF" />
+  </view> -->
+</view>
+<!-- 登录并开通 -->
+<block wx:if="{{loginstate  && on_mp}}">
+  <view class="headerbg" style="background-image:url('{{mp.skin}}');">
+  <view class="profile-header" style="padding-top:{{navgationHeight}}px">
+    <view class="profile-detail">
+      <navigator hover-class="none" url="/package/info/edit" class="setting">
+        <van-icon name="setting-o" size="26" color="#333"/>
+      </navigator>
+      <view class="profile-face" catchtap="onUrl" data-url="/package/info/edit">
+        <view class="face-imaes">
+          <van-image width="4rem" height="4rem" src="{{mp.logo}}" round />
+          <view class="svip" ><van-image width="1rem" height="1rem" src="/img/v1.png" round /></view>
+        </view>
+      </view>
+      <view class="profile-info">
+        <view class="profile-name">{{mp.title}}</view>
+        <view class="profile-fans">
+          <view class="fans-date">粉丝<text>{{mp.fans}}</text></view>
+          <view class="fans-date">关注<text>{{mp.like}}</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="profile-tags" wx:if="{{mp.tags.length > 0}}">
+      <block wx:for="{{mp.tags}}" wx:key="this" wx:for-index="key"><view class="tag{{key}}">{{item}}</view></block>
+    </view>
+    <view class="profile-desc">
+      <block wx:if="{{mp.is_vip}}">
+        <view class="profile-item">
+          <view class="desc-name"><van-icon name="/img/icon-vip.png" size="16px" custom-class="desc-icon" /></view>
+          <view class="desc-text">{{mp.vip_title}}</view>
+        </view>
+        <view class="profile-item">
+          <view class="desc-name"><van-icon name="/img/icon-vip.png" size="16px" custom-class="desc-icon" /></view>
+          <view class="desc-text">{{mp.vip_about}}</view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="profile-item">
+          <view class="desc-name"><van-icon name="/img/icon-about.png" size="16px" custom-class="desc-icon" /></view>
+          <view class="desc-text">{{mp.note}}</view>
+        </view>
+      </block>
+    </view>
+  </view>
+  </view>
+</block>
+<block wx:for="{{info}}" wx:key="this" wx:for-index="key">
+  <include src="/template/lists.wxml" />
+</block>
+<loading show="{{loading}}" />
+</view>
+<send icon="plus" name="发布" bindtap="send" />

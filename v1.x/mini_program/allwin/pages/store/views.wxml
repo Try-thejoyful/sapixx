@@ -1,0 +1,60 @@
+<skeleton />
+<view class="hot">点这里~发送给朋友</view>
+<view class="stores">
+  <view class="store">
+    <view class="v-thumb"><van-image width="80px" height="80px" src="{{store.img}}" fit="cover" lazy-load="{{ture}}" bindtap="previewImage"/></view>
+    <view class="v-content">
+      <view class="v-title">{{store.name}}</view>
+      <view class="v-info"><van-tag color="#FFF3E0" text-color="#F4511E">{{store.tips}}</van-tag></view>
+      <view class="v-tags"><van-tag wx:for="{{store.tags}}" wx:key="this" wx:for-item="tag" color="#FFF3E0" text-color="#F4511E" plain>{{tag}}</van-tag></view>
+    </view>
+    <view class='v-tag'>
+      <van-icon bindtap="onLike" name="{{like}}" color="{{like_color}}" size="28px" />
+    </view>
+  </view>
+</view>
+<view class="store_icon">
+  <van-grid column-num="{{card_num?4:3}}" border="{{ false }}">
+    <van-grid-item icon="paid" url="../index/dopay?store_id={{store.id}}" text="买单" dot/>
+    <van-grid-item icon="discount" url="../shop/store?store_id={{store.id}}" text="优选" info="{{shop_num? shop_num:''}}"/>
+    <van-grid-item icon="coupon-o" url="../coupon/store?store_id={{store.id}}" text="赠品" info="{{coupon_num?coupon_num:''}}"/>
+    <van-grid-item icon="idcard" url="../card/store?store_id={{store.id}}" text="活动" dot wx:if="{{card_num > 0}}" />
+  </van-grid>
+</view>
+<view class="store_card" wx:if="{{shop.length}}">
+  <view class="card_title"><view class="h1">店长推荐</view></view>
+  <van-row custom-class="goods" gutter="10" wx:for="{{shop}}" wx:key="this" wx:for-item="goods" bindtap="onShop" data-id="{{goods.id}}">
+    <van-col span="10">
+        <van-image width="100%" height="180rpx" src="{{goods.img}}" fit="cover" lazy-load="{{ture}}"/>
+    </van-col>
+    <van-col span="14">
+      <view class="goods-title">{{goods.name}}</view>
+      <view class="goods-price">
+        <text class="sell">￥{{goods.sell_price}}</text>
+        <text class="market">￥{{goods.market_price}}</text>
+      </view>
+    </van-col>
+  </van-row>
+</view>
+<view class="store_card" wx:if="{{coupon.length}}">
+  <view class="card_title"><view class="h1">赠品优惠</view></view>
+  <block wx:for="{{coupon}}" wx:key="this">
+    <include src="/component/coupon" />
+  </block>
+</view>
+<view class="store_card">
+  <view class="card_title"><view class="h1">门店信息</view></view>
+  <van-cell title-width="60%" title="{{store.name}}" icon="location-o" label="{{store.address}}" border="{{ false }}" bindtap="maps" value="约 {{store.distance}}" is-link />
+  <van-cell bindtap="callPhone" data-phone="{{store.telphone}}" title="{{store.telphone}}" is-link icon="phone-o" border="{{ false }}" />
+  <van-cell title="{{store.work_time}}" icon="clock-o" border="{{ false }}" />
+</view>
+<view class="store_card" wx:if="{{store.chain.length}}" wx:for="{{store.chain}}" wx:key="this">
+  <van-cell title-width="60%" title="{{item.title}}" icon="location-o" label="{{item.address}}" border="{{ false }}" bindtap="maps" value="约 {{item.distance}}" />
+  <van-cell bindtap="callPhone" data-phone="{{item.telphone}}" title="{{item.telphone}}" icon="phone-o" border="{{ false }}"/>
+</view>
+<include src="/component/loading" />
+<van-popup show="{{ onLike }}" overlay="{{false}}" custom-class="likepopup">
+  <van-transition name="fade-down" show="{{ onLike }}">
+    <van-icon name="{{like}}" color="{{like_color}}" size="50px" />
+  </van-transition>
+</van-popup>

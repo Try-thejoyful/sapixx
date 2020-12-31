@@ -1,0 +1,10 @@
+/*商品*/
+.body{position: relative;top:10px;margin-bottom:90px;z-index:2;padding: 0px 10px;}
+.title{padding: 5px 10px;font-size: #363533;}
+.panel-field,.store_card{background: #FFF;border-radius:10px;margin-bottom: 10px;box-shadow: 0 0 40rpx rgba(0, 0, 0, 0.1);}
+.panel-field{margin:0px 0px 10px 0px}
+.store_card{padding:0px 10px;}
+.van-button--warning{--button-warning-background-color:#FFDD00;--button-warning-color:#363533;--button-warning-border-color:#FFDD00}
+/* 优惠券 */
+.coupon_text{background: #FFFFFF;}
+.van-submit-bar__tip {text-align: center;}

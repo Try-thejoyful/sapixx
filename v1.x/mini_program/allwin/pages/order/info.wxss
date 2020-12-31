@@ -1,0 +1,6 @@
+.tabs{position: fixed;top:0px;left:0px;right: 0px;z-index:1;}
+.store_body{margin-top:55px;}
+.footer{text-align: right;}
+.van-cell__value{--cell-value-color:#ee0a24;font-size:32rpx;}
+.van-cell__value::before{content: '￥';font-size:22rpx;}
+.van-panel{margin:10px;}

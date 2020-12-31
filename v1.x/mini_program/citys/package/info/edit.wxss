@@ -1,0 +1,28 @@
+.showbar{position: fixed;top:0px;left:0px;right: 0px;z-index:2;}
+/* 粉丝数据 */
+.headerbg{position:relative;background-repeat: no-repeat;background-position: 50%;}
+.profile-header{position: relative;text-align: center;}
+.overlay {opacity: .7;position: absolute;left: 0;top: 0;right: 0;bottom: 0;width: 100%;height: 100%;background: linear-gradient(180deg,rgba(0,0,0,.01) 40%,rgba(0,0,0,.95));}
+.profile-header .txt-shadow{font-size: 1.125rem;vertical-align: middle;}
+.profile-header .profile-face{width:4.375rem;height: 4.375rem;border-radius: 50%;position: relative;display: inline-block;padding: .25rem;background-color: hsla(0,0%,100%,.4);}
+.profile-header .profile-face::before {border: .36px solid rgba(0,0,0,.05);content: "";position: absolute;z-index: 2;top: 0;right: 0;bottom: 0;left: 0;border: 1px solid rgba(0,0,0,.05);border-radius: 50%;}
+.profile-header .profile-face .authvip{position: absolute;bottom: 2px;right:8px;height:1rem;width: 1rem;border-radius: 50%;}
+.profile-header .profile-face .authvip .van-image{border:1px #FFf solid;}
+.profile-header .profile-detail{position: relative;text-align: center;color: #FFF;}
+.profile-detail .profile-name{padding: .625rem 0;text-shadow: 0 1px 1px rgba(0,0,0,.5);}
+.profile-header .profile-fans{line-height: 1.125rem; font-size:.75rem;}
+.profile-header .fans-date{display: inline-block;position: relative;padding-left: .625rem;margin-left: .625rem;}
+.profile-header .fans-date:before {content: "";width: 100%;height: 80%;position: absolute;top: 10%;left: 0;border-left: 1px solid hsla(0,0%,100%,.3);}
+.profile-header .fans-date:first-child{padding-left:0;margin-left:0;}
+.profile-header .fans-date:first-child:before{border-left:none;}
+.profile-header .fans-date text{font-family: Arial;margin-left: .3125rem;}
+.profile-header .profile-desc {position: relative;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;padding:.4rem .8rem .8rem .8rem;line-height: 1.125rem;font-size: .75rem;color: #fff;text-shadow: 0 1px 1px rgba(0,0,0,.5);}
+.profile-header  .setting{position: absolute;bottom:40px;right:30px;}
+.title{font-size:16px;color:#333;padding:20px;line-height: 22px}
+.title text{font-size: 12px;color: #888}
+.button{padding: 10px 50px;text-align: center;}
+
+.card {margin: 10px;background: #FFF;border-radius: 10px;padding: 10px;}
+.card_title{position:relative;clear: both;display:-webkit-box;display:-webkit-flex;display:flex;line-height: 20px;margin-bottom: 5px;padding: 10px;}
+.card_title .h1{font-size:1rem;font-weight: 600;}
+.card_title .text{-webkit-box-flex:1;-webkit-flex:1;flex:1;box-sizing: border-box;color: #999;padding-left: 5px;}

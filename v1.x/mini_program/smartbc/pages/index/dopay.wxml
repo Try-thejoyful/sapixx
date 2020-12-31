@@ -1,0 +1,58 @@
+<skeleton />
+<wxs src="../../utils/filter.wxs" module="filter"/>
+<keyboard show="{{showKeyboard}}" bind:onKey="onKeyboard" bind:show="showKeyboard"/>
+<view class="header">
+  <view class="store_name"><van-icon name="shop-o" size="18px" custom-style="top:3px"/> {{store.name}}</view>
+  <view class="money" catchtap="showKeyboard">
+    <text class="input_label">￥</text>
+    <text class="input_money {{!isInput&&'gray'}}">
+      <block wx:if="{{!isInput}}">0.00</block>
+      <block wx:else>{{input_money}}</block>
+    </text>
+    <text class="cursor {{showKeyboard&&'hide'}}"></text>
+  </view>
+  <view class="info">
+    <view class="coupon_hot">
+      <view class="fn-left">
+        <van-icon name="coupon-o" size="26" custom-style="top:3px"/>
+      </view>
+      <view class="fn-left coupon_count">
+        <text class="red">{{coupon_user.length}}</text> 张可用</view>
+    </view>
+    <view class="price_info">
+      <view class="fn-right">已优惠￥
+        <text class="red">{{discount_money}}</text> 小计
+        <text class="red">{{amount}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+<view class="body">
+  <block wx:for="{{coupon_user}}" wx:key="this" wx:if="{{coupon_user.length}}">
+    <view class="coupon {{item.is_get_coupon?'coupon_act':''}} {{item.is_end?'disabled':''}}" catchtap="selectCouponUser" data-key="{{index}}" data-id="{{item.id}}">
+      <i class="coupon_icon coupon_icon_ylling"></i>
+      <view class="coupon_left">
+        <view class="money">
+          <block wx:if="{{item.types}}"><view class="discount dis">{{item.discount}}</view></block>
+          <block wx:else><view class="discount rmb">{{item.price}}</view></block>
+          <view class="door">满{{item.howmuch}}元可用</view>
+        </view>
+      </view>
+      <view class="coupon_right">
+        <view class="coupon_info coupon_checkbox">
+          <view class="coupon_rule">
+            <view class="coupon_name">{{item.name}}</view>
+            <view class="coupon_tips"><van-icon name="label-o" /> {{item.tips}}</view>
+            <view class="coupon_endtime">到期时间：{{filter.formatDate(item.end_time,'M-D h:m')}}</view>
+          </view>
+          <view class="checkbox">
+            <van-checkbox checked-color="#07c160" value="{{coupon_user_id == item.id?true:false}}"></van-checkbox>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+  <loading />
+</view>
+<!-- 支付Bar -->
+<van-submit-bar loading="{{disabled}}" disabled="{{ disabled }}" price="{{amount*100}}" button-text="立即买单" bind:submit="doSubmitPay" button-type="primary"></van-submit-bar>

@@ -1,0 +1,8 @@
+<view class="nav-left-back" style="{{border?'border:1px #ededed solid':'border:none'}}">
+  <view class="lefticon {{border?'leftbar':''}}" catchtap="onClickLeft">
+    <van-icon custom-style="top:-3px" name="arrow-left" size="18" color="{{border?'#000':'#333'}}"/>
+  </view>
+  <view class="homeicon" catchtap="onClickHome">
+    <van-icon custom-style="top:-3px" name="wap-home-o" size="18" color="{{border?'#000':'#333'}}"/>
+  </view>
+</view>

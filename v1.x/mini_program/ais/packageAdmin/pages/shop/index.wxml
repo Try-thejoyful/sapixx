@@ -1,0 +1,22 @@
+<view class="header">
+	<view class="title">昨日交易金额</view>
+	<view class="amount">6536.65</view>
+	<view class="weui-flex">
+		<view class="weui-flex__item">
+			<view class="sub_title"><van-icon name="friends-o" /> 订单数量</view>
+			<view class="sub_amount">6565</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="sub_title"><van-icon name="manager-o" /> 核销订单</view>
+			<view class="sub_amount">404</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="sub_title"><van-icon name="coupon-o" /> 订单金额</view>
+			<view class="sub_amount">4040.65</view>
+		</view>
+	</view>
+	<view class="bill"><van-cell title="优选订单" is-link border="{{ false }}" icon="bill-o" size="large" url="bill"/></view>
+</view>
+<view class="page_card">
+	
+</view>

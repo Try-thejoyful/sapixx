@@ -1,0 +1,55 @@
+<skeleton />
+<van-nav-bar border="{{false}}" custom-class="{{showbar?'':'showbar'}}" fixed>
+  <view slot="left" style="padding-top:35px"><back border="{{showbar?true:false}}" /></view>
+</van-nav-bar>
+<view class="headerbg" style="background-image:url('{{mp.skin}}');">
+<view class="profile-header" style="padding-top:{{navgationHeight}}px">
+  <view class="profile-detail">
+    <!-- <navigator url="edit" class="setting"><van-icon name="qr" size="26" color="#333"/></navigator> -->
+    <view class="profile-face">
+      <view class="face-imaes">
+        <van-image width="4rem" height="4rem" src="{{mp.logo}}" round />
+        <view class="svip" ><van-image width="1rem" height="1rem" src="/img/v1.png" round /></view>
+      </view>
+    </view>
+    <view class="profile-info">
+      <view class="profile-name">{{mp.title}}</view>
+      <view class="profile-fans">
+        <view class="fans-date">粉丝<text>{{mp.fans}}</text></view>
+        <view class="fans-date">关注<text>{{mp.like}}</text></view>
+      </view>
+    </view>
+  </view>
+  <view class="profile-tags" wx:if="{{mp.tags.length > 0}}">
+    <block wx:for="{{mp.tags}}" wx:key="this" wx:for-index="key"><view class="tag{{key}}">{{item}}</view></block>
+  </view>
+  <view class="profile-desc">
+    <block wx:if="{{mp.is_vip}}">
+      <view class="profile-item">
+        <view class="desc-name"><van-icon name="/img/icon-vip.png" size="16px" custom-class="desc-icon" /></view>
+        <view class="desc-text">{{mp.vip_title}}</view>
+      </view>
+      <view class="profile-item">
+        <view class="desc-name"><van-icon name="/img/icon-vip.png" size="16px" custom-class="desc-icon" /></view>
+        <view class="desc-text">{{mp.vip_about}}</view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="profile-item">
+        <view class="desc-name"><van-icon name="/img/icon-about.png" size="16px" custom-class="desc-icon" /></view>
+        <view class="desc-text">{{mp.note}}</view>
+      </view>
+    </block>
+  </view>
+</view>
+</view>
+<block wx:for="{{info}}" wx:key="this" wx:for-index="key">
+  <include src="/template/lists.wxml" />
+</block>
+<loading show="{{loading}}" />
+<send icon="plus" name="发布" bindtap="send" wx:if="{{islogin && uid == mp_uid}}"/>
+<van-popup show="{{ onLike }}" overlay="{{false}}" custom-class="likepopup">
+  <van-transition name="fade-down" show="{{ onLike }}">
+    <van-icon name="good-job" color="#FE726B" size="80px" />
+  </van-transition>
+</van-popup>

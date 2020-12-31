@@ -1,0 +1,59 @@
+var formatNumber = function (n) {
+  n = n.toString()
+  return n[1] ? n : '0' + n
+}
+/**
+ * 将时间戳(1570550400)格式转为 yyyy-MM-dd格式
+ */
+var formatDate = function (datetime,format) {
+  if (datetime == null || datetime == undefined){
+    var number = getDate().getTime();
+  }else{
+    var number = datetime+'000';
+  }
+  var formateArr = ['Y', 'M', 'D', 'h', 'm', 's'];
+  var returnArr = [];
+  var date = getDate(parseInt(number));
+  returnArr.push(date.getFullYear());
+  returnArr.push(formatNumber(date.getMonth() + 1));
+  returnArr.push(formatNumber(date.getDate()));
+  returnArr.push(formatNumber(date.getHours()));
+  returnArr.push(formatNumber(date.getMinutes()));
+  returnArr.push(formatNumber(date.getSeconds()));
+  for (var i = 0; i <= returnArr.length; ++i) {
+    format = format.replace(formateArr[i],returnArr[i]);
+  }
+  return format;
+}
+
+/**
+ * 保留两位小数点
+ */
+var money = function (amount) {
+  return amount.toFixed(2);
+}
+
+/**
+ * 转整形
+ */
+var intmoney = function (amount) {
+  return parseInt(amount);
+}
+
+/**
+ * 对象空
+ * @param data 
+ */
+var objectnull = function (data) {
+  if (JSON.stringify(data) === '{}') {
+    return false // 如果为空,返回false
+  }
+  return true // 如果不为空，则会执行到这一步，返回true
+}
+
+module.exports = {
+  formatDate: formatDate,
+  money: money,
+  intmoney: intmoney,
+  objectnull:objectnull
+}

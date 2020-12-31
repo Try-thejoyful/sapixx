@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "会员中心",
+  "navigationBarBackgroundColor": "#FFDD00",
+  "backgroundColor": "#FFDD00",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "water": "../../component/water/index"
+  }
+}

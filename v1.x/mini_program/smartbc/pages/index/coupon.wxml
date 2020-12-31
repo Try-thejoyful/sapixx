@@ -1,0 +1,33 @@
+<skeleton />
+<van-toast id="van-toast" />
+<send icon="wap-home-o" name="首页" linkType="switchTab" url="../index"/>
+<van-nav-bar title="限时优惠券" left-text="首页" left-arrow bind:click-left="onClickLeft" fixed placeholder wx:if="{{showbar}}"/>
+<view class="img"><image src="../../img/rushspeci.png" mode="widthFix"></image></view>
+<view class="couponlist">
+  <block wx:for="{{coupon}}" wx:key="this" wx:if="{{coupon.length > 0}}">
+    <view class="coupons {{item.is_get_coupon?'coupon_act':''}}" catchtap="reCoupon" data-url="/pages/coupon/views?id={{item.id}}">
+      <i class="coupon_yl"></i>
+      <view class="coupon_store">
+        <van-image round width="15px" height="15px" src="{{store[item.store_id].img}}?x-oss-process=style/w100" custom-class="van-image"/> {{store[item.store_id].name}}
+      </view>
+      <view class="coupons_info">
+        <view class="coupon_left">
+            <van-image width="140rpx" height="140rpx" lazy-load src="{{store[item.store_id].img}}?x-oss-process=style/w100" radius="5"/>
+        </view>
+        <view class="coupon_right">
+          <view class="coupon_name">{{item.name}}</view>
+          <view class="money">
+            <block wx:if="{{item.types}}"><text class="discount dis">{{item.discount}}</text></block>
+            <block wx:else><text class="discount rmb">{{item.price}}</text></block>
+            <text class="door">满{{item.howmuch}}元可用</text>
+          </view>    
+        </view>
+        <view class="coupon_btn">
+          <view class="btn action" wx:if="{{item.is_get_coupon}}" catchtap="reCoupon" data-url="/pages/index/dopay?store_id={{item.store_id}}">去使用</view>
+          <view class="btn" catchtap="onCoupon" id="{{item.id}}" data-key="{{index}}" wx:else>领取</view>
+        </view>
+      </view>
+    </view>
+  </block>
+  <loading />
+</view> 
