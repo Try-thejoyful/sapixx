@@ -1,4 +1,0 @@
-@import '../../style/coupon.wxss';
-.store_coupon,.store_card{margin:10px;border-radius:5px;}
-.store_card{background: #FFF;padding: 10px;}
-.van-cell{--cell-horizontal-padding:5px}

@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "优惠券",
-  "navigationBarBackgroundColor": "#FFF",
-  "navigationBarTextStyle": "black",
-  "backgroundColor": "#FFF",
-  "enablePullDownRefresh": true,
-  "backgroundTextStyle": "dark"
-}
