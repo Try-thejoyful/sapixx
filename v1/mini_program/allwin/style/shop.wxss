@@ -1,0 +1,42 @@
+/* 左右 */
+.goods{margin:5px 0px;}
+.goods .images{position: relative;height: 200rpx;}
+.goods image{border-radius:5px;}
+.goods .sell_out{border-radius:5px;}
+.goods .goods-title{overflow: hidden;word-break: break-word;text-overflow: ellipsis;font-size:28rpx;font-weight:600;padding:5px 0px;height:70rpx;line-height:40rpx;}
+.goods .goods-price {height:30px;line-height:30px;}
+.goods .goods-price .sell{color:#F44336;font-size: 16px;font-weight:500}
+.goods .goods-price .market{color:#999;font-size: 12px;text-decoration:line-through;padding-left:5px}
+.goods .goods-price .sell::before,
+.goods .goods-price .market::before{content: '￥';font-size: 12px;}
+/* 专题 */
+.special{margin:10px;padding-bottom: 5px;background: #FFF;border-radius: 10px;position: relative;}
+.special .images{position: relative;height:300rpx;}
+.special .images image{border-radius:5px 5px 0px 0px;}
+.special .sell_out{border-radius: 5px 5px 0px 0px;}
+.special .special_store{--cell-font-size:12px;-cell-text-color:#969799;--cell-vertical-padding:5px;--cell-horizontal-padding:0px}
+.special .special_name{font-weight:600;}
+.special .special_price .sell{color:#F44336;font-size: 18px;font-weight:500;line-height:30px;}
+.special .special_price .market{color:#999;font-size: 12px;text-decoration:line-through;padding-left: 10px}
+.special .van-cell{--cell-vertical-padding:4px;--cell-horizontal-padding:15px;}
+.special .goods-tags{padding: 0px 16px;}
+/* 售罄 */
+.sell_out{position: absolute;top:0px;right: 0px;bottom: 0px;left: 0px;text-align: center;display:-webkit-box;display:-webkit-flex;display:flex;justify-content:center;align-items:center;background-color:rgba(0,0,0,0.4)}
+.sell_out image{width:30%;text-align: center;}
+/* 标题 */
+.goods-tags{display:-webkit-box;display:-webkit-flex;display:flex;height:16px;}
+.goods-tags .vipprice{display:-webkit-box;display:-webkit-flex;display:flex;font-size:18rpx;line-height:36rpx;margin-right: 5px;}
+.goods-tags .vipprice .vipprice_title{background:#39332e;color: #fddeaf;padding:0px 5px;border-radius: 5rpx 0px 0px 5rpx;}
+.goods-tags .vipprice .vipprice_price{background:#fddeaf;padding:0px 5px;border-radius: 0rpx 5rpx 5rpx 0rpx;}
+.goods-tags .vipcoupon{border:1px #ff445d solid;color:#ff445d;font-size:18rpx;line-height:32rpx;padding: 0px 5px;border-radius: 5rpx}
+.goods-tags .share{display:-webkit-box;display:-webkit-flex;display:flex;font-size:18rpx;line-height:36rpx;margin-right: 5px;}
+.goods-tags .share .share_title{background:#F44336;color: #FFF;padding:0px 5px;border-radius: 5rpx 0px 0px 5rpx;}
+.goods-tags .share .share_price{background:#FFEBEE;color: #f23030;padding:0px 5px;border-radius: 0rpx 5rpx 5rpx 0rpx;font-size: 14px;}
+.goods-tags .share .share_price::before{content: '￥';font-size: 18rpx;}
+/* 经纪人*/
+.shop_vip{display:-webkit-box;display:-webkit-flex;display:flex;position: absolute;top:0px;right: 0px;border-radius: 5px;line-height:40rpx;font-size:20rpx;}
+.shop_vip .vip_title{background:#F44336;color: #FFF;padding:0px 5px;border-radius: 5rpx 0px 0px 5rpx;}
+.shop_vip .vip_price{background:#FFEBEE;color: #f23030;padding:0px 5px;border-radius: 0rpx 5rpx 5rpx 0rpx;font-size: 14px;}
+.shop_vip .vip_price::before{content: '￥';font-size: 18rpx;}
+
+

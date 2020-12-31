@@ -1,0 +1,15 @@
+<view class="body">
+  <view class="box">
+    <van-cell title="安全密码" icon="eye-o" url="safepasspord"  is-link/>
+    <van-cell title="绑定手机" icon="phone" url="bindphone"  is-link/>
+    <van-cell title="联系地址" icon="location" bindtap="address" is-link border="{{false}}"/>
+  </view>
+  <view class="box mt10">
+    <button class='openSetting' open-type="openSetting"><van-cell title="微信权限" icon="info-o" is-link /></button>
+    <button class='openSetting' open-type="contact"><van-cell title="客服中心" icon="service-o" is-link /></button>
+    <button class='openSetting' open-type="feedback"><van-cell title="意见反馈" icon="chat-o" is-link border="{{false}}"/></button>
+  </view>
+  <view class="mt10">
+    <button class="weui-btn" type="primary" bindtap="clearStorage" block>退出登录</button>
+  </view>
+</view>

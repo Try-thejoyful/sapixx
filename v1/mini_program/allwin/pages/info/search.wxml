@@ -1,0 +1,14 @@
+<skeleton />
+<van-search value="{{ keyword }}" placeholder="搜索新鲜事" custom-class="searchbar {{showbar?'showbar':''}}" shape="round"  bind:search="onSearch"  use-action-slot>
+  <navigator slot="action" url="send" class="qrcode" hover-class="none"><van-icon name="edit" size="30px" /></navigator>
+</van-search>
+<view style="margin-bottom:54px" wx:if="{{showbar}}"></view>
+<block wx:for="{{info}}" wx:key="this" wx:for-index="key">
+  <include src="component/lists.wxml" />
+</block>
+<include src="/component/loading.wxml" />
+<van-popup show="{{ onLike }}" overlay="{{false}}" custom-class="likepopup">
+  <van-transition name="fade-down" show="{{ onLike }}">
+    <van-icon name="good-job" color="#FE726B" size="80px" />
+  </van-transition>
+</van-popup>

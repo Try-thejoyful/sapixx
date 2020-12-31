@@ -1,0 +1,76 @@
+<skeleton />
+<view class="hot">点击 ·•· 添加到我的小程序</view>
+<!-- 搜索栏 -->
+<van-search shape="round" placeholder="{{appConfig.search_tip}}" bind:search="onSearch" />
+<view class="body">
+  <!-- Banner广告 -->
+  <swiper class="banner" wx:if="{{banner.length > 0}}" autoplay="true" circular="true" interval="3000" indicator-dots="true">
+    <swiper-item wx:for="{{banner}}" wx:key="this" >
+      <navigator url="{{item.link}}" open-type="{{item.open_type}}" hover-class="none">
+        <van-image width="100%" height="250rpx" src="{{item.picture}}" fit="cover" lazy-load="{{ture}}"/>
+      </navigator>
+    </swiper-item>
+  </swiper>
+  <!-- 图标链接 -->
+  <view class="icons_nav">
+    <van-grid wx:if="{{icons.length > 0}}" column-num="{{icons.length >= 5 ? 5 : icons.length}}" border="{{false}}">
+      <van-grid-item icon="{{item.picture}}" text="{{item.title}}" url="{{item.link}}" wx:for="{{icons}}" wx:key="this" />
+    </van-grid>
+  </view>
+  <!-- 产品推荐 -->
+  <view class="goodbox" wx:if="{{topshop.length > 0}}">
+    <view class="card_title">
+      <view class="h1">{{appConfig.index_shop_title}}</view>
+      <view class="h4"><text class="action">{{goodboxCurrent}}</text> / {{topshop.length}}</view>
+    </view>
+    <swiper bindchange="goodbox_swiper" autoplay="true" circular="true" previous-margin="15px" next-margin="15px">
+      <swiper-item wx:for="{{ topshop }}" wx:key="this">
+        <navigator url="shop/item?id={{item.id}}" hover-class="none">
+          <van-image width="100%" height="360rpx" src="{{item.img}}" fit="cover" lazy-load="{{ture}}" radius="5"/>
+          <view class="swiper_name"><van-tag color="#fff0f0" text-color="#ff7272" wx:if="{{item.tags}}">{{item.tags}}</van-tag>{{item.name}}</view>
+          <view class="swiper_title">{{item.title}}</view>
+          <view class="swiper-tags">
+              <view class="vipprice" wx:if="{{item.vip_price > 0}}">
+                <view class="vipprice_title">会员</view>
+                <view class="vipprice_price">省{{item.vip_price}}元</view>
+              </view>
+              <view class="vipcoupon" wx:if="{{item.coupon_price > 0}}">券后再减 {{item.coupon_price}} 元</view>
+          </view>
+          </navigator>
+      </swiper-item>
+    </swiper>
+  </view>
+  <!-- 产品专题 -->
+  <view class="goodbox" wx:if="{{special.length > 0}}" wx:for="{{ special }}" wx:key="this">
+    <navigator url="shop/special?id={{item.id}}" hover-class="none" class="card_title">
+      <view class="h1">{{item.title}}</view>
+      <view class="h2">
+        <view class="h3">{{item.content}}</view>
+        <view class="arrow">{{appConfig.index_more}} <van-icon name="arrow" custom-style="top:2px" /></view>
+      </view>
+    </navigator>
+    <van-row gutter="10" wx:if="{{item.goods.length > 0}}">
+      <van-col span="12" wx:for="{{ item.goods}}" wx:key="this" wx:for-item="goods">
+        <navigator class="goods" url="shop/item?id={{goods.id}}" hover-class="none">
+          <view class="images">
+            <van-image width="100%" height="200rpx" src="{{goods.img}}" fit="cover" lazy-load="{{ture}}"/>
+            <view class="sell_out" wx:if="{{goods.end_time <= 0}}"><image src="/img/rush_goods_sell_out.png" mode="widthFix" /></view>
+          </view>
+          <view class="goods-title"><van-tag color="#fff0f0" text-color="#ff7272" wx:if="{{goods.tags}}">{{goods.tags}}</van-tag>{{goods.name}}</view>
+          <view class="goods-tags">
+            <view class="vipprice" wx:if="{{goods.vip_price > 0}}">
+              <view class="vipprice_title">会员</view>
+              <view class="vipprice_price">省{{goods.vip_price}}元</view>
+            </view>
+            <view class="vipcoupon" wx:if="{{goods.coupon_price > 0}}">券后再减 {{goods.coupon_price}} 元</view>
+          </view>
+          <view class="goods-price">
+            <text class="sell">{{goods.sell_price}}</text>
+            <text class="market">{{goods.market_price}}</text>
+          </view>
+        </navigator>
+      </van-col>
+    </van-row>
+  </view>
+</view>
+<include src="/component/loading.wxml" />

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "问题库",
+  "navigationBarBackgroundColor": "#FFA000",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "send": "/component/send/index"
+  }
+}

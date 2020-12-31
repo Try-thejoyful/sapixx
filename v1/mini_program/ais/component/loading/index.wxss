@@ -1,0 +1,4 @@
+/*浮动按钮*/
+.footer-loading{width: 65%;margin:10px auto;line-height: 1.6em;font-size: 32rpx;text-align: center;position:relative;bottom: 0px;left: 0px;right: 0px;z-index: 0;}
+.copyright{line-height:16px;}
+.copyright .image{width: 80px;height: 17px;}

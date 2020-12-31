@@ -1,0 +1,48 @@
+<skeleton />
+<view class="header-bg">
+  <van-row>
+    <van-col span="8">
+      <view class="sub_title">我的余额</view>
+      <view class="sub_monay">{{bank.money}}</view>
+    </van-col>
+    <van-col span="8">
+      <view class="sub_title">我的积分</view>
+      <view class="sub_monay">{{bank.shop_money}}</view>
+    </van-col>
+    <van-col span="8">
+      <view class="sub_title">待结算</view>
+      <view class="sub_monay">{{bank.lack_money}}</view>
+    </van-col>
+  </van-row>
+  <water />
+</view>
+<van-cell title="已获得收益" value="￥{{bank.income_money}}" icon="balance-o"/>
+<van-cell title="已为你节省" value="￥{{bank.save_money}}" icon="cash-back-record"/>
+<van-tabs active="0" bind:change="onChange" color="#FFDD00" border="{{false}}" lazy-render="{{false}}">
+  <van-tab name="0" title="今日明细"/>
+  <van-tab name="1" title="历史明细"/>
+</van-tabs>
+<view class="content">
+  <block wx:if="{{list.length > 0}}">
+    <van-cell-group>
+      <block wx:for="{{list}}" wx:key="this">
+        <van-cell title-width="60%" title="{{item.update_time}}" value="{{item.money}}" label="{{item.message}}{{item.user.length != 0 ? '-来自'+item.user.nickname:''}}">
+          <view slot="icon" class="icon">
+            <block wx:if="{{item.user.length != 0}}"><image src='{{item.user.face}}' /></block>
+            <block wx:else><image src='/img/bill.png' /></block>
+          </view>
+        </van-cell>
+      </block>
+    </van-cell-group>
+    <include src="/component/loading.wxml" />
+  </block>
+  <block wx:else>
+    <error />
+  </block>
+</view>
+<van-tabbar active="index" bind:change="ontabbar">
+  <van-tabbar-item icon="notes-o" name="index" dot>账单</van-tabbar-item>
+  <van-tabbar-item icon="balance-o" name="recharge">转入</van-tabbar-item>
+  <van-tabbar-item icon="refund-o" name="cash">转出</van-tabbar-item>
+</van-tabbar>
+

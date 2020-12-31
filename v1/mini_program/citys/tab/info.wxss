@@ -1,0 +1,6 @@
+/*搜索*/
+.searchbar {position:relative;--search-background-color:#FFF}
+.searchbar .van-search{--search-padding:5px 10px}
+.showbar{position: sticky;top: 0px;}
+/* 导航 */
+.van-tabs{--tab-font-size:16px;--tab-active-text-color:#FF8200;--tabs-nav-background-color:#f7f7f7}

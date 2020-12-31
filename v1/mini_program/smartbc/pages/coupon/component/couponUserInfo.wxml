@@ -1,0 +1,17 @@
+<navigator class="coupon {{item.is_end ? 'coupon_act disabled':''}}" url="../index/dopay?store_id={{item.store_id}}">
+  <i class="coupon_icon coupon_icon_guoqi"></i>
+  <view class="coupon_left">
+    <view class="money">
+      <block wx:if="{{item.types}}"><view class="discount dis">{{item.discount}}</view></block>
+      <block wx:else><view class="discount rmb">{{item.price}}</view></block>
+      <view class="door">满{{item.howmuch}}元可用</view>
+    </view>
+  </view>
+  <view class="coupon_right">
+    <view class="coupon_info">
+      <view class="coupon_name">{{item.name}}</view>
+      <view class="coupon_tips"><van-icon name="shop-o" custom-style="top:2px"/>{{item.store.name}}</view>
+      <view class="coupon_endtime">到期时间：{{filter.formatDate(item.end_time,'M-D h:m')}}</view>
+    </view>
+  </view>
+</navigator>

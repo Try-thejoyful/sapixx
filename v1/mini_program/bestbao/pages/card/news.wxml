@@ -1,0 +1,10 @@
+<skeleton />
+<van-panel>
+  <view slot="header" class="panel-title">
+    <van-icon name="notes-o" size="22px" color="#FFA000" custom-class="van-icon"/> {{news.title}}
+  </view>
+  <view class="panel-body">
+    <rich-text nodes="{{news.content}}" space="nbsp"></rich-text>
+  </view>
+</van-panel>
+<include src="/component/loading.wxml" />
