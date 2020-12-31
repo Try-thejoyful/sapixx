@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "小绿叶",
-  "navigationBarBackgroundColor": "#FFFFFF",
-  "navigationBarTextStyle": "black",
-  "usingComponents": {
-    "water": "../../component/water/index"
-  }
-}

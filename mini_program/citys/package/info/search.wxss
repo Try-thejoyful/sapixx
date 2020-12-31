@@ -1,4 +1,0 @@
-/*搜索*/
-.searchbar {position:relative;--search-background-color:#FFF}
-.searchbar .van-search{--search-padding:5px 10px}
-.showbar{position: sticky;top: 0px;}

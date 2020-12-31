@@ -1,9 +1,0 @@
-{
-  "navigationBarTitleText": "城市号",
-  "navigationBarTextStyle": "black",
-  "enablePullDownRefresh": true,
-  "backgroundTextStyle": "dark",
-  "usingComponents": {
-    
-  }
-}

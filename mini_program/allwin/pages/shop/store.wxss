@@ -1,7 +1,0 @@
-.page .special{margin:10px;padding-bottom: 5px;background: #FFF;border-radius: 10px;}
-.page .special image{border-radius: 10px 10px 0px 0px;}
-.special_store{--cell-font-size:12px;-cell-text-color:#969799}
-.special_name{font-weight:400;--cell-font-size:16px}
-.special_price .sell{color:#f23030;font-size: 18px;font-weight:500}
-.special_price .market{color:#999;font-size: 12px;text-decoration:line-through;padding-left: 10px}
-.van-cell{--cell-vertical-padding:4px;--cell-horizontal-padding:15px;}

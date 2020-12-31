@@ -1,8 +1,0 @@
-.qrcode{margin:50px 30px;background:#FFF;padding: 10px;border-radius:10px;box-shadow: 0 2px 5px rgba(0,0,0,.1);}
-.header{background: #FFF;height: 150rpx;position:relative;}
-.header .faceimg{position:absolute;left:10px;top: 5px;width:100rpx;height:100rpx;border-radius:100%;padding:10px;overflow:hidden;border: 2px #f8f8f8 solid;}
-.header .nackname{position:absolute;left:180rpx;top:15px;font-size:35rpx;line-height:25px;}
-.header .nackname .ucode{font-size:28rpx;color: #666;}
-.code{text-align: center;margin:20px auto 10px auto}
-.code image{height:250px;width:250px;}
-.bottom{text-align: center;font-size: 14px;color: #C3C3C3;line-height:30px}

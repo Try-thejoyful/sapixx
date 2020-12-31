@@ -1,4 +1,0 @@
-@import 'reg.wxss';
-.switch{position: absolute;right:5px;top:-5px;}
-.code image{height:285px;width:250px;}
-.store_name{white-space: nowrap;text-overflow: ellipsis;overflow: hidden;}

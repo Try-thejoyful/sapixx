@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "商家明细",
-  "navigationBarBackgroundColor": "#ededed",
-  "navigationBarTextStyle": "black",
-  "backgroundColor": "#ededed",
-  "enablePullDownRefresh": true,
-  "backgroundTextStyle": "dark"
-}

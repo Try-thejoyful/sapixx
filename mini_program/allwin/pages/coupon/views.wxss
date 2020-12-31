@@ -1,7 +1,0 @@
-.store_coupon,.store_card{margin:10px;border-radius: 10px;}
-.store_card{background: #FFF;padding: 10px;}
-.coupon_text{background: #FFF;}
-/*好店*/
-.store{padding:0px}
-.store .v-title{font-size:28rpx;padding-right: 20px;}
-.van-cell{--cell-horizontal-padding:5px}
