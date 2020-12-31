@@ -1,0 +1,49 @@
+{extend name="public/base" /}
+{block name='table'}
+<form id="form" action="{:url('system/admin.actapp/add')}">
+    <div class="form-group">
+        <label class="form-label">开始时间</label>
+        <div class="input-group">
+            <input readonly autocomplete="off" data-rule="required|date" class="form-input ui-date" type="text" name="start_time"  />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="form-label">到时时间</label>
+        <div class="input-group">
+            <input readonly autocomplete="off" data-rule="required|date" class="form-input ui-date" type="text" name="end_time"  />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="form-label">应用名称</label>
+        <div class="input-group">
+            <input autocomplete="off" data-rule="required" class="form-input" type="text" name="appname"  />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="form-label">选择用户 <span class="text-tiny text-gray">禁止修改</span></label>
+        <div class="input-group">
+            <input data-rule="required"  readonly="readonly" id="member_id" class="readonly form-input" type="text" name="member_id"/>
+            <button url="{:url('system/admin.common/selectMember',['callbacks'=>'member_id','close'=>1])}" type="button" class="win btn input-group-btn">选择用户</button>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="form-label">选择应用 <span class="text-tiny text-gray">禁止修改</span></label>
+        <div class="input-group">
+            <input  data-rule="required" readonly="readonly" id="miniapp_id" class="readonly form-input" type="text" name="miniapp_id" />
+            <button url="{:url('system/admin.common/selectMiniapp',['callbacks'=>'miniapp_id','close'=>1])}" type="button" class="win btn input-group-btn">选择应用</button>
+        </div>
+    </div>
+    <div class="btn-group btn-group-block">
+        <button type="submit" class="btn btn-primary" />确定</button>
+        <button type="reset" class="btn" />重置</button>
+    </div>
+</form>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+    Do('base','form','date',function () {
+        $('#form').isForm();
+        $('.win').win();
+    });
+</script> 
+{/block}

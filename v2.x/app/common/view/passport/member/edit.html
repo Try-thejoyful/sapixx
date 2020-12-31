@@ -1,0 +1,65 @@
+{extend name="public/base" /}
+{block name="table"}
+<form class="form-horizontal" id="form" action="{:url('system/passport.member/edit')}">
+    <div class="columns">
+        <div class="column col-8 col-lg-12">
+            <div class="form-group">
+                <div class="col-2 col-sm-12"><label class="form-label">已绑手机</label></div>
+                <div class="col-10 col-sm-12"><input disabled class="form-input" type="text" value="{$member.phone_id}" /></div>
+            </div>
+            <div class="form-group">
+                <div class="col-2 col-sm-12"><label class="form-label">用户名</label></div>
+                <div class="col-10 col-sm-12 input-group"><input name="username" class="form-input" data-rule="required" type="text" value="{$member.username}" ></div>
+            </div>
+            <div class="form-group">
+                <div class="col-2 col-sm-12"><label class="form-label">新手机号</label></div>
+                <div class="col-10 col-sm-12 input-group">
+                    <input data-rule="required;mobile" class="form-input" type="text" name="phone_id" id="phone_id" />
+                    <button id="get_sms" url="{:api('openapi/v1/member/getSms')}" type="button" class="btn input-group-btn">获取短信</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-2 col-sm-12"><label class="form-label">短信验证码</label></div>
+                <div class="col-10 col-sm-12 input-group"><input name="sms_code" class="form-input" data-rule="required;length(4)" type="number" ></div>
+            </div>
+            <div class="form-group">
+                <div class="col-2 col-sm-12"><label class="form-label">安全密码</label></div>
+                <div class="col-10 col-sm-12 input-group"><input placeholder="验证安全密码" name="safe_password" class="form-input" data-rule="密码:required;length(6)" type="password" ></div>
+            </div>
+            <div class="form-group">
+                <div class="col-2 col-sm-12"></div>
+                <div class="col-10 col-sm-12">
+                    <button type="submit" class="btn btn-primary" />确定信息</button><button type="reset" class="btn ml-2" />重置</button>
+                </div>
+            </div>
+        </div>
+    </div> 
+</form> 
+{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('base', 'layer','form', function () {
+    $('#form').isForm();
+    $("#get_sms").click(function () {
+        var that = this;
+        $(this).requestUrl({confirm:false,param:{phone_id:$('#phone_id').val()},fun:function(){
+            settime(that);
+        }});
+    })
+});
+var countdown = 60;
+function settime(obj) {
+    if (countdown == 0) {
+        obj.removeAttribute("disabled");
+        $(obj).html("获取验证码");
+        countdown = 60;
+        return;
+    } else {
+        obj.setAttribute("disabled",true);
+        $(obj).html("重新发送(" + countdown + ")");
+        countdown--;
+    }
+    setTimeout(function (){settime(obj);},1000)
+}
+</script> 
+{/block}

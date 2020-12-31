@@ -1,0 +1,97 @@
+{extend name="public/base" /}
+{block name="card"}
+<div class="docs-column columns">
+    <div class="column col-4 col-md-12">
+        <div class="card">
+            <div class="card-header"><div class="card-title text-bold">帐号余额</div><div class="card-subtitle text-gray">{$money|money}</div></div>
+        </div>
+    </div>
+    <div class="column col-4 col-md-12">
+        <div class="card">
+            <div class="card-header"><div class="card-title text-bold">锁定金额</div><div class="card-subtitle text-gray">{$lock_money|money}</div></div>
+        </div>
+    </div>
+    <div class="column col-4 col-md-12">
+        <div class="card">
+            <div class="card-header"><div class="card-title text-bold">消费总额</div><div class="card-subtitle text-gray">{$consume|money}</div></div>
+        </div>
+    </div>
+</div>
+{/block}
+{block name="header"}
+<div class="columns">
+    <div class="column"><a href="{:url('system/admin.member/edit')}" class="win btn">创建新客户</a></div>
+    <div class="column col-auto">
+        <div class="btn-group btn-group-block">
+            <a data-pjax href="{:url('system/admin.member/index',['types'=>2])}" class="btn {$Request.param.types == 2?'active':''}">代理</a>
+            <a data-pjax href="{:url('system/admin.member/index',['types'=>0])}" class="btn {$Request.param.types == 0?'active':''}">正常</a>
+            <a data-pjax href="{:url('system/admin.member/index',['types'=>1])}" class="btn {$Request.param.types == 1?'active':''}">锁定</a>
+        </div> 
+    </div>
+    <div class="column col-auto hide-md">
+        <form data-pjax id="search" action="{:url('system/admin.member/index',['types' => $Request.param.types])}" class="input-group">
+            <input name="keyword" type="text" class="form-input" value="{$Request.param.keyword}" placeholder="手机号">
+            <button type="submit" class="btn btn-primary input-group-btn">搜索</button>
+        </form>
+    </div>
+</div>
+{/block}
+{block name='table'}
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th class="w50">控制台</th>
+            <th class="w100">手机号</th>
+            <th>昵称</th>
+            <th class="w160">代理身份</th>
+            <th class="w180">登录时间</th>
+            <th class="w180">创建时间</th>
+            <th class="w70">状态</th>
+            <th class="w80">配置权</th>
+            <th class="w160">登录IP</th>
+            <th class="w160">管理</th>
+        </tr>
+    </thead>
+    <tbody>
+        {foreach $list as $vo}
+        <tr>
+            <td><a class="btn btn-sm" href="{:url('system/admin.member/manage',['uid'=>$vo.id])}" target="_blank">控制台</a></td>  
+            <td><a href="{:url('system/admin.actapp/index',['keyword' => $vo.phone_id])}">{$vo.phone_id}</a></td>
+            <td>{$vo.username}</td>
+            <td><span class="label {$vo.agent_id?'label-warning':''}">{$vo.agent?$vo.agent.title:'普通客户'}</span></td>
+            <td>{$vo.login_time|date='Y-m-d H:i'}</td>
+            <td>{$vo.create_time}</td>
+            <td>
+                <a class="lock" href="{:url('system/admin.member/isLock',['id'=>$vo.id])}">
+                    {if $vo.is_lock}<span class="label">锁定</span>{else}<span class="label label-secondary">正常</span>{/if}
+                </a>
+            </td>
+            <td>
+                <a class="act" href="{:url('system/admin.member/lockConfig',['id'=>$vo.id])}">
+                    {$vo.lock_config?'<span class="label  label-secondary">开启</span>':'<span class="label">关闭</span>'}
+                </a>
+            </td>
+            <td>{$vo.login_ip}</td>
+            <td>
+                <div class="btn-group">
+                    <a class="btn btn-sm win" href="{:url('system/admin.member/recharge',['id'=>$vo.id])}">充值</a>
+                    <a class="btn btn-sm win" href="{:url('system/admin.member/bill',['uid'=>$vo.id])}">账单</a>
+                    <a class="btn btn-sm win" href="{:url('system/admin.member/edit',['id'=>$vo.id])}">设置</a>
+                </div>
+            </td>
+        </tr>
+        {/foreach}
+    </tbody>
+</table>
+{/block}
+{block name='page'}{$list|raw}{/block}
+{block name="js"}
+<script type="text/javascript">
+Do('base','form','layer',function(){
+    $(document).isPjax();
+    $('.act').actUrl({confirm:false})
+    $('.lock').actUrl({isdel:true,confirm:true})
+    $('.win').win({reload:true})
+})
+</script>
+{/block}

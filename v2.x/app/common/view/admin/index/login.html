@@ -1,0 +1,38 @@
+{extend name="public/base" /}
+{block name="style"}
+<style type="text/css">
+    html,body{background: url(__PUBLIC__/page.png) no-repeat;background-size: cover;height: 100%;min-height: 100%;}
+</style>
+{/block}
+{block name="body"}
+<div class="login_wrap">
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title h4">管理员登录</div>
+            <div class="card-subtitle text-gray text-small">非常用电脑，登录后记得退出帐号。</div>
+        </div>
+        <div class="card-body">
+            <div class="divider text-center" data-content="平台管理员"></div>
+            <form id="form" class="form-signin form-horizontal text-center" action="{:url('system/admin/login')}">
+                <div class="form-group"><input name="login_id" data-rule="required" autocomplete="off" class="form-input" type="text" placeholder="用户名"></div>
+                <div class="form-group"><input name="login_password" data-rule="required" autocomplete="off" class="form-input" type="password" placeholder="密码"></div>
+                <div class="form-group">
+                    <div class="col-6"><input autocomplete="off" class="form-input" type="text" name="captcha" placeholder="验证码" /></div>
+                    <div class="col-6"><img id="captcha" src="{:captcha_src()}" alt="captcha" /></div>
+                </div>
+                <div class="form-group mt20"><button class="btn btn-block btn-success" type="submit">登 录</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+{/block}
+{block name="js"}
+<script type="text/javascript">
+Do('base','form',function(){
+    $('#form').isForm();
+    $('#captcha').click(function(){
+        $(this).attr("src","/captcha.html?rnd="+Math.random())
+    });
+})
+</script> 
+{/block}

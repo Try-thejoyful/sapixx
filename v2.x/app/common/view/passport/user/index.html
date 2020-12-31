@@ -1,0 +1,79 @@
+{extend name='public/base'/}
+{{block name='header'}
+<div class="columns">
+    <div class="column col-auto">
+        <form id="search" action="{:url('system/passport.user/index')}" class="input-group">
+            <input type="hidden" name="types" value="{$types}" />
+            <input placeholder="请输入手机号或用户昵称" class="form-input w200" type="text" name="keyword" value="{$keyword}" />
+            <button type="submit" class="btn input-group-btn">搜索</button>
+        </form>
+    </div>
+    <div class="column col-auto">
+        <div class="btn-group btn-group-block">
+            <a data-pjax href="{:url('system/passport.user/index',['types'=>0])}" class="btn {$types == 0?'btn-primary':''}">正常</a>
+            <a data-pjax href="{:url('system/passport.user/index',['types'=>1])}" class="btn {$types == 1?'btn-primary':''}">锁定</a>
+        </div>
+    </div>
+    <div class="column"></div>
+</div>
+{/block}
+{block name='table'}
+<table class="table table-border table-hover">
+    <thead>
+        <tr>
+            <th>用户</th>
+            <th class="w120">手机号</th>
+            <th class="w160">登录时间</th>
+            <th class="w160">创建时间</th>
+            <th class="w70">状态</th>
+            <th class="w120">管理</th>
+        </tr>
+    </thead>
+    <tbody>
+        {foreach $list as $vo}
+        <tr>
+            <td>
+                <div class="tile tile-centered">
+                    <div class="tile-icon"><img class="w40 s-circle" src="{$vo.face}"></div>
+                    <div class="tile-content">
+                        <div class="tile-title">{$vo.nickname} <span class="label label-sm label-rounded text-tiny">{$vo.sex}</span> </div>
+                        <small class="tile-subtitle">邀请码：{$vo.invite_code}</small>
+                    </div>
+                    <div class="tile-action btn-group">
+                        <a class="win btn-sm btn" href="{:url('system/passport.user/pyramid',['id'=>$vo.id])}" title="伞下">伞下</a>
+                        <a class="win btn-sm btn" href="{:url('system/passport.user/level',['id'=>$vo.id])}" title="溯源">溯源</a>
+                    </div>
+                </div>
+            </td>
+            <td>{if $vo.phone_uid}{$member.lock_config?en_phone($vo.phone_uid):$vo.phone_uid}{/if}</td>
+            <td>{$vo.login_time|date='Y-m-d H:i'}</td>
+            <td>{$vo.create_time|date='Y-m-d H:i'}</td>
+            <td>
+                <a class="isLock" href="{:url('system/passport.user/islock',['id'=>$vo.id])}">
+                    {if $vo.is_lock}<span class="label label-rounded">锁定</span>{else}<span class="label label-rounded label-secondary">正常</span>{/if}
+                </a>
+            </td>
+            <td> 
+                <div class="btn-group">
+                <a class="btn btn-sm edit" href="{:url('system/passport.user/edit',['id'=>$vo.id])}">编辑</a>
+                <a class="btn btn-sm actDel" href="{:url('system/passport.user/delete',['id'=>$vo.id])}">假删</a>
+                </div>
+            </td>
+        </tr>
+        {/foreach}
+    </tbody>
+</table>
+{/block}
+{block name='pages'}{$list|raw}{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('base','layer',function () {
+    $(document).isPjax()
+    $('#search').isForm({pjax:true});
+    $('.actDel').actUrl({isdel:true})
+    $('.isLock').actUrl()
+    $('.win').win()
+    $('.edit').win({area:'500px'})
+})
+</script>
+{/block}

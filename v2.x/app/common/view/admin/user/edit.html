@@ -1,0 +1,47 @@
+{extend name="public/base" /}
+{block name='table'}
+<form class="form-horizontal" id="form" action="{:url('system/admin.user/edit')}">
+<input type="hidden" name="id" value="{$info.id??0}"/>
+<div class="columns">
+    <div class="column col-12">
+        <div class="form-group">
+            <div class="col-2"><label class="form-label">用户名</label></div>
+            <div class="col-10 input-group">
+                <input data-rule="required;remote({:url('system/admin.user/isPass',['id'=>$info.id??0])})" name="username" class="form-input" type="text" value="{$info.username??''}" >
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-2 "><label class="form-label">登录密码</label></div>
+            <div class="col-10 input-group">
+                <input name="password" class="form-input" data-rule="密码:required;length(6~)" type="password" >
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-2"><label class="form-label">确认密码</label></div>
+            <div class="col-10  input-group">
+                <input name="repassword" class="form-input" data-rule="确认密码:required;match(password)" type="password">
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-2"><label class="form-label">备注</label></div>
+            <div class="col-10  input-group">
+                <input name="about" class="form-input" data-rule="required" type="text" value="{$info.about??''}" >
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-2"></div>
+            <div class="col-10">
+                <button type="submit" class="btn btn-primary" />确定信息</button><button type="reset" class="btn ml-2" />重置</button>
+            </div>
+        </div>
+    </div>
+</div>
+</form>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+    Do('base','layer','form',function(){
+        $('#form').isForm();
+    })
+</script>
+{/block}

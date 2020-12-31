@@ -1,0 +1,140 @@
+{extend name="public/base" /}
+{block name='body'}
+<div class="docs-content">
+<form id="form" action="{:url('system/admin.miniapp/edit')}">
+    <input type="hidden" name="id" value="{$info.id??0}" />
+    <div class="card">
+        <div class="card-header h5">应用配置</div>
+        <div class="card-body">
+            <div class="form-group">
+                <label class="form-label">安装目录 <span class="red">设置后禁止修改</span></label>
+                <div class="input-group">
+                    <label class="input-group-addon">/app/</label>
+                    <input {$info.id?'readonly':''} name="miniapp_dir" class="form-input" data-rule="required;letters" type="text" value="{$info.miniapp_dir??''}" >
+                </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">应用名称</label>
+              <input name="title" class="form-input" data-rule="required" type="text" value="{$info.title??''}" >
+            </div>
+            <div class="form-group">
+                <div class="input-group">
+                    <label class="input-group-addon">微信支付</label>
+                    <select name="is_wechat_pay" class="form-select" >
+                        <option value="0" {if isset($info.is_wechat_pay) && $info.is_wechat_pay==0} selected="selected" {/if}>关闭</option>
+                        <option value="1" {if isset($info.is_wechat_pay) && $info.is_wechat_pay==1} selected="selected" {/if}>开启</option>
+                    </select>
+                    <label class="input-group-addon">支付宝</label>
+                    <select name="is_alipay_pay" class="form-select" >
+                        <option value="0" {if isset($info.is_alipay_pay) && $info.is_alipay_pay==0} selected="selected" {/if}>关闭</option>
+                        <option value="1" {if isset($info.is_alipay_pay) && $info.is_alipay_pay==1} selected="selected" {/if}>开启</option>
+                    </select>
+                    <label class="input-group-addon">接入方式</label>
+                    <select name="is_openapp" class="form-select" >
+                        <option value="0" {if isset($info.is_openapp) && $info.is_openapp==0} selected="selected" {/if}>扫码授权</option>
+                        <option value="1" {if isset($info.is_openapp) && $info.is_openapp==1} selected="selected" {/if}>独立配置</option>
+                    </select>
+                    <label class="input-group-addon">定制应用</label>
+                    <select name="is_diyapp" class="form-select">
+                        <option value="0" {if isset($info.is_openapp) && $info.is_diyapp==0} selected="selected" {/if}>公共应用</option>
+                        <option value="1" {if isset($info.is_openapp) && $info.is_diyapp==1} selected="selected" {/if}>专属定制</option>
+                    </select>
+                    <label class="input-group-addon">应用类型</label>
+                    <select name="types" class="form-select">
+                        <option value="mp" {if isset($info.types) && $info.types=='mp' } selected="selected" {/if}>公众号</option>
+                        <option value="program" {if isset($info.types) &&  $info.types=='program' } selected="selected" {/if}>小程序</option>
+                        <option value="app" {if isset($info.types) &&  $info.types=='app'} selected="selected" {/if}>轻应用</option>
+                        <option value="mp_program" {if isset($info.types) &&  $info.types=='mp_program' }selected="selected" {/if}>微信系</option>
+                        <option value="mp_program_app" {if isset($info.types) &&   $info.types=='mp_program_app'} selected="selected" {/if}>全平台</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">微信开发平台 <span class="gray">https://open.weixin.qq.com</span></label>
+                <div class="input-group">
+                    <label class="input-group-addon">最新版本:</label>
+                    <input data-rule="required" class="form-input" type="text" name="version" value="{$info.version??''}"/>
+                    <label class="input-group-addon">模板ID</label>
+                    <input data-rule="required" class="form-input" type="text" name="template_id" value="{$info.template_id??''}" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mt10">
+        <div class="card-header h5">应用价格</div>
+        <div class="card-body" id="props">
+            <div class="form-group">
+                <div class="input-group">
+                    <label class="input-group-addon">体验(天)</label>
+                    <input class="form-input" data-rule="required;digits" type="text" name="expire_day" value="{$info.expire_day??''}" />
+                    <label class="input-group-addon">天</label>
+                </div>
+            </div>
+            {if empty($info.price)}
+            <div class="form-group">
+                <div class="input-group">
+                    <span class="input-group-addon">别名</span><input data-rule="required;" autocomplete="off" class="form-input" type="text" name="name[]" />
+                    <span class="input-group-addon">时长(月)</span><input data-rule="required;digits" autocomplete="off" class="form-input" type="number" name="month[]"/>
+                    <span class="input-group-addon">价格(￥)</span><input data-rule="required;npot" autocomplete="off" class="form-input" type="text" name="price[]"/>
+                    <button type="button" class="btn input-group-btn" id="add_attr"><i class="icon icon-plus"></i></button>
+                </div>
+            </div>
+            {else}
+            {assign name="i" value="0" /}
+            {foreach $info.price as $key => $vo}
+            <div class="form-group">
+                <div class="input-group">
+                    <span class="input-group-addon">别名</span><input data-rule="required;" autocomplete="off" class="form-input" type="text" name="name[]" value="{$vo.name}"/>
+                    <span class="input-group-addon">时长(月)</span><input data-rule="required;digits" autocomplete="off" class="form-input" type="number" name="month[]" value="{$key}" />
+                    <span class="input-group-addon">价格(￥)</span><input data-rule="required;npot" autocomplete="off" class="form-input" type="text" name="price[]" value="{$vo.price}"/>
+                    {if $i++==0}
+                    <button type="button" class="btn input-group-btn" id="add_attr"><i class="icon icon-plus"></i></button>
+                    {else}
+                    <button type="button" class="btn input-group-btn remove_attr"><i class="icon icon-minus"></i></button>
+                    {/if}
+                </div>
+            </div>
+            {/foreach}
+            {/if}
+        </div>
+    </div> 
+    <div class="card mt10">
+        <div class="card-header h5">应用预览</div>
+        <div class="card-body">{tag:imgs name="info.style_pic" num="4" /}</div>
+    </div>
+    <div class="card mt10">
+        <div class="card-body">
+            <div class="form-group">
+                <label class="form-label">应用描述</label>
+                <textarea data-rule="required" name="describe" class="form-input">{$info.describe??'0'}</textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">详细内容</label>
+                <textarea class="ui-editor" id="content" name="content">{:app('util')->htmlDecode($info.content??'')}</textarea>
+            </div>
+        </div>
+    </div>
+    <div class="card mt10"><div class="card-body"><button type="submit" class="btn btn-block" />确定信息</button></div></div>
+</form> 
+</div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+    Do('base', 'layer','form','editor', function () {
+        $('#form').isForm({upload:'{:url("system/admin/files")}'});
+        $(".win").win();
+        //商品参数
+        $('#add_attr').click(function (){
+            var html = '<div class="form-group"><div class="input-group">'+
+                '<span class="input-group-addon">别名</span><input data-rule="required" autocomplete="off" class="form-input" type="text" name="name[]" />' +
+                '<span class="input-group-addon">时长(月)</span><input data-rule="required;digits" autocomplete="off" class="form-input" type="number" name="month[]" />' +
+                '<span class="input-group-addon">价格(￥)</span><input data-rule="required;npot" autocomplete="off" class="form-input" type="text" name="price[]" />' +
+                '<button type="button" class="btn input-group-btn remove_attr"><i class="icon icon-minus"></i></button></div></div>' ;
+            $("#props").append(html);
+        })
+        $("#form").on('click','.remove_attr',function () {
+            $(this).parents(".form-group").remove();
+        })
+    });
+</script> 
+{/block}
