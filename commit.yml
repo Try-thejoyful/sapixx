@@ -2,16 +2,13 @@
 branches: {
   }
 fileChange:
-  /LICENSE:
-    newFile: !uuid '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64'
-    oldFile: null
   /v2.x:
-    newFile: !uuid 'd5a9e0e23097bbce971a5312b576d3af9cbbd34c'
-    oldFile: !uuid '2274a5aa489d94db308de36297c15ea646b43b37'
+    newFile: !uuid '94bfce0212d8f2f124b72db0d77b37a6df252601'
+    oldFile: !uuid 'd5a9e0e23097bbce971a5312b576d3af9cbbd34c'
   /v2.x/README.md:
-    newFile: !uuid 'c19553e7d483782ab628db55e86873307ebac1ba'
-    oldFile: null
-gitCommitId: !uuid 'a6f159240258cb491badc7a251a42710b82abd24'
+    newFile: !uuid 'f537b7cb60b95614aec1a004f899056b097b8c06'
+    oldFile: !uuid 'c19553e7d483782ab628db55e86873307ebac1ba'
+gitCommitId: !uuid 'e5bff2768dec5a0997bcbfe063dedf96df8c9408'
 renames: {
   }
-revisionId: 97
+revisionId: 98
