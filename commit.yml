@@ -2,28 +2,16 @@
 branches: {
   }
 fileChange:
-  /v1.x:
-    newFile: !uuid '2f0743351c2c2fbd5d69b207d934c64e67c13b9a'
-    oldFile: !uuid 'b89d13fcdc2a62127aee9ca4b3bbd4bd74a2bdac'
-  /v1.x/upload:
-    newFile: !uuid '8714db20f42e424b41f2836fd8aa1a151d1cf0c6'
-    oldFile: !uuid 'e10e072991656701729707d20afa079fc6e0eb7d'
-  /v1.x/upload/application:
-    newFile: !uuid '1945dda221e43d2c04bf40c48e48e06d920660d8'
-    oldFile: !uuid '853cc7764d133918dd0496b007bcc78a2139a389'
-  /v1.x/upload/application/allwin:
-    newFile: !uuid '103c1c863da4232e990d7f31d203e8ef563f0fda'
-    oldFile: !uuid '66047b78c09faaef0cea028b24f8311ca5aa4454'
-  /v1.x/upload/application/allwin/view:
-    newFile: !uuid '0b22dc659b0624f8a671148eebfd2eabaffeb7e8'
-    oldFile: !uuid '1d4be0e618c9269754f96fa65fa12d01cb52097c'
-  /v1.x/upload/application/allwin/view/store:
-    newFile: !uuid '617dafbfdf16da12233447bb060522efd3161337'
-    oldFile: !uuid '824780786e0e53126955bc71fb7132f12d0dde07'
-  /v1.x/upload/application/allwin/view/store/add.html:
-    newFile: !uuid '8accc660d41dbd440b497b87ec0a86858f7a6a19'
+  /LICENSE:
+    newFile: !uuid '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64'
     oldFile: null
-gitCommitId: !uuid '60cb961cbcf1ba5e5babbde61cd9cea5aa9bedc9'
+  /v2.x:
+    newFile: !uuid 'd5a9e0e23097bbce971a5312b576d3af9cbbd34c'
+    oldFile: !uuid '2274a5aa489d94db308de36297c15ea646b43b37'
+  /v2.x/README.md:
+    newFile: !uuid 'c19553e7d483782ab628db55e86873307ebac1ba'
+    oldFile: null
+gitCommitId: !uuid 'a6f159240258cb491badc7a251a42710b82abd24'
 renames: {
   }
-revisionId: 96
+revisionId: 97
