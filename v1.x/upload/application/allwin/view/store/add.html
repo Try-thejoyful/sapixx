@@ -2,6 +2,12 @@
 <form id="form" action="{:url('store/add')}">
 <input type="hidden" name="img" id="img_index" />
 <table class="formtable">
+    <tr><th>二维码编码:</th>
+        <td>
+            <input autocomplete="off" class="input" type="text" name="code_id" datatype="n6-18" ajaxurl="{:url('store/codeid')}" />
+            <span class="gray">12位数字(6位城市邮编+6位随机编号),<a class="blue" href="https://developers.weixin.qq.com/miniprogram/introduction/qrcode.html" target="_blank">怎么设置付款码？</a></span>
+        </td>
+    </tr>
     <tr><th>好店店长:</th>
         <td>
             <input readonly="readonly" id="manage_uid" class="readonly input w100" type="text" name="manage_uid" value="0" />

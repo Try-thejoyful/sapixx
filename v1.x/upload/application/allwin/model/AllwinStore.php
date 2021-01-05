@@ -49,15 +49,15 @@ class AllwinStore extends Model{
         $data['tags']       = empty($param['tags']) ? '': sbc2Dbc($param['tags']);
         $data['img']        = $param['img'];
         $data['imgs']       = json_encode($param['imgs']);;
-        if(isset($param['id'])){
-            self::update($data,['id'=>(int)$param['id']]);
-            return $param['id'];
-        }else{
+        if(empty($param['id'])){
             $data['create_time']       = time();
             $data['member_miniapp_id'] = $param['member_miniapp_id'];
             $data['sort']              = 0;
             $data['code_id']           = $param['code_id'];
             return self::insertGetId($data);
+        }else{
+            self::update($data,['id'=>(int)$param['id']]);
+            return $param['id'];
         }
     }
 

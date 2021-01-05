@@ -135,6 +135,7 @@ class Store extends Common{
                 'charges'           => Request::param('charges/d'),
                 'cate_id'           => Request::param('cate_id/d',0),
                 'cate_sid'          => Request::param('cate_sid/d',0),
+                'code_id'           => Request::param('code_id/s'),
                 'name'              => Request::param('name/s'),
                 'type_text'         => Request::param('type_text/s'),
                 'address'           => Request::param('address/s'),
