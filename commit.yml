@@ -2,40 +2,10 @@
 branches: {
   }
 fileChange:
-  /v1.x:
-    newFile: !uuid '1e7911f60b000ad9ced210f4510d4813521ee220'
-    oldFile: !uuid '2f0743351c2c2fbd5d69b207d934c64e67c13b9a'
-  /v1.x/upload:
-    newFile: !uuid '0a61fe32acdbdb4332aa6bcb94faafabf70347f3'
-    oldFile: !uuid '8714db20f42e424b41f2836fd8aa1a151d1cf0c6'
-  /v1.x/upload/application:
-    newFile: !uuid '87b14466c3c22a04a0ca2635267895e59b5b15d0'
-    oldFile: !uuid '1945dda221e43d2c04bf40c48e48e06d920660d8'
-  /v1.x/upload/application/allwin:
-    newFile: !uuid 'c6e98ff654ff0eaecf3746d72e3be9b3e3b9ef18'
-    oldFile: !uuid '103c1c863da4232e990d7f31d203e8ef563f0fda'
-  /v1.x/upload/application/allwin/controller:
-    newFile: !uuid '3e49486b0c5e2b7edddaa47388e446a1cea01cb0'
-    oldFile: !uuid 'be060ad383696506026f1faba47e085ea1618752'
-  /v1.x/upload/application/allwin/controller/Store.php:
-    newFile: !uuid '46348ca79bde7faba80a8deebfe382e4f181b1c1'
-    oldFile: !uuid '7b168b4bc9f1cfbf5d635b47f59fa83b0c5254d5'
-  /v1.x/upload/application/allwin/model:
-    newFile: !uuid 'c5e451516cab8fc828d3e43582dfdf192837d01d'
-    oldFile: !uuid '8b652fafd941d273838d2df791b2b202c574eb6d'
-  /v1.x/upload/application/allwin/model/AllwinStore.php:
-    newFile: !uuid 'a1c114a9023f95e91a75ca7fd096a2abc3eb8b66'
-    oldFile: !uuid 'ae36bce87aa0345c10ac45658c72217804f21325'
-  /v1.x/upload/application/allwin/view:
-    newFile: !uuid '8681d5e030ff64af134d849dd482cf2bfda4602b'
-    oldFile: !uuid '0b22dc659b0624f8a671148eebfd2eabaffeb7e8'
-  /v1.x/upload/application/allwin/view/store:
-    newFile: !uuid 'd130b04e463ef11534d8f90a2486d1846b59162f'
-    oldFile: !uuid '617dafbfdf16da12233447bb060522efd3161337'
-  /v1.x/upload/application/allwin/view/store/add.html:
-    newFile: !uuid '0ba8811bb02f0f46ca8cd37324b342f3cc2702f5'
-    oldFile: !uuid '8accc660d41dbd440b497b87ec0a86858f7a6a19'
-gitCommitId: !uuid '7daa5fe2c5e72ad89b68dbab6ba7d4ad22661c1d'
+  /README.md:
+    newFile: !uuid '5f5a4bebed5c6635ac04765467f56d253b5f88e8'
+    oldFile: !uuid 'c19553e7d483782ab628db55e86873307ebac1ba'
+gitCommitId: !uuid 'dfbec5d589f8305d5b04add9ddc827cfbce35e0f'
 renames: {
   }
-revisionId: 99
+revisionId: 100
