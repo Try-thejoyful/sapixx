@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "帐号转入",
+  "navigationBarBackgroundColor": "#FFDD00",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "water": "../../component/water/index"
+  }
+}

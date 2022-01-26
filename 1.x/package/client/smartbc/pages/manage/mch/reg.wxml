@@ -1,0 +1,21 @@
+<skeleton />
+<view class="body">
+  <view class='qrcode'>
+    <view class="header">
+      <view class="faceimg"><van-image width="100rpx" height="100rpx" src="{{config.store.info.img}}" round/></view>
+      <view class="nackname">
+        <view>{{config.store.info.name}}</view>
+        <view class="ucode">微信官方商户号申请码</view>
+      </view>
+    </view>
+    <view class="code"><van-image width="250px" height="250px" src="{{config.mch_qrcode}}" radius="10" /></view>
+    <view class='bottom'>微信扫一扫</view>
+  </view>
+</view>
+<view class="weui-form__tips-area">
+  <view class="weui-form__tips">{{config.mch_text}}</view>
+</view>
+<view class="weui-form__tips-area">
+  <button class="weui-btn weui-btn_primary" type="primary" block bindtap="savephone">保存到手机</button>
+</view>
+<view wx:if="{{topTips}}" class="weui-toptips weui-toptips_warn fadeIn {{hide ? 'fadeOut' : ''}}">{{topMsg}}</view>

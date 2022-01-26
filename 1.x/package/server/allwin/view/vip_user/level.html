@@ -1,0 +1,33 @@
+<div class="tipbox tipbox-error">友情提示:统计会员的邀请社交关系,</div>    
+<table class="pure-table">
+    <thead>
+        <tr>
+            <th class="fn-tac w100">层级</th>
+            <th class="w60">名称</th>  
+            <th class="w250"></th>
+            <th class="w100">绑定手机号</th>
+            <th class="fn-tac w100">邀请码</th>
+            <th>好店关系</th>
+        </tr>
+    </thead>
+    <tbody>
+        {foreach $level as $rs}
+            <tr>
+                <td class="fn-tac">{$rs.level}</td>
+                <td><img src="{$rs.face}" class="w50"></td>
+                <td>{$rs.nickname}</td>
+                <td>{$rs.phone_uid}</td>
+                <td class="fn-tac">{$rs.invite_code}</td>
+                <td>{$rs.store_name}</td>
+            </tr>
+        {/foreach}
+        <tr class="pure-table-title">
+            <td class="fn-tac">{$user.level}</td>
+            <td><img src="{$user.face}" class="w50"></td>
+            <td>{$user.nickname}</td>
+            <td>{$user.phone_uid}</td>
+            <td class="fn-tac">{$user.invite_code}</td>
+            <td>{$user.store_name}</td>
+        </tr>
+    </tbody>
+</table>

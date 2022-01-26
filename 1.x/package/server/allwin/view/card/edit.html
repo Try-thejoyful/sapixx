@@ -1,0 +1,54 @@
+
+<form id="form" action="{:url('card/edit')}">
+<input type="hidden" name="id" value="{$info.id}"/>
+<div class="titlebar"><i class="iconfont icon-iconset0280"></i>奖励政策 <span class="fn-f12 gray">针对开通会员的推荐人奖励</span></div>  
+<table class="formtable"> 
+    <tr><th>直推(金额):</th><td><input class="input" datatype="npot" type="text" name="relation_l1" value="{$info.relation_l1}" /></td></tr>
+    <tr><th>间推(金额):</th><td><input class="input" datatype="npot" type="text" name="relation_l2" value="{$info.relation_l2}" /></td></tr>
+</table>
+<div class="titlebar"><i class="iconfont icon-edit"></i>优惠券信息</div>  
+<table class="formtable"> 
+    <tr>
+        <th>所属好店:</th>
+        <td>
+            <input datatype="n" readonly="readonly" id="store_id" class="readonly input w100" type="text" name="store_id" value="{$info.store_id}" />
+            <button url="{:url('allwin/card/selectStore',['input' => 'store_id'])}" type="button" class="selectid button"><i class="iconfont icon-store_icon"></i>选择好店</button>
+            <button type="button" class="reviewStore button button-blue"><i class="iconfont icon-search_icon"></i>预览</button>
+        </td>
+    </tr>
+    <tr>
+    <th>绑定优惠券:</th>
+        <td>
+            <input datatype="n" readonly="readonly" id="coupon_id" class="readonly input w100" type="text" name="coupon_id" value="{$info.coupon_id}" />
+            <button url="{:url('allwin/card/selectConpon',['input' => 'coupon_id'])}" type="button" class="selectConpon button"><i class="iconfont icon-discount"></i>绑定优惠券</button>
+        </td>
+    </tr>
+    <tr><th>付款金额(元):</th><td><input class="input" datatype="npot" type="text" name="price" value="{$info.price}" /></td></tr>
+    <tr><th>优惠券领取数量:</th><td><input class="input" datatype="n" type="text" name="coupon_num" value="{$info.coupon_num}" /></td></tr>
+    <tr><th>活动名称:</th><td><input class="input" datatype="*" type="text" name="name" value="{$info.name}" /></td></tr>
+    <tr><th>使用须知:</th><td><div class="w600"><textarea class="input w300 ui-mieditor" datatype="*" type="text" name="tips" />{$info.tips|dehtml}</textarea></div></td></tr>
+    <tr><th></th><td><input type="submit" value="确定" class="button button-blue submit" /><input type="reset" value="重置" class="button button-blank"/></td></tr>
+</table>
+</form>
+<script type="text/javascript">
+Do('base','layer','form','editor', function () {
+    $('#form').isForm({'upload':'{:url("system/passport.common/upload")}'});
+    $(".selectid").win();
+    $(".reviewStore").click(function(){
+        var id = $("#store_id").val();
+        if(id==null || id=="" || id=='undefined'){
+           parent.layer.alert('没有选择所属好店')
+        }else{
+            $(this).popup({'url':'{:url("allwin/store/review")}?id='+id})
+        }
+    });
+    $(".selectConpon").click(function(){
+        var id = $("#store_id").val();
+        if(id==null || id=="" || id=='undefined'){
+           parent.layer.alert('没有选择所属好店')
+        }else{
+            $(this).popup({'url':'{:url("allwin/card/selectConpon")}?input=coupon_id&store_id='+id});
+        }
+    });
+})
+</script>

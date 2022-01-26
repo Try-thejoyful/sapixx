@@ -1,0 +1,39 @@
+<view class="header">
+	<view class="title">昨日交易金额</view>
+	<view class="amount">{{store.amount}}</view>
+	<view class="weui-flex">
+		<view class="weui-flex__item">
+			<view class="sub_title"><van-icon name="friends-o" /> 商圈引流</view>
+			<view class="sub_amount">{{store.from}}</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="sub_title"><van-icon name="manager-o" /> 发行优惠券</view>
+			<view class="sub_amount">{{store.coupon}}</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="sub_title"><van-icon name="coupon-o" /> 已领优惠券</view>
+			<view class="sub_amount">{{store.couponuser}}</view>
+		</view>
+	</view>
+	<view class="bill">
+		<van-cell title="账单明细" is-link border="{{ false }}" icon="bill-o" size="large" url="bill"/>
+	</view>
+</view>
+<!-- <view class="weui-cells__title">热门服务</view>
+<view class="page_card">
+	<van-grid>
+		<van-grid-item icon="photo-o" text="制券发券" />
+		<van-grid-item icon="photo-o" text="智慧商圈" />
+		<van-grid-item icon="photo-o" text="商家储值" />
+		<van-grid-item icon="photo-o" text="优选商品" />
+	</van-grid>
+</view> -->
+<view class="weui-cells__title">商家工具</view>
+<view class="page_card">
+	<van-cell icon="coupon-o" title="制券发券" size="large" url="coupon/index"  is-link />
+	<van-cell icon="friends-o" title="智慧商圈" size="large" url="../group/index" is-link />
+	<van-cell icon="shop-o" title="商家资料" size="large" url="store/editstore" is-link />
+	<van-cell icon="qr" title="我的收款码" size="large" url="mch/paycode" is-link wx:if="{{config.store.info.mch_id}}"/>
+	<van-cell icon="balance-pay" title="申请商户号" size="large" url="mch/reg" is-link wx:else/>
+</view>
+<loading />

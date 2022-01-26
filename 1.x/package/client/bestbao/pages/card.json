@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "企业名片",
+  "navigationBarBackgroundColor": "#FFA000",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "water": "/component/water/index"
+  }
+}

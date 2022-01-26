@@ -1,0 +1,34 @@
+<skeleton />
+<van-search value="{{ value }}" placeholder="搜索新鲜事" custom-class="searchbar" shape="round"  bind:search="onSearch"  use-action-slot>
+  <navigator slot="action" url="send" class="qrcode" hover-class="none"><van-icon name="edit" size="30px" /></navigator>
+</van-search>
+<view style="margin-bottom:45px" wx:if="{{showbar}}"></view>
+<view class="header {{showbar?'showbar':''}}">
+<van-tabs border="{{false}}" active="{{ active }}" bind:change="onChange" color="#FF8200">
+  <van-tab title="{{item.name}}" wx:for="{{icons}}" wx:key="this" dot="{{index==0?true:false}}"/>
+</van-tabs>
+</view>
+<!-- Banner广告 -->
+<swiper class="banner" wx:if="{{banner.length > 0 && active == 1}}" autoplay="true" circular="true" interval="3000" indicator-dots="true">
+  <swiper-item wx:for="{{banner}}" wx:key="this" >
+    <navigator url="{{item.link}}" open-type="{{item.open_type}}" hover-class="none">
+      <van-image width="100%" height="200rpx" src="{{item.picture}}" fit="cover" lazy-load="{{ture}}"/>
+    </navigator>
+  </swiper-item>
+</swiper>
+<!-- 最新内容 -->
+<block wx:if="{{info.length > 0}}">
+  <block wx:for="{{info}}" wx:key="this" wx:for-index="key">
+    <include src="component/lists.wxml" />
+  </block>
+  <loading />
+</block>
+<block wx:else>
+  <error />
+</block>
+<van-popup show="{{ onLike }}" overlay="{{false}}" custom-class="likepopup">
+  <van-transition name="fade-down" show="{{ onLike }}">
+    <van-icon name="good-job" color="#FE726B" size="80px" />
+  </van-transition>
+</van-popup>
+<send icon="plus" name="发布" bindtap="send"/>

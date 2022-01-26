@@ -1,0 +1,136 @@
+<skeleton />
+<van-steps steps="{{ steps }}" active="{{ active }}" direction="vertical" />
+<view class="weui-form-preview">
+  <view class="weui-form-preview__hd" wx:if="{{order.state >= 1 && order.price > 0}}">
+    <view class="weui-form-preview__item">
+      <view class="weui-form-preview__label">应付金额</view>
+      <view class="weui-form-preview__value_in-hd">￥{{order.price}}</view>
+    </view>
+  </view>
+  <view class="weui-form-preview__bd">
+    <view class="weui-form-preview__item">
+      <view class="weui-form-preview__label">工单状态</view>
+      <view class="weui-form-preview__value">
+        <van-tag round type="success" wx:if="{{order.state == 1}}">{{order.state_text}}</van-tag>
+        <van-tag round type="danger" wx:elif="{{order.state == 2}}">{{order.state_text}}</van-tag>
+        <van-tag round wx:elif="{{order.state == 3}}">{{order.state_text}}</van-tag>
+        <van-tag round type="primary" wx:else>{{order.state_text}}</van-tag>
+      </view>
+    </view>
+    <view class="weui-form-preview__item">
+      <view class="weui-form-preview__label">紧急程度</view>
+      <view class="weui-form-preview__value">
+        <van-tag round type="primary" wx:if="{{order.urgent == 1}}">{{order.urgent_text}}</van-tag>
+        <van-tag round type="success" wx:elif="{{order.urgent == 2}}">{{order.urgent_text}}</van-tag>
+        <van-tag round type="danger" wx:elif="{{order.urgent == 3}}">{{order.urgent_text}}</van-tag>
+        <van-tag round type="warning" wx:else>{{order.urgent_text}}</van-tag>
+      </view>
+    </view>
+<block wx:if="{{order.state >= 1}}">
+    <view class="weui-form-preview__item" bindtap="onCall" data-phone="{{order.user.phone_uid}}">
+      <view class="weui-form-preview__label">工单费用</view>
+      <view class="weui-form-preview__value">￥{{order.service_price}}</view>
+    </view>
+    <view class="weui-form-preview__item" bindtap="onCall" data-phone="{{order.user.phone_uid}}">
+      <view class="weui-form-preview__label">配件费用</view>
+      <view class="weui-form-preview__value">￥{{order.accessories_price}}</view>
+    </view>
+    <view class="weui-form-preview__item" bindtap="onCall" data-phone="{{order.user.phone_uid}}">
+      <view class="weui-form-preview__label">优惠金额</view>
+      <view class="weui-form-preview__value">￥{{order.discount_price}}</view>
+    </view>
+</block>
+    <view class="weui-form-preview__item" bindtap="onCall" data-phone="{{order.user.phone_uid}}">
+      <view class="weui-form-preview__label">客户电话</view>
+      <view class="weui-form-preview__value">{{order.user.phone_uid}}</view>
+    </view>
+    <view class="weui-form-preview__item">
+      <view class="weui-form-preview__label">工单产品</view>
+      <view class="weui-form-preview__value">{{order.title}}</view>
+    </view>
+    <view class="weui-form-preview__item">
+      <view class="weui-form-preview__label">创建时间</view>
+      <view class="weui-form-preview__value">{{order.update_time}}</view>
+    </view>
+    <view class="weui-form-preview__item" wx:if="{{order.state >= 1}}">
+      <view class="weui-form-preview__label">解决时间</view>
+      <view class="weui-form-preview__value">{{order.solve_time}}</view>
+    </view>
+  </view>
+</view>
+<van-panel>
+  <view slot="header" class="panel-title">
+    <van-icon name="notes-o" size="22px" color="#FFA000" custom-class="van-icon" /> 问题信息
+  </view>
+  <view class="video" wx:if="{{order.video}}">
+    <video duration="30" object-fit="cover" play-btn-position="center" show-play-btn="false" show-fullscreen-btn="true" id="myVideo" src="{{order.video}}" enable-danmu danmu-btn controls>
+    </video>
+  </view>
+  <view class="sound">
+    <van-button icon="volume-o" block plain bindclick="playSound" type="{{soundState == 1?'danger':'primary'}}">
+      <block wx:if="{{soundState == 1}}">停止播放</block>
+      <block wx:else>播放录音</block>
+    </van-button>
+  </view>
+  <view class="question">
+    <view class="text">{{order.question}}</view>
+    <van-row custom-class="images" wx:if="{{order.imgs.length > 0}}">
+      <van-col span="6" custom-class="col-img" wx:for="{{order.imgs}}" wx:key="this" wx:for-item="img">
+        <image src="{{img}}" mode="scaleToFill" class='img select_img' bindtap="previewImage" data-src="{{img}}" style='height:{{width}}px' />
+      </van-col>
+    </van-row>
+  </view>
+</van-panel>
+<block wx:if="{{order.state >= 1}}">
+<van-panel custom-class="mt5" wx:if="{{order.real_question}}">
+  <view slot="header" class="panel-title">
+    <van-icon name="question-o" size="22px" color="#FFA000" custom-class="van-icon" /> 实际问题
+  </view>
+  <view class="question"><view class="text">{{order.real_question}}</view></view>
+</van-panel>
+<van-panel custom-class="mt5" wx:if="{{order.answer}}">
+  <view slot="header" class="panel-title">
+    <van-icon name="passed" size="22px" color="#FFA000" custom-class="van-icon" /> 解决方案
+  </view>
+  <view class="question"><view class="text">{{order.answer}}</view></view>
+</van-panel>
+<van-panel custom-class="mt5" wx:if="{{order.accessories}}">
+  <view slot="header" class="panel-title">
+    <van-icon name="shopping-cart-o" size="22px" color="#FFA000" custom-class="van-icon" /> 使用配件
+  </view>
+  <view class="question"><view class="text">{{order.accessories}}</view></view>
+</van-panel>
+</block>
+<include src="/component/loading.wxml" />
+<view class="send" bindtap="onSheet"  wx:if="{{order.state == 0  && order.engineer_id > 0}}">
+  <van-icon name="sign" size="25px" color="#FFA000" />
+  <view>确认</view>
+</view>
+<view class="send" bindtap="onOrder" wx:if="{{order.state == 0 && order.engineer_id == 0}}">
+  <van-icon name="sign" size="25px" color="#FFA000" />
+  <view>接单</view>
+</view>
+<!-- 菜单 -->
+<van-action-sheet show="{{ sheet }}" actions="{{ actions }}" bind:close="onSheet" bind:cancel="onSheet" bind:select="onSelect" cancel-text="取消" />
+<!-- 接单 -->
+<van-popup show="{{ orderShow }}" bind:close="onOrder" position="bottom" closeable round>
+  <view class="title">接受工单</view>
+  <view class="popup">
+    <view class="popup-field">
+      <van-field label="预计时间:" value="{{ solve_time }}" placeholder="预计问题处理时间" bindtap="onClose" readonly left-icon="clock-o" />
+    </view>
+    <van-button bind:click="doOrder" plain block type="info">接受新的工单</van-button>
+  </view>
+</van-popup>
+<van-popup show="{{ show }}" bind:close="onClose" position="bottom">
+  <van-datetime-picker type="datetime" value="{{ currentDate }}" min-date="{{ minDate }}" bind:cancel="onClose" bind:confirm="onDatetime" />
+</van-popup>
+<van-popup show="{{ changeShow }}" bind:close="onPopupShow" position="bottom" round closeable>
+  <view class="title">工单流转</view>
+  <view class="popup">
+    <view class="popup-field">
+      <van-field label="指派人员:" value="{{ change_engineer }}" placeholder="请选择流转人员" bindtap="onChange" readonly left-icon="friends-o" />
+    </view>
+    <van-button bind:click="changeOrder" plain block type="info">确认把工单转出</van-button>
+  </view>
+</van-popup>

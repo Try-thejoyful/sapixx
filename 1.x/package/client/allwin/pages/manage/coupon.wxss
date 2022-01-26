@@ -1,0 +1,7 @@
+/*管理列表*/
+.van-cell-group{margin-top:10px;}
+.icon{width: 25px;height: 25px;vertical-align: top;padding-right:10px;}
+.cards{padding: 5px;background: #FFF}
+.weui-flex__item:nth-child(odd){padding:5px 2.5px 5px 5px!important;}
+.weui-flex__item:nth-child(even){padding:5px 5px 5px 2.5px!important;}
+.store{background: #F8F8F8;}

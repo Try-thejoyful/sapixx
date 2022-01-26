@@ -1,0 +1,97 @@
+
+<div class="titlebar">
+    <div class="fn-left"><i class="iconfont icon-line-chart_icon"></i> 数据统计</div>
+    <div class="fn-right">
+        <form class="input-group" id="form" action="{:url('card/index',['types' =>$types])}">
+            <input placeholder="开始时间" class="input w100 ui-date" type="text" name="starttime" readonly autocomplete="false" value="{$starttime}"/>
+            <input placeholder="结束时间" class="input w100 ui-date" type="text" name="endtime" readonly autocomplete="false" value="{$endtime}"/>
+            <input type="submit" value="搜索" class="button button-blue" />
+        </form>
+    </div>
+    <div class="fn-right button-group">
+        <a href="{:url('card/index',['time' => 1,'types'=>$types])}" class="button {$time==1?'button-violet':''}">今日</a>
+        <a href="{:url('card/index',['time' => 2,'types'=>$types])}" class="button {$time==2?'button-violet':''}">昨日</a>
+        <a href="{:url('card/index',['time' => 30,'types'=>$types])}" class="button {$time==30?'button-violet':''}"">本月</a>
+        <a href="{:url('card/index',['time' => 60,'types'=>$types])}" class="button {$time==60?'button-violet':''}"">上月</a>
+    </div>
+</div>
+<div class="cards">
+    <div class="card blue">
+        <div class="fn-left"><i class="iconfont icon-wodedingdan2"></i></div>
+        <div class="fn-right fn-tar"><div class="num">{$card_num}</div><div class="text">活动数量 <span class="gray fn-f12">数量</span></div></div>
+    </div>
+    <div class="card blue">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar"><div class="num">{$card_amount}</div><div class="text">活动总价值</div></div>
+    </div>
+    <div class="card yellow">
+        <div class="fn-left"><i class="iconfont icon-wodedingdan2"></i></div>
+        <div class="fn-right fn-tar"><div class="num">{$carduser_num}</div><div class="text">开通数量</div></div>
+    </div>
+    <div class="card yellow">
+        <div class="fn-left"><i class="iconfont icon-renminbi1688"></i></div>
+        <div class="fn-right fn-tar"><div class="num">{$carduser_amount}</div><div class="text">开通付款</div></div>
+    </div>
+</div>
+<div class="titlebar"><i class="iconfont icon-text_icon"></i>好店列表</div>
+<div id="actionbar">
+    <div class="fn-left">
+        <a href="{:url('card/add')}" class="button button-blue"> <i class="iconfont icon-add_icon"></i>创建储值</a>
+    </div>
+    <div class="fn-right">
+        <form id="form" action="{:url('card/index',['types'=>$types])}" method="get">
+            <input placeholder="请输入会员卡名称" class="input w200" type="text" name="keyword" value="{$keyword}" />
+            <input type="submit" value="搜索" class="button button-blue" />
+        </form>
+    </div>
+    <div class="fn-right">
+        <a href="{:url('card/index',['types'=>0])}" class="button{if $types == 0} button-green{/if}">正常</a>
+        <a href="{:url('card/index',['types'=>1])}" class="button{if $types == 1} button-green{/if}">锁定</a>
+    </div>
+</div>
+<table class="table table-border">
+    <thead>
+        <tr>
+            <th>活动名称</th>
+            <th>主优惠券</th>
+            <th class="w60 fn-tac">状态</th>
+            <th class="w100 fn-tar">支付(￥)</th>
+            <th class="w140 fn-tac">创建时间</th>
+            <th class="w220 fn-tac">操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {foreach $lists as $vo}
+        <tr>
+            <td>
+                <sapn class="fn-cp fn-fb selectID" url="{:url('card/user',['store_id'=>$vo.store.id])}">{$vo.name}</sapn> <br />
+                <i class="iconfont icon-store_icon"></i> <sapn class="fn-cp selectID" url="{:url('store/review',['id'=>$vo.store.id])}">{$vo.store.name}</sapn> <br />
+            </td>
+            <td><sapn class="fn-cp selectID" url="{:url('coupon/review',['id'=>$vo.coupon_id])}">{$vo.coupon.name}</sapn></td>
+            <td class="fn-tac"><a class="istop" url="{:url('card/islock',['id'=>$vo.id])}" href="javascript:;" title="锁定/解锁">{if $vo.is_lock}<span class="badge bg-blue">锁定</span>{else}<span class="badge">正常</span>{/if}</a></td>
+            <td class="fn-tar">￥{$vo.price|money}</td>
+            <td class="fn-tac">{$vo.create_time|date='Y-m-d H:i'}</td>
+            <td class="fn-tac button-group">
+                <a class="button button-green" href="{:url('card/coupon',['id'=>$vo.id])}" title="编辑"><i class="iconfont icon-edit"></i>优惠券</a>
+                <a class="button" href="{:url('card/edit',['id'=>$vo.id])}" title="编辑"><i class="iconfont icon-edit"></i>编辑</a>
+                <a class="button isDel" url="{:url('card/delete',['id'=>$vo.id])}" href="javascript:;" title="删除">删除</a>
+            </td>
+        </tr>
+        {/foreach}
+    </tbody>
+</table>
+{$lists|raw}
+<script type="text/javascript">
+Do('base','form','layer','tip','date', function () {
+    $('.isDel').isDel();
+    $('#form').isForm({types:1});
+    $('.istop').click(function () {
+        var url = $(this).attr("url");
+        parent.layer.confirm('确认要修改状态?',{ icon: 3,title: '友情提示' }, function (index) {
+            $.getJSON(url, function (data) {window.location.reload();});
+            parent.layer.close(index);
+        });
+    })
+    $(".selectID").win();
+})
+</script>

@@ -1,0 +1,17 @@
+<view class="page__bd" wx:if="{{coupon_user.length}}">
+  <view wx:for="{{coupon_user}}" wx:key="this" class="coupon coupon_cur {{coupon_user_id == item.id?'':'gray'}}">
+    <view class="coupon_text">
+      <navigator hover-class="none" class="coupon_left" url="../coupon/user?id={{item.id}}">
+        <view class="count_num">{{item.user_size}}</view>
+        <view class="coupon_name">{{item.name}}</view>
+        <view class="count_tips">{{item.tips}}</view>
+      </navigator>
+    </view>
+    <view class="status" wx:if="{{coupon_user_id == item.id}}" bindtap="resestApi">
+      <text class="status_icon">取消\n使用</text>
+    </view>
+    <view class="status" bindtap="selectCouponUser" data-key="{{index}}" data-id="{{item.id}}" wx:else>
+      <text class="status_icon">选择\n优惠</text>
+    </view>
+  </view>
+</view>

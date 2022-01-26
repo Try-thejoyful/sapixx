@@ -1,0 +1,67 @@
+<skeleton />
+<wxs src="../utils/filter.wxs" module="filter" />
+<van-nav-bar fixed placeholder border="{{false}}" z-index="10" bind:click-left="restLocation" data-lbs="1" custom-class="nav-bar">
+  <van-image width="90" height="16" src="/tab/img/viplogo.png" slot="left" class="logo"/>
+</van-nav-bar>
+<view class="body">
+  <view class="header">
+      <view class="face"><van-image width="40" height="40" src="/img/vip.png" round/></view>
+      <view class="name">
+        <view>{{filter.hidePhone(config.user_bindphone)}}</view>
+        <block wx:if="{{vip.is_vip == 1 && vip.info.is_auto_up == 0}}">
+          <van-image width="68" height="20" src="/img/icp.png"/>
+        </block>
+        <block wx:else>
+          <view class="text">{{vip.is_vip == 1?vip.info.name:'你当前未开通会员'}}</view>
+        </block>
+      </view>
+    </view>
+  <view class="box amount">
+   	<view class="title">今日收益(元)</view>
+    <view class="money"><view class="balance">{{info.bank.money}}</view></view>
+    <view class="weui-flex analysis">
+      <view class="weui-flex__item"><view class="sub_title">我的粉丝</view><view class="sub_amount">{{info.num.fans}}</view></view>
+      <view class="weui-flex__item"><view class="sub_title">引荐会员</view><view class="sub_amount">{{info.num.vip}}</view></view>
+      <view class="weui-flex__item"><view class="sub_title">引荐门店</view><view class="sub_amount">{{info.num.store}}</view></view>
+    </view>
+    <block wx:if="{{vip.is_vip == 1}}">
+      <view class="toptag" wx:if="{{vip.info.is_auto_up == 1}}" bindtap="onUrl" data-url="/packageIndex/pages/vip/reg">
+        <van-icon name="/tab/img/level.png" custom-style="top:1px"/> 会员升级
+      </view>
+    </block>
+    <block wx:else>
+      <view class="toptag" bindtap="onUrl" data-url="/packageIndex/pages/vip/reg"><van-icon name="/tab/img/level.png" custom-style="top:1px"/> 会员开通</view>      
+    </block>
+  </view>
+</view>
+<view class="weui-panel" wx:if="{{adwords.vip.length > 0}}" >
+  <view class="weui-panel__hd">会员特权</view>
+  <view class="weui-panel__bd">
+    <van-grid column-num="5" custom-class="icon" border="{{ false }}">
+      <van-grid-item icon="{{item.picture}}" text="{{item.title}}" open-type="{{item.open_type}}"  wx:for="{{adwords.vip}}" wx:key="this"/>
+    </van-grid>
+  </view>
+</view>
+<view class="weui-panel">
+  <view class="weui-panel__hd">会员奖励</view>
+  <view class="weui-panel__bd">
+    <van-cell title-width="80%" title="买单消费" label="你推广的会员,去你的商家消费获得奖励" border="{{false}}">
+      <view class="tag5">{{vip.is_vip?vip.info.pay_share_reward+'%':'未开通'}}</view>
+    </van-cell>
+    <van-cell title-width="80%" title="门店会员" label="你推广商家,商家的会员去消费获得奖励" border="{{false}}">
+      <view class="tag5">{{vip.is_vip?vip.info.pay_queue_reward+'%':'未开通'}}</view>
+    </van-cell>
+    <van-cell title-width="80%" title="新人引荐" label="每推荐一个新人开通会员,可获得平台奖励" border="{{false}}">
+     <view class="tag5">{{vip.is_vip?filter.intmoney(vip.info.open_share_reward)+'元':'未开通'}}</view>
+    </van-cell>
+    <van-cell title-width="80%" title="商圈互助" label="商圈引流,可获得被引流商家奖励" border="{{false}}">
+     <view class="tag5">{{vip.is_vip?config.group_profit+'%':'未开通'}}</view>
+    </van-cell>
+  </view>
+</view>
+<loading bottom="{{vip.is_vip == 0 || vip.info.is_auto_up == 1 ?80:10}}" />
+<view class="footbar" wx:if="{{vip.is_vip == 0 || vip.info.is_auto_up == 1}}" hidden="{{showbar}}">
+  <van-transition name="fade-up" show="{{ !showbar }}">
+    <van-button bind:click="onUrl" data-url="/packageIndex/pages/vip/reg" custom-class="onvip" color="linear-gradient(to right, #FFAC77, #FF6060)" round block>{{vip.is_vip?'会员升级':'会员开通'}}</van-button>
+  </van-transition>
+</view>
