@@ -1,0 +1,32 @@
+{extend name="public/base" /}
+{block name='header'}
+<div class="columns">
+    <div class="column"><div class="card-title">应用列表</div></div>
+    <div class="column col-auto">
+        <div class="input-group">
+         <form data-pjax id="search" action="{:url('system/admin.common/selectMiniapp')}" class="input-group">
+            <input type="hidden" name="callbacks" value="{$callbacks}" />
+            <input type="text" class="form-input" name="keyword" value="{$keyword}"  placeholder="应用名称" ><button type="submit" class="btn input-group-btn">搜索</button>
+        </form>
+        </div>
+    </div>
+</div>
+{/block}
+{block name='table'}
+<table class="table table-hover">
+    <thead><tr><th>绑定的应用</th><th>版本</th><th>活动价</th><th>市场价</th><th class="w70 fn-tac">状态</th></tr></thead>
+    <tbody>
+    {foreach $list as $rs}
+    <tr class="select_id c-hand" data-id="{$rs.id}">
+        <td><div class="chip"><img src="__STATIC__/{$rs.miniapp_dir}/logo.png" class="avatar avatar-sm">{$rs.title}</div></td>
+        <td>v{$rs.version}</td>
+        <td>￥{$rs.sell_price}</td>
+        <td>￥{$rs.market_price}</td>
+        <td class="fn-tac">{if $rs.is_lock}<span class="label label-rounded">锁定</span>{else}<span class="label label-secondary label-rounded">正常</span>{/if}</td>
+    </tr>
+    {/foreach}
+    </tbody>
+</table>
+{/block}
+{block name='page'}{$list|raw}{/block}
+{block name='js'}{include file="public/select_js" /}{/block}

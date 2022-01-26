@@ -1,0 +1,64 @@
+{layout name="public/layout" /}
+<div class="docs-container off-canvas off-canvas-sidebar-show">
+    <div class="docs-navbar"><a class="off-canvas-toggle btn btn-link btn-action" href="#sidebar"><i class="icon icon-menu"></i></a></div>
+    <div class="docs-sidebar off-canvas-sidebar" id="sidebar">
+        <div class="docs-brand">
+            <a class="docs-logo" href="{:url('system/passport.index/index')}"><img src="__PUBLIC__/admin/apps.svg"><h2>{$appname}</h2></a>
+        </div>
+        <div class="docs-nav" id="docs-nav"></div>
+    </div>
+    <a class="off-canvas-overlay" href="#close"></a>
+    <div class="off-canvas-content">
+        <div class="docs-title columns">
+            <div class="column show-lg col-auto w80"></div>
+            <div class="column">
+                <div class="navbar">
+                    <div class="navbar-section hide-sm">
+                        <a class="appname btn btn-link active" href="{:url('system/passport.store/index')}" target="iframe"><i class="icon icon-apps"></i> 商店</a>
+                        <a class="appname btn btn-link" target="iframe" href="{:url('system/passport.member/index')}"><i class="icon icon-people"></i> 我的</a> 
+                    </div>
+                    <div class="navbar-section">
+                        <div class="popover popover-bottom">
+                            <div class="tile c-hand tile-centered">
+                                <div class="tile-icon"><img class="avatar" src="__PUBLIC__/admin/avatar-1.png" alt="Avatar"></div>
+                                <div class="tile-content text-small">{$member.username} <i class="icon icon-arrow-down"></i></div>
+                            </div>
+                            <div class="popover-container">
+                                <ul class="menu">
+                                    <li class="menu-item"><a target="iframe" href="{:url('system/passport.member/index')}"><i class="icon icon-people"></i> 帐号设置</a></li>
+                                    <li class="divider" data-content="安全"></li>
+                                    <li class="menu-item"><a class="win" href="{:url('system/passport.index/safePassword')}"><i class="icon icon-stop"></i> 安全密码</a></li>
+                                    <li class="menu-item"><a class="win" href="{:url('system/passport.index/password')}"><i class="icon icon-check"></i> 登录密码</a></li>
+                                    <li class="divider" data-content="退出"></li>
+                                    <li class="menu-item"><a target="_top" href="{:url('system/passport.login/logout')}"><i class="icon icon-shutdown"></i> 退出登录</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="docs-iframe"><iframe id="iframe" name="iframe" src="{$welcome}" frameborder="0"></iframe></div>
+    </div>
+</div>
+{literal}
+<script id="menu" type="text/html">
+<div class="accordion-container">{{each data value}}
+    <div class="accordion">
+        <input hidden type="checkbox" id="accordion-{{$index}}" name="accordion-checkbox" {{$index == 0? 'checked':''}}>
+        <label class="accordion-header c-hand" for="accordion-{{$index}}"> <i class="icon icon-arrow-right mt-1 mr-1"></i> {{value.name}}</label>
+        <div class="accordion-body">
+            <ul class="menu menu-nav">{{each value.menu rs}}<li class="menu-item"><a target="iframe" href="{{value.host}}{{rs.url}}" >{{rs.name}}</a></li>{{/each}}</ul>
+        </div>
+    </div>
+{{/each}}</div>
+</script>
+{/literal}
+<script type="text/javascript">
+Do('base','tpl',function(){
+    $.getJSON("{:url('system/passport.index/menu')}",function (data) {
+        $("#docs-nav").html(template('menu',{data:data}));
+    });
+    $(".win").win({area:"500px"});
+})
+</script>

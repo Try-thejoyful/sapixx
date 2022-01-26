@@ -1,0 +1,67 @@
+{extend name='public/base'/}
+{block name='other'}
+<div class="card">
+    <div class="card-header"">
+        <div class="tile">
+            <div class="tile-icon"><img class="avatar avatar-lg" src="{$weapp.head_img??'__STATIC__/'.$weapp.miniapp.miniapp_dir.'/logo.png'}"></div>
+            <div class="tile-content">
+                <div class="tile-title h5">{$weapp.appname}</div>
+                <small class="tile-subtitle text-gray">{$weapp.miniapp.describe}</small>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="columns">
+            <div class="divider-vert" data-content="权限"></div>
+            <div class="column">
+                <ul class="nav text-small">
+                    <li class="nav-item"><span class="text-primary mr5">你的身份:</span>{$weapp.member_id == $member.id?'创始人':'管理员'}</li>
+                    <li class="nav-item"><span class="text-primary mr5">应用类型:</span>{$weapp.miniapp.typestext}</li>
+                    <li class="nav-item"><span class="text-primary mr5">应用属性</span>{$weapp.miniapp.diyapp}</li>
+                    <li class="nav-item"><span class="text-primary mr5">微信支付:</span><span class="label label-rounded {$weapp.miniapp.is_wechat_pay?'label-secondary':''}">{$weapp.miniapp.is_wechat_pay?'支持':'不支持'}</span></li>
+                    <li class="nav-item"><span class="text-primary mr5">支付宝:</span><span class="label label-rounded {$weapp.miniapp.is_alipay_pay?'label-secondary':''}">{$weapp.miniapp.is_alipay_pay?'支持':'不支持'}</span></li>
+                </ul>
+            </div>
+            <div class="divider-vert" data-content="系统"></div>
+            <div class="column">
+                <ul class="nav text-small">
+                    <li class="nav-item"><span class="text-primary mr5">接入方式:</span><span class="label label-rounded {$member.open_id?'label-secondary':''}">{$weapp.miniapp.openapp}</span></a></li>
+                    <li class="nav-item"><span class="text-primary mr5">创建时间:</span>{$weapp.create_time|date="Y-m-d H:i:s"}</li>
+                    <li class="nav-item"><span class="text-primary mr5">到期时间:</span>{$weapp.end_time|date="Y-m-d H:i:s"}</li>
+                    <li class="nav-item"><span class="text-primary mr5">最后更新:</span>{$weapp.update_time|date="Y-m-d H:i:s"}</li>
+                    <li class="nav-item"><span class="text-primary mr5">最新版本:</span>v{$weapp.version}</li>
+                  </ul>
+            </div>
+            <div class="divider-vert" data-content="接口"></div>
+            <div class="column">
+                <ul class="nav text-small">
+                    <li class="nav-item"><span class="text-primary mr5">公众号appid:</span>{$weapp.mp_appid}</li>
+                    <li class="nav-item"><span class="text-primary mr5">小程序appid:</span>{$weapp.miniapp_appid}</li>
+                    <li class="nav-item"><span class="text-primary mr5">secret_id:</span>{$weapp.service_id}</li>
+                    <li class="nav-item"><span class="text-primary mr5">secret_key:</span>{$weapp.secret_key}</li>
+                    <li class="nav-item"><span class="text-primary mr5">api_host:</span>{$Request.domain}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{/block}
+{block name='header'}
+<ul class="step">
+    <li class="step-item"><a href="#">应用授权</a></li>
+    <li class="step-item active"><a href="#">设置权限</a></li>
+    <li class="step-item"><a href="#">发布上传</a></li>
+    <li class="step-item"><a href="#">提交审核</a></li>
+    <li class="step-item"><a href="#" >应用发布</a></li>
+</ul>
+{/block}
+{block name="table"}
+
+{/block}
+{block name="js"}
+<script type="text/javascript">
+Do('base','form','slide',function(){
+ 
+})
+</script> 
+{/block}

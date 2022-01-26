@@ -1,0 +1,80 @@
+{extend name="public/base" /}
+{block name="style"}
+<style type="text/css">
+    html,body{background: url(__PUBLIC__/login_bg.png) no-repeat;background-size: cover;height: 100%;min-height: 100%;}
+</style>
+{/block}
+{block name="body"}
+<div class="login_wrap">
+    <div class="card card-shadow s-rounded">
+        {if $qrcode}<div class="login_type"><div id="account" class="scan-icon"><i></i><div class="tooltip-content">微信登录</div></div></div>{/if}
+        <div class="card-header">
+          <div class="card-title h4">{$web.title}</div>
+          <div class="card-subtitle text-gray text-small">{$web.subtitle}</div>
+        </div>
+        <div id="noscan">
+            <div class="card-body">
+                <div class="divider text-center" data-content="帐号登录"></div>
+                <form id="form" class="form-horizontal text-center" action="{:url('system/passport.login/index')}">
+                    <div class="form-group"><input name="login_id" data-rule="required" autocomplete="off" class="form-input" type="text" placeholder="用户名"></div>
+                    <div class="form-group"><input name="login_password" data-rule="required" autocomplete="off" class="form-input" type="password" placeholder="密码"></div>
+                    <div class="form-group">
+                        <div class="col-6"><input autocomplete="off" class="form-input" type="text" name="captcha" placeholder="验证码" /></div>
+                        <div class="col-6"><img id="captcha" src="{:captcha_src()}" alt="captcha" /></div>
+                    </div>
+                    <div class="form-group mt20"><button class="btn btn-primary btn-block" type="submit">登 录</button></div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <div class="btn-group btn-group-block">
+                    <a href="{:url('system/passport.login/reg')}" class="btn"><i class="icon icon-plus"></i> 注册帐号</a>
+                    <a href="{:url('system/passport.login/getpassword')}" class="btn"><i class="icon icon-refresh"></i> 找回密码</a>
+                </div>
+            </div>
+        </div>
+        {if $qrcode}
+        <div id="scan" class="fn-hide">
+            <div class="card-body">
+                <div class="divider text-center" data-content="微信扫码"></div>
+                <div id="show_qrcode"></div>
+            </div>
+            <div class="card-footer text-center text-gray text-tiny">微信扫码「关注公众号」登录(需先绑定)</div>
+        </div>
+        {/if}
+    </div>
+</div>
+{/block}
+{block name="js"}
+<script type="text/javascript">
+Do('base','form','qrcode',function(){
+    $('#form').isForm();
+    var isQrcode;
+    $(".login_type").click(function(){
+        $("#account").toggleClass('account-icon');
+        $("#noscan").toggle(function(){});
+        $("#scan").toggle(function(){
+            $("#show_qrcode").empty()
+            if ($(this).css("display") == 'block'){
+                $.getJSON("{:api('openapi/v1/member/makeLoginQrcode')}",function(rel){
+                    new QRCode(parent.document.getElementById("show_qrcode"),rel.data);
+                })
+                //检测是否扫码
+                isQrcode = setInterval(function(){
+                    $.getJSON("{:api('openapi/v1/member/isScanQrcode')}",function(data){
+                        if(data.code == 200){
+                            clearInterval(isQrcode);
+                            window.location.href = data.url;
+                        }
+                    })
+                },1000)
+            }else{
+                clearInterval(isQrcode);
+            }
+        });
+    })
+    $('#captcha').click(function(){
+        $(this).attr("src","/captcha.html?rnd="+Math.random())
+    });
+})
+</script> 
+{/block}

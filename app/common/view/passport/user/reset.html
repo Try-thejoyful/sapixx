@@ -1,0 +1,39 @@
+{extend name='public/base'/}
+{block name='table'}
+<div class="toast">
+    1.这里的操作是非常危险的,无特殊情况禁止操作。<br/>
+    2.如使用请尽量使用【保留原关系】,仅给无邀请关系的会员重新设置关系。<br/>
+    3.如选择【删除原关系】,将会导致当前用户以下的所有关系错乱,请重新设置当前用户以下的所有会员关系。<br/>
+    3.在使用【删除原关系】,重新设置关系前，请手动记录原邀请关系用户ID.每个用户都需要重新设置。<br/>
+</div>
+<div class="toast toast-error">使用本功能出现原关系错乱,我们不承担任何责任，无特殊情况建议不要使用。</div>
+<form id="form" action="{:url('system/passport.user/reset')}">
+    <div class="form-group">
+        <label class="form-label">邀请码</label>
+        <div class="input-group"><input class="form-input" type="text" name="code" /></div>
+    </div>
+    <div class="form-group">
+        <label class="form-label">用户UID</label>
+        <div class="input-group"><input class="form-input" type="number" name="uid" /></div>
+    </div>
+    <div class="form-group">
+        <label class="form-label">重置原关系:<span class="text-gray">选择是,将删除你的所有邀请关系</span></label>
+        <div class="input-group">
+            <select class="form-select" name="reset">
+                <option value="0" selected>保留原关系</option>
+                <option value="1">删除原关系</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary" />确定信息</button>
+    </div>
+</form>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+    Do('base', 'layer', 'form', function () {
+        $('#form').isForm();
+    });
+</script>
+{/block}
