@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "工单服务",
-  "navigationBarBackgroundColor": "#FFA000",
-  "navigationBarTextStyle": "white",
-  "usingComponents": {
-    "van-image": "/vant/image/index"
-  }
-}

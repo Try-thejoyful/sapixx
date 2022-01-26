@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "余额转出",
-  "navigationBarBackgroundColor": "#FFDD00",
-  "navigationBarTextStyle": "black",
-  "usingComponents": {
-    "water": "../../component/water/index"
-  }
-}

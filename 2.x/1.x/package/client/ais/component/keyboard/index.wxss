@@ -1,9 +1,0 @@
-/*模拟键盘*/
-.Keyboard{position:fixed;bottom: 0px;left: 0px;right: 0px;z-index:120;height:290px;-webkit-box-shadow:0px -2px 8px #D6D6D6; box-shadow:0px -2px 8px #D6D6D6;}
-.Keyboard .keyenter{position: absolute;top: 0px;left: 0px;right: 0px;z-index:500;height:50px;line-height: 50px;background: #FFF;text-align:center;font-size: 16px;color: #FE6862}
-.Keyboard .number{position: absolute;top:50px;bottom: 0px;left: 0px;right: 0px;z-index:500;text-align: center;font-size:50rpx;background: #FFF;border-top:1px #F1F0F6 solid;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-flex-direction: row;flex-direction: row;}
-.Keyboard .number .keynum{-webkit-box-flex:1;-webkit-flex:1;-ms-flex:1;flex:1;min-width:33%;max-width: 33.3333%;height:60px;line-height: 60px;box-sizing:border-box;border-right:1rpx solid #EEEEEE;border-bottom: 1rpx solid #EEEEEE;}
-.Keyboard .number .keyclick{background: #FAFAFA}
-.Keyboard .number .image{width: 30px;height: 30px;vertical-align: middle;margin-bottom: 10px;}
-.Keyboard .overlay{z-index:90;background-color:rgba(0, 0, 0,0);position:fixed;top:0;left:0;right:0;bottom:0;}
-.fn-hide{display: none;}
