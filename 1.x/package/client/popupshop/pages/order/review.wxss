@@ -1,4 +1,0 @@
-@import 'index.wxss';
-.title{padding:10px 15px;}
-.bottom{padding-bottom:40px;}
-.goods-action{height: 50px;}

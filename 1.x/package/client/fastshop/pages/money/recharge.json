@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "余额转入",
-  "navigationBarBackgroundColor": "#FB4248",
-  "navigationBarTextStyle": "white",
-  "usingComponents": {
-    "goodpay": "/component/goodpay/index"
-  }
-}

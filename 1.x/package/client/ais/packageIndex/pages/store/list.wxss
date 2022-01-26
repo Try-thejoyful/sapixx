@@ -1,3 +1,0 @@
-.van-tabs{--tabs-bottom-bar-color:#FFDD00;--tab-text-color:#333;}
-.van-tabs .van-tab--active {font-size: 16px!important;}
-.stores{margin-top: 1px;}

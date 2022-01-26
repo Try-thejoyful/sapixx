@@ -1,4 +1,0 @@
-<view class="send">
-  <van-icon name="{{icon}}" size="24px" color="#333"/>
-  <view>{{name}}</view>
-</view>
