@@ -1,0 +1,21 @@
+/*好店*/
+.stores{margin:10px;}
+.stores .store{border-radius:10px;padding:10px}
+.stores .store .v-title{font-size:28rpx;padding-right: 20px;}
+/* 导航 */
+.van-grid{border-radius: 10px;}
+.store_icon,.store_card{margin:10px;border-radius: 10px;background: #FFF}
+.store_card{padding: 10px}
+/* 店长推荐 */
+.goods{margin-bottom:5px}
+.goods image{border-radius:5px;}
+.goods .goods-title{overflow: hidden;word-break: break-word;text-overflow: ellipsis;font-size:28rpx;font-weight:600;height:115rpx;line-height:40rpx;}
+.goods .goods-price {height:30px;line-height:30px;padding-top: 5px}
+.goods .goods-price .sell{color:#f23030;font-size: 16px;font-weight:500}
+.goods .goods-price .market{color:#999;font-size: 12px;text-decoration:line-through;padding-left: 10px}
+/* 赠品 */
+.coupon{margin-bottom: 10px}
+/* 门店信息 */
+.van-cell {--cell-vertical-padding:5px;--cell-horizontal-padding:5px;}
+/* 点赞 */
+.likepopup{--popup-background-color:none}

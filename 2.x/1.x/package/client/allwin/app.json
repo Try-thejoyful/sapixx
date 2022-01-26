@@ -1,0 +1,215 @@
+{
+  "pages": [
+    "pages/index",
+    "pages/index/dopay",
+    "pages/search",
+    "pages/store/index",
+    "pages/store/views",
+    "pages/store/lists",
+    "pages/store/regstore",
+    "pages/shop/index",
+    "pages/shop/item",
+    "pages/shop/special",
+    "pages/shop/store",
+    "pages/shop/on_order",
+    "pages/user/coupon",
+    "pages/user/index",
+    "pages/user/customer",
+    "pages/user/qrcode",
+    "pages/user/card",
+    "pages/info/index",
+    "pages/info/send",
+    "pages/info/search",
+    "pages/info/post",
+    "pages/info/details",
+    "pages/info/me",
+    "pages/info/edit",
+    "pages/info/on_order",
+    "pages/card/store",
+    "pages/card/vip",
+    "pages/card/on_vip"
+  ],
+  "subpackages": [
+    {
+      "root": "pages/order/",
+      "pages": [
+        "index",
+        "viewOrder",
+        "verification",
+        "info"
+      ]
+    },
+    {
+      "root": "pages/coupon/",
+      "pages": [
+        "views",
+        "store",
+        "index",
+        "user"
+      ]
+    },
+    {
+      "root": "pages/manage/",
+      "pages": [
+        "index",
+        "edit",
+        "coupon",
+        "couponedit",
+        "card",
+        "cardedit",
+        "union",
+        "union_store",
+        "bill",
+        "shop",
+        "shoporder",
+        "shopedit"
+      ]
+    },
+    {
+      "root": "pages/helper/",
+      "pages": [
+        "setting",
+        "error",
+        "login",
+        "bind",
+        "startup",
+        "bindbank",
+        "bindphone",
+        "safepasspord",
+        "webview"
+      ]
+    },
+    {
+      "root": "pages/news/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/money/",
+      "pages": [
+        "recharge",
+        "cash",
+        "index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTitleText": "锁客宝",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundTextStyle": "dark"
+  },
+  "debug": false,
+  "tabBar": {
+    "borderStyle": "black",
+    "backgroundColor": "#FFFFFF",
+    "color": "#979797",
+    "selectedColor": "#282828",
+    "list": [
+      {
+        "pagePath": "pages/index",
+        "iconPath": "img/footer_1.png",
+        "selectedIconPath": "img/footer_s1.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/shop/index",
+        "iconPath": "img/footer_3.png",
+        "selectedIconPath": "img/footer_s3.png",
+        "text": "优选"
+      },
+      {
+        "pagePath": "pages/info/index",
+        "iconPath": "img/footer_2.png",
+        "selectedIconPath": "img/footer_s2.png",
+        "text": "城市号"
+      },
+      {
+        "pagePath": "pages/card/vip",
+        "iconPath": "img/footer_4.png",
+        "selectedIconPath": "img/footer_s4.png",
+        "text": "会员"
+      },
+      {
+        "pagePath": "pages/user/index",
+        "iconPath": "img/footer_5.png",
+        "selectedIconPath": "img/footer_s5.png",
+        "text": "我的"
+      }
+    ],
+    "position": "bottom"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于所在城市和附近商家展示"
+    }
+  },
+  "usingComponents": {
+    "error": "./component/error/index",
+    "send": "./component/send/index",
+    "skeleton": "./component/skeleton/index",
+    "van-action-sheet": "./vant/action-sheet/index",
+    "van-area": "./vant/area/index",
+    "van-button": "./vant/button/index",
+    "van-card": "./vant/card/index",
+    "van-cell": "./vant/cell/index",
+    "van-cell-group": "./vant/cell-group/index",
+    "van-checkbox": "./vant/checkbox/index",
+    "van-checkbox-group": "./vant/checkbox-group/index",
+    "van-col": "./vant/col/index",
+    "van-count-down": "./vant/count-down/index",
+    "van-dialog": "./vant/dialog/index",
+    "van-divider": "./vant/divider/index",
+    "van-field": "./vant/field/index",
+    "van-goods-action": "./vant/goods-action/index",
+    "van-goods-action-icon": "./vant/goods-action-icon/index",
+    "van-goods-action-button": "./vant/goods-action-button/index",
+    "van-icon": "./vant/icon/index",
+    "van-image": "./vant/image/index",
+    "van-loading": "./vant/loading/index",
+    "van-nav-bar": "./vant/nav-bar/index",
+    "van-notice-bar": "./vant/notice-bar/index",
+    "van-notify": "./vant/notify/index",
+    "van-panel": "./vant/panel/index",
+    "van-popup": "./vant/popup/index",
+    "van-progress": "./vant/progress/index",
+    "van-radio": "./vant/radio/index",
+    "van-radio-group": "./vant/radio-group/index",
+    "van-row": "./vant/row/index",
+    "van-search": "./vant/search/index",
+    "van-sidebar": "./vant/sidebar/index",
+    "van-sidebar-item": "./vant/sidebar-item/index",
+    "van-slider": "./vant/slider/index",
+    "van-stepper": "./vant/stepper/index",
+    "van-steps": "./vant/steps/index",
+    "van-sticky": "./vant/sticky/index",
+    "van-submit-bar": "./vant/submit-bar/index",
+    "van-swipe-cell": "./vant/swipe-cell/index",
+    "van-uploader": "./vant/uploader/index",
+    "van-switch": "./vant/switch/index",
+    "van-tab": "./vant/tab/index",
+    "van-tabs": "./vant/tabs/index",
+    "van-tabbar": "./vant/tabbar/index",
+    "van-tabbar-item": "./vant/tabbar-item/index",
+    "van-tag": "./vant/tag/index",
+    "van-toast": "./vant/toast/index",
+    "van-transition": "./vant/transition/index",
+    "van-tree-select": "./vant/tree-select/index",
+    "van-datetime-picker": "./vant/datetime-picker/index",
+    "van-rate": "./vant/rate/index",
+    "van-collapse": "./vant/collapse/index",
+    "van-collapse-item": "./vant/collapse-item/index",
+    "van-picker": "./vant/picker/index",
+    "van-overlay": "./vant/overlay/index",
+    "van-circle": "./vant/circle/index",
+    "van-index-bar": "./vant/index-bar/index",
+    "van-index-anchor": "./vant/index-anchor/index",
+    "van-grid": "./vant/grid/index",
+    "van-grid-item": "./vant/grid-item/index",
+    "van-dropdown-menu": "./vant/dropdown-menu/index",
+    "van-dropdown-item": "./vant/dropdown-item/index",
+    "van-skeleton": "./vant/skeleton/index"
+  },
+  "sitemapLocation": "sitemap.json"
+}

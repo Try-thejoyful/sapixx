@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "同城优选",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "navigationStyle":"custom",
+  "usingComponents": {
+    "back": "/component/back/index"
+  }
+}

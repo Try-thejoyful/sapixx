@@ -1,0 +1,30 @@
+<view class="skeleton" catchtouchmove="touchmove" style="width: {{systemInfo.width}}px; height: {{systemInfo.height}}px;" wx:if="{{visible}}">
+  <view class="header">
+    <view class='skeleton-text'>
+      <view class='line lineA'></view>
+      <view class='line lineB'></view>
+      <view class='line lineC'></view>
+    </view>
+  </view>
+  <view class="bottom" id="bottom">
+    <view class="skeleton-h1 animation"></view>
+    <view class="skeleton-h2 animation"></view>
+    <view class="skeleton-h3 animation"></view>
+    <view class="skeleton-h4 animation"></view>
+    <view class="skeleton-head animation"></view>
+    <view class="skeleton-body">
+      <view class="skeleton-100 animation"></view>
+      <view class="skeleton-80 animation skeleton-mt"></view>
+    </view>
+    <view class="skeleton-head animation"></view>
+    <view class="skeleton-body">
+      <view class="skeleton-80 animation"></view>
+      <view class="skeleton-100 animation skeleton-mt"></view>
+    </view>
+    <view class="skeleton-head animation"></view>
+    <view class="skeleton-body">
+      <view class="skeleton-100 animation"></view>
+      <view class="skeleton-80 animation skeleton-mt"></view>
+    </view>
+  </view>
+</view>

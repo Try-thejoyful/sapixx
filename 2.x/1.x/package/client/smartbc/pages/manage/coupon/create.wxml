@@ -1,0 +1,75 @@
+<wxs src="../../../utils/filter.wxs" module="filter"/>
+<view class="groupdata" wx:if="{{editCoupon}}">
+	<view class="weui-flex monay">
+		<view class="weui-flex__item">
+			<view class="sub_title">已发放</view>
+			<view class="sub_monay"><text>个</text>{{couponData.count}}</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="sub_title">待使用</view>
+			<view class="sub_monay"><text>个</text>{{couponData.order}}</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="sub_title">已优惠</view>
+			<view class="sub_monay"><text>￥</text>{{couponData.money}}</view>
+		</view>
+	</view>
+</view>
+<view class="coupon {{coupon.is_lock || coupon.is_super?'coupon_act':''}}">
+    <i class="coupon_icon coupon_icon_lock" wx:if="{{coupon.is_lock}}"></i>
+    <i class="coupon_tag coupon_icon_super" wx:if="{{coupon.is_super}}"></i>
+  <view class="coupon_left">
+    <view class="money">
+      <block wx:if="{{coupon.types == 0}}"><view class="discount rmb">{{coupon.price}}</view></block>
+      <block wx:elif="{{coupon.types == 1}}"><view class="discount dis">{{coupon.discount}}</view></block>
+      <block wx:else><view class="discount rmb">{{coupon.amount}}</view></block>
+      <view class="door">满 {{coupon.howmuch}} 元可用</view>
+    </view>
+  </view>
+  <view class="coupon_right">
+    <view class="coupon_info">
+      <view class="coupon_name">{{coupon.name?coupon.name:'优惠券名称'}}</view>
+      <view class="coupon_tips"><van-icon name="label-o" custom-style="top:2px"/> {{coupon.tips?coupon.tips:'优惠券规则'}}</view>
+    </view>
+  </view>
+</view>
+<van-tabs custom-class="tabs" bind:click="onClickTabs" active="{{coupon.types}}">
+  <van-tab title="代金券" />
+  <van-tab title="折扣券" />
+  <!-- <van-tab title="储值券" /> -->
+</van-tabs>
+<form bindsubmit="formSubmit">
+<view class="page_card">
+  <van-field size="large" label="减免金额" name="price" type="number" placeholder="请输入减免金额" value="{{coupon.price}}" disabled="{{coupon.is_lock?true:false}}" bind:change="onPrice" wx:if="{{coupon.types == 0}}" value="{{coupon.price?coupon.price:''}}" maxlength="4" show-word-limit="{{true}}"/>
+  <van-cell title="折扣力度" size="large" wx:if="{{coupon.types == 1}}">
+    <view class="van-cell__value">
+      <van-stepper bind:change="onDiscount" name="discount" min="1" max="9" value="{{coupon.discount}}" step="0.5" decimal-length="{{ 1 }}" input-width="80px" disabled="{{coupon.is_lock?true:false}}"/>
+    </view>
+  </van-cell>
+  <van-field size="large" label="储值额度" name="amount" type="number" placeholder="请输入额度大小" value="{{coupon.amount}}" disabled="{{coupon.is_lock?true:false}}" bind:change="onAmount" value="{{coupon.amount?coupon.amount:''}}" wx:if="{{coupon.types == 2}}" maxlength="4" show-word-limit="{{true}}"/>
+  <van-field size="large" label="使用门槛" name="howmuch" type="number" placeholder="满多少可用,0则无门槛" value="{{coupon.howmuch?coupon.howmuch:''}}" disabled="{{coupon.is_lock?true:false}}" bind:change="onHowmuch" maxlength="5" show-word-limit="{{true}}"/>
+  <van-field size="large" label="券名称" name="name" placeholder="优惠券名称" value="{{coupon.name?coupon.name:''}}" disabled="{{coupon.is_lock?true:false}}" bind:change="onName" />
+  <van-field size="large" label="使用规则" name="tips" placeholder="简述使用条件" value="{{coupon.tips?coupon.tips:''}}" disabled="{{coupon.is_lock?true:false}}"bind:change="onTips" />
+</view>
+<view class="page_card info">
+ <view>1、修改优惠券规格,不影响用户已领优惠券。</view>
+ <view>2、删除优惠券后,用户已领优惠券,未过期的依然有效。</view>
+ <view>3、被设定为超级券和锁定的优惠券禁止删除和修改。</view>
+</view>
+<view class="button-sp-area">
+  <block wx:if="{{editCoupon}}">
+    <block wx:if="{{coupon.is_lock || coupon.is_super}}">
+      <van-button custom-class="van-button" disabled="{{true}}" type="primary" icon="edit">确认修改</van-button>
+      <van-button custom-class="van-button" type="danger" icon="delete" disabled="{{true}}">删除</van-button>
+    </block>
+    <block wx:else>
+      <van-button custom-class="van-button" loading="{{disabled}}" disabled="{{disabled}}" type="primary" formType="submit" icon="edit">确认修改</van-button>
+      <van-button custom-class="van-button" type="danger" icon="delete" bind:click="onDelete">删除</van-button>
+    </block>
+  </block>
+  <block wx:else>
+    <van-button custom-class="van-button" loading="{{disabled}}" disabled="{{disabled}}" type="primary" formType="submit" icon="plus">创建优惠券</van-button>
+  </block>
+</view>
+</form>
+<loading />

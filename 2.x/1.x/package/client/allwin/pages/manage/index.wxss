@@ -1,0 +1,14 @@
+/*信息*/
+.van-card{background: #FFFFFF;margin-bottom:10px;}
+.van-card__title{font-size: 14px;font-weight: 600}
+.van-card .footer .van-tag{margin-left:5px;}
+.van-card .tags{line-height:22px;color: #888}
+.van-card .tags .card_img{width:20px;height:20px;vertical-align: bottom}
+.van-card .tags text{padding-right:10px}
+/*管理列表*/
+.van-cell-group{margin-top:10px;}
+.icon{width: 25px;height: 25px;vertical-align: top;padding-right:10px;}
+/*好店信息*/
+.store{background: #607D8B;}
+.store .v-title,.store .v-content {color: #FFF}
+.store .v-desc{color: #ccc}

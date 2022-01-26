@@ -1,0 +1,69 @@
+<skeleton />
+<view class="hot">点这儿~发送给朋友</view>
+<wxs src="../../../utils/filter.wxs" module="filters"/>
+<include src="component/lists.wxml" />
+<block wx:if="{{reply.length > 0}}">
+  <view class="reply-panel" wx:for="{{reply}}" wx:key="this">
+    <navigator class="reply-face" url="me?uid={{item.user.id}}" hover-class="none">
+      <view class="faceimg">
+        <van-image width="80rpx" height="80rpx" fit="fill" src="{{item.is_mp ?item.mp.logo:item.user.face}}" lazy-load round/>
+        <view class="facevip" wx:if="{{item.is_mp && item.mp.is_vip == 1}}" >
+          <van-image width="15px" height="15px" src="/img/v1.png" round  />
+        </view>
+      </view>
+    </navigator>
+    <view class="reply-body">
+      <view class="reply-title">
+        <view class="name"> {{item.is_mp?item.mp.title:item.user.nickname}}</view>
+        <view class="time">{{filters.formatDate(item.create_time,'M-D h:m')}}</view>
+      </view>
+      <view class="reply-text">{{item.reply}}</view>
+      <view class="reply-title">
+        <view class="name">{{filters.formatDate(item.create_time,'M-D h:m')}}</view>
+        <view class="time" bindtap="onReplyLike" data-key="{{index}}" data-id="{{item.id}}">
+          <van-icon name="{{item.is_like? 'good-job':'good-job-o'}}" color="{{item.is_like? '#FE726B':'#363533'}}" custom-class="icon" size="16" custom-style="top:4px"/>
+          <text> {{item.like?item.like:'赞'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class='bottom'>
+     <loading />
+  </view>
+</block>
+<error wx:else/>
+<van-popup show="{{ onLike }}" overlay="{{false}}" custom-class="likepopup">
+  <van-transition name="fade-down" show="{{ onLike }}">
+    <van-icon name="good-job" color="#FE726B" size="80px" />
+  </van-transition>
+</van-popup>
+<view class="footerbar">
+  <van-row class="action_btn">
+    <van-col span="12">
+      <van-button icon="share" type="default" open-type="share" block>分享</van-button>
+    </van-col>
+    <van-col span="12">
+      <van-button icon="chat-o" type="default" bindtap="toggleBottomPopup" block>评论</van-button>
+    </van-col>
+  </van-row>
+  <view class="pay_btn" wx:if="{{item.price > 0}}">
+    <view class="pay-money">{{item.price}}</view>
+    <view class="pay-button" bindtap="dopay">{{item.button_name}}</view>
+  </view>
+</view>
+<van-overlay show="{{ show }}" catchtap="toggleBottomPopup" catchtouchmove="move" z-index="1">
+  <form bindsubmit="postInfo" >
+  <view class="inputReply" catch:tap="move" style="bottom:{{keyheight}}px">
+    <view class="replyform">
+      <view class="reply-textarea">
+        <textarea class="textarea" focus="{{ show }}" name="content" bindfocus="inputCommentsFocus"  bindblur="inputCommentsBlur" adjust-position="{{ false }}" show-confirm-bar="{{false}}" value="{{textarea}}"/>
+      </view>
+      <view class="reply-button">
+        <button disabled="{{disabled}}" formType="submit" size="mini" type="default" plain round>发 送</button>
+      </view>
+    </view>
+  </view>
+  </form>
+</van-overlay>
+
+ 

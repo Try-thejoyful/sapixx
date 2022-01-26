@@ -1,0 +1,10 @@
+.body{padding:50px 30px;box-sizing: border-box;}
+.qrcode{background:#FFF;padding: 10px;border-radius:10px;box-shadow: 0 2px 5px rgba(0,0,0,.1);}
+.header{background: #FFF;height: 150rpx;position:relative;}
+.header .faceimg{position:absolute;left:10px;top: 5px;width:100rpx;height:100rpx;}
+.header .nackname{position:absolute;left:140rpx;top:7px;font-size:32rpx;line-height:25px;right: 20px;}
+.header .nackname .ucode{font-size:26rpx;color: #666;}
+.code{text-align: center;margin:20px auto 10px auto}
+.code image{height:250px;width:250px;}
+.bottom{text-align: center;font-size: 14px;color: #C3C3C3;line-height:30px}
+.weui-toptips{display:block}

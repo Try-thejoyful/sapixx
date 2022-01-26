@@ -1,0 +1,34 @@
+<skeleton wx:if="{{skeleton}}" />
+<navigator class="store" hover-class='none' url="edit">
+  <view class="v-thumb"><image src="{{store.img}}" /></view>
+  <view class="v-content">
+    <view class="v-title">{{store.name}}</view>
+    <view class="v-desc">{{store.address}}</view>
+    <view class="v-tags">
+      <van-tag wx:for="{{store.tags}}" wx:key="this" wx:for-item="tag" type="success">{{tag}}</van-tag>
+    </view>
+  </view>
+  <view class='v-tag'>
+    <van-tag type="danger" mark>{{store.state_text}}</van-tag>
+  </view>
+</navigator>
+<van-switch-cell title="店铺是否营业" checked="{{ checked }}" bind:change="onChange" />
+<van-cell-group>
+  <van-cell title="店铺信息" icon="shop-o" is-link url="edit" value="修改资料" />
+  <van-cell title="联盟商家" icon="shop-collect-o"  url="union" is-link value="赠品推送" />
+  <van-cell title="商家账单" icon="orders-o" is-link url="bill" />
+ </van-cell-group>
+ <van-cell-group>
+  <van-cell title="赠品管理" icon="coupon-o"  is-link url="coupon" />
+  <van-cell title="储值活动" icon="vip-card-o" is-link url="card" />
+ </van-cell-group>
+<van-cell-group>
+  <van-cell title="商品管理" icon="bag-o" is-link url="shop" />
+  <!-- <van-cell title="订单管理" icon="cart-o" is-link url="shoporder"  value="商城订单/面对面订单" /> -->
+ </van-cell-group>
+<!-- <van-cell-group>
+  <van-cell title="其它服务" icon="add-o" is-link bind:click="other" value="更多商家VIP服务"  data-id="{{store.id}}"/>
+ </van-cell-group> -->
+<view class="weui-loadmore weui-loadmore_line">
+  <view class="weui-loadmore__tips weui-loadmore__tips_in-line">到底了</view>
+</view>

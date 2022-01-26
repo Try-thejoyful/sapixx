@@ -1,0 +1,110 @@
+{
+  "pages": [
+    "pages/index",
+    "pages/card",
+    "pages/order",
+    "pages/ask",
+    "pages/repair/product",
+    "pages/repair/create",
+    "pages/repair/select",
+    "pages/user/index",
+    "pages/ask/index",
+    "pages/order/review",
+    "pages/order/engineer",
+    "pages/order/card",
+    "pages/card/index",
+    "pages/card/news",
+    "pages/order/endOrder"
+  ],
+  "subpackages": [
+    {
+      "root": "pages/helper/",
+      "pages": [
+        "error",
+        "login",
+        "webview",
+        "startup",
+        "bind",
+        "bindphone"
+      ]
+    }
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF9800",
+    "navigationBarTitleText": "售后宝",
+    "navigationBarTextStyle": "white"
+  },
+  "debug": false,
+  "tabBar": {
+    "color": "#6e6d6b",
+    "selectedColor": "#FFA000",
+    "borderStyle": "black",
+    "backgroundColor": "#fff",
+    "list": [
+      {
+        "pagePath": "pages/index",
+        "iconPath": "img/home.png",
+        "selectedIconPath": "img/home-hover.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/ask",
+        "iconPath": "img/club.png",
+        "selectedIconPath": "img/club-hover.png",
+        "text": "问题"
+      },
+      {
+        "pagePath": "pages/card",
+        "iconPath": "img/card.png",
+        "selectedIconPath": "img/card-hover.png",
+        "text": "名片"
+      },
+      {
+        "pagePath": "pages/order",
+        "iconPath": "img/order.png",
+        "selectedIconPath": "img/order-hover.png",
+        "text": "工单"
+      }
+    ],
+    "position": "bottom"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于所在城市和附近商家展示"
+    }
+  },
+  "usingComponents": {
+    "skeleton": "/component/skeleton/index",
+    "error": "/component/error/index",
+    "van-panel": "./vant/panel/index",
+    "van-grid": "./vant/grid/index",
+    "van-grid-item": "./vant//grid-item/index",
+    "van-button": "./vant/button/index",
+    "van-card": "./vant/card/index",
+    "van-cell": "./vant/cell/index",
+    "van-cell-group": "./vant/cell-group/index",
+    "van-col": "./vant/col/index",
+    "van-field": "./vant/field/index",
+    "van-icon": "./vant/icon/index",
+    "van-loading": "./vant/loading/index",
+    "van-popup": "./vant/popup/index",
+    "van-row": "./vant/row/index",
+    "van-search": "./vant/search/index",
+    "van-submit-bar": "./vant/submit-bar/index",
+    "van-tab": "./vant/tab/index",
+    "van-tabs": "./vant/tabs/index",
+    "van-tabbar": "./vant/tabbar/index",
+    "van-tabbar-item": "./vant/tabbar-item/index",
+    "van-tag": "./vant/tag/index",
+    "van-datetime-picker": "./vant/datetime-picker/index",
+    "van-divider": "./vant/divider/index",
+    "van-rate": "./vant/rate/index",
+    "van-dialog": "./vant/dialog/index",
+    "van-steps": "./vant/steps/index",
+    "van-action-sheet": "./vant/action-sheet/index",
+    "van-radio": "./vant/radio/index",
+    "van-radio-group": "./vant/radio-group/index"
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,7 @@
+.news-card {padding:10px;border-bottom: 1px solid #f5f7f9;display: flex;background: #FFF}
+.news-card .news-info {flex: 1;}
+.news-card .news-title {overflow: hidden;line-height:25px;padding-right: 5px;font-size: 16px;text-overflow: ellipsis;word-break: break-word;}
+.news-card .news-pic {width: 120px;overflow: hidden;}
+.news-card .news-pic image {height:80px;}
+.news-card .detail {color: #b4b4b4;line-height:20px;height: 20px;margin-top:5px;font-size: 12px;overflow: hidden;}
+.news-card .detail text {display: inline-block;overflow: hidden;white-space: nowrap;padding-right:10px;}

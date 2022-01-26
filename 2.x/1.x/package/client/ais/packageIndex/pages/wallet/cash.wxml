@@ -1,0 +1,19 @@
+<skeleton />
+<view class="box amount">
+	<view class="title">余额(元)</view>
+	<view class="money"><view class="balance">{{bank.money}}</view>
+	</view>
+	<view class="tip">申请转出待结算 {{bank.tobo_paid}}元</view>
+</view>
+<view class="body">
+	<form bindsubmit="onSubmit">
+		<view class="title">转出金额</view>
+		<view class="cate"><input bindinput="onInputs" class="input" type="number" name="money" placeholder="￥" value="{{input_money > 0 ? input_money:''}}"></input></view>
+		<view class="title">安全密码<text class="tips" bindtap="setPass">没有请先<text class="red">设置安全密码</text></text></view>
+		<view class="cate"><input maxlength="6" class="input" type="number" name="safepassword" password></input></view>
+		<view class="button">
+			<button class="weui-btn" disabled="{{disabled}}" type="danger" formType="submit">确定转出</button>
+		</view>
+	</form>
+</view>
+<loading />

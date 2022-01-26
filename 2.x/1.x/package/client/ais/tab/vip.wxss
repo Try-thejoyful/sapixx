@@ -1,0 +1,29 @@
+.body{background:linear-gradient(to bottom, #FFDD00 0%,#f7f7f7 80%);padding: 10px;}
+.nav-bar{--nav-bar-background-color:#FFDD00}
+.nav-bar .logo{margin-top:5px;}
+/* 会员登录 */
+.header{position: relative;padding-bottom:10px;display: -webkit-box;display: -webkit-flex;display: flex;}
+.header .face{width:40px;height: 40px;border-radius: 50%;background: #FFF;padding:1px;}
+.header .name{line-height: 20px;margin-left: 10px;}
+.header .text{font-size: 12px;color: #999;position:relative;}
+/*个人财富 */
+.amount{position: relative;}
+.amount .title{color: var(--weui-FG-0);font-size: 14px;}
+.amount .money{display: -webkit-box;display: -webkit-flex;display: flex;}
+.amount .money .balance{font-size:25px;font-weight: 600;color: #333;}
+.amount .money .balance::before{position: relative;top:0px;content: "\00A5";font-size:18px;margin-right:5px;}
+.amount .money .cash{margin:12px 0px 0px 10px;border:1px #969799 solid;border-radius:9px;height:18px;font-size: 12px;padding: 0px 5px;}
+.amount .tip{font-size: 12px;color: #999;}
+.amount .analysis{border-top:1px var(--weui-BG-1) solid;margin-top:10px;line-height: 25px;}
+.amount .sub_title{margin-top: 5px;color: var(--weui-FG-1);font-size: 12px;}
+.amount .sub_amount{font-size:14px;color: var(--weui-FG-0)}
+.amount .toptag{position: absolute;top:10px;right: 0px;background: #FEE9E6;border-radius: 20px 0px 0px 20px;height: 20px;font-size: 12px;line-height: 20px;padding: 0px 5px;}
+.footbar{padding:10px 20px;position: fixed;bottom:10px;left: 20px;right: 20px;}
+.weui-panel {margin:10px;border-radius: 10px;}
+.panel{margin:10px;padding: 10px;border-radius: 5px;background-color: #FFF;position: relative;}
+.panel .title{font-size:16px;font-weight: 600;}
+.br{position: relative;}
+.br::before{content:'';position: absolute;border-left: 1px var(--weui-BG-1) solid;left: 0px;top:10px;bottom: 10px;}
+.icon{--grid-item-icon-size:40px;--grid-item-content-padding:8px}
+.vipbutton{--button-normal-font-size:16px;font-weight: 600;}
+.tag5{width:40px;float: right;text-align: center;}

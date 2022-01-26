@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="weui-msg">
+    <view class="weui-msg__icon-area wechatapp">
+      <view class="header"><open-data type="userAvatarUrl"></open-data></view>
+      <view class="nickname"><open-data type="userNickName"></open-data></view>
+    </view>
+    <view class="weui-msg__text-area">
+      <view class="weui-msg__title">申请以下权限</view>
+      <view class="weui-msg__desc">获得你的公开信息（昵称、头像等）</view>
+    </view>
+    <view class="weui-msg__opr-area">
+      <view class="weui-btn-area">
+        <van-row gutter="20">
+          <van-col span="12"><van-button type="default" bindtap="notlogin" block>取消登录</van-button></van-col>
+          <van-col span="12"><van-button color="#FFDD00" custom-style="color:#333" open-type="getUserInfo" bind:getuserinfo="authorLogin" block>授权登录</van-button>
+          </van-col>
+          <van-col span="24">
+            <van-button icon="friends-o" size="small" type="info" bind:click="onClose" plain block custom-class="van-btn" plain hairline>邀请码</van-button>
+          </van-col>
+        </van-row>
+      </view>
+    </view>
+    <view class="weui-msg__tips-area">
+      <view class="weui-msg__tips">首次注册建议填写邀请码</view>
+    </view>
+  </view>
+</view>
+<van-dialog use-slot show="{{show}}" confirm-button-open-type="getUserInfo" bind:getuserinfo="authorLogin" show-cancel-button confirm-button-text="登录" bind:close="onClose" width="300">
+  <view class="popup_login">
+    <view class="popup_user">
+      <view class="faceimg"><van-image width="120rpx" height="120rpx" fit="contain" src="{{ucode_user.face}}" round/></view>
+      <view class="nackname">{{ucode_user.nickname}}</view> 
+    </view>
+    <view class='inputucode'>
+      <input name="ucode" class="input" value="{{ucode}}" placeholder="邀请码" bindinput="inputCode" />
+    </view>
+  </view>
+</van-dialog>

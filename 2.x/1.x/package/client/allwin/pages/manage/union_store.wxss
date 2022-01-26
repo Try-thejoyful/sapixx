@@ -1,0 +1,6 @@
+/* 导航 */
+.tabs{position:fixed;z-index: 100;left: 0px;right: 0px;top:0px}
+/*好店列表*/
+.stores{padding: 5px;position:relative;top:45px;}
+.stores .store{margin-bottom:6px}
+.van-swipe-cell__left,.van-swipe-cell__right {display: inline-block;width: 65px;font-size: 15px;color: #fff;text-align: center;background-color: #5498FE;line-height: 100px}

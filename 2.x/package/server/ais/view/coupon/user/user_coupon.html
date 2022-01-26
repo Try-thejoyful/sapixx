@@ -1,0 +1,15 @@
+<div class="titlebar fn-fb">用户信息</div>
+<table class="pure-table">
+    <tr><td class="w120">头像:</td><td><img src="{$info.user.face}" class="w80"></td></tr>  
+    <tr><td>昵称:</td><td>{$info.user.nickname}</td></tr>  
+    <tr><td>绑定手机:</td><td>{$info.user.phone_uid}</td></tr> 
+</table>
+<div class="titlebar fn-fb">优惠券信息</div>
+<table class="pure-table">
+    <tr><td class="w120">好店:</td><td>{$info.store.name}</td></tr>  
+    <tr><td>优惠券:</td><td>{$info.name}</td></tr>  
+    <tr><td>代金/折扣:</td><td>{if $info.types}<span class="badge bg-blue">{$info.discount}折</span>{else}<span class="badge bg-green">{$info.price}元</span>{/if}</td></tr>
+    <tr><td>满多少可用:</td><td><i class="iconfont icon-renminbi1688"></i>{$info.howmuch|money}</td></tr> 
+    <tr><td>有效期:</td><td></td></tr>
+    <tr><td>使用规则:</td><td>{$info.tips}</td></tr> 
+</table>

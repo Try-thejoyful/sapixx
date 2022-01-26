@@ -1,0 +1,19 @@
+.top{position:fixed;z-index: 100;left: 0px;right: 0px;}
+.content{position:absolute; top:45px; left:0; right:0; bottom:0;}
+/* 左右大图 */
+.items{display: flex;flex-flow: row wrap;width: 100%;margin-top: 6px}
+.items .item_box{margin-bottom:6px;display: block;width:50%;position: relative;}
+.items .item_box navigator{background: #FFF;}
+.items .item_box:nth-child(2n) navigator{margin-left:3px;margin-right:6px;}
+.items .item_box:nth-child(odd) navigator{margin-right:3px;margin-left:6px;}
+.items .product-img image{width: 100%;vertical-align:top;border-radius:3px;}
+.items .product-info{padding:8rpx;line-height: 20px;}
+.items .product-title{max-height:40px;font-size: 14px;overflow: hidden;word-break: break-word;text-overflow: ellipsis;color: #333;}
+.items .product-price {height:25px;line-height:25px;}
+.items .product-price .sell{color:#f23030;font-size: 16px;}
+.items .product-price .market{color:#999;font-size: 12px;text-decoration:line-through;padding-left: 10px}
+.items .tip{max-height:25px;font-size: 12px;overflow: hidden;word-break: break-word;text-overflow: ellipsis;color:#999;}
+/*浮动按钮*/
+#send{position:fixed;bottom:50px;left:50%;margin-left:-25px;width:50px;height:50px;background: #f44;border-radius: 50%;padding:5px;text-align: center;font-size:12px;color: #FFF;box-shadow: 0 1px 6px rgba(0,0,0,.15);}
+#send image{width: 30px;height: 30px;margin-top:5px;}
+#send .text{line-height: 15px;margin-top:-5px;}

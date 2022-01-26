@@ -1,0 +1,9 @@
+<table class="pure-table">
+    <tr><td class="w100">微信昵称</td><td>{$info.user.nickname}【{$info.user.phone_uid}】</p></td></tr>
+    <tr><td>城市号</td><td>{$info.title}</p></td></tr>
+    <tr><td>简介:</td><td>{$info.note}</td></tr>
+    <tr><td>认证号:</td><td>{if $info.is_vip}<span class="badge bg-red">认证号</span>{else}<span class="badge">普通号</span>{/if}</td></tr>
+    <tr><td>认证主体:</td><td>{$info.vip_title}</td></tr>
+    <tr><td>主体简介:</td><td>{$info.vip_about}</td></tr>
+    <tr><td>认证时间:</td><td>{$info.vip_time?$info.vip_time|date='Y-m-d':''}</td></tr>
+</table>

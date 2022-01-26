@@ -1,0 +1,3 @@
+@import '../../style/coupon.wxss';
+.img image{width: 100%;vertical-align: middle;}
+.couponlist{padding: 10px;}

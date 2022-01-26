@@ -1,0 +1,12 @@
+<view class="skeleton" catchtouchmove="touchmove" style="width: {{systemInfo.width}}px; height:100vh" wx:if="{{!loginstate}}">
+    <view class="login_wrapper">
+    <view class="login_popup">
+      <view class="login_text">你还没有登录</view>
+      <view class="login_time">授权仅用于用户昵称和头像</view>
+      <view class="login_button">
+        <van-button custom-class="login_btn" bind:click="onHideOrder" plain round size="small" color="#333" custom-style="color:#333">取消</van-button>
+        <van-button loading="{{loading}}" custom-class="login_btn" bind:getuserinfo="authorLogin" open-type="getUserInfo" round size="small" type="danger">登录</van-button>
+      </view>
+     </view>
+  </view>
+</view>

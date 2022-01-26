@@ -1,0 +1,17 @@
+<navigator wx:for="{{stores}}" wx:key="this" class="store" url="/pages/store/views?store_id={{item.id}}">
+  <view class="v-thumb">
+    <van-image width="80px" height="80px" src="{{item.img}}" fit="cover" lazy-load="{{ture}}"/>
+    <view class="v-top" wx:if="{{item.is_top}}"><van-tag type="success">精选</van-tag></view>
+  </view>
+  <view class="v-content">
+    <view class="v-title">{{item.name}}</view>
+    <view class="v-desc">
+      <view class="v-address">{{item.address}}</view>
+      <view class="v-distance">{{item.distance}}</view>
+    </view>
+    <view class="v-info"><van-tag color="#FFF3E0" text-color="#F4511E">{{item.tips}}</van-tag></view>
+    <view class="v-tags">
+      <van-tag wx:for="{{item.tags}}" wx:key="this" wx:for-item="tag" color="#FFF3E0" text-color="#F4511E" plain>{{tag}}</van-tag>
+    </view>
+  </view>
+</navigator>

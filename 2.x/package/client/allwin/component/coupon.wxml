@@ -1,0 +1,17 @@
+<view class="coupon {{item.state?'coupon_cur':''}}">
+  <view class="coupon_text">
+    <navigator hover-class="none" class="coupon_left" url="/pages/coupon/views?id={{item.id}}">
+      <view class="count_num">{{item.size}}</view>
+      <view class="coupon_name">{{item.name}}</view>
+      <view class="count_tips">{{item.tips}}</view>
+    </navigator>
+  </view>
+  <navigator class="status" url="/pages/store/views?store_id={{item.store_id}}" wx:if="{{item.state}}">
+    <text class="status_icon">立即\n使用</text>
+  </navigator>
+  <view class="status" bindtap="onCoupon" id="{{item.id}}" data-key="{{index}}" wx:else>
+    <text class="status_icon">立即\n领取</text>
+    <text class="statu_name">剩余{{item.rate}}%</text>
+  </view>
+  <i class="coupon_done"></i>
+</view>

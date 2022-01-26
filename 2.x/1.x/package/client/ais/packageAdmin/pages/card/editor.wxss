@@ -1,0 +1,16 @@
+
+@font-face {font-family: "iconfont";src:url('data:application/x-font-woff2;charset=utf-8;base64,d09GMgABAAAAAAUkAAsAAAAACrgAAATUAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHEIGVgCECAqHBIVnATYCJAMoCxYABCAFhG0HgSgbPQkjUnBayP4iwTZNvvCxsmB2hEr67ggKhlv6oXnzoynelTqSrgke6DezN8wkIcOKKUnFHaiJ0fbEla2ofp2ZJAEC9Pad+0h9Ukc26tzYfXvk0Q7TLStkL00PGIy7HyOW//5QOes8YPPZt7iMMX/WXIARSyy2u6ctklakWMAKeI/hddX2YBjsuyEATYk40fN1oIOJgh4kADGPZk7GdOlRMVSBqQqHnKkQdxHCNG42rgJ36t8vvqF5JhiEJPReQ2f0mkbXz3K+bCP9hG+c9PHLw8DtPJBAHCgQt4XabiDNWJxEf56nGAOkYGIQ/izns4LPSj7v/QVftkkkcFPyia3aKRakMEpaLRgoJKF+/cOLYBIFEQbLkxBlnSw6ngKBYMBn+QgKPitAkPBZCUIIPu+NIOALMGFmQ4AQIvBla4zJrAlQDVEAtHpGFigCCUTfC6ocqMckkvCcWSUGSzelMs1URTw6XCwpSZNE0euVSkuKJOUXJM0dZ420XGuC4+pRpIqFWljPH/OPjlGvqbXbcKb09de9JJX8xhsjN70+M1WkGIIgKxzLwRJ6JOdqEaxRFoRHsNBznfs1yUKPtcRcUsWiPA/xnnvJf/nWhk3BhOeO+sduPbHpuGO86eQZU6ePHek6o146b88Ino11aThXP/3lp+oWaplk6JBlJEtrstLSESMnPhUqbMX8fa+99mrcsUiCX/vok9sP792ah96058SVtTiXXit76tWeZ1+vGPnwsXNHdjxxfH+VN1KLKVlXvf77a9WM2Oa3m2yeQW4aXzn4y6ffKlw8ajFdvr7fv/+pFm1a7Njoa68s9L9v/dlERL8JE/qh3XhPMXIMPZs1G4jtuB6TBmLDa4lBA0fX+PbAAeoqNxZ4dsxOfOfEyJk5nu0HPsGr/oS7nZW+Cxg7yGd03PxZG5P9H5omWOQhsrNF60o5wlTwv3kUX7fceqHjK968pEM3+e4YtCtiNkurID0zveKSkSnKsW3PRvJAXeO8jPuMmzNqTlGlbUF/ZHDi5Q8HNK4bbo7ad89LgRvrfu3bnzs/vPufTx7CXtnNVx+i/e6YN2fNXV0mjF07YtCek6N7Xx6R1ictdP3YDeWfj27dbf2dh71XXy7Lx8aT0HvIuPFHAOP3fB0gfV2Ne/kpJOq4bB1HOSQ9jH4iQMDphm96Tkzt+NtYCoB3ysc/R3yJJn/cxIDUgmNTkHJMfUXUoNV7MCG8BAx1HHZyw6XQW02IXRm8X7YyO3UEBKZLcAODCMUgMakiKEocQli0hDAmXUATo8/5FpksQSJUFLC5HkCQxg4wSOEESNK4RlCU9yBEDt9BmDQhQYP/7uaKB4/R/kmwV5xg+AcaORhu0r1R/I5zcr04RTrtGyVSEKq89CbfMKCUcUz8mWtVA0bYwyvcD51j2IRXHDVfVLdzUZiwd8pH9hd7TwTqKTQBg3+AjFhg1Nlq7/v6d2iWOD2J6fph/4ZERIuDSq5MQXiTh1Rd27I++jGrKWXIPkMwD7wijByLMbCFb1uhkcotOSKbswJPM2nlef1Kv7RFp34P+rm6VNqyHeN6fuwmpf8+RDzgRMqSDeymG7vSUdQsJD/MmfLkn0faOxpvYyNDcg6n76p3a5I+RhrbQVJcMsPie702pJUg1Nbm4gIAAAA=') format('woff2')}
+.iconfont {font-family: "iconfont" !important;font-size: 16px;font-style: normal;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;}
+.iconfont {display: inline-block;width: 35px;height: 35px;cursor: pointer;font-size: 20px;text-align: center;}
+.icon-editor-bold:before {content: "\e516";}
+.icon-editor-list-numbers:before {content: "\e51a";}
+.icon-editor-italic:before {content: "\e519";}
+.icon-editor-list-bulleted:before {content: "\e51e";}
+.icon-zitiyanse:before {content: "\e646";}
+.icon-h-1:before {content: "\e835";}
+.icon-h-2:before {content: "\e836";}
+.icon-h-3:before {content: "\e837";}
+.icon-jurassic_brush-format:before{content: "\e700";}
+.editor{position: relative;border:1px var(--weui-BG-1) solid;border-radius: 5px;}
+.editor .toolbar{height:35px;background-color: var(--weui-BG-1);padding:0px 5px;line-height: 35px;border-radius: 5px 5px 0px 0px;}
+.ql-container{padding: 5px;height: 150px;min-height:150px;}

@@ -1,0 +1,17 @@
+page:before{position: absolute;content: "";background-color: #FFDD00;height:80px;top: 0px;left:0px;right: 0px;}
+.van-submit-bar{border-top: 1px var(--weui-FG-3) solid;}
+.van-card:after {position: absolute;box-sizing: border-box;-webkit-transform-origin: center;transform-origin: center;content: " ";pointer-events: none;top: auto;right:16px;bottom: 0;left: 16px;border-bottom: 1px solid #ebedf0;-webkit-transform: scaleY(.5);transform: scaleY(.5);}	
+/*商品*/
+.body{position: relative;margin:-60rpx 20rpx 0px 20rpx;z-index:2;}
+.store_card{padding:5px 0px;background: #FFF;border-radius:10px;box-shadow: 0 0 40rpx rgba(0, 0, 0, 0.1);margin:10px;}
+.van-card {--card-background-color:#fff;border-radius: 10px;}
+.van-card__img {border-radius: 5px;}
+.van-cell{--cell-background-color:none}
+.van-field__body{padding: 5px;}
+.van-button--warning{--button-warning-background-color:#FFDD00;--button-warning-color:#363533;--button-warning-border-color:#FFDD00}
+.van-card__title{font-size: 30rpx;--card-title-line-height:40rpx}
+.van-submit-bar__suffix-label{color:#999;font-size:28rpx;margin-left:10px;}
+.van-submit-bar__suffix-label::before{content:'节省￥';font-size:24rpx;}
+/* 优惠券 */
+.user{display:-webkit-box;display:-webkit-flex;display:flex;line-height: 40rpx;}
+.userface{flex: 1;padding-right:5px;}

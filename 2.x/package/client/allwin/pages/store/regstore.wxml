@@ -1,0 +1,27 @@
+<skeleton />
+<view class="stores">
+  <form bindsubmit="formSubmit">
+    <van-cell title="所在城市" value="{{cityname}}" clickable="{{ true }}" required="{{ true }}" bind:click="onSheet"/>
+    <van-field type="text" label="好店名称" name="name" required clearable />
+    <van-field type="text" label="营业时间" placeholder="早8点至晚8点" name="work_time" required clearable  />
+    <van-field type="text" label="好店地址" name="address" required clearable  />
+    <van-field type="text" label="联系电话" name="telphone" required clearable  error-message="客服在1个工作日内会联系您"/>
+    <van-field type="text" label="推荐广告语" name="tips" required clearable />
+    <van-field type="text" label="关键词" placeholder="例:空调,免费停车,WIFI" name="tags" required clearable error-message="每词之间用逗号( , )分开" />
+  <van-cell title="好店展示" value="上传 {{tempFileNum}} / 9 张图片" icon="photo-o" />
+  <van-row custom-class="images">
+    <van-col span="8" custom-class="col-img" wx:for="{{tempFilePaths}}" wx:key="this">
+      <view class="close" bindtap="delUpImg"><van-icon name="clear" size='22px' color='#FF0000' id="{{index}}" /></view>
+      <view class="upload_progress"></view>
+      <image src="{{item}}" mode="aspectFill" class='img' style='height:{{width}}px' />
+    </van-col>
+    <van-col span="8" custom-class="col-img" bindtap="selectImg" wx:if="{{tempFileNum <= 8}}">
+      <image src="/img/icon_add.jpg" mode="widthFix" class='img select_img' />
+    </van-col>
+  </van-row>
+  <view class="button">
+      <button type="primary" block formType="submit">提 交</button>
+  </view>
+  </form>
+</view>
+<van-action-sheet show="{{ sheet }}" actions="{{ city }}" cancel-text="取消" bind:cancel="onSheet" bind:select="onSelect"/>
