@@ -1,0 +1,73 @@
+{extend name="public/base" /}
+{block name="style"}
+<style type="text/css">
+    html,body{background: url(__PUBLIC__/page.png) no-repeat;background-size: cover;height: 100%;min-height: 100%;}
+</style>
+{/block}
+{block name="body"}
+<div class="login_wrap">
+    <div class="card card-shadow s-rounded">
+        <div class="card-header">
+          <div class="card-title h4">{$web.title}</div>
+          <div class="card-subtitle text-gray text-small">{$web.subtitle}</div>
+        </div>
+        <div id="noscan">
+            <div class="card-body">
+                <div class="divider text-center" data-content="帐号注册"></div>
+                <form id="form" class="form-horizontal text-center" action="{:url('system/passport.login/reg')}">
+                    <div class="form-group"><input name="username" class="form-input" data-rule="required" type="text" placeholder="用户名称"></div>
+                    <div class="form-group"><input data-rule="required;mobile" class="form-input" type="text" name="phone_id" id="phone_id" placeholder="手机号"/></div>
+                    <div class="form-group input-group">
+                        <input name="sms_code" class="form-input" data-rule="required;length(4)" type="number" placeholder="手机验证码">
+                        <button type="button" id="get_sms" url="{:api('openapi/v1/member/getSms')}"  class="btn input-group-btn">获取验证码</button>
+                    </div>
+                    <div class="form-group"><input name="password" class="form-input" data-rule="密码:required;length(6~)" type="password" placeholder="登录密码"></div>
+                    <div class="form-group"><input name="repassword" class="form-input" data-rule="确认密码:match(password);required" type="password" placeholder="确认登录密码"></div>
+                    <div class="form-group">
+                        <div class="col-6"><input autocomplete="off" class="form-input" type="text" name="captcha" placeholder="验证码" /></div>
+                        <div class="col-6"><img id="captcha" src="{:captcha_src()}" alt="captcha" /></div>
+                    </div>
+                    <div class="form-group mt20"><button class="btn btn-primary btn-block" type="submit">立即注册</button></div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <div class="btn-group btn-group-block">
+                    <a href="{:url('system/passport.login/login')}" class="btn"><i class="icon icon-people"></i> 返回登录</a>
+                    <a href="{:url('system/passport.login/getpassword')}" class="btn"><i class="icon icon-refresh"></i> 找回密码</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{/block}
+{block name="js"}
+<script type="text/javascript">
+Do('base','form',function(){
+    $('#form').isForm();
+    $('#captcha').click(function(){
+        $(this).attr("src","/captcha.html?rnd="+Math.random())
+    });
+    $("#get_sms").click(function () {
+        $(this).requestUrl({confirm:false,ispost:true,param:{phone_id:$('#phone_id').val()},fun:() => {
+            settime(this);
+        }});
+    })
+})
+var countdown = 60;
+function settime(obj) {
+    if (countdown == 0) {
+        obj.removeAttribute("disabled");
+        $(obj).html("获取验证码");
+        countdown = 60;
+        return;
+    } else {
+        obj.setAttribute("disabled",true);
+        $(obj).html("重新发送(" + countdown + ")");
+        countdown--;
+    }
+    setTimeout(function (){
+        settime(obj);
+    },1000)
+}
+</script> 
+{/block}

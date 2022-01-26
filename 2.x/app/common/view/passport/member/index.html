@@ -1,0 +1,127 @@
+{extend name="public/base" /}
+{block name="body"}
+<div class="docs-content">
+  <div class="columns docs-column">
+    <div class="column col-4 col-md-12">
+      <div class="card">
+        <div class="card-header">
+          <div class="tile tile-centered">
+            <div class="tile-icon"><img class="avatar avatar-xl" src="__PUBLIC__/admin/avatar-1.png"></div>
+            <div class="tile-content">
+              <div class="tile-title h5">{$member.username}</div>
+              <small class="tile-subtitle text-gray">{$member.phone_id}</small>
+            </div>
+            <div class="tile-action">
+              <button class="btn win" href="{:url('system/passport.member/edit')}"><i class="icon icon-edit"></i> 修改</button>
+            </div>
+          </div>
+        </div>  
+        <div class="divider text-center" data-content="个人信息"></div>
+        <div class="card-body">
+          <ul class="nav text-small">
+            <li class="nav-item"><span class="mr5">微信登录:</span><span class="label label-rounded {$member.open_id?'label-secondary':''}">{$member.open_id?'已绑定':'未绑定'}</span></li>
+            <li class="nav-item"><span class="mr5">设置权限:</span><span class="label label-rounded {$member.lock_config?'':'label-secondary'}">{$member.lock_config?'禁止':'启用'}</span></li>
+            <li class="nav-item"><span class="mr5">登录时间:</span>{$member.login_time|date="Y-m-d H:i:s"}</li>
+            <li class="nav-item"><span class="mr5">注册时间:</span>{$member.create_time|date="Y-m-d H:i:s"}</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+        <div class="divider text-center" data-content="我的钱包"></div>
+        <div class="btn-group btn-group-block">
+            <button class="btn btn-lg">余额 ￥{$member.money}</button>
+            <button class="btn btn-lg">代理 ￥{$member.lock_money}</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="form" action="{:url('system/passport.member/doPay')}">
+            <div class="form-group">
+                <label class="form-label">充值金额</label>
+                <input name="money" class="form-input" data-rule="required;digits" type="number" placeholder="最小金额:1元" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">请选择充值方式</label>
+              <label class="form-radio"><input type="radio" name="paytype" value="0" checked><i class="form-icon"></i> 微信支付</label>
+            </div>
+            <div class="form-group"><button type="submit" class="btn btn-success  btn-lg">立即充值</button></div>
+          </form> 
+        </div>
+      </div>
+    </div>
+    <div class="column col-8 col-md-12">
+      <div class="card tabs">
+        <div class="card-header">
+          <ul class="tab"><li class="tab-item active"><a href="#apps">我的应用</a></li><li class="tab-item"><a href="#bill">我的账单</a></li></ul>
+        </div>
+        <div class="card-body">
+          <!-- 我的应用 -->
+          <div class="body columns">
+            {foreach $miniapp as $vo}
+            <div class="column col-4 col-xl-6 col-md-12">
+              <div class="card border">
+                <div class="card-header">
+                  <div class="tile tile-centered">
+                    <div class="tile-icon"><img class="avatar avatar-lg" src="{$vo.head_img??'__STATIC__/'.$vo.miniapp.miniapp_dir.'/logo.png'}"></div>
+                    <div class="tile-content">
+                      <div class="tile-title h5">{$vo.appname}</div>
+                      <small class="tile-subtitle"><span class="label label-rounded label-secondary">{$vo.miniapp.typestext}</span></small>
+                    </div>
+                    <div class="tile-action">
+                      <button {$vo.is_lock?"disabled":''} class="btn tooltip app" data-tooltip="{$vo.is_lock?"已禁用":'管理应用'}" href="{:url('system/passport.index/manageApp',['id' => $vo.id])}"><i class="icon icon-refresh"></i>  管理</button>
+                    </div>
+                  </div>
+                </div> 
+                <div class="card-body">
+                  <div class="divider text-center" data-content="应用信息"></div>
+                  <ul class="nav text-small">
+                    <li class="nav-item"><span class="mr5">管理身份:</span>{$vo.member_id == $member.id?'创始人':'管理员'}</li>
+                    <li class="nav-item"><span class="mr5">创建时间:</span>{$vo.create_time|date="Y-m-d H:i:s"}</li>
+                    <li class="nav-item"><span class="mr5">到期时间:</span>{$vo.end_time|date="Y-m-d H:i:s"}</li>
+                    <li class="nav-item"><span class="mr5">接入方式:</span><span class="label label-rounded">{$vo.miniapp.openapp}</span></li>
+                    <li class="nav-item"><span class="mr5">最新版本:</span>v{$vo.version}</a>
+                      {if $vo.update_var}<span class="label label-rounded label-warning">升级</span>{/if}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            {/foreach}
+          </div>
+          <!-- 账单 -->
+          <div class="body" id="bill">
+            <table class="table table-hover ">
+              <thead><tr><th class="w80 fn-tac">类型</th><th class="w200">时间</th><th class="w100 fn-tar">金额</th><th>备注</th></tr></thead>
+              <tbody>
+              {foreach $bill as $vo}
+                <tr><td class="fn-tac">{$vo.state}</td><td>{$vo.update_time|date='Y-m-d H:i:s'}</td><td class="fn-tar">{$vo.money}</td><td>{$vo.message}</td></tr>
+              {/foreach}
+              </tbody>
+            </table>
+            {$bill|raw}
+          </div>
+        </div>
+    </div> 
+    </div>
+  </div>
+</div>
+{/block}
+{block name="js"}
+<script type="text/javascript">
+Do('base','form','slide',function(){
+    $(".tabs").slide({titCell:'.card-header li',mainCell:'.card-body',trigger:'click',titOnClassName:'active'});
+    $('.win').win({reload:1,area:'500px'});
+    $(document).isPjax({dom:'#bill'});
+    $('.app').actUrl({parent:true,msg:'管理这个应用?'});
+    $('#form').isForm({fun:function(rel){
+      parent.layer.open({type:1,offset: ['3rem','40%'],title: false,shadeClose: true,content: rel.data,end:function(){
+        parent.$("#iframe")[0].contentWindow.location.reload();
+      },success:function(layero, index){
+        setInterval(function(){
+          $.getJSON("{:url('system/passport.member/doPay')}",function(rel){
+            200==rel.code&&parent.layer.close(index);
+          },"json");
+        },2000);
+      }});
+    }});
+})
+</script> 
+{/block}

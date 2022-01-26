@@ -1,0 +1,101 @@
+{extend name="public/base" /}
+{block name="card"}
+<div class="columns docs-column">
+    <div class="column col-3 col-md-6">
+        <div class="card">
+            <div class="card-header"><div class="card-title text-bold">应用数量</div><div class="card-subtitle text-gray">{$miniapp_num}</div></div>
+        </div>
+    </div>
+    <div class="column col-3 col-md-6">
+        <div class="card">
+            <div class="card-header"><div class="card-title text-bold">客户应用</div><div class="card-subtitle text-gray">{$member_miniapp_num}</div></div>
+        </div>
+    </div>
+    <div class="column col-3 col-md-6">
+        <div class="card">
+            <div class="card-header"><div class="card-title text-bold">帐号余额</div><div class="card-subtitle text-gray">{$money|money}</div></div>
+        </div>
+    </div>
+    <div class="column col-3 col-md-6">
+        <div class="card">
+            <div class="card-header"><div class="card-title text-bold">消费总额</div><div class="card-subtitle text-gray">{$consume|money}</div></div>
+        </div>
+    </div>
+</div>
+{/block}
+{block name="header"}
+<div class="columns">
+    <div class="column"><a href="{:url('system/admin.actapp/add')}" class="win btn">添加应用</a></div>
+    <div class="column col-auto">
+        <div class="btn-group btn-group-block">
+            <a data-pjax href="{:url('system/admin.actapp/index',['types'=>0,'miniapp_id' => $miniapp_id])}" class="btn {$types == 0?'active':''}">正常</a>
+            <a data-pjax href="{:url('system/admin.actapp/index',['types'=>1,'miniapp_id' => $miniapp_id])}" class="btn {$types == 1?'active':''}">锁定</a>
+        </div> 
+    </div>
+    <div class="column col-auto hide-md">
+        <form data-pjax id="search" action="{:url('system/admin.actapp/index',['types' => $types])}" class="input-group">
+            <input name="keyword" type="text" class="form-input" value="{$keyword}" placeholder="应用名称或手机号">
+            <button type="submit" class="btn input-group-btn">搜索</button>
+        </form>
+    </div>
+</div>
+{/block}
+{block name="table"}
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>应用名称</th>
+            <th class="w180 hide-md">应用类型</th>
+            <th class="w70 fn-tac">状态</th>
+            <th class="w160">创建时间</th>
+            <th class="w140 hide-md">开始时间</th>
+            <th class="w140 hide-md">结束时间</th>
+            <th class="w140 hide-md">管理</th>
+        </tr>
+    </thead>
+    <tbody>
+    {foreach $list as $rs}
+        <tr>
+            <td>
+                <div class="tile">
+                    <div class="tile-icon"><img class="w50 s-rounded" src="{$rs.head_img}"></div>
+                    <a href="{:url('system/admin.member/manage',['id' => $rs->id])}" class="tile-content tooltip" data-tooltip="管理中心" target="_blank">
+                        <div class="tile-title">{$rs.appname}</div>
+                        <small class="tile-subtitle text-gray">{$rs.member.phone_id}</small>
+                    </a>
+                </div>
+            </td>
+            <td class="hide-md">{$rs.miniapp.typestext}</td>
+            <td class="fn-tac">
+                <a class="act" href="{:url('system/admin.actapp/islock',['id' => $rs->id])}" title="锁定/解锁">
+                {if $rs.is_lock}
+                    <span class="label">锁定</span>
+                {else}
+                    <span class="label label-secondary label-rounded">正常</span>
+                {/if}
+                </a>
+            </td>
+            <td class="hide-md">{$rs.create_time|date='Y-m-d H:i'}</td>
+            <td class="hide-md">{$rs.start_time|date='Y-m-d'}</td>
+            <td class="hide-md">{$rs.end_time|date='Y-m-d'}</td>
+            <td>
+                <div class="btn-group">
+                    <a class="btn tooltip" href="{:url('system/admin.member/manage',['id' => $rs->id])}" data-tooltip="管理中心" target="_blank">管理</a>
+                    <a class="btn win" href="{:url('system/admin.actapp/edit',['id'=>$rs.id])}">编辑</a>
+                </div>
+            </td> 
+        </tr>
+    {/foreach}
+    </tbody>
+</table>
+{/block}
+{block name="pages"}{$list|raw}{/block}
+{block name="js"}
+<script type="text/javascript">
+Do('base','form','layer',function(){
+    $(document).isPjax();
+    $('.act').actUrl({isdel:true,confirm:false})
+    $('.win').win({reload:true,area:'600px'})
+})
+</script>
+{/block}

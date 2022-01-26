@@ -1,0 +1,55 @@
+{extend name="public/base" /}
+{block name="header"}
+<a href="{:url('admin.agent/edit')}" class="win btn btn-block">创建代理级别</a>
+{/block}
+{block name="table"}
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>代理级别</th>
+            <th class="w80 fn-tac">自助开通</th>
+            <th class="w200">开通费用</th>
+            <th class="w100">首充赠送</th>
+            <th class="w200">续期费用</th>
+            <th class="w100">续期赠送</th>
+            <th class="w100">开通折扣</th>
+            <th class="w190">管理</th>
+        </tr>
+    </thead>
+    <tbody>
+    {foreach $list as $rs}
+        <tr>
+            <td>{$rs.title}</td>
+            <td class="fn-tac">
+                <a class="act" href="{:url('admin.agent/isReg',['id' => $rs->id])}" title="锁定/解锁">
+                    {if $rs.is_reg}<span class="label label-secondary label-rounded">允许</span>{else}<span class="label">禁止</span>{/if}
+                </a>
+            </td>
+            <td>支付 ￥{$rs.money}<br /> 到账 ￥{$rs.price}</td>
+            <td>{$rs.money_app}</td>
+            <td>支付 ￥{$rs.renew_money} <br /> 到账 ￥{$rs.renew_price}</td>
+            <td>{$rs.renew_app}</td>
+            <td>{$rs.discount}折</td>
+            <td>
+                <div class="btn-group">
+                    <a class="btn btn-sm" href="{:url('admin.agent/bindapp',['id' => $rs->id])}">代理应用</a>
+                    <a class="btn btn-sm win" href="{:url('admin.agent/edit',['id' => $rs->id])}">管理</a>
+                    <a class="btn btn-sm del" href="{:url('admin.agent/delete',['id'=>$rs.id])}">删除</a>
+                </div>
+            </td> 
+        </tr>
+    {/foreach}
+    </tbody>
+</table>
+{/block}
+{block name="pages"}{$list|raw}{/block}
+{block name="js"}
+<script type="text/javascript">
+Do('base','form','layer',function(){
+    $(document).isPjax();
+    $('.act').actUrl()
+    $('.del').actUrl({isdel:true,msg:'确认删除当前代理级别'})
+    $('.win').win({reload:true,area:'600px'})
+})
+</script>
+{/block}
