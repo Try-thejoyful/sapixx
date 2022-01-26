@@ -1,3 +1,0 @@
-.body{padding: 10px;}
-.openSetting{padding: 0px;background: none;text-align: left;border-radius: 0px}
-button.openSetting::after{border:none;background: none;}

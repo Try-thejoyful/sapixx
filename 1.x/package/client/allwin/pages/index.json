@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "锁客宝",
-  "navigationBarBackgroundColor": "#FFF",
-  "navigationBarTextStyle": "black",
-  "enablePullDownRefresh": true,
-  "backgroundTextStyle": "dark",
-  "usingComponents": {}
-}

@@ -1,9 +1,0 @@
-{
-  "navigationBarTitleText": "售后宝",
-  "navigationBarBackgroundColor": "#FFA000",
-  "navigationBarTextStyle": "white",
-  "usingComponents": {
-    "water": "/component/water/index",
-    "send": "/component/send/index"
-  }
-}
