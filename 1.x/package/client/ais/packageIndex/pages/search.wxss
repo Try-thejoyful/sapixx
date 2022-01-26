@@ -1,2 +1,0 @@
-.van-tabs{--tabs-bottom-bar-color:#333;--tab-text-color:#333;--tabs-line-height:40px;}
-.van-tabs .van-tab--active {font-size: 16px!important;}

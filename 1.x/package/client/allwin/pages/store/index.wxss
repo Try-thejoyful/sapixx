@@ -1,5 +1,0 @@
-/*导航*/
-.icon_row{margin:10px;background: #FFF;border-radius:10px;}
-/*好店列表*/
-.stores{padding:0px 10px;}
-.stores .store{margin-bottom:10px;border-radius: 10px;padding:5px;} 

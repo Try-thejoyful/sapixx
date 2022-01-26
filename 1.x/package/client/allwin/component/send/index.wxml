@@ -1,4 +1,0 @@
-<view class="send">
-  <van-icon name="edit" size="30px" color="#333"/>
-  <view>发布</view>
-</view>

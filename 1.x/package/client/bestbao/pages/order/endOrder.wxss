@@ -1,9 +1,0 @@
-.weui-btn-area {margin:30px;}
-textarea{min-height:25px;max-height:50px}
-.icon{vertical-align:text-bottom}
-.weui-cells {font-size:32rpx;padding: 5px;margin:10px;border-radius: 10px;}
-.weui-label {width:90px;}
-.weui-cells:before {border-top:none;}
-.weui-cells:after{border-bottom:none;}
-text{color: #FF0000;font-size: 12px}
-text.price{color: #FF0000;font-size:18px}

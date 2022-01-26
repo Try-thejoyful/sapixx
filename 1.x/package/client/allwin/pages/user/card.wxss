@@ -1,3 +1,0 @@
-/*管理列表*/
-.cards,.coupon{margin:10px}
-.coupon.coupons .coupon_text{background: #F7F8FA;}
