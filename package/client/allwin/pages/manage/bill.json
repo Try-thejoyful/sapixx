@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "商家账单",
-  "enablePullDownRefresh": true,
-  "backgroundTextStyle": "dark",
-  "navigationBarBackgroundColor": "#607D8B",
-  "navigationBarTextStyle": "white",
-  "usingComponents": {}
-}

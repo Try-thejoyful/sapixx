@@ -1,4 +1,0 @@
-<view class="footer-loading" style="margin-bottom:{{bottom}}px">
-  <van-loading custom-class="loading" type="spinner" wx:if="{{show}}"/>
-  <van-divider dashed hairline contentPosition="center" fontSize="12" textColor="#969799" wx:else> 古德云 提供计算服务 </van-divider>
-</view>
