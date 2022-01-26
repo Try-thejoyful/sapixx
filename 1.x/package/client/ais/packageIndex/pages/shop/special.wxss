@@ -1,0 +1,5 @@
+page{background: #FFF}
+/* 标题 */
+.kv{position: relative;}
+.special{box-sizing: border-box;position: relative;background: #FFF;padding: 10px;}
+.special .card_title{padding-bottom:5px;}

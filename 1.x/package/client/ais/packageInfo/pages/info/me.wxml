@@ -1,0 +1,103 @@
+<skeleton />
+<van-nav-bar title="{{showbar?mp.title:''}}" left-text="返回" left-arrow bind:click-left="onClickLeft" border="{{false}}" custom-class="{{showbar?'':'nav-bar'}}" class="showbar" />
+<view class="hot" style="top:{{startBarHeight+navgationHeight}}px">发送给朋友,关注我.</view>
+<view class="profile-header" style="background-image:url('{{mp.skin}}');padding-top:{{startBarHeight+navgationHeight}}px">
+  <view class="overlay"></view>
+  <view class="profile-face">
+    <van-image width="4.375rem" height="4.375rem"  src="{{mp.logo}}" round />
+    <navigator url="edit" class="authvip" hover-class="none" wx:if="{{mp.is_vip == 1}}">
+      <van-image width="1rem" height="1rem"  src="/img/v1.png" round />
+    </navigator>
+  </view>
+  <view class="profile-detail">
+    <view class="profile-name txt-shadow">{{mp.title}}</view>
+    <view class="profile-fans">
+      <view class="fans-date">发布<text>{{mp.views}}</text></view>
+      <view class="fans-date">关注<text>{{mp.like}}</text></view>
+      <view class="fans-date">粉丝<text>{{mp.fans}}</text></view>
+    </view>
+    <view class="profile-desc">{{mp.is_vip?'认证：'+mp.vip_title:'简介：'+mp.note}}</view>
+  </view>
+  <navigator url="edit" class="setting" wx:if="{{islogin && uid == mp_uid}}" ><van-icon name="setting-o" size="22" color="#FFF"/></navigator>
+</view>
+<van-tabs bind:change="onChange" color="#FF8200" id="tabs" class="{{showbar?'showbar':''}}" style="top:{{startBarHeight+navgationHeight}}px" active="{{ active }}"><van-tab title="主页"  /><van-tab title="城市号" /><van-tab title="橱窗"  wx:if="{{mp.is_store}}"/></van-tabs>
+<view class="{{active != 0 ? 'fn-hide':'fn-show'}}">
+  <view class="weui-panel {{active != 0 ? 'fn-hide':''}}">
+    <view class="weui-panel__hd">基本信息</view>
+    <view class="weui-form-preview__bd">
+      <block wx:if="{{mp.is_vip}}">
+        <view class="weui-form-preview__item">
+          <label class="weui-form-preview__label">认证身份</label>
+          <text class="weui-form-preview__value">{{mp.vip_title}}</text>
+        </view>
+        <view class="weui-form-preview__item">
+          <label class="weui-form-preview__label">认证时间</label>
+          <text class="weui-form-preview__value">{{mp.vip_time}}</text>
+        </view>
+        <view class="weui-form-preview__item">
+          <label class="weui-form-preview__label">身份简介</label>
+          <text class="weui-form-preview__value">{{mp.vip_about}}</text>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="weui-form-preview__item">
+          <label class="weui-form-preview__label">我的简介</label>
+          <text class="weui-form-preview__value">{{mp.note}}</text>
+        </view>
+        <view class="weui-form-preview__item" wx:if="{{mp.reg_time != 0}}">
+          <label class="weui-form-preview__label">注册时间</label>
+          <text class="weui-form-preview__value">{{mp.reg_time}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+  <view class="weui-panel" wx:if="{{mp.is_store}}">
+    <view class="weui-panel__hd">门店信息</view>
+    <view class="weui-panel__bd">
+      <navigator class="weui-media-box weui-media-box_text" url="../store/views?store_id={{mp.store.id}}">
+        <h4 class="weui-media-box__title">{{mp.store.name}}</h4>
+        <view class="weui-media-box__desc">{{mp.store.address}}</view>
+        <view class="weui-media-box__info">
+          <view class="weui-media-box__info__meta">电话:{{mp.store.telphone}}</view>
+          <view class="weui-media-box__info__meta weui-media-box__info__meta_extra">距离约 {{mp.store.distance}}</view>
+        </view>
+      </navigator>
+      <navigator class="weui-media-box weui-media-box_text" url="../store/views?store_id={{mp.store.id}}" wx:for="{{mp.store.chain}}" wx:key="this">
+        <h4 class="weui-media-box__title">{{item.title}}</h4>
+        <view class="weui-media-box__desc">{{item.address}}</view>
+        <view class="weui-media-box__info">
+          <view class="weui-media-box__info__meta">电话:{{item.telphone}}</view>
+          <view class="weui-media-box__info__meta weui-media-box__info__meta_extra">距离约 {{item.distance}}</view>
+        </view>
+      </navigator>
+    </view>
+  </view>
+</view>
+<view class="{{active == 2 ? 'fn-hide':'fn-show'}}">
+  <block wx:for="{{info}}" wx:key="this" wx:for-index="key">
+    <include src="component/lists.wxml" />
+  </block>
+</view>
+<view class="{{active != 2 ? 'fn-hide':'fn-show'}}">
+  <block wx:if="{{shop.length > 0}}">
+    <navigator url="../shop/item?id={{item.id}}" class="special" wx:for="{{shop}}" wx:key="this">
+      <van-image width="100%"  height="150"  src="{{item.img}}" slot="loading"  type="spinner"  fit="cover"  lazy-load />
+      <van-cell title="{{item.name}}" border="{{false}}" custom-class="special_name"  border="{{false}}"/>
+      <van-cell border="{{false}}">
+        <view slot="title" class="special_price">
+          <text class="sell">￥{{item.sell_price}}</text>
+          <text class="market">￥{{item.market_price}}</text>
+        </view>
+        <view><van-button round type="danger" size="mini">抢购</van-button></view>  
+      </van-cell>
+    </navigator>
+  </block>
+  <error wx:else/>
+</view>
+ <loading />
+<send icon="plus" name="发布" bindtap="send" wx:if="{{islogin && uid == mp_uid}}"/>
+<van-popup show="{{ onLike }}" overlay="{{false}}" custom-class="likepopup">
+  <van-transition name="fade-down" show="{{ onLike }}">
+    <van-icon name="good-job" color="#FE726B" size="80px" />
+  </van-transition>
+</van-popup>

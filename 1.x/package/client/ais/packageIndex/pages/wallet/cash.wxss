@@ -1,0 +1,21 @@
+page{background-color: var(--weui-BG-1)}
+/* 我的钱包 */
+.amount{position: relative;padding: 10px 20px;}
+.amount .title{color: var(--weui-FG-0);font-size: 14px;}
+.amount .money{display: -webkit-box;display: -webkit-flex;display: flex;}
+.amount .money .balance{font-size:25px;font-weight: 600;color: #333;}
+.amount .money .balance::before{position: relative;top:0px;content: "\00A5";font-size:18px;margin-right:5px;}
+.amount .money .cash{margin:12px 0px 0px 10px;border:1px #969799 solid;border-radius:9px;height:18px;font-size: 12px;padding: 0px 5px;}
+.amount .tip{font-size: 12px;color: #999;}
+/* 标题 */
+.body{padding:0px 20px;}
+.body .title{font-size: 14;margin:15px 0px;display: flex;line-height: 20px;}
+.body .title .name{flex: 1;}
+.body .title .tips{color:#888;border-radius: 5px;padding:0px 5px;font-size: 12px;}
+.body .cate{display: flex;margin:10px 0px;}
+.body .cate .input{border:1px #888 solid;width:100%;padding: 10px;border-radius: 5px;}
+.body .button{margin:30px 0px;}
+.body .cate .tag{border: 1px solid #CCC;color:#252525;border-radius: 5px;padding:5px 15px;margin-right:5px;font-size: 16px;}
+.body .cate .tag.aciton{border: 1px solid #1890FF;color:#1890FF;box-shadow: 0 8px 12px #ebedf0;}
+.body .cate .tag.re{color:#ee0a24;border: 1px solid #ee0a24;}
+.body .cate .tag:last-child{margin-right:0px;}

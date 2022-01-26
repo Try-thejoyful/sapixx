@@ -1,0 +1,30 @@
+<skeleton />
+<wxs src="../../../utils/filter.wxs" module="filter"/>
+<view class="body">
+  <view class="top" wx:if="{{filter.objectnull(topnone)}}">
+    <view class="month"><text class="date">{{topnone.month}}</text></view>
+    <view class="face">
+      <view class="img"><van-image class="imgface" width="80" height="80" src="{{topnone.face}}" round/></view>
+      <view class="nickname">{{topnone.nickname}}</view>
+    </view>
+    <view class="info"><text class="rmb">{{filter.intmoney(topnone.save)}}</text></view>
+  </view>
+  <view class="top" wx:else>
+    <view class="month"><text class="date">{{filter.formatDate(null,'M')}}</text></view>
+    <view class="face">
+      <view class="img"><van-image width="80" height="80" src="{{item[0].face}}" round/></view>
+      <view class="nickname">{{item[0].nickname}}</view>
+    </view>
+    <view class="info"><text class="rmb">{{filter.intmoney(item[0].save)}}</text></view>
+  </view>
+  <view class="toplist">
+    <view class="item" wx:for="{{item}}" wx:key="this" >
+      <view class="num">{{index+1}}</view>
+      <view class="face"><van-image width="50" height="50" src="{{item.face}}" round/></view>
+      <view class="name">{{item.nickname}}</view>
+      <view class="money"><text class="rmb">{{item.save}}</text></view>
+    </view>
+  </view>
+  <loading show="{{loading}}"/>
+</view>
+

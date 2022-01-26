@@ -1,0 +1,9 @@
+.button{padding: 10px}
+/*图片上传*/
+.images{padding:2px 2px 0px 2px;}
+.images .col-img{padding:4px;position:relative;overflow: hidden;}
+.images .img{width: 100%;vertical-align: top;overflow: hidden;border:1px #e0e0e0 dashed}
+.images .select_img{text-align: center;border:1px #c3c3c3 dashed}
+.close{position:absolute;top:10px;right:10px;z-index:100}
+/* 按钮 */
+.button .fn-tac{padding: 5px;font-size: 28rpx;color: #c3c3c3}

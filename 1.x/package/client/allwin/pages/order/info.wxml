@@ -1,0 +1,20 @@
+<van-tabs border="{{false}}" color="#FFDD00" active="{{ active }}" bind:change="onChange" sticky class="tabs">
+  <van-tab name="0" title="全 部" />
+  <van-tab name="1" title="待付款" />
+  <van-tab name="2" title="已付款" />
+  <van-tab name="3" title="已核销" />
+</van-tabs>
+<view class="store_body"></view>
+<van-panel class="panel" title="订单号" desc="{{item.order_no}}" status="{{item.amount}}" use-footer-slot  wx:for="{{order}}" wx:key="this">
+  <view class="weui-form-preview__bd">
+    <view class="weui-form-preview__item" wx:for="{{item.fields}}" wx:key="this" wx:for-item="rs">
+        <view class="weui-form-preview__label">{{rs.title}}</view>
+        <view class="weui-form-preview__value">{{rs.value}}</view>
+    </view>
+  </view>
+  <view class="footer" slot="footer">
+    <van-button size="small">按钮</van-button>
+    <van-button size="small" type="danger">按钮</van-button>
+  </view>
+</van-panel>
+<include src="/component/loading.wxml" />

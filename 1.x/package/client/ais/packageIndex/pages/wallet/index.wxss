@@ -1,0 +1,14 @@
+.box{border-radius: 0px;padding:10px 20px;}
+/*个人财富 */
+.amount{position: relative;}
+.amount .title{color: var(--weui-FG-0);font-size: 14px;}
+.amount .money{display: -webkit-box;display: -webkit-flex;display: flex;}
+.amount .money .balance{font-size:25px;font-weight: 600;color: #333;}
+.amount .money .balance::before{position: relative;top:0px;content: "\00A5";font-size:18px;margin-right:5px;}
+.amount .money .cash{margin:12px 0px 0px 10px;border:1px #CCC solid;border-radius:9px;height:18px;font-size: 12px;padding: 0px 10px}
+.amount .tip{font-size: 12px;color: #999;}
+.amount .analysis{border-top:1px var(--weui-BG-1) solid;margin-top:10px;line-height: 25px;}
+.amount .sub_title{margin-top: 5px;color: var(--weui-FG-1);font-size: 12px;}
+.amount .sub_amount{font-size:14px;color: var(--weui-FG-0)}
+/*账单*/
+.icon{width:50px;height:50px;padding-right:10px;}

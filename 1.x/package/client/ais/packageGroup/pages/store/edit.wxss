@@ -1,0 +1,2 @@
+@import 'create.wxss';
+.body {top: 140rpx;}

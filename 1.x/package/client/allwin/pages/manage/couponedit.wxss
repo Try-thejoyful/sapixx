@@ -1,0 +1,8 @@
+.button{padding: 10px}
+.cards{padding:5px 5px 0px 5px;}
+.vipcard {margin-top:0px;}
+.weekdays{background: #FFF;display: -webkit-box;display:-webkit-flex;display: flex;font-size: 14px}
+.weekdays .checkbox{color: #323233;border: 1px solid #ebedf0;-webkit-box-flex: 1;-webkit-flex: 1;flex: 1;margin:1px;text-align: center;display: inline-block;height: 44px;line-height: 42px;border-radius: 2px;box-sizing: border-box;}
+.weekdays .checkbox:first-child{margin-left:2px;}
+.weekdays .checkbox:last-child{margin-right:2px;}
+.weekdays .checkbox.action{color: #07c160;border: 1px solid #07c160;}

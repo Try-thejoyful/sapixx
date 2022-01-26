@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "好店详情",
+  "navigationBarBackgroundColor": "#FFF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FFF",
+  "usingComponents": {
+    "canvasdrawer": "/component/canvasdrawer/canvasdrawer"
+  }
+}

@@ -1,0 +1,9 @@
+.card{position: relative;background-color: #FFFFFF;height: 140px;border-radius: 10px;margin:10px;}
+.card .info{position:absolute;left:20px;top:20px;line-height:50rpx}
+.card .info .name{font-size:40rpx;font-weight: 600}
+.card .info .name text{font-size:28rpx;color: rgb(104, 104, 104);padding-left:5px;font-weight:400}
+.card .tips{position:absolute;left:20px;top:60px;line-height:34rpx;font-size:28rpx;color: #666}
+.card .face{position:absolute;right:20px;top:10px;width:40px;height:40px;border-radius:20px;border:1px #F3F3F3 solid;padding: 2px;text-align: center;overflow: hidden}
+.card .face image{width:40px;height:40px;border-radius:20px;}
+.card .contact{position:absolute;left:20px;bottom:10px;font-size: 28rpx;color:#4395FF}
+.card .share{position:absolute;right:5px;bottom:0px;padding:5px 10px;}

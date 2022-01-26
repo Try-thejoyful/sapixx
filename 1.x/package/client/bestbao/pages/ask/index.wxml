@@ -1,0 +1,51 @@
+<skeleton />
+<import src="../../wxParse/wxParse.wxml" />
+<view class="page__hd">
+    <view class="page__title">{{ask.title}}</view>
+    <view class="weui-media-box__info">
+      <view class="weui-media-box__info__meta">{{ask.category}}</view>
+      <view class="weui-media-box__info__meta">时间:{{ask.update_time}}</view>
+    </view>
+    <view class="page__desc panel-body">
+      <view class="artlineContent"></view>
+      <rich-text nodes="{{ask.content}}" space="nbsp"></rich-text>
+    </view>
+    <view class="page__tip" wx:if="{{!islogin}}">
+        <view><navigator url="../helper/login" hover-class="none">登录</navigator>后获取已订阅的解决方案</view>
+        <view><van-icon name="arrow-down" /></view>
+    </view>
+    <view class="subBtnContent" wx:if="{{ask.is_buy_ask <= 0 || !islogin}}">
+      <view class="subLeftContent"><view>收费知识</view><view>请订阅后查看方案</view></view>
+      <view class="subRightContent"><van-button icon="browsing-history-o" round type="warning" color="#FFA000" size="small" bind:click="doBuyAsk">立即订阅</van-button></view>
+    </view>   
+    <view class="tipbox tipbox-error panel-body" wx:if="{{ask.is_buy_ask > 0 && islogin && ask.answer}}">
+      <view class="weui-article__h2">解决方案</view>
+      <rich-text nodes="{{ask.answer}}" space="nbsp"></rich-text>
+    </view>
+    <view class="subBtnContent" wx:if="{{ask.is_buy_ask > 0 && islogin}}">
+      <view class="subLeftContent"><view>打赏作者</view><view>解决了我的问题</view></view>
+      <view class="subRightContent"><van-button icon="good-job-o" round type="primary" size="small" bind:click="doBuyAsk">立即打赏</van-button></view>
+    </view>
+    <view class="hot">
+      <view class="hotlabe">本文是否对你有帮助</view>
+      <view class="hotaction"><van-icon bindtap="onZan" name="{{zan}}" color="{{zancolor}}" size="28px"/></view>
+    </view>
+</view>
+<block wx:if="{{topask.length > 0}}">
+  <view class="title">其它问题</view>
+  <view class="weui-panel">
+    <view class="weui-panel__bd">
+      <navigator wx:for="{{topask}}" wx:key="this" url="index?id={{item.id}}" class="weui-media-box weui-media-box_appmsg" hover-class="none">
+        <view class="weui-media-box__hd weui-media-box__hd_in-appmsg" wx:if="{{item.ad_img}}">
+<image class="weui-media-box__thumb" src="{{item.ad_img}}" />
+        </view>
+        <view class="weui-media-box__bd weui-media-box__bd_in-appmsg">
+          <view class="weui-media-box__title">{{item.title}}</view>
+          <view class="weui-media-box__desc">{{item.note}}</view>
+        </view>
+      </navigator>
+    </view>
+  </view>
+</block>
+<include src="/component/loading.wxml" />
+<send bindtap="adRepair" />
