@@ -3,66 +3,12 @@ branches: {
   }
 fileChange:
   /2.x:
-    newFile: !uuid '38fb5ccd0be13d162630806b3689c3f1272447c7'
-    oldFile: !uuid '3435463e4244f1df56f9e44684ef907f8fc7596a'
-  /2.x/doc:
+    newFile: !uuid '8f8d15b23c5e07a3c054c3a83c36ec14d8896698'
+    oldFile: !uuid '38fb5ccd0be13d162630806b3689c3f1272447c7'
+  /2.x/LICENSE:
     newFile: null
-    oldFile: !uuid 'c0023403bd5716aece02fbdd79117f47dd02eabe'
-  /2.x/doc/.htaccess:
-    newFile: null
-    oldFile: !uuid '2cfa33ed1fae189854d945743d80f77bbb123413'
-  /2.x/doc/README.md:
-    newFile: null
-    oldFile: !uuid 'c19553e7d483782ab628db55e86873307ebac1ba'
-  /2.x/doc/images:
-    newFile: null
-    oldFile: !uuid '3ed687e5e2f4341e4673a37867ad2374b021174d'
-  /2.x/doc/images/0.png:
-    newFile: null
-    oldFile: !uuid '49e5762416bf8835089acfec3c95ccf9270e05a1'
-  /2.x/doc/images/1.png:
-    newFile: null
-    oldFile: !uuid '4f42f3bf514469037f2cd98b44ea967b90ced5d1'
-  /2.x/doc/images/2.png:
-    newFile: null
-    oldFile: !uuid 'd9e11ed97f69751c52d373dc2808fb0d46233479'
-  /2.x/doc/images/3.png:
-    newFile: null
-    oldFile: !uuid 'cdff654d2ba94856699a72738bc1e73663ae8dbd'
-  /2.x/doc/images/4.png:
-    newFile: null
-    oldFile: !uuid 'fb1239085015a522f023d0c6702838462f522275'
-  /2.x/doc/images/5.png:
-    newFile: null
-    oldFile: !uuid '8392e4fc92cc5c7fc9160f1bff3e54b3e5de1a96'
-  /2.x/doc/images/6.png:
-    newFile: null
-    oldFile: !uuid 'ebd3cbd6c50e0e46381c44f17ec839753b6a23c9'
-  /2.x/doc/images/fastshop:
-    newFile: null
-    oldFile: !uuid '589b076ffa288cd5e063791e528a35118116e026'
-  /2.x/doc/images/fastshop/1.png:
-    newFile: null
-    oldFile: !uuid '848927308f30a7636cd670528a799cddb9c3ac24'
-  /2.x/doc/images/fastshop/2.png:
-    newFile: null
-    oldFile: !uuid '29ecc83936f16b0efd53b706fa77e187ea7f8a09'
-  /2.x/doc/images/fastshop/3.png:
-    newFile: null
-    oldFile: !uuid '4f854c77792afeeb6a77e711dbd75c1d9ea11811'
-  /2.x/doc/images/fastshop/4.png:
-    newFile: null
-    oldFile: !uuid '5b2209db521951af536daf3fb737bdc0473b9312'
-  /2.x/doc/images/fastshop/5.png:
-    newFile: null
-    oldFile: !uuid 'fe5061e529dcf87cbf3d0b87e56ca7909e1c5b57'
-  /2.x/doc/images/fastshop/6.png:
-    newFile: null
-    oldFile: !uuid '1fb874cb53868850e000e9ef8675578870f6be90'
-  /2.x/doc/nginx.conf:
-    newFile: null
-    oldFile: !uuid '4d784c3f1f4cf6879da47d4b45b6f21e33ad2843'
-gitCommitId: !uuid '508bddee1b4efd3aacd6c7e1bc76623b7f7390ac'
+    oldFile: !uuid '261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64'
+gitCommitId: !uuid '4917a72988a2d73f14a3ef6fc2e88cd48d5c400d'
 renames: {
   }
-revisionId: 131
+revisionId: 132
