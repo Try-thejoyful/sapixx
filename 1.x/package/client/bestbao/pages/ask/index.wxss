@@ -1,0 +1,26 @@
+.page__hd {padding:10px;background-color: #FFF;}
+.page__title {font-size:40rpx;font-weight:600;}
+.page__desc {margin-top: 5px;color: #333;font-size:32rpx;line-height:60rpx;position:relative;}
+/* 遮罩 */
+.page__desc .artlineContent {background-image: -webkit-linear-gradient(top,rgba(255,255,255,0) 0%,rgba(255,255,255,1) 100%);background-image: linear-gradient(top,rgba(255,255,255,0) 0%,rgba(255,255,255,1) 100%);height:60px;z-index: 2;position: absolute;bottom: 0;width: 100%;}
+/* 答案 */
+.page__tip{color: #4a4a4a;text-align: center;margin:10px 0px;font-size: 35rpx}
+.page__tip navigator{color:#2686d5;display:inline;padding: 0px 5px}
+/* 打赏 */
+.subBtnContent {display:-webkit-flex;display:flex;margin:30rpx 0px;}
+.subLeftContent {-webkit-box-flex:1;-webkit-flex:1;-ms-flex:1;flex:1;border-right: 1px solid #f8ad18;padding-right: 30rpx;margin-right: 30rpx;line-height: 40rpx;color: #b0977f;text-align: right;font-size: 32rpx;}
+.subRightContent {-webkit-box-flex:1;-webkit-flex:1;-ms-flex:1;flex:1;text-align: left;padding: 5px 0px}
+.tipbox{margin:10px 0px}
+/* 相关 */
+.title{padding:10px;font-size:32rpx;font-weight: 600}
+.weui-panel {margin-top: 0px;}
+.weui-media-box__title{font-size: 32rpx}
+.weui-media-box__desc{font-size: 28rpx}
+.van-goods-action{padding: 5px 0px}
+/* 内容 */
+.panel-body{padding: 10px;font-size:32rpx;line-height:50rpx;color: #666}
+.panel-body .img{width:100%}
+/* 点赞 */
+.hot{display:-webkit-flex;display:flex;margin-top:30rpx;border-top: 1px #f2f3f5 solid;padding-top:15px;color: #888;line-height: 30px}
+.hot .hotlabe{-webkit-box-flex:1;-webkit-flex:1;flex:1;}
+.hot .hotaction{text-align: right;padding: 0px 10px}

@@ -1,0 +1,11 @@
+.header{background:#FFF;border-radius:5px;margin:10px;padding-top: 10px;box-shadow: 0 1px 4px 0 rgba(0,0,0,.1);}
+.header .title{margin-top: 5px;color: var(--weui-FG-0);text-align: left;font-size: 14px;padding:0px 20px;}
+.header .amount{font-size:30px;font-weight: 600;color: #fa5151;padding:0px 20px 10px 20px;}
+.header .amount::before{position: relative;top:0px;content: "\00A5";font-size:18px;margin-right:5px;}
+.header .weui-flex{padding:0px 20px 20px 20px;}
+.header .sub_title{margin-top: 5px;color: var(--weui-FG-1);text-align: left;font-size: 12px;}
+.header .sub_amount{font-size:14px;color: var(--weui-FG-0)}
+.header .bill{border-top: 1px solid #ebedf0;}
+.page_card{margin:10px;border-radius:5px;background:#FFF;}
+.van-cell{--cell-background-color:none}
+.van-grid-item__content {--grid-item-content-background-color:none;line-height: 30px;}

@@ -1,0 +1,18 @@
+<skeleton wx:if="{{skeleton}}" />
+<van-cell title="创建储值活动" border="{{ false }}" value="最多创建(2)个"  url="cardedit" is-link size="large">
+  <view slot="icon"><image class="icon" src='/img/header-card.png' /></view>
+</van-cell>
+<view class='cards'>
+  <block wx:if="{{card.length <= 0}}">
+     <error />
+  </block>
+  <block wx:else>
+    <block wx:for="{{card}}" wx:key="{{ key }}">
+    <navigator class='vipcard {{item.theme}}' url='cardedit?id={{item.card_id}}' hover-class="none">
+      <view class='card-face'><image src='/img/card-face.png' /></view>
+      <view class='card-title'><view class='card-name'>{{item.store}}</view><view class='card-text'>{{item.name}}</view></view>
+      <view class='card-bg'><image src='/img/minicardbg.png' mode="widthFix" /></view>
+    </navigator>
+    </block>
+  </block>
+</view>

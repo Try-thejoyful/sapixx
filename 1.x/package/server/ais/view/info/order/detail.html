@@ -1,0 +1,20 @@
+<table class="pure-table">
+    <tr><td>用户名:</td><td>{$info.user.nickname}</td></tr>
+    <tr><td>手机号:</td><td>{$info.phone}</td></tr>
+    <tr><td>价格:</td><td>{$info.amount}</td></tr>
+    <tr><td class="w140">订单号:</td><td>{$info.order_no}</td></tr>
+    <tr><td>信息:</td><td>{$info.info.themes}</td></tr>
+    <tr><td>内容:</td><td>{$info.message}</td></tr>
+    <tr><td>状态:</td><td>
+        {if $info.paid_at == 1 && $info.status == 0}<span class="badge bg-red">待核销</span>
+        {elseif $info.paid_at == 1 && $info.status == 1 /}<span class="badge bg-green">已核销</span>
+        {else /}<span class="badge">未付款</span>{/if}
+    </td></tr>
+    {if !empty($info.field)}
+        {foreach $info.field as $vo}
+            <tr><td>{$vo.title}:</td><td>{$vo.value}</td></tr>
+        {/foreach}
+    {/if}
+    <tr><td>付款时间:</td><td>{$info->paid_time|date='Y-m-d H:i'}</td></tr>
+    <tr><td>创建时间:</td><td>{$info->create_time|date='Y-m-d H:i'}</td></tr>
+</table>

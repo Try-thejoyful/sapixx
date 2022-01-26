@@ -1,0 +1,74 @@
+<div class="tipbox tipbox-message">
+    <span class="fn-fb">友情提示:<br /></span>
+    1、只有《禁止升级》的会员类型才可以享受会员的推荐收益。<br />
+    2、只允许有一个《禁止升级》的会员类型。
+</div>
+<form id="form" action="{:url('vip/add')}">
+<div class="titlebar"><i class="iconfont icon-edit"></i>会员配置</div>
+<table class="formtable">
+    <tr><th>价格(元):</th><td><input autocomplete="off" class="input" datatype="npot" type="text" name="price" /></td></tr>
+    <tr><th>优惠券数量:</th><td><input class="input" datatype="n" type="text" name="coupon_num" /></td></tr>
+    <tr><th>会员名称:</th><td><input class="input" datatype="*" type="text" name="name" /> </td></tr>
+</table>
+    <div class="titlebar"><i class="iconfont icon-discount"></i>开通奖励</div>
+    <div class="tipbox tipbox-success">
+        1、如果系统中开通服务商模式和分账功能,分账比例禁止超过“开通金额”的。<br />
+        2、配置比例不正确,损失有运营公司自行承担
+    </div>
+    <table class="formtable">
+    <tr>
+        <th>推荐奖励:</th>
+        <td><input class="input" datatype="*" type="text" name="store_workers" /> <span class="gray">推荐奖励</span></td>
+    </tr>
+    <tr>
+        <th>好店/社群主:</th>
+        <td><input class="input" datatype="*" type="text" name="store" /></td>
+    </tr>
+    <tr>
+        <th>合伙人(员工):</th>
+        <td>
+            <input class="input" datatype="*" type="text" name="company_workers" /> <span class="gray">负责市场运营的合伙人</span>
+        </td>
+    </tr>
+    <tr>
+        <th>运营公司:</th>
+        <td><input class="input" datatype="*" type="text" name="company" /></td>
+    </tr>
+    <tr>
+        <th>采购基金:</th>
+        <td><input class="input" datatype="*" type="text" name="stock" /></td>
+    </tr>
+    <tr>
+        <th>总公司:</th>
+        <td><input class="input" datatype="*" type="text" name="group" /></td>
+    </tr>
+</table>
+<div class="titlebar"><i class="iconfont icon-discount"></i>消费奖励</div>
+<div class="tipbox tipbox-success">友情提示：<br />1、奖励比例是基于好店的《交易服务费》计算。<br />2、为了防止消费奖励设置超过100%,推荐人奖励最大不超过40%</div>
+<table class="formtable">
+    <tr>
+        <th>消费奖励:</th>
+        <td>
+            <select datatype="*" class="select w120" name="is_tax">
+                <option value="0" selected="selected">关闭</option>
+                <option value="1">开启</option>
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <th>推荐人消费奖励:</th>
+        <td><input class="input w120" datatype="n" type="text" name="nominate" /> %</td>
+    </tr>
+</table>
+<div class="titlebar"><i class="iconfont icon-edit"></i>其它配置</div>
+<table class="formtable">
+    <tr><th>广告标语:</th><td><input class="input w500" datatype="*" type="text" name="tips" /><span class="gray">10个字以内</span></td></tr>
+    <tr><th>会员特权:</th><td><div class="w500"><textarea class="textarea ui-mieditor" id="rule" name="rule"></textarea></div></td></tr>
+    <tr><th></th><td><input type="submit" value="确定" class="button button-blue submit" /><input type="reset" value="重置" class="button button-blank" /></td></tr>
+</table>
+</form>
+<script type="text/javascript">
+    Do('base', 'layer', 'form', function () {
+        $('#form').isForm({'upload':'{:url("system/passport.common/upload")}'});
+    })
+</script>

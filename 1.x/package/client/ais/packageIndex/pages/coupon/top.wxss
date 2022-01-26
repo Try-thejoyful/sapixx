@@ -1,0 +1,25 @@
+
+page:after{background-color: #FFDD00;content:" ";height: 100px;position: absolute;top:0px;right: 0px;left: 0px;}
+.body{position: absolute;top:0px;right: 0px;left: 0px;z-index: 2;}
+.top{background:#FFF;border-radius:10px 10px 0px 0px;margin:30px 10px 0px 10px;padding: 10px;display:-webkit-box;display:-webkit-flex;display:flex;height:80px;border-bottom: 1px #F7F8FA solid;position: relative;}
+.top .month{-webkit-box-flex:1;-webkit-flex:1;flex:1;display:-webkit-box;display:-webkit-flex;display:flex;align-items:center;justify-content: center;font-size:22px;color:#F2270C;}
+.top .month .date::after{position: relative;left:3px;content: "月冠军";font-size:12px;margin-right:2px;color: #888;}
+.top .face{width:80px;height: 80px;position: relative;text-align: center;}
+.top .face .img{position: absolute;top:-30px;border-radius: 50%;}
+.top .face image{box-shadow: 0 1px 2px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1), 0 1px 5px 0 rgba(0,0,0,0.1);}
+
+.top .face .imgface{vertical-align:middle;}
+.top .face .nickname{position: absolute;bottom:0px;left: 0px;right: 0px;white-space: nowrap;text-overflow: ellipsis;overflow: hidden}
+.top .info{-webkit-box-flex:1;-webkit-flex:1;flex:1;display:-webkit-box;display:-webkit-flex;display:flex;align-items:center;justify-content: center;font-size:22px;color:#F2270C;}
+.top .info .rmb::before {position: relative;right:3px;content: "省 \00A5 ";font-size:12px;color: #888;}
+.tabs{--tab-active-text-color:#333;}
+/* 排行榜 */
+.toplist{background: #FFF;margin:0px 10px;}
+.item{display:-webkit-box;display:-webkit-flex;display:flex;align-items:center;padding:10px;border-bottom: 1px #F7F8FA solid;}
+.item image{vertical-align: middle;}
+.item .face{width: 50px;height: 50px;}
+.item .num{width:40px;text-align: center;font-size: 16px;}
+.item .name{-webkit-box-flex:1;-webkit-flex:1;flex:1;padding: 0px 10px;}
+.item .money{font-size: 18px;padding-right:10px;}
+.item .money .rmb::before {position: relative;right:3px;content: "\00A5 ";font-size:12px;color: #888;}
+.toplist .item:last-child{border-bottom:none}

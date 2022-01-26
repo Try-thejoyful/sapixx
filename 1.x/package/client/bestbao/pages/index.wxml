@@ -1,0 +1,37 @@
+<skeleton />
+<view class="header-bg">
+<block wx:if="{{islogin}}">
+  <navigator url="./user/index" hover-class="none">
+    <view class="faceimg"><open-data type="userAvatarUrl"></open-data></view>
+    <view class="nackname"><open-data type="userNickName"></open-data></view>
+    <view class="qr"><van-icon name="arrow" size="16px" color="#FFF"/></view> 
+  </navigator> 
+</block>
+<block wx:else>
+  <navigator url="./helper/login" hover-class="none">
+    <view class="faceimg"><van-icon name="user-o" size="75rpx" color="#888"/></view>
+    <view class="nackname">点击注册/登录</view>
+  </navigator>
+</block>
+<water></water>
+</view>
+<block wx:if="{{category.length > 0}}">
+  <view class="weui-panel weui-panel_access">
+    <view class="weui-panel__bd">
+      <navigator wx:for="{{category}}" wx:key="this" url="repair/product?id={{item.id}}" class="weui-media-box weui-media-box_appmsg" hover-class="none">
+        <view class="weui-media-box__hd weui-media-box__hd_in-appmsg">
+          <image class="weui-media-box__thumb" src="{{item.picture}}" />
+        </view>
+        <view class="weui-media-box__bd weui-media-box__bd_in-appmsg">
+          <view class="weui-media-box__title">{{item.title}}</view>
+          <view class="weui-media-box__desc">{{item.note}}</view>
+        </view>
+      </navigator>
+    </view>
+  </view>
+  <include src="/component/loading.wxml" />
+</block>
+<block wx:else>
+  <error />
+</block>
+<send bindtap="onSearch" />

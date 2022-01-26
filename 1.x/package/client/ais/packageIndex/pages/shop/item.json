@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "优选",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationStyle":"custom",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "canvasdrawer": "/component/canvasdrawer/canvasdrawer",
+    "back": "/component/back/index"
+  }
+}

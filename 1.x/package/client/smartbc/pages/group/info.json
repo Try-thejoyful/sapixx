@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "我的商圈",
+  "navigationBarBackgroundColor": "#FFDD00",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+  }
+}

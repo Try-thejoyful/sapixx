@@ -1,0 +1,46 @@
+<view class="header-bg">
+<block wx:if="{{islogin}}">
+  <view class="faceimg"><open-data type="userAvatarUrl"></open-data></view>
+  <view class="nackname"><open-data type="userNickName"></open-data></view> 
+</block>
+<block wx:else>
+  <navigator url="../helper/login" hover-class="none">
+    <view class="faceimg"><van-icon name="user-o" size="60rpx" color="#888"/></view>
+    <view class="nackname">点击注册/登录</view>
+  </navigator>
+</block>
+<water></water>
+</view>
+<van-cell title="服务记录" icon="label-o" url="../order" is-link link-type="switchTab"	/>
+<van-row class="van-row">
+  <van-col span="8">
+    <view class="card">
+      <view class="num"><text>{{num.all}}</text>条</view>
+      <view class="tag">服务数</view>
+    </view>
+  
+  </van-col>
+  <van-col span="8">
+    <view class="card">
+      <view class="num"><text>{{num.arrears}}</text>条</view>
+      <view class="tag">进行中</view>
+    </view>
+  </van-col>
+  <van-col span="8">
+    <view class="card">
+      <view class="num"><text>{{num.progress}}</text>条</view>
+      <view class="tag">待付费</view>
+    </view>
+  
+    </van-col>
+</van-row>
+<van-cell-group custom-class="van-cell-group">
+  <van-cell title="绑定手机" icon="phone" url="../helper/bindphone" is-link/>
+  <van-cell title="联系地址" icon="location" bindtap="address" is-link/>
+</van-cell-group>
+<van-cell-group>
+  <van-cell title="绑定帐号" value="绑定公众号" icon="exchange" bindtap="pubOffice" is-link/>
+  <button class='openSetting' open-type="openSetting"><van-cell title="微信权限" icon="info-o" is-link/></button>
+  <button class='openSetting' open-type="contact"><van-cell title="客服中心" icon="service-o" is-link  /></button>
+  <button class='openSetting' open-type="feedback"><van-cell title="意见反馈" icon="chat-o" is-link  /></button>
+</van-cell-group>

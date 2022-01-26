@@ -1,0 +1,20 @@
+<view class="Keyboard" catchtouchmove="touchmove" hidden="{{!show}}">
+  <view class="keyenter" bindtap="showKeyboard">完成</view>
+  <view class="number">
+    <view class="keynum" hover-class="keyclick" data-text="1" bind:tap="tapNum">1</view>
+    <view class="keynum" hover-class="keyclick" data-text="2" bind:tap="tapNum">2</view>
+    <view class="keynum" hover-class="keyclick" data-text="3" bind:tap="tapNum">3</view>
+    <view class="keynum" hover-class="keyclick" data-text="4" bind:tap="tapNum">4</view>
+    <view class="keynum" hover-class="keyclick" data-text="5" bind:tap="tapNum">5</view>
+    <view class="keynum" hover-class="keyclick" data-text="6" bind:tap="tapNum">6</view>
+    <view class="keynum" hover-class="keyclick" data-text="7" bind:tap="tapNum">7</view>
+    <view class="keynum" hover-class="keyclick" data-text="8" bind:tap="tapNum">8</view>
+    <view class="keynum" hover-class="keyclick" data-text="9" bind:tap="tapNum">9</view>
+    <view class="keynum" hover-class="keyclick" data-text="." bind:tap="tapNum">.</view>
+    <view class="keynum" hover-class="keyclick" data-text="0" bind:tap="tapNum">0</view>
+    <view class="keynum" hover-class="keyclick" data-text="backspace" bind:tap="tapNum">
+      <image class="image" src="img/backspace.png" />
+    </view>
+  </view>
+  <view class="overlay" bindtap="showKeyboard"></view>
+</view>

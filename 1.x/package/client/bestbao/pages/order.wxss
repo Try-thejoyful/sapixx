@@ -1,0 +1,7 @@
+page{padding-top:45px}
+.tab{position:fixed;top: 0px;left: 0px;right: 0px;z-index: 5}
+.order{display:-webkit-box;display:-webkit-flex;display:flex;background: #FFF;padding:10px;margin-bottom: 1px}
+.order .info{--webkit-box-flex:1;-webkit-flex:1;flex:1;line-height:60rpx}
+.order .h1{font-size: 32rpx}
+.order .time{font-size: 28rpx;color:#888}
+.order .state{padding:20px 0px;}

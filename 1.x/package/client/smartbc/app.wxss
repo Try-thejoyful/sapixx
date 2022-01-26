@@ -1,0 +1,57 @@
+/**
+ * 第三方库样式
+ */
+@import "vant/common/index.wxss";
+@import 'style/weui.wxss';
+/**
+ * 全局样式表
+ */
+::-webkit-scrollbar{width: 0;height: 0;color: transparent;}
+page{font-size: 28rpx;color: #252525;-webkit-font-smoothing: antialiased;background-color:var(--weui-BG-0);line-height: 1.6;font-family: -apple-system-font,Helvetica Neue,sans-serif;}
+.page{height:100%;background-color:var(--weui-BG-2)}
+.weui-panel:before{border-top:0rpx}
+.weui-panel:after{border-bottom:0rpx}
+button{border-radius: 2px;}
+/* 黄色 */
+button[type=danger][plain] {color: #FFDD00;border: 1px solid #FFDD00;}
+button[type=danger]{color: #363533;background: #FFDD00}
+button::after{border:none}
+/* 绿色 */
+button[type=primary]{color: #FFF;background-color: #07C160;border-color: #07C160;}
+button-hover[type=primary] {color: #FFF;background-color: #06AD56;}
+/*@ 名称: Function*/
+.fn-clear:after {visibility:hidden;display:block;font-size:0;content:" ";clear:both;height:0;}/* 清理浮动 */
+.fn-left,.fn-right{display:inline;}.fn-left {float:left;}.fn-right{ float:right;}
+.fn-text-overflow {overflow: hidden;text-overflow: ellipsis;white-space: nowrap;}
+.fn-tac{text-align: center}
+.fn-hide{display: none}
+.fn-fb{font-weight:600;}
+.red{color:#F44336!important}.yellow{color:#FFDD00!important}.blue{color:#1989fa!important}.gray{color:#999!important}
+.mt10{margin-top: 10px}
+/* 常用 */
+.price{color:#ee0a24;font-size: 28rpx;margin:0px 3px;}
+.price::before{content:'￥';font-size:24rpx;}
+/* 虚拟系统栏 */
+#navigation{z-index:666;display:-webkit-box;display:-webkit-flex;display:flex;color:#363533;position:fixed;top: 0px;right: 0px;left: 0px;}
+#navigation .navigateBack{width:30px;height:30px;padding: 5px;box-sizing: border-box;border-radius:50%;background:rgba(255,255,255,0.7);line-height: 30px;text-align: center;margin:5px 10px;}
+#navigation .pagename{-webkit-box-flex:1;-webkit-flex:1;flex:1;}
+/* 搜索 */
+.cityname{padding:5px 15px 5px 0px;color:#363533;}
+.cityname::after{content:"";position:relative;height:20px;width:5px;top:0px;left:10px;right:10px;border-right: 1px #CCC solid;}
+/*导航推荐*/
+.icon_row{overflow: hidden;font-size: 26rpx;text-align: center;flex-wrap: wrap;
+flex-direction: row;display:-webkit-box;display:-webkit-flex;display:flex;}
+.icon_row .icon_col{-webkit-box-flex:1;-webkit-flex:1;flex:1;float: left;width:20%;min-width:20%; max-width:20%;padding:5px;box-sizing:border-box;}
+.icon_row image{width: 100%;min-width: 80rpx;min-height:80rpx;max-height: 100rpx;max-width: 100rpx}
+.icon_row .icon_title {color: #363533;display: block;text-align: center;white-space: nowrap;text-overflow: ellipsis;overflow: hidden;}
+/* 收藏 */
+.hot {animation:hots 0.6s ease infinite;}
+.hot{z-index:8;background: #FFDD00;color: #363533;position: fixed;font-size: 12px;right:10px;top:5px;line-height:20px;padding: 0 5px;border-radius:10px;white-space: nowrap;}
+.hot:after,.hot:before {content: "";display: block;position: absolute;right:50px;border:8px solid;border-color: transparent transparent #FFDD00 transparent;top: -16px;}
+.hot:before{border-bottom-color: #FFDD00;top: -15px;z-index:8;}
+@keyframes hots {0% {-webkit-transform: translateY(0);}50%{ -webkit-transform: translateY(2px);}100%{ -webkit-transform: translateY(0);}}
+/* 标题 */
+.card_title{position:relative;clear: both;height: 30px;line-height: 30px;display:-webkit-box;display:-webkit-flex;display:flex;}
+.card_title .h1{font-size: 16px;font-weight: 600;-webkit-box-flex:1;-webkit-flex:1;flex:1;}
+.card_title .h1:after{content: '';position: relative;width: 0;height: 0;left:5px;top:-12px;border-left:10px solid transparent;border-bottom:10px solid #FFDD00;}
+.card_title .more{color:#999;font-size:12px;line-height: 30px;-webkit-box-flex:1;-webkit-flex:1;flex:1;text-align: right;}

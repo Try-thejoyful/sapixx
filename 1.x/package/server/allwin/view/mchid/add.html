@@ -1,0 +1,25 @@
+
+<div class="tipbox tipbox-message mb10">
+    1、必须是微信服务商下的特约子商户,请联系入件客服,通过微信官方通道申请
+</div>    
+<form id="form" action="{url('passport.mchid/add')}">
+    <table class="formtable">
+    <tr><th>微信商户号:</th><td><input datatype="n6-18" class="input" type="text" name="mchid" ajaxurl="{:url('mchid/is_mchid')}" /></td></tr>
+    <tr><th>商户全称:</th><td><input datatype="*" class="input w300" type="text" name="store_name"  /> <span class="gray">必须和微信商户号一模一样</span></td></tr>
+    <tr><th>商户简称:</th><td><input datatype="*" class="input" type="text" name="merchant_shortname"  /> <span class="gray">云收银台显示</span></td></tr>
+    <tr><th>详细地址:</th><td><input datatype="*" class="input w300" type="text" name="store_street" /></td></tr>
+    <tr><th>手机号:</th><td><input datatype="m" class="input w120" type="text" name="contact_phone" /><span class="gray">接收“云收银台”电话认证</span></td></tr>
+    <tr>
+        <th></th>
+        <td>
+            <input type="submit" value="确 定" class="button submit button-blue" />
+            <input type="reset" value="重 置" class="button button-blank"/>
+        </td>
+    </tr>
+    </table>
+</div>
+<script type="text/javascript">
+Do('base','layer','form',function(){
+    $('#form').isForm();
+})
+</script>

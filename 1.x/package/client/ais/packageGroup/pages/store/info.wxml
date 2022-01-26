@@ -1,0 +1,75 @@
+<skeleton />
+<view class="hot">邀请点这里~发送给朋友或朋友圈</view>
+<wxs src="../../../utils/filter.wxs" module="filters"/>
+<view class="group" catchtap="showDialog">
+	<view class="face"><van-image width="50" height="50" src="{{group.group.face}}" round lazy-load/></view>
+	<view class="dis">
+		<view class="title">{{group.group.title}}</view>
+		<view class="num">商圈号：<text class="group_id">{{filters.lenZero(group.group.id,5)}}</text> <text data-num="{{filters.lenZero(group.group.id,5)}}" class="copy" catchtap="copyBtn">复制</text></view>
+		<view class="tip">{{group.group.content}}</view>
+	</view>
+</view>
+<view class="groupdata">
+	<view class="weui-flex monay">
+		<view class="weui-flex__item">
+			<view class="sub_title">成交量</view>
+			<view class="sub_monay"><text>￥</text> {{group.order}}</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="sub_title">消费数</view>
+			<view class="sub_monay"><text>次</text> {{group.count}}</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="sub_title">互助数</view>
+			<view class="sub_monay"><text>次</text> {{group.help}}</view>
+		</view>
+	</view>
+</view>
+<view class="weui-panel" wx:if="{{apply.length > 0}}">
+	<van-cell title="申请商家" value="共{{apply.length}}个申请" title-class="weui-van-cell"/>
+	<view bindtap="showApply" data-id="{{item.id}}" class="group" wx:for="{{apply}}" wx:key="this">
+		<view class="face"><van-image width="50" height="50" src="{{item.img}}" radius="5" lazy-load/></view>
+		<view class="dis">
+			<view class="title">{{item.name}}</view>
+			<view class="tip"><van-icon name="phone-o" custom-style="top:2px" /> {{item.telphone}}</view>
+			<view class="address"><van-icon name="location-o" /> {{item.address}}</view>
+		</view>
+		<text class="weui-badge weui-badge_dot"></text>
+	</view>
+</view>
+<block wx:if="{{store.length > 0}}">
+	<view class="weui-panel" >
+		<van-cell title="商圈圈友" value="共{{group.group.num}}个圈友" title-class="weui-van-cell"/>
+		<view class="group stores" wx:for="{{store}}" wx:key="this" wx:if="{{item.manage_uid == group.group.uid}}">
+			<view class="face"><van-image width="50" height="50" src="{{item.img}}" radius="5" lazy-load/></view>
+			<view class="dis">
+				<view class="title">{{item.name}}</view>
+			<view class="tip"><van-icon name="phone-o" custom-style="top:2px" /> {{item.telphone}}</view>
+			<view class="address"><van-icon name="location-o" /> {{item.address}}</view>
+				<view class="info">
+					<view class="manage">
+						<van-button type="default" size="mini" type="danger" plain>圈主</van-button>
+					</view>
+				</view>
+			</view>
+		</view>
+		<view class="group stores" bindtap="{{group.group.is_manage?'showGroup':'touchmove'}}" data-id="{{item.id}}" wx:for="{{store}}" wx:key="this" wx:if="{{item.manage_uid != group.group.uid}}">
+			<view class="face"><van-image width="50" height="50" src="{{item.img}}" radius="5" lazy-load/></view>
+			<view class="dis">
+				<view class="title">{{item.name}}</view>
+				<view class="tip"><van-icon name="location-o" /> {{item.address}}</view>
+				<view class="info">
+					<view class="manage">
+						<van-button type="default" size="mini" type="primary" plain>圈友</van-button>
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+	<loading />
+</block>
+<error wx:else />
+<van-action-sheet show="{{ showDialog }}" actions="{{[{name:'编辑商圈',state:0}]}}" cancel-text="取消" bind:cancel="showDialog" bind:click-overlay="showDialog" bind:select	="onDialog" wx:if="{{group.group.is_manage}}"  />
+<van-action-sheet show="{{ showDialog }}" actions="{{[{name:'退出商圈',state:1}]}}" cancel-text="取消" bind:cancel="showDialog" bind:click-overlay="showDialog" bind:select	="onDialog" wx:else/>
+<van-action-sheet show="{{ showGroup }}" actions="{{[{name:'踢出商圈'}]}}" cancel-text="取消" bind:cancel="showGroup" bind:click-overlay="showGroup" bind:select="onGroup"/>
+<van-action-sheet show="{{ showApply }}" actions="{{[{name:'同意加入',state:0},{name:'拒绝加入',state:1}]}}" cancel-text="取消" bind:cancel="showApply" bind:click-overlay="showApply" bind:select="onApply"/>

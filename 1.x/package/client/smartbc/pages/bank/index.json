@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "我的账单",
+  "navigationBarBackgroundColor": "#FFDD00",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "water": "../../component/water/index"
+  }
+}
