@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "同城头条",
-  "navigationBarBackgroundColor": "#FFFFFF",
-  "navigationBarTextStyle": "black",
-  "enablePullDownRefresh": true,
-  "backgroundTextStyle": "dark",
-  "usingComponents": {}
-}

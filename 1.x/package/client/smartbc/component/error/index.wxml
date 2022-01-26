@@ -1,4 +1,0 @@
-<view class="error">
-  <view class='img'><image mode="widthFix" src="/img/null.png" class="image"/></view>
-  <text class="msg">{{msg}}</text>
-</view>

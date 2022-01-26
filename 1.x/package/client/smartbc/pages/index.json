@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "券多多",
-  "navigationBarBackgroundColor": "#FFF",
-  "navigationBarTextStyle": "black",
-  "backgroundColor": "#FFF",
-  "enablePullDownRefresh": true,
-  "backgroundTextStyle": "dark"
-}

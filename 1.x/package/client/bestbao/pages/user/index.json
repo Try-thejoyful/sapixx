@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "个人中心",
-  "navigationBarBackgroundColor": "#FFA000",
-  "navigationBarTextStyle": "white",
-  "usingComponents": {
-    "water": "/component/water/index"
-  }
-}
