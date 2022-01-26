@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "经营中心",
-  "navigationBarBackgroundColor": "#ededed",
-  "navigationBarTextStyle": "black",
-  "backgroundColor": "#ededed",
-  "enablePullDownRefresh": true,
-  "backgroundTextStyle": "dark"
-}

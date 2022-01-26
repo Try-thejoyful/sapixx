@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "粉丝",
-  "navigationBarBackgroundColor": "#FFDD00",
-  "navigationBarTextStyle": "black",
-  "usingComponents": {
-    "water": "../../component/water/index"
-  }
-}

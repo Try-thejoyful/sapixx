@@ -1,3 +1,0 @@
-<van-divider content-position="center">
-  <block wx:if="{{loading}}"><van-loading /></block><block wx:else>到底了</block>
-</van-divider>

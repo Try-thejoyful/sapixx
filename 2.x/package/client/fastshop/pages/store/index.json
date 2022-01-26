@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "管理小店",
-  "navigationBarBackgroundColor": "#FFFFFF",
-  "navigationBarTextStyle": "black",
-  "usingComponents": {
-    "goodpay": "/component/goodpay/index"
-  }
-}

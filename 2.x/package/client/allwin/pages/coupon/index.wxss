@@ -1,4 +1,0 @@
-.tabs{position:fixed;z-index: 100;left: 0px;right: 0px;top: 0px}
-.body{position:relative;top:105px;}
-.coupon{margin:0px 10px 10px 10px}
-.coupon_text {background: #FFF;}
