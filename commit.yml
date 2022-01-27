@@ -3,12 +3,15 @@ branches: {
   }
 fileChange:
   /package:
-    newFile: !uuid 'e27d35260779f4e4149174e39cd4b4da90e51482'
-    oldFile: !uuid '939de81ade817c416508578387e71a6ff171ada2'
-  /package/README.md:
-    newFile: !uuid '272b139c038c2db6e844560e54d75f43c436c4ab'
-    oldFile: !uuid '36e121a9b0f16a6de4a48b0a89ed04e032c5d141'
-gitCommitId: !uuid '9a3768a6a78be9775d087d4d0224859a2ab8baea'
+    newFile: !uuid '7eeaae3bcc3daeb5e7ad319bd88d11ed49a7efa1'
+    oldFile: !uuid 'e27d35260779f4e4149174e39cd4b4da90e51482'
+  /package/client:
+    newFile: !uuid 'c3ac4b1f9c393c933bb8700a6414949d2d8bbeee'
+    oldFile: !uuid '9ae4d436152854275b7986c542b5558191383be0'
+  /package/client/README.md:
+    newFile: !uuid '76bc253cbd55cc864022c129315ac09625a583bf'
+    oldFile: !uuid 'c4edfe58c106e628b4a8a4af3718fb08a30e16df'
+gitCommitId: !uuid 'cae3f585989c41f24c28fd5bc7dc94930c4abf37'
 renames: {
   }
-revisionId: 144
+revisionId: 145
