@@ -2,19 +2,10 @@
 branches: {
   }
 fileChange:
-  /app:
-    newFile: !uuid 'a6b1f4236c6ebed370b83c08450b6e0455689795'
-    oldFile: !uuid '4e4a904d52fb3f654cd42dcd3dbbe42734486550'
-  /app/demo:
-    newFile: !uuid 'bdf3c035c74754d59e29daff8033f55652b3b534'
-    oldFile: !uuid '9abbe2e9732aa82d8ae4b25311100b03a5ccd03a'
-  /app/demo/README.md:
-    newFile: !uuid 'f2fc076dfeabc0834dc9cd400ffc78a1bdfe4574'
-    oldFile: !uuid '67f413a8f7e1b049aaeb9da109765f62a56858b2'
-  /app/demo/common.php:
-    newFile: !uuid '13e05e04506172c725d240885dc95a18f6f27bf5'
-    oldFile: !uuid '5e1638a4314bb9758cf8f7d33d57c2b50b0ffb22'
-gitCommitId: !uuid 'b7796d05490503bdb57cc67fc76c26da9bbae12c'
+  /README.md:
+    newFile: !uuid '0f3c5d19f2759155e577f9b199a67a78de81c2e8'
+    oldFile: !uuid 'd0490ba5365090c25de74413c583bf4c3622fbf7'
+gitCommitId: !uuid '13e97015c4446c4c405c367afbff5322b977d5f9'
 renames: {
   }
-revisionId: 156
+revisionId: 157
