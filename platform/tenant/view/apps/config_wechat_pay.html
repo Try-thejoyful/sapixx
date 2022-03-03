@@ -1,0 +1,65 @@
+{extend name="./layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-header">
+        <div class="tile tile-centered">
+            <div class="tile-icon"><img class="w50 rounded img-responsive" src="__PUBLIC__/img/wepay.svg"></div>
+            <div class="tile-content">
+                <div class="tile-title">微信支付</div>
+                <div class="tile-subtitle text-gray">微信支付是微信线下场所、公众号、小程序、PC网站、APP、企业微信等经营场景的首选支付方式。</div>
+            </div>
+        </div>
+    </div>
+    <div class="toast toast-warning">启用微信服务模式和支付不涉及退款、付款到零钱等业务为了支付安全不建议上传证书。</div>
+    <div class="card-body">
+        <form id="form" action="{:url('apps/configWechatPay')}">
+            <div class="form-group">
+                <label class="form-label">启用微信服务商模式</label>
+                <label class="form-switch"><input type="checkbox" name="is_psp" value="1" {if isset($info.is_psp) && $info.is_psp == 1}checked{/if}><i class="form-icon"></i> </label>
+            </div>
+            <div class="form-group">
+                <label class="form-label">APPID</label>
+                <input data-rule="required" class="form-input" type="text" name="appid" value="{$info.appid??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">商户号</label>
+                <input data-rule="required" class="form-input" type="text" name="mchid" value="{$info.mchid??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">API密钥</label>
+                <input autocomplete="off" data-rule="required" class="form-input" type="text" name="secret" value="{$info.secret??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">证书Cert</label>
+                <div class="input-group">
+                    <input readonly autocomplete="off" class="form-input" type="text" name="cert" value="{$info.cert??''}"/>
+                    <button type="button" class="btn" id="cert" gray><i class="icon bi-upload"></i> 上传</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">证书Key</label>
+                <div class="input-group">
+                    <input readonly autocomplete="off" class="form-input" type="text" name="certkey" value="{$info.certkey??''}"/>
+                    <button type="button" class="btn" id="certkey" gray><i class="icon bi-upload"></i> 上传</button>
+                </div>
+            </div>
+            <div class="form-group mt-24">
+                <button type="submit" class="btn btn-block">确定</button>
+            </div>
+        </form>
+    </div>
+</div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('form','upload',function () {
+    $('#form').isForm();
+    $('#cert').upload({multiple:false,private:true},(rel)=>{
+        $("input[name='cert']").val(rel.data)
+    });
+    $('#certkey').upload({multiple:false,private:true},(rel)=>{
+        $("input[name='certkey']").val(rel.data)
+    });
+});
+</script>
+{/block}

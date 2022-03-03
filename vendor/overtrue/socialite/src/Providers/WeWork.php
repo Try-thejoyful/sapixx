@@ -2,34 +2,40 @@
 
 namespace Overtrue\Socialite\Providers;
 
+use JetBrains\PhpStorm\Pure;
+use Overtrue\Socialite\Contracts\UserInterface;
 use Overtrue\Socialite\Exceptions\AuthorizeFailedException;
-use Overtrue\Socialite\Exceptions\InvalidArgumentException;
 use Overtrue\Socialite\Exceptions\MethodDoesNotSupportException;
 use Overtrue\Socialite\User;
 
+/**
+ * @link https://open.work.weixin.qq.com/api/doc/90000/90135/91022
+ */
 class WeWork extends Base
 {
     public const NAME = 'wework';
     protected bool $detailed = false;
-    protected ?int $agentId;
     protected ?string $apiAccessToken;
+    protected string $baseUrl = 'https://qyapi.weixin.qq.com';
 
-    /**
-     * @param int $agentId
-     *
-     * @return $this
-     */
-    public function setAgentId(int $agentId)
+    public function __construct(array $config)
     {
-        $this->agentId = $agentId;
+        parent::__construct($config);
 
-        return $this;
+        if ($this->getConfig()->has('base_url')) {
+            $this->baseUrl = $this->getConfig()->get('base_url');
+        }
     }
 
-    public function userFromCode(string $code): User
+    public function getBaseUrl()
+    {
+        return $this->baseUrl;
+    }
+
+    public function userFromCode(string $code): UserInterface
     {
         $token = $this->getApiAccessToken();
-        $user = $this->getUserId($token, $code);
+        $user = $this->getUser($token, $code);
 
         if ($this->detailed) {
             $user = $this->getUserById($user['UserId']);
@@ -38,19 +44,14 @@ class WeWork extends Base
         return $this->mapUserToObject($user)->setProvider($this)->setRaw($user);
     }
 
-    public function detailed(): self
+    public function detailed(): static
     {
         $this->detailed = true;
 
         return $this;
     }
 
-    /**
-     * @param string $apiAccessToken
-     *
-     * @return $this
-     */
-    public function withApiAccessToken(string $apiAccessToken)
+    public function withApiAccessToken(string $apiAccessToken): static
     {
         $this->apiAccessToken = $apiAccessToken;
 
@@ -58,21 +59,9 @@ class WeWork extends Base
     }
 
     /**
-     * @return string
      * @throws \Overtrue\Socialite\Exceptions\InvalidArgumentException
      */
     public function getAuthUrl(): string
-    {
-        // 网页授权登录
-        if (!empty($this->scopes)) {
-            return $this->getOAuthUrl();
-        }
-
-        // 第三方网页应用登录（扫码登录）
-        return $this->getQrConnectUrl();
-    }
-
-    protected function getOAuthUrl(): string
     {
         $queries = [
             'appid' => $this->getClientId(),
@@ -85,26 +74,7 @@ class WeWork extends Base
         return sprintf('https://open.weixin.qq.com/connect/oauth2/authorize?%s#wechat_redirect', http_build_query($queries));
     }
 
-    public function getQrConnectUrl()
-    {
-        $queries = [
-            'appid' => $this->getClientId(),
-            'agentid' => $this->agentId ?? $this->config->get('agentid'),
-            'redirect_uri' => $this->redirectUrl,
-            'state' => $this->state,
-        ];
-
-        if (empty($queries['agentid'])) {
-            throw new InvalidArgumentException('You must config the `agentid` in configuration or using `setAgentid($agentId)`.');
-        }
-
-        return sprintf('https://open.work.weixin.qq.com/wwopen/sso/qrConnect?%s#wechat_redirect', http_build_query($queries));
-    }
-
     /**
-     * @param string $token
-     *
-     * @return array
      * @throws \Overtrue\Socialite\Exceptions\MethodDoesNotSupportException
      */
     protected function getUserByToken(string $token): array
@@ -112,23 +82,20 @@ class WeWork extends Base
         throw new MethodDoesNotSupportException('WeWork doesn\'t support access_token mode');
     }
 
-    protected function getApiAccessToken()
+    protected function getApiAccessToken(): string
     {
         return $this->apiAccessToken ?? $this->apiAccessToken = $this->createApiAccessToken();
     }
 
     /**
-     * @param  string  $token
-     * @param  string  $code
-     *
-     * @return array
      * @throws \Overtrue\Socialite\Exceptions\AuthorizeFailedException
      * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Overtrue\Socialite\Exceptions\AuthorizeFailedException
      */
-    protected function getUserId(string $token, string $code): array
+    protected function getUser(string $token, string $code): array
     {
         $response = $this->getHttpClient()->get(
-            'https://qyapi.weixin.qq.com/cgi-bin/user/getuserinfo',
+            $this->baseUrl . '/cgi-bin/user/getuserinfo',
             [
                 'query' => array_filter(
                     [
@@ -143,7 +110,7 @@ class WeWork extends Base
 
         if (($response['errcode'] ?? 1) > 0 || (empty($response['UserId']) && empty($response['OpenId']))) {
             throw new AuthorizeFailedException('Failed to get user openid:' . $response['errmsg'] ?? 'Unknown.', $response);
-        } else if (empty($response['UserId'])) {
+        } elseif (empty($response['UserId'])) {
             $this->detailed = false;
         }
 
@@ -151,16 +118,14 @@ class WeWork extends Base
     }
 
     /**
-     * @param  string  $userId
-     *
-     * @return array
      * @throws \Overtrue\Socialite\Exceptions\AuthorizeFailedException
      * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Overtrue\Socialite\Exceptions\AuthorizeFailedException
      */
     protected function getUserById(string $userId): array
     {
         $response = $this->getHttpClient()->post(
-            'https://qyapi.weixin.qq.com/cgi-bin/user/get',
+            $this->baseUrl . '/cgi-bin/user/get',
             [
                 'query' => [
                     'access_token' => $this->getApiAccessToken(),
@@ -178,12 +143,8 @@ class WeWork extends Base
         return $response;
     }
 
-    /**
-     * @param array $user
-     *
-     * @return \Overtrue\Socialite\User
-     */
-    protected function mapUserToObject(array $user): User
+    #[Pure]
+    protected function mapUserToObject(array $user): UserInterface
     {
         if ($this->detailed) {
             return new User(
@@ -204,19 +165,18 @@ class WeWork extends Base
     }
 
     /**
-     * @return string
      * @throws \Overtrue\Socialite\Exceptions\AuthorizeFailedException
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
-    protected function createApiAccessToken(): string
+    protected function requestApiAccessToken(): string
     {
         $response = $this->getHttpClient()->get(
-            'https://qyapi.weixin.qq.com/cgi-bin/gettoken',
+            $this->baseUrl . '/cgi-bin/gettoken',
             [
                 'query' => array_filter(
                     [
-                        'corpid' => $this->config->get('corp_id') ?? $this->config->get('corpid'),
-                        'corpsecret' => $this->config->get('corp_secret') ?? $this->config->get('corpsecret'),
+                        'corpid' => $this->config->get('corp_id') ?? $this->config->get('corpid') ?? $this->config->get('client_id'),
+                        'corpsecret' => $this->config->get('corp_secret') ?? $this->config->get('corpsecret') ?? $this->config->get('client_secret'),
                     ]
                 ),
             ]

@@ -1,0 +1,30 @@
+<?php
+/**
+ * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
+ * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @link https://www.sapixx.com
+ * @author: pillar <ltmn@qq.com>
+ * 用户支付配置表
+ */
+
+namespace base\model;
+use base\BaseModel;
+
+class SystemAppsConfig extends BaseModel{
+
+    protected $json      = ['config'];
+    protected $jsonAssoc = true;
+
+   /**
+     * 获取配置参数
+     * @param  array 数据
+     * @return bool
+     */
+    public static function configs(string $title,$is_config = false){
+        $rel = self::apps()->where(['title' => $title])->find();
+        if(empty($rel)){
+            return false;
+        }
+        return $is_config ? $rel->config : $rel;
+    }
+}

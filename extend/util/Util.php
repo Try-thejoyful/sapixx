@@ -1,11 +1,14 @@
 <?php
 /**
+ * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
+ * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @link https://www.sapixx.com
+ * @author: pillar <ltmn@qq.com>
  * 常用工具库
  */
 namespace util;
 
 class Util {
-
 
     /**
      * 获取字符串长度
@@ -126,99 +129,23 @@ class Util {
      * @param [type] $str
      * @return void
      */
-    public static function priceFormat($str) {
+    public static function priceFormat(string $str) {
         if (empty($str)) {
             return $str = 0;
         }
         return @number_format($str, 2, ".", ",");
     }
 
-    
-    /**
-     * 取得文件扩展名
-     *
-     * @param string $file 文件名
-     * @return string
-     */
-    public static function getExt($file){
-        $file_info = pathinfo($file);
-        return $file_info['extension'];
-    }
-
-    /**
-     * 检测目录权限
-     * @param  [type] $path [当前判断目录]
-     * @return [boolean]    [是否存在或有权限]
-     */
-    public static function isDir($path) {
-        if(!(is_dir($path) && is_writable($path))){
-            return false;
-        }
-        return true;
-    }  
- 
-    /**
-     * 创建文件夹
-     * @param string $path
-     * @param int $mode
-     */
-    public static function mkdir($path, $mode = 0777){
-        if(self::isDir($path)){
-            return true;
-        }
-        try {
-            mkdir($path,$mode,true);
-        }catch (\Exception $e) {
-            return false;
-        }
-        return true;
-    }
-
-    /**
-     * 创建文件
-     * @param string $path
-     * @param int $mode
-     */
-    public static function mkfile($path,$filecontent){
-        try {
-            $file = fopen($path,"w");
-            fwrite($file,$filecontent);
-            fclose($file);
-            return true;
-        }catch (\Exception $e) {
-            return false;
-        }
-    }  
-
-    /**
-     * newResponseData 下载证书接口返回数据对比后最新的一次响应数据
-     * @param $key
-     * @param $data
-     */
-    public static function file_body(string $path,string $body = ''){
-        self::mkdir(dirname($path));
-        if(empty($body)){
-            if (file_exists($path)){
-                return file_get_contents($path);
-            }
-        }else{
-            if (file_put_contents($path,$body)) {
-                return file_get_contents($path);
-            }
-        }
-        return false;
-    }
-
     /**
      * 两个任意精度的数字计算
      *
-     * @param [type] $n1  计算数字一
-     * @param [type] $symbol 计算方式
-     * @param [type] $n2  计算数字二
+     * @param float $n1  计算数字一
+     * @param float $symbol 计算方式
+     * @param float $n2  计算数字二
      * @param string $scale 精度
      * @return void
      */
-    public static function priceCalculate($n1, $symbol, $n2, $scale = '2') {
+    public static function priceCalculate( $n1, $symbol,  $n2, $scale = '2') {
         switch ($symbol) {
             case "+"://加法
                 $res = bcadd($n1, $n2, $scale);
@@ -235,112 +162,10 @@ class Util {
             case "%"://求余、取模
                 $res = bcmod($n1, $n2, $scale);
                 break;
-            default:
-                $res = 0;
+            default: //比较大小 > = <
+                $res = bccomp($n1, $n2, $scale);;
                 break;
         }
-
         return $res;
-    }
-
-
-    /**
-     * 删除数组中指定键值
-     * @param  array $arr  要删除的数组
-     * @return array
-     */
-    public static function array_values_unset(string $values, array $ary)
-    {
-        $ary_key = array_search($values, $ary);
-        if ($ary_key !== false) {
-            unset($ary[$ary_key]);
-        }
-        return $ary;
-    }
-
-	/**
-	 * 方法库-数组去除空值
-	 * @param string $arr  数组
-	 * @return array
-	 */
-	public static function array_remove_empty($arr, $trim = true) {
-        if (!is_array($arr)){
-            return false;
-        }
-		foreach($arr as $key => $value){
-			if (is_array($value)) {
-				self::array_remove_empty($arr[$key]);
-			} else {
-				$value = ($trim == true) ? trim($value) : $value;
-				if ($value == "") {
-					unset($arr[$key]);
-				} else {
-					$arr[$key] = $value;
-				}
-			}
-        }
-        return $arr;
-    }
-    
-    /**
-     * 多维数组删除相同的数组组合
-     * @param  array $arr  要删除的数组
-     * @return array
-     */
-    public static function unique_array($arr){
-        foreach ($arr as $k => $v) {
-            $arr[$k] = serialize($v);
-        }
-        $arr = array_unique($arr);
-        foreach ($arr as $k => $v) {
-            $arr[$k] = unserialize($v);
-        }
-        return $arr;
-    }
-
-    /**
-     * @param $dir 路径
-     * @param $except 排除项
-     * @return array
-     * 搜索给定地址下目录列表
-     */
-    public static function getDir($dir,$except){
-        $dirArray[]=NULL;
-        if(false != ($handle = opendir($dir))){
-            $i=0;
-            while(false !== ($file = readdir($handle))) {
-                //去掉"“.”、“..”以及带“.xxx”后缀的文件
-                if (array_search($file,$except) === false && $file != ".htaccess" && $file != "." && $file != ".."&&!strpos($file,".")){
-                    $dirArray[$i]=$file;
-                    $i++;
-                }
-            }
-            //关闭句柄
-            closedir($handle);
-        }
-        return $dirArray;
-    }
-
-    /**
-     * 读取sql文件为数组
-     * @param $sqlFile sql 文件路径
-     * @param string $prefix 添加表前缀
-     * @return array|bool
-     */
-    public static function sqlAarray($sqlFile,$prefix = ''){
-        $sql = file_get_contents($sqlFile);
-        $str = preg_replace('/(--.*)|(\/\*(.|\s)*?\*\/)|(\n)/', '',$sql);
-        if(!empty($prefix)){
-            $str = str_replace('ai_',$prefix,$str);
-        }
-        $list = explode(';',trim($str));
-        foreach ($list as $key => $val) {
-            if (empty($val)) {
-                unset($list[$key]);
-            } else {
-                $list[$key] .= ';';
-            }
-        }
-        return array_values($list);
     }
 }

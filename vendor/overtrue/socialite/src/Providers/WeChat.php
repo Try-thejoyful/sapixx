@@ -2,6 +2,8 @@
 
 namespace Overtrue\Socialite\Providers;
 
+use JetBrains\PhpStorm\Pure;
+use Overtrue\Socialite\Contracts\UserInterface;
 use Overtrue\Socialite\Exceptions\InvalidArgumentException;
 use Overtrue\Socialite\User;
 use Psr\Http\Message\ResponseInterface;
@@ -20,25 +22,26 @@ class WeChat extends Base
     protected ?array $component = null;
     protected ?string $openid = null;
 
+    /**
+     * @throws \Overtrue\Socialite\Exceptions\InvalidArgumentException
+     */
     public function __construct(array $config)
     {
         parent::__construct($config);
-        $this->prepareForComponent();
+
+        if ($this->getConfig()->has('component')) {
+            $this->prepareForComponent((array) $this->getConfig()->get('component'));
+        }
     }
 
-    /**
-     * @param string $openid
-     *
-     * @return $this
-     */
-    public function withOpenid(string $openid): self
+    public function withOpenid(string $openid): static
     {
         $this->openid = $openid;
 
         return $this;
     }
 
-    public function withCountryCode()
+    public function withCountryCode(): static
     {
         $this->withCountryCode = true;
 
@@ -46,16 +49,31 @@ class WeChat extends Base
     }
 
     /**
-     * @param  string  $code
-     *
-     * @return array
-     * @throws \Overtrue\Socialite\Exceptions\AuthorizeFailedException
+     * @throws \Overtrue\Socialite\Exceptions\AuthorizeFailedException|\GuzzleHttp\Exception\GuzzleException
      */
     public function tokenFromCode(string $code): array
     {
         $response = $this->getTokenFromCode($code);
 
         return $this->normalizeAccessTokenResponse($response->getBody()->getContents());
+    }
+
+    /**
+     * @param  array  $componentConfig  ['id' => xxx, 'token' => xxx]
+     *
+     * @return \Overtrue\Socialite\Providers\WeChat
+     * @throws \Overtrue\Socialite\Exceptions\InvalidArgumentException
+     */
+    public function withComponent(array $componentConfig): static
+    {
+        $this->prepareForComponent($componentConfig);
+
+        return $this;
+    }
+
+    public function getComponent(): ?array
+    {
+        return $this->component;
     }
 
     protected function getAuthUrl(): string
@@ -69,11 +87,6 @@ class WeChat extends Base
         return $this->buildAuthUrlFromBase("https://open.weixin.qq.com/connect/{$path}");
     }
 
-    /**
-     * @param string $url
-     *
-     * @return string
-     */
     protected function buildAuthUrlFromBase(string $url): string
     {
         $query = http_build_query($this->getCodeFields(), '', '&', $this->encodingType);
@@ -107,10 +120,7 @@ class WeChat extends Base
     }
 
     /**
-     * @param string $code
-     *
-     * @return \Overtrue\Socialite\User
-     * @throws \Overtrue\Socialite\Exceptions\AuthorizeFailedException
+     * @throws \Overtrue\Socialite\Exceptions\AuthorizeFailedException|\GuzzleHttp\Exception\GuzzleException
      */
     public function userFromCode(string $code): User
     {
@@ -125,13 +135,11 @@ class WeChat extends Base
         $user = $this->userFromToken($token[$this->accessTokenKey]);
 
         return $user->setRefreshToken($token['refresh_token'])
-            ->setExpiresIn($token['expires_in']);
+            ->setExpiresIn($token['expires_in'])
+            ->setTokenResponse($token);
     }
 
     /**
-     * @param  string  $token
-     *
-     * @return array
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
     protected function getUserByToken(string $token): array
@@ -149,12 +157,8 @@ class WeChat extends Base
         return \json_decode($response->getBody()->getContents(), true) ?? [];
     }
 
-    /**
-     * @param array $user
-     *
-     * @return \Overtrue\Socialite\User
-     */
-    protected function mapUserToObject(array $user): User
+    #[Pure]
+    protected function mapUserToObject(array $user): UserInterface
     {
         return new User([
             'id' => $user['openid'] ?? null,
@@ -165,11 +169,6 @@ class WeChat extends Base
         ]);
     }
 
-    /**
-     * @param string $code
-     *
-     * @return array
-     */
     protected function getTokenFields(string $code): array
     {
         if (!empty($this->component)) {
@@ -191,9 +190,6 @@ class WeChat extends Base
     }
 
     /**
-     * @param  string  $code
-     *
-     * @return \Psr\Http\Message\ResponseInterface
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
     protected function getTokenFromCode(string $code): ResponseInterface
@@ -204,16 +200,17 @@ class WeChat extends Base
         ]);
     }
 
-    protected function prepareForComponent()
+    /**
+     * @throws \Overtrue\Socialite\Exceptions\InvalidArgumentException
+     */
+    protected function prepareForComponent(array $component)
     {
-        if (!$this->getConfig()->has('component')) {
-            return;
-        }
-
         $config = [];
-        $component = $this->getConfig()->get('component');
-
         foreach ($component as $key => $value) {
+            if (\is_callable($value)) {
+                $value = \call_user_func($value, $this);
+            }
+
             switch ($key) {
                 case 'id':
                 case 'app_id':
@@ -233,7 +230,10 @@ class WeChat extends Base
             throw new InvalidArgumentException('Please check your config arguments is available.');
         }
 
-        $this->scopes = ['snsapi_base'];
+        if (1 === count($this->scopes) && in_array('snsapi_login', $this->scopes)) {
+            $this->scopes = ['snsapi_base'];
+        }
+
         $this->component = $config;
     }
 }

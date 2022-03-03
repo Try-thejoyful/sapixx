@@ -1,0 +1,78 @@
+<?php
+/**
+ * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
+ * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @link https://www.sapixx.com
+ * @author: pillar <ltmn@qq.com>
+ * 初始化应用,并设置常用常量
+ */
+
+namespace base\constant;
+
+use think\facade\Env;
+use think\facade\Config;
+use think\facade\Request;
+
+class InitApp
+{
+
+    /**
+     * 系统版本
+     * @var string
+     */
+    protected $version = 'v2.0.20220226 Beta1';
+    
+    /**
+     * 应用名称
+     * @var string
+     */
+    protected $sysname = 'SAPI++';
+
+    /**
+     * 初始化行为入口
+     */
+    public function handle()
+    {
+        // 初始化系统常量
+        $this->initPathConst();
+        //设置DEBUG环境
+        $this->initDebugEnv();
+    }
+
+    /**
+     * 初始化路径常量
+     */
+    private function initPathConst()
+    {
+        // 基础常量
+        defined('DS') or define('DS', DIRECTORY_SEPARATOR);
+        defined('PATH_TOOT') or define('PATH_TOOT', root_path());
+        defined('PATH_APP') or define('PATH_APP', app_path());
+        defined('PATH_SAPIXX') or define('PATH_SAPIXX', PATH_TOOT . "platform" . DS);
+        defined('PATH_PUBLIC') or define('PATH_PUBLIC', public_path());
+        defined('PATH_RUNTIME') or define('PATH_RUNTIME', PATH_TOOT . "runtime" . DS);
+        defined('PATH_COMMON') or define('PATH_COMMON', PATH_PUBLIC . 'common' . DS);
+        defined('PATH_RES') or define('PATH_RES', PATH_PUBLIC . 'res' . DS);
+        defined('PATH_STATIC') or define('PATH_STATIC', PATH_PUBLIC . 'static' . DS);
+        defined('DB_PREFIX') or define('DB_PREFIX', env('database.prefix','ai_'));
+        defined('IS_DEBUG') or  define('IS_DEBUG', Env::get('APP_DEBUG'));
+        defined('DAMAIN') or  define('DAMAIN', Request::domain().'/');
+        defined('BASEVER') or  define('BASEVER',$this->version);
+        defined('SYSNAME') or  define('SYSNAME',$this->sysname);
+    }
+
+    /**
+     * 调试模式缓存
+     */
+    private function initDebugEnv()
+    {
+        if (IS_DEBUG) {
+        // 如果是调试模式将version置为当前的时间戳可避免缓存
+            Config::set(['version' => time()], 'site');
+            //如果是调试模式将关闭视图缓存
+            Config::set(['tpl_cache' => false,'strip_space' => false,'cache_time' => 3600], 'view');
+            // 如果是开发模式那么将异常模板修改成官方的
+            Config::set(['exception_tmpl' => app()->getThinkPath() . 'tpl/think_exception.tpl', 'http_exception_template' => [], 'show_error_msg' => true], 'app');
+        }
+    }
+}

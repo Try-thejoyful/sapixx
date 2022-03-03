@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,user-scalable=no,minimum-scale=1,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+<meta name="applicable-device" content="mobile">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<title>{$title}</title>
+{load href="__PUBLIC__/system.css" /}
+<style type="text/css">
+.empty{background: none;}
+.empty .empty-icon{height: 60px; width: 60px;padding:15px;display: inline-block;text-align: center;border-radius: 50%;font-size:24px;}
+</style>
+</head>
+<body>
+    <div class="docs-content bg-white s-rounded">
+    <div class="empty">
+<div class="empty-icon mb-16 {$code == 200?'bg-success-light':'bg-error-light'}">
+{if $code == 200}
+<svg fill="none" stroke="currentColor" stroke-width="4" viewBox="0 0 48 48" width="1em" height="1em" class="arco-icon arco-icon-check"><path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path></svg>
+{else}
+<svg fill="none" stroke="currentColor" stroke-width="4" viewBox="0 0 48 48" width="1em" height="1em" class="arco-icon arco-icon-close"><path d="M9.857 9.858 24 24m0 0 14.142 14.142M24 24 38.142 9.858M24 24 9.857 38.142"></path></svg>
+{/if}
+</div>
+    <p class="empty-title text-bold text-small">{$title}</p>
+    <p class="empty-subtitle"><?php
+        if(isset($msg)){
+            echo(strip_tags($msg));
+        }
+        else if(isset($message)){
+            echo nl2br(htmlentities($message)); 
+        }else{
+            echo $title;
+        }
+    ?></p>
+    <div class="empty-action btn-group"><a class="btn" href="<?php if(empty($url)){echo '/';}else{echo $url;}?>">返回</a></div>
+    </div>
+</div>
+</body>
+</html>

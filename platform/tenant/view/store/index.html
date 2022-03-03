@@ -1,0 +1,40 @@
+{extend name="./layout" /}
+{block name='main'}
+<div class="cols">
+{foreach $list as $vo}
+    <div class="col col-4 col-xl-6 col-sm-12">
+    <div class="card">
+        <div class="card-header">
+            <div class="tile">
+                <div class="tile-icon"><img class="w80 rounded img-responsive" src="{$vo.logo}"></div>
+                <div class="tile-content">
+                    <div class="tile-title h5">{$vo.title}</div>
+                    <div class="tile-subtitle mt-8">{$vo.config.about??''}</div>
+                </div>
+                <div class="tile-action text-gray"><span class="widget-price text-error text-big text-bold">{$vo.price}</span>/年</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <ul class="list">
+                <li class="list-item">应用类型{foreach $vo.config.types as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
+                <li class="list-item">支付方式{foreach $apps.app.config.payment as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
+                <li class="list-item">应用接入<span class="ml-16 status status-{$vo.config.is_open_wechat?'success':'error'}">{$vo.config.open_wechat_text}</span></li>
+                <li class="list-item">体验天数<span class="ml-16 text-gray">{$vo.expire_day}</span>天</li>
+            </ul>
+        </div>
+        <div class="card-footer">
+            <button href="{:url('store/onbuy',['id' => $vo.id])}" class="btn btn-block win" outline primary>{if $tenant->agent}<span class="text-error">{$tenant->agent->discount}折</span>{/if}购买应用</button>
+        </div>
+    </div> 
+    </div>
+    {/foreach}
+</div>
+<div class="{$list->hasPages()?'card-footer mt-8':'d-hide'}">{$list|raw}</div>
+{/block}
+{block name="js"}
+<script type="text/javascript">
+    Do('base',function(){
+        $('.win').win({title:'开通应用'})
+    })
+</script>
+{/block}

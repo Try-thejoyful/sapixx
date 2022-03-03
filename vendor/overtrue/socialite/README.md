@@ -1,21 +1,52 @@
-<h1 align="center"> Socialite</h1>
-<p align="center">
-<a href="https://packagist.org/packages/overtrue/socialite"><img src="https://poser.pugx.org/overtrue/socialite/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/overtrue/socialite"><img src="https://poser.pugx.org/overtrue/socialite/v/unstable.svg" alt="Latest Unstable Version"></a>
-<a href="https://scrutinizer-ci.com/g/overtrue/socialite/build-status/master"><img src="https://scrutinizer-ci.com/g/overtrue/socialite/badges/build.png?b=master" alt="Build Status"></a>
-<a href="https://scrutinizer-ci.com/g/overtrue/socialite/?branch=master"><img src="https://scrutinizer-ci.com/g/overtrue/socialite/badges/quality-score.png?b=master" alt="Scrutinizer Code Quality"></a>
-<a href="https://scrutinizer-ci.com/g/overtrue/socialite/?branch=master"><img src="https://scrutinizer-ci.com/g/overtrue/socialite/badges/coverage.png?b=master" alt="Code Coverage"></a>
-<a href="https://packagist.org/packages/overtrue/socialite"><img src="https://poser.pugx.org/overtrue/socialite/downloads" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/overtrue/socialite"><img src="https://poser.pugx.org/overtrue/socialite/license" alt="License"></a>
-</p>
+# Socialite
 
+Socialite is an [OAuth2](https://oauth.net/2/)  Authentication tool. It is inspired by [laravel/socialite](https://github.com/laravel/socialite), You can easily use it in any PHP project.    [中文文档](/README_CN.md)
 
-<p align="center">Socialite is an OAuth2 Authentication tool. It is inspired by <a href="https://github.com/laravel/socialite">laravel/socialite</a>, You can easily use it in any PHP project.</p>
+![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/overtrue/laravel-socialite?style=flat-square)
+![GitHub License](https://img.shields.io/github/license/overtrue/laravel-socialite?style=flat-square)
+![Packagist Downloads](https://img.shields.io/packagist/dt/overtrue/laravel-socialite?style=flat-square)
+
+[![Sponsor me](https://github.com/overtrue/overtrue/blob/master/sponsor-me-button-s.svg?raw=true)](https://github.com/sponsors/overtrue)
+
+This tool now supports platforms such as Facebook, GitHub, Google, LinkedIn, Outlook, QQ, Tapd, Alipay, Taobao, Baidu, DingTalk, Weibo, WeChat, Douyin, Feishu, Douban, WeWork, Tencent Cloud, Line, Gitee.
+
+如果你喜欢我的项目并想支持它，[点击这里 :heart:](https://github.com/sponsors/overtrue)
+
+- [Requirement](#requirement)
+- [Installation](#installation)
+- [Usage](#usage)
+  - [Configuration](#configuration)
+    - [Custom app name](#custom-app-name)
+    - [Extends custom provider](#extends-custom-provider)
+  - [Platform](#platform)
+    - [Alipay](#alipay)
+    - [DingTalk](#dingtalk)
+    - [Douyin](#douyin)
+    - [Baidu](#baidu)
+    - [Feishu](#feishu)
+    - [Taobao](#taobao)
+    - [WeChat](#wechat)
+  - [Some Skill](#some-skill)
+    - [Scopes](#scopes)
+    - [Redirect URL](#redirect-url)
+    - [State](#state)
+    - [Redirect with `state` parameter](#redirect-with-state-parameter)
+    - [Validate the callback `state`](#validate-the-callback-state)
+    - [Additional parameters](#additional-parameters)
+  - [User interface](#user-interface)
+    - [Standard user api:](#standard-user-api)
+    - [Get raw response from OAuth API](#get-raw-response-from-oauth-api)
+    - [Get the token response when you use userFromCode()](#get-the-token-response-when-you-use-userfromcode)
+    - [Get user with access token](#get-user-with-access-token)
+- [Enjoy it! :heart:](#enjoy-it-heart)
+- [Reference](#reference)
+- [PHP 扩展包开发](#php-扩展包开发)
+- [License](#license)
 
 # Requirement
 
 ```
-PHP >= 7.4
+PHP >= 8.0.2
 ```
 # Installation
 
@@ -25,7 +56,16 @@ $ composer require "overtrue/socialite" -vvv
 
 # Usage
 
-For Laravel 5: [overtrue/laravel-socialite](https://github.com/overtrue/laravel-socialite)
+Users just need to create the corresponding configuration variables, then create the authentication application for each platform through the tool, and easily obtain the access_token and user  information for that platform. The implementation logic of the tool is referred to OAuth2 documents of major platforms for details.
+
+The tool is used in the following steps:
+
+1. Configurate platform config
+2. Use this tool to create a platform application
+3. Let the user redirect to platform authentication
+4. The server receives a Code callback from the platform, and uses the Code to exchange the user information on the platform (including access_token).
+
+Packages created for Laravel users are easier to integrate:  [overtrue/laravel-socialite](https://github.com/overtrue/laravel-socialite)
 
 `authorize.php`:
 
@@ -78,33 +118,34 @@ $user->getEmail();     // "anzhengchao@gmail.com"
 ...
 ```
 
-### Configuration
-
-Now we support the following sites:
-
-`Alipay`, `Dingtalk`, `facebook`, `github`, `google`, `linkedin`, `outlook`, `weibo`, `taobao`, `qq`, `wechat`, `douyin`, `baidu`, `feishu`, and `douban`.
+## Configuration
 
 Each create uses the same configuration keys: `client_id`, `client_secret`, `redirect`.
 
 Example:
-```
-...
+```php
+$config = [
   'weibo' => [
     'client_id'     => 'your-app-id',
     'client_secret' => 'your-app-secret',
     'redirect'      => 'http://localhost/socialite/callback.php',
   ],
-...
+  'facebook' => [
+    'client_id'     => 'your-app-id',
+    'client_secret' => 'your-app-secret',
+    'redirect'      => 'http://localhost/socialite/callback.php',
+  ],
+];
 ```
 
-#### Custom app name
+### Custom app name
 
 You can use any name you like as the name of the application, such as `foo`, and set provider using `provider` key：
 
 ```php
 $config = [
     'foo' => [
-        'provider' => 'github',  // <-- 
+        'provider' => 'github',  // <-- provider name
         'client_id' => 'your-app-id',
         'client_secret' => 'your-app-secret',
         'redirect' => 'http://localhost/socialite/callback.php',
@@ -112,7 +153,7 @@ $config = [
        
     // another github app
     'bar' => [
-        'provider' => 'github',  // <-- 
+        'provider' => 'github',  // <-- provider name
         'client_id' => 'your-app-id',
         'client_secret' => 'your-app-secret',
         'redirect' => 'http://localhost/socialite/callback.php',
@@ -121,16 +162,17 @@ $config = [
 ];
 ```
 
-#### Extends custom provider
+### Extends custom provider
 
 You can create application from you custom provider easily，you have to ways to do this: 
 
 1. Using custom creator:
+   As shown in the following code, the service provider name is defined for the Foo application, but the tool itself does not support it, so use the creator `extend()` to create an instance of the service provider as a closure function.
 
 ```php
 $config = [
     'foo' => [
-        'provider' => 'myprovider',  // <-- 
+        'provider' => 'myprovider',  // <-- provider name
         'client_id' => 'your-app-id',
         'client_secret' => 'your-app-secret',
         'redirect' => 'http://localhost/socialite/callback.php',
@@ -173,12 +215,19 @@ $socialite = new SocialiteManager($config);
 $app = $socialite->create('foo');
 ```
 
-##### [Alipay](https://opendocs.alipay.com/open/200/105310#s2)
-If you want to use `alipay` create, you need set config like below.
+
+
+## Platform
+
+Different platforms have different configuration methods, so please check the platform Settings you are using.
+
+### [Alipay](https://opendocs.alipay.com/open/200/105310#s2)
+
+You must have the following configuration.
 ```php
-...
+$config = [
   'alipay' => [
-    // the key, pointed by the key value of this array, can also be named as 'app_id' like the official documentation.
+    // This can also be named as 'app_id' like the official documentation.
     'client_id' => 'your-app-id', 
  
     // Please refer to the official documentation, in the official management background configuration RSA2.
@@ -188,56 +237,128 @@ If you want to use `alipay` create, you need set config like below.
     'rsa_private_key' => 'your-rsa-private-key',
 
     // Be sure to set this value and make sure that it is the same address value as set in the official admin system.
-    // the key, pointed by the key value of this array, can also be named as 'redirect_url' like the official documentation.
+    // This can also be named as 'redirect_url' like the official documentation.
     'redirect' => 'http://localhost/socialite/callback.php',
-  ],
+  ]
+  ...
+];
+
+$socialite = new SocialiteManager($config);
+
+$user = $socialite->create('alipay')->userFromCode('here is auth code');
+
+// See this documents "User interface"
+$user->getId();        // 1472352
+$user->getNickname();  // "overtrue"
+$user->getUsername();  // "overtrue"
+$user->getName();      // "安正超"
 ...
 ```
 Only RSA2 personal private keys are supported, so stay tuned if you want to log in with a certificate.
 
-##### [DingTalk](https://ding-doc.dingtalk.com/doc#/serverapi3/mrugr3)
+### [DingTalk](https://ding-doc.dingtalk.com/doc#/serverapi3/mrugr3)
 
-Follow the documentation and configure it in the development panel.
+Follow the documentation and configure it like following.
 
-> Note: We only support QR code access to third-part websites. i.e exchange for user information(opendid, unionid and nickname)
+> Note: It only supported QR code access to third-part websites. i.e exchange for user information(opendid, unionid and nickname)
 
 ```php
-...
-'dingtalk' => [
-    // or 'app_id'
-    'client_id' => 'your app id',
+$config = [
+  'dingtalk' => [
+      // or 'app_id'
+      'client_id' => 'your app id',
 
-    // or 'app_secret' 
-    'client_secret' => 'your app secret',
+      // or 'app_secret' 
+      'client_secret' => 'your app secret',
 
-    // or 'redirect_url'
-    'redirect' => 'redirect URL'
-],
+      // or 'redirect_url'
+      'redirect' => 'redirect URL'
+  ]
+];
+
+$socialite = new SocialiteManager($config);
+
+$user = $socialite->create('dingtalk')->userFromCode('here is auth code');
+
+// See this documents "User interface"
+$user->getId();        // 1472352
+$user->getNickname();  // "overtrue"
+$user->getUsername();  // "overtrue"
+$user->getName();      // "安正超"
 ...
 ```
 
-##### [Douyin](https://open.douyin.com/platform/doc/OpenAPI-oauth2)
+### [Douyin](https://open.douyin.com/platform/doc/OpenAPI-oauth2)
 
 > Note： using the Douyin create that if you get user information directly using access token, set up the openid first. the openid can be obtained by code when access is obtained, so call `userFromCode()` automatically configured for you openid, if call `userFromToken()` first call `withOpenId()`
 
 ```php
+$config = [
+  'douyin' => [
+      'client_id' => 'your app id',
+
+      'client_secret' => 'your app secret',
+
+      'redirect' => 'redirect URL'
+  ]
+];
+
+$socialite = new SocialiteManager($config);
+
 $user = $socialite->create('douyin')->userFromCode('here is auth code');
 
-$user = $socialite->create('douyin')->withOpenId('openId')->userFromToken('here is a access token');
+$user = $socialite->create('douyin')->withOpenId('openId')->userFromToken('here is the access token');
 ```
 
 
-##### [Baidu](https://developer.baidu.com/wiki/index.php?title=docs/oauth)
+### [Baidu](https://developer.baidu.com/wiki/index.php?title=docs/oauth)
 
 You can choose the form you want display by using `withDisplay()`.
 
+- **page**
+- **popup**
+- **dialog**
+- **mobile**
+- **tv**
+- **pad**
+
 ```php
-create$authUrl = $socialite->driver('baidu')->withDisplay('mobile')->redirect();
+$authUrl = $socialite->create('baidu')->withDisplay('mobile')->redirect();
 
 ```
 `popup` mode is the default setting with display. `basic` is the default with scopes.
 
-##### [Taobao](https://open.taobao.com/doc.htm?docId=102635&docType=1&source=search)
+### [Feishu](https://open.feishu.cn/document/ukTMukTMukTM/uITNz4iM1MjLyUzM)
+
+Some simple way to use by internal app mode and config app_ticket.
+
+```php
+$config = [
+    'feishu' => [
+        // or 'app_id'
+        'client_id' => 'your app id',
+
+        // or 'app_secret' 
+        'client_secret' => 'your app secret',
+
+        // or 'redirect_url'
+        'redirect' => 'redirect URL',
+
+        // if you want to use internal way to get app_access_token
+        // set this key by 'internal' then you already turn on the internal app mode 
+        'app_mode' => 'internal'
+    ]
+];
+
+$socialite = new SocialiteManager($config);
+
+$feishuDriver = $socialite->create('feishu');
+
+$feishuDriver->withInternalAppMode()->userFromCode('here is code');
+$feishuDriver->withDefaultMode()->withAppTicket('app_ticket')->userFromCode('here is code');
+```
+
+### [Taobao](https://open.taobao.com/doc.htm?docId=102635&docType=1&source=search)
 
 You can choose the form you want display by using `withView()`.
 
@@ -246,7 +367,7 @@ $authUrl = $socialite->create('taobao')->withView('wap')->redirect();
 ```
 `web` mode is the default setting with display. `user_info` is the default with scopes.
 
-##### [WeChat](https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/Official_Accounts/official_account_website_authorization.html)
+### [WeChat](https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/Official_Accounts/official_account_website_authorization.html)
 
 We support Open Platform Third-party Platform webpage authorizations on behalf of Official Account.
 
@@ -262,20 +383,19 @@ You just need input your config like below config. Official Accounts authorizati
 
             // Open Platform - Third-party Platform Need
             'component' => [
-                // or 'app_id', 'component_app_id' as key
                 'id' => 'component-app-id',
-                // or 'app_token', 'access_token', 'component_access_token' as key
-                'token' => 'component-access-token',
+                'token' => 'component-access-token', // or Using a callable as value.
             ]
         ]
 ],
 ...
 ```
 
+## Some Skill
 
-### Scope
+### Scopes
 
-Before redirecting the user, you may also set "scopes" on the request using the scope method. This method will overwrite all existing scopes:
+Before redirecting the user, you may also set "scopes" on the request using the `scopes()` method. This method will overwrite all existing scopes:
 
 ```php
 $response = $socialite->create('github')
@@ -300,7 +420,7 @@ Your app can use a state parameter for making sure the response belongs to a req
 
 Here's the simplest example of how providing the state can make your app more secure. in this example, we use the session ID as the state parameter, but you can use whatever logic you want to create value for the state.
 
-#### Redirect with `state` parameter 
+### Redirect with `state` parameter 
 ```php
 <?php
 session_start();
@@ -319,7 +439,7 @@ $url = $socialite->create('github')->withState($state)->redirect();
 return redirect($url); 
 ```
 
-#### Validate the callback `state`
+### Validate the callback `state`
 
 Once the user has authorized your app, the user will be redirected back to your app's redirect_uri. The OAuth server will return the state parameter unchanged. Check if the state provided in the redirect_uri matches the state generated by your app:
 
@@ -343,7 +463,7 @@ $user = $socialite->create('github')->userFromCode($code);
 
 ### Additional parameters
 
-To include any optional parameters in the request, call the with method with an associative array:
+To include any optional parameters in the request, call the `with()` method with an associative array:
 
 ```php
 $response = $socialite->create('google')
@@ -351,9 +471,9 @@ $response = $socialite->create('google')
 ```
 
 
-### User interface
+## User interface
 
-#### Standard user api:
+### Standard user api:
 
 ```php
 $user = $socialite->create('github')->userFromCode($code);
@@ -410,11 +530,11 @@ mixed   $user->getId();
 
 ```
 
-#### Get raw response from OAuth API
+### Get raw response from OAuth API
 
 The `$user->getRaw()` method will return an **array** of the API raw response.
 
-#### Get the token response when you use userFromCode()
+### Get the token response when you use userFromCode()
 
 The `$user->getTokenResponse()` method will return an **array** of the get token(access token) API response.
 
@@ -427,7 +547,9 @@ $accessToken = 'xxxxxxxxxxx';
 $user = $socialite->userFromToken($accessToken);
 ```
 
-Enjoy it! :heart:
+
+
+# Enjoy it! :heart:
 
 # Reference
 
@@ -438,16 +560,30 @@ Enjoy it! :heart:
 - [Facebook - Graph API](https://developers.facebook.com/docs/graph-api)
 - [Linkedin - Authenticating with OAuth 2.0](https://developer.linkedin.com/docs/oauth2)
 - [微博 - OAuth 2.0 授权机制说明](http://open.weibo.com/wiki/%E6%8E%88%E6%9D%83%E6%9C%BA%E5%88%B6%E8%AF%B4%E6%98%8E)
-- [QQ - OAuth 2.0 登录QQ](http://wiki.connect.qq.com/oauth2-0%E7%AE%80%E4%BB%8B)
+- [QQ - OAuth 2.0 登录 QQ](http://wiki.connect.qq.com/oauth2-0%E7%AE%80%E4%BB%8B)
 - [腾讯云 - OAuth2.0](https://cloud.tencent.com/document/product/306/37730#.E6.8E.A5.E5.85.A5.E8.85.BE.E8.AE.AF.E4.BA.91-oauth)
-- [微信公众平台 - OAuth文档](http://mp.weixin.qq.com/wiki/9/01f711493b5a02f24b04365ac5d8fd95.html)
+- [微信公众平台 - OAuth 文档](http://mp.weixin.qq.com/wiki/9/01f711493b5a02f24b04365ac5d8fd95.html)
 - [微信开放平台 - 网站应用微信登录开发指南](https://open.weixin.qq.com/cgi-bin/showdocument?action=dir_list&t=resource/res_list&verify=1&id=open1419316505&token=&lang=zh_CN)
 - [微信开放平台 - 代公众号发起网页授权](https://open.weixin.qq.com/cgi-bin/showdocument?action=dir_list&t=resource/res_list&verify=1&id=open1419318590&token=&lang=zh_CN)
+- [企业微信 - OAuth 文档](https://open.work.weixin.qq.com/api/doc/90000/90135/91020)
+- [企业微信第三方应用 - OAuth 文档](https://open.work.weixin.qq.com/api/doc/90001/90143/91118)
 - [豆瓣 - OAuth 2.0 授权机制说明](http://developers.douban.com/wiki/?title=oauth2)
 - [抖音 - 网站应用开发指南](http://open.douyin.com/platform/doc)
 - [飞书 - 授权说明](https://open.feishu.cn/document/ukTMukTMukTM/uMTNz4yM1MjLzUzM)
+- [Tapd - 用户授权说明](https://www.tapd.cn/help/show#1120003271001000093)
+- [Line - OAuth 2.0](https://developers.line.biz/en/docs/line-login/integrate-line-login/)
+- [Gitee - OAuth文档](https://gitee.com/api/v5/oauth_doc#/)
 
-## PHP 扩展包开发
+[![Sponsor me](https://github.com/overtrue/overtrue/blob/master/sponsor-me.svg?raw=true)](https://github.com/sponsors/overtrue)
+
+## Project supported by JetBrains
+
+Many thanks to Jetbrains for kindly providing a license for me to work on this and other open-source projects.
+
+[![](https://resources.jetbrains.com/storage/products/company/brand/logos/jb_beam.svg)](https://www.jetbrains.com/?from=https://github.com/overtrue)
+
+
+# PHP 扩展包开发
 
 > 想知道如何从零开始构建 PHP 扩展包？
 >

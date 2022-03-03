@@ -20,35 +20,38 @@
         }        
     ],
     "require": {
-        "php": ">=7.1.0",
+        "php": ">=7.2.0",
         "topthink/framework": "^6.0.0",
         "topthink/think-orm": "^2.0",
-        "topthink/think-helper": "^3.1",
-        "topthink/think-captcha": "^3.0",
         "topthink/think-multi-app": "^1.0",
         "topthink/think-view": "^1.0",
+        "topthink/think-captcha": "^3.0",
+        "topthink/think-api": "^1.0",
+        "firebase/php-jwt": "^5.2",
         "ramsey/uuid": "^4.1",
-        "yurunsoft/yurun-http": "^4.2",
-        "overtrue/flysystem-cos": "^2.1",
+        "yansongda/pay": "~3.0.0",
         "overtrue/wechat": "^5.0 ",
-        "thans/thinkphp-filesystem-cloud": "^1.0",
-        "endroid/qr-code": "^3.9",
-        "bingher/ali-sms": "^1.1"
+        "godruoyi/php-snowflake": "^2.0",
+        "thans/thinkphp-filesystem-cloud": "^1.0"
     },
     "require-dev": {
-        "symfony/var-dumper": "^4.2",
-        "topthink/think-trace":"^1.0"
+        "symfony/var-dumper": "^4.2"
     },
     "autoload": {
         "psr-4": {
-            "app\\": "app"
+            "app\\": "app",
+            "base\\": "base",
+            "platform\\": "platform"
         },
         "psr-0": {
             "": "extend/"
         }
     },
     "config": {
-        "preferred-install": "dist"
+        "preferred-install": "dist",
+        "allow-plugins": {
+            "easywechat-composer/easywechat-composer": true
+        }
     },
     "scripts": {
         "post-autoload-dump": [

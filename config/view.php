@@ -23,15 +23,17 @@ return [
     // 标签库标签结束标记
     'taglib_end'    => '}',
     //是否去除模板文件里面的html空格与换行
-    'strip_space'   => false,
-    //跨应用应用模板目录
-    'skip_view_dir_name'  => app()->getAppPath() . 'common/view/public/',
+    'strip_space'   => true,
+    //编译缓存
+    'tpl_cache'     => true,
+    //模板缓存有效期 0 为永久
+    'cache_time'    => 0,
+    //扩展模板标签库
+    'taglib_pre_load' =>  'base\taglib\Tag', 
     // 静态资源
     'tpl_replace_string'  =>  [
         '__STATIC__'  => '/static',
         '__RES__'     => '/res',
-        '__THEMES__'  => '/themes',
         '__PUBLIC__'  => '/common',
-    ],
-    'taglib_pre_load' =>  'app\common\command\taglib\Tag', 
+    ]
 ];

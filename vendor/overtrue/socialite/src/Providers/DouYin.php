@@ -2,6 +2,9 @@
 
 namespace Overtrue\Socialite\Providers;
 
+use JetBrains\PhpStorm\ArrayShape;
+use JetBrains\PhpStorm\Pure;
+use Overtrue\Socialite\Contracts\UserInterface;
 use Overtrue\Socialite\Exceptions\AuthorizeFailedException;
 use Overtrue\Socialite\Exceptions\InvalidArgumentException;
 use Overtrue\Socialite\User;
@@ -22,9 +25,12 @@ class DouYin extends Base
         return $this->buildAuthUrlFromBase($this->baseUrl . '/platform/oauth/connect/');
     }
 
-    /**
-     * @return array
-     */
+    #[ArrayShape([
+        'client_key' => "null|string",
+        'redirect_uri' => "mixed",
+        'scope' => "string",
+        'response_type' => "string"
+    ])]
     public function getCodeFields(): array
     {
         return [
@@ -41,14 +47,11 @@ class DouYin extends Base
     }
 
     /**
-     * @param  string  $code
-     *
-     * @return array
      * @throws \Overtrue\Socialite\Exceptions\AuthorizeFailedException
      * @throws \GuzzleHttp\Exception\GuzzleException
      *
      */
-    public function tokenFromCode($code): array
+    public function tokenFromCode(string $code): array
     {
         $response = $this->getHttpClient()->get(
             $this->getTokenUrl(),
@@ -57,23 +60,24 @@ class DouYin extends Base
             ]
         );
 
-        $response = \json_decode($response->getBody()->getContents(), true) ?? [];
+        $body = \json_decode($response->getBody()->getContents(), true) ?? [];
 
-        if (empty($response['data'])) {
-            throw new AuthorizeFailedException('Invalid token response', $response);
+        if (empty($body['data']) || $body['data']['error_code'] != 0) {
+            throw new AuthorizeFailedException('Invalid token response', $body);
         }
 
-        $this->withOpenId($response['data']['openid']);
+        $this->withOpenId($body['data']['open_id']);
 
-        return $this->normalizeAccessTokenResponse($response['data']);
+        return $this->normalizeAccessTokenResponse($body['data']);
     }
 
-    /**
-     * @param string $code
-     *
-     * @return array
-     */
-    protected function getTokenFields($code): array
+    #[ArrayShape([
+        'client_key' => "null|string",
+        'client_secret' => "null|string",
+        'code' => "string",
+        'grant_type' => "string"
+    ])]
+    protected function getTokenFields(string $code): array
     {
         return [
             'client_key' => $this->getClientId(),
@@ -84,12 +88,8 @@ class DouYin extends Base
     }
 
     /**
-     * @param  string  $token
-     *
-     * @return array
      * @throws \Overtrue\Socialite\Exceptions\InvalidArgumentException
      * @throws \GuzzleHttp\Exception\GuzzleException
-     *
      */
     protected function getUserByToken(string $token): array
     {
@@ -109,15 +109,13 @@ class DouYin extends Base
             ]
         );
 
-        return \json_decode($response->getBody(), true) ?? [];
+        $body = \json_decode($response->getBody()->getContents(), true);
+
+        return $body['data'] ?? [];
     }
 
-    /**
-     * @param array $user
-     *
-     * @return \Overtrue\Socialite\User
-     */
-    protected function mapUserToObject(array $user): User
+    #[Pure]
+    protected function mapUserToObject(array $user): UserInterface
     {
         return new User(
             [

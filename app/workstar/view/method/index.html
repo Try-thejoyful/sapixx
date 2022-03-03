@@ -1,0 +1,41 @@
+{extend name="layout" /}
+{block name='table'}
+<table class="table">
+    <thead>
+        <tr><th class="w60 fn-tac">排序</th><th>服务方式</th><th class="w200">分值比例</th><th class="w200">更新时间</th><th class="w120 fn-tac">操作</th></tr>
+        <tr><td colspan="5"><a href="{:url('method/edit')}" class="btn btn-block win"> <i class="icon icon-plus"></i> 增加服务方式</a></td></tr>
+    </thead>
+    <tbody>
+        {foreach $lists as $vo}
+        <tr>
+            <td class="fn-tac"><input name="sort" class="form-input fn-tac" type="text" value="{$vo.sort}" id="{$vo.id}" /></td>
+            <td>
+                <input data-id="{$vo.id}" name="title" class="form-input" type="hidden" value="{$vo.title}" id="{$vo.id}" />
+                <div class="change text-primary" data-id="{$vo.id}">{$vo.title}</div>
+            </td>
+            <td>{$vo.ratio}</span></td>
+            <td>{$vo.update_time|date='Y-m-d H:i'}</td>
+            <td><div class="btn-group"> <a class="btn win" href="{:url('method/edit',['id'=>$vo.id])}">编辑</a><a class="btn isDel" href="{:url('method/delete',['id'=>$vo.id])}">删除</a></div></td>
+        </tr>
+        {/foreach}
+    </tbody>
+</table>  
+{/block}
+{block name='pages'}
+    {$lists|raw}
+{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('base','layer',function(){
+    $('.win').win({reload:1,area:'500px'});
+    $('.isDel').actUrl({isdel:true});
+    $('input[name=sort]').changeUrl({uri:"{:url('method/sort')}"});
+    $('input[name=title]').changeUrl({uri:"{:url('method/change')}"});
+    $('.change').click(function(){
+        $('.change').show();$(this).hide();
+        $('input[name=title]').attr("type","hidden");
+        $('input[data-id='+$(this).attr('data-id')+']').attr("type","text");
+    });
+})
+</script>
+{/block}

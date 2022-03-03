@@ -1,0 +1,51 @@
+{extend name="./layout" /}
+{block name="body"}
+<div class="layoutMain moon">
+    <div id="header" class="space space-align-center cols">
+        <div class="col-auto"><div class="layoutLogo"></div></div>
+        <div class="col">
+            <div class="btn-group">
+                <a href="{:url('tenant/index/index')}" target="_top" class="btn"><i class="icon bi-house"></i> 控制台</a>
+                <a href="{:url('tenant/store/index')}" target="iframe" class="btn"><i class="icon bi-bag-plus"></i> 应用商店</a>
+            </div>
+        </div>
+        <div class="col-auto">
+            <div class="dropdown dropdown-right"> 
+                <a href="{:url('tenant/account/index')}" class="btn" target="iframe"><i class="icon bi-person-circle"></i> {$tenant.username}</a>
+                <button type="button" class="btn dropdown-toggle" icon><i class="icon bi-caret-down-fill"></i></button>
+                <ul class="menu">
+                    <li class="menu-item"><a target="iframe" class="win" href="{:url('account/password')}"><i class="icon bi-lock"></i> 修改密码</a></li>
+                    <li class="menu-item"><a target="_top" href="{:url('tenant/index/logout')}"><i class="icon bi-power"></i> 退出登录</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="menu" class="scrollbar"></div>
+    <div id="iframeBody"><iframe id="iframe" name="iframe" src="{:url('tenant/account/index')}"></iframe></div>
+</div>
+{/block}
+{block name="js"}
+{literal} 
+<script id="menu-tpl" type="text/html">
+{{each data value}}
+<div class="accordion">
+    <input hidden type="checkbox" id="accordion-{{$index}}" name="accordion-checkbox" {{$index == 0? 'checked':''}}>
+    <label class="accordion-header c-hand text-bold" for="accordion-{{$index}}"><i class="icon bi-{{value.icon}} icon-2x"></i><span>{{value.name}}</span></label>
+    <div class="accordion-body">
+        <ul class="menu">{{each value.menu rs}}<li class="menu-item"><a target="iframe" href="{{rs.url}}" >{{rs.name}}</a></li>{{/each}}</ul>
+    </div>
+</div>
+{{/each}}
+</script>
+{/literal}
+<script type="text/javascript">
+Do('http',() => {
+    getMenu();
+})
+function getMenu() {
+    http.get("{:url('tenant/index/menu')}", (rel) => {
+        $("#menu").html(template('menu-tpl',{data: rel.data}));
+    })
+}
+</script>
+{/block}

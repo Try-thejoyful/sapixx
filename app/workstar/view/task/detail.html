@@ -1,0 +1,102 @@
+{extend name="layout" /}
+{block name='table'}
+    <div class="card">
+        <div class="card-header">
+            <div class="divider text-center" data-content="工单详情"></div>
+        </div>
+        <div class="card-body">
+        <table class="table  table-border">
+            <tdead><tr><th class="w100">项目</th><th>内容</td></tr></tdead>
+            <tbody>
+            <tr><td>订单号:</td><td>{$info.order_no}</td></tr>
+            <tr><td>微信昵称:</td><td>{if empty($info.user.nickname)}未绑{else}{$info.user.nickname}{/if}</td></tr>
+            <tr><td>姓名:</td><td>{$info.name}</td></tr>
+            <tr><td>手机号:</td><td>{$info.phone}</td></tr>
+            <tr><td>地址:</td><td>{$info.address}</td></tr>
+            <tr><td>工程师:</td><td>{$info.engineer.title ?? ''}</td></tr>
+            <tr><td>问题:</td><td>{$info.question}</td></tr>
+            <tr><td>真实原因:</td><td>{$info.real_question}</td></tr>
+            <tr><td>产品名称:</td><td>{$info.product_name}</td></tr>
+            <tr><td>产品型号:</td><td>{$info.product_model}</td></tr>
+            <tr><td>支付方式:</td><td>{$info.pay_type}</td></tr>
+            <tr><td>报修方式:</td><td>{if $info.report_type == 1 }快速报修{elseif $info.report_type == 2}现场工单{elseif $info.report_type == 3 }到店工单{else}未记录{/if}</td></tr>
+            <tr><td>服务项目:</td><td>
+               {if $info.items}
+                    {foreach $info.items as $vo}
+                    <div class="label">{$vo.title}</div>
+                    {/foreach}
+                {/if}
+            </td></tr>
+            <tr><td>服务方式:</td><td>{$info.metdod.title ?? ''}</td></tr>
+            <tr><td>价格:</td><td>{$info.price}</td></tr>
+            <tr><td>服务价格:</td><td>{$info.service_price}</td></tr>
+            <tr><td>优惠价格:</td><td>{$info.discount_price}</td></tr>
+            <tr><td>备件:</td><td>{if $info.fitting}
+                <table class="table table-border">
+                <tdead><tr><th>名称</th><th>价格</td><th>数量</th></tr></tdead>
+                <tbody>
+                {foreach :json_decode($info.fitting) as $vo}
+                <tr>
+                    <td>{$vo->name}</td>
+                    <td>{$vo->price}</td>
+                    <td>{$vo->num}</td>
+                </tr>
+                {/foreach}
+                </tbody>
+                </table >
+                {/if}</td></tr>
+            <tr><td>备件价格:</td><td>{$info.fitting_price}</td></tr>
+            <tr><td>服务时间:</td><td>{if $info.service_time}{:date('Y-m-d H:i',$info.service_time)}{/if}</td></tr>
+            <tr><td>解决方案:</td><td>{$info.programme}</td></tr>
+            <tr><td>协同人:</td><td>{$info.coordination.title ?? ''}</td></tr>
+            <tr><td>协同人备注:</td><td>{$info.coordination_remarks}</td></tr>
+            <tr><td>超过时间:</td><td>{$info.finish_remarks}</td></tr>
+            <tr><td>评分:</td><td>{$info.rate}</td></tr>
+            <tr><td>评分内容:</td><td>{$info.rate_remarks}</td></tr>
+            <tr><td>价格:</td><td>{$info.price|money}</td></tr>
+            {if $info->accept_time}<tr><td>接单时间:</td><td>{$info->accept_time|date="Y-m-d H:i:s"}</td></tr>{/if}
+            {if $info->sign_time}<tr><td>签到时间:</td><td>{$info->sign_time|date="Y-m-d H:i:s"}</td></tr>{/if}
+            <tr><td>创建时间:</td><td>{$info->create_time}</td></tr>
+            <tr><td>更新时间:</td><td>{$info->update_time}</td></tr>
+            <tr><td>时间:</td><td>{$info.hour}</td></tr>
+            <tr><td>效率:</td><td>{$info.efficiency}</td></tr>
+            <tr><td>分值:</td><td>{$info.point}</td></tr>
+            {if $info.is_solve} <tr><td>未解决原因:</td><td>{$info.finish_remarks}</td></tr>{/if}
+            <tr><td>接单方式:</td><td>
+                {if $info.type > 0 }{if $info.accept_type}被动接单{else}主动接单{/if}{else}未接单{/if}</td></tr>
+            <tr><td>状态:</td><td>{if $info.type == 1}已接单{elseif $info.type == 2}进行中{elseif $info.type == 3}待结算{elseif $info.type == 4}待评价{elseif $info.type == 5}已完成
+                 {elseif $info.type == 0}待分配{elseif $info.type == -1}已分配{/if}</td></tr>
+            <tr><td>图片:</td><td>{if $imgs}{foreach $imgs as $img}<img src="{$img}" class="w150" style="padding: 0px 10px;">{/foreach}{/if}</td></tr>
+            <tr><td>视频:</td><td>{if $videos}{foreach $videos as $video}
+                <video widtd="150" height="150" controls style="padding: 0px 10px;">
+                    <source src="{$video}" type="video/mp4">
+                </video>
+                {/foreach}{/if}</td></tr>
+            <tr><td>签到图片:</td><td>{if $sign_images}{foreach $sign_images as $sign_image}<img src="{$sign_image}" class="w150" style="padding: 0px 10px;">{/foreach}{/if}</td></tr>
+            <tr><td>完成图片:</td><td>{if $finish_images}{foreach $finish_images as $finish_image}<img src="{$finish_image}" class="w150" style="padding: 0px 10px;">{/foreach}{/if}</td></tr>
+                <tbody>
+        </table>
+    </div>
+    </div>
+    {if count($info.process)}
+    <div class="card mt10">
+        <div class="card-header">
+            <div class="divider text-center" data-content="工单流转"></div>
+        </div>
+        <div class="card-body">
+            <div class="timeline">
+                {foreach $info.process as $p}
+                <div class="timeline-item">
+                    <div class="timeline-left"><a class="timeline-icon" href="javascript:;"></a></div>
+                    <div class="timeline-content">
+                        <div class="tile-title">{$p.engineer.title ?? ''}</div>
+                        <div class="tile-title">{$p.remarks}</div>
+                        <div class="tile-title">{$p.create_time}</div>
+                    </div>
+                </div>
+                {/foreach}
+            </div>
+        </div>
+    </div>  
+    {/if}  
+{/block}

@@ -44,7 +44,7 @@ class Client extends BaseClient
     public function getLoginUrl(string $redirectUri = '', string $userType = 'admin', string $state = '')
     {
         $redirectUri || $redirectUri = $this->app->config['redirect_uri_single'];
-        $state || $state = rand();
+        $state || $state = random_bytes(64);
         $params = [
             'appid' => $this->app['config']['corp_id'],
             'redirect_uri' => $redirectUri,
@@ -238,5 +238,20 @@ class Client extends BaseClient
         !empty($fullMatchField) && $params['full_match_field'] = $fullMatchField;
 
         return $this->httpPostJson('cgi-bin/service/contact/search', $params);
+    }
+
+    /**
+     * 自建应用代开发获取带参授权链接
+     *
+     * @see https://developer.work.weixin.qq.com/document/path/95436
+     *
+     * @param array $params 请求参数
+     *
+     * @return array|\EasyWeChat\Kernel\Support\Collection|object|\Psr\Http\Message\ResponseInterface|string
+     * @throws \EasyWeChat\Kernel\Exceptions\InvalidConfigException
+     */
+    public function getCustomizedAuthUrl(array $params)
+    {
+        return $this->httpPostJson('cgi-bin/service/get_customized_auth_url', $params);
     }
 }

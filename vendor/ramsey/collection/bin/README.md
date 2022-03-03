@@ -1,0 +1,1 @@
+A PHP library for representing and manipulating collections.

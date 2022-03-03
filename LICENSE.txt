@@ -1,32 +1,23 @@
+感谢您选择撒皮SaaS应用管理引擎（以下简称Sapi++）。
+Sapi++遵循gpl-3.0开源协议发布，并提供免费使用。
+Copyright © 2022 All rights reserved。
+Designed & Developed by BrownStone
+安阳布朗斯通网络科技有限公司拥有Sapi++的全部版权。
 
-ThinkPHP遵循Apache2开源协议发布，并提供免费使用。
-版权所有Copyright © 2006-2016 by ThinkPHP (http://thinkphp.cn)
-All rights reserved。
-ThinkPHP® 商标和著作权所有者为上海顶想信息科技有限公司。
-
-Apache Licence是著名的非盈利开源组织Apache采用的协议。
+gpl-3.0 是著名的GNU通用公共许可证协议。
 该协议和BSD类似，鼓励代码共享和尊重原作者的著作权，
-允许代码修改，再作为开源或商业软件发布。需要满足
-的条件： 
-1． 需要给代码的用户一份Apache Licence ；
-2． 如果你修改了代码，需要在被修改的文件中说明；
-3． 在延伸的代码中（修改和有源代码衍生的代码中）需要
-带有原来代码中的协议，商标，专利声明和其他原来作者规
-定需要包含的说明；
-4． 如果再发布的产品中包含一个Notice文件，则在Notice文
-件中需要带有本协议内容。你可以在Notice中增加自己的
-许可，但不可以表现为对Apache Licence构成更改。 
-具体的协议参考：http://www.apache.org/licenses/LICENSE-2.0
+gpl-3.0 Licence：https://www.gnu.org/licenses/gpl-3.0.html
 
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
-FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
-COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
-INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
-BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
-LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
-ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-POSSIBILITY OF SUCH DAMAGE.
+在gpl-3.0协议基础上增加以下约束条款
+1、gpl-3.0 Licence的约束力仅限Sapi++,不包括基于Sapi++开发
+的独立应用。
+2、Sapi++ 框架开放全部源码，但未获商业授权之前你不可以将代码
+和资源进行任何形式的重新分发、出租、出售、抵押或发放子许可证。
+3、基于Sapi++ 开发的任何衍生独立应用(不包括Sapi++引擎本身),
+所有权归开发者所有,开发者可进行任何形式的商业行为。
+4、用户可以免费使用Sapi++框架与开发者基于Sapi++开发的独立应用
+进行商业行为。
+5、授权用户将在享有上述条款授予的权力的同时，受到相关的约束和限
+制。协议许可范围以外的行为，将直接违反本授权协议并构成侵权，我们
+有权随时终止授权，责令停止损害，并保留追究相关责任的权力。
+6、因本协议履行过程中的争议，由布朗斯通科技所在地人民法院审理。

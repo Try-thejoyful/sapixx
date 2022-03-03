@@ -1,26 +1,23 @@
 <?php
 /**
- * @copyright   Copyright (c) 2018 https://www.sapixx.com All rights reserved.
- * @license Licensed (http://www.apache.org/licenses/LICENSE-2.0).
+ * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
+ * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
  * @link https://www.sapixx.com
+ * @author: pillar <ltmn@qq.com>
+ * 
  * 事件定义文件
  */
 return [
 
-    'bind' => [
-
-    ],
+    'bind' => [],
 
     'listen' => [
-        'AppInit'   => ['\app\common\command\event\InitApp'],
+        'AppInit'   => ['base\constant\InitApp'],
         'HttpRun'   => [],
         'HttpEnd'   => [],
         'LogLevel'  => [],
         'LogWrite'  => [],
     ],
 
-    'subscribe' => [
-        '\app\common\command\event\Menu',   //菜单
-        '\app\common\command\event\Payment' //支付
-    ],
+    'subscribe'     => [],
 ];

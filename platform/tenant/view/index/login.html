@@ -1,0 +1,55 @@
+{extend name="./layout" /}
+{block name="style"}
+<style type="text/css">
+#app{background:linear-gradient(180deg,var(--color-white),var(--gray-3));}
+</style>
+{/block}
+{block name="body"}
+<div id="layoutLogin">
+    {include file="index/layoutlogin" /}
+    <div class="login-content space-justify-center cols col-gapless">
+        <div class="card w500" id="login">
+            <div class="login_type"><div id="account" class="scan-icon"><i></i><div class="tooltip-content">微信扫码</div></div></div>
+            <div class="card-header"><div class="card-title text-bold">{$configs.name}</div><div class="card-subtitle mt-4">{$configs.about}</div></div>
+            <form id="form" class="form-horizontal form-lg" action="{:url('tenant/index/login')}">
+            <div class="card-body">
+                <div class="form-group input-group">
+                    <span class="input-addon"><i class="icon bi-person"></i></span>
+                    <input name="phone_id" data-rule="required" autocomplete="off" class="form-input" type="text" placeholder="手机号">
+                </div>
+                <div class="form-group  input-group">
+                    <span class="input-addon"><i class="icon bi-key"></i></span>
+                    <input name="password" data-rule="required" autocomplete="off" class="form-input" type="password" placeholder="密码">
+                </div>
+                <div class="form-group input-group ">
+                    <input name="captcha" data-rule="required" autocomplete="off" class="form-input" type="text" placeholder="验证码" />
+                    <img id="captcha" src="{:captcha_src()}" alt="captcha" class="c-hand ml-24" />
+                </div>
+            </div> 
+            <div class="card-footer space-align-center space-justify-between cols col-gapless text-gray">
+                <div><label class="form-checkbox"><input type="checkbox"><i class="form-icon"></i> 记住密码</label></div>
+                <div>无法登陆？ <a href="{:url('tenant/index/forgot')}" class="text-bold text-primary">找回密码</a></div>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-block" type="submit" primary>确认</button>
+                <a href="{:url('tenant/index/register')}" class="btn btn-block mt-8" text>注册登录</a>
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+{/block}
+{block name="js"}
+<script type="text/javascript">
+Do('form', () => {
+    $('#form').isForm();
+    $('#captcha').click(function () {
+        $(this).attr("src", "/captcha.html?rnd=" + Math.random())
+    });
+    NProgress.start();
+    setTimeout(function () {
+        NProgress.done();
+    },1000);
+})
+</script>
+{/block}

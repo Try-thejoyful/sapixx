@@ -1,0 +1,54 @@
+{extend name="layout" /}
+{block name='table'}
+<table class="table table-hover">
+    <thead>
+    <tr>
+        <th>客户</th>
+        <th>工单号</th>
+        <th class="w240">备件名称</th>
+        <th class="fn-tar">数量</th>
+        <th class="fn-tar">单价</th>
+        <th class="fn-tar">应收</th>
+        <th class="fn-tar">实收</th>
+        <th>工程师</th>
+        <th class="w160">出库时间</th>
+    </tr>
+    </thead>
+    <tbody>
+    {foreach $lists as $vo}
+    <tr>
+        <td>
+            <div class="tile">
+                <div class="tile-icon"><figure class="avatar avatar-lg">{if empty($vo.task.user.face)}未绑{else}<img src="{$vo.task.user.face}" />{/if}</figure></div>
+                <div class="tile-content">
+                    {if empty($vo.task.guest)}  
+                        <div class="tile-title">{$vo.task.user.nickname}</div>
+                        <small class="tile-subtitle text-gray">非客户工单</small>
+                    {else}  
+                        <div class="tile-title"><span class="label label-secondary">{$vo.task.guest.TypesText}</span>{$vo.task.guest.title}</div>
+                        <small class="tile-subtitle text-gray">{$vo.task.guest.address}</small>
+                    {/if}  
+                </div>
+                <div class="tile-action"><button class="btn btn-link tooltip win" data-tooltip="工单详情" url="{:url('workstar/task/detail',['id' => $vo.task_id])}"><i class="icon icon-more-vert"></i></button></div>
+            </div>
+        </td>
+        <td class="win c-hand" url="{:url('workstar/task/detail',['id' => $vo.task_id])}">{$vo.task.order_no}</td>
+        <td>{$vo.fittings.title??'备件已删除'}</td>
+        <td class="fn-tar">{$vo.num}</td>
+        <td class="fn-tar"><span class="text-tiny">￥</span>{$vo.price}</td>
+        <td class="fn-tar"><span class="text-tiny">￥</span>{$vo.amount}</td>
+        <td class="fn-tar"><span class="text-tiny">￥</span>{$vo.real_amount}</td>
+        <td>{$vo.engineer.title}</td>
+        <td>{$vo.create_time}</td>
+    </tr>
+    {/foreach}
+    </tbody>
+</table>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+    Do('base','layer','form', function () {
+        $('.win').win({reload:1});
+    })
+</script>
+{/block}

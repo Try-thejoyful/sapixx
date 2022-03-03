@@ -13,7 +13,7 @@ return [
     'auto_timestamp'  => true,
 
     // 时间字段取出后的默认时间格式
-    'datetime_format' => 'Y-m-d H:i:s',
+    'datetime_format' => 'Y-m-d H:i',
 
     // 数据库连接配置信息
     'connections'     => [
@@ -23,7 +23,7 @@ return [
             // 服务器地址
             'hostname'          => env('database.hostname', 'localhost'),
             // 数据库名
-            'database'          => env('database.database', 't6wechat'),
+            'database'          => env('database.database', 'sapixx'),
             // 用户名
             'username'          => env('database.username', 'root'),
             // 密码
@@ -33,10 +33,9 @@ return [
             // 数据库连接参数
             'params'            => [],
             // 数据库编码默认采用utf8
-            'charset'           => env('database.charset', 'utf8'),
+            'charset'           => env('database.charset', 'utf8mb4'),
             // 数据库表前缀
             'prefix'            => env('database.prefix', 'ai_'),
-
             // 数据库部署方式:0 集中式(单一服务器),1 分布式(主从服务器)
             'deploy'            => 0,
             // 数据库读写是否分离 主从式有效

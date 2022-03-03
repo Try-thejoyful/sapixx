@@ -1,13 +1,11 @@
 <?php
-// +----------------------------------------------------------------------
-// | ThinkPHP [ WE CAN DO IT JUST THINK IT ]
-// +----------------------------------------------------------------------
-// | Copyright (c) 2006-2016 http://thinkphp.cn All rights reserved.
-// +----------------------------------------------------------------------
-// | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
-// +----------------------------------------------------------------------
-// | Author: 刘志淳 <chun@engineer.com>
-// +----------------------------------------------------------------------
+/**
+ * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
+ * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @link https://www.sapixx.com
+ * @author: pillar <ltmn@qq.com>
+ * 时间快捷类
+**/
 namespace time;
 
 class Time
@@ -73,7 +71,7 @@ class Time
      *
      * @return array
      */
-    public static function month($everyDay = false)
+    public static function month()
     {
         list($y, $m, $t) = explode('-', date('Y-m-t'));
         return [
@@ -125,11 +123,6 @@ class Time
         ];
     }
 
-    public static function dayOf()
-    {
-
-    }
-
     /**
      * 获取几天前零点到现在/昨日结束的时间戳
      *
@@ -143,7 +136,6 @@ class Time
         if (!$now) {
             list($foo, $end) = self::yesterday();
         }
-
         return [
             mktime(0, 0, 0, date('m'), date('d') - $day, date('Y')),
             $end

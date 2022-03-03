@@ -1,0 +1,152 @@
+{extend name="./layout" /}
+{block name="main"}
+<div class="cols">
+    <div class="col col-6 col-xl-12">
+        <div class="card h120">
+            <div class="card-body">
+                <div class="tile tile-centered">
+                    <div class="tile-icon"><img src="{$apps.logo}" class="w70 w70 rounded img-responsive"></div>
+                    <div class="tile-content">
+                        <div class="text-dark">{$apps.title} <span class="text-tiny">v{$apps.app.config.var??'1.0.0'}</span></div>
+                        <div class="text-gray">{$apps.about}</div>
+                    </div>
+                    <div class="tile-action">
+                        <button class="btn win" url="{:url('apps/edit')}" outline primary icon><i class="icon bi-pencil icon-2x"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col col-6 col-xl-12">
+        <div class="card h120">
+            <div class="card-body cols">
+                <div class="col">
+                    <ul class="list">
+                        <li class="list-item">应用类型{foreach $apps.app.config.types as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
+                        <li class="list-item">支付方式{foreach $apps.app.config.payment as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
+                        <li class="list-item">应用接入<span class="ml-16 status status-{$apps.app.config.is_open_wechat?'success':'error'}">{$apps.app.config.open_wechat_text}</span></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <ul class="list">
+                        <li class="list-item">开通时间<span class="ml-16 text-gray">{$apps.create_time}</span></li>
+                        <li class="list-item">更新时间<span class="ml-16 text-gray">{$apps.update_time}</span></li>
+                        <li class="list-item">到期时间<span class="ml-16 text-gray">{$apps.end_time|date='Y-m-d'}</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card mt-16">
+    <div class="card-header">
+        <div class="cols">
+            <div class="col space space-align-center text-bold"><i class="icon bi-shuffle icon-2x mr-8"></i>应用接入</div>
+            <div class="col col-auto btn-group btn-group-block">
+                <div class="dropdown dropdown-right"> 
+                    <button class="btn btn-sm dropdown-toggle" outline primary>创建/编辑接口 <i class="icon bi-caret-down-fill"></i></button>
+                    <ul class="menu">
+                        <li class="menu-item"><a href="{:url('apps/apiWechatMp')}">微信公众号</a></li>
+                        <li class="menu-item"><a href="{:url('apps/apiWechatApp')}">微信小程序</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+   <div class="card-body">
+       <table class="table table-hover">
+           <thead><tr><th class="w140">接入类型</th><th class="w200">api_id</th><th>api_secret</th><th class="w200">AppID</th><th>AppSecret</th><th class="w80">配置</th></tr></thead>
+           <tbody>
+            {empty name="lists"}
+            <tr><td colspan="6"><div class="empty"><div class="empty-icon text-primary"><i class="icon bi-shuffle"></i></div><p class="empty-title text-bold">请创建/编辑接口</p><p class="empty-subtitle">你还没有创建任何第三方平台接入秘钥信息</p></div></td></tr>
+            {else /}
+            {foreach $lists as $vo}<tr>
+               <td>
+                    <div class="tile tile-centered">
+                        <div class="tile-icon"><img class="w40 rounded img-responsive" src="{$vo.logo}"></div>
+                        <div class="tile-content"><div class="tile-title">{$vo.title}</div></div>
+                    </div>
+                </td>
+                <td>{$vo.api_id}</td>
+                <td>{$vo.api_secret}</td>
+                <td>{$vo.appid}</td>
+                <td>{$vo.secret}</td>
+                <td>
+                    {if $vo->getData('title') == 'wechatapp'}
+                        <a class="btn {$apps.app.config.is_open_wechat && $vo.appid?'text-error badge online':'offline'}"  data-badge href="{:url('apps/apiWechatApp')}">
+                            {$apps.app.config.is_open_wechat?($vo.appid?($vo.release.is_update?'升级':'发布'):'授权'):'配置'}
+                        </a>
+                    {/if}
+                    {if $vo->getData('title') == 'wechatmp'}
+                        <a class="btn {$apps.app.config.is_open_wechat && $vo.appid?'badge online':'offline'}" href="{:url('apps/apiWechatMp')}">
+                            {$apps.app.config.is_open_wechat?'授权':'配置'}
+                        </a>
+                    {/if}
+                </td>
+           </tr>{/foreach}
+           {/empty}
+        </tbody>
+       </table>
+   </div>
+<!-- 判断是否显示支付配置 -->
+    {if $configs.is_wechatpay or $configs.is_alipay}
+    <div class="card-header"><div class="space space-align-center text-bold"><i class="icon bi-credit-card icon-2x mr-8"></i>支付配置</div></div>
+    <div class="card-body">
+        <table class="table table-hover table-space">
+            <thead><tr><th>支付接入</th><th class="w80">配置</th></tr></thead>
+            <tbody>
+                {if $configs.is_wechatpay}
+                <tr>
+                    <td>
+                        <div class="tile tile-centered">
+                            <div class="tile-icon"><img class="w40 rounded img-responsive" src="__PUBLIC__/img/wepay.svg"></div>
+                            <div class="tile-content">
+                                <div class="tile-title">微信支付</div>
+                                <div class="tile-subtitle text-gray">微信支付是微信线下场所、公众号、小程序、PC网站、APP、企业微信等经营场景的首选支付方式。</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><a class="btn" href="{:url('apps/configWechatPay')}">配置</a></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="tile tile-centered">
+                            <div class="tile-icon"><img class="w40 rounded img-responsive" src="__PUBLIC__/img/wechat.svg"></div>
+                            <div class="tile-content">
+                                <div class="tile-title">微信服务商</div>
+                                <div class="tile-subtitle text-gray">微信支付服务商平台支持服务商为商家快速在线下场所、公众号、小程序、PC网站、APP等场景接入微信支付，同时服务商可为商家基于平台经营能力提供多样化的增值服务。</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><a class="btn" href="{:url('apps/configWechatSp')}">配置</a></td>
+                </tr>
+                {/if}
+                {if $configs.is_alipay}
+                <tr>
+                    <td>
+                        <div class="tile tile-centered">
+                            <div class="tile-icon"><img class="w40 rounded img-responsive" src="__PUBLIC__/img/alipay.svg"></div>
+                            <div class="tile-content">
+                                <div class="tile-title">支付宝</div>
+                                <div class="tile-subtitle text-gray">支付宝，全球领先的独立第三方支付平台，致力于为广大用户提供安全快速的电子支付/网上支付/安全支付/手机支付体验，及转账收款/水电煤缴费/信用卡还款/AA收款等生活服务应用</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><a class="btn" href="{:url('apps/configAlipay')}">配置</a></td>
+                </tr>
+                {/if}
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    {/if}
+</div>
+{/block}
+{block name="js"}
+<script type="text/javascript">
+    Do('base',function(){
+        $(document).isPjax();
+        $('.win').win({reload:true})
+    })
+</script>
+{/block}

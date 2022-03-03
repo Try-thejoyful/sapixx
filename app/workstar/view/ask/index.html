@@ -1,0 +1,44 @@
+{extend name="layout" /}
+{block name='header'}
+<div class="columns">
+    <div class="column"><a href="{:url('ask/edit')}" class="btn">创建知识</a></div>
+    <div class="column col-auto">
+        <form data-pjax id="search" action="{:url('ask/index')}" class="input-group">
+            <input name="keyword" value="{$keyword}" type="text" class="form-input" value="" placeholder="请输入关键词">
+            <button type="submit" class="btn input-group-btn">搜索</button>
+        </form>
+    </div>
+</div>
+{/block}
+{block name='table'}
+<table class="table">
+    <thead><tr><th class="w60 fn-tac">排序</th><th>标题</th><th class="w80">推荐</th><th class="w80">置顶</th><th class="w160">更新时间</th><th class="w140">操作</th></tr></thead>
+    <tbody>
+        {foreach $lists as $vo}
+        <tr>
+            <td class="fn-tac"><input name="sort" class="form-input fn-tac" type="text" value="{$vo['sort']}" id="{$vo.id}" /></td>
+            <td>[{$vo.category.title}] <a href="{:url('ask/edit',['id'=>$vo.id])}">{$vo.title}</a></td>
+            <td><a class="act label {$vo.is_ad?'label-primary':''}" href="{:url('ask/isAd',['id'=>$vo.id])}" title="置顶/取消">推荐</a></td>
+            <td><a class="act label {$vo.is_top?'label-primary':''}" href="{:url('ask/isTop',['id'=>$vo.id])}" title="置顶/取消">置顶</a></td>
+            <td>{$vo.update_time|date='Y-m-d H:i'}</td>
+            <td>
+                <div class="btn-group">
+                    <a class="btn" href="{:url('ask/edit',['id'=>$vo.id])}">编辑</a>
+                    <a class="btn actDel" href="{:url('ask/delete',['id'=>$vo.id])}">删除</a>
+                </div>
+            </td>
+        </tr>
+        {/foreach}
+    </tbody>
+</table>
+{/block}
+{{block name='pages'}{$lists|raw}{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('base','layer',function(){
+    $('.act').actUrl();
+    $('.actDel').actUrl({isdel:true});
+    $('input[name=sort]').changeUrl({uri:"{:url('ask/sort')}"});
+})
+</script>  
+{/block}

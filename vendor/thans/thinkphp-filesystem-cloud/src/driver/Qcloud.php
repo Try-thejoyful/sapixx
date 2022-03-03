@@ -25,7 +25,7 @@ class Qcloud extends Driver
             'bucket'          => $this->config['bucket'],
             'timeout'         => $this->config['timeout'] ?? 60,
             'connect_timeout' => $this->config['connect_timeout'] ?? 60,
-            'cdn'             => $this->config['cdn'],
+            'cdn'             => $this->config['url'],
             'scheme'          => $this->config['scheme'] ?? 'https',
             'read_from_cdn'   => $this->config['read_from_cdn'] ?? false,
         ];

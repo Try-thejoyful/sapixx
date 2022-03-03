@@ -1,0 +1,37 @@
+{extend name="./layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-header">
+        <div class="tile tile-centered">
+            <div class="tile-icon"><img class="w50 rounded img-responsive" src="{$apps.logo}"></div>
+            <div class="tile-content">
+                <div class="tile-title">{$apps.title}</div>
+                <div class="tile-subtitle text-gray">{$apps.about}</div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <form id="form" action="{:url('apps/edit')}">
+            <div class="form-group">
+                <label class="form-label">应用名称</label>
+                <input autocomplete="off" data-rule="required" class="form-input" type="text" name="title" value="{$apps.title}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">应用简述</label>
+                <textarea autocomplete="off" data-rule="required" class="form-input h60" type="text" name="about" />{$apps.about}</textarea>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-block" >确定</button>
+            </div>
+        </form>
+    </div>
+</div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('base','form','date',function () {
+    $('#form').isForm();
+    $('.win').win();
+});
+</script>
+{/block}

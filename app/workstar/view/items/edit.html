@@ -1,0 +1,32 @@
+{extend name="layout" /}
+{block name='table'}
+<form id="form" action="{:url('items/edit')}">
+    <input type="hidden" name="id" value="{$info.id??0}"/>
+    <div class="form-group">
+        <label class="form-label">服务项目</label>
+        <div class="input-group"><input class="form-input" data-rule="required" type="text" name="title" value="{$info.title??''}" /></div>
+    </div>  
+    <div class="form-group">
+        <label class="form-label">服务价格</label>
+        <div class="input-group"><input class="form-input" data-rule="required;npot" type="text" name="price" value="{$info.price??''}" placeholder="￥" /></div>
+    </div>
+    <div class="form-group">
+        <label class="form-label">单项分值</label>
+        <div class="input-group"><input class="form-input" data-rule="required" type="text" name="point" value="{$info.point??''}" /></div>
+    </div>
+    <div class="form-group">
+        <label class="form-label">工作时效</label>
+        <div class="input-group"><input class="form-input" data-rule="required" type="text" name="hour" value="{$info.hour??''}"/></div>
+    </div>
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary" />确定信息</button><button type="reset" class="btn" />重置</button>
+    </div>
+</form>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+    Do('base','layer','form',function(){
+        $('#form').isForm();
+    })
+</script> 
+{/block}

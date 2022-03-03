@@ -1,8 +1,10 @@
 <?php
 /**
- * @copyright   Copyright (c) 2018 https://www.sapixx.com All rights reserved.
- * @license Licensed (http://www.apache.org/licenses/LICENSE-2.0).
+ * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
+ * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
  * @link https://www.sapixx.com
+ * @author: pillar <ltmn@qq.com>
+ * 
  * 全局中间件定义文件
  */
 return [
@@ -14,6 +16,6 @@ return [
     // \think\middleware\CheckRequestCache::class,
     //表单令牌
     // \think\middleware\FormTokenCheck::class,
-    //API入口路由设置
-     \app\common\command\middleware\ApiRoute::class,
+    //路由初始化
+    \base\constant\InitRoute::class 
 ];

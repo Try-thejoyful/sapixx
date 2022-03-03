@@ -1,0 +1,88 @@
+{extend name="layout" /}
+{block name="card"}
+<div class="columns mb10">
+    <div class="column col-2 col-md-6">
+        <div class="card">
+            <div class="card-header"><div class="card-title text-bold">完成工单</div><div class="card-subtitle text-gray">{$count}</div></div>
+        </div>
+    </div>
+    <div class="column col-2 col-md-6">
+        <div class="card">
+            <div class="card-header"><div class="card-title text-bold">未完成工单</div><div class="card-subtitle text-gray">{$uncount}</div></div>
+        </div>
+    </div>
+    <div class="column col-2 col-md-6">
+        <div class="card">
+            <div class="card-header"><div class="card-title text-bold">完成工单金额</div><div class="card-subtitle text-gray">{$price|money}</div></div>
+        </div>
+    </div>
+    <div class="column col-2 col-md-6">
+        <div class="card">
+            <div class="card-header"><div class="card-title text-bold">未完成工单金额</div><div class="card-subtitle text-gray">{$unprice|money}</div></div>
+        </div>
+    </div>
+    <div class="column col-2 col-md-6">
+        <div class="card">
+            <div class="card-header"><div class="card-title text-bold">好评</div><div class="card-subtitle text-gray">{$rate.rates}</div></div>
+        </div>
+    </div>
+</div>
+{/block}
+{block name='header'}
+<div class="columns">
+    <div class="column "></div>
+    <div class="column col-auto">
+        <form data-pjax id="search" action="{:url('statement/engineer')}">
+            <div class="input-group input-inline">
+                <input readonly class="form-input w100 input-sm ui-date" type="text" name="starttime" value="{$Request.param.starttime}" placeholder="开始时间"/>
+                <input readonly class="form-input w100 input-sm ui-date" type="text" name="endtime" value="{$Request.param.endtime}" placeholder="结束时间"/>
+                <button type="submit" class="btn btn-sm input-group-btn">搜索</button>
+            </div>
+        </form>
+    </div>
+{/block}
+{block name='table'}
+<table class="table table-hover">
+    <thead>
+    <tr>
+        <th class="w100">权限</th>
+        <th class="w100">姓名</th>
+        <th>职位</th>
+        <th>特长</th>
+        <th>完成工单</th>
+        <th>未完成工单</th>
+        <th>完成工单金额</th>
+        <th>未完成工单金额</th>
+        <th>好评</th>
+        <th>更新时间</th>
+    </tr>
+    </thead>
+    <tbody>
+    {foreach $lists as $vo}
+    <tr>
+        <td><span class="label label-rounded">{$vo.leveltext}</span></td>
+        <td><a class="win" href="{:url('engineer/edit',['id'=>$vo.id])}">{$vo.title}</a></td>
+        <td>{$vo.occupation}</td>
+        <td>{$vo.about}</td>
+        <td>{$vo.count}</td>
+        <td>{$vo.uncount}</td>
+        <td>{$vo.price}</td>
+        <td>{$vo.unprice}</td>
+        <td>{$vo.rate.rates}</td>
+        <td>{$vo.update_time}</td>
+    </tr>
+    {/foreach}
+    </tbody>
+</table>
+{/block}
+{{block name='pages'}{$lists|raw}{/block}
+{block name='js'}
+<script type="text/javascript">
+    Do('base','layer','form','date',function(){
+        $('#search').isForm({pjax:true});
+        $('.win').win({area:'500px',reload:true});
+        $('.act').actUrl();
+        $('.isDel').actUrl({isdel:true});
+    })
+</script>
+{/block}

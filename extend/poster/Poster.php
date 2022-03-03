@@ -1,12 +1,18 @@
 <?php
 /**
+ * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
+ * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @link https://www.sapixx.com
+ * @author: pillar <ltmn@qq.com>
  * 海报生成
  */
 namespace poster;
 
 class Poster
 {
+    
     public $bg; // 背景图
+
     /**
      * 构造函数
      * @param $w int 宽度(px)
@@ -36,15 +42,16 @@ class Poster
      * @param $img_path string 图片路径
      * @param $xy array 坐标[x坐标，y坐标]
      * @param $size_wh array 尺寸[width, height]
+     * @param $degrees 选择角度
      */
-    public function addImg($img_path, $xy = [0, 0], $size_wh = [100, 100],$degrees=0)
+    public function addImg($img_path, $xy = [0, 0], $size = [100, 100],$degrees=0)
     {
         list($l_w, $l_h) = getimagesize($img_path);
         $img = $this->createImageFromFile($img_path);
         if($degrees > 0){
             $img = imagerotate($img, $degrees, 0);
         }
-        imagecopyresized($this->bg, $img, $xy[0], $xy[1], 0, 0, $size_wh[0], $size_wh[1], $l_w, $l_h);
+        imagecopyresized($this->bg, $img, $xy[0], $xy[1], 0, 0, $size[0], $size[1], $l_w, $l_h);
         imagedestroy($img);
         return $this;
     }
@@ -55,21 +62,22 @@ class Poster
      * @param $size int 文字大小
      * @param $xy array 坐标[x坐标，y坐标]
      * @param $color array [R,G,B] color value
-     * @param $font_file string 字体路径
-     * @param $angle int 文字旋转角度
+     * @param $font_ file string 字体路径
+     * @param $degrees int 文字旋转角度
      */
-    public function addText($text, $size = 14, $xy = [0, 0], $color = [0, 0, 0],$angle = 0,$font_file = '')
+    public function addText($text, $size = 14, $xy = [0, 0], $color = [0, 0, 0],$degrees = 0,$font_file = '')
     {
         if($font_file == '') $font_file = __DIR__ . DIRECTORY_SEPARATOR . 'poster.otf';
         $font_color = ImageColorAllocate($this->bg, $color[0], $color[1], $color[2]);
-        imagettftext($this->bg, $size, $angle, $xy[0], $xy[1], $font_color, $font_file, $text);
+        imagettftext($this->bg, $size, $degrees, $xy[0], $xy[1], $font_color, $font_file, $text);
         return $this;
     }
     
     /**
-     * 输出图片
-     * @param $file_name string 最后保存海报的路径，留空表示直接向浏览器输出图片
-     */
+    * 输出图片
+    * @param $file_name string 最后保存海报的路径，留空表示直接向浏览器输出图片
+    * @param $degrees 选择角度
+    */
     public function render($file_name='',$degrees = 0)
     {
         $img = imagerotate($this->bg,$degrees, 0);

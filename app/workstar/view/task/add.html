@@ -1,0 +1,17 @@
+{extend name="layout" /}
+{block name='table'}
+<form id="form" action="{:url('task/index')}">
+    <div class="form-group">
+        <label class="form-label">公司名称:</label>
+        <input class="form-input" type="text" name="title" data-rule="required" value="{$info.title??''}"/>
+    </div>
+</form>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+    Do('base','layer','form','date',function () {
+        $('#form').isForm();
+        $(".selectid").win();
+    })
+    </script>  
+{/block}

@@ -1,0 +1,198 @@
+<?php
+/**
+ * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
+ * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @link https://www.sapixx.com
+ * 应用管理
+ */
+namespace platform\admin\controller;
+use base\model\SystemApp;
+use base\model\SystemApps;
+use think\facade\Db;
+use util\Sql;
+use util\Dir;
+use Exception;
+
+class App extends Common{
+
+    /**
+     * 应用列表
+     * @access public
+     */
+    public function index(int $lock = 0){
+        $view['list']   = SystemApp::where(['is_lock' => $lock])->order('sort desc,id desc')->paginate($this->pages);
+        $view['offapp'] = SystemApp::offapp();
+        return view()->assign($view);
+    }
+
+    /**
+     * 租户应用
+     * @return void
+     */
+    public function details(int $types = 0){
+        $apps = SystemApps::where(['is_lock'=>$types])->order('id desc')->select();
+        $apps->filter(function($value){
+            $value->logo = $value->logo ?: DAMAIN."static/{$value->app->appname}/logo.png";
+            return $value;
+        });
+        $view['apps'] = $apps;
+        $view['breadcrumb'] = [['name' =>'控制面板'],['name' =>'应用中心','url'=> (string)url('app/index')],['name' =>'应用租户']];
+        return view()->assign($view);
+    }
+    
+    /**
+     * 编辑用户
+     */
+    public function edit(){
+        if(IS_AJAX){
+            $data = [
+                'id'            => $this->request->param('id/d',0),
+                'appname'       => strtolower($this->request->param('appname/s')),
+                'title'         => $this->request->param('title/s'),
+                'about'         => $this->request->param('about/s'),
+                'expire_day'    => $this->request->param('expire_day/d'),
+                'price'         => $this->request->param('price/f'),
+            ];
+            $this->validate($data,$data['id']?'App.edit':'App.add');
+            SystemApp::edit($data);
+            return enjson(200,['url' => (string)url('app/index')]);
+        }else{
+            $view['breadcrumb'] = [['name' =>'控制面板'],['name' =>'应用中心','url' => (string)url('app/index')]];
+            $view['info'] = SystemApp::where(['id' => $this->request->param('id/d')])->find();
+            return view()->assign($view);
+        }
+    }
+    
+    /**
+     * 锁定
+     * @param integer $id 用户ID
+     */
+    public function islock(int $id){
+        $result = SystemApp::where(['id' => $id])->find();
+        $result->is_lock  = $result->is_lock == 1 ? 0 : 1;
+        $result->save();
+        return enjson(204);
+    }
+
+    /**
+     * 卸载应用
+     * @access public
+     * @return bool
+     */
+    public function delete(int $id){
+        $tenant = SystemApps::where(['app_id' => $id])->count();
+        if($tenant){
+            return enjson(0,'当前应用已产生数据,禁止删除,请禁用');
+        }
+        //卸载应用的SQL文件
+        $result = SystemApp::where(['id' => $id])->find();
+        if(!$result){
+            return enjson(0,'未找到应用');
+        }
+        $file = PATH_APP.$result->appname.DS.'package'.DS.'database'.DS.'uninstall.sql';
+        if (file_exists($file)) {
+            $array = Sql::sqlAarray($file,DB_PREFIX);
+            foreach ($array as $sql) {
+                Db::query($sql);
+            }
+        }
+        //删除安装数据
+        SystemApp::destroy($id);
+        return enjson(200);
+    }
+
+    /**
+     * 排序
+     */
+    public function sort(){
+        if(IS_POST){
+            $data = [
+                'sort' => $this->request->param('sort/d'),
+                'id'   => $this->request->param('id/d'),
+            ];
+            $this->validate($data,'App.sort');
+            SystemApp::update(['sort'=>$data['sort'],'id' => $data['id']]);
+            return enjson(302);
+        }
+    }
+
+    /**
+     * 切换应用管理
+     * */
+    public function manage(int $id = 0){
+        $info = SystemApp::where(['id' => $id])->find();
+        if(!$info){
+            return enjson(0,'未找到管理的应用');
+        }
+        $config = $this->app->configs->version($info->appname);
+        if(empty($config)){
+            return [];
+        }
+        if(!$config['is_admin']){
+            return enjson(0,'当前应用没有独立管理中心');
+        }
+        $this->app->admin->clearApp();        //清除应用
+        $this->app->admin->setApp(['appid' => $info->id,'appname' => $info->appname]); //切换应用
+        return enjson(204);
+    }
+
+    /**
+     * @param $dir
+     * @return \think\response\Json
+     * 安装程序
+     */
+    public function install(){
+        try {
+            $appname = $this->request->param('appname');
+            if(empty($appname) || !file_exists(PATH_APP.$appname)){
+                return enjson(0,'未找到安装应用');
+            }
+            $param = $this->app->configs->version($appname);
+            if(empty($param)){
+                return enjson(0,'未找到应用配置信息');
+            }
+            $static_dir = PATH_STATIC.$appname.DS;
+            if (file_exists($static_dir.'install.lock')) {
+                return enjson(0,'请删除install.lock文件后再安装');
+            }
+            if (!Dir::isDirs(PATH_STATIC)) {
+                return enjson(0,'静态资源static目录权限不足');
+            }
+            $app = SystemApp::column('appname');
+            if(in_array($appname,$app)){
+                return enjson(0,'应用已安装,禁止重复安装');
+            }
+            //插入数据
+            $data = [
+                'title'      => $param['name'],
+                'appname'    => $appname,
+                'expire_day' => 7,
+                'price'      => 0
+            ];
+            $this->validate($data,'App.install');
+            //SQL文件
+            $filepath = PATH_APP.$appname.DS.'package'.DS;
+            $file = $filepath.'database'.DS.'install.sql';
+            if (file_exists($file)) {
+                //创建目录
+                if(!Dir::mkdirs($static_dir)){
+                    return enjson(0,'静态资源目录创建失败');
+                }
+                //复制文件夹
+                Dir::copyDirs($filepath.'static',$static_dir);
+                //创建应用锁
+                @touch($static_dir.'install.lock');
+                $array = Sql::sqlAarray($file,DB_PREFIX);
+                foreach ($array as $sql) {
+                    Db::query($sql);
+                }
+                SystemApp::edit($data);
+                return enjson(200,'应用安装成功');
+            }else{
+                return enjson(0,'未找到数据库脚本');
+            }
+        } catch (Exception $e) {
+            return enjson(0,$e->getMessage());
+        }
+    }
+}

@@ -1,0 +1,64 @@
+{extend name="layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-body">
+        <form id="form" action="{:url('engineer/edit')}">
+            <input type="hidden" name="id" value="{$info.id??0}" />
+            <div class="form-group">
+                <label class="form-label">绑定微信帐号</label>
+                <div class="input-group"><select name="uid" id="uid"  class="form-select" data-placeholder="请选择要绑定的微信帐号"></select></div>
+            </div> 
+            <div class="form-group">
+                <label class="form-label">身份权限</label>
+                <select class="form-input" name="level" class="select" data-rule="required">
+                    <option value="0" {if isset($info.level) && $info.level==0}selected{/if}>工程师</option>
+                    <option value="1" {if isset($info.level) && $info.level==1}selected{/if}>派单员</option>
+                    <option value="2" {if isset($info.level) && $info.level==2}selected{/if}>审单员</option>
+                    <option value="3" {if isset($info.level) && $info.level==3}selected{/if}>管理员</option>
+                </select>
+            </div> 
+            <div class="form-group">
+                <label class="form-label">姓名</label>
+                <div class="input-group"><input class="form-input" type="text" name="title" data-rule="required" value="{$info.title??''}"/></div>
+            </div>  
+            <div class="form-group">
+                <label class="form-label">电话</label>
+                <div class="input-group"><input class="form-input" type="text" name="phone" data-rule="required|mobile" value="{$info.phone??''}"/></div>
+            </div>  
+            <div class="form-group">
+                <label class="form-label">职位:	</label>
+                <div class="input-group"><input class="form-input" type="text" name="occupation" data-rule="required" value="{$info.occupation??''}"/></div>
+            </div>  
+            <div class="form-group">
+                <label class="form-label">专业技能</label>
+                <div class="input-group"><input class="form-input" type="text" name="about" data-rule="required" value="{$info.about??''}"/></div>
+            </div>  
+            <div class="form-group">
+                <button type="submit" class="btn" primary/>确定信息</button>
+            </div>
+        </form>
+    </div>
+    </div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('form','select',() => {
+    $('#form').isForm();
+    $('#uid').select2({
+        language:{noResults:()=>{return"未找到结果"},inputTooShort:()=>{return"请输入用户昵称或手机号"}},
+        templateResult: format,templateSelection: format,delay: 250,
+        escapeMarkup:(markup) => { return markup;}, 
+        ajax:{
+            url: "{:url('engineer/slectUser')}",
+            dataType: 'json',
+            data:(params)=>{return{keyword:params.term}},
+            processResults:(rel)=> {return {results: rel.data}}
+        }
+    })
+});
+function format(data) {
+    if (!data.id) return data.text;
+    return '<div class="tile tile-centered"><div class="tile-icon"><img class="w20 rounded img-responsive" src="'+data.face+'"></div><div class="tile-content"><div class="tile-title">'+data.text+'</div></div>'
+}
+</script> 
+{/block}
