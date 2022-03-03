@@ -4,7 +4,7 @@
  * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
  * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
  * @link https://www.sapixx.com
- * 控制器样式
+ * 租户端
  */
 
 namespace app\demo\controller;
@@ -19,6 +19,6 @@ class Tenant extends TenantController
      */
     public function index()
     {
-        return '租户控制器';
+        return view();
     }
 }

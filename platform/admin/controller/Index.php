@@ -24,6 +24,14 @@ class Index extends Common
     }
 
     /**
+     * 后台主框架
+     */
+    public function indexAbc()
+    {
+        return view();
+    }
+
+    /**
      * 后台控制台
      */
     public function console(int $money = 0)

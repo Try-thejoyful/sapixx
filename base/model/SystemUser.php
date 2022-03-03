@@ -8,7 +8,6 @@
  */
 namespace base\model;
 use base\BaseModel;
-use base\model\SystemUserRelation;
 
 class SystemUser extends BaseModel{
    

@@ -77,7 +77,7 @@ class SystemApp extends BaseModel{
             if(!empty($config)){
                 $app[$key] = self::getAppConfig($config);
                 $app[$key]['appname'] = $value;
-                $app[$key]['logo']    = DAMAIN.'static/img/offline.png';
+                $app[$key]['logo']    = DAMAIN.'static/offline.png';
             }
         }
         return $app;

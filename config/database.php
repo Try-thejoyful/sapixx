@@ -1,5 +1,4 @@
 <?php
-
 return [
     // 默认使用的数据库连接配置
     'default'         => env('database.driver', 'mysql'),
@@ -49,7 +48,7 @@ return [
             // 是否需要断线重连
             'break_reconnect'   => false,
             // 监听SQL
-            'trigger_sql'       => env('app_debug', true),
+            'trigger_sql'       => env('app_debug',true),
             // 开启字段缓存
             'fields_cache'      => false,
             // 字段缓存路径
