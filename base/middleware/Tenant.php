@@ -27,14 +27,14 @@ class Tenant
 
     public function handle($request, \Closure $next)
     {
-        //当前请求方法
-        $module     = app('http')->getName();
-        $controller = strtolower($request->controller());
-        $action     = $request->action();
         //读取站点信息
         $request->config  = (object)$this->app->config->get('config');
         $request->configs = (object)$this->app->config->get('version');
         $request->web     = $request->config->site;
+        //当前请求方法
+        $module     = strtolower(trim($this->app->http->getName()));
+        $controller = strtolower(trim($request->controller()));
+        $action     = strtolower(trim($request->action()));
         //不需要登录验证的页面
         $noLogin = ['tenant' => ['index' => ['login','register','logout','forgot','getsms','getphonesms']]];
         //如果当前访问是无需登录验证则直接返回

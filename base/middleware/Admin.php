@@ -37,10 +37,10 @@ class Admin
             }
         }
         //当前请求方法
-        $module     = $this->app->http->getName();
-        $controller = $request->controller();
-        $action     = $request->action();
-        $noLogin    = ['admin' => ['Index' => ['login', 'logout']]];  //不需要登录验证的页面
+        $module     = strtolower(trim($this->app->http->getName()));
+        $controller = strtolower(trim($request->controller()));
+        $action     = strtolower(trim($request->action()));
+        $noLogin    = ['admin' => ['index' => ['login','logout']]];  //不需要登录验证的页面
         //如果当前访问是无需登录验证则直接返回  
         if (isset($noLogin[$module])) {
             if (isset($noLogin[$module][$controller]) && in_array($action, $noLogin[$module][$controller])) {

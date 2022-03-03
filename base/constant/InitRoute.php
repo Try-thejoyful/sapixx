@@ -111,7 +111,7 @@ class InitRoute
     protected function parseSysApp(): bool
     {
         $appname = $this->isApi ?: Config::get('app.default_app');
-        if(array_search($appname,$this->sapixx)){
+        if(in_array($appname,$this->sapixx)){
             $is_apis = $this->setAppsPath($appname);
             if ($appname == 'apis' && $is_apis) {
                 if (empty($this->version) || !preg_match('/^[A-Za-z0-9][\w|\.]*$/', $this->version)) {
