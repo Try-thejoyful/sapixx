@@ -25,8 +25,8 @@ Do.add('menucss',{path : package + 'select-menu/selectmenu.css',type : 'css'});
 Do.add('menu', { path: package + 'select-menu/selectmenu.min.js', type: 'js', requires: ['menucss'] });
 
 Do.add('selectcss', { path: package + 'select2/select2.css', type: 'css' });
-// Do.add('select-zh-CN', { path: package + 'select2/i18n/zh-CN.js', type: 'js' });
-Do.add('select', { path: package + 'select2/select2.min.js', type: 'js', requires: ['selectcss']});
+Do.add('select-zh-CN', { path: package + 'select2/select2.min.js', type: 'js' });
+Do.add('select', { path: package + 'select2/i18n/zh-CN.js', type: 'js', requires: ['select-zh-CN','selectcss']});
 //上传
 Do.add('upload_css',{path : package + 'upload/webuploader.css',type:'css'});
 Do.add('upload_core', { path: package + 'upload/webuploader.min.js',type:'js'});

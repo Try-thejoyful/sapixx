@@ -22,8 +22,6 @@ DROP TABLE IF EXISTS `ai_system_user_ruid`;
 CREATE TABLE `ai_system_user_ruid` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `uid` int(11) DEFAULT '0',
-  `is_lock` tinyint(1) DEFAULT '0',
-  `is_delete` tinyint(1) DEFAULT '0',
   `client_id` int(11) DEFAULT NULL,
   `apps_id` int(11) DEFAULT NULL,
   `login_id` varchar(50) DEFAULT NULL COMMENT '登录ID',
@@ -33,8 +31,8 @@ CREATE TABLE `ai_system_user_ruid` (
   PRIMARY KEY (`id`),
   KEY `UID` (`uid`),
   KEY `APPSID` (`apps_id`)
+  KEY `LOGIN` (`uid`,`client_id`,`login_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='用户认证';
-
 
 -- ----------------------------
 -- Table structure for ai_system_user_relation
@@ -59,6 +57,7 @@ CREATE TABLE `ai_system_user` (
   `invite_code` varchar(50) DEFAULT NULL,
   `nickname` varchar(50) DEFAULT NULL,
   `phone` varchar(255) DEFAULT NULL,
+  `unionid` varchar(50) DEFAULT NULL,
   `face` varchar(255) DEFAULT NULL,
   `password` varchar(100) DEFAULT NULL COMMENT '登录密码',
   `safe_password` varchar(100) DEFAULT NULL COMMENT '安全密码',
@@ -123,9 +122,9 @@ CREATE TABLE `ai_system_apps_release` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `apps_id` int(11) DEFAULT NULL,
   `client_id` int(11) DEFAULT NULL,
-  `is_update` tinyint(2) DEFAULT '0',
+  `tpl_id` int(11) DEFAULT '0' COMMENT '模板ID',
   `is_commit` tinyint(1) DEFAULT '0' COMMENT '1设置2上传3提审4发布',
-  `state` tinyint(1) DEFAULT '0' COMMENT '0已发布1审核中',
+  `state` tinyint(1) DEFAULT '0' COMMENT '0已发布 1审核中',
   `trial_qrcode` varchar(255) DEFAULT NULL COMMENT '体验二维码',
   `auditid` varchar(50) DEFAULT NULL COMMENT '审核ID(服务商返回）',
   PRIMARY KEY (`id`)
@@ -155,16 +154,18 @@ CREATE TABLE `ai_system_apps_client` (
   `app_id` int(11) DEFAULT '0',
   `apps_id` int(11) DEFAULT NULL,
   `title` char(30) DEFAULT NULL,
-  `api_id` varchar(200) DEFAULT NULL,
+  `api_id` bigint(20) DEFAULT NULL,
   `api_secret` varchar(200) DEFAULT NULL,
   `appid` char(50) DEFAULT NULL,
   `secret` varchar(255) DEFAULT NULL,
   `token` varchar(255) DEFAULT NULL,
+  `aes_key` varchar(255) DEFAULT NULL,
   `config` text,
   `update_time` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  KEY `APIID` (`api_id`),
+  KEY `DOMAIN` (`domain`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='租户应用-API接入';
-
 
 -- ----------------------------
 -- Table structure for ai_system_apps
@@ -178,6 +179,7 @@ CREATE TABLE `ai_system_apps` (
   `title` varchar(100) DEFAULT NULL,
   `about` varchar(255) DEFAULT NULL,
   `logo` varchar(255) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0' COMMENT '默认应用',
   `is_lock` tinyint(1) DEFAULT '0' COMMENT '0正常 1锁定',
   `end_time` bigint(20) DEFAULT NULL,
   `update_time` bigint(20) DEFAULT NULL,
@@ -191,8 +193,10 @@ CREATE TABLE `ai_system_apps` (
 DROP TABLE IF EXISTS `ai_system_app`;
 CREATE TABLE `ai_system_app` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) DEFAULT NULL,
   `appname` varchar(255) DEFAULT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `logo` varchar(255) DEFAULT NULL,
+  `about` varchar(255) DEFAULT NULL,
   `expire_day` int(11) DEFAULT '7',
   `price` decimal(10,2) DEFAULT '0.00',
   `theme` text,

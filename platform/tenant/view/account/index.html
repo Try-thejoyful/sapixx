@@ -19,6 +19,7 @@
                             <ul class="menu">
                                 <li class="menu-item"><a href="{:url('account/edit')}"><i class="icon bi-person"></i> 基本信息</a></li>
                                 <li class="menu-item"><a href="{:url('account/phone')}"><i class="icon bi-phone"></i> 绑定手机</a></li>
+                                <li class="menu-item"><a href="{:url('account/bindwechat')}"><i class="icon bi-chat-dots"></i> 绑定微信</a></li>
                                 <li class="menu-item"><a href="{:url('account/password')}"><i class="icon bi-lock"></i> 登录密码</a></li>
                                 <li class="menu-item"><a href="{:url('account/safepassword')}"><i class="icon bi-shield"></i> 安全密码</a></li>
                             </ul>
@@ -56,10 +57,10 @@
             <div class="card-body cols">
                 <div class="col">
                     <ul class="list">
-                        <li class="list-item">租户身份<span class="ml-16 status status-{$tenant.agent?'error':''}">{$tenant.agent?$tenant.agent.title:'普通租户'}</span></li>
-                        <li class="list-item">租户状态<span class="ml-16 status status-{$tenant.is_lock?'':'success'}">{$tenant.is_lock?'锁定':'正常'}</span></li>
-                        <li class="list-item">配置权限<span class="ml-16 status status-{$tenant.lock_config?'':'success'}">{$tenant.lock_config?'未开启':'已开启'}</span></li>
-                        <li class="list-item">扫码登录<span class="ml-16 status status-{$tenant.wechat_id?'success':''}">{$tenant.wechat_id?'已绑定':'未绑定'}</span></li>
+                        <li class="list-item">用户身份<span class="ml-16 status {$tenant.agent?'status-error':''}">{$tenant.agent?$tenant.agent.title:'普通用户'}</span></li>
+                        <li class="list-item">用户状态<span class="ml-16 status {$tenant.is_lock?'':'status-success'}">{$tenant.is_lock?'锁定':'正常'}</span></li>
+                        <li class="list-item">配置权限<span class="ml-16 status {$tenant.lock_config?'':'status-success'}">{$tenant.lock_config?'未开启':'已开启'}</span></li>
+                        <li class="list-item">扫码登录<span class="ml-16 status {$tenant.wechat_id?'status-success':''}">{$tenant.wechat_id?'已绑定':'未绑定'}</span></li>
                     </ul>
                 </div>
                 <div class="col">
@@ -80,16 +81,16 @@
             <div class="col space space-align-center text-bold"><i class="icon bi-menu-app icon-2x mr-8"></i>开通应用</div>
             <div class="col col-auto btn-group btn-group-block">
                 <a pjax href="{:url('account/index',['types'=>0])}" class="btn" {$Request.param.types == 0?'primary':'outline'}>正常</a>
-                <a pjax href="{:url('account/index',['types'=>1])}" class="btn" {$Request.param.types == 1?'primary':'outline'}>锁定</a>
+                <a pjax href="{:url('account/index',['types'=>1])}" class="btn" {$Request.param.types == 1?'primary':'outline'}>过期</a>
             </div>
         </div>
     </div>
     <div class="card-body">
         <table class="table table-hover table-space">
-            <thead><tr><th>应用名称</th><th class="w70">状态</th><th class="w100">到期时间</th><th class="w120">创建时间</th><th class="w100">更新时间</th></tr></thead>
+            <thead><tr><th>应用名称</th><th class="w70">默认</th><th class="w70">状态</th><th class="w100">到期时间</th><th class="w120">创建时间</th><th class="w100">更新时间</th></tr></thead>
             <tbody>
                 {empty name="apps"}
-                <tr><td colspan="5">
+                <tr><td colspan="6">
                     <div class="empty">
                         <div class="empty-icon text-primary"><i class="icon bi-menu-app"></i></div>
                         <p class="empty-title text-bold">没有应用</p><p class="empty-subtitle text-tiny">你还没有开通任何应用,现在去开通</p>
@@ -106,15 +107,19 @@
                                 <div class="text-dark">{$rs.title}</div>
                                 <div class="text-gray">{$rs.about??''}</div>
                             </div>
-                            {if !$rs.is_lock}
                             <div class="tile-action">
-                                <button class="btn tips tips-left changeapp" data-tips="应用管理" href="{:url('account/manage',['id' => $rs->id])}" text warning><i class="icon bi-layout-text-window-reverse"></i> 管理</button>
+                                <div class=" btn-group">
+                                    {if !$rs.is_lock}
+                                    <button class="btn btn-sm manage" url="{:url('account/manage',['id' => $rs->id])}" outline primary>管理</button>
+                                    {/if}
+                                    <a class="btn btn-sm" href="{:url('account/appsRenewal',['id' => $rs->id])}" outline primary>续期</a>
+                                </div>
                             </div>
-                            {/if}
                         </div>
                     </td>
-                    <td><span class="act status status-{$rs.is_lock?'':'success'}">{$rs.is_lock?'锁定':'正常'}</span></td>
-                    <td>{$rs.end_time|date='Y-m-d'}</td>
+                    <td><a class="act status {$rs.is_default?'status-success':''}" href="{:url('account/setDefault',['id' => $rs->id])}">默认</a></td>
+                    <td><span class="status {$rs.is_lock?'':'status-success'}">{$rs.is_lock?'锁定':'正常'}</span></td>
+                    <td class="{$rs->getData('end_time')<=time()?'text-error text-bold':''}">{$rs.end_time}</td>
                     <td>{$rs.create_time|date='Y-m-d'}</td>
                     <td>{$rs.update_time|date='Y-m-d'}</td>
                 </tr>
@@ -163,8 +168,8 @@
 <script type="text/javascript">
 Do('base',function(){
     $(document).isPjax();
-    $('.win').win({reload:true})
-    $('.changeapp').actUrl({skin:'warning',text:'你确定要管理这个应用?'},(rel) =>{
+    $('.act').actUrl({text:'确定设置为默认应用?'})
+    $('.manage').actUrl({text:'你确定要管理这个应用?'},(rel) =>{
         parent.layer.toast(rel.message, {skin: 'success'});
         204==rel.code&&parent.getMenu(1);
     })

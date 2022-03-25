@@ -21,7 +21,7 @@ layer.popconfirm = function(content, follow, options){
 // 提示
 layer.toast =  function(content,options){ 
     var icon = '<svg width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M42 24c0 9.941-8.059 18-18 18S6 33.941 6 24 14.059 6 24 6s18 8.059 18 18zM24 20v14M24 18v-4" stroke="#3491FA" stroke-width="4"/></svg>'
-    var options = $.extend({type:0,title:false,btn:0,shade:false,resize:false,time:1000,offset: '20px',text:'此修改将不可逆',skin:'default'},options);
+    var options = $.extend({type:0,title:false,btn:0,shade:false,resize:false,time:3000,offset: '20px',text:'此修改将不可逆',skin:'default'},options);
     switch (options.skin) {
         case 'warning':
             icon = '<svg width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M42 24c0 9.941-8.059 18-18 18S6 33.941 6 24 14.059 6 24 6s18 8.059 18 18zM24 20v14M24 18v-4" stroke="#FC7C00" stroke-width="4"/></svg>'
@@ -49,7 +49,7 @@ layer.toast =  function(content,options){
 // 通知
 layer.notice = function(content,options){ 
     var icon = '<svg width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M42 24c0 9.941-8.059 18-18 18S6 33.941 6 24 14.059 6 24 6s18 8.059 18 18zM24 20v14M24 18v-4" stroke="#3491FA" stroke-width="4"/></svg>'
-    var options = $.extend({type:1,title:'通知',shade:false,resize: false,fixed: false,time:1000,offset:'rt',skin:'info'},options);
+    var options = $.extend({type:1,title:'通知',shade:false,resize: false,fixed: false,time:3000,offset:'rt',skin:'info'},options);
     switch (options.skin) {
         case 'warning':
             options.skin = 'layer-notice layer-notice-warning'

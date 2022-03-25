@@ -19,7 +19,7 @@ body{background-color:var(--gray-2);color: var(--gray-8);}
 .layoutMain{display: flex;flex: 1;flex-direction: column;overflow: auto;position:absolute;top: 0px;right: 0px;bottom:0px;left: 0;min-width:1240px;}
 .layoutMain #header{z-index:10;position:absolute;top: 0px;right: 0px;left: 0px;width: 100%;height: 60px;padding: 0 16px;}
 .layoutMain.sun #header{background-color:var(--color-white);border-bottom: 1px solid var(--gray-3);}
-.layoutMain.moon #header{background-color:var(--blue-6);border-bottom: 1px solid var(--blue-6);}
+.layoutMain.moon #header{background-color:var(--blue-6);border-bottom: 1px transparent;}
 .layoutMain #menu{z-index:9;position:absolute;top:60px;bottom: 0px;left: 0px;width: 180px;background:var(--color-white);flex: none;border-right: 1px solid var(--gray-3);box-shadow: 0 2px 5px 0 rgba(0,0,0,.08);flex-shrink:1;overflow-x:hidden;overflow-y:auto}
 .layoutMain #menu:hover::-webkit-scrollbar{display:block;}
 .layoutMain #iframeBody{position:absolute;top:60px;right: 0px;bottom:0px;left:180px;}

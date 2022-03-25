@@ -21,13 +21,14 @@ USERNAME = {$param['DB_USER']}
 PASSWORD = {$param['DB_PWD']}
 HOSTPORT = {$param['DB_PORT']}
 CHARSET  = utf8mb4
-DEBUG    = true
+DEBUG    = false
 
 [LANG]
 default_lang = zh-cn";
-            @file_put_contents(PATH_TOOT.'.env',$_env);
+        @file_put_contents(PATH_TOOT.'.env',$_env);
+        return true;
     }catch (\Exception $e) {
-        return;
+        return false;
     }
 }
 
@@ -89,7 +90,7 @@ return [
             // 是否需要断线重连
             'break_reconnect'   => false,
             // 监听SQL
-            'trigger_sql'       => env('app_debug',true),
+            'trigger_sql'       => env('app_debug',false),
             // 开启字段缓存
             'fields_cache'      => false,
             // 字段缓存路径
@@ -101,7 +102,8 @@ return [
 php;
     try{
         @file_put_contents(PATH_TOOT.'config'.DS.'database.php',$db_str);
+        return true;
     }catch (\Exception $e) {
-        return;
+        return false;
     }
 }

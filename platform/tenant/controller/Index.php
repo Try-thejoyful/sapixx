@@ -1,8 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
+ * @author pillar<ltmn@qq.com>
  * 租户端
  */
 namespace platform\tenant\controller;
@@ -41,9 +42,10 @@ class Index extends Common
     {
         if (IS_POST) {
             $param = [
-                'phone_id'       => $this->request->param('phone_id/s'),
+                'phone_id'       => $this->request->param('phone_id/d'),
                 'login_password' => $this->request->param('password/s'),
-                'captcha'        => $this->request->param('captcha/s')
+                'captcha'        => $this->request->param('captcha/s'),
+                'settemp'        => $this->request->param('settemp/d',0)
             ];
             $this->validate($param, 'Account.login');
             $rel = SystemTenant::where(['phone_id' => $param['phone_id']])->find();
@@ -55,11 +57,27 @@ class Index extends Common
             $rel->save();
             if ($rel) {
                 $this->app->tenant->clearLogin();
+                //批量处理锁定应用
+                $apps_ids = SystemApps::where(['tenant_id' => 1,'is_lock' => 0])->whereTime('end_time','<=',time())->column('id');
+                if(!empty($apps_ids)){
+                    SystemApps::where(['id' => $apps_ids])->update(['is_lock' => 1]);
+                }
+                //读取默认应用
+                $weapp = SystemApps::where(['tenant_id' => 1,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->select();
+                if(!$weapp->isEmpty()){
+                    $this->app->tenant->setApps($weapp->toArray()[0]['id']);
+                }
                 $this->app->tenant->setLogin($rel->id);
+                if($param['settemp'] == 1){
+                    $this->app->tenant->setTempPassword(['user' => $param['phone_id'],'password' => $param['login_password']]);
+                }else{
+                    $this->app->tenant->clearTempPassword();
+                }
                 return enjson(302,['url' => (string)url('tenant/index/index')]);
-            }            
+            }
         } else {
             $view['qrcode'] = Config::get('config.we_account.account');
+            $view['login']  = $this->app->tenant->getTempPassword();
             return view()->assign($view);
         }
     }
@@ -158,7 +176,11 @@ class Index extends Common
     public function getPhoneSms(){
         $phone_id = $this->request->param('phone_id/s');
         $this->validate(['phone_id' => $phone_id],'Account.getsms');
-        return enjson(204,app('sms')->getCode($phone_id));
+        $rel = app('sms')->getCode($phone_id);
+        if(IS_DEBUG){
+            return enjson(202,'Debug验证码:'.$rel['code']);
+        }
+        return enjson(204);
     }
 
     /**
@@ -170,8 +192,12 @@ class Index extends Common
         $this->validate(['phone_id' => $phone_id],'Account.getsms');
         $info = SystemTenant::where(['phone_id' => $phone_id])->find();
         if (!$info) {
-            return enjson(403, '手机号未注册');
+            return enjson(403,'手机号未注册');
         }
-        return enjson(204,app('sms')->getCode($info->phone_id));
+        $rel = app('sms')->getCode($info->phone_id);
+        if(IS_DEBUG){
+            return enjson(202,'Debug验证码:'.$rel['code']);
+        }
+        return enjson(204);
     }
 }

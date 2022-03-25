@@ -1,8 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
+ * @author pillar<ltmn@qq.com>
  * 会员管理
  */
 namespace platform\tenant\controller;
@@ -33,7 +34,7 @@ class User extends Common
                 $condition['is_delete'] = 0;
                 break;
         }
-        $view['list']    = SystemUser::apps()->withSearch(['Keyword'], ['keyword' => $keyword])->where($condition)->order('id desc')->paginate($this->pages);
+        $view['list']    = SystemUser::withSearch(['Keyword'], ['keyword' => $keyword])->where($condition)->apps()->order('id desc')->paginate($this->pages);
         $view['types']   = $types;
         $view['keyword'] = $keyword;
         return view()->assign($view);
@@ -63,11 +64,11 @@ class User extends Common
                 $updata['password'] = password_hash(md5($param['password']),PASSWORD_DEFAULT);
             }
             $this->validate($param,'User.edit');
-            SystemUser::apps()->where(['id' => $param['id']])->update($updata);
+            SystemUser::where(['id' => $param['id']])->apps()->update($updata);
             return enjson(200);
         }else{
             $id = $this->request->param('id/d');
-            $view['info'] = SystemUser::apps()->where(['id' => $id])->find();
+            $view['info'] = SystemUser::where(['id' => $id])->apps()->find();
             return view()->assign($view);
         }
     }
@@ -77,7 +78,7 @@ class User extends Common
      * @param integer $id 用户ID
      */
     public function islock(int $id){
-        $result = SystemUser::apps()->where(['id' => $id])->find();
+        $result = SystemUser::where(['id' => $id])->apps()->find();
         if(!$result){
             return enjson(403);
         }
@@ -86,7 +87,6 @@ class User extends Common
         }
         $result->is_lock = $result->is_lock ? 0 : 1;
         $result->save();
-        SystemUserRuid::uid($result->id)->update(['is_lock' => $result->is_lock]);
         return enjson(200);
     }
 
@@ -95,14 +95,13 @@ class User extends Common
      * @param integer $id 用户ID
      */
     public function delete(int $id){
-        $result = SystemUser::apps()->where(['id' => $id])->find();
+        $result = SystemUser::where(['id' => $id])->apps()->find();
         if(!$result){
             return enjson(403);
         }
         $result->is_delete = 1;
         $result->is_lock   = 1;
         $result->save();
-        SystemUserRuid::uid($result->id)->update(['is_delete' => 1,'is_lock' => 1]);
         return enjson(200);
     }
 
@@ -110,7 +109,7 @@ class User extends Common
      * 溯源
      */
     public function source(int $id){
-        $view['info'] = SystemUser::apps()->where(['id' => $id])->find();
+        $view['info'] = SystemUser::where(['id' => $id])->apps()->find();
         if(!$view['info']){
             $this->error('未找到用户');
         }
@@ -128,7 +127,7 @@ class User extends Common
             $info = SystemUserRelation::pyramid($id);
             return json($info);
         }else{
-            $view['info'] = SystemUser::apps()->where(['id' => $id])->find();
+            $view['info'] = SystemUser::where(['id' => $id])->apps()->find();
             if(!$view['info']){
                 $this->error('未找到用户');
             }
@@ -143,11 +142,11 @@ class User extends Common
      * @return void
      */
     public function client(int $id){
-        $view['info'] = SystemUser::apps()->where(['id' => $id])->find();
+        $view['info'] = SystemUser::where(['id' => $id])->apps()->find();
         if(!$view['info']){
             $this->error('未找到用户');
         }
-        $view['lists'] = SystemUserRuid::apps()->uid($id)->select();
+        $view['lists'] = SystemUserRuid::uid($id)->apps()->select();
         return view()->assign($view);
     }
     
@@ -165,7 +164,7 @@ class User extends Common
             if($uid == $invite){
                 return enjson(403, '当前关系禁止改变');
             }
-            $rel  = SystemUser::apps()->where(['id' => $uid])->find();
+            $rel  = SystemUser::where(['id' => $uid])->apps()->find();
             if(!$rel){
                 return enjson(403, '未找到要操作的用户');
             }
@@ -192,30 +191,11 @@ class User extends Common
             return enjson(403,'关系重排失败');
         }else{
             $id = $this->request->param('id/d');
-            $view['info'] = SystemUser::apps()->where(['id' => $id])->find();
+            $view['info'] = SystemUser::where(['id' => $id])->apps()->find();
             if(!$view['info']){
                 $this->error('未找到用户');
             }
             return view()->assign($view);
-        }
-    }
-
-    /**
-     * 查找用户
-     */
-    public function searchUid(){
-        if(IS_AJAX){
-            $invite = $this->request->param('title/s');
-            $this->validate(['invite' =>$invite],'User.invite');
-            $list = SystemUser::apps()->where(['id' => de_invite_code(strtoupper($invite))])->field('id,nickname,phone,face')->limit(6)->select();
-            $list->filter(function($value){
-                $value->nickname = $value->nickname;
-                $value->phone    = $value->phone;
-                $value->face     = $value->face;
-                $value->id       = $value->id;
-                return $value;
-            });
-            return enjson(200,$list->toArray());
         }
     }
 }

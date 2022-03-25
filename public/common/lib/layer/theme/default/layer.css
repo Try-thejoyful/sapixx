@@ -144,7 +144,7 @@ html #layuicss-layer{display:none;position:absolute;width:1989px}
 /*提示*/
 .layer-toast{height: 50px;background: none;}
 .layer-toast .layui-layer-content{display: flex;justify-content: flex-start;padding:12px;border-radius: 6px;background: #FFF;}
-.layer-toast .nprogress{background: #3491FA;position:absolute;z-index: 99999999;bottom: 0px;left: 0px;width: 100%;height: 2px;animation:nprogress 1500ms linear;box-shadow: rgba(0, 0, 0, 0.15) 0px 4px 24px, rgba(0, 0, 0, 0.05) 0px 2px 6px;}
+.layer-toast .nprogress{background: #3491FA;position:absolute;z-index: 99999999;bottom: 0px;left: 0px;width: 100%;height: 2px;animation:nprogress 3000ms linear;box-shadow: rgba(0, 0, 0, 0.15) 0px 4px 24px, rgba(0, 0, 0, 0.05) 0px 2px 6px;}
 .layer-toast .layer-toast-icon{padding-right:12px;}
 .layer-toast .layer-toast-body{font-size: 14px;font-weight: 600;color: #1c1f23;line-height:26px;}
 .layer-toast .layui-layer-setwin{top:18px;}
@@ -155,7 +155,7 @@ html #layuicss-layer{display:none;position:absolute;width:1989px}
 /* 通知 */
 .layer-notice{min-width:300px;background: none;padding-top: 20px;padding-right: 20px;}
 .layer-notice .layui-layer-content{position:relative;display: flex;justify-content: flex-start;background: #FFF;padding: 14px 14px 14px 10px;border-radius: 6px;box-shadow: rgba(0, 0, 0, 0.15) 0px 4px 24px, rgba(0, 0, 0, 0.05) 0px 2px 6px;}
-.layer-notice .nprogress{background: #3491FA;position:absolute;z-index: 99999999;bottom: 0px;left: 0px;width: 100%;height: 2px;animation:nprogress 1500ms linear}
+.layer-notice .nprogress{background: #3491FA;position:absolute;z-index: 99999999;bottom: 0px;left: 0px;width: 100%;height: 2px;animation:nprogress 3000ms linear}
 .layer-notice .layer-notice-icon{padding-right:12px;}
 .layer-notice .layui-notice-title{font-size: 14px;font-weight: 600;color: #1c1f23;margin-bottom:6px}
 .layer-notice .layui-notice-disc{font-size: 14px;color:rgb(28,31,35,0.6);}

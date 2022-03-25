@@ -10,24 +10,32 @@
             </div>
         </div>
     </div>
-    <div class="toast toast-warning">启用微信服务模式和支付不涉及退款、付款到零钱等业务为了支付安全不建议上传证书。</div>
     <div class="card-body">
-        <form id="form" action="{:url('apps/configWechatPay')}">
+    <div class="toast toast-warning">平台服务商/自助服务商两种模式只能使用其中一种</div>
+    <form id="form" action="{:url('apps/configWechatPay')}">
             <div class="form-group">
-                <label class="form-label">启用微信服务商模式</label>
+                <label class="form-label">平台服务商模式</label>
+                <label class="form-switch"><input type="checkbox" name="is_platform_psp" value="1" {if isset($info.is_platform_psp) && $info.is_platform_psp == 1}checked{/if}><i class="form-icon"></i> </label>
+            </div>
+            <div class="form-group">
+                <label class="form-label">自助服务商模式</label>
                 <label class="form-switch"><input type="checkbox" name="is_psp" value="1" {if isset($info.is_psp) && $info.is_psp == 1}checked{/if}><i class="form-icon"></i> </label>
             </div>
             <div class="form-group">
                 <label class="form-label">APPID</label>
-                <input data-rule="required" class="form-input" type="text" name="appid" value="{$info.appid??''}"/>
+                <input disabled  class="form-input" type="text" name="appid" value="无需填写,自动绑定接入终端配置中的公众号/小程序APPID"/>
             </div>
             <div class="form-group">
                 <label class="form-label">商户号</label>
-                <input data-rule="required" class="form-input" type="text" name="mchid" value="{$info.mchid??''}"/>
+                <input data-rule="required;letters_num" class="form-input" type="text" name="mchid" value="{$info.mchid??''}"/>
+            </div>
+            <div class="toast toast-warning">
+                <p>1、启用服务模式后以下信息无需配置,以服务商配置为准</p>
+                <p>2、支付不涉及退款、付款到零钱等业务的为了支付安全不建议上传证书。</p>
             </div>
             <div class="form-group">
                 <label class="form-label">API密钥</label>
-                <input autocomplete="off" data-rule="required" class="form-input" type="text" name="secret" value="{$info.secret??''}"/>
+                <input autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="secret" value="{$info.secret??''}"/>
             </div>
             <div class="form-group">
                 <label class="form-label">证书Cert</label>
@@ -44,7 +52,7 @@
                 </div>
             </div>
             <div class="form-group mt-24">
-                <button type="submit" class="btn btn-block">确定</button>
+                <button type="submit" class="btn" primary>保存配置</button>
             </div>
         </form>
     </div>
@@ -55,10 +63,10 @@
 Do('form','upload',function () {
     $('#form').isForm();
     $('#cert').upload({multiple:false,private:true},(rel)=>{
-        $("input[name='cert']").val(rel.data)
+        $("input[name='cert']").val(rel.url)
     });
     $('#certkey').upload({multiple:false,private:true},(rel)=>{
-        $("input[name='certkey']").val(rel.data)
+        $("input[name='certkey']").val(rel.url)
     });
 });
 </script>

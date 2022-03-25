@@ -1,6 +1,9 @@
 (function ($) {
-    $.fn.isForm = function (options,callback){
-        var options = $.extend({ type: 'POST', title: '友情提示'}, options);
+    $.fn.isForm = function (options, callback) {
+        var param = {type:'POST',datatype:"json",headers: {"X-SOFT-NAME": "SAPI++ SaaS Framework", 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}};
+        if (typeof options !== 'function') {
+            param = $.extend(param,options); 
+        }
         return this.each(function () {
             //查找表单中的对象
             $(".ui-date").length > 0 && $(this).find('.ui-date').inputDate()   //时间选择器
@@ -8,13 +11,12 @@
             $(this).validator({focusCleanup:true,valid:function (form) {
                 var that = this,index = window.hasOwnProperty('name')?parent.layer.getFrameIndex(window.name):0;
                 that.holdSubmit();
-                $(form).ajaxSubmit({type:'POST',dataType:"json",timeout:3000,async:true,headers: {"X-SOFT-NAME":"SAPI++ SaaS Framework",'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                $(form).ajaxSubmit({type:param.type,dataType:param.datatype,headers:param.headers,timeout:3000,async:true,
                     success: (rel) => {
-                        var time =  rel.hasOwnProperty('time')?rel.time:1000;
                         switch (rel.code) {
                             case 200://提示并跳转或静默
                                 parent.layer.close(index);
-                                parent.layer.toast(rel.message, { 'skin': 'success', time: time });
+                                parent.layer.toast(rel.message, {'skin': 'success'});
                                 if (rel.hasOwnProperty('is_parent') && rel.is_parent == true) {
                                     true == rel.hasOwnProperty('url') && parent.window.location.replace(rel.url);
                                 } else {
@@ -33,10 +35,10 @@
                                 }
                                 break;
                             default://失败
-                                parent.layer.toast(rel.message,{skin:'warning',time:time});
+                                parent.layer.toast(rel.message,{skin:'warning'});
                                 break;
                         }
-                        "function" == typeof callback && callback(rel);
+                        "function" == typeof options ? options(rel) : "function" == typeof callback && callback(rel);
                         that.holdSubmit(false);
                         return false;
                     }, error: function (rel) {

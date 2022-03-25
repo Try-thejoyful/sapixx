@@ -1,9 +1,18 @@
 {extend name="./layout" /}
+{block name='style'}
+<style type="text/css">
+    .tile-icon{position: relative;}
+    .tile-icon .btn{position: absolute;left:0px;bottom:0px;opacity:.8;}
+</style>
+{/block}
 {block name='main'}
 <div class="card">
     <div class="card-header">
-        <div class="tile tile-centered">
-            <div class="tile-icon"><img class="w50 rounded img-responsive" src="{$apps.logo}"></div>
+        <div class="tile">
+            <div class="tile-icon w70 h70">
+                <img class="w70 rounded img-responsive logo" src="{$apps.logo}">
+                <button type="button" class="btn btn-sm" id="logo" gray icon><i class="icon bi-pencil"></i></button>
+            </div>
             <div class="tile-content">
                 <div class="tile-title">{$apps.title}</div>
                 <div class="tile-subtitle text-gray">{$apps.about}</div>
@@ -12,6 +21,7 @@
     </div>
     <div class="card-body">
         <form id="form" action="{:url('apps/edit')}">
+            <input type="hidden" name="logo" value=""/>
             <div class="form-group">
                 <label class="form-label">应用名称</label>
                 <input autocomplete="off" data-rule="required" class="form-input" type="text" name="title" value="{$apps.title}"/>
@@ -21,7 +31,7 @@
                 <textarea autocomplete="off" data-rule="required" class="form-input h60" type="text" name="about" />{$apps.about}</textarea>
             </div>
             <div class="form-group">
-                <button type="submit" class="btn btn-block" >确定</button>
+                <button type="submit" class="btn btn-block" primary outline>确定</button>
             </div>
         </form>
     </div>
@@ -29,9 +39,13 @@
 {/block}
 {block name='js'}
 <script type="text/javascript">
-Do('base','form','date',function () {
+Do('base','form','date','upload',function () {
     $('#form').isForm();
     $('.win').win();
+    $('#logo').upload({multiple:false},(rel)=>{
+        $("input[name='logo']").val(rel.url)
+        $(".logo").attr("src",rel.url);
+    });
 });
 </script>
 {/block}

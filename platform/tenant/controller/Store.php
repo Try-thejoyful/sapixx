@@ -1,8 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
+ * @author pillar<ltmn@qq.com>
  * 应用商店
  */
 namespace platform\tenant\controller;
@@ -35,6 +36,7 @@ class Store extends Common{
                 'title'        => $this->request->param('title/s'),
                 'about'        => $this->request->param('about/s'),
                 'safepassword' => $this->request->param('safepassword/s'),
+                'agree'        => $this->request->param('agree/d',0)
             ];
             $this->validate($data,'Apps.onbuy');
             //判断安全密码是否正确

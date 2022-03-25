@@ -1,7 +1,7 @@
 {extend name="./layout" /}
 {block name="main"}
 <div class="cols">
-    <div class="col col-6 col-xl-12">
+    <div class="col col-5">
         <div class="card h120">
             <div class="card-body">
                 <div class="tile tile-centered">
@@ -17,7 +17,7 @@
             </div>
         </div>
     </div>
-    <div class="col col-6 col-xl-12">
+    <div class="col col-7">
         <div class="card h120">
             <div class="card-body cols">
                 <div class="col">
@@ -41,59 +41,54 @@
 <div class="card mt-16">
     <div class="card-header">
         <div class="cols">
-            <div class="col space space-align-center text-bold"><i class="icon bi-shuffle icon-2x mr-8"></i>应用接入</div>
-            <div class="col col-auto btn-group btn-group-block">
-                <div class="dropdown dropdown-right"> 
-                    <button class="btn btn-sm dropdown-toggle" outline primary>创建/编辑接口 <i class="icon bi-caret-down-fill"></i></button>
-                    <ul class="menu">
-                        <li class="menu-item"><a href="{:url('apps/apiWechatMp')}">微信公众号</a></li>
-                        <li class="menu-item"><a href="{:url('apps/apiWechatApp')}">微信小程序</a></li>
-                    </ul>
-                </div>
+            <div class="col space space-align-center text-bold"><i class="icon bi-shuffle icon-2x mr-8"></i>接入终端</div>
+            <div class="col col-auto btn-group">
+                <a primary outline class="btn" href="{:url('apps/apiWechat',['type' => 'wechatmp'])}" >{$app.config.is_open_wechat?'授权微信公众号':'微信公众号'}</a>
+                <a  primary outline class="btn" href="{:url('apps/apiWechat',['type' => 'wechatapp'])}" >{$app.config.is_open_wechat?'授权微信小程序':'微信小程序'}</a>
             </div>
         </div>
     </div>
+    
    <div class="card-body">
        <table class="table table-hover">
-           <thead><tr><th class="w140">接入类型</th><th class="w200">api_id</th><th>api_secret</th><th class="w200">AppID</th><th>AppSecret</th><th class="w80">配置</th></tr></thead>
+           <thead><tr><th class="w140">接入终端</th><th class="w80">client_id</th><th class="w200">api_id</th><th>api_secret</th><th class="w160">AppID</th><th>AppSecret</th><th class="w140">配置</th></tr></thead>
            <tbody>
             {empty name="lists"}
-            <tr><td colspan="6"><div class="empty"><div class="empty-icon text-primary"><i class="icon bi-shuffle"></i></div><p class="empty-title text-bold">请创建/编辑接口</p><p class="empty-subtitle">你还没有创建任何第三方平台接入秘钥信息</p></div></td></tr>
+            <tr><td colspan="{$Think.const.IS_DEBUG?'7':'6'}"><div class="empty"><div class="empty-icon text-primary"><i class="icon bi-shuffle"></i></div><p class="empty-title text-bold">请创建/编辑接口</p><p class="empty-subtitle">你还没有创建任何第三方平台接入秘钥信息</p></div></td></tr>
             {else /}
             {foreach $lists as $vo}<tr>
                <td>
                     <div class="tile tile-centered">
                         <div class="tile-icon"><img class="w40 rounded img-responsive" src="{$vo.logo}"></div>
-                        <div class="tile-content"><div class="tile-title">{$vo.title}</div></div>
+                        <div class="tile-content"><div class="tile-title">{$vo.name}</div></div>
                     </div>
                 </td>
+                <td>{$vo.id_code}</td>
                 <td>{$vo.api_id}</td>
                 <td>{$vo.api_secret}</td>
                 <td>{$vo.appid}</td>
-                <td>{$vo.secret}</td>
+                <td>{:app('util')->msubstr($vo.secret)}</td>
                 <td>
-                    {if $vo->getData('title') == 'wechatapp'}
-                        <a class="btn {$apps.app.config.is_open_wechat && $vo.appid?'text-error badge online':'offline'}"  data-badge href="{:url('apps/apiWechatApp')}">
-                            {$apps.app.config.is_open_wechat?($vo.appid?($vo.release.is_update?'升级':'发布'):'授权'):'配置'}
-                        </a>
+                    <div class="btn-group">
+                    <a gray class="btn" href="{:url('apps/apiWechat',['type' => $vo.title])}">配置</a>
+                    {if $app.config.is_open_wechat}
+                        {if $vo.title == 'wechatapp'}<a gray class="btn {$vo.config?'text-success':'text-error'}" href="{:url('wechat/wechatapp',['type' => $vo.title])}">{$vo.config?($vo.send?($app.config.open_wechat_tpl_id>$vo.send.tpl_id?'升级':'管理'):'发布'):'授权'}</a>{/if}
+                        {if $vo.title == 'wechatmp'}<a gray class="btn {$vo.config?'text-success':'text-error'}" href="{:url('wechat/wechatmp',['type' => $vo.title])}">{:$vo.config?'管理':'授权'}</a>{/if}
+                    {else}
+                        <span disabled class="btn">授权</span>
                     {/if}
-                    {if $vo->getData('title') == 'wechatmp'}
-                        <a class="btn {$apps.app.config.is_open_wechat && $vo.appid?'badge online':'offline'}" href="{:url('apps/apiWechatMp')}">
-                            {$apps.app.config.is_open_wechat?'授权':'配置'}
-                        </a>
-                    {/if}
+                    </div>
                 </td>
-           </tr>{/foreach}
-           {/empty}
-        </tbody>
+           </tr>
+           {/foreach}{/empty}</tbody>
        </table>
    </div>
 <!-- 判断是否显示支付配置 -->
     {if $configs.is_wechatpay or $configs.is_alipay}
-    <div class="card-header"><div class="space space-align-center text-bold"><i class="icon bi-credit-card icon-2x mr-8"></i>支付配置</div></div>
+    <div class="card-header"><div class="space space-align-center text-bold"><i class="icon bi-credit-card icon-2x mr-8"></i>应用配置</div></div>
     <div class="card-body">
         <table class="table table-hover table-space">
-            <thead><tr><th>支付接入</th><th class="w80">配置</th></tr></thead>
+            <thead><tr><th>配置类型</th><th class="w80">配置</th></tr></thead>
             <tbody>
                 {if $configs.is_wechatpay}
                 <tr>
@@ -135,6 +130,18 @@
                     <td><a class="btn" href="{:url('apps/configAlipay')}">配置</a></td>
                 </tr>
                 {/if}
+                <tr>
+                    <td>
+                        <div class="tile tile-centered">
+                            <div class="tile-icon"><img class="w40 rounded img-responsive" src="__PUBLIC__/img/img.svg"></div>
+                            <div class="tile-content">
+                                <div class="tile-title">对象储存</div>
+                                <div class="tile-subtitle text-gray">支持阿里云OSS、腾讯云COS、七牛云Kodo三种对象存储服务,云提供全网加速CDN服务,对你的应用加载有非常明显的提速。</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><a class="btn" href="{:url('apps/configStorage')}">配置</a></td>
+                </tr>
             </tr>
             </tbody>
         </table>

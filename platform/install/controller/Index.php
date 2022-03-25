@@ -1,8 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
+ * @author pillar<ltmn@qq.com>
  * 平台安装器
  */
 namespace platform\install\controller;
@@ -31,11 +32,14 @@ class Index extends BaseController
     */
     public function index($i = '')
     {
-        $view['version']   = version_compare(PHP_VERSION,'8.0.0','>=')?'check-square' : 'x-square';
+        $view['version']   = version_compare(PHP_VERSION,'8.0.2','>=')?'check-square' : 'x-square';
         $view['pdo']       = extension_loaded('pdo')?'check-square' : 'x-square';
         $view['pdo_mysql'] = extension_loaded('pdo_mysql')?'check-square' : 'x-square';
         $view['gd']        = extension_loaded('gd')?'check-square' : 'x-square';
         $view['dom']       = extension_loaded('dom')?'check-square' : 'x-square';
+        $view['dom']       = extension_loaded('dom')?'check-square' : 'x-square';
+        $view['fileinfo']  = extension_loaded('fileinfo') ?'check-square':'x-square';
+        $view['sodium']    = extension_loaded('sodium') ?'check-square':'x-square';
         $view['config']    = is_writable(PATH_TOOT.'config')?'check-square': 'x-square';
         $view['runtime']   = is_writable(PATH_RUNTIME)?'check-square': 'x-square';
         $view['res']       = is_writable(PATH_RES)?'check-square' : 'x-square';
@@ -88,8 +92,9 @@ class Index extends BaseController
                 }
                 $link->select_db($param['DB_NAME']);
                 $param['DB_PREFIX'] = 'ai_';
-                write_config($param);
-                write_database($param);
+                if(!write_config($param) && !write_database($param)){
+                    return enjson(0,'配置文件写入错误');
+                }
                 //开始安装
                 $array = Sql::sqlAarray($install_sql,DB_PREFIX);
                 foreach ($array as $sql) {

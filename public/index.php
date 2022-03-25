@@ -8,8 +8,8 @@
  */
 
 namespace think;
-if (version_compare(PHP_VERSION, '8.0.0', '<')) {
-    echo '请升级您的PHP版本，要求：PHP >= 8.0.0，当前版本为 ' . PHP_VERSION;
+if (version_compare(PHP_VERSION, '8.0.2', '<')) {
+    echo '请升级您的PHP版本，要求：PHP >= 8.0.2，当前版本为 ' . PHP_VERSION;
     exit;
 }
 require __DIR__ . '/../vendor/autoload.php';

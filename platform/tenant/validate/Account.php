@@ -1,8 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
+ * @author pillar<ltmn@qq.com>
  * 帐号管理
  */
 namespace platform\tenant\validate;
@@ -17,8 +18,8 @@ class Account extends Validate
         'sms_code'              => 'require',
         'phone_id'              => 'require|mobile',
         'username'              => 'require',
-        'login_password'        => 'require',
-        'password'              => 'require|length:6,18|confirm:repassword',
+        'login_password'        => 'require|alphaDash|length:6,18',
+        'password'              => 'require|alphaDash|length:6,18|confirm:repassword',
         'repassword'            => 'require',
         'safe_password'         => 'require|integer|length: 6',
         'safe_password'         => 'require|confirm:safe_password_confirm',
@@ -35,7 +36,9 @@ class Account extends Validate
         'phone_id.mobile'               => '手机号不正确',
         'login_password'                => '请输入登录密码',
         'username'                      => '用户名必须填写',
-        'password'                      => '密码必须填写,输入密码不一致',
+        'password.require'              => '密码必须填写或输入密码不一致',
+        'password.length'               => '密码不能小于6位',
+        'password.alphaDash'            => '密码仅支持字母和数字，下划线_及破折号-',
         'repassword'                    => '两次密码输入不一致',
         'safe_password.require'         => '请输入安全密码',
         'safe_password.integer'         => '安全密码只能输入6位数字',
@@ -50,7 +53,7 @@ class Account extends Validate
     ];
 
     protected $scene = [
-        'password'     => ['login_password', 'password', 'repassword'],          //修改密码
+        'password'     => ['login_password','password', 'repassword'],//修改密码
         'safepassword' => ['sms_code','safe_password', 'safe_password_confirm'],  //修改安全密码
         'recharge'     => ['money','agree'], //充值
         'getsms'       => ['phone_id'], //验证手机号

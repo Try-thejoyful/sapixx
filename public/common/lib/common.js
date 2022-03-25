@@ -53,12 +53,12 @@
     };
     //随机字符串
     $.fn.randomWord = function (options) {
-        var options = $.extend({len:43,min:43,max:43,dom:this},options);
+        var options = $.extend({len:43,dom:this},options);
         $(this).click(function () {
             var str = "", range = options.min;
             var arr = ['0','1','2','3','4','5','6','7','8','9','a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z','A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
             if(options.len){
-                range = Math.round(Math.random() * (options.max-options.min)) + options.min;
+                range = Math.round(Math.random() * (options.len-options.len)) + options.len;
             }  
             for(var i=0; i < range; i++){
                 pos = Math.round(Math.random() * (arr.length-1));
@@ -142,6 +142,7 @@
                 }
             });
             return false;
+        
         })
     };
 })(jQuery);

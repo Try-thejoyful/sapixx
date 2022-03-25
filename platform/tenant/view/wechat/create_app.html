@@ -1,0 +1,35 @@
+{extend name="./layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-body">
+        <form id="form" action="{:url('wechat/createApp')}">
+            <div class="form-group">
+                <label class="form-label">注册名称</label>
+                <input class="form-input" data-rule="required" type="text" name="company_name" value="{$info.company_name??''}" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">企业代码</label>
+                <input class="form-input" data-rule="required"type="text" name="company_id" value="{$info.company_id??''}" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">法人姓名</label>
+                <input class="form-input" data-rule="required" type="text" name="company_legal" value="{$info.company_legal??''}" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">法人微信号</label>
+                <input class="form-input" data-rule="required" type="text" name="company_wechat" value="{$info.company_wechat??''}" />
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-block" primary outline>提交申请</button>
+            </div>
+        </form>
+    </div>
+</div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+    Do('form',function () {
+        $('#form').isForm();
+    });
+</script>
+{/block}

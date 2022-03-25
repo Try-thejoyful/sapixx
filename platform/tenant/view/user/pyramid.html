@@ -1,9 +1,14 @@
 {extend name="./layout" /}
+{block name='style'}
+<style>
+    .scrollbar{max-height:350px;min-height:300px;overflow-y: auto;}
+</style>
+{/block}
 {block name='main'}
 <div class="card mb-8">
     <div class="card-body">
         <div class="tile tile-centered">
-            <div class="tile-icon"><img class="w50 rounded" src="{$info.face}"></div>
+            <div class="tile-icon"><img class="w50 rounded img-responsive" src="{$info.face}"></div>
             <div class="tile-content">
                 <div class="tile-title">{$info.nickname}</div>
                 <small class="tile-subtitle">{if $info.phone}<span class="text-primary"><i class="icon bi-phone"></i>{$info.phone}</span>{/if}</small>
@@ -14,7 +19,7 @@
 {if $people_num}
 <div class="card">
     <div class="toast toast-warning">伞下共 <span class="fn-fb text-error">{$people_num}</span> 个用户</div>
-    <div class="card-body" style="min-height:300px;"><ul id="ztree" class="ztree"></ul></div>
+    <div class="card-body scrollbar"><ul id="ztree" class="ztree"></ul></div>
 </div>
 {else /}
 <div class="empty">

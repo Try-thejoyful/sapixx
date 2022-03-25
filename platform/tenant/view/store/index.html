@@ -2,7 +2,8 @@
 {block name='main'}
 <div class="cols">
 {foreach $list as $vo}
-    <div class="col col-4 col-xl-6 col-sm-12">
+{if !empty($vo.config)}
+    <div class="col col-4 col-xl-6 col-sm-12 pb-16">
     <div class="card">
         <div class="card-header">
             <div class="tile">
@@ -27,6 +28,7 @@
         </div>
     </div> 
     </div>
+    {/if}
     {/foreach}
 </div>
 <div class="{$list->hasPages()?'card-footer mt-8':'d-hide'}">{$list|raw}</div>

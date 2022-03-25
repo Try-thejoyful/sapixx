@@ -3,7 +3,7 @@
 <div class="card mb-8">
     <div class="card-body">
         <div class="tile tile-centered">
-            <div class="tile-icon"><img class="w50 rounded" src="{$info.face}"></div>
+            <div class="tile-icon"><img class="w50 rounded img-responsive" src="{$info.face}"></div>
             <div class="tile-content">
                 <div class="tile-title">{$info.nickname}</div>
                 <small class="tile-subtitle">{if $info.phone}<span class="text-primary"><i class="icon bi-phone"></i>{$info.phone}</span>{/if}</small>
@@ -13,7 +13,7 @@
 </div>
 <div class="card">
     <form id="form" action="{:url('user/reset')}">
-    <div class="card-body h180">
+    <div class="card-body h350">
         <input type="hidden" name="uid" value="{$Request.param.id}" />
         <div class="form-group">
             <label class="form-label">移动到用户</label>
@@ -33,21 +33,20 @@ Do('form','select',() => {
     function format(data) {
         if (!data.id) return data.text;
         return '<div class="tile tile-centered">'+
-            '<div class="tile-icon"><img class="w20 rounded img-responsive" src="'+data.face+'"></div>'+
+            '<div class="tile-icon"><img class="w40 rounded img-responsive" src="'+data.face+'"></div>'+
             '<div class="tile-content">'+
             '<div class="tile-title">'+data.nickname+' <span class="text-tiny"><i class="icon bi-phone"></i> '+data.phone+'</span></div>'+
             '</div>'
     }
     $('#invite').select2({
-        language:{noResults:() => { return"未找到结果,请输入用户邀请码"} ,inputTooShort:()=>{ return"请输入用户邀请码,查找用户" }},
+        language:'zh-CN',
         templateResult: format,
         templateSelection: format,
-        minimumInputLength:4,
         escapeMarkup:(markup)=>{ return markup; }, 
         ajax:{
-            url: "{:url('user/searchUid')}",
-            dataType: 'json',
-            data:(params)=>{return{title:params.term}},
+            delay:500,
+            url: "{:url('user/selectUser')}",
+            data:(params)=>{return{keyword:params.term}},
             processResults:(rel)=> {return {results: rel.data}}
         }
     })

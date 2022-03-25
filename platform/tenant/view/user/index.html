@@ -3,7 +3,7 @@
 <div class="card">
     <div class="card-header">
         <div class="cols">
-            <div class="col space space-align-center">会员列表</div>
+            <div class="col space space-align-center text-bold"><i class="icon bi-card-list icon-3x mr-8"></i> 会员列表</div>
             <div class="col col-auto">
                 <form id="search" action="{:url('user/index')}" class="input-group">
                     <input type="hidden" name="types" value="{$types}" />
@@ -34,16 +34,16 @@
                     <td class="text-center">{$vo.invite_code}</td>
                     <td>
                         <div class="tile tile-centered">
-                            <div class="tile-icon"><img class="w40 rounded" src="{$vo.face}"></div>
+                            <div class="tile-icon"><img class="w40 rounded img-responsive" src="{$vo.face}"></div>
                             <div class="tile-content">
                                 <div class="tile-title">{$vo.nickname} <span class="label label-sm label-rounded text-tiny">{$vo.sex}</span> </div>
                                 <small class="tile-subtitle">{$vo.phone}</small>
                             </div>
                             <div class="tile-action btn-group">
-                                <button outline primary class="win btn text-normal" url="{:url('user/client',['id'=>$vo.id])}">来源</button>
-                                <button outline primary class="win btn text-normal" url="{:url('user/pyramid',['id'=>$vo.id])}">伞下</button>
-                                <button outline primary class="win btn text-normal" url="{:url('user/source',['id'=>$vo.id])}">溯源</button>
-                                <button outline primary class="win btn text-normal" url="{:url('user/reset',['id'=>$vo.id])}">重排</button>
+                                <button outline primary class="win btn-sm btn text-normal" url="{:url('user/client',['id'=>$vo.id])}">来源</button>
+                                <button outline primary class="win btn-sm btn text-normal" url="{:url('user/pyramid',['id'=>$vo.id])}">伞下</button>
+                                <button outline primary class="win btn-sm btn text-normal" url="{:url('user/source',['id'=>$vo.id])}">溯源</button>
+                                <button outline primary class="win btn-sm btn text-normal" url="{:url('user/reset',['id'=>$vo.id])}">重排</button>
                             </div>
                         </div>
                     </td>

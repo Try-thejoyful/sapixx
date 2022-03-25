@@ -1,14 +1,17 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
+ * @author pillar<ltmn@qq.com>
  * 帐号管理
  */
 namespace platform\tenant\controller;
 use base\model\SystemTenant;
 use base\model\SystemApps;
 use base\model\SystemTenantBill;
+use think\facade\Cookie;
+use time\Time;
 
 class Account extends Common{
 
@@ -17,8 +20,7 @@ class Account extends Common{
      * @return \think\response\View
      */
     public function index(int $types = 0,int $money = 0){
-        //应用
-        $apps = SystemApps::where(['tenant_id'=>$this->request->tenant->id,'is_lock'=>$types])->order('id desc')->select();
+        $apps = SystemApps::where(['tenant_id'=>$this->request->tenant->id,'is_lock'=>$types])->order('is_default desc,id desc')->select();
         $apps->filter(function($value){
             $value->logo = $value->logo ?: DAMAIN."static/{$value->app->appname}/logo.png";
             return $value;
@@ -82,6 +84,33 @@ class Account extends Common{
         }
     }
 
+    public function bindWechat()
+    {
+        if (IS_AJAX) {
+            $param = [
+                'sms_code' => $this->request->param('sms_code/d'),
+                'phone_id' => $this->request->param('phone_id/d'),
+            ];
+            $this->validate($param,'Account.phone');
+            if(!app('sms')->isCode($param['phone_id'],$param['sms_code'])){
+                return enjson(403,'验证码错误');
+            }
+            $rel = SystemTenant::where(['phone_id' => $param['phone_id']])->find();
+            if($rel){
+                return enjson(403,'手机号重复');
+            }
+            $data['phone_id'] = $param['phone_id'];
+            $data['id']       = $this->request->tenant->id;
+            SystemTenant::update($data);
+            return enjson(200,['url' => (string)url('account/index')]);
+        } else {
+            $view['breadcrumb'] = [['name' =>'控制台'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'绑定微信']];
+            return view()->assign($view);
+        }
+    }
+
+
+
     /**
      * 修改密码
      */
@@ -130,7 +159,6 @@ class Account extends Common{
         }
     }
 
-
     /**
      * 账户充值
      * @return \think\response\View
@@ -147,6 +175,68 @@ class Account extends Common{
             return view()->assign($view);
         }
     } 
+
+    
+    /**
+     * 应用续期
+     * @return \think\response\View
+     */
+    public function appsRenewal(){
+        if(IS_POST){
+            $data = [
+                'apps_id'      => $this->request->param('apps_id/d'),
+                'safepassword' => $this->request->param('safepassword/s'),
+                'agree'        => $this->request->param('agree/d',0)
+            ];
+            $this->validate($data,'Apps.renewal');
+            if(!password_verify(md5($data['safepassword']),$this->request->tenant->safe_password)) {
+                return enjson(403,'你输入的安全密码不正确');
+            }
+            //读取应用
+            $apps  = SystemApps::where(['id' => $data['apps_id']])->find();
+            if (empty($apps)) {
+                return enjson(403,'未找到你开通的应用');
+            }
+            //判断帐号额度,如果价格<=0,就不在查询数据库
+            if ($apps->app->price > 0) {
+                $price = $apps->app->price;
+                if(!empty($this->request->tenant->agent)){
+                    $price = money($apps->app->price*$this->request->tenant->agent->discount/10);
+                }
+                if (!SystemTenant::moneyDec($this->request->tenant->id,$price)) {
+                    return enjson(403,'续期余额不足,请先充值');
+                }
+                //增加账单
+                SystemTenantBill::create(['tenant_id' => $this->request->tenant->id,'state' => 1,'money' => -$price,'message' => '续期'.$apps->title.'应用','order_sn' => uuid()]);
+            }
+            $apps->end_time = Time::daysAfter(365,$apps->getData('end_time'));
+            $apps->is_lock  = 0;
+            $apps->save();
+            return enjson(200,'成功续期一年',['url' => (string)url('account/index')]);
+        }else{
+            $id = $this->request->param('id/d');
+            $apps = SystemApps::where(['tenant_id'=>$this->request->tenant->id,'id' => $id])->find();
+            if(empty($apps)){
+                $this->error('未找到续期应用');
+            }
+            $apps->logo   = $apps->logo ?: DAMAIN."static/{$apps->app->appname}/logo.png";
+            $view['info'] = $apps;
+            $view['breadcrumb'] = [['name' =>'控制台'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>$apps->title],['name' =>'应用续期']];
+            return view()->assign($view);
+        }
+    } 
+
+    /**
+     * 设置为默认应用
+     *
+     * @param integer $id
+     * @return void
+     */
+    public function setDefault(int $id){
+        SystemApps::where(['tenant_id' =>$this->request->tenant->id])->update(['is_default' => 0]);
+        SystemApps::where(['id' => $id,'tenant_id' =>$this->request->tenant->id])->update(['is_default' => 1]);
+        return enjson(200);
+    }
 
     /**
      * 检测手机号是否重复
@@ -182,6 +272,7 @@ class Account extends Common{
         return enjson(204,$sms);
     }
 
+
     /**
      * 切换管理已开通的应用
      * @param integer $id 用户ID
@@ -194,5 +285,43 @@ class Account extends Common{
         $this->app->tenant->clearApps();
         $this->app->tenant->setApps($rel->id);
         return enjson(204);
+    }
+
+    /**
+     * 生成绑定二维码
+     * @return void
+     */
+    public function bindWechatQrcode(){
+        $rel = app('wechat')->data([
+            'expire_seconds' => 60,
+            'action_name'    => 'QR_STR_SCENE',
+            'action_info'    => [
+                'scene' => [
+                    'scene_str' => input('scene/s','login')
+                ]
+            ]
+        ],'admin')->postJson('cgi-bin/qrcode/create');
+        if($rel['code'] == 200){
+            Cookie::set('login_ticket',$rel['data']['ticket'],$rel['data']['expire_seconds']);
+            return enjson(204,['url' => $rel['url']]);
+        }
+        return json($rel);
+    }
+
+    /**
+     *检查绑定是否成功
+     */
+    public function checkWechatQrcode(){
+        if(Cookie::has('login_ticket')){
+            $ticket = Cookie::get('login_ticket');
+            $tenant = $this->request->tenant;
+            if($ticket == $tenant->ticket){
+                $tenant->ticket = null;
+                $tenant->save();
+                Cookie::delete('login_ticket');
+                return enjson(200,['url' => (string)url('tenant/account/index')]); 
+            }
+        }
+        return enjson(204); 
     }
 }
