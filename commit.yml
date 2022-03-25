@@ -3,2385 +3,1076 @@ branches: {
   }
 fileChange:
   /vendor:
-    newFile: !uuid 'd86a8e5afd2d4bd08cc9536e0e8607b98515c39a'
-    oldFile: !uuid '94f025c254dd3e9a289ba6cedfc88c6977177d32'
-  /vendor/opis:
+    newFile: !uuid 'cfb6485187b3f1ee8c6d4c910619fac6e895ed39'
+    oldFile: !uuid 'd86a8e5afd2d4bd08cc9536e0e8607b98515c39a'
+  /vendor/psr:
+    newFile: !uuid 'aefa3d5499a3146da71803b66ce80bfcb48d3329'
+    oldFile: !uuid '08bb9c4c75585f6243a10a0a56539f77c2a6b865'
+  /vendor/psr/event-dispatcher:
     newFile: null
-    oldFile: !uuid '559672b805feae47d014b82dc78be0acc4468fb8'
-  /vendor/opis/closure:
+    oldFile: !uuid '6414ebc3e8c0a3bdde04e390cbe1c013994466ae'
+  /vendor/psr/event-dispatcher/.editorconfig:
     newFile: null
-    oldFile: !uuid 'eee2c4e1beafafb0bd2e267a5cd2021011ed290b'
-  /vendor/opis/closure/CHANGELOG.md:
+    oldFile: !uuid '164f092d66af0ce1153a2f07554183b05581367a'
+  /vendor/psr/event-dispatcher/.gitignore:
     newFile: null
-    oldFile: !uuid '16c9e3daed85998fd1203014a88ab09773bb20af'
-  /vendor/opis/closure/LICENSE:
+    oldFile: !uuid '3a9875b460f3bab5c185900528ba5efe1a18de33'
+  /vendor/psr/event-dispatcher/LICENSE:
     newFile: null
-    oldFile: !uuid '9c0a19ba2a068a52af78df5a80cc7ce7706dbad3'
-  /vendor/opis/closure/NOTICE:
+    oldFile: !uuid '3f1559b2ad6a91d451af17c73208f58984d08e66'
+  /vendor/psr/event-dispatcher/README.md:
     newFile: null
-    oldFile: !uuid 'ae5caa628632a13b6a2b285db5d12ebc7ca65d93'
-  /vendor/opis/closure/README.md:
+    oldFile: !uuid '294214afb76a71b0ba11ffaf5901652b75dc027b'
+  /vendor/psr/event-dispatcher/composer.json:
     newFile: null
-    oldFile: !uuid 'f5f3ad8cd9637a2793f020e9f09b46f397855178'
-  /vendor/opis/closure/autoload.php:
+    oldFile: !uuid '667a7144873167575c68b3adab7c9382206b296e'
+  /vendor/psr/event-dispatcher/src:
     newFile: null
-    oldFile: !uuid '2354ea565ea7fa4e6ed9f1e01d59936d916902d8'
-  /vendor/opis/closure/composer.json:
+    oldFile: !uuid '187d63ab98709c0685890329cb2125fc758fa685'
+  /vendor/psr/event-dispatcher/src/EventDispatcherInterface.php:
     newFile: null
-    oldFile: !uuid '5d7d77acfc3c0667ab5fa6db1533862c2613a60e'
-  /vendor/opis/closure/functions.php:
+    oldFile: !uuid '4306fa91560605ee1419f4535275dea32db19e04'
+  /vendor/psr/event-dispatcher/src/ListenerProviderInterface.php:
     newFile: null
-    oldFile: !uuid '38dcb91ff9ecadb8266232d477afb293e70ac901'
-  /vendor/opis/closure/src:
+    oldFile: !uuid 'bdacb6e9c6fa98a582f46f25e5360cbdb350e421'
+  /vendor/psr/event-dispatcher/src/StoppableEventInterface.php:
     newFile: null
-    oldFile: !uuid '822931283ab0ccdfca6fc7840e52cc5bf45cb48e'
-  /vendor/opis/closure/src/Analyzer.php:
-    newFile: null
-    oldFile: !uuid '9618b1c764853a404487f38babc29e6df2dc058d'
-  /vendor/opis/closure/src/ClosureContext.php:
-    newFile: null
-    oldFile: !uuid 'd8f13d9db93fabf409002020ce0dd9dd1375cf2d'
-  /vendor/opis/closure/src/ClosureScope.php:
-    newFile: null
-    oldFile: !uuid '3afd9b550d777d97f1391197549fe58d66dc5a09'
-  /vendor/opis/closure/src/ClosureStream.php:
-    newFile: null
-    oldFile: !uuid 'd77d97c829ff96362eb64249f3e65c904a06b6c7'
-  /vendor/opis/closure/src/ISecurityProvider.php:
-    newFile: null
-    oldFile: !uuid '54e2e20aedb42acd96ebaf6fe8c3e8ed4558d5ff'
-  /vendor/opis/closure/src/ReflectionClosure.php:
-    newFile: null
-    oldFile: !uuid '1f6a8322d9332b72beb81e7342c3d14ddd804891'
-  /vendor/opis/closure/src/SecurityException.php:
-    newFile: null
-    oldFile: !uuid 'b65f5cb83f617aea63a1bb284fb1cafc46fd9d79'
-  /vendor/opis/closure/src/SecurityProvider.php:
-    newFile: null
-    oldFile: !uuid '19529173a2d614db439e9d1363c19764787fe91b'
-  /vendor/opis/closure/src/SelfReference.php:
-    newFile: null
-    oldFile: !uuid '425edf275717c290d67aec3016fcf752fd04ae2b'
-  /vendor/opis/closure/src/SerializableClosure.php:
-    newFile: null
-    oldFile: !uuid '1025ff51b190c2d04341ba08110571b9b6ef3023'
-  /vendor/overtrue:
-    newFile: !uuid '8d154cd5bd2f20dbd6f70ae728254af1b950c5b6'
-    oldFile: !uuid '63c0dd62cc3f2aa6fc48863795cb78e532887730'
-  /vendor/overtrue/socialite:
-    newFile: !uuid 'e908820e395f15b23d0389fcc7cbf2e27711a8ca'
-    oldFile: !uuid '35fe95955cfc9a9231ec56bcd76fa004495b7aec'
-  /vendor/overtrue/socialite/.github:
-    newFile: !uuid 'd67dbf8aaf38b7c73bba02e1d6e0309818a6a702'
-    oldFile: !uuid '0f73ac3f948c8292175504b49ec741efd99ad817'
-  /vendor/overtrue/socialite/.github/workflows:
-    newFile: !uuid '1390a0fe56b6c6afcb000a08c1776a460b2a4501'
+    oldFile: !uuid '595508164673a7974a32509fc7605a6d6f8941c4'
+  /vendor/qiniu:
+    newFile: !uuid '5cea6f5df037158773009035cfffd17ce9cbd2e6'
+    oldFile: !uuid '201dfe82e78f4cc74b758d243dd70dd862d0ccf8'
+  /vendor/qiniu/php-sdk:
+    newFile: !uuid '3fe6c27db967f7d288b58c3db817291c62fe2ddb'
+    oldFile: !uuid 'b46809e32fe70cc3e64d87d92e647876f7f35cd1'
+  /vendor/qiniu/php-sdk/CHANGELOG.md:
+    newFile: !uuid 'befd1ce1a1dbe8be8ec9738ca1cec50f84c0be5e'
+    oldFile: !uuid '91362071ff812d4211bd3479ed90c8ff9349a1df'
+  /vendor/qiniu/php-sdk/autoload.php:
+    newFile: !uuid 'b553d1c0206fa5235bb2a992eb0540879ee0fec9'
+    oldFile: !uuid '4379b91daba77db544907ef14e509c9545f8b29b'
+  /vendor/qiniu/php-sdk/composer.json:
+    newFile: !uuid 'bf5c725233565660d96efdb11f7536da6901c86a'
+    oldFile: !uuid '27f26b6aef5247a0c10c41640b4d727af654b90d'
+  /vendor/qiniu/php-sdk/examples:
+    newFile: !uuid '31d9bca296553bce475e810f2d79d3123a04db5b'
+    oldFile: !uuid 'f98fbc4753e87438473029c4ce60f02a5c1e8b07'
+  /vendor/qiniu/php-sdk/examples/rs_change_mime.php:
+    newFile: !uuid 'f4442aa60d6e52a104d839fc443f69ec025f72a1'
+    oldFile: !uuid '399143de29a09d1824bceeaf7723dd427513a7f4'
+  /vendor/qiniu/php-sdk/examples/rs_change_status.php:
+    newFile: !uuid 'bedf61c32c54189f0f583511b2a7893d59b85293'
+    oldFile: !uuid '40d243bf2923e830f0f3379e3563a747beaf2138'
+  /vendor/qiniu/php-sdk/examples/rs_change_type.php:
+    newFile: !uuid '79ed7c895599e868abb3e994a867d7ce42e478fe'
+    oldFile: !uuid '4b87c6fd71919ab47bd3c95f4765e729277e0006'
+  /vendor/qiniu/php-sdk/examples/rs_copy.php:
+    newFile: !uuid 'aae4d9616ffec92a3a7bd1996f6ed0ace5d614f9'
+    oldFile: !uuid '2e5937417ebe6db5dc612c71c890330ef3d50594'
+  /vendor/qiniu/php-sdk/examples/rs_delete.php:
+    newFile: !uuid 'ad97266edbd76beb2ba9bffad7fdad05332fc526'
+    oldFile: !uuid 'a41cf22bba6e685951fb6a5dd323969c5473822b'
+  /vendor/qiniu/php-sdk/examples/rs_delete_after_days.php:
+    newFile: !uuid '96e55de902dcb03bf048d4b59a3e372a17b88d62'
+    oldFile: !uuid '546d7ccb664b84170755680cfe4321f13f60a4af'
+  /vendor/qiniu/php-sdk/examples/rs_move.php:
+    newFile: !uuid 'a399665890c3dab429c6f65cfe021ebb16e7076d'
+    oldFile: !uuid 'bffbfb6664ecf165ff14c33a35bbe1085979eff6'
+  /vendor/qiniu/php-sdk/examples/rs_prefetch.php:
+    newFile: !uuid '28af1150c5bdeb4456cba3ed9f57679a5cc95e81'
+    oldFile: !uuid '6ddc3603f627df4bb76ad3e7d60ee3e7f43c724c'
+  /vendor/qiniu/php-sdk/src:
+    newFile: !uuid '30000078e0d83e5cb18d8685008436c262871c83'
+    oldFile: !uuid '028a6d4b57e8d342b12b2dd6a476019fa7562f44'
+  /vendor/qiniu/php-sdk/src/Qiniu:
+    newFile: !uuid 'ba1a069d03195ce53701ee6dbe71d22f60f2e655'
+    oldFile: !uuid '701cb68869568347856f999c89e347b1e3b3a512'
+  /vendor/qiniu/php-sdk/src/Qiniu/Auth.php:
+    newFile: !uuid '22cd3953e636caa51e7163ac702b017e41b0ffeb'
+    oldFile: !uuid '8452ac0555c9e78ec8bac4a6eabbb5b6a7784ff0'
+  /vendor/qiniu/php-sdk/src/Qiniu/Config.php:
+    newFile: !uuid '4b70feb8b85c2f69ee7538ec52ed75798fdc6bdf'
+    oldFile: !uuid '77c4238791b877a74d045631b6555d423c4312bf'
+  /vendor/qiniu/php-sdk/src/Qiniu/Enum:
+    newFile: !uuid 'f901e4cedf40fbfb701f2a59f980c9970f79c3e7'
     oldFile: null
-  /vendor/overtrue/socialite/.github/workflows/lint.yml:
-    newFile: !uuid 'af119e1abe809d88820bfd19b45035f7bcd9cc8f'
+  /vendor/qiniu/php-sdk/src/Qiniu/Enum/QiniuEnum.php:
+    newFile: !uuid '28afac875cae909a484642440e52bba00320579a'
     oldFile: null
-  /vendor/overtrue/socialite/.github/workflows/test.yml:
-    newFile: !uuid '7d5a26e0be0a8134c65699ac6dfddf87560a7047'
+  /vendor/qiniu/php-sdk/src/Qiniu/Enum/SplitUploadVersion.php:
+    newFile: !uuid '42eb8d7c32e51fba2fc9a215f1d202658957070e'
     oldFile: null
-  /vendor/overtrue/socialite/.phpunit.result.cache:
-    newFile: !uuid 'bb653e1477de90b9c72442bfd82c87fb56514423'
-    oldFile: !uuid 'dfbf2a9a1a59d8b4ef55e01c8b60b389aa404284'
-  /vendor/overtrue/socialite/src:
-    newFile: !uuid 'c3777a0e27acc5c51a8a5f0d73778be99bcd5006'
-    oldFile: !uuid 'e997297f53071c827cc9fc1ec6b8c6bb2ec96553'
-  /vendor/overtrue/socialite/src/Config.php:
-    newFile: !uuid '6bb4eb73e6161350f46f5328f2ef2372dca5e49f'
-    oldFile: !uuid 'b044c53caa8eba52611cb1b6a0219afd9a54b308'
-  /vendor/overtrue/socialite/src/Providers:
-    newFile: !uuid 'a36b6064f6ee0967e743daa10f7799fe45ffdc41'
-    oldFile: !uuid 'fa9bac6789ef0b77153e185869f8bfb5d0b7367a'
-  /vendor/overtrue/socialite/src/Providers/Azure.php:
-    newFile: !uuid '29df0f305164b185e61a21fc6fcce4c52d243059'
+  /vendor/qiniu/php-sdk/src/Qiniu/Http:
+    newFile: !uuid 'ef34fec1abfc56c83b79f902d8250325f09d294d'
+    oldFile: !uuid '36753f56b53c8d1d4d47199e87f9718cc97cc573'
+  /vendor/qiniu/php-sdk/src/Qiniu/Http/Client.php:
+    newFile: !uuid '3735aab43a064f17911df8edaf3935a7b234a511'
+    oldFile: !uuid 'd6d4d63d30a7933f32bb0369e9dbc5d5c2710845'
+  /vendor/qiniu/php-sdk/src/Qiniu/Http/Header.php:
+    newFile: !uuid '2bf65c21131ef8c9c6e887f0cebd4d74444e1ea3'
     oldFile: null
-  /vendor/overtrue/socialite/src/Providers/Line.php:
-    newFile: !uuid 'c15461b4186e84516559a7d8f39c12f6d04d6418'
-    oldFile: !uuid 'e950347948e3857f05ac126796ea253dcb546deb'
-  /vendor/overtrue/socialite/src/Providers/WeChat.php:
-    newFile: !uuid 'c837068b34444f51e54ba8b613be27c3ebdabad1'
-    oldFile: !uuid 'e74debbbb168cfc7c2541c4eaacbf56035a6e87e'
-  /vendor/overtrue/socialite/src/SocialiteManager.php:
-    newFile: !uuid 'a550e1cdfc96ca95b320d91bf85458d6785a5f41'
-    oldFile: !uuid '56e0c637e8494b83b60426461a6656bd831da25e'
-  /vendor/overtrue/socialite/src/User.php:
-    newFile: !uuid '3786aa73623db9a197ee1b59782f3ac264e0a915'
-    oldFile: !uuid 'a14d429d9d130f7ba7df043b03b8c4e1702cf7e6'
-  /vendor/overtrue/wechat:
-    newFile: null
-    oldFile: !uuid 'ee3031f13816e608f4edb2782ab36348337a2050'
-  /vendor/overtrue/wechat/CHANGELOG.md:
-    newFile: null
-    oldFile: !uuid 'df42aa68a390389f4980bd2bd6ba4cd5c678a889'
-  /vendor/overtrue/wechat/CONTRIBUTING.md:
-    newFile: null
-    oldFile: !uuid '134204f9c7ad8b17177c17452a995dbcc9ca1950'
-  /vendor/overtrue/wechat/LICENSE:
-    newFile: null
-    oldFile: !uuid 'f80ba02a2f0d917794e875bdc7f6195c0dd753f4'
-  /vendor/overtrue/wechat/README.md:
-    newFile: null
-    oldFile: !uuid '655787aa8005bf3db652f83b5614989665d954c4'
-  /vendor/overtrue/wechat/SECURITY.md:
-    newFile: null
-    oldFile: !uuid 'c03d2cf3a5d211a1abe7b3eb508a01186ac34daa'
-  /vendor/overtrue/wechat/composer.json:
-    newFile: null
-    oldFile: !uuid 'e7ff1e699e2816df09da2323a179dce94e13812c'
-  /vendor/overtrue/wechat/src:
-    newFile: null
-    oldFile: !uuid '10113424ca0ddcc8d66d8c071e64fa00eb2af10a'
-  /vendor/overtrue/wechat/src/BasicService:
-    newFile: null
-    oldFile: !uuid '438d92a2c96c8ea6ad978780355b078f0eeca03b'
-  /vendor/overtrue/wechat/src/BasicService/Application.php:
-    newFile: null
-    oldFile: !uuid 'e4b1e8a2f3bfb4a4d4393170cb21d81e9d163407'
-  /vendor/overtrue/wechat/src/BasicService/ContentSecurity:
-    newFile: null
-    oldFile: !uuid 'eb891946c670ed316d3046bd10ae3125b80d3023'
-  /vendor/overtrue/wechat/src/BasicService/ContentSecurity/Client.php:
-    newFile: null
-    oldFile: !uuid 'bad4236c155e34a8362b6964af3f18b37b222e59'
-  /vendor/overtrue/wechat/src/BasicService/ContentSecurity/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '3645de907e88d1d139d44b3c135419b3621b5c5b'
-  /vendor/overtrue/wechat/src/BasicService/Jssdk:
-    newFile: null
-    oldFile: !uuid 'b21d090af35e1b686bcdf8162feea9d169e98aff'
-  /vendor/overtrue/wechat/src/BasicService/Jssdk/Client.php:
-    newFile: null
-    oldFile: !uuid '0c0a2fa22c28d6e34d14211095e469f035535cf4'
-  /vendor/overtrue/wechat/src/BasicService/Jssdk/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '5581a1ebecb8ddb27a475d6012739a82d8ef7a75'
-  /vendor/overtrue/wechat/src/BasicService/Media:
-    newFile: null
-    oldFile: !uuid '5bb0a968bf531099f37fefd4527e2b59f076855f'
-  /vendor/overtrue/wechat/src/BasicService/Media/Client.php:
-    newFile: null
-    oldFile: !uuid '73345d8ef4c503447d03763e8cc9358af9d6c8da'
-  /vendor/overtrue/wechat/src/BasicService/Media/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '45de1422023ffaa2fc508c21c26fde6848db9df1'
-  /vendor/overtrue/wechat/src/BasicService/QrCode:
-    newFile: null
-    oldFile: !uuid '941f9478edc85f6daeea78c857eff853bb26ce02'
-  /vendor/overtrue/wechat/src/BasicService/QrCode/Client.php:
-    newFile: null
-    oldFile: !uuid '92caeeb92f9aba89e890f5488dcbebc581aaa412'
-  /vendor/overtrue/wechat/src/BasicService/QrCode/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '1638c6653562a1ebe7ecab3e511af9ae57636f4c'
-  /vendor/overtrue/wechat/src/BasicService/Url:
-    newFile: null
-    oldFile: !uuid '0077849fabf4bb030cb6dca6625771b4cf4cfbd6'
-  /vendor/overtrue/wechat/src/BasicService/Url/Client.php:
-    newFile: null
-    oldFile: !uuid '0363b520962e9aac021f2ecb8bba9780f61ba2db'
-  /vendor/overtrue/wechat/src/BasicService/Url/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '6740bb8bb12da64ee2efb26b33fc2ab1a5715666'
-  /vendor/overtrue/wechat/src/Factory.php:
-    newFile: null
-    oldFile: !uuid '295b4ffc6b3b570545e4f6e40d538460b553c24e'
-  /vendor/overtrue/wechat/src/Kernel:
-    newFile: null
-    oldFile: !uuid '79f5e69759dde600fd2c5333cf8bb6361ac5cdef'
-  /vendor/overtrue/wechat/src/Kernel/AccessToken.php:
-    newFile: null
-    oldFile: !uuid 'bbf84ec8fa0dca4ac08b078a01250f7b5961676e'
-  /vendor/overtrue/wechat/src/Kernel/BaseClient.php:
-    newFile: null
-    oldFile: !uuid 'ed02f0d1c69b1e059208b65f3e25bbcf41b2dbf6'
-  /vendor/overtrue/wechat/src/Kernel/Clauses:
-    newFile: null
-    oldFile: !uuid 'bb6cf1c2bf986ab777a43c07351b1b5af7bdd497'
-  /vendor/overtrue/wechat/src/Kernel/Clauses/Clause.php:
-    newFile: null
-    oldFile: !uuid 'b798f32dfab7e90787ab5a3de104dea39bfae442'
-  /vendor/overtrue/wechat/src/Kernel/Config.php:
-    newFile: null
-    oldFile: !uuid '081f6fd42195513af83142d2a28fc3aac5d88859'
-  /vendor/overtrue/wechat/src/Kernel/Contracts:
-    newFile: null
-    oldFile: !uuid 'c9eca88e65071864301806ae31cff69f68f2405a'
-  /vendor/overtrue/wechat/src/Kernel/Contracts/AccessTokenInterface.php:
-    newFile: null
-    oldFile: !uuid '56f4a4d1e5d623598b446f2d05afe34ae728ae14'
-  /vendor/overtrue/wechat/src/Kernel/Contracts/Arrayable.php:
-    newFile: null
-    oldFile: !uuid 'd947f8f0276bb0bb8ac27533c6099b4d45bd009c'
-  /vendor/overtrue/wechat/src/Kernel/Contracts/EventHandlerInterface.php:
-    newFile: null
-    oldFile: !uuid 'c9d116c189d421330d83d78639cb5a0d12198a6e'
-  /vendor/overtrue/wechat/src/Kernel/Contracts/MediaInterface.php:
-    newFile: null
-    oldFile: !uuid '63768cff8d0447e9713c26aaa2f24c1264042cec'
-  /vendor/overtrue/wechat/src/Kernel/Contracts/MessageInterface.php:
-    newFile: null
-    oldFile: !uuid '29ddb57b96204ad0e93dee18a9943d198c44aa0c'
-  /vendor/overtrue/wechat/src/Kernel/Decorators:
-    newFile: null
-    oldFile: !uuid 'bca651855f195335317dd7eb4baf690299bd8076'
-  /vendor/overtrue/wechat/src/Kernel/Decorators/FinallyResult.php:
-    newFile: null
-    oldFile: !uuid 'e698bbf82fd46a26bff70479052f25a77443d28c'
-  /vendor/overtrue/wechat/src/Kernel/Decorators/TerminateResult.php:
-    newFile: null
-    oldFile: !uuid 'cf1042d7631798591b9a60678bf53775a25cbb0a'
-  /vendor/overtrue/wechat/src/Kernel/Encryptor.php:
-    newFile: null
-    oldFile: !uuid 'a154809b51d16a8eefb7922cbaed683380d2ca5f'
-  /vendor/overtrue/wechat/src/Kernel/Events:
-    newFile: null
-    oldFile: !uuid 'a2a60eae10fb022dae3b552a706f1ed602a9b990'
-  /vendor/overtrue/wechat/src/Kernel/Events/AccessTokenRefreshed.php:
-    newFile: null
-    oldFile: !uuid 'a82990126483a81ad872e3bb4685aa28a50459ea'
-  /vendor/overtrue/wechat/src/Kernel/Events/ApplicationInitialized.php:
-    newFile: null
-    oldFile: !uuid '89d67febcb0f1915d921724d3a836780c7ad1946'
-  /vendor/overtrue/wechat/src/Kernel/Events/HttpResponseCreated.php:
-    newFile: null
-    oldFile: !uuid '225726076732bfa329769ac458a841206c561b7b'
-  /vendor/overtrue/wechat/src/Kernel/Events/ServerGuardResponseCreated.php:
-    newFile: null
-    oldFile: !uuid '3ab9925bd91f0469c8cbbb33c3b6078ee5d9c5cb'
-  /vendor/overtrue/wechat/src/Kernel/Exceptions:
-    newFile: null
-    oldFile: !uuid '689ba5b85843ecbfcbbc5b2c1001379c5c2dabc6'
-  /vendor/overtrue/wechat/src/Kernel/Exceptions/BadRequestException.php:
-    newFile: null
-    oldFile: !uuid 'a0b4f919a188cfea111d174873a5ae28cb1cea82'
-  /vendor/overtrue/wechat/src/Kernel/Exceptions/DecryptException.php:
-    newFile: null
-    oldFile: !uuid 'f29acca35b8f32665cdddb6012b0d0d2a624388f'
-  /vendor/overtrue/wechat/src/Kernel/Exceptions/Exception.php:
-    newFile: null
-    oldFile: !uuid '9eba2988a5de8e85fbe06b0dd39114648b422cd1'
-  /vendor/overtrue/wechat/src/Kernel/Exceptions/HttpException.php:
-    newFile: null
-    oldFile: !uuid '8ab130d1f8f58450bc1ae6c5a50c02b76eb72c39'
-  /vendor/overtrue/wechat/src/Kernel/Exceptions/InvalidArgumentException.php:
-    newFile: null
-    oldFile: !uuid '386a144eb4b068083a494c6709594972003ef874'
-  /vendor/overtrue/wechat/src/Kernel/Exceptions/InvalidConfigException.php:
-    newFile: null
-    oldFile: !uuid '1e4ae2a75fdea2cd635a3d936bb6a2352b0476aa'
-  /vendor/overtrue/wechat/src/Kernel/Exceptions/RuntimeException.php:
-    newFile: null
-    oldFile: !uuid '25f2f5b9d62ab70aeaaf5b98b2d41dc737b27eac'
-  /vendor/overtrue/wechat/src/Kernel/Exceptions/UnboundServiceException.php:
-    newFile: null
-    oldFile: !uuid '78ea85c6200041fee8e70a05ffe074fb7988bf56'
-  /vendor/overtrue/wechat/src/Kernel/Helpers.php:
-    newFile: null
-    oldFile: !uuid '3ea48a4dec15f2c6e192685434de587a3697e6cc'
-  /vendor/overtrue/wechat/src/Kernel/Http:
-    newFile: null
-    oldFile: !uuid '6e4101b87a53d73aa7d7105ec0d24367297d053e'
-  /vendor/overtrue/wechat/src/Kernel/Http/Response.php:
-    newFile: null
-    oldFile: !uuid 'adcd4163bd1087642b96983e0c85d879d170878a'
-  /vendor/overtrue/wechat/src/Kernel/Http/StreamResponse.php:
-    newFile: null
-    oldFile: !uuid '104e8c3861fdf75a0016c8e4f5b43de34b9a82ec'
-  /vendor/overtrue/wechat/src/Kernel/Log:
-    newFile: null
-    oldFile: !uuid 'ae263ad63694e5c0da6ef26648973e32b9c830a2'
-  /vendor/overtrue/wechat/src/Kernel/Log/LogManager.php:
-    newFile: null
-    oldFile: !uuid '870b46f323bf450bb6642d44ad7cc5dad8e6e326'
-  /vendor/overtrue/wechat/src/Kernel/Messages:
-    newFile: null
-    oldFile: !uuid 'cbfbc379c13b8a302fe72cd22a3859c638d0e07d'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Article.php:
-    newFile: null
-    oldFile: !uuid '4792a1fecd4e4ab80fc3b09ef0fbdb853c0f1ed6'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Card.php:
-    newFile: null
-    oldFile: !uuid '0e212312efcc837d178ea55310f107b92a8640dd'
-  /vendor/overtrue/wechat/src/Kernel/Messages/DeviceEvent.php:
-    newFile: null
-    oldFile: !uuid 'ae57910404b0e031cf85d1c375ec0ee2d1a9f3f0'
-  /vendor/overtrue/wechat/src/Kernel/Messages/DeviceText.php:
-    newFile: null
-    oldFile: !uuid '87e627ad55d383290b159c8dad401fc2d24684ae'
-  /vendor/overtrue/wechat/src/Kernel/Messages/File.php:
-    newFile: null
-    oldFile: !uuid 'a14c42fc4064de7164565a4e3f7cf2cbb5846ba3'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Image.php:
-    newFile: null
-    oldFile: !uuid '982033bfe244cb40b889a6db67e6f44dbca2db54'
-  /vendor/overtrue/wechat/src/Kernel/Messages/InteractiveTaskCard.php:
-    newFile: null
-    oldFile: !uuid 'e0f7d13bc783d7f9b076f7b9cfebfdc0fcde02a3'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Link.php:
-    newFile: null
-    oldFile: !uuid '9c126b54ddfd041d2b66ff9a76b6fd61f802bf1e'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Location.php:
-    newFile: null
-    oldFile: !uuid 'f10351b331931816fa7ffd8ffd32bca13ecdcb7a'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Media.php:
-    newFile: null
-    oldFile: !uuid 'd8706fe8812fa479b80db91d6584cca1c0dc1558'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Message.php:
-    newFile: null
-    oldFile: !uuid '3135cb1abdd083477053525c32e7b02416a42678'
-  /vendor/overtrue/wechat/src/Kernel/Messages/MiniProgramPage.php:
-    newFile: null
-    oldFile: !uuid 'e4973b1985d4b2c6393642167691d06d5510e2b6'
-  /vendor/overtrue/wechat/src/Kernel/Messages/MiniprogramNotice.php:
-    newFile: null
-    oldFile: !uuid 'c18b259b6b5afbe249404374813683e89add2055'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Music.php:
-    newFile: null
-    oldFile: !uuid '85feb7683cee69fb8094d3582cdb3a4b6874cfd0'
-  /vendor/overtrue/wechat/src/Kernel/Messages/News.php:
-    newFile: null
-    oldFile: !uuid '2ad46e82d96b36cb4b20404a9f0668f320fdb882'
-  /vendor/overtrue/wechat/src/Kernel/Messages/NewsItem.php:
-    newFile: null
-    oldFile: !uuid '50bf336861bf9c9b390cfdc4ac839faf8f4e5428'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Raw.php:
-    newFile: null
-    oldFile: !uuid '53f2a78a5a84f9b5a24f1ac57ed9852175b8cda5'
-  /vendor/overtrue/wechat/src/Kernel/Messages/ReplyInteractiveTaskCard.php:
-    newFile: null
-    oldFile: !uuid 'f9179359289d97232c81ed4773f323c016aa4b93'
-  /vendor/overtrue/wechat/src/Kernel/Messages/ShortVideo.php:
-    newFile: null
-    oldFile: !uuid '1dc1db9e8520dcdb3b232e684dc48502ebaee184'
-  /vendor/overtrue/wechat/src/Kernel/Messages/TaskCard.php:
-    newFile: null
-    oldFile: !uuid 'd02c411d6e07722c331327b5099a453d7490d58b'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Text.php:
-    newFile: null
-    oldFile: !uuid '050e54aa04048a8ed3f2561a1a74b24189837469'
-  /vendor/overtrue/wechat/src/Kernel/Messages/TextCard.php:
-    newFile: null
-    oldFile: !uuid 'edfb7c57c90e92fb46b77fc891a22f90e6d06038'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Transfer.php:
-    newFile: null
-    oldFile: !uuid 'ff27d1a3fb4ab688f9dfb07eb813219a68da0e2c'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Video.php:
-    newFile: null
-    oldFile: !uuid '90f72a0ac158ab7118dd44fd1c87553ea2c6f426'
-  /vendor/overtrue/wechat/src/Kernel/Messages/Voice.php:
-    newFile: null
-    oldFile: !uuid 'ff723ea3751309568254e0a64a2abc26178be773'
-  /vendor/overtrue/wechat/src/Kernel/Providers:
-    newFile: null
-    oldFile: !uuid '5ac9d8aa7e18d0b865b8e38ea6ef13a140c31131'
-  /vendor/overtrue/wechat/src/Kernel/Providers/ConfigServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '24ff919699b84cccfa746be9e8d6df252e0a5b88'
-  /vendor/overtrue/wechat/src/Kernel/Providers/EventDispatcherServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '97b2b99d571f9c9bb5fb39476b5b34d0d1653efc'
-  /vendor/overtrue/wechat/src/Kernel/Providers/ExtensionServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '1d8baddd8ffd0fdc125da473c5136e7a3743d512'
-  /vendor/overtrue/wechat/src/Kernel/Providers/HttpClientServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'e21edfa29cb3905af989158dee251d22aa12f3b7'
-  /vendor/overtrue/wechat/src/Kernel/Providers/LogServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '88058bb67731ed3d55e6434e65de5641616acb74'
-  /vendor/overtrue/wechat/src/Kernel/Providers/RequestServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'd38522ea6ddeecaf542c8ff4c5810c7b2af2eedb'
-  /vendor/overtrue/wechat/src/Kernel/ServerGuard.php:
-    newFile: null
-    oldFile: !uuid '066b220269c726b7e3238d089f80ba9e5a1ebff5'
-  /vendor/overtrue/wechat/src/Kernel/ServiceContainer.php:
-    newFile: null
-    oldFile: !uuid 'be1e0a1ba7047715c3101c75c49c2333ef0b092e'
-  /vendor/overtrue/wechat/src/Kernel/Support:
-    newFile: null
-    oldFile: !uuid 'ca83c9e12b4c49ac160a7096fcda312e4fbf14b2'
-  /vendor/overtrue/wechat/src/Kernel/Support/AES.php:
-    newFile: null
-    oldFile: !uuid '73b1b24f8c24f68feea497ef26550e853da34b48'
-  /vendor/overtrue/wechat/src/Kernel/Support/Arr.php:
-    newFile: null
-    oldFile: !uuid 'c251da2b1d0b814e29dfb57164a0a648a3300509'
-  /vendor/overtrue/wechat/src/Kernel/Support/ArrayAccessible.php:
-    newFile: null
-    oldFile: !uuid '72e0b0446f4779a56c67d1f531efb2332ad295ad'
-  /vendor/overtrue/wechat/src/Kernel/Support/Collection.php:
-    newFile: null
-    oldFile: !uuid 'd1b77a970189523c929042c65dbee4cb1e683eeb'
-  /vendor/overtrue/wechat/src/Kernel/Support/File.php:
-    newFile: null
-    oldFile: !uuid 'b51b41de1c0cf96913e32bfb4a8e18c2731e8524'
-  /vendor/overtrue/wechat/src/Kernel/Support/Helpers.php:
-    newFile: null
-    oldFile: !uuid '08d4092e9e21e9f45c7170878abf213ef118d53d'
-  /vendor/overtrue/wechat/src/Kernel/Support/Str.php:
-    newFile: null
-    oldFile: !uuid '3a51968c61623ad94a7cd11584d60b78f5ae4dbc'
-  /vendor/overtrue/wechat/src/Kernel/Support/XML.php:
-    newFile: null
-    oldFile: !uuid '1d22bc5e1fa13c7cf5883cbbdfaeb872e8904dc9'
-  /vendor/overtrue/wechat/src/Kernel/Traits:
-    newFile: null
-    oldFile: !uuid 'ef7b749ab41b3136395ac90bc2ba1d65c8650559'
-  /vendor/overtrue/wechat/src/Kernel/Traits/HasAttributes.php:
-    newFile: null
-    oldFile: !uuid '238d9e28c3bf14ad776c1a602912d8a94707591c'
-  /vendor/overtrue/wechat/src/Kernel/Traits/HasHttpRequests.php:
-    newFile: null
-    oldFile: !uuid '9bf0a023f5559468bcaeb8f4013cdb85eb501fe3'
-  /vendor/overtrue/wechat/src/Kernel/Traits/InteractsWithCache.php:
-    newFile: null
-    oldFile: !uuid '6ee9e25e25ab5ecd97ccd33fa81cd5d4e9fe8ab6'
-  /vendor/overtrue/wechat/src/Kernel/Traits/Observable.php:
-    newFile: null
-    oldFile: !uuid 'ba46fd94b639ec2f985268daab0e8a26b74bb972'
-  /vendor/overtrue/wechat/src/Kernel/Traits/ResponseCastable.php:
-    newFile: null
-    oldFile: !uuid '5492bd46460f6c7ff923316724206fd23be3f482'
-  /vendor/overtrue/wechat/src/MicroMerchant:
-    newFile: null
-    oldFile: !uuid 'e6de3488be08ee476b562859035cc1db468e69e0'
-  /vendor/overtrue/wechat/src/MicroMerchant/Application.php:
-    newFile: null
-    oldFile: !uuid 'cd455fb30897869c6025c745c9855c81d286bf7d'
-  /vendor/overtrue/wechat/src/MicroMerchant/Base:
-    newFile: null
-    oldFile: !uuid '912baa97380bef6ccfd5400bf6752b98f7db4d18'
-  /vendor/overtrue/wechat/src/MicroMerchant/Base/Client.php:
-    newFile: null
-    oldFile: !uuid 'ba9275648cc225393aa048c360ae6e8db69fb0ce'
-  /vendor/overtrue/wechat/src/MicroMerchant/Base/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'db2f0569799fd8f5be02d307d292511d47b68602'
-  /vendor/overtrue/wechat/src/MicroMerchant/Certficates:
-    newFile: null
-    oldFile: !uuid '5d6a572596b1690862d2cfe62a4b67a029598c2f'
-  /vendor/overtrue/wechat/src/MicroMerchant/Certficates/Client.php:
-    newFile: null
-    oldFile: !uuid '62a6cf563bde8d5620808bff9c9365cab9ac0f9a'
-  /vendor/overtrue/wechat/src/MicroMerchant/Certficates/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '2e88b7e238ed42b1d5ec01600228030fbcd11ec5'
-  /vendor/overtrue/wechat/src/MicroMerchant/Kernel:
-    newFile: null
-    oldFile: !uuid 'c310460a3da53f05b9e617721344aa920bfd8d08'
-  /vendor/overtrue/wechat/src/MicroMerchant/Kernel/BaseClient.php:
-    newFile: null
-    oldFile: !uuid '6f49542094891ee15aa7e54d52fc977715460337'
-  /vendor/overtrue/wechat/src/MicroMerchant/Kernel/Exceptions:
-    newFile: null
-    oldFile: !uuid '56a06910827db462e930320866631a291806d264'
-  /vendor/overtrue/wechat/src/MicroMerchant/Kernel/Exceptions/EncryptException.php:
-    newFile: null
-    oldFile: !uuid 'dd874aecacc358210ad739f9a71380034371d1a2'
-  /vendor/overtrue/wechat/src/MicroMerchant/Kernel/Exceptions/InvalidExtensionException.php:
-    newFile: null
-    oldFile: !uuid '41e21cf2137eac5a3c63934818448888afeb2bb7'
-  /vendor/overtrue/wechat/src/MicroMerchant/Kernel/Exceptions/InvalidSignException.php:
-    newFile: null
-    oldFile: !uuid 'd09d92b7bf16b1be6c2fe9a5da168a677a7b0d44'
-  /vendor/overtrue/wechat/src/MicroMerchant/Material:
-    newFile: null
-    oldFile: !uuid '566738372ce1110a1c641b9f77cff07963a17f2d'
-  /vendor/overtrue/wechat/src/MicroMerchant/Material/Client.php:
-    newFile: null
-    oldFile: !uuid 'ee1038af2ac3b68429cf45b8f0ef1c0deabf4850'
-  /vendor/overtrue/wechat/src/MicroMerchant/Material/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'dec5af700af695ed08628e6392dbe238fcf36773'
-  /vendor/overtrue/wechat/src/MicroMerchant/Media:
-    newFile: null
-    oldFile: !uuid '4d62855b48c3e5f4a0f026cc80205fba8e02b2c7'
-  /vendor/overtrue/wechat/src/MicroMerchant/Media/Client.php:
-    newFile: null
-    oldFile: !uuid 'fde755bca3216f6bb244e4b8cbf934089a2ac5f4'
-  /vendor/overtrue/wechat/src/MicroMerchant/Media/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '9d46a84fb20068e307198bbe05d19102e9eb2917'
-  /vendor/overtrue/wechat/src/MicroMerchant/MerchantConfig:
-    newFile: null
-    oldFile: !uuid '6eb9493b21edc6cc34973c1ba804ee051a1792e8'
-  /vendor/overtrue/wechat/src/MicroMerchant/MerchantConfig/Client.php:
-    newFile: null
-    oldFile: !uuid 'c8573afd54bfd286ca76705fd6fbbdc066f5b35d'
-  /vendor/overtrue/wechat/src/MicroMerchant/MerchantConfig/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '5b787107ed1518ca7d565fb51d76db0a70e6dd06'
-  /vendor/overtrue/wechat/src/MicroMerchant/Withdraw:
-    newFile: null
-    oldFile: !uuid 'f82475d3296e163a615397ae686d5b7d2e614f2c'
-  /vendor/overtrue/wechat/src/MicroMerchant/Withdraw/Client.php:
-    newFile: null
-    oldFile: !uuid 'c96c36397e2755302d7de5f0bfbec65d20bc73e0'
-  /vendor/overtrue/wechat/src/MicroMerchant/Withdraw/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'b9c0141b74192bc51dc5dd3b59c1696669aa5198'
-  /vendor/overtrue/wechat/src/MiniProgram:
-    newFile: null
-    oldFile: !uuid '4809433db97df209e48444dbf9f1832d753f8450'
-  /vendor/overtrue/wechat/src/MiniProgram/ActivityMessage:
-    newFile: null
-    oldFile: !uuid '6fe302d42380d41ef689cf32795cb83fd97ff5f4'
-  /vendor/overtrue/wechat/src/MiniProgram/ActivityMessage/Client.php:
-    newFile: null
-    oldFile: !uuid '16f273d70106c4893f649966994368942a14a65c'
-  /vendor/overtrue/wechat/src/MiniProgram/ActivityMessage/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'fa7d3cfd3cece7cb3ab6ffe1e2cebb1adf8eae4d'
-  /vendor/overtrue/wechat/src/MiniProgram/AppCode:
-    newFile: null
-    oldFile: !uuid 'febd79e80ad3ee7ee71ffdfed02f364d3bda82b9'
-  /vendor/overtrue/wechat/src/MiniProgram/AppCode/Client.php:
-    newFile: null
-    oldFile: !uuid '82d2af2c3a19980574d128abe564e9c454f00c65'
-  /vendor/overtrue/wechat/src/MiniProgram/AppCode/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'fefdc22e23394dc571840ebaedaef7d3d7ecf9a3'
-  /vendor/overtrue/wechat/src/MiniProgram/Application.php:
-    newFile: null
-    oldFile: !uuid '9702ef88c656fe222dea7bc5d11ceb9cdaae2582'
-  /vendor/overtrue/wechat/src/MiniProgram/Auth:
-    newFile: null
-    oldFile: !uuid '6e70dcbf545a1c72fd633be3714e10fb27338cc2'
-  /vendor/overtrue/wechat/src/MiniProgram/Auth/AccessToken.php:
-    newFile: null
-    oldFile: !uuid 'af08921b72b219dbb9e868b7dd3965a0dea4f643'
-  /vendor/overtrue/wechat/src/MiniProgram/Auth/Client.php:
-    newFile: null
-    oldFile: !uuid '90d2c88087db348855fad40cb5cbe86acb7a3b8f'
-  /vendor/overtrue/wechat/src/MiniProgram/Auth/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'fcb687b2dc5d58c6ec87c78db04672615629e593'
-  /vendor/overtrue/wechat/src/MiniProgram/Base:
-    newFile: null
-    oldFile: !uuid '2fdbdde69d1f4c169f02f06a4ffe8ccadb21f899'
-  /vendor/overtrue/wechat/src/MiniProgram/Base/Client.php:
-    newFile: null
-    oldFile: !uuid '84d6b81467164d04ba220a9e487456e0fd41e607'
-  /vendor/overtrue/wechat/src/MiniProgram/Base/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'd9aa41be473c9fda7af78ad151b97f77beb621ba'
-  /vendor/overtrue/wechat/src/MiniProgram/Broadcast:
-    newFile: null
-    oldFile: !uuid '095145c23182338f94856ecc8f2057a6427e596a'
-  /vendor/overtrue/wechat/src/MiniProgram/Broadcast/Client.php:
-    newFile: null
-    oldFile: !uuid 'd9fd6ca90199a0c7e4f17dcf5582d4fd01f25929'
-  /vendor/overtrue/wechat/src/MiniProgram/Broadcast/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'f33f29f707c1b381bf9e68a1c9e277581f9b2bd1'
-  /vendor/overtrue/wechat/src/MiniProgram/Business:
-    newFile: null
-    oldFile: !uuid 'fd874cb94be96f9e6d25d20110ad960872a0d642'
-  /vendor/overtrue/wechat/src/MiniProgram/Business/Client.php:
-    newFile: null
-    oldFile: !uuid 'b320b704507596f577b37594b78d5cbb8a91f69a'
-  /vendor/overtrue/wechat/src/MiniProgram/Business/Messenger.php:
-    newFile: null
-    oldFile: !uuid 'fee2e50680402c60f0e7056a9a59d57d93470501'
-  /vendor/overtrue/wechat/src/MiniProgram/Business/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '8a4c5d16e35a992ff15e70fafd9d20996fd59a01'
-  /vendor/overtrue/wechat/src/MiniProgram/CustomerService:
-    newFile: null
-    oldFile: !uuid 'c5f2e9b14928bba423dc40b51ba9603fa501891d'
-  /vendor/overtrue/wechat/src/MiniProgram/CustomerService/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'cfd30393d0b0315ca3a0af23a86e1956cbd02774'
-  /vendor/overtrue/wechat/src/MiniProgram/DataCube:
-    newFile: null
-    oldFile: !uuid 'f4ad0174909289aee8986e533d313cfdb247ac02'
-  /vendor/overtrue/wechat/src/MiniProgram/DataCube/Client.php:
-    newFile: null
-    oldFile: !uuid '385ef45d96aa51d00f5979588d966c0cb111973e'
-  /vendor/overtrue/wechat/src/MiniProgram/DataCube/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '258d7c49dbf3ddac887f122775a36ce16f35f194'
-  /vendor/overtrue/wechat/src/MiniProgram/Encryptor.php:
-    newFile: null
-    oldFile: !uuid 'fc6ec5f6094170bbd301d40370342c376bbe669f'
-  /vendor/overtrue/wechat/src/MiniProgram/Express:
-    newFile: null
-    oldFile: !uuid 'fb0e4a10b5319e05549a2ec21a0ff73a75e030da'
-  /vendor/overtrue/wechat/src/MiniProgram/Express/Client.php:
-    newFile: null
-    oldFile: !uuid '0645c0693148b947217b0cb63dc0ce44215ad1b4'
-  /vendor/overtrue/wechat/src/MiniProgram/Express/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '4794094d0c5082da3dbc894a2e8e5cf6c161ed76'
-  /vendor/overtrue/wechat/src/MiniProgram/Live:
-    newFile: null
-    oldFile: !uuid 'fbedb16237fd4b1182126b6a4c5a7e84d4ceca06'
-  /vendor/overtrue/wechat/src/MiniProgram/Live/Client.php:
-    newFile: null
-    oldFile: !uuid 'ecc432416b6f7e6dd510169d84772e8f9ec3ee27'
-  /vendor/overtrue/wechat/src/MiniProgram/Live/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '6d6dff61f69411af37c0a14d149bd357d8bf77e4'
-  /vendor/overtrue/wechat/src/MiniProgram/Mall:
-    newFile: null
-    oldFile: !uuid '17c12858d627d0075f07b00616936f156980b338'
-  /vendor/overtrue/wechat/src/MiniProgram/Mall/CartClient.php:
-    newFile: null
-    oldFile: !uuid '7a07e77149108565531acfcd682008341ecf9c00'
-  /vendor/overtrue/wechat/src/MiniProgram/Mall/ForwardsMall.php:
-    newFile: null
-    oldFile: !uuid 'f727b17366b6048ba03e3c5629f0b358b3b84382'
-  /vendor/overtrue/wechat/src/MiniProgram/Mall/MediaClient.php:
-    newFile: null
-    oldFile: !uuid 'a3827bc08340efe1c0fcd638331fce7111620551'
-  /vendor/overtrue/wechat/src/MiniProgram/Mall/OrderClient.php:
-    newFile: null
-    oldFile: !uuid '9879695feaa66230d03648a66a944c92af567821'
-  /vendor/overtrue/wechat/src/MiniProgram/Mall/ProductClient.php:
-    newFile: null
-    oldFile: !uuid 'f7fbfd0f3ed774c4459b7e4fef7380858190bd05'
-  /vendor/overtrue/wechat/src/MiniProgram/Mall/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '964395b51b32e54c6e03eca592d923ec79f665cf'
-  /vendor/overtrue/wechat/src/MiniProgram/NearbyPoi:
-    newFile: null
-    oldFile: !uuid '137b54fd5132dba55ef968a02d89a99ef67a2649'
-  /vendor/overtrue/wechat/src/MiniProgram/NearbyPoi/Client.php:
-    newFile: null
-    oldFile: !uuid 'da9ee05f2dfdb56ada25efb646dc257a37b0bf96'
-  /vendor/overtrue/wechat/src/MiniProgram/NearbyPoi/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'cb15bb335c21211c05474baffd5511b3e3651a12'
-  /vendor/overtrue/wechat/src/MiniProgram/OCR:
-    newFile: null
-    oldFile: !uuid 'ac8730d6feda9d28c6e1b3bb2ad295af75237d73'
-  /vendor/overtrue/wechat/src/MiniProgram/OCR/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '80e0001333dbeceb411a013a48743b9698ec68e4'
-  /vendor/overtrue/wechat/src/MiniProgram/OpenData:
-    newFile: null
-    oldFile: !uuid 'edbb5190e36ccb7d63a248248b53e7241a0b7b23'
-  /vendor/overtrue/wechat/src/MiniProgram/OpenData/Client.php:
-    newFile: null
-    oldFile: !uuid '21da58056890c1ece22b1d62512038d7a826a6e1'
-  /vendor/overtrue/wechat/src/MiniProgram/OpenData/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '3ea1287fb97bab8b3d75b6d1b008c29379930869'
-  /vendor/overtrue/wechat/src/MiniProgram/PhoneNumber:
-    newFile: null
-    oldFile: !uuid 'f35dc06f85a48007344f64a30d1ee639a31fa95e'
-  /vendor/overtrue/wechat/src/MiniProgram/PhoneNumber/Client.php:
-    newFile: null
-    oldFile: !uuid '4052caee757a8a8c1b1baac3b08bd8e766722dad'
-  /vendor/overtrue/wechat/src/MiniProgram/PhoneNumber/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'db4e76fa089dd22ad579d270063f6994d63528fb'
-  /vendor/overtrue/wechat/src/MiniProgram/Plugin:
-    newFile: null
-    oldFile: !uuid '03f49e6dec8aecc96b1f0872baa3062758882f29'
-  /vendor/overtrue/wechat/src/MiniProgram/Plugin/Client.php:
-    newFile: null
-    oldFile: !uuid 'cd885cc888c9550a9b882517107bc585965b1ffe'
-  /vendor/overtrue/wechat/src/MiniProgram/Plugin/DevClient.php:
-    newFile: null
-    oldFile: !uuid '3f25edce31ac91e9b8fb06243723879cf1dedc08'
-  /vendor/overtrue/wechat/src/MiniProgram/Plugin/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '097c77e43a2aecf7ad7aec925c5d87f93b38321c'
-  /vendor/overtrue/wechat/src/MiniProgram/QrCode:
-    newFile: null
-    oldFile: !uuid 'ceb50ecb252e43b48cbc33991c075a77968f29cc'
-  /vendor/overtrue/wechat/src/MiniProgram/QrCode/Client.php:
-    newFile: null
-    oldFile: !uuid '2fb98e5f933d822f406aada2bd8050184b17b2f3'
-  /vendor/overtrue/wechat/src/MiniProgram/QrCode/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'ee2a0aad95581e87db66bfb080f63c1390b63683'
-  /vendor/overtrue/wechat/src/MiniProgram/RealtimeLog:
-    newFile: null
-    oldFile: !uuid '2d51ca5406c73697eb7e16628cb560f6e98c7ee4'
-  /vendor/overtrue/wechat/src/MiniProgram/RealtimeLog/Client.php:
-    newFile: null
-    oldFile: !uuid '936361924813365fa413dad28e5c90ba99e8073e'
-  /vendor/overtrue/wechat/src/MiniProgram/RealtimeLog/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '9a281410054acfcc0a761bd11bd2febdd7f4a685'
-  /vendor/overtrue/wechat/src/MiniProgram/RiskControl:
-    newFile: null
-    oldFile: !uuid '07d55b81784f2a18436980b013369b31a03586b7'
-  /vendor/overtrue/wechat/src/MiniProgram/RiskControl/Client.php:
-    newFile: null
-    oldFile: !uuid 'a6c00c0b24a420fae9b52e9fd92599fb3bbcca73'
-  /vendor/overtrue/wechat/src/MiniProgram/RiskControl/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '94d27580b38291581cd18a5e3dd510032435d731'
-  /vendor/overtrue/wechat/src/MiniProgram/Search:
-    newFile: null
-    oldFile: !uuid '2384afb50dc2aca12d8f627a376b20621596b2e2'
-  /vendor/overtrue/wechat/src/MiniProgram/Search/Client.php:
-    newFile: null
-    oldFile: !uuid '038cf91123e1fd55c225ba4f0da7c88a7ab69b80'
-  /vendor/overtrue/wechat/src/MiniProgram/Search/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '85cb569e932e85c016d6062d5b7430be796aec0f'
-  /vendor/overtrue/wechat/src/MiniProgram/Server:
-    newFile: null
-    oldFile: !uuid '3310ddcde777a46fe00bbab34a842caf5e9837fc'
-  /vendor/overtrue/wechat/src/MiniProgram/Server/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '0586bb961784a64aa1a32c35de819a4685518512'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop:
-    newFile: null
-    oldFile: !uuid '9edb8245dd8b1e1b37749aeab1c4cb4402473218'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Account:
-    newFile: null
-    oldFile: !uuid '5d13497395d840672ea2be498239815527e28da9'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Account/Client.php:
-    newFile: null
-    oldFile: !uuid '1988e7e4044395894655f66c68f1abb46dfe8339'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Account/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '42e8bf82f8f5f1034817877278b2933db3e61bee'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Aftersale:
-    newFile: null
-    oldFile: !uuid '7e68cfffaee9dc3d4393b56b95f59027ff0e7bcb'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Aftersale/Client.php:
-    newFile: null
-    oldFile: !uuid '3a3f1642b797b7e6b4ef428d7655a0816cd7a9ff'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Aftersale/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '91d9ab77d715291f4a7f2466bccbb1a20d4d0f6e'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Basic:
-    newFile: null
-    oldFile: !uuid '71ef6fda045ff40ddc6c5d381958c0d47f6d2df8'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Basic/Client.php:
-    newFile: null
-    oldFile: !uuid 'e7412275f719d24c6598460f1c8561c5a0bfca74'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Basic/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'a8ed6160d765394f8dd9ab436ad1ce772bd7990b'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Delivery:
-    newFile: null
-    oldFile: !uuid 'e021d43c104d23cfa63d09cf83b88e30d57bc126'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Delivery/Client.php:
-    newFile: null
-    oldFile: !uuid 'c924034e3091fcc94aa1500542602f487cd0d3fd'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Delivery/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'eb8ce1680c7617a8e7f46562afa1197e6bbe91ae'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Order:
-    newFile: null
-    oldFile: !uuid 'b2e64c3ca0abc2ed9ab8921b3a786f71fbef303c'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Order/Client.php:
-    newFile: null
-    oldFile: !uuid 'fad56a0210c59a0ff40f16375793f7af4713c7a1'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Order/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '4b28114a8d94e7b1d206e6e6b1172c1cbfdd62bd'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Register:
-    newFile: null
-    oldFile: !uuid '96ffb6bfbccdf3371eaa5ac287aeefc0a61e14e2'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Register/Client.php:
-    newFile: null
-    oldFile: !uuid '4667ceeffa9c0fd1d6c0e0938519f4a32e9a23e7'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Register/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '58fd286b913eb1bf253e1358c0f3f751b0672088'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Spu:
-    newFile: null
-    oldFile: !uuid '6f8fed4a560f46e795e60f10e20f64ddeb8fe2d2'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Spu/Client.php:
-    newFile: null
-    oldFile: !uuid 'dc06fd114298bc7034c936834e0180fadaea0111'
-  /vendor/overtrue/wechat/src/MiniProgram/Shop/Spu/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'c87344da5cc912f872707ef3f9667ba30ff29bf3'
-  /vendor/overtrue/wechat/src/MiniProgram/ShortLink:
-    newFile: null
-    oldFile: !uuid '7569cb00903e89998a30dd48d12aedce38b76ef4'
-  /vendor/overtrue/wechat/src/MiniProgram/ShortLink/Client.php:
-    newFile: null
-    oldFile: !uuid 'efce5f709adb00b05c3c362682a1c4b82c882999'
-  /vendor/overtrue/wechat/src/MiniProgram/ShortLink/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '79a28ecafb92306a0d30a4a61497bb107ec09c7b'
-  /vendor/overtrue/wechat/src/MiniProgram/Soter:
-    newFile: null
-    oldFile: !uuid 'c8c15ea114a0410fdf8a5964b31f73a28ab75f26'
-  /vendor/overtrue/wechat/src/MiniProgram/Soter/Client.php:
-    newFile: null
-    oldFile: !uuid 'cdf66d761438dd5f99c20fac9ea75cc51f692e9b'
-  /vendor/overtrue/wechat/src/MiniProgram/Soter/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'c8520db893aec96127dbafafef11cf9e45253d19'
-  /vendor/overtrue/wechat/src/MiniProgram/SubscribeMessage:
-    newFile: null
-    oldFile: !uuid '1c8fd7eb266253ab85972e92b7d63b8164083b0c'
-  /vendor/overtrue/wechat/src/MiniProgram/SubscribeMessage/Client.php:
-    newFile: null
-    oldFile: !uuid '1e797eefcec548e9d4ac9dbeb413d2f281250083'
-  /vendor/overtrue/wechat/src/MiniProgram/SubscribeMessage/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '726b3ed584415c5ac47754e312a61c7909d5056d'
-  /vendor/overtrue/wechat/src/MiniProgram/TemplateMessage:
-    newFile: null
-    oldFile: !uuid 'c03b76700fe05eff0d04beb4b7148140a62da624'
-  /vendor/overtrue/wechat/src/MiniProgram/TemplateMessage/Client.php:
-    newFile: null
-    oldFile: !uuid '06dfbcbcadb8b2fbe0a7a3fb9d0089f9159dc1a4'
-  /vendor/overtrue/wechat/src/MiniProgram/TemplateMessage/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '776a15eee77e4e5179bd02806d202d92e522643a'
-  /vendor/overtrue/wechat/src/MiniProgram/UniformMessage:
-    newFile: null
-    oldFile: !uuid 'a423e49d408b2f6d74075711088ddf1f4ac89684'
-  /vendor/overtrue/wechat/src/MiniProgram/UniformMessage/Client.php:
-    newFile: null
-    oldFile: !uuid '0cc84fe39402442c6f46c9ad39bc924d6f2933ec'
-  /vendor/overtrue/wechat/src/MiniProgram/UniformMessage/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '0e86db3e6bffb078cedd2c71468505f1345d3612'
-  /vendor/overtrue/wechat/src/MiniProgram/Union:
-    newFile: null
-    oldFile: !uuid 'f74730e5947a88c28109c343acd5eb243a69d53f'
-  /vendor/overtrue/wechat/src/MiniProgram/Union/Client.php:
-    newFile: null
-    oldFile: !uuid 'dd46d80a55a9a487171aa3a1a1c0cd542558ca28'
-  /vendor/overtrue/wechat/src/MiniProgram/Union/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'ba1207af3722d33756c94f8a7925bbc630d8590a'
-  /vendor/overtrue/wechat/src/MiniProgram/UrlLink:
-    newFile: null
-    oldFile: !uuid 'c1a30b715d5d648e28b3d45cbbaa438897e6989b'
-  /vendor/overtrue/wechat/src/MiniProgram/UrlLink/Client.php:
-    newFile: null
-    oldFile: !uuid '45b189f29099d555f7e35ccedbe8e0c4642e1ae8'
-  /vendor/overtrue/wechat/src/MiniProgram/UrlLink/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '3201d36b0f8de734c4438f773352b3b5e93f697e'
-  /vendor/overtrue/wechat/src/MiniProgram/UrlScheme:
-    newFile: null
-    oldFile: !uuid 'ed5bb11c8776ff3a0ab7a57318d9295f574179c5'
-  /vendor/overtrue/wechat/src/MiniProgram/UrlScheme/Client.php:
-    newFile: null
-    oldFile: !uuid '68962439ad5c434c3527e8311dd7628d59647752'
-  /vendor/overtrue/wechat/src/MiniProgram/UrlScheme/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'cb8ad1abca2cbe631b151f94eb5850bb42edd999'
-  /vendor/overtrue/wechat/src/OfficialAccount:
-    newFile: null
-    oldFile: !uuid 'e96ada76255ada8a8b350ea104f7cd2f15da2db1'
-  /vendor/overtrue/wechat/src/OfficialAccount/Application.php:
-    newFile: null
-    oldFile: !uuid '5a829766701d6222dac58505d59b4270f5d3c041'
-  /vendor/overtrue/wechat/src/OfficialAccount/Auth:
-    newFile: null
-    oldFile: !uuid '09a8a03f5e9603fe73a8d6ef2d4123e230b35185'
-  /vendor/overtrue/wechat/src/OfficialAccount/Auth/AccessToken.php:
-    newFile: null
-    oldFile: !uuid 'f010e38df5fe1bf981cc60f4360d7d2d086bebe8'
-  /vendor/overtrue/wechat/src/OfficialAccount/Auth/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'e74873071b2d018649ef5eed01637d3ed2f90e83'
-  /vendor/overtrue/wechat/src/OfficialAccount/AutoReply:
-    newFile: null
-    oldFile: !uuid '7a2f4b120116262f1874df302f3510f60ffdc9d2'
-  /vendor/overtrue/wechat/src/OfficialAccount/AutoReply/Client.php:
-    newFile: null
-    oldFile: !uuid '6d2e4d63c6aeab2f779803ae5ebd085c5aea0b70'
-  /vendor/overtrue/wechat/src/OfficialAccount/AutoReply/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '4377550ad5b3c01908b0f39c6852197c94448573'
-  /vendor/overtrue/wechat/src/OfficialAccount/Base:
-    newFile: null
-    oldFile: !uuid '4f7f6a016f6f50a9b673dde4640d8210815c1dd3'
-  /vendor/overtrue/wechat/src/OfficialAccount/Base/Client.php:
-    newFile: null
-    oldFile: !uuid 'ce8abc592a444453e1916657ba6909111b864ea5'
-  /vendor/overtrue/wechat/src/OfficialAccount/Base/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '409593d905ec9a7a147c55b7151868d656a6d3f9'
-  /vendor/overtrue/wechat/src/OfficialAccount/Broadcasting:
-    newFile: null
-    oldFile: !uuid 'a3e730168fdfbc260825f7885d67a91571610894'
-  /vendor/overtrue/wechat/src/OfficialAccount/Broadcasting/Client.php:
-    newFile: null
-    oldFile: !uuid '4910a64ba590749739525a8c44f5f54fa2c7e375'
-  /vendor/overtrue/wechat/src/OfficialAccount/Broadcasting/MessageBuilder.php:
-    newFile: null
-    oldFile: !uuid '70465b068633783ce2e05df07b10e3ac6dcd3b3a'
-  /vendor/overtrue/wechat/src/OfficialAccount/Broadcasting/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '1f956cfe65c9b9d3027b6a2bd86923be0f3eb77c'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card:
-    newFile: null
-    oldFile: !uuid 'b44328b7f5f6f41c57cc1c32bea918bc06f25b76'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/BoardingPassClient.php:
-    newFile: null
-    oldFile: !uuid 'b1575abdda700d1417c31258ebf1e1fbdca6ef7d'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/Card.php:
-    newFile: null
-    oldFile: !uuid '14e817b0e09d9139deabbcd32a01f6de0f449171'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/Client.php:
-    newFile: null
-    oldFile: !uuid '7395d09b4a11bf4b0fce180287fc9e77e4dac97a'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/CodeClient.php:
-    newFile: null
-    oldFile: !uuid 'dcf96da457fab9225193a1b74fe1eab4b2d06cda'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/CoinClient.php:
-    newFile: null
-    oldFile: !uuid 'b99d841da85aecbec02c712343a6402b7d419b16'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/GeneralCardClient.php:
-    newFile: null
-    oldFile: !uuid '1505981afae1e743179c203bdbb5641b62a99983'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/GiftCardClient.php:
-    newFile: null
-    oldFile: !uuid 'd8779d022a2e144aa61c2abfc4ddd0266f95e408'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/GiftCardOrderClient.php:
-    newFile: null
-    oldFile: !uuid 'b4e1b157d05422192f1516446322ce82b264eef7'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/GiftCardPageClient.php:
-    newFile: null
-    oldFile: !uuid 'bf36109e850ab7f399dee18a6e82b27ba303ca94'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/InvoiceClient.php:
-    newFile: null
-    oldFile: !uuid '127b3af13494fbc5029cc750218524967bbd11c8'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/JssdkClient.php:
-    newFile: null
-    oldFile: !uuid '9a6bb51a2d5285d542d405c0522eabb3bba44a04'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/MeetingTicketClient.php:
-    newFile: null
-    oldFile: !uuid '892c5ad99a6019b82f3c961fb5238dffb61183d8'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/MemberCardClient.php:
-    newFile: null
-    oldFile: !uuid '41d051ceb810f5d401f32b81d2e9b2aa5a0de261'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/MovieTicketClient.php:
-    newFile: null
-    oldFile: !uuid 'e6d90365b8f16249c574d3f982075e92fba6c0b4'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '3807fa37a996143a9984125f4293c5c967d4d286'
-  /vendor/overtrue/wechat/src/OfficialAccount/Card/SubMerchantClient.php:
-    newFile: null
-    oldFile: !uuid '77cfad2dc5d47cc62391bcd584bc9b641d416adb'
-  /vendor/overtrue/wechat/src/OfficialAccount/Comment:
-    newFile: null
-    oldFile: !uuid 'ee420f354a2b5531e2f6b1525b16d52593fb968c'
-  /vendor/overtrue/wechat/src/OfficialAccount/Comment/Client.php:
-    newFile: null
-    oldFile: !uuid '4f45b741c1bfe3cd2632540442c61c432b155040'
-  /vendor/overtrue/wechat/src/OfficialAccount/Comment/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '8d6806cd2c3faf77befb48e31cd45ad633d58494'
-  /vendor/overtrue/wechat/src/OfficialAccount/CustomerService:
-    newFile: null
-    oldFile: !uuid 'c51cb0e1787a81271d0c07c53bb05b8058ac18e6'
-  /vendor/overtrue/wechat/src/OfficialAccount/CustomerService/Client.php:
-    newFile: null
-    oldFile: !uuid '64e43e5225422f6d4f92b27b85f2b51ddc4eabfd'
-  /vendor/overtrue/wechat/src/OfficialAccount/CustomerService/Messenger.php:
-    newFile: null
-    oldFile: !uuid '69bf2f36ff307865d0dd682279285dfd0fbdf46f'
-  /vendor/overtrue/wechat/src/OfficialAccount/CustomerService/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'a879ce8e10a8b29dd724bff711f82c7bdae861c7'
-  /vendor/overtrue/wechat/src/OfficialAccount/CustomerService/SessionClient.php:
-    newFile: null
-    oldFile: !uuid 'b92b6db1862da1a2c0b65e2ac946896e935af480'
-  /vendor/overtrue/wechat/src/OfficialAccount/DataCube:
-    newFile: null
-    oldFile: !uuid '01eb276c9c85fbf7815efa63c70d02a6fb817106'
-  /vendor/overtrue/wechat/src/OfficialAccount/DataCube/Client.php:
-    newFile: null
-    oldFile: !uuid '0bf1c21427f0fcd9a4d0b1b9c6f4838266c5ff99'
-  /vendor/overtrue/wechat/src/OfficialAccount/DataCube/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'bfec89ae6d1e53d5c6851667ad0601fe70bbeaea'
-  /vendor/overtrue/wechat/src/OfficialAccount/Device:
-    newFile: null
-    oldFile: !uuid '0bdd2feadf1103fc1aa7e004a861a7c7c8deb36c'
-  /vendor/overtrue/wechat/src/OfficialAccount/Device/Client.php:
-    newFile: null
-    oldFile: !uuid '8dc9d739e590fe7206fd005e8a85e940cb89eeba'
-  /vendor/overtrue/wechat/src/OfficialAccount/Device/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'e3dce8ed5e48bf25710af4923a103ac28ed51a41'
-  /vendor/overtrue/wechat/src/OfficialAccount/Draft:
-    newFile: null
-    oldFile: !uuid 'f1514b36c3c4c79623c315b8fd0c46f891966102'
-  /vendor/overtrue/wechat/src/OfficialAccount/Draft/Client.php:
-    newFile: null
-    oldFile: !uuid '5c206980899ab45cfbd5da17375beaadb2361f4f'
-  /vendor/overtrue/wechat/src/OfficialAccount/Draft/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'f38b8ea16de93cd4199216a2675ac07a2bf36b77'
-  /vendor/overtrue/wechat/src/OfficialAccount/FreePublish:
-    newFile: null
-    oldFile: !uuid 'c293ddd186c46f7a77871b4b81392d7c01aa8357'
-  /vendor/overtrue/wechat/src/OfficialAccount/FreePublish/Client.php:
-    newFile: null
-    oldFile: !uuid 'c885fcd92916aff3e72e551b09bfb9ea3e3ad62a'
-  /vendor/overtrue/wechat/src/OfficialAccount/FreePublish/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'a4696b572716fab94130e73d760dbfaf3c13946d'
-  /vendor/overtrue/wechat/src/OfficialAccount/Goods:
-    newFile: null
-    oldFile: !uuid '5612095f1cacbb9e88ea9c7a6314cedd0e7238d6'
-  /vendor/overtrue/wechat/src/OfficialAccount/Goods/Client.php:
-    newFile: null
-    oldFile: !uuid 'c720e3187c1bbf6c78ba5cd7d92985b5afa7e9d4'
-  /vendor/overtrue/wechat/src/OfficialAccount/Goods/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '38a090226b51dc7e9f85e7f08c9ca8fe98f86889'
-  /vendor/overtrue/wechat/src/OfficialAccount/Guide:
-    newFile: null
-    oldFile: !uuid 'f9a5479e95ca4a52ab3eb5b776217ea7d3f029ab'
-  /vendor/overtrue/wechat/src/OfficialAccount/Guide/Client.php:
-    newFile: null
-    oldFile: !uuid '9c771dc9e12506abde8f160a462e982925fdebf3'
-  /vendor/overtrue/wechat/src/OfficialAccount/Guide/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '46ebbca99fbc551620a668e51d5210dafe089218'
-  /vendor/overtrue/wechat/src/OfficialAccount/Material:
-    newFile: null
-    oldFile: !uuid 'dfb352b7f6b848ff62c1f4ccaa6ccd52b0a82934'
-  /vendor/overtrue/wechat/src/OfficialAccount/Material/Client.php:
-    newFile: null
-    oldFile: !uuid '592689c15b93d2b9c1d282c7fb553d3edcb4d2d9'
-  /vendor/overtrue/wechat/src/OfficialAccount/Material/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '089a8f89f5d6f3017a204a290c8d5853b84f7d8d'
-  /vendor/overtrue/wechat/src/OfficialAccount/Menu:
-    newFile: null
-    oldFile: !uuid '0bb6db2b6e0caaaa4a1a8444d5e6ce129e5d04ed'
-  /vendor/overtrue/wechat/src/OfficialAccount/Menu/Client.php:
-    newFile: null
-    oldFile: !uuid '9c132c629cd04d14d46139c6d43e606274b1ceed'
-  /vendor/overtrue/wechat/src/OfficialAccount/Menu/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'e79b1057f55726be4bb5de85e9e3e529123cfb08'
-  /vendor/overtrue/wechat/src/OfficialAccount/OAuth:
-    newFile: null
-    oldFile: !uuid '3e8e2ab9625ea3fd54baca2dd17bb8517f663307'
-  /vendor/overtrue/wechat/src/OfficialAccount/OAuth/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'c9588c45ef9b15411dcf5a48b7f48de0722ae285'
-  /vendor/overtrue/wechat/src/OfficialAccount/OCR:
-    newFile: null
-    oldFile: !uuid 'c9b635d506c39406df95232141d21fa3c2e89c5c'
-  /vendor/overtrue/wechat/src/OfficialAccount/OCR/Client.php:
-    newFile: null
-    oldFile: !uuid '57b5da5c1e37216af66709716812bde3f48df041'
-  /vendor/overtrue/wechat/src/OfficialAccount/OCR/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '1773079c664b7cc5321cf8c9428f091223c99b79'
-  /vendor/overtrue/wechat/src/OfficialAccount/POI:
-    newFile: null
-    oldFile: !uuid '43cab9927473b95b2f801f613980d2a8751a6b90'
-  /vendor/overtrue/wechat/src/OfficialAccount/POI/Client.php:
-    newFile: null
-    oldFile: !uuid '6a8e570600df45b63370dd5166b55d4b36d4de4c'
-  /vendor/overtrue/wechat/src/OfficialAccount/POI/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '156440b21be91dbe276afda79470675729e70211'
-  /vendor/overtrue/wechat/src/OfficialAccount/Semantic:
-    newFile: null
-    oldFile: !uuid 'ce428b3d778fda39528ce1a38a3341f38d17ed00'
-  /vendor/overtrue/wechat/src/OfficialAccount/Semantic/Client.php:
-    newFile: null
-    oldFile: !uuid 'e83792ff695bc5c362c955e3cb31350155006a0f'
-  /vendor/overtrue/wechat/src/OfficialAccount/Semantic/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '835b7fcd95188ea610b3e6aba92bc86ca1964f99'
-  /vendor/overtrue/wechat/src/OfficialAccount/Server:
-    newFile: null
-    oldFile: !uuid 'e0a17f8b002a443e4b3835ac756a90daf62a5ea0'
-  /vendor/overtrue/wechat/src/OfficialAccount/Server/Guard.php:
-    newFile: null
-    oldFile: !uuid 'c72384737cf5a91f77c6fb983cc329fc743bfef4'
-  /vendor/overtrue/wechat/src/OfficialAccount/Server/Handlers:
-    newFile: null
-    oldFile: !uuid '3018a25ee880e1e90110d53415657d2733523f6e'
-  /vendor/overtrue/wechat/src/OfficialAccount/Server/Handlers/EchoStrHandler.php:
-    newFile: null
-    oldFile: !uuid 'e985692d4d21fa7f88bafce091ef14c1f409cd10'
-  /vendor/overtrue/wechat/src/OfficialAccount/Server/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '0c6716ba2a964f6eb4aec6e528056bce3ff76c27'
-  /vendor/overtrue/wechat/src/OfficialAccount/ShakeAround:
-    newFile: null
-    oldFile: !uuid '0304d41e6c9fc5c6045b3bb1b7432065b9405034'
-  /vendor/overtrue/wechat/src/OfficialAccount/ShakeAround/Client.php:
-    newFile: null
-    oldFile: !uuid 'c4010089c6527a0f19280e57d13302497ba24bdb'
-  /vendor/overtrue/wechat/src/OfficialAccount/ShakeAround/DeviceClient.php:
-    newFile: null
-    oldFile: !uuid '859a1209aa7ee73301d5e34b821ac662f088cb4e'
-  /vendor/overtrue/wechat/src/OfficialAccount/ShakeAround/GroupClient.php:
-    newFile: null
-    oldFile: !uuid '9fd578d2982d462d348906b8a38a3460d7dc47e4'
-  /vendor/overtrue/wechat/src/OfficialAccount/ShakeAround/MaterialClient.php:
-    newFile: null
-    oldFile: !uuid 'edc40b28b537258d685baa8c216c6c2b6077439f'
-  /vendor/overtrue/wechat/src/OfficialAccount/ShakeAround/PageClient.php:
-    newFile: null
-    oldFile: !uuid '73ba1acd9bb9dc411691bf082f7fcdaeb308c56c'
-  /vendor/overtrue/wechat/src/OfficialAccount/ShakeAround/RelationClient.php:
-    newFile: null
-    oldFile: !uuid 'de80911ed0cde681b9ff46b87708f637fd3ea9a2'
-  /vendor/overtrue/wechat/src/OfficialAccount/ShakeAround/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'a13d2b04f10dd697ea9ada47f34c19ad0133ac0b'
-  /vendor/overtrue/wechat/src/OfficialAccount/ShakeAround/ShakeAround.php:
-    newFile: null
-    oldFile: !uuid 'adcfcb44e5613635c984d96e0396f80668fb9988'
-  /vendor/overtrue/wechat/src/OfficialAccount/ShakeAround/StatsClient.php:
-    newFile: null
-    oldFile: !uuid 'a4b55eb639abfb901b0a31ec0ced6d5271d4c682'
-  /vendor/overtrue/wechat/src/OfficialAccount/Store:
-    newFile: null
-    oldFile: !uuid '86825ffcdc19f3d4ef7611b1976bfa4412ae3ffa'
-  /vendor/overtrue/wechat/src/OfficialAccount/Store/Client.php:
-    newFile: null
-    oldFile: !uuid 'b8734697023a7646dfa44e4bf450a8725971f9fc'
-  /vendor/overtrue/wechat/src/OfficialAccount/Store/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'f5c48d70b65b5db2ab64386214ba9e81906f552f'
-  /vendor/overtrue/wechat/src/OfficialAccount/SubscribeMessage:
-    newFile: null
-    oldFile: !uuid '010e197fa388e6c7b9423a5b477331494ab5f30e'
-  /vendor/overtrue/wechat/src/OfficialAccount/SubscribeMessage/Client.php:
-    newFile: null
-    oldFile: !uuid 'f303fc42477950368c4c928dfeb43082fbac4d66'
-  /vendor/overtrue/wechat/src/OfficialAccount/SubscribeMessage/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'da0eef97a940455967a5183f7bdb87bcdeaca142'
-  /vendor/overtrue/wechat/src/OfficialAccount/TemplateMessage:
-    newFile: null
-    oldFile: !uuid 'd63eb46b9080269e90f1233e55863a2ae17eabdf'
-  /vendor/overtrue/wechat/src/OfficialAccount/TemplateMessage/Client.php:
-    newFile: null
-    oldFile: !uuid '475be1b3269f8a50c7da30879b000cc105ee6266'
-  /vendor/overtrue/wechat/src/OfficialAccount/TemplateMessage/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '98476fc20ba63e2fedfc2f7b0a055fbccc83b3e7'
-  /vendor/overtrue/wechat/src/OfficialAccount/User:
-    newFile: null
-    oldFile: !uuid 'f79fe6dc439ca589328d689cb53870e824a13e4a'
-  /vendor/overtrue/wechat/src/OfficialAccount/User/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'c11d8b3dedb27a51e3f9d953295339e4cab7a65c'
-  /vendor/overtrue/wechat/src/OfficialAccount/User/TagClient.php:
-    newFile: null
-    oldFile: !uuid 'd41e3637298783cd5d4c8e2d7f42b74d012994bd'
-  /vendor/overtrue/wechat/src/OfficialAccount/User/UserClient.php:
-    newFile: null
-    oldFile: !uuid '6b9491f7e2c1b7bc979bcf8bed20d5a02d66e04c'
-  /vendor/overtrue/wechat/src/OfficialAccount/WiFi:
-    newFile: null
-    oldFile: !uuid '07c6ea840ed6fa27999f3670abf9c25ac69d31c3'
-  /vendor/overtrue/wechat/src/OfficialAccount/WiFi/CardClient.php:
-    newFile: null
-    oldFile: !uuid '76a4e6a132a5e331794e361e3e41f62a91b7cb43'
-  /vendor/overtrue/wechat/src/OfficialAccount/WiFi/Client.php:
-    newFile: null
-    oldFile: !uuid '076957d37fa557a7ff7f1843680208d9b9921830'
-  /vendor/overtrue/wechat/src/OfficialAccount/WiFi/DeviceClient.php:
-    newFile: null
-    oldFile: !uuid '8fecbf78c4e02c4108f35d7895de358dae7cbe03'
-  /vendor/overtrue/wechat/src/OfficialAccount/WiFi/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '7a28b51afcddfedc014c0e082d14552e9ca8e449'
-  /vendor/overtrue/wechat/src/OfficialAccount/WiFi/ShopClient.php:
-    newFile: null
-    oldFile: !uuid '34f1c975bdc1afa50b0dbf6b657b4f373948f7e4'
-  /vendor/overtrue/wechat/src/OpenPlatform:
-    newFile: null
-    oldFile: !uuid '488ae5f179bd325d71792bb959dade2bbc939780'
-  /vendor/overtrue/wechat/src/OpenPlatform/Application.php:
-    newFile: null
-    oldFile: !uuid '386e7a3bef5212aae89ffa1f0e3f6a14c47ac7eb'
-  /vendor/overtrue/wechat/src/OpenPlatform/Auth:
-    newFile: null
-    oldFile: !uuid 'be0397ecda2aa362c6ec443418d78e19d06ac693'
-  /vendor/overtrue/wechat/src/OpenPlatform/Auth/AccessToken.php:
-    newFile: null
-    oldFile: !uuid 'c15d78da626c48d6aea40fe069d7798bc0f1baa7'
-  /vendor/overtrue/wechat/src/OpenPlatform/Auth/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'c60784b06dfe8a997e5b69e2edad70581e7ddbf2'
-  /vendor/overtrue/wechat/src/OpenPlatform/Auth/VerifyTicket.php:
-    newFile: null
-    oldFile: !uuid '9ad04c7de6d345f556504395855a8bc70e6d2de1'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer:
-    newFile: null
-    oldFile: !uuid '28c50decacea7e2fa71ac346ad72ec4ba5eb723c'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/Aggregate:
-    newFile: null
-    oldFile: !uuid '1522b72541abbbec713501d7a82b5b5413d29653'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/Aggregate/Account:
-    newFile: null
-    oldFile: !uuid '949adffc775cee317351a1a5fcbbaf29de7bc9c9'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/Aggregate/Account/Client.php:
-    newFile: null
-    oldFile: !uuid 'b062e3a2d66549f949c6cbc4497563ae9ca4d8df'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/Aggregate/AggregateServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'd93293d0ea9e6dd2e9b7178608e15130046cfadf'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/Auth:
-    newFile: null
-    oldFile: !uuid 'ecd66e8b08cf034d5f8d6846cc613662a752e590'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/Auth/AccessToken.php:
-    newFile: null
-    oldFile: !uuid '07b808c09a7fe509255baf4852321f3556b0e4fb'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram:
-    newFile: null
-    oldFile: !uuid '81b9ba6c30c75631577d1d5e3855ac8b50657767'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Account:
-    newFile: null
-    oldFile: !uuid 'bef6ea0bc4bf5caa30cfc2e46f2337596ca2f543'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Account/Client.php:
-    newFile: null
-    oldFile: !uuid 'f1b7afb163c8f7b8d5a6495cadeba26310877a11'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Account/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'f062954a3f8daf44096cf329b66fec3f8453b7e7'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Application.php:
-    newFile: null
-    oldFile: !uuid '081dbf7bbc5310489d2ab6c301653586fb43b6e4'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Auth:
-    newFile: null
-    oldFile: !uuid 'fb194c2747b4cf60ca0509bc6ce97e3525dfde83'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Auth/Client.php:
-    newFile: null
-    oldFile: !uuid '05bb704d832cbbdcfbafd1199d0c0f8b80deaee2'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Code:
-    newFile: null
-    oldFile: !uuid '53121cb7a0c96e6b18dc3fce81fa46b185346113'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Code/Client.php:
-    newFile: null
-    oldFile: !uuid '3d1b823543b34873dcff7c6a4df4b5902eb9a694'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Code/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'bce86113b51e3aae00f1a55eb84ab324bac9ac50'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Domain:
-    newFile: null
-    oldFile: !uuid 'e90ca078b84f545bcaca4abaf21052ad83f7d186'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Domain/Client.php:
-    newFile: null
-    oldFile: !uuid '2a6547c3b4b50af39f3b2f250b1fa8f9064f69e7'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Domain/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '4eaef136a95bcb93512ee8e389a5d6bbd61a651f'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Material:
-    newFile: null
-    oldFile: !uuid 'e3e7df73ef406476baf705a50d0c434effc0381f'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Material/Client.php:
-    newFile: null
-    oldFile: !uuid 'a9686c94c76f47a18bbd982cd7ae98a7a9ae66ba'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Material/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '820a1acda4d3b3933457cf53e52e4014b25ae498'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Privacy:
-    newFile: null
-    oldFile: !uuid '5e27d33d829f84809a422c8f62ef02a0f8e96568'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Privacy/Client.php:
-    newFile: null
-    oldFile: !uuid '3b159d39514f0d5ed0b530468efbb388cbef7313'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Privacy/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '85ec3902a295549a97af6c33a55f0de790ab4816'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Setting:
-    newFile: null
-    oldFile: !uuid 'ca24adb154dfca400353349566ab1eb5e299f19d'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Setting/Client.php:
-    newFile: null
-    oldFile: !uuid '8d979b019e291eddfdd3ebc97bfbc84b7c3594e2'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Setting/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '917aec5cdb2887f2d9db56c72862edaaf324fcb0'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Tester:
-    newFile: null
-    oldFile: !uuid '2fde19d6ed51a6045bdedb5dbb14e9a246616c65'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Tester/Client.php:
-    newFile: null
-    oldFile: !uuid '58c98547b62073c64a85fca351519787d26a8e4e'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/MiniProgram/Tester/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'ff1ffb3136e5f028fd92ed1e99924f06f71f02d5'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/OfficialAccount:
-    newFile: null
-    oldFile: !uuid '6228b7e74b76c92aff70bbfaa344b8c7dea1f70c'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/OfficialAccount/Account:
-    newFile: null
-    oldFile: !uuid '48dc123eda325cdf5010989187e565d7cd6013ca'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/OfficialAccount/Account/Client.php:
-    newFile: null
-    oldFile: !uuid '9e7b38b8a102dbd03feb57ce0c449166770c6f52'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/OfficialAccount/Application.php:
-    newFile: null
-    oldFile: !uuid '08509d2486f533fa0af15146c6544bb883726691'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/OfficialAccount/MiniProgram:
-    newFile: null
-    oldFile: !uuid 'b206b4a82b7a458a4b9ead8adad77ca65a2a32ab'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/OfficialAccount/MiniProgram/Client.php:
-    newFile: null
-    oldFile: !uuid 'd32b51bfe77c9af8a41eed08482be7c00a534ff5'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/OfficialAccount/MiniProgram/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '31ce10b9f2452fd7f7dfa993b566e7c939fe3a05'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/Server:
-    newFile: null
-    oldFile: !uuid '0fa3d0407a892bc17c02282c8854f5fb74eff0ac'
-  /vendor/overtrue/wechat/src/OpenPlatform/Authorizer/Server/Guard.php:
-    newFile: null
-    oldFile: !uuid 'd7efbd3e32c4e851c2e8700542154881fc698dc0'
-  /vendor/overtrue/wechat/src/OpenPlatform/Base:
-    newFile: null
-    oldFile: !uuid '5f19db79af4e22fc870f9d18ab480bb3954253e9'
-  /vendor/overtrue/wechat/src/OpenPlatform/Base/Client.php:
-    newFile: null
-    oldFile: !uuid 'ec78a5fd96a6094a54d1cdcc5d0a425e59f7b325'
-  /vendor/overtrue/wechat/src/OpenPlatform/Base/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'e647c41fe1f9c4c22db7b61e042b20224cec20b3'
-  /vendor/overtrue/wechat/src/OpenPlatform/CodeTemplate:
-    newFile: null
-    oldFile: !uuid '8042b712f19033e99201f0c3fbf3917039203ba9'
-  /vendor/overtrue/wechat/src/OpenPlatform/CodeTemplate/Client.php:
-    newFile: null
-    oldFile: !uuid '3441041798ca1bedd759efc38ca416f7bfeb8b2f'
-  /vendor/overtrue/wechat/src/OpenPlatform/CodeTemplate/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'ab543a7481f10fe061350429c57dd63e8aa6a56f'
-  /vendor/overtrue/wechat/src/OpenPlatform/Component:
-    newFile: null
-    oldFile: !uuid '175dced5db79c8b2ed8a97b5dca42f25409f57b9'
-  /vendor/overtrue/wechat/src/OpenPlatform/Component/Client.php:
-    newFile: null
-    oldFile: !uuid 'eafb3f5b86712f5704339844709ab5197d727223'
-  /vendor/overtrue/wechat/src/OpenPlatform/Component/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '83e309fba3542483d008ac7fccc63f90c1f953a5'
-  /vendor/overtrue/wechat/src/OpenPlatform/Server:
-    newFile: null
-    oldFile: !uuid '6b3f44c48a7ce773c9fcce2af0a7533f59ad0492'
-  /vendor/overtrue/wechat/src/OpenPlatform/Server/Guard.php:
-    newFile: null
-    oldFile: !uuid '8d29d5e58f65d91b89ca4733ee0b067eb7e9f88a'
-  /vendor/overtrue/wechat/src/OpenPlatform/Server/Handlers:
-    newFile: null
-    oldFile: !uuid 'fcdc5b67af724cdbbab8e07e5cc19b746a20e4fe'
-  /vendor/overtrue/wechat/src/OpenPlatform/Server/Handlers/Authorized.php:
-    newFile: null
-    oldFile: !uuid 'fe7f9c62ac655408d89245002d7f9041287d1b97'
-  /vendor/overtrue/wechat/src/OpenPlatform/Server/Handlers/Unauthorized.php:
-    newFile: null
-    oldFile: !uuid '158228bbf621651ae37b8c801e06f9a54b29a6b3'
-  /vendor/overtrue/wechat/src/OpenPlatform/Server/Handlers/UpdateAuthorized.php:
-    newFile: null
-    oldFile: !uuid 'e73caa5cf1cc70cfc8acd22c3a0f3ffda9cb0f23'
-  /vendor/overtrue/wechat/src/OpenPlatform/Server/Handlers/VerifyTicketRefreshed.php:
-    newFile: null
-    oldFile: !uuid 'f268a85cea76cb04baee8d707ba34b4bd31e5ba7'
-  /vendor/overtrue/wechat/src/OpenPlatform/Server/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '774706199b50adedfb0bf1ac473572dc0d500e5a'
-  /vendor/overtrue/wechat/src/OpenWork:
-    newFile: null
-    oldFile: !uuid 'd39c55b25999512489a9fd0a6fa260b2493eb807'
-  /vendor/overtrue/wechat/src/OpenWork/Application.php:
-    newFile: null
-    oldFile: !uuid 'bde14214f6b7320ff8411c731f792cc180df27be'
-  /vendor/overtrue/wechat/src/OpenWork/Auth:
-    newFile: null
-    oldFile: !uuid '11553a0186cc25b61a3303f8fbd320fe63e9fc10'
-  /vendor/overtrue/wechat/src/OpenWork/Auth/AccessToken.php:
-    newFile: null
-    oldFile: !uuid '3f00a254fc1159c4ac151c8950bc17d1da505032'
-  /vendor/overtrue/wechat/src/OpenWork/Auth/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '78aba05e851a731a9ed6b9d2ae2d9aa34078dd6a'
-  /vendor/overtrue/wechat/src/OpenWork/Corp:
-    newFile: null
-    oldFile: !uuid '3505c1da82aafd48ce98face6336805c10ccbccf'
-  /vendor/overtrue/wechat/src/OpenWork/Corp/Client.php:
-    newFile: null
-    oldFile: !uuid '83040b8fc4a2256740a3d4f148fae2685ea7327b'
-  /vendor/overtrue/wechat/src/OpenWork/Corp/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '0cc8ea9aa11986701394b28dbab3c150c1a26259'
-  /vendor/overtrue/wechat/src/OpenWork/MiniProgram:
-    newFile: null
-    oldFile: !uuid 'cf8af0811329d70b3dd5d7abc10a6cc5a4b447ef'
-  /vendor/overtrue/wechat/src/OpenWork/MiniProgram/Client.php:
-    newFile: null
-    oldFile: !uuid '29dae19ac84868ad86648091fabc99013f408932'
-  /vendor/overtrue/wechat/src/OpenWork/MiniProgram/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '8e7dba2d867706c8096ab42a99f8d858985f29d7'
-  /vendor/overtrue/wechat/src/OpenWork/Provider:
-    newFile: null
-    oldFile: !uuid 'd1a600e26b09fce43e1b9bccf6f061fdb16c88e5'
-  /vendor/overtrue/wechat/src/OpenWork/Provider/Client.php:
-    newFile: null
-    oldFile: !uuid '8054175e8595a8a65b9143afbf9fcae1b3a361be'
-  /vendor/overtrue/wechat/src/OpenWork/Provider/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '2185fec64639a649c3a76d5d8ceef95f705c37eb'
-  /vendor/overtrue/wechat/src/OpenWork/Server:
-    newFile: null
-    oldFile: !uuid 'e5b6249d1411d0575ad634b628ecbabd24295eb4'
-  /vendor/overtrue/wechat/src/OpenWork/Server/Guard.php:
-    newFile: null
-    oldFile: !uuid '5700a774be33e99facf34f570b18d90540187fcf'
-  /vendor/overtrue/wechat/src/OpenWork/Server/Handlers:
-    newFile: null
-    oldFile: !uuid '6eb528791235141036ffb00491283e11290bb210'
-  /vendor/overtrue/wechat/src/OpenWork/Server/Handlers/EchoStrHandler.php:
-    newFile: null
-    oldFile: !uuid '7843cc8706bd548020c5dd3c7e177f4b54f72414'
-  /vendor/overtrue/wechat/src/OpenWork/Server/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'd33d5c8e546a3eabb25c8d6995531034288f5ede'
-  /vendor/overtrue/wechat/src/OpenWork/SuiteAuth:
-    newFile: null
-    oldFile: !uuid '8bcc705b57634404c19e07866f270f8191b913fa'
-  /vendor/overtrue/wechat/src/OpenWork/SuiteAuth/AccessToken.php:
-    newFile: null
-    oldFile: !uuid 'e4e248d79d911f0af646dabb69b05a60c3e7381c'
-  /vendor/overtrue/wechat/src/OpenWork/SuiteAuth/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'a4f5386c7e761ea58d45cffbf9998109bb4ea647'
-  /vendor/overtrue/wechat/src/OpenWork/SuiteAuth/SuiteTicket.php:
-    newFile: null
-    oldFile: !uuid '4c01710b533493df6aa03ef73b811de8af7996d6'
-  /vendor/overtrue/wechat/src/OpenWork/Work:
-    newFile: null
-    oldFile: !uuid '8ebca253ffe68eaf20bba54f2777afef49b33002'
-  /vendor/overtrue/wechat/src/OpenWork/Work/Application.php:
-    newFile: null
-    oldFile: !uuid 'c2f611a9f12d8247c24d1e696d08213ba1e40bb2'
-  /vendor/overtrue/wechat/src/OpenWork/Work/Auth:
-    newFile: null
-    oldFile: !uuid 'a8b560dc0fb5e77b6d7d6264045061a2fe83a5c3'
-  /vendor/overtrue/wechat/src/OpenWork/Work/Auth/AccessToken.php:
-    newFile: null
-    oldFile: !uuid 'e80758a09abe6c4f0d8d44d08b49a6d722b1d65c'
-  /vendor/overtrue/wechat/src/Payment:
-    newFile: null
-    oldFile: !uuid 'fbfc30b7211f914c52a07497e631d9501ce5ec55'
-  /vendor/overtrue/wechat/src/Payment/Application.php:
-    newFile: null
-    oldFile: !uuid 'ce820ac7e699242416396ac8f9923acb4f62f49f'
-  /vendor/overtrue/wechat/src/Payment/Base:
-    newFile: null
-    oldFile: !uuid '2162a1fc48157348ae4d2ca714257f411cdc0e68'
-  /vendor/overtrue/wechat/src/Payment/Base/Client.php:
-    newFile: null
-    oldFile: !uuid '75d4c9a1f9908db3bb86bf61046f6f3647d5e9a0'
-  /vendor/overtrue/wechat/src/Payment/Base/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '71aebd94c2408d63da8e58f146fb90adc2a3796b'
-  /vendor/overtrue/wechat/src/Payment/Bill:
-    newFile: null
-    oldFile: !uuid 'a5a213e215204bbb0c09e1aeec8f153ced1aefef'
-  /vendor/overtrue/wechat/src/Payment/Bill/Client.php:
-    newFile: null
-    oldFile: !uuid '20a9b6301ae07e78c7580f9182981da180675a89'
-  /vendor/overtrue/wechat/src/Payment/Bill/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '3fd98d4e9404ed634748c2923d9b895a5a5a5608'
-  /vendor/overtrue/wechat/src/Payment/Contract:
-    newFile: null
-    oldFile: !uuid 'f25b6ad87b6d7ae5fdeabb3b712faa2564f0bbcb'
-  /vendor/overtrue/wechat/src/Payment/Contract/Client.php:
-    newFile: null
-    oldFile: !uuid '22acebce6e944aaf10b50250329dc1c3d9f3811a'
-  /vendor/overtrue/wechat/src/Payment/Contract/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '945ea68a23beb11f0b54f77e9de79766fa66ed54'
-  /vendor/overtrue/wechat/src/Payment/Coupon:
-    newFile: null
-    oldFile: !uuid '8459ba39f24f51775e45dbaeea086a4565b68850'
-  /vendor/overtrue/wechat/src/Payment/Coupon/Client.php:
-    newFile: null
-    oldFile: !uuid '101a42b77faa03fc158f6883c52fc3f0b381b948'
-  /vendor/overtrue/wechat/src/Payment/Coupon/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '513734bf2b33dfb16b25daf9a9db5e305e97cf78'
-  /vendor/overtrue/wechat/src/Payment/Fundflow:
-    newFile: null
-    oldFile: !uuid '27d27b396a7aa26d968cadcee06cef920c7dec82'
-  /vendor/overtrue/wechat/src/Payment/Fundflow/Client.php:
-    newFile: null
-    oldFile: !uuid '359d4f3e42615e2e6e638f444063081a2eea2ebb'
-  /vendor/overtrue/wechat/src/Payment/Fundflow/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '99011240a3205a80d8866be76ebaee2f9f7feffb'
-  /vendor/overtrue/wechat/src/Payment/Jssdk:
-    newFile: null
-    oldFile: !uuid '7701c935e19a1cca432d2ab8c8f7a3a688493e8f'
-  /vendor/overtrue/wechat/src/Payment/Jssdk/Client.php:
-    newFile: null
-    oldFile: !uuid '078013489ea856c8f2494f0c5bcc11b5e0db2303'
-  /vendor/overtrue/wechat/src/Payment/Jssdk/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '24f2a76d3983302a2d2f38bfb102f78374d809a8'
-  /vendor/overtrue/wechat/src/Payment/Kernel:
-    newFile: null
-    oldFile: !uuid '5074232e113ac9cdb306668c7e1e4dc5bb2f36ab'
-  /vendor/overtrue/wechat/src/Payment/Kernel/BaseClient.php:
-    newFile: null
-    oldFile: !uuid 'f564994c9b065ebb923a7412f92e73db908916ff'
-  /vendor/overtrue/wechat/src/Payment/Kernel/Exceptions:
-    newFile: null
-    oldFile: !uuid '282e413d10c3ab0e8a55c898fbf5e689e201209f'
-  /vendor/overtrue/wechat/src/Payment/Kernel/Exceptions/InvalidSignException.php:
-    newFile: null
-    oldFile: !uuid 'cdd25bad60ea000f7ca2650594d829a08124eeb2'
-  /vendor/overtrue/wechat/src/Payment/Kernel/Exceptions/SandboxException.php:
-    newFile: null
-    oldFile: !uuid '01f9dd5291adf4dc5c21d25fd7ff934dc36d990b'
-  /vendor/overtrue/wechat/src/Payment/Merchant:
-    newFile: null
-    oldFile: !uuid '42029c4c9cffa46e55296b11b34593a7e34e2b77'
-  /vendor/overtrue/wechat/src/Payment/Merchant/Client.php:
-    newFile: null
-    oldFile: !uuid 'f31a7e281870a5e570cfcb8ff4578cdadb97b53e'
-  /vendor/overtrue/wechat/src/Payment/Merchant/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '5d05c958370b09477f936a095cf345335d815062'
-  /vendor/overtrue/wechat/src/Payment/Notify:
-    newFile: null
-    oldFile: !uuid '2e9d9e99bdec946703f6df915b254fa992664b96'
-  /vendor/overtrue/wechat/src/Payment/Notify/Handler.php:
-    newFile: null
-    oldFile: !uuid '96a9956e47d74a560aca97a60994f39b432c3152'
-  /vendor/overtrue/wechat/src/Payment/Notify/Paid.php:
-    newFile: null
-    oldFile: !uuid 'c54b9cd3473b380b12ed0890d569639c1a273303'
-  /vendor/overtrue/wechat/src/Payment/Notify/Refunded.php:
-    newFile: null
-    oldFile: !uuid '8241892255551769a2fd6c0541af5612c8d18648'
-  /vendor/overtrue/wechat/src/Payment/Notify/Scanned.php:
-    newFile: null
-    oldFile: !uuid '023a90541bc14e36c4933cf6c76da2f972acdf62'
-  /vendor/overtrue/wechat/src/Payment/Order:
-    newFile: null
-    oldFile: !uuid '60cd162766a1a1186dc555c1dd209148f6ced14c'
-  /vendor/overtrue/wechat/src/Payment/Order/Client.php:
-    newFile: null
-    oldFile: !uuid 'ff2ca2b86c6972e3e0493efbbf7f2568fb3902bc'
-  /vendor/overtrue/wechat/src/Payment/Order/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '9e781c0cd1a513cd47af0976a6b5439d467d6390'
-  /vendor/overtrue/wechat/src/Payment/ProfitSharing:
-    newFile: null
-    oldFile: !uuid '65926f5e81ff0265b05216a747c923a2aa85c651'
-  /vendor/overtrue/wechat/src/Payment/ProfitSharing/Client.php:
-    newFile: null
-    oldFile: !uuid 'c051a3d66daf787b7baefb689904ad95abea8d73'
-  /vendor/overtrue/wechat/src/Payment/ProfitSharing/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'd247d532d04698defa01c28a16dcdbb651234ce7'
-  /vendor/overtrue/wechat/src/Payment/Redpack:
-    newFile: null
-    oldFile: !uuid '434b37fe7732b5be48b4aad37748efa2fe75c9f9'
-  /vendor/overtrue/wechat/src/Payment/Redpack/Client.php:
-    newFile: null
-    oldFile: !uuid '5b49ef55331bb0f17eadeb17ba3ffcd8658e7409'
-  /vendor/overtrue/wechat/src/Payment/Redpack/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'af36f3583b8b5fc0df9f6b82fa3ec9eee938204b'
-  /vendor/overtrue/wechat/src/Payment/Refund:
-    newFile: null
-    oldFile: !uuid '6742130ee92e3d36ccd484c7c9515e162481a057'
-  /vendor/overtrue/wechat/src/Payment/Refund/Client.php:
-    newFile: null
-    oldFile: !uuid '128c6e7016a8a02ebe5ed7716c9ecd8723e264f4'
-  /vendor/overtrue/wechat/src/Payment/Refund/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'faa4e89acdf81f8e5bc458814d8247aec98e83a2'
-  /vendor/overtrue/wechat/src/Payment/Reverse:
-    newFile: null
-    oldFile: !uuid 'b23d62c102c46299d83cf67729336627e218b578'
-  /vendor/overtrue/wechat/src/Payment/Reverse/Client.php:
-    newFile: null
-    oldFile: !uuid '990e6e6d5035cd19b7e40a45e8707223dae1fe3f'
-  /vendor/overtrue/wechat/src/Payment/Reverse/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '2417874fc204e2718970a6c12e9f417a056581a4'
-  /vendor/overtrue/wechat/src/Payment/Sandbox:
-    newFile: null
-    oldFile: !uuid '442398ad82dde458927c866eb279ccc29d183f96'
-  /vendor/overtrue/wechat/src/Payment/Sandbox/Client.php:
-    newFile: null
-    oldFile: !uuid '9f1ec7ce2ea6c39e56c579874d4797c23acd27c9'
-  /vendor/overtrue/wechat/src/Payment/Sandbox/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'd0b5d6e86c29689384a76ad01b3f715c516d0d05'
-  /vendor/overtrue/wechat/src/Payment/Security:
-    newFile: null
-    oldFile: !uuid '1a29f260fcc873a02c53d405aaccc9805fbd92e5'
-  /vendor/overtrue/wechat/src/Payment/Security/Client.php:
-    newFile: null
-    oldFile: !uuid '01aa752bc99e9d4269778ae3cba2344ce0228623'
-  /vendor/overtrue/wechat/src/Payment/Security/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'e0e31f8202d78c7d4b1883400b856361eadad13a'
-  /vendor/overtrue/wechat/src/Payment/Transfer:
-    newFile: null
-    oldFile: !uuid 'a96debc55e0b757863ba1097528d3119279b6862'
-  /vendor/overtrue/wechat/src/Payment/Transfer/Client.php:
-    newFile: null
-    oldFile: !uuid '619cc0f3b6819655bde9c27af3a1d0f0af48c9f3'
-  /vendor/overtrue/wechat/src/Payment/Transfer/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '0e27aad8f219a2661209b76c60f9ca13b38c3597'
-  /vendor/overtrue/wechat/src/Work:
-    newFile: null
-    oldFile: !uuid '0dfe3ec6ec4c8f0053207408d6c78b07d9d32193'
-  /vendor/overtrue/wechat/src/Work/Agent:
-    newFile: null
-    oldFile: !uuid '149cffa3f8d20322f650ee9aa04dc65f0ea48d96'
-  /vendor/overtrue/wechat/src/Work/Agent/Client.php:
-    newFile: null
-    oldFile: !uuid '9e11aac5f5f457cc9fe76aa4df3ec4036ca10abb'
-  /vendor/overtrue/wechat/src/Work/Agent/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '87f43844b0f6e1475f957d5283556af6a927fd0d'
-  /vendor/overtrue/wechat/src/Work/Agent/WorkbenchClient.php:
-    newFile: null
-    oldFile: !uuid '2a4bf0be348b3bf34e7bb34edc8c14872dc1ae67'
-  /vendor/overtrue/wechat/src/Work/Application.php:
-    newFile: null
-    oldFile: !uuid '9bf64013e65c15a0119a0c685e6948cb1eebf91e'
-  /vendor/overtrue/wechat/src/Work/Auth:
-    newFile: null
-    oldFile: !uuid '1431558f6ad0e8917c4e2365d6a64e78a2b115d6'
-  /vendor/overtrue/wechat/src/Work/Auth/AccessToken.php:
-    newFile: null
-    oldFile: !uuid '56d521855fd11d9e35367e98ad653c10ced34a62'
-  /vendor/overtrue/wechat/src/Work/Auth/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '5f0dba9db3b3f586d84da5a2b8f8c2feac93d139'
-  /vendor/overtrue/wechat/src/Work/Base:
-    newFile: null
-    oldFile: !uuid '53f887ceef40287bd35f083468960635b7f5c728'
-  /vendor/overtrue/wechat/src/Work/Base/Client.php:
-    newFile: null
-    oldFile: !uuid '97b54458f356b273b8012d6cbde53386a6c53a8f'
-  /vendor/overtrue/wechat/src/Work/Base/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '5e28fd19f5c457049affa4720a498212f1c8946b'
-  /vendor/overtrue/wechat/src/Work/Calendar:
-    newFile: null
-    oldFile: !uuid '134dd306b0e23353debd70cc4e78d2fe617d19d1'
-  /vendor/overtrue/wechat/src/Work/Calendar/Client.php:
-    newFile: null
-    oldFile: !uuid '90a684931ff9909f5e81a0c1736203b4d3afae9e'
-  /vendor/overtrue/wechat/src/Work/Calendar/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '1819e4f03668202c7df2797ff5bce0e14ac21d1b'
-  /vendor/overtrue/wechat/src/Work/Chat:
-    newFile: null
-    oldFile: !uuid '2cbe85975e7b24d14aac67b308305f7089cfcfc8'
-  /vendor/overtrue/wechat/src/Work/Chat/Client.php:
-    newFile: null
-    oldFile: !uuid '0d4fdecc590c191710cd012cacbe21de598755a1'
-  /vendor/overtrue/wechat/src/Work/Chat/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '5bf9b2c5ea5cebc046036d4226fa7ca063730f08'
-  /vendor/overtrue/wechat/src/Work/CorpGroup:
-    newFile: null
-    oldFile: !uuid 'f3e4ff21c2d111006fe5fc498e5264ac7c8da1b9'
-  /vendor/overtrue/wechat/src/Work/CorpGroup/Client.php:
-    newFile: null
-    oldFile: !uuid 'e1ecd426c457728883d64315419a74bc89b7744f'
-  /vendor/overtrue/wechat/src/Work/CorpGroup/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '0e558c368b83056a81f07460c5d6587904d76d80'
-  /vendor/overtrue/wechat/src/Work/Department:
-    newFile: null
-    oldFile: !uuid 'f50b2267763028c15cd4e91081fb06cae7af45a4'
-  /vendor/overtrue/wechat/src/Work/Department/Client.php:
-    newFile: null
-    oldFile: !uuid 'c34cc8694c4c31833636121d09f48da13753c33f'
-  /vendor/overtrue/wechat/src/Work/Department/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '2fe5bc6b97abd3ff9cbe0534f13c77034f7a68dd'
-  /vendor/overtrue/wechat/src/Work/ExternalContact:
-    newFile: null
-    oldFile: !uuid '920a19fe48f36169e4e913ec85f705245f9d7867'
-  /vendor/overtrue/wechat/src/Work/ExternalContact/Client.php:
-    newFile: null
-    oldFile: !uuid 'e508a13f08c6a6fefe5011cf644a9df9fc1bb871'
-  /vendor/overtrue/wechat/src/Work/ExternalContact/ContactWayClient.php:
-    newFile: null
-    oldFile: !uuid 'bc2a35eff967b971cf05382d217c6a426635040f'
-  /vendor/overtrue/wechat/src/Work/ExternalContact/MessageClient.php:
-    newFile: null
-    oldFile: !uuid 'd75c13f7db838bd55b17b7b8d99e7412737069d0'
-  /vendor/overtrue/wechat/src/Work/ExternalContact/MessageTemplateClient.php:
-    newFile: null
-    oldFile: !uuid '92d34caa977302b3a584ca8a42cff4efad80a76c'
-  /vendor/overtrue/wechat/src/Work/ExternalContact/MomentClient.php:
-    newFile: null
-    oldFile: !uuid 'cf6db0b937b3ea8e8cf9a7e07634d9c215e54cda'
-  /vendor/overtrue/wechat/src/Work/ExternalContact/SchoolClient.php:
-    newFile: null
-    oldFile: !uuid 'e0e1faf55af13927521c2df7d02c066e84da9505'
-  /vendor/overtrue/wechat/src/Work/ExternalContact/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'a8e8d5e94f7b18242926895dee844c3165f19dd4'
-  /vendor/overtrue/wechat/src/Work/ExternalContact/StatisticsClient.php:
-    newFile: null
-    oldFile: !uuid '7cfa4d0494a6dd706472bf6ab518222945d69235'
-  /vendor/overtrue/wechat/src/Work/GroupRobot:
-    newFile: null
-    oldFile: !uuid '15e1369f0b7653ef70138045621eda5fbaabf403'
-  /vendor/overtrue/wechat/src/Work/GroupRobot/Client.php:
-    newFile: null
-    oldFile: !uuid 'c2e0aa0bc3daca143c01958b57ab89ecec2e0cda'
-  /vendor/overtrue/wechat/src/Work/GroupRobot/Messages:
-    newFile: null
-    oldFile: !uuid '0fff42c6750fb3e94dc34f07d68b28a93387302f'
-  /vendor/overtrue/wechat/src/Work/GroupRobot/Messages/Image.php:
-    newFile: null
-    oldFile: !uuid '14beb81c340609b49cb6c6013810bf7cde6a327f'
-  /vendor/overtrue/wechat/src/Work/GroupRobot/Messages/Markdown.php:
-    newFile: null
-    oldFile: !uuid 'dfe6980c5880b5cb8b26db133a649eb4c4c85dce'
-  /vendor/overtrue/wechat/src/Work/GroupRobot/Messages/Message.php:
-    newFile: null
-    oldFile: !uuid '50201b900a42b34613a5b0f508d26b06e1ca2ed5'
-  /vendor/overtrue/wechat/src/Work/GroupRobot/Messages/News.php:
-    newFile: null
-    oldFile: !uuid '835023e7840e60a0f71bf9e6d09fbb0d04a4faef'
-  /vendor/overtrue/wechat/src/Work/GroupRobot/Messages/NewsItem.php:
-    newFile: null
-    oldFile: !uuid '2d206de86c17f3033952efbbc6777f5d1b2c9c77'
-  /vendor/overtrue/wechat/src/Work/GroupRobot/Messages/Text.php:
-    newFile: null
-    oldFile: !uuid 'a1e6dda046075f3bbc18acd0433d081b285b6960'
-  /vendor/overtrue/wechat/src/Work/GroupRobot/Messenger.php:
-    newFile: null
-    oldFile: !uuid '573296a95ebe767bbbb4767bf9ac13f78f5e0864'
-  /vendor/overtrue/wechat/src/Work/GroupRobot/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'd72d630737ce39661eb4c722857f975286b36a83'
-  /vendor/overtrue/wechat/src/Work/GroupWelcomeTemplate:
-    newFile: null
-    oldFile: !uuid '5abffc65c019a8737f13f1fcce909adc84cfe586'
-  /vendor/overtrue/wechat/src/Work/GroupWelcomeTemplate/Client.php:
-    newFile: null
-    oldFile: !uuid '686ceb6c0f40f17fefbda4d95945971d1d6b5121'
-  /vendor/overtrue/wechat/src/Work/GroupWelcomeTemplate/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'c609b55d805d0431d0c4ec5ff1d0e21a33028703'
-  /vendor/overtrue/wechat/src/Work/Invoice:
-    newFile: null
-    oldFile: !uuid '18d25d8d6ca3af6717e01ad8ed8d176682a2056e'
-  /vendor/overtrue/wechat/src/Work/Invoice/Client.php:
-    newFile: null
-    oldFile: !uuid 'edbd34ba5b7ea84a3acb7c7a80be22adce47503e'
-  /vendor/overtrue/wechat/src/Work/Invoice/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '3259d80961ecbe1e1df9986353460bc859983e0e'
-  /vendor/overtrue/wechat/src/Work/Jssdk:
-    newFile: null
-    oldFile: !uuid 'ac4c9df2bc19d2ec7111f9b0bcc0a0b7739a2260'
-  /vendor/overtrue/wechat/src/Work/Jssdk/Client.php:
-    newFile: null
-    oldFile: !uuid 'f146c3c52eb5eea1081942f48b9cf112f18b0bba'
-  /vendor/overtrue/wechat/src/Work/Jssdk/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'efb509ca3fa0c4986c6809369ac16fc4946562f1'
-  /vendor/overtrue/wechat/src/Work/Kf:
-    newFile: null
-    oldFile: !uuid '4f0d5fe016227c3e7214f6435a1915082f07a567'
-  /vendor/overtrue/wechat/src/Work/Kf/AccountClient.php:
-    newFile: null
-    oldFile: !uuid 'afee26943c4668d6c1bac69b8d878b4d080a5cb7'
-  /vendor/overtrue/wechat/src/Work/Kf/MessageClient.php:
-    newFile: null
-    oldFile: !uuid '4246879a0cc5b1e20b80130451a56c7791063580'
-  /vendor/overtrue/wechat/src/Work/Kf/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '5bd3b9f9000f8e1913721f3f4502a6a2aef4066e'
-  /vendor/overtrue/wechat/src/Work/Kf/ServicerClient.php:
-    newFile: null
-    oldFile: !uuid '90cba0b6938eab668f2765c23c1ec574a906c7ad'
-  /vendor/overtrue/wechat/src/Work/Live:
-    newFile: null
-    oldFile: !uuid '07e97510861a0cd9f597d37625cec35d93b4edb4'
-  /vendor/overtrue/wechat/src/Work/Live/Client.php:
-    newFile: null
-    oldFile: !uuid '4861731033cb521caa4c7b5a8fa522d47bf65ffe'
-  /vendor/overtrue/wechat/src/Work/Live/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'bb12eb3f56c31d0f527d6a428129540d8892d4ab'
-  /vendor/overtrue/wechat/src/Work/Media:
-    newFile: null
-    oldFile: !uuid 'b529cfc46240cc9f825699fc00abef5a842e4064'
-  /vendor/overtrue/wechat/src/Work/Media/Client.php:
-    newFile: null
-    oldFile: !uuid 'ba81e7f92408c2d45bd060be39a5cf67b27e0f99'
-  /vendor/overtrue/wechat/src/Work/Media/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '450d156a84bd8a9804fa31040c858a341286c550'
-  /vendor/overtrue/wechat/src/Work/Menu:
-    newFile: null
-    oldFile: !uuid 'd65e2bcb4b4ca4d733190fd8488b9828eb5a3f55'
-  /vendor/overtrue/wechat/src/Work/Menu/Client.php:
-    newFile: null
-    oldFile: !uuid 'e57a3a1685a46bb87042c8bc3034403b64e48e80'
-  /vendor/overtrue/wechat/src/Work/Menu/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '02c42905549daa14b79e7ff143f7083603bb07fc'
-  /vendor/overtrue/wechat/src/Work/Message:
-    newFile: null
-    oldFile: !uuid 'edaadbd6f43d968c71c1905b1854979289def0d0'
-  /vendor/overtrue/wechat/src/Work/Message/Client.php:
-    newFile: null
-    oldFile: !uuid '7cf74937953598fa548a9b4f205010bb454e0918'
-  /vendor/overtrue/wechat/src/Work/Message/Messenger.php:
-    newFile: null
-    oldFile: !uuid 'b5e21b4e6cf1764c3f1b97d3f3d6bd07953585cf'
-  /vendor/overtrue/wechat/src/Work/Message/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'ea14f9e4f59f8d706b3eadc4c1453bf6fad1eb5a'
-  /vendor/overtrue/wechat/src/Work/MiniProgram:
-    newFile: null
-    oldFile: !uuid 'd033db8d99fbd85ee328b07c27a317bab0d5dc38'
-  /vendor/overtrue/wechat/src/Work/MiniProgram/Application.php:
-    newFile: null
-    oldFile: !uuid 'aa290cd07f566ebae128f9e2f08e932ce2cc7ec3'
-  /vendor/overtrue/wechat/src/Work/MiniProgram/Auth:
-    newFile: null
-    oldFile: !uuid '8036c71ed243aecb8339b92b0c4516b73f98901b'
-  /vendor/overtrue/wechat/src/Work/MiniProgram/Auth/Client.php:
-    newFile: null
-    oldFile: !uuid 'ac9baffc56d88ee6de79fbda4ae0839bad4a44bf'
-  /vendor/overtrue/wechat/src/Work/Mobile:
-    newFile: null
-    oldFile: !uuid '87317211c360a0d69b3c8056962c8c36ff692b74'
-  /vendor/overtrue/wechat/src/Work/Mobile/Auth:
-    newFile: null
-    oldFile: !uuid 'd037261e4690f64f8e0521fad766d36b1cbda619'
-  /vendor/overtrue/wechat/src/Work/Mobile/Auth/Client.php:
-    newFile: null
-    oldFile: !uuid '357339b592f764afa2cadfa7785c564962a79ecd'
-  /vendor/overtrue/wechat/src/Work/Mobile/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'eb268442807391e98d4fa39551b55e6708ae7b49'
-  /vendor/overtrue/wechat/src/Work/MsgAudit:
-    newFile: null
-    oldFile: !uuid 'bff99c079f503fb4bb296fb6ba8fcc94bac5d3dd'
-  /vendor/overtrue/wechat/src/Work/MsgAudit/Client.php:
-    newFile: null
-    oldFile: !uuid '8192ab268a65231ff8801f2a4a7835d2cc08d499'
-  /vendor/overtrue/wechat/src/Work/MsgAudit/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'e24c8b3f60156e5763da07f18d081e5e23439996'
-  /vendor/overtrue/wechat/src/Work/OA:
-    newFile: null
-    oldFile: !uuid 'c8374f0b22b4f7f0c8e7bfd9d2bb6ee407561658'
-  /vendor/overtrue/wechat/src/Work/OA/Client.php:
-    newFile: null
-    oldFile: !uuid '1adc6edfaab150f09dcb9c77ea3be74ec7b20e6c'
-  /vendor/overtrue/wechat/src/Work/OA/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '5d389c205666a645820a218c94a68f76149ad685'
-  /vendor/overtrue/wechat/src/Work/OAuth:
-    newFile: null
-    oldFile: !uuid '1496641a26b72a9a4987220ac3b2b10657172f90'
-  /vendor/overtrue/wechat/src/Work/OAuth/Manager.php:
-    newFile: null
-    oldFile: !uuid 'e0d4b16514e9f415d1b2ffe5f48b611a37b490ba'
-  /vendor/overtrue/wechat/src/Work/OAuth/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'b46af8ff0e6f7a02dab21f9e2b066cbb49b518bd'
-  /vendor/overtrue/wechat/src/Work/Schedule:
-    newFile: null
-    oldFile: !uuid '7f840609e5c27437d52aa4ad2a64936c4e734658'
-  /vendor/overtrue/wechat/src/Work/Schedule/Client.php:
-    newFile: null
-    oldFile: !uuid 'ba41ddbeb3d89d00a5658583fd460a13c6768589'
-  /vendor/overtrue/wechat/src/Work/Schedule/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '9bdd17b5d1afa2c502eb4e6db8259d4ebe9b1109'
-  /vendor/overtrue/wechat/src/Work/Server:
-    newFile: null
-    oldFile: !uuid 'defeb500b7acb28ad83da9d01fb295b5bbe039e3'
-  /vendor/overtrue/wechat/src/Work/Server/Guard.php:
-    newFile: null
-    oldFile: !uuid 'b77c6c1c2d0613a3a449203d530c5b6c82dc7822'
-  /vendor/overtrue/wechat/src/Work/Server/Handlers:
-    newFile: null
-    oldFile: !uuid 'e0a5d2ccb33cc4589f8b5d18d8f43478edda8933'
-  /vendor/overtrue/wechat/src/Work/Server/Handlers/EchoStrHandler.php:
-    newFile: null
-    oldFile: !uuid '52bf8d30e2bb3e5bc21cd0bfd33d4ec832b235c3'
-  /vendor/overtrue/wechat/src/Work/Server/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '8a2fc3e087ebd36746dbe97d01f0e433d7eb8dbd'
-  /vendor/overtrue/wechat/src/Work/User:
-    newFile: null
-    oldFile: !uuid 'b702638e54f4b4ee8da0dd8b85e2f22ac89ffa49'
-  /vendor/overtrue/wechat/src/Work/User/BatchJobsClient.php:
-    newFile: null
-    oldFile: !uuid 'd1e47164738acc2cb96823ffa949259382537999'
-  /vendor/overtrue/wechat/src/Work/User/Client.php:
-    newFile: null
-    oldFile: !uuid '8c07ec67a5a96b6634be06b1853a614dcbecb730'
-  /vendor/overtrue/wechat/src/Work/User/LinkedCorpClient.php:
-    newFile: null
-    oldFile: !uuid 'b8595be70c3dac793df38483bd1850b29f7ccff2'
-  /vendor/overtrue/wechat/src/Work/User/ServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'f5cdbc7211e82b6c8c7f7eab902439914429be3c'
-  /vendor/overtrue/wechat/src/Work/User/TagClient.php:
-    newFile: null
-    oldFile: !uuid 'aae7cf1ca354bd888e5769facf0ef6ddb230b41e'
-  /vendor/php-di:
-    newFile: null
-    oldFile: !uuid '0e38ce643b263f76584257a355cb53e5428f120c'
-  /vendor/php-di/invoker:
-    newFile: null
-    oldFile: !uuid 'b9ea05f476e70a324f4a39755c6b8f110dfaf9dd'
-  /vendor/php-di/invoker/.github:
-    newFile: null
-    oldFile: !uuid '2da43a2035bb5cfcce347d67ef2e0a4bd3424f72'
-  /vendor/php-di/invoker/.github/CONTRIBUTING.md:
-    newFile: null
-    oldFile: !uuid '7ff968f945ad4d5f9d3b1f1ab1699799653c90fb'
-  /vendor/php-di/invoker/.github/FUNDING.yml:
-    newFile: null
-    oldFile: !uuid '12bc4cdc3b647884a8902c52e7f3c5ef3b064ddc'
-  /vendor/php-di/invoker/.github/pull_request_template.md:
-    newFile: null
-    oldFile: !uuid '712d96fc035bdcb04fb87966351142ee64f6884a'
-  /vendor/php-di/invoker/.github/workflows:
-    newFile: null
-    oldFile: !uuid '3b8244f1705b1cabdc7b2eefb8e34494512f15de'
-  /vendor/php-di/invoker/.github/workflows/ci.yml:
-    newFile: null
-    oldFile: !uuid '33c81110f553499a02c1e0ed14800613bf1009ab'
-  /vendor/php-di/invoker/.phpcs.xml.dist:
-    newFile: null
-    oldFile: !uuid '9e33c112d76242b7deec2dc8af6e2f957d20d576'
-  /vendor/php-di/invoker/CONTRIBUTING.md:
-    newFile: null
-    oldFile: !uuid '852fd1aa3a115681fedf7f6cceb9c056177fb8be'
-  /vendor/php-di/invoker/LICENSE:
-    newFile: null
-    oldFile: !uuid 'b2b04161b1669ba0ca1cb076ef6a3fb605195388'
-  /vendor/php-di/invoker/README.md:
-    newFile: null
-    oldFile: !uuid '34bc22e786d97d9fab00e89f5d0fdf48a4745633'
-  /vendor/php-di/invoker/composer.json:
-    newFile: null
-    oldFile: !uuid 'e78e406ca3f09cc80a7d3ba00faf0688c5cae2ae'
-  /vendor/php-di/invoker/doc:
-    newFile: null
-    oldFile: !uuid '9d0a93e85fdf9b6133420efa6d18dbd7579ebed6'
-  /vendor/php-di/invoker/doc/parameter-resolvers.md:
-    newFile: null
-    oldFile: !uuid 'bfccb7f10e980293abfc5beae30aea19b0c18253'
-  /vendor/php-di/invoker/src:
-    newFile: null
-    oldFile: !uuid '7c24be1b33fc391d5f3ae524b3499c6264c6c7fc'
-  /vendor/php-di/invoker/src/CallableResolver.php:
-    newFile: null
-    oldFile: !uuid 'e3b11b28e1e4a8735ad6d476a4a732204e427b91'
-  /vendor/php-di/invoker/src/Exception:
-    newFile: null
-    oldFile: !uuid '304e7d1a1576476c3f0ce4c07129cc9ff1e24283'
-  /vendor/php-di/invoker/src/Exception/InvocationException.php:
-    newFile: null
-    oldFile: !uuid '90f6585e55bf7f8b1a808fba1e1ee95684635a60'
-  /vendor/php-di/invoker/src/Exception/NotCallableException.php:
-    newFile: null
-    oldFile: !uuid '7f6cb3cf1c6c3fb0e25ba895f644a239b201cb34'
-  /vendor/php-di/invoker/src/Exception/NotEnoughParametersException.php:
-    newFile: null
-    oldFile: !uuid 'c6a854298be2769699013a3d401c0968ca6d9ba2'
-  /vendor/php-di/invoker/src/Invoker.php:
-    newFile: null
-    oldFile: !uuid 'f7957b7fb388b5eb6ee9a17e5bcdc46da85299f3'
-  /vendor/php-di/invoker/src/InvokerInterface.php:
-    newFile: null
-    oldFile: !uuid '06f00644168a2c60fd7032327e8c1df5321f3921'
-  /vendor/php-di/invoker/src/ParameterResolver:
-    newFile: null
-    oldFile: !uuid '5aaeeb96fbbb73bd8a4b0b9ac1023098e088cbef'
-  /vendor/php-di/invoker/src/ParameterResolver/AssociativeArrayResolver.php:
-    newFile: null
-    oldFile: !uuid 'f3d9029ec8a4456be895e1a76613abbd76163761'
-  /vendor/php-di/invoker/src/ParameterResolver/Container:
-    newFile: null
-    oldFile: !uuid '225fb49f969cc8d9b626275a65f80a073d7eafe4'
-  /vendor/php-di/invoker/src/ParameterResolver/Container/ParameterNameContainerResolver.php:
-    newFile: null
-    oldFile: !uuid '126e14ccaf0011442765c033817a041640974c37'
-  /vendor/php-di/invoker/src/ParameterResolver/Container/TypeHintContainerResolver.php:
-    newFile: null
-    oldFile: !uuid '014956e9f756f089a9c0c8b7c0f540215dd6eeb1'
-  /vendor/php-di/invoker/src/ParameterResolver/DefaultValueResolver.php:
-    newFile: null
-    oldFile: !uuid '3fdf7b783055f01dbc4e7ceaca9ed96640b7cb9d'
-  /vendor/php-di/invoker/src/ParameterResolver/NumericArrayResolver.php:
-    newFile: null
-    oldFile: !uuid '07d8ece557980ba71789af2dd28efa2e3ce10763'
-  /vendor/php-di/invoker/src/ParameterResolver/ParameterResolver.php:
-    newFile: null
-    oldFile: !uuid '85046c36907a3b53e54a99e2df38bdb7efaf3773'
-  /vendor/php-di/invoker/src/ParameterResolver/ResolverChain.php:
-    newFile: null
-    oldFile: !uuid 'ec8f81faf0a11a0fb59bd76535a4a0a301a25d39'
-  /vendor/php-di/invoker/src/ParameterResolver/TypeHintResolver.php:
-    newFile: null
-    oldFile: !uuid '3ccc2e0393a910e6eff09a73c295fd2c63432b92'
-  /vendor/php-di/invoker/src/Reflection:
-    newFile: null
-    oldFile: !uuid '1bc993edd92ecc12c930b27985d9793dcfacb522'
-  /vendor/php-di/invoker/src/Reflection/CallableReflection.php:
-    newFile: null
-    oldFile: !uuid '3f19f33b79333373e605e5eee18c59d6db5eeaae'
-  /vendor/php-di/php-di:
-    newFile: null
-    oldFile: !uuid '2da6fe5bec4666ee1e299e8ab0ca89b3ba1197f7'
-  /vendor/php-di/php-di/LICENSE:
-    newFile: null
-    oldFile: !uuid 'c2b9aa4420c6d26dcff117f8d50107b45ed7ef07'
-  /vendor/php-di/php-di/README.md:
-    newFile: null
-    oldFile: !uuid '7993546db5fb06b54a7ac80a5de8c7f3ce220359'
-  /vendor/php-di/php-di/change-log.md:
-    newFile: null
-    oldFile: !uuid '94fe4e66d727e240f8b6d9c6634f07b56871ec13'
-  /vendor/php-di/php-di/composer.json:
-    newFile: null
-    oldFile: !uuid '0874f2d805f1159e3096791d181b20521af2ec2b'
-  /vendor/php-di/php-di/src:
-    newFile: null
-    oldFile: !uuid 'eb1a71b453cc209b551831215ddd8e653c848b12'
-  /vendor/php-di/php-di/src/Annotation:
-    newFile: null
-    oldFile: !uuid '02ab709dda21fc1dbd26ae116e5bfff2cce7bc70'
-  /vendor/php-di/php-di/src/Annotation/Inject.php:
-    newFile: null
-    oldFile: !uuid 'c0eef199d71bd0d36a457174f8408678b64a5422'
-  /vendor/php-di/php-di/src/Annotation/Injectable.php:
-    newFile: null
-    oldFile: !uuid 'ea159449cbf44c7f16226f3fbc732d5c74a0ba94'
-  /vendor/php-di/php-di/src/CompiledContainer.php:
-    newFile: null
-    oldFile: !uuid '31fc017fe2335aa62460284cc4b7edf66608869b'
-  /vendor/php-di/php-di/src/Compiler:
-    newFile: null
-    oldFile: !uuid '647914c1263975f63a47f09152a7adfa3b1189b4'
-  /vendor/php-di/php-di/src/Compiler/Compiler.php:
-    newFile: null
-    oldFile: !uuid '8abc32d693aea1ede0a0055328b209749e525810'
-  /vendor/php-di/php-di/src/Compiler/ObjectCreationCompiler.php:
-    newFile: null
-    oldFile: !uuid '9f19d4c0048ff29f0ceb9e0a746716c73cea3447'
-  /vendor/php-di/php-di/src/Compiler/RequestedEntryHolder.php:
-    newFile: null
-    oldFile: !uuid '68b5bc2dc617d40f2bde532341f2d5f7a366e7a8'
-  /vendor/php-di/php-di/src/Compiler/Template.php:
-    newFile: null
-    oldFile: !uuid 'e053639c8028208b2bf172c6cc7706524ec8a9dd'
-  /vendor/php-di/php-di/src/Container.php:
-    newFile: null
-    oldFile: !uuid 'a9c95de2dd8e43eadd4554f749e55754307f8c09'
-  /vendor/php-di/php-di/src/ContainerBuilder.php:
-    newFile: null
-    oldFile: !uuid '3ee747f43d29e27edbac7fe672a74e0407b6d083'
-  /vendor/php-di/php-di/src/Definition:
-    newFile: null
-    oldFile: !uuid '5b73201fa67522c885d94029c2bb7b74ed53620b'
-  /vendor/php-di/php-di/src/Definition/ArrayDefinition.php:
-    newFile: null
-    oldFile: !uuid 'ef77100caa0331208742962758412c7a539588f0'
-  /vendor/php-di/php-di/src/Definition/ArrayDefinitionExtension.php:
-    newFile: null
-    oldFile: !uuid 'b49487332826f3e2152e5086f1cc766fa3c5ca52'
-  /vendor/php-di/php-di/src/Definition/AutowireDefinition.php:
-    newFile: null
-    oldFile: !uuid '25dc3ecbca349498ecf21fb183f9dd2506559c1c'
-  /vendor/php-di/php-di/src/Definition/DecoratorDefinition.php:
-    newFile: null
-    oldFile: !uuid '44894855bf87039a6459c58f8755478063323fd2'
-  /vendor/php-di/php-di/src/Definition/Definition.php:
-    newFile: null
-    oldFile: !uuid '696838dc239234bea1f10acd2caed5322afc4e06'
-  /vendor/php-di/php-di/src/Definition/Dumper:
-    newFile: null
-    oldFile: !uuid 'bf04ac826341d80a05cd483246a69e3c5f655d07'
-  /vendor/php-di/php-di/src/Definition/Dumper/ObjectDefinitionDumper.php:
-    newFile: null
-    oldFile: !uuid 'b99695ff25644ec2eb02c0cd6428add13db27b27'
-  /vendor/php-di/php-di/src/Definition/EnvironmentVariableDefinition.php:
-    newFile: null
-    oldFile: !uuid 'b2a80c3e420cc0bd545ad531c16ca214a5baa79a'
-  /vendor/php-di/php-di/src/Definition/Exception:
-    newFile: null
-    oldFile: !uuid 'e57fbca0f62a73c8a8024f08563646f5090d7c3e'
-  /vendor/php-di/php-di/src/Definition/Exception/InvalidAnnotation.php:
-    newFile: null
-    oldFile: !uuid '630c34a08b3f19e0bcc3085c39d673ae0d8018be'
-  /vendor/php-di/php-di/src/Definition/Exception/InvalidDefinition.php:
-    newFile: null
-    oldFile: !uuid 'f00d93ef5e3f70b9468ab0ff59ae3b7d3f99dc52'
-  /vendor/php-di/php-di/src/Definition/ExtendsPreviousDefinition.php:
-    newFile: null
-    oldFile: !uuid '0b26933cb62dd5e20661c7b3d5390ddc02ddba7f'
-  /vendor/php-di/php-di/src/Definition/FactoryDefinition.php:
-    newFile: null
-    oldFile: !uuid 'ed0936f005b4e2fd4da551a552115f6406fa49bf'
-  /vendor/php-di/php-di/src/Definition/Helper:
-    newFile: null
-    oldFile: !uuid '90dfaad17bc18a2e33460f2c8ca4e890803ddd22'
-  /vendor/php-di/php-di/src/Definition/Helper/AutowireDefinitionHelper.php:
-    newFile: null
-    oldFile: !uuid '8dfa4e2d5267f3f1b926d7187bb5fd0b1825f0bc'
-  /vendor/php-di/php-di/src/Definition/Helper/CreateDefinitionHelper.php:
-    newFile: null
-    oldFile: !uuid 'aeae071ca7b837f10428cd1afbae4b6f8feda7c6'
-  /vendor/php-di/php-di/src/Definition/Helper/DefinitionHelper.php:
-    newFile: null
-    oldFile: !uuid '327167e661f927fab6e3fcc2e7e3c97b8f0c9618'
-  /vendor/php-di/php-di/src/Definition/Helper/FactoryDefinitionHelper.php:
-    newFile: null
-    oldFile: !uuid '0a223197cc5866535825e2e4a96ce878eb495e81'
-  /vendor/php-di/php-di/src/Definition/InstanceDefinition.php:
-    newFile: null
-    oldFile: !uuid '4c281c6edeb2a559cd3a96ff50c0dedb0164dc83'
-  /vendor/php-di/php-di/src/Definition/ObjectDefinition:
-    newFile: null
-    oldFile: !uuid '9fbae930b0d3b5304388c9c7ab60690dabfb5681'
-  /vendor/php-di/php-di/src/Definition/ObjectDefinition.php:
-    newFile: null
-    oldFile: !uuid '8d8d5b66858351f11b1543be9c98b9f88a9ca565'
-  /vendor/php-di/php-di/src/Definition/ObjectDefinition/MethodInjection.php:
-    newFile: null
-    oldFile: !uuid '5fb67ce0a72f8eb76404b4bd8fd7db4dde3a6cc7'
-  /vendor/php-di/php-di/src/Definition/ObjectDefinition/PropertyInjection.php:
-    newFile: null
-    oldFile: !uuid '307ba643da5de46dafb49d075a577e382cd6acc6'
-  /vendor/php-di/php-di/src/Definition/Reference.php:
-    newFile: null
-    oldFile: !uuid '5b4597a82db66549d56fbba74e1cfd49d189f1b4'
-  /vendor/php-di/php-di/src/Definition/Resolver:
-    newFile: null
-    oldFile: !uuid 'c941d2ca5df18e4b91bcc0ef8c2d76e5fac4178a'
-  /vendor/php-di/php-di/src/Definition/Resolver/ArrayResolver.php:
-    newFile: null
-    oldFile: !uuid '72d5ed4c0bd3873fcde95ffc966e5e3a3a07fcd6'
-  /vendor/php-di/php-di/src/Definition/Resolver/DecoratorResolver.php:
-    newFile: null
-    oldFile: !uuid '03585eae5bf9a6e1b3f92a39e738ffad9d72129e'
-  /vendor/php-di/php-di/src/Definition/Resolver/DefinitionResolver.php:
-    newFile: null
-    oldFile: !uuid '56b53834649ebf0c4cd05338bdcebddcad9bfb34'
-  /vendor/php-di/php-di/src/Definition/Resolver/EnvironmentVariableResolver.php:
-    newFile: null
-    oldFile: !uuid '77f5b927226cda6fa973adbcb2fbb791f67bacac'
-  /vendor/php-di/php-di/src/Definition/Resolver/FactoryResolver.php:
-    newFile: null
-    oldFile: !uuid 'c36a1aa7b40e490c047dd6bcd77a6b574e8d14ad'
-  /vendor/php-di/php-di/src/Definition/Resolver/InstanceInjector.php:
-    newFile: null
-    oldFile: !uuid '60ea24a3a595efb71a9ddaa8737f6bf9989b52a2'
-  /vendor/php-di/php-di/src/Definition/Resolver/ObjectCreator.php:
-    newFile: null
-    oldFile: !uuid '3f1f1e6246aaa3d36c4548200bb3d5561c80d7fa'
-  /vendor/php-di/php-di/src/Definition/Resolver/ParameterResolver.php:
-    newFile: null
-    oldFile: !uuid 'c9a4640eb58bd20bfcc67a4130ea8d46e82a4000'
-  /vendor/php-di/php-di/src/Definition/Resolver/ResolverDispatcher.php:
-    newFile: null
-    oldFile: !uuid '7c0edcc584d6f090f26f2212752d37d81026a2da'
-  /vendor/php-di/php-di/src/Definition/SelfResolvingDefinition.php:
-    newFile: null
-    oldFile: !uuid '7452403898aee9189a826f2d62df2664ea83e202'
-  /vendor/php-di/php-di/src/Definition/Source:
-    newFile: null
-    oldFile: !uuid '9963c71fa0885b8f8057eeadb4e584a4a25b8d5f'
-  /vendor/php-di/php-di/src/Definition/Source/AnnotationBasedAutowiring.php:
-    newFile: null
-    oldFile: !uuid 'ee3273a04c6ef53555b3b4872368083fa4b73aac'
-  /vendor/php-di/php-di/src/Definition/Source/Autowiring.php:
-    newFile: null
-    oldFile: !uuid 'ae7682afb862ff3371a850de19d3b297a61ec5eb'
-  /vendor/php-di/php-di/src/Definition/Source/DefinitionArray.php:
-    newFile: null
-    oldFile: !uuid '88f2cacb79be2031a00c8d5c5cba9ad27824d536'
-  /vendor/php-di/php-di/src/Definition/Source/DefinitionFile.php:
-    newFile: null
-    oldFile: !uuid '0c6caffe4588d171562fafdc7814aeb71b3f576c'
-  /vendor/php-di/php-di/src/Definition/Source/DefinitionNormalizer.php:
-    newFile: null
-    oldFile: !uuid '99ea36bfe753c72e3efedfffc4cb0c59f5aeceb5'
-  /vendor/php-di/php-di/src/Definition/Source/DefinitionSource.php:
-    newFile: null
-    oldFile: !uuid '5aa95dd4b7c4c7efed4c42e98a13d43a669f2ce1'
-  /vendor/php-di/php-di/src/Definition/Source/MutableDefinitionSource.php:
-    newFile: null
-    oldFile: !uuid '04221741f9d2367c09bcb4be12c3f14338ba3434'
-  /vendor/php-di/php-di/src/Definition/Source/NoAutowiring.php:
-    newFile: null
-    oldFile: !uuid 'dda3e30c691517c17cd6585d9fd3b0ae315a7da4'
-  /vendor/php-di/php-di/src/Definition/Source/ReflectionBasedAutowiring.php:
-    newFile: null
-    oldFile: !uuid 'fdc3748215169fd886dcb8b0dcad6d9c2b6a4ab1'
-  /vendor/php-di/php-di/src/Definition/Source/SourceCache.php:
-    newFile: null
-    oldFile: !uuid '6487c2c0c0039900c8f58e0bad5e64a30a6c85fb'
-  /vendor/php-di/php-di/src/Definition/Source/SourceChain.php:
-    newFile: null
-    oldFile: !uuid 'b82d618bdcb38990da8e308dd52bd0f8fe8bc799'
-  /vendor/php-di/php-di/src/Definition/StringDefinition.php:
-    newFile: null
-    oldFile: !uuid '52207e76ebb8b4edc26004784464a432301d069f'
-  /vendor/php-di/php-di/src/Definition/ValueDefinition.php:
-    newFile: null
-    oldFile: !uuid 'd64758291adce4daf25bac211a8226756074cb91'
-  /vendor/php-di/php-di/src/DependencyException.php:
-    newFile: null
-    oldFile: !uuid '63b5fdd455f85eeb107cc24cdf0886e7a337b0cf'
-  /vendor/php-di/php-di/src/Factory:
-    newFile: null
-    oldFile: !uuid 'e72849ff9f603a60b254bca887023c0e6970c74f'
-  /vendor/php-di/php-di/src/Factory/RequestedEntry.php:
-    newFile: null
-    oldFile: !uuid '2f4d51e12dfa34971d5507594a33c0eed218b117'
-  /vendor/php-di/php-di/src/FactoryInterface.php:
-    newFile: null
-    oldFile: !uuid '59b410ff2e9f4d057b3779c9b5a3702acc9570b4'
-  /vendor/php-di/php-di/src/Invoker:
-    newFile: null
-    oldFile: !uuid '918914687b2c74db1f9678daa897d0b474b21766'
-  /vendor/php-di/php-di/src/Invoker/DefinitionParameterResolver.php:
-    newFile: null
-    oldFile: !uuid 'b17ebd9fd85a14be7364f4493784910b417ca8c0'
-  /vendor/php-di/php-di/src/Invoker/FactoryParameterResolver.php:
-    newFile: null
-    oldFile: !uuid 'f5ace8795aad5c999045460100c689fc5f172870'
-  /vendor/php-di/php-di/src/NotFoundException.php:
-    newFile: null
-    oldFile: !uuid '67dbacd214e3055400a25731b175e27090c429e4'
-  /vendor/php-di/php-di/src/Proxy:
-    newFile: null
-    oldFile: !uuid '48f3d90aeed9b960be4123277110881a6ada53c3'
-  /vendor/php-di/php-di/src/Proxy/ProxyFactory.php:
-    newFile: null
-    oldFile: !uuid '9894bd89f37e04eccfd0db678ee410ebc024d769'
-  /vendor/php-di/php-di/src/functions.php:
-    newFile: null
-    oldFile: !uuid '0504edb58dc5fd8390dafcb5a6b8195e898f0c82'
-  /vendor/php-di/php-di/support.md:
-    newFile: null
-    oldFile: !uuid '22dd39ae5ad2d09ae20b5e35f140ed31f4c5955a'
-  /vendor/php-di/phpdoc-reader:
-    newFile: null
-    oldFile: !uuid '208e0a06a361650f2ba2fc844dfba09427b07922'
-  /vendor/php-di/phpdoc-reader/.gitattributes:
-    newFile: null
-    oldFile: !uuid '912292cf405522d9a655a5b58cea1abaf8c27f9b'
-  /vendor/php-di/phpdoc-reader/.github:
-    newFile: null
-    oldFile: !uuid 'd6394f5b6678ae9e5f2ee9cbe4c30fa1eed708f7'
-  /vendor/php-di/phpdoc-reader/.github/workflows:
-    newFile: null
-    oldFile: !uuid '44447dfabae4e6698a3504739f08e10f44f5d8c3'
-  /vendor/php-di/phpdoc-reader/.github/workflows/ci.yml:
-    newFile: null
-    oldFile: !uuid '5b7421d092295acb2b3e121ce77e8b51655e6ef5'
-  /vendor/php-di/phpdoc-reader/.gitignore:
-    newFile: null
-    oldFile: !uuid '9abe1357607774f29ed82b783b7ec1776db59a83'
-  /vendor/php-di/phpdoc-reader/.phpcs.xml.dist:
-    newFile: null
-    oldFile: !uuid '191db9686fec24ea2210b00e7ecbc1332cf7c937'
-  /vendor/php-di/phpdoc-reader/LICENSE:
-    newFile: null
-    oldFile: !uuid 'f3d2a026f12fa73917b2f5508a18fd5d7b20a4d3'
-  /vendor/php-di/phpdoc-reader/README.md:
-    newFile: null
-    oldFile: !uuid 'bfaa6c316e4a0c66f8c52a0a92df01307a17b214'
-  /vendor/php-di/phpdoc-reader/composer.json:
-    newFile: null
-    oldFile: !uuid '64d7262fa51921bcd90a0645f829454fe43df822'
-  /vendor/php-di/phpdoc-reader/src:
-    newFile: null
-    oldFile: !uuid '26792ab3e977ac4690b939cf6500da6ef5415eec'
-  /vendor/php-di/phpdoc-reader/src/PhpDocReader:
-    newFile: null
-    oldFile: !uuid '2bf56e6211632ef9abc2226ec1c37eea32564188'
-  /vendor/php-di/phpdoc-reader/src/PhpDocReader/AnnotationException.php:
-    newFile: null
-    oldFile: !uuid '1466a9bc3211d2b62ec4a03ca53b277c86ca1d5c'
-  /vendor/php-di/phpdoc-reader/src/PhpDocReader/PhpDocReader.php:
-    newFile: null
-    oldFile: !uuid 'f0fec54492a634799768b44ff08b90e9bea21bef'
-  /vendor/php-di/phpdoc-reader/src/PhpDocReader/PhpParser:
-    newFile: null
-    oldFile: !uuid '4033e811a6fa8257eee5f75fd4502e1bb808614a'
-  /vendor/php-di/phpdoc-reader/src/PhpDocReader/PhpParser/TokenParser.php:
-    newFile: null
-    oldFile: !uuid '1f6ec701881d16dc4612c9f8346e60cabd9dddee'
-  /vendor/php-di/phpdoc-reader/src/PhpDocReader/PhpParser/UseStatementParser.php:
-    newFile: null
-    oldFile: !uuid '39515df4ae6a80703d4730335b2d68c1a787c626'
-  /vendor/php-http:
-    newFile: !uuid 'c05b8949e00f3a5907cf8daa701107eda9936e6c'
+  /vendor/qiniu/php-sdk/src/Qiniu/Http/Response.php:
+    newFile: !uuid 'bb50dd9aad1d3d1bc710558613ca6a42c77b84cc'
+    oldFile: !uuid '2008cc6ae6faa903065524aa4f2705d7448c4ae3'
+  /vendor/qiniu/php-sdk/src/Qiniu/Storage:
+    newFile: !uuid 'f6950b6ebc8f8bec60fcf489b4f15cf6aa2bcab9'
+    oldFile: !uuid '2cdb5833aa70683148c35f51d95f1fed7930059a'
+  /vendor/qiniu/php-sdk/src/Qiniu/Storage/BucketManager.php:
+    newFile: !uuid '90c2aa42b1c7843fa2c622f0cee277931d8c41a8'
+    oldFile: !uuid '600cb6c79207f12dadf1835d3759125e2304e504'
+  /vendor/qiniu/php-sdk/src/Qiniu/Storage/FormUploader.php:
+    newFile: !uuid '453cc389fef7ae9cf515cd3927713dd943dfdbc8'
+    oldFile: !uuid '1267004e5c703846b404c9aba645ce03d69698b9'
+  /vendor/qiniu/php-sdk/src/Qiniu/Storage/ResumeUploader.php:
+    newFile: !uuid 'eedc9afe873b7cef1176ae24040f25826dd71977'
+    oldFile: !uuid '45829b8873f384b5fd08d4098a35a34256430518'
+  /vendor/qiniu/php-sdk/tests:
+    newFile: !uuid '9f3afeadeb0ce70fd8062078331dff45f32826db'
+    oldFile: !uuid '94fcd13408045c9ae9c35d969b5695e45819aaea'
+  /vendor/qiniu/php-sdk/tests/Qiniu:
+    newFile: !uuid '5f4679eabcaa8ba830c2941d2314dc7509322847'
+    oldFile: !uuid '04a52663a093e74c1a7c56ac3686f201962de82a'
+  /vendor/qiniu/php-sdk/tests/Qiniu/Tests:
+    newFile: !uuid '4da86bdae3767c0d144d175161e8da1b51cadf40'
+    oldFile: !uuid '948b7d0732343f942fb655d7c9db4fed85e3091e'
+  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/AuthTest.php:
+    newFile: !uuid '8c6c531a7327d451d252f5410aa60f6dbeab6c1b'
+    oldFile: !uuid '712cbd57a3c07f7b967a725b70dbd8cb4019dca9'
+  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/BucketTest.php:
+    newFile: !uuid 'bd8142bfdeda4666bdce1035d00c4dd1acaf580e'
+    oldFile: !uuid '098ef133ed28a4425fc0b9e553b17d488cff075a'
+  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/ConfigTest.php:
+    newFile: !uuid '9f7a7ac8a72851dec07a8d172f737fbce0cdd131'
     oldFile: null
-  /vendor/php-http/message-factory:
-    newFile: !uuid 'f31b7b70e70a390ad93ab52866115f01007c5548'
+  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/FormUpTest.php:
+    newFile: !uuid '402cc39d7964123afc6ba1f2073a5cf9f44a7149'
+    oldFile: !uuid '4813eed973464b6a803ab316c66179c7c4e6f80d'
+  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/HeaderTest.php:
+    newFile: !uuid 'b7ecd1f963318ce6ad1ad8f953ce7060a4a17a71'
     oldFile: null
-  /vendor/php-http/message-factory/CHANGELOG.md:
-    newFile: !uuid '4711924c6e6ae6c63fa80301d5437f5cfac8635e'
+  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/ResumeUpTest.php:
+    newFile: !uuid '48fb04a7d37c16dcce4bce199386ed3ee2412998'
+    oldFile: !uuid '8cd88c225fdfad98338e5eb1174c6e8e9cc95f9f'
+  /vendor/services.php:
+    newFile: !uuid 'e496a1d23814f96c369be17ac4129c3f5aaa7c70'
+    oldFile: !uuid '19ce8ff4784f4d6e44e4de77499a0c3adb1bf083'
+  /vendor/songshenzong:
+    newFile: !uuid '52833d62f77a6cc8e0e5a4388485118f6aa3b26a'
     oldFile: null
-  /vendor/php-http/message-factory/LICENSE:
-    newFile: !uuid '8e2c4a0b85c31bf132105920cc90ba371025eb8a'
+  /vendor/songshenzong/support:
+    newFile: !uuid 'dfd14fefd263d8780423ea4fd091485119f8521c'
     oldFile: null
-  /vendor/php-http/message-factory/README.md:
-    newFile: !uuid '4654495a72f8c46a8d75eea963dc8ff1517993a1'
+  /vendor/songshenzong/support/.gitignore:
+    newFile: !uuid 'e8144b267c1a15c1c7dca1c7f6c035e2d7afd7fb'
     oldFile: null
-  /vendor/php-http/message-factory/composer.json:
-    newFile: !uuid '7c72febe5b40c1abd64b6ed844cecf544e975bca'
+  /vendor/songshenzong/support/.travis.yml:
+    newFile: !uuid '5fc36f964e75daeb83a70c402f479dc0acfa1ac7'
     oldFile: null
-  /vendor/php-http/message-factory/puli.json:
-    newFile: !uuid '08d37627d1d9f60a6f11c6f7051975393710f5b0'
+  /vendor/songshenzong/support/CHANGELOG.md:
+    newFile: !uuid 'ab009bf680c371e812b149f324d72e640d312324'
     oldFile: null
-  /vendor/php-http/message-factory/src:
-    newFile: !uuid '4f10ac3076b8d2dd125cb54e5b7df40660dec08e'
+  /vendor/songshenzong/support/LICENSE.txt:
+    newFile: !uuid '6bdfed4040263f6a6f53971c742679f25da8051b'
     oldFile: null
-  /vendor/php-http/message-factory/src/MessageFactory.php:
-    newFile: !uuid '965aaa804e58cc65f145e58a021ec4d61094672d'
+  /vendor/songshenzong/support/README.md:
+    newFile: !uuid 'ca217d429e77c04d9c983cfa412343681663f244'
     oldFile: null
-  /vendor/php-http/message-factory/src/RequestFactory.php:
-    newFile: !uuid '624e82f361c0691f2112e866f39bffcde71d122f'
+  /vendor/songshenzong/support/composer.json:
+    newFile: !uuid '61da3c709a3a683cf34231518cb0906e3087972c'
     oldFile: null
-  /vendor/php-http/message-factory/src/ResponseFactory.php:
-    newFile: !uuid '2411ed3a179ee3e0fe2b99cb2a9c83ac6548fc0f'
+  /vendor/songshenzong/support/phpunit.xml:
+    newFile: !uuid 'ee3926d290deaa43f60a91c751341d0d28d2d9b7'
     oldFile: null
-  /vendor/php-http/message-factory/src/StreamFactory.php:
-    newFile: !uuid '327a902f9547cb7dd332e8a81b682c6ed9ac3a8a'
+  /vendor/songshenzong/support/src:
+    newFile: !uuid '8a63466ecd5c65b5c2a70437cf6a146c3b328b93'
     oldFile: null
-  /vendor/php-http/message-factory/src/UriFactory.php:
-    newFile: !uuid 'f05e62521087e1179fe758d772a438a539829dc5'
+  /vendor/songshenzong/support/src/Arrays.php:
+    newFile: !uuid '910e2c735b8399407816e9cadc57118e709252d6'
     oldFile: null
-gitCommitId: !uuid 'eaac50a3486ca608f9bc5b61ffd896e01d6c3fbf'
-renames: {
-  }
-revisionId: 170
+  /vendor/songshenzong/support/src/BashEcho.php:
+    newFile: !uuid '35ca0d5e128879eb933c25b521029cb39a11625e'
+    oldFile: null
+  /vendor/songshenzong/support/src/BashEchoHelpers.php:
+    newFile: !uuid '372d00630376da9734f64f738cddcb1c4757a1e2'
+    oldFile: null
+  /vendor/songshenzong/support/src/Env.php:
+    newFile: !uuid 'de9002a9ac817258c84348191c9ea1f8e709154a'
+    oldFile: null
+  /vendor/songshenzong/support/src/OS.php:
+    newFile: !uuid '7af044e3d488e30e9be2e8e2815d52a19eea3ff8'
+    oldFile: null
+  /vendor/songshenzong/support/src/Strings.php:
+    newFile: !uuid 'a5cb566c76183a1c7c155580a98d6eac62dae9ed'
+    oldFile: null
+  /vendor/songshenzong/support/src/StringsFacade.php:
+    newFile: !uuid '3b8d1d5f423fcf9348746bb121d80d11ee2960ed'
+    oldFile: null
+  /vendor/songshenzong/support/src/StringsHelpers.php:
+    newFile: !uuid 'bc4b13dc5598df3770d0f332b9f292430888423e'
+    oldFile: null
+  /vendor/songshenzong/support/src/StringsServiceProvider.php:
+    newFile: !uuid '1145f4778b0ef25563d756ccf2d39a2e9579ed4b'
+    oldFile: null
+  /vendor/songshenzong/support/src/Time.php:
+    newFile: !uuid '82bd1a1376f0495bd3f4d49067006df108e4a7ef'
+    oldFile: null
+  /vendor/songshenzong/support/src/Traits:
+    newFile: !uuid '4402b2e01f9b6a8669182b75d1b4df1afe7e4fcb'
+    oldFile: null
+  /vendor/songshenzong/support/src/Traits/Str.php:
+    newFile: !uuid '29f44a3866bab85049db129d4d55220b3725e324'
+    oldFile: null
+  /vendor/songshenzong/support/src/Traits/Uri.php:
+    newFile: !uuid '02e75665f377eb95aeb1193b9ca49bbd7764c62a'
+    oldFile: null
+  /vendor/songshenzong/support/tests:
+    newFile: !uuid 'eb1c778f658e1fbad0b0c538a707c8b10c934ba9'
+    oldFile: null
+  /vendor/songshenzong/support/tests/Core:
+    newFile: !uuid '3b76ac572c5d598664e92eb3f4e5258475770ad5'
+    oldFile: null
+  /vendor/songshenzong/support/tests/Core/EchoBashTest.php:
+    newFile: !uuid '7cefe0aaa369beaa9d160ca4766c232e59efcc47'
+    oldFile: null
+  /vendor/songshenzong/support/tests/Core/StrTest.php:
+    newFile: !uuid 'd85e31fff21dcecae11ada2e827066f657ad5e52'
+    oldFile: null
+  /vendor/songshenzong/support/tests/OSTest.php:
+    newFile: !uuid '301a45ce632ac871e6e3f91942afb37d4eb01ab7'
+    oldFile: null
+  /vendor/songshenzong/support/tests/TimeTest.php:
+    newFile: !uuid '99610c3077531cc636b524d41c312e03e119957f'
+    oldFile: null
+  /vendor/songshenzong/support/tests/bootstrap.php:
+    newFile: !uuid 'fefd973afa965296254bfd6e1778305a620d5784'
+    oldFile: null
+  /vendor/symfony:
+    newFile: !uuid '8c0c361eccb50737f1ea7809f1a8a77ba5001ab4'
+    oldFile: !uuid '4990ae5b2f2f2e785489b45a6ae33046239af32a'
+  /vendor/symfony/cache:
+    newFile: !uuid '827295e640aa5a30bf4a5d2152cebc73bd7e3dc7'
+    oldFile: !uuid '80683f19907e5686d4bdc2630ba5c131f49bf7aa'
+  /vendor/symfony/cache/Adapter:
+    newFile: !uuid '001faf1559cb7ec73d01cce66cb07e674b810633'
+    oldFile: !uuid 'b6ad6a7f7467c12a0134ab7c417d6e3aa59f2939'
+  /vendor/symfony/cache/Adapter/AbstractAdapter.php:
+    newFile: !uuid '0d1c671fe1c00b0d1d898a151a4055d068206f60'
+    oldFile: !uuid '3209f5c2031647e8bc9c51c4abe73250c08cb9e2'
+  /vendor/symfony/cache/Adapter/AbstractTagAwareAdapter.php:
+    newFile: !uuid 'a384b16adf55fd039f7b1cff8abfa5db9029f8ea'
+    oldFile: !uuid '4f69c2a4001814757eea369f06abf371e776b2a9'
+  /vendor/symfony/cache/Adapter/MemcachedAdapter.php:
+    newFile: !uuid '5c2933fcfd3f8364462a29a07bfb7e26e727f06a'
+    oldFile: !uuid 'ab4e87cf7c4d80874fe3174a5dbefc5720ec91bd'
+  /vendor/symfony/cache/Adapter/RedisTagAwareAdapter.php:
+    newFile: !uuid '865491e19141a982cb1518dc6871b1d9999d3f35'
+    oldFile: !uuid '58456e68350611b53cbd602f2cbc99971681aebc'
+  /vendor/symfony/cache/Traits:
+    newFile: !uuid '2fb924fa424fc42cfaf7bd96f70c169d1409feb6'
+    oldFile: !uuid '0a68ea579b0ed1353c8dbd3485105f353122c6bb'
+  /vendor/symfony/cache/Traits/AbstractAdapterTrait.php:
+    newFile: !uuid 'f0173c4220708deb9916a00ada55327ef7cc92b6'
+    oldFile: !uuid '3912edeca0e9b2adbba690538a3e85d63ac8cbdd'
+  /vendor/symfony/cache/Traits/RedisTrait.php:
+    newFile: !uuid '149c9d4c984103b7e6278f53cef6b64155e022f1'
+    oldFile: !uuid '6347bde71fad865db3a162ab801075ec4173f06c'
+  /vendor/symfony/event-dispatcher:
+    newFile: null
+    oldFile: !uuid 'bc0bc8065c331720d6dbdbceab8176c12cfd9646'
+  /vendor/symfony/event-dispatcher-contracts:
+    newFile: null
+    oldFile: !uuid '8f7392b7bff3ea91bfae54daa3ce315489cddab2'
+  /vendor/symfony/event-dispatcher-contracts/.gitignore:
+    newFile: null
+    oldFile: !uuid 'c49a5d8df5c6548379f00c77fe572a7217bce218'
+  /vendor/symfony/event-dispatcher-contracts/CHANGELOG.md:
+    newFile: null
+    oldFile: !uuid '7932e26132d319374a768a73230e78c12535987c'
+  /vendor/symfony/event-dispatcher-contracts/Event.php:
+    newFile: null
+    oldFile: !uuid '384a650b8a4b344bce6aa281a538ac7f8cf3dca6'
+  /vendor/symfony/event-dispatcher-contracts/EventDispatcherInterface.php:
+    newFile: null
+    oldFile: !uuid '351dc51312cc64f12c925f6b670cad5df7aeaaaa'
+  /vendor/symfony/event-dispatcher-contracts/LICENSE:
+    newFile: null
+    oldFile: !uuid '2358414536d95db06556df29da2239a99165f9c0'
+  /vendor/symfony/event-dispatcher-contracts/README.md:
+    newFile: null
+    oldFile: !uuid 'b1ab4c00ceae2b153571cb7f110afa14f0d37cd1'
+  /vendor/symfony/event-dispatcher-contracts/composer.json:
+    newFile: null
+    oldFile: !uuid 'b4c3933baee49b321fb2a7d689045e05c54af42a'
+  /vendor/symfony/event-dispatcher/Attribute:
+    newFile: null
+    oldFile: !uuid '30fcc1446fc24fd4c3cd46f23642008782406c9a'
+  /vendor/symfony/event-dispatcher/Attribute/AsEventListener.php:
+    newFile: null
+    oldFile: !uuid 'bb931b82dc2b10683f1a58105421055b1624e743'
+  /vendor/symfony/event-dispatcher/CHANGELOG.md:
+    newFile: null
+    oldFile: !uuid '76b2eab6bfd1f7c61e57acb91040b288871d00cb'
+  /vendor/symfony/event-dispatcher/Debug:
+    newFile: null
+    oldFile: !uuid 'b963e6f679a05c97d8bd66d59d99dd343c0846fd'
+  /vendor/symfony/event-dispatcher/Debug/TraceableEventDispatcher.php:
+    newFile: null
+    oldFile: !uuid '7fe26db1529a64ce7a73323948f7f9adaf727e09'
+  /vendor/symfony/event-dispatcher/Debug/WrappedListener.php:
+    newFile: null
+    oldFile: !uuid 'a986bb9717d46da2db5ebcad7d4d98007833316b'
+  /vendor/symfony/event-dispatcher/DependencyInjection:
+    newFile: null
+    oldFile: !uuid '1823fb2914174adf04f65ec98267b6fdaaa19765'
+  /vendor/symfony/event-dispatcher/DependencyInjection/AddEventAliasesPass.php:
+    newFile: null
+    oldFile: !uuid '13b4336aa4eebd5511913dade10798f96a7f1576'
+  /vendor/symfony/event-dispatcher/DependencyInjection/RegisterListenersPass.php:
+    newFile: null
+    oldFile: !uuid '90bdeb4fb227a35151113c0c76e43530393d93d1'
+  /vendor/symfony/event-dispatcher/EventDispatcher.php:
+    newFile: null
+    oldFile: !uuid '33d91b7d28e3d03e3a24b8429ea6b19eb992a52b'
+  /vendor/symfony/event-dispatcher/EventDispatcherInterface.php:
+    newFile: null
+    oldFile: !uuid '97a3017a44c88edc5bd9f31b2d03bbe38f868ba2'
+  /vendor/symfony/event-dispatcher/EventSubscriberInterface.php:
+    newFile: null
+    oldFile: !uuid '2085e428e91527946227200f30ba9d42561978d3'
+  /vendor/symfony/event-dispatcher/GenericEvent.php:
+    newFile: null
+    oldFile: !uuid '68a20306334c3466c054a96a8c8b8c26b311ef03'
+  /vendor/symfony/event-dispatcher/ImmutableEventDispatcher.php:
+    newFile: null
+    oldFile: !uuid '655ae3de45e056445e3bf3fda1ec7335224bad6e'
+  /vendor/symfony/event-dispatcher/LICENSE:
+    newFile: null
+    oldFile: !uuid '88bf75bb4d6a2898be0558b61cfe48996d33ffbf'
+  /vendor/symfony/event-dispatcher/README.md:
+    newFile: null
+    oldFile: !uuid 'dcdb68d218115930279b622e813932b10f4a7fda'
+  /vendor/symfony/event-dispatcher/composer.json:
+    newFile: null
+    oldFile: !uuid '53a86ee9df7b9eb6d91c0989f36a84b1e7a8ea7e'
+  /vendor/symfony/http-client:
+    newFile: !uuid '1e126e9830d892462a527d64d11b902a383b1c18'
+    oldFile: null
+  /vendor/symfony/http-client-contracts:
+    newFile: !uuid 'fac84ecd19ba4ed84a1be09479d2250141a7a4c3'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/.gitignore:
+    newFile: !uuid 'c49a5d8df5c6548379f00c77fe572a7217bce218'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/CHANGELOG.md:
+    newFile: !uuid '7932e26132d319374a768a73230e78c12535987c'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/ChunkInterface.php:
+    newFile: !uuid '0800cb3665e3a040b2ecc3143c3c74ce0d6813fd'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Exception:
+    newFile: !uuid '183105b3e239157a761a6ce00ca9c14456e50adf'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Exception/ClientExceptionInterface.php:
+    newFile: !uuid '22d2b456a6e08613d2bb568cbf736ad1bbc6205e'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Exception/DecodingExceptionInterface.php:
+    newFile: !uuid '971a7a29b3d671ac2e373ee6e6ecd42ff3864518'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Exception/ExceptionInterface.php:
+    newFile: !uuid 'e553b47a1d64d49588ee72d2e6e595912b34fbda'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Exception/HttpExceptionInterface.php:
+    newFile: !uuid '17865ed367d248b4c12d1a63582930027948c163'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Exception/RedirectionExceptionInterface.php:
+    newFile: !uuid 'edd9b8a9bb6e58405f1e56a2dd4c00610e9c099b'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Exception/ServerExceptionInterface.php:
+    newFile: !uuid '9bfe1354b52460b7309b246541e3c8da8002f908'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Exception/TimeoutExceptionInterface.php:
+    newFile: !uuid '08acf9fb6db90daaa1ab0255735c827844f45171'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Exception/TransportExceptionInterface.php:
+    newFile: !uuid '0c8d131a058e7af42114c94c802cbcd23999f05d'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/HttpClientInterface.php:
+    newFile: !uuid 'bc8d196f4b88476edd172935ff867dba48093ddb'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/LICENSE:
+    newFile: !uuid '2358414536d95db06556df29da2239a99165f9c0'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/README.md:
+    newFile: !uuid '03b3a69b7020872371e6d2cbe8987c7bf9d2670a'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/ResponseInterface.php:
+    newFile: !uuid '62d0f8f52f36bf8765d026099f605bb5e70dcf56'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/ResponseStreamInterface.php:
+    newFile: !uuid 'fa3e5db6c8d049b4202b922c088352985da97991'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Test:
+    newFile: !uuid 'dfcd1916b0a4a0d7ed6e06017bea61fbb54f2b0e'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Test/Fixtures:
+    newFile: !uuid 'ae84c728f1bae13a2a3938ab2c407884e5a4b821'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Test/Fixtures/web:
+    newFile: !uuid 'feef8aec5eb8fa59647ed276704954b0adddeb25'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Test/Fixtures/web/index.php:
+    newFile: !uuid '30a7049758d0dc5e28800768b0b0da2105aaeb14'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Test/HttpClientTestCase.php:
+    newFile: !uuid '2bcffcdd2e4c11954ebc4ddc3a8319371ded1d01'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/Test/TestHttpServer.php:
+    newFile: !uuid '086d907f1a62205fe81c820552316702057a703f'
+    oldFile: null
+  /vendor/symfony/http-client-contracts/composer.json:
+    newFile: !uuid 'a26300f4a78dd1cf3c3013018d0bd9f3db9f5ec9'
+    oldFile: null
+  /vendor/symfony/http-client/AmpHttpClient.php:
+    newFile: !uuid '322e188847a2731142bfd56130fdf33c8bbab645'
+    oldFile: null
+  /vendor/symfony/http-client/AsyncDecoratorTrait.php:
+    newFile: !uuid '1a2aa4fb06781af820b29bc90bc39249c2131d49'
+    oldFile: null
+  /vendor/symfony/http-client/CHANGELOG.md:
+    newFile: !uuid '7c2fc2273b96a98850c668b47d7fb13bbdd188c9'
+    oldFile: null
+  /vendor/symfony/http-client/CachingHttpClient.php:
+    newFile: !uuid '0271fda6472667ffe182891c686dd63fb1245e56'
+    oldFile: null
+  /vendor/symfony/http-client/Chunk:
+    newFile: !uuid 'a5cc37d229d6d3eedb0f8c06b303a9c11a5c067d'
+    oldFile: null
+  /vendor/symfony/http-client/Chunk/DataChunk.php:
+    newFile: !uuid 'e2365cd0b6d6efe4a65cc708918f51ce43e5ebcd'
+    oldFile: null
+  /vendor/symfony/http-client/Chunk/ErrorChunk.php:
+    newFile: !uuid 'a989c39a78d621379a254cff6970ff8f090e50bb'
+    oldFile: null
+  /vendor/symfony/http-client/Chunk/FirstChunk.php:
+    newFile: !uuid 'd891ca856d347ab72f49fa327938bb840008a7e9'
+    oldFile: null
+  /vendor/symfony/http-client/Chunk/InformationalChunk.php:
+    newFile: !uuid 'fbc3ccbd18a3b13a55514b75128bdaf27effb763'
+    oldFile: null
+  /vendor/symfony/http-client/Chunk/LastChunk.php:
+    newFile: !uuid '84095d39257e8362611d9058dc9fa0019991de30'
+    oldFile: null
+  /vendor/symfony/http-client/Chunk/ServerSentEvent.php:
+    newFile: !uuid '1f55ba4d7afa8c746dcdee8b26a0b477aee770ad'
+    oldFile: null
+  /vendor/symfony/http-client/CurlHttpClient.php:
+    newFile: !uuid 'c545900059594f9872cf6c0cf5ed2a1296488597'
+    oldFile: null
+  /vendor/symfony/http-client/DataCollector:
+    newFile: !uuid '4f7d35a9b8ff5423538e6e49659890b94ee79262'
+    oldFile: null
+  /vendor/symfony/http-client/DataCollector/HttpClientDataCollector.php:
+    newFile: !uuid '02f1d51d494e7e69804c01dd006bfc0447caf3e6'
+    oldFile: null
+  /vendor/symfony/http-client/DecoratorTrait.php:
+    newFile: !uuid 'a08b725c99d690b5d9eeca4daff4a73534b29726'
+    oldFile: null
+  /vendor/symfony/http-client/DependencyInjection:
+    newFile: !uuid '5da4508e46398317e2e9b39fd726bf98fe11c1c2'
+    oldFile: null
+  /vendor/symfony/http-client/DependencyInjection/HttpClientPass.php:
+    newFile: !uuid 'b127c1ba60a0c812a5f88cf69e60a2de5d763d58'
+    oldFile: null
+  /vendor/symfony/http-client/EventSourceHttpClient.php:
+    newFile: !uuid '11c54848e5182b7bc900476c520e4edd7d0a1295'
+    oldFile: null
+  /vendor/symfony/http-client/Exception:
+    newFile: !uuid 'efc6391b7c22296502b0429e69154c009af9ef48'
+    oldFile: null
+  /vendor/symfony/http-client/Exception/ClientException.php:
+    newFile: !uuid '4264534c01909515f174e608c9b5b5fd3ae08cba'
+    oldFile: null
+  /vendor/symfony/http-client/Exception/EventSourceException.php:
+    newFile: !uuid '30ab7957c5e326cfbb89cf32a56ee5939e673393'
+    oldFile: null
+  /vendor/symfony/http-client/Exception/HttpExceptionTrait.php:
+    newFile: !uuid '7ab27524faa0f911173704e7b0b7269cc53c32f2'
+    oldFile: null
+  /vendor/symfony/http-client/Exception/InvalidArgumentException.php:
+    newFile: !uuid '6c2fae76fc08506a1fd9e8114235bc9022e421a1'
+    oldFile: null
+  /vendor/symfony/http-client/Exception/JsonException.php:
+    newFile: !uuid '54502e6269bda01f7a440c440fe2e3f368fdfd27'
+    oldFile: null
+  /vendor/symfony/http-client/Exception/RedirectionException.php:
+    newFile: !uuid '5b936702ca836b6a8cec7bc829cdf601e201c66d'
+    oldFile: null
+  /vendor/symfony/http-client/Exception/ServerException.php:
+    newFile: !uuid 'c6f827310c6ade9154e448a8e00c6537bac97586'
+    oldFile: null
+  /vendor/symfony/http-client/Exception/TimeoutException.php:
+    newFile: !uuid 'a9155cc8f612cbe96ec8d12cc678714ee55d0bfb'
+    oldFile: null
+  /vendor/symfony/http-client/Exception/TransportException.php:
+    newFile: !uuid 'a3a80c6dc64e4e98e929a10e67c019d0b5181c0d'
+    oldFile: null
+  /vendor/symfony/http-client/HttpClient.php:
+    newFile: !uuid '824c72b281404f0a1f223fb9abea79efd0d06f6a'
+    oldFile: null
+  /vendor/symfony/http-client/HttpClientTrait.php:
+    newFile: !uuid '755d1cffbb8c72ed09a913d318e810fd5804f76d'
+    oldFile: null
+  /vendor/symfony/http-client/HttpOptions.php:
+    newFile: !uuid '4167b78b4fa06a09bc5e807cd191750dcde020cf'
+    oldFile: null
+  /vendor/symfony/http-client/HttplugClient.php:
+    newFile: !uuid '5e399a38a62d923f4ed55cca7ef9b9d262e2049c'
+    oldFile: null
+  /vendor/symfony/http-client/Internal:
+    newFile: !uuid '11d56501d662b5b22577ba25bf8e58d0ae87de2c'
+    oldFile: null
+  /vendor/symfony/http-client/Internal/AmpBody.php:
+    newFile: !uuid 'a6ff7635b36bf34b3062a5ac4d7700b4dc7ee8b2'
+    oldFile: null
+  /vendor/symfony/http-client/Internal/AmpClientState.php:
+    newFile: !uuid '28906e6290edc57fd9df60cdd2a82974c2e1737f'
+    oldFile: null
+  /vendor/symfony/http-client/Internal/AmpListener.php:
+    newFile: !uuid '37c43d148ed701435bfe0392cec3acf08d8f5d4c'
+    oldFile: null
+  /vendor/symfony/http-client/Internal/AmpResolver.php:
+    newFile: !uuid '12880236fe56b69445bab98b7f7541f8101ce4b1'
+    oldFile: null
+  /vendor/symfony/http-client/Internal/Canary.php:
+    newFile: !uuid '968764019a57d2ad1f1de355fc72346a5c62d5ca'
+    oldFile: null
+  /vendor/symfony/http-client/Internal/ClientState.php:
+    newFile: !uuid 'bc12cdcd7e30636339f1a4d47a4cbcb045b266ea'
+    oldFile: null
+  /vendor/symfony/http-client/Internal/CurlClientState.php:
+    newFile: !uuid 'dc900d9beae581377136040ea4db9aac408be1a0'
+    oldFile: null
+  /vendor/symfony/http-client/Internal/DnsCache.php:
+    newFile: !uuid 'cf33cccea0f7872d6426bb6025495b99cc937d52'
+    oldFile: null
+  /vendor/symfony/http-client/Internal/HttplugWaitLoop.php:
+    newFile: !uuid 'e3685c4d4d75d52a47b9708983451cb3f20711c2'
+    oldFile: null
+  /vendor/symfony/http-client/Internal/NativeClientState.php:
+    newFile: !uuid 'b44191e93c7f3e4f9752fbd235837f1292f63393'
+    oldFile: null
+  /vendor/symfony/http-client/Internal/PushedResponse.php:
+    newFile: !uuid '51c94e9ba4d31cb9a8cdde5055e99d5c6bfb789f'
+    oldFile: null
+  /vendor/symfony/http-client/LICENSE:
+    newFile: !uuid '74cdc2dbf6dbec4aea949b7bd47e3ee1e8c421e7'
+    oldFile: null
+  /vendor/symfony/http-client/MockHttpClient.php:
+    newFile: !uuid 'ecb2423d5bd03b7c93b976f7432dffdabc87d966'
+    oldFile: null
+  /vendor/symfony/http-client/NativeHttpClient.php:
+    newFile: !uuid 'dc931cc4975c7f95da3f6a3c373b6aacf65e2d64'
+    oldFile: null
+  /vendor/symfony/http-client/NoPrivateNetworkHttpClient.php:
+    newFile: !uuid 'd3ea5ad5ee7f60832746a16ce5b181418265620f'
+    oldFile: null
+  /vendor/symfony/http-client/Psr18Client.php:
+    newFile: !uuid '64898edfa2bcb2922fdc415b42886210447a7347'
+    oldFile: null
+  /vendor/symfony/http-client/README.md:
+    newFile: !uuid '0c55ccc11887674f199e2bf1bd824caaa4db4d94'
+    oldFile: null
+  /vendor/symfony/http-client/Response:
+    newFile: !uuid '14801ec9016429116ba94cfb2f4a00cf93c67337'
+    oldFile: null
+  /vendor/symfony/http-client/Response/AmpResponse.php:
+    newFile: !uuid '5508401293f9f75e64cef4274c121815a3cb41ae'
+    oldFile: null
+  /vendor/symfony/http-client/Response/AsyncContext.php:
+    newFile: !uuid 'a0295102536eb636ce175853e3115b82f0f04f29'
+    oldFile: null
+  /vendor/symfony/http-client/Response/AsyncResponse.php:
+    newFile: !uuid '4bc76a8edf0b6f4df87670aac5c13ee98bba67f6'
+    oldFile: null
+  /vendor/symfony/http-client/Response/CommonResponseTrait.php:
+    newFile: !uuid '448b854248324f848a3c8a8636ff183812787cdb'
+    oldFile: null
+  /vendor/symfony/http-client/Response/CurlResponse.php:
+    newFile: !uuid '53e4a1fda7ebdb52115766cb89ef3180292cd659'
+    oldFile: null
+  /vendor/symfony/http-client/Response/HttplugPromise.php:
+    newFile: !uuid '09ed10df33b020457f332cbcfb9e7811baebd5a5'
+    oldFile: null
+  /vendor/symfony/http-client/Response/MockResponse.php:
+    newFile: !uuid '5dde67da27e7d1e418abe948af302e247e168234'
+    oldFile: null
+  /vendor/symfony/http-client/Response/NativeResponse.php:
+    newFile: !uuid 'a00c758ae221b20486c29660d99ed2dc657d6282'
+    oldFile: null
+  /vendor/symfony/http-client/Response/ResponseStream.php:
+    newFile: !uuid '3fea27a77d02d0eea3deafbd2b212c6b51052f41'
+    oldFile: null
+  /vendor/symfony/http-client/Response/StreamWrapper.php:
+    newFile: !uuid '03b07a2dcbfe0442a8aead335a513feea9f5c2c2'
+    oldFile: null
+  /vendor/symfony/http-client/Response/StreamableInterface.php:
+    newFile: !uuid 'eb1f9335c7d34e4f6e03f15620e2f04d8f5fd526'
+    oldFile: null
+  /vendor/symfony/http-client/Response/TraceableResponse.php:
+    newFile: !uuid 'f8a7ceedccaa3f65675199aa9854a962da403fa0'
+    oldFile: null
+  /vendor/symfony/http-client/Response/TransportResponseTrait.php:
+    newFile: !uuid '802ba83f24552fb153204c16e77fbb98ebfdfd9d'
+    oldFile: null
+  /vendor/symfony/http-client/Retry:
+    newFile: !uuid 'b6ce00b47f2966d6b50cd0e3b9c57576cb0d8c6d'
+    oldFile: null
+  /vendor/symfony/http-client/Retry/GenericRetryStrategy.php:
+    newFile: !uuid '9d1473c34a9b36d1b36891a4ee1ff932c0d038e1'
+    oldFile: null
+  /vendor/symfony/http-client/Retry/RetryStrategyInterface.php:
+    newFile: !uuid '25764336eadad685ada474a5ee04098f86264a9b'
+    oldFile: null
+  /vendor/symfony/http-client/RetryableHttpClient.php:
+    newFile: !uuid '3c7c7aae0e93a32711912991d1b703f3c96828f5'
+    oldFile: null
+  /vendor/symfony/http-client/ScopingHttpClient.php:
+    newFile: !uuid '74bb82045f48814c1d1d13b275d7e73fa5b535dc'
+    oldFile: null
+  /vendor/symfony/http-client/TraceableHttpClient.php:
+    newFile: !uuid 'bca2859d41fc2f65e36d359f78adc33155f3ac5d'
+    oldFile: null
+  /vendor/symfony/http-client/composer.json:
+    newFile: !uuid '02a7653b529023aa2ac84875b8b4e0f3b88ca302'
+    oldFile: null
+  /vendor/symfony/http-foundation:
+    newFile: !uuid '83b3cd2b37c573a6ff97b14492cca515ed59274b'
+    oldFile: !uuid '9141f36dc3f0ce12913468ae329658112789c6c7'
+  /vendor/symfony/http-foundation/Response.php:
+    newFile: !uuid '3d20e26076f491c50feac4a2e3cc796e8025b114'
+    oldFile: !uuid 'accacff8e549b555b5b49145aae8d7011d0b0f89'
+  /vendor/symfony/http-foundation/Session:
+    newFile: !uuid '43193f1f18e7c7c14a16f1aff1b6581ad0151b27'
+    oldFile: !uuid 'e9473b37d5e3d4faef40ba5d272d7393ed983966'
+  /vendor/symfony/http-foundation/Session/Storage:
+    newFile: !uuid '0b88a411b4edc4e272c54f45ba35c8c27b16472f'
+    oldFile: !uuid '4c306f809824f23376738c396cb7b8ca8c220dd6'
+  /vendor/symfony/http-foundation/Session/Storage/Handler:
+    newFile: !uuid 'e36f4f66405c585dc2e72e628f443d6df7f42a8c'
+    oldFile: !uuid 'e782c54b1fcd42a89e5471fddea0f7fff891a460'
+  /vendor/symfony/http-foundation/Session/Storage/Handler/RedisSessionHandler.php:
+    newFile: !uuid 'daae6702999edc403d5597b4290d6a7ad6c60558'
+    oldFile: !uuid 'db9c189d2c43315e3d628abab21e19e7aa846527'
+  /vendor/symfony/http-foundation/Session/Storage/MockFileSessionStorage.php:
+    newFile: !uuid 'd5fbd52afee76346a7a175891607b444aea4c121'
+    oldFile: !uuid '4e0e0e52f052e571f6b744e48d90ee7128e1233a'
+  /vendor/symfony/mime:
+    newFile: !uuid 'ee5e46d2f7978036100671617d184dbd8dfe0fdf'
+    oldFile: null
+  /vendor/symfony/mime/Address.php:
+    newFile: !uuid 'c3b7e16edf6174ed9d55384cdefb9eebd9626e59'
+    oldFile: null
+  /vendor/symfony/mime/BodyRendererInterface.php:
+    newFile: !uuid 'd6921726556274a6cbbd596c65cc6ceb447785d1'
+    oldFile: null
+  /vendor/symfony/mime/CHANGELOG.md:
+    newFile: !uuid 'b076e4e8678a6e1f15258b0b80c9c01e9ec72543'
+    oldFile: null
+  /vendor/symfony/mime/CharacterStream.php:
+    newFile: !uuid 'e1b64b50fa745d7043b63b5f272842b5b6335c68'
+    oldFile: null
+  /vendor/symfony/mime/Crypto:
+    newFile: !uuid '21617d1e2cd032297da44c08082dbab8c5c85f6e'
+    oldFile: null
+  /vendor/symfony/mime/Crypto/DkimOptions.php:
+    newFile: !uuid 'cf57c50e9994f9aae9d52760ef3972dc844f7444'
+    oldFile: null
+  /vendor/symfony/mime/Crypto/DkimSigner.php:
+    newFile: !uuid 'ce07747dfdfe6ea0c14d478bd3898b997fe5173e'
+    oldFile: null
+  /vendor/symfony/mime/Crypto/SMime.php:
+    newFile: !uuid 'cba95f2101d29e33971f9006639960ee98fcd3ca'
+    oldFile: null
+  /vendor/symfony/mime/Crypto/SMimeEncrypter.php:
+    newFile: !uuid '0ccf2cd5efdf3e182916dd295321680f594b8b88'
+    oldFile: null
+  /vendor/symfony/mime/Crypto/SMimeSigner.php:
+    newFile: !uuid '79a61a2772e4795a2980711751a1d42000a0047c'
+    oldFile: null
+  /vendor/symfony/mime/DependencyInjection:
+    newFile: !uuid '29fa339359c48960a5d2b71e97e79ea134c62b81'
+    oldFile: null
+  /vendor/symfony/mime/DependencyInjection/AddMimeTypeGuesserPass.php:
+    newFile: !uuid '5b2e66b5c2b11652b46a2eb35d7e980d9a7be054'
+    oldFile: null
+  /vendor/symfony/mime/Email.php:
+    newFile: !uuid '788e4f351263b5bd7029b8c85f411c05bb2d91d8'
+    oldFile: null
+  /vendor/symfony/mime/Encoder:
+    newFile: !uuid '247ebbcf2f05f8b058946c5c703be7721299f52e'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/AddressEncoderInterface.php:
+    newFile: !uuid 'de477d884f50552900de73aaaa91e334d3c1b844'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/Base64ContentEncoder.php:
+    newFile: !uuid '440868af70c57ba3d3765f586678e53f667be0ca'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/Base64Encoder.php:
+    newFile: !uuid '710647857a75ded368c35d4db86af6b134b4a1ab'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/Base64MimeHeaderEncoder.php:
+    newFile: !uuid '5c06f6d9a6c67b7fb7af76d7247e88e343e9903f'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/ContentEncoderInterface.php:
+    newFile: !uuid 'a45ad04c2a0d649bfa26ff84fab9a1ad83eaffa4'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/EightBitContentEncoder.php:
+    newFile: !uuid '82831209eb553140a494d7b4946730cff12a41cf'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/EncoderInterface.php:
+    newFile: !uuid 'bbf6d48866c86d96841dc24f019b619e5bd71534'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/IdnAddressEncoder.php:
+    newFile: !uuid 'b56e7e3963010a6612d6fd60c8195762581a90ce'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/MimeHeaderEncoderInterface.php:
+    newFile: !uuid 'fff2c782bf5eb747c54066a596e217378167188d'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/QpContentEncoder.php:
+    newFile: !uuid '4703cc2e68d2ea20e381d013a6db05546190dd0d'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/QpEncoder.php:
+    newFile: !uuid '0b4bcf538de34aae0116b8601116e7a4c915863e'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/QpMimeHeaderEncoder.php:
+    newFile: !uuid 'd1d38375fade991b0480bb71eda74bbb310c47ed'
+    oldFile: null
+  /vendor/symfony/mime/Encoder/Rfc2231Encoder.php:
+    newFile: !uuid '4d93dc641be7295859221b28b24ddcb512955bda'
+    oldFile: null
+  /vendor/symfony/mime/Exception:
+    newFile: !uuid 'dd4f73c13ca32e5e2868517869e34ec3c27309ee'
+    oldFile: null
+  /vendor/symfony/mime/Exception/AddressEncoderException.php:
+    newFile: !uuid '51ee2e06fac3188d3843cb6e1dfe9f41eea80485'
+    oldFile: null
+  /vendor/symfony/mime/Exception/ExceptionInterface.php:
+    newFile: !uuid '11933900f9834ac7ed181c9b149f4c6d377672b2'
+    oldFile: null
+  /vendor/symfony/mime/Exception/InvalidArgumentException.php:
+    newFile: !uuid 'e89ebae206564f211b4bf9c947b554906fe378f9'
+    oldFile: null
+  /vendor/symfony/mime/Exception/LogicException.php:
+    newFile: !uuid '0508ee73c614b082276f55c0432b326ccf13ecce'
+    oldFile: null
+  /vendor/symfony/mime/Exception/RfcComplianceException.php:
+    newFile: !uuid '26e4a5099bda2dc0890c71fc454a22f04d2b710e'
+    oldFile: null
+  /vendor/symfony/mime/Exception/RuntimeException.php:
+    newFile: !uuid 'fb018b00652773844e4776647606ff7706e471e3'
+    oldFile: null
+  /vendor/symfony/mime/FileBinaryMimeTypeGuesser.php:
+    newFile: !uuid '5d6bee847c346cad04b5856db7f0f27459207f27'
+    oldFile: null
+  /vendor/symfony/mime/FileinfoMimeTypeGuesser.php:
+    newFile: !uuid 'c40a8196dd476a36aa1b18a13c1b553711e8b29c'
+    oldFile: null
+  /vendor/symfony/mime/Header:
+    newFile: !uuid '2d1693af851d21c8955f8311f155ee5937cecb5c'
+    oldFile: null
+  /vendor/symfony/mime/Header/AbstractHeader.php:
+    newFile: !uuid 'ededf24f57ba321be1b18b3e7cfb1e4546f9c081'
+    oldFile: null
+  /vendor/symfony/mime/Header/DateHeader.php:
+    newFile: !uuid 'b07dfedeb2b8eb9ba3fa8bd2a959aa4941698a48'
+    oldFile: null
+  /vendor/symfony/mime/Header/HeaderInterface.php:
+    newFile: !uuid '092fc238a323e5d4ade7b0bd9e12c17dd948893a'
+    oldFile: null
+  /vendor/symfony/mime/Header/Headers.php:
+    newFile: !uuid '115928155e961f156fd8542df1de5975f768b39e'
+    oldFile: null
+  /vendor/symfony/mime/Header/IdentificationHeader.php:
+    newFile: !uuid '40fd7c36d6946e194a60aa4e5edcb40546b43ebe'
+    oldFile: null
+  /vendor/symfony/mime/Header/MailboxHeader.php:
+    newFile: !uuid '877e72e358de42f2a69138b1080d184a4faeb359'
+    oldFile: null
+  /vendor/symfony/mime/Header/MailboxListHeader.php:
+    newFile: !uuid 'e6e6ce195d724ee15283c9a4bd2ed6d0a8079002'
+    oldFile: null
+  /vendor/symfony/mime/Header/ParameterizedHeader.php:
+    newFile: !uuid 'ac5ccc58e9edb983a15e19541d2e3f28f7073173'
+    oldFile: null
+  /vendor/symfony/mime/Header/PathHeader.php:
+    newFile: !uuid 'af267bb10289ef352406816780b2142af32755d9'
+    oldFile: null
+  /vendor/symfony/mime/Header/UnstructuredHeader.php:
+    newFile: !uuid '668b0be7f01053e0e6923c37c68e91abb51c898d'
+    oldFile: null
+  /vendor/symfony/mime/LICENSE:
+    newFile: !uuid '298be14166c20afc938d954bfed02b633a9f39e3'
+    oldFile: null
+  /vendor/symfony/mime/Message.php:
+    newFile: !uuid 'a60d0f5273d099914382b2ee634f3e8c72c761f7'
+    oldFile: null
+  /vendor/symfony/mime/MessageConverter.php:
+    newFile: !uuid '788a5ff99663260d675318d567d2369f3984d5b9'
+    oldFile: null
+  /vendor/symfony/mime/MimeTypeGuesserInterface.php:
+    newFile: !uuid '30ee3b64a09863cd5f68415bb023747bb1626d17'
+    oldFile: null
+  /vendor/symfony/mime/MimeTypes.php:
+    newFile: !uuid '77cdcc23c95a51bb9ea16bfd9fbdeb59ee6d74a2'
+    oldFile: null
+  /vendor/symfony/mime/MimeTypesInterface.php:
+    newFile: !uuid '17d45ad2123b274e05a3e63687b58bc248314b02'
+    oldFile: null
+  /vendor/symfony/mime/Part:
+    newFile: !uuid '57a6a6ea3d6ff4ca68aeb7f81f68dbf922d8cc41'
+    oldFile: null
+  /vendor/symfony/mime/Part/AbstractMultipartPart.php:
+    newFile: !uuid '685d250627e432f1ef53ba04a3cce465e83934ae'
+    oldFile: null
+  /vendor/symfony/mime/Part/AbstractPart.php:
+    newFile: !uuid '93892d9df6eecfd5d2a7b0dde3f6ac4906fea8b1'
+    oldFile: null
+  /vendor/symfony/mime/Part/DataPart.php:
+    newFile: !uuid 'b6002b0dfe4ffaa26b879705b5b6c447e6cf9a39'
+    oldFile: null
+  /vendor/symfony/mime/Part/MessagePart.php:
+    newFile: !uuid '1b5c23e2bc41182b56e0a94aed1b96fff9412fc0'
+    oldFile: null
+  /vendor/symfony/mime/Part/Multipart:
+    newFile: !uuid '92139246b2d499c8a89f18627ee185b72666080d'
+    oldFile: null
+  /vendor/symfony/mime/Part/Multipart/AlternativePart.php:
+    newFile: !uuid 'fd75423476296567422637af293fef330b89c144'
+    oldFile: null
+  /vendor/symfony/mime/Part/Multipart/DigestPart.php:
+    newFile: !uuid '27537f15b9791bbe95c4ad0875997178c1c45322'
+    oldFile: null
+  /vendor/symfony/mime/Part/Multipart/FormDataPart.php:
+    newFile: !uuid '5f473ed25b3b5c998b1a40b510282cb07c2a7544'
+    oldFile: null
+  /vendor/symfony/mime/Part/Multipart/MixedPart.php:
+    newFile: !uuid 'c8d7028cdd94a92b30727b7e1c2e35346d6d24a2'
+    oldFile: null
+  /vendor/symfony/mime/Part/Multipart/RelatedPart.php:
+    newFile: !uuid '08fdd5fa977ce67b5bab9437865d31e960a377e7'
+    oldFile: null
+  /vendor/symfony/mime/Part/SMimePart.php:
+    newFile: !uuid '29e9dd19eb25d0d05fbb235b25a8d21065abcef5'
+    oldFile: null
+  /vendor/symfony/mime/Part/TextPart.php:
+    newFile: !uuid '75e9f9c2daea809671b1b85102b1086d35dc0554'
+    oldFile: null
+  /vendor/symfony/mime/README.md:
+    newFile: !uuid '8e4d5c77f607f4ffb081639457635d89c5d516fa'
+    oldFile: null
+  /vendor/symfony/mime/RawMessage.php:
+    newFile: !uuid 'ed051aab65f988111f60a1e77fe1f19b8fc3569a'
+    oldFile: null
+  /vendor/symfony/mime/Resources:
+    newFile: !uuid '0b5afdd65432407fe53f3fd53cf2c290c8b3a78b'
+    oldFile: null
+  /vendor/symfony/mime/Resources/bin:
+    newFile: !uuid '6cc7ff5bd80e741175cf8175323935edf6dedc5b'
+    oldFile: null
+  /vendor/symfony/mime/Resources/bin/update_mime_types.php:
+    newFile: !uuid '9f13bf3e1f968186874e2b51a0185d627f65145a'
+    oldFile: null
+  /vendor/symfony/mime/Test:
+    newFile: !uuid '66d086f5b6f0a04857ea75ff305be73c59bf0c22'
+    oldFile: null
+  /vendor/symfony/mime/Test/Constraint:
+    newFile: !uuid '6e41b2dc883742a4b3106ffe6b420859aa421eb8'
+    oldFile: null
+  /vendor/symfony/mime/Test/Constraint/EmailAddressContains.php:
+    newFile: !uuid 'e32e3d9513bed28d43d76aa289e432b158e141aa'
+    oldFile: null
+  /vendor/symfony/mime/Test/Constraint/EmailAttachmentCount.php:
+    newFile: !uuid 'a0ee81ddd7a132d43f16c413dac19227dae2781b'
+    oldFile: null
+  /vendor/symfony/mime/Test/Constraint/EmailHasHeader.php:
+    newFile: !uuid 'ef4a28585b618ed154e6b3999731022b86048f2d'
+    oldFile: null
+  /vendor/symfony/mime/Test/Constraint/EmailHeaderSame.php:
+    newFile: !uuid '45cf2253cc82d21ec0841b623b9c42e3d1ac6231'
+    oldFile: null
+  /vendor/symfony/mime/Test/Constraint/EmailHtmlBodyContains.php:
+    newFile: !uuid '67ab85eb693f0f31f3edc9989907bcc14fadd470'
+    oldFile: null
+  /vendor/symfony/mime/Test/Constraint/EmailTextBodyContains.php:
+    newFile: !uuid 'f31655fd0fc522b3a64eeff26e7447e4dc027840'
+    oldFile: null
+  /vendor/symfony/mime/composer.json:
+    newFile: !uuid 'f80f03412004b1ae5ab93e22394743a4d38770fb'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-idn:
+    newFile: !uuid 'fa8f8f5c30acb988632a0f95d65215c9f1b96734'
+    oldFile: !uuid '87ff0927f7609555644cab67da9a3b3a71197e24'
+  /vendor/symfony/polyfill-intl-idn/Resources:
+    newFile: !uuid '110032c71661ee7cb16dc3c68de09aa0ccb9edfb'
+    oldFile: !uuid '2cc5faf87051e02021459bb726047aea5c889e2b'
+  /vendor/symfony/polyfill-intl-idn/Resources/unidata:
+    newFile: !uuid '059f2cc69583ce12605d37e11f947c208f882154'
+    oldFile: !uuid '99b7ee19c132dcfabca6633ef433ee29829072e3'
+  /vendor/symfony/polyfill-intl-idn/Resources/unidata/Regex.php:
+    newFile: !uuid '5c1c51ddeecce8c3729e39d698d70176f02a0042'
+    oldFile: !uuid 'c4b9778e5b0b21f91d38ab51999798fbfddfbbe7'
+  /vendor/symfony/polyfill-intl-idn/bootstrap80.php:
+    newFile: !uuid 'a62c2d69bf74808b04e146167ba4e8edc3b898ed'
+    oldFile: !uuid '6c2b729232bb77ad7eac90ff893a085fccbfde48'
+  /vendor/symfony/polyfill-intl-idn/composer.json:
+    newFile: !uuid 'c5a2a462a7a56c3159b46bdddf307cca89d91539'
+    oldFile: !uuid '450d1e7b2f6d0b01a319974c1706d44c8a8db457'
+  /vendor/symfony/polyfill-intl-normalizer:
+    newFile: !uuid '8383833425f28602108b473641587862350de9e5'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/LICENSE:
+    newFile: !uuid '4cd8bdd3007da4d62985ec9e5ca81a1e18ae34d1'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/Normalizer.php:
+    newFile: !uuid '4443c2322af9b70ad4a6d4b1fd0a359d08bdb2cd'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/README.md:
+    newFile: !uuid '15060c5f1fa413a56739ebb3126a3b966eba29d4'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/Resources:
+    newFile: !uuid '9db04013cde22a8e7841217838d23ed5fab318cf'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/Resources/stubs:
+    newFile: !uuid 'aef160d23512faccb85b743fb4c804bb1916c63d'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/Resources/stubs/Normalizer.php:
+    newFile: !uuid '0fdfc890a2a8c5dee5e9d461ce90f0fdb55f4518'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/Resources/unidata:
+    newFile: !uuid '3816b822223c2e2b2d025e09c223598b729f5351'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/Resources/unidata/canonicalComposition.php:
+    newFile: !uuid 'db4764419e7e69041699e33c337beaac6cf319f2'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/Resources/unidata/canonicalDecomposition.php:
+    newFile: !uuid '5a3e8e0969d62e73b1a96cbd3f963382cc0c1111'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/Resources/unidata/combiningClass.php:
+    newFile: !uuid 'ec90f36eb65c636149d1de8f122e47649cefcbe2'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/Resources/unidata/compatibilityDecomposition.php:
+    newFile: !uuid '1574902893cc426f0993da8ac3918a90430eb3a7'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/bootstrap.php:
+    newFile: !uuid '3608e5c05d6d2100fca66e7fa521c4d61b42eada'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/bootstrap80.php:
+    newFile: !uuid 'e36d1a9477003b3c952e9f45219977bcdf1ef48f'
+    oldFile: null
+  /vendor/symfony/polyfill-intl-normalizer/composer.json:
+    newFile: !uuid '393edf701a6ec47d7fa5e437d06da37c24e5c88a'
+    oldFile: null
+  /vendor/symfony/polyfill-php80:
+    newFile: !uuid 'f165cf11d06b571266c949306a58d9d585a0904a'
+    oldFile: !uuid '4005f132b82efd91edf17514ac7c2af2d0f3b9dc'
+  /vendor/symfony/polyfill-php80/Php80.php:
+    newFile: !uuid '362dd1a9596dde63ee3005474875af806f461b0a'
+    oldFile: !uuid '5fef5118420d305d59bffc58c005bb97978d6c9e'
+  /vendor/symfony/polyfill-php80/PhpToken.php:
+    newFile: !uuid 'fe6e6910562e57fe06d08125c7eb45f302f89994'
+    oldFile: null
+  /vendor/symfony/polyfill-php80/Resources:
+    newFile: !uuid '38723b738dc858ca54b70be8a17e0da83a0796b8'
+    oldFile: !uuid '5cbef807d8c81a656804fa6a827e7d2145d90abb'
+  /vendor/symfony/polyfill-php80/Resources/stubs:
+    newFile: !uuid 'f03ab0a802cff8c665a983f23d240a4790d32451'
+    oldFile: !uuid 'fa55e96e31f801ebfea678134cca13481d624000'
+  /vendor/symfony/polyfill-php80/Resources/stubs/PhpToken.php:
+    newFile: !uuid '72f10812b36de72bfd50b4c60919ce646fef57f8'
+    oldFile: null
+  /vendor/symfony/var-dumper:
+    newFile: !uuid '6dbba8697d60259d47296183d0a55b87ee265d3e'
+    oldFile: !uuid 'e7af1f38baa7432efe7339d71b7b87c3de2a9938'
+  /vendor/symfony/var-dumper/Caster:
+    newFile: !uuid '756f49826cf15156b96b8b46297fbc4391bd2a4d'
+    oldFile: !uuid '3a4bdcc310b19f92b98aa9dfdf3b139d21bba12f'
+  /vendor/symfony/var-dumper/Caster/MysqliCaster.php:
+    newFile: !uuid 'bfe6f0822d65aa8a8684a16340af6bd163e32dc9'
+    oldFile: null
+  /vendor/symfony/var-dumper/Cloner:
+    newFile: !uuid '76cba915853f5604133e210977ad96efca069c84'
+    oldFile: !uuid '9bd166962573bd4c32b1242941120b8121350a52'
+  /vendor/symfony/var-dumper/Cloner/AbstractCloner.php:
+    newFile: !uuid 'd2e5039b8daf103f07ebba7ea85eccf87160018e'
+    oldFile: !uuid 'eeac88295399ee03db82f6b2185bde76063e3fe8'
+  /vendor/symfony/var-dumper/Dumper:
+    newFile: !uuid '0cf08e7578ecb0561714521713fcd1fd904b60ae'
+    oldFile: !uuid '79f9dc59a00be74f15ec1e568b1bc3727b9bdf72'
+  /vendor/symfony/var-dumper/Dumper/HtmlDumper.php:
+    newFile: !uuid '88e5ba9284030be8c7db6d9b0bc5c76bb409e57e'
+    oldFile: !uuid '8409a0c741325ae5cc95acbfbc3a455b1f2fb309'
+  /vendor/symfony/var-exporter:
+    newFile: !uuid 'eee7a610acd264fdc09e6a18124a8a057dfca164'
+    oldFile: !uuid '1a0fb75e67e73df61cae34720699f4f7b69230ee'
+  /vendor/symfony/var-exporter/Internal:
+    newFile: !uuid '3cb5c26632e5480785ae6b408bc71e0e28ba8080'
+    oldFile: !uuid '2532544a16b7f2c0c864721b9d35d09aab34ea8a'
+  /vendor/symfony/var-exporter/Internal/Exporter.php:
+    newFile: !uuid '95f6d79dc506cecd7818426b7260fbeec1851e58'
+    oldFile: !uuid '73a56105984c53f5224b67299a25b68b3881a733'
+  /vendor/symfony/var-exporter/Internal/Hydrator.php:
+    newFile: !uuid '5ed6bdc948e632fc18628264488a50e012f0a2a6'
+    oldFile: !uuid '364d292d916e727dbc8cd26435e360cabe66cfe0'
+  /vendor/topthink:
+    newFile: !uuid '150fa6b402711bcf96845c3addfd71eeb19563c6'
+    oldFile: !uuid 'a72738d8d275e7da2ce6cd390b81ca63e27b880e'
+  /vendor/topthink/think-orm:
+    newFile: !uuid '29d263396a279d46d37dde6426fc843c56d958fa'
+    oldFile: !uuid 'f0651ca62279260cd5ea8aabae6753f878845ef2'
+  /vendor/topthink/think-orm/src:
+    newFile: !uuid '80e5677ecde6e41659119c9083194cadb825722a'
+    oldFile: !uuid '6d8dd6b821ecb42b02734bb26a2d617845392ade'
+  /vendor/topthink/think-orm/src/db:
+    newFile: !uuid 'ab545ff53db36c7b6e73882d945e7cee4797758b'
+    oldFile: !uuid '15ec3f6e386d8c8a15ce2b5155d5acfe836d9fc3'
+  /vendor/topthink/think-orm/src/db/BaseQuery.php:
+    newFile: !uuid '0880addb042ff513aeb244c85137769d67e20f0a'
+    oldFile: !uuid 'cccd8ef8db76c4ae24320d339a38acadc98a62a4'
+  /vendor/topthink/think-orm/src/db/Builder.php:
+    newFile: !uuid '938ed4db3b2710881a5edf4e1f0a1f49cafcce93'
+    oldFile: !uuid '06e689fc73cfe82755a84d6383f65aeff0f37b34'
+  /vendor/topthink/think-orm/src/db/PDOConnection.php:
+    newFile: !uuid '77a0b014e80a681e5c59af225aedaff5d5bc9ca4'
+    oldFile: !uuid '40ac99e960aec40070da4c3d49193d31af3c9c4b'
+  /vendor/topthink/think-orm/src/db/concern:
+    newFile: !uuid '204c84c759104814345d798b335387eefe56f23d'
+    oldFile: !uuid '0b7ca9e0926f0de64e3debfd61130265afdf737b'
+  /vendor/topthink/think-orm/src/db/concern/WhereQuery.php:
+    newFile: !uuid '5f2ed47dce99baaa208ea3ded03d5f8fe8613597'
+    oldFile: !uuid 'ef845f5dc598f2459baf9699bce903934d24f313'
+  /vendor/topthink/think-orm/src/model:
+    newFile: !uuid 'a896c8cc2d49ab47ba03f6def7e084675a7512d4'
+    oldFile: !uuid '6ec5cdbf8e9f607b83ffc1c6266a1433cf0afc55'
+  /vendor/topthink/think-orm/src/model/Collection.php:
+    newFile: !uuid '9d31e205c26fb7a1b9663c3ba1e019ac05c57e8d'
+    oldFile: !uuid 'c8ff385a67871bedd50ac57a24844c176fd38d5a'
+  /vendor/topthink/think-orm/src/model/Relation.php:
+    newFile: !uuid '3aa22be0a82c37f3d246131c14b1bba2ae986f3f'
+    oldFile: !uuid '358842d6e5206034756700959db434378f0e5d7c'
+  /vendor/topthink/think-orm/src/model/concern:
+    newFile: !uuid '8f0c5442ca0df23341984daf9c2e8e31e4b61329'
+    oldFile: !uuid 'a626b9dd29476e080680e529f3e90dcc04b53d63'
+  /vendor/topthink/think-orm/src/model/concern/Attribute.php:
+    newFile: !uuid '897d327f08ae240aca211010370c2c600525b454'
+    oldFile: !uuid 'e4aa07b4b3e4305e6a93149a260dcd0bbe512bf3'
+gitCommitId: !uuid 'd007a7290c80c9ed88f0f3e21b85c6e749edfa0f'
+renames:
+  /vendor/songshenzong/support/LICENSE.txt: /vendor/psr/event-dispatcher/LICENSE
+  /vendor/symfony/http-client-contracts/.gitignore: /vendor/symfony/event-dispatcher-contracts/.gitignore
+  /vendor/symfony/http-client-contracts/CHANGELOG.md: /vendor/symfony/event-dispatcher-contracts/CHANGELOG.md
+  /vendor/symfony/http-client-contracts/LICENSE: /vendor/symfony/event-dispatcher-contracts/LICENSE
+  /vendor/symfony/http-client-contracts/README.md: /vendor/symfony/event-dispatcher-contracts/README.md
+  /vendor/symfony/http-client-contracts/composer.json: /vendor/symfony/event-dispatcher-contracts/composer.json
+  /vendor/symfony/http-client/LICENSE: /vendor/symfony/event-dispatcher/LICENSE
+  /vendor/symfony/mime/LICENSE: /vendor/symfony/event-dispatcher/LICENSE
+  /vendor/symfony/polyfill-intl-normalizer/LICENSE: /vendor/symfony/event-dispatcher/LICENSE
+revisionId: 171
