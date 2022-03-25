@@ -3,867 +3,1482 @@ branches: {
   }
 fileChange:
   /vendor:
-    newFile: !uuid '033e53a2e59fc9a92a5ed451f0954755f2150475'
-    oldFile: !uuid 'cfb6485187b3f1ee8c6d4c910619fac6e895ed39'
-  /vendor/yansongda:
-    newFile: null
-    oldFile: !uuid '133c771dc53d1026f3e97992934695af1f411207'
-  /vendor/yansongda/pay:
-    newFile: null
-    oldFile: !uuid '5c53578c1969cf5057ffd2327beb748d34a821b4'
-  /vendor/yansongda/pay/CHANGELOG.md:
-    newFile: null
-    oldFile: !uuid '96cdb52857167691b3026d067accad3c10bca9f3'
-  /vendor/yansongda/pay/LICENSE:
-    newFile: null
-    oldFile: !uuid '501400d5b85d87fc61c028b83bf23be7eb9b2a77'
-  /vendor/yansongda/pay/README.md:
-    newFile: null
-    oldFile: !uuid '636efaf311fc10bfc382e1f2eb147937d7953f69'
-  /vendor/yansongda/pay/composer.json:
-    newFile: null
-    oldFile: !uuid 'e5903bfb90c44c893177f7d07c6b919f71fea203'
-  /vendor/yansongda/pay/phpstan.neon:
-    newFile: null
-    oldFile: !uuid '71dd837f9045dd9b1627122ce5f7d0ddd53879df'
-  /vendor/yansongda/pay/src:
-    newFile: null
-    oldFile: !uuid '539fdf36281ff5d2e11a7013d6d606a6c0758eb6'
-  /vendor/yansongda/pay/src/Contract:
-    newFile: null
-    oldFile: !uuid '9d0bf4be5d0aae0c949e08db9fd89ab1ec179b5c'
-  /vendor/yansongda/pay/src/Contract/ConfigInterface.php:
-    newFile: null
-    oldFile: !uuid 'f646be71cba2e06c43041a36e447e4a8b0e0747e'
-  /vendor/yansongda/pay/src/Contract/ContainerInterface.php:
-    newFile: null
-    oldFile: !uuid 'cb91536e9fc5f7b4d5fcbec75f8d75ff2659edf0'
-  /vendor/yansongda/pay/src/Contract/EventDispatcherInterface.php:
-    newFile: null
-    oldFile: !uuid '9c2368de0cb14320d62eacabfdce7f06656ce021'
-  /vendor/yansongda/pay/src/Contract/HttpClientInterface.php:
-    newFile: null
-    oldFile: !uuid 'a877cfae4f365cf20c6bbc88c1fd83626e708119'
-  /vendor/yansongda/pay/src/Contract/LoggerInterface.php:
-    newFile: null
-    oldFile: !uuid '47f5d9bcbed83ae39ab07f36ff9bbb6219b2b99a'
-  /vendor/yansongda/pay/src/Contract/ParserInterface.php:
-    newFile: null
-    oldFile: !uuid 'bc5942ea0921713cf8ad921264708e6d0cd623a0'
-  /vendor/yansongda/pay/src/Contract/PluginInterface.php:
-    newFile: null
-    oldFile: !uuid '979a5e0a0953845e927b7e3b65f9df77d5a638fb'
-  /vendor/yansongda/pay/src/Contract/ProviderInterface.php:
-    newFile: null
-    oldFile: !uuid '4c7b27a79033b15f23eb31bc9e55c1176b41b214'
-  /vendor/yansongda/pay/src/Contract/ServiceProviderInterface.php:
-    newFile: null
-    oldFile: !uuid '32464031617e24a3518968a26fc2c7d8a057dd5b'
-  /vendor/yansongda/pay/src/Contract/ShortcutInterface.php:
-    newFile: null
-    oldFile: !uuid '24e6e33d1acd47ab55d1117fe482768a22534072'
-  /vendor/yansongda/pay/src/Event:
-    newFile: null
-    oldFile: !uuid 'bb42f6b5175d6a4ff06454d0b357888a333d46c8'
-  /vendor/yansongda/pay/src/Event.php:
-    newFile: null
-    oldFile: !uuid '1da969976788d416aa59c991019923fa700c7007'
-  /vendor/yansongda/pay/src/Event/ApiRequested.php:
-    newFile: null
-    oldFile: !uuid 'c5539ca25428ea4f055db34be2ad49e9e7bff2cb'
-  /vendor/yansongda/pay/src/Event/ApiRequesting.php:
-    newFile: null
-    oldFile: !uuid 'f5f5db770c361fc22a126ab996a2217c045cd288'
-  /vendor/yansongda/pay/src/Event/CallbackReceived.php:
-    newFile: null
-    oldFile: !uuid '87cad1cde025e3806a76a915afa3a5762785f608'
-  /vendor/yansongda/pay/src/Event/Event.php:
-    newFile: null
-    oldFile: !uuid 'e59800dc5cd106f9ccccc407c94a44ce22936910'
-  /vendor/yansongda/pay/src/Event/MethodCalled.php:
-    newFile: null
-    oldFile: !uuid '7121a51c4ffccfa1397b366a69241accca7375bb'
-  /vendor/yansongda/pay/src/Event/PayFinish.php:
-    newFile: null
-    oldFile: !uuid 'b913ca4c35ea89c760b1e7141468e6e333da20f4'
-  /vendor/yansongda/pay/src/Event/PayStarted.php:
-    newFile: null
-    oldFile: !uuid 'c34bd84a6853f1224594f6e1ab2c5437b5ac60c7'
-  /vendor/yansongda/pay/src/Exception:
-    newFile: null
-    oldFile: !uuid 'aa992d9823a7eb5db2cb0d639f9b1e2f3abfdadf'
-  /vendor/yansongda/pay/src/Exception/ContainerDependencyException.php:
-    newFile: null
-    oldFile: !uuid 'bb7fbbca02ea83d52508b0567f9fd063b54dd14d'
-  /vendor/yansongda/pay/src/Exception/ContainerException.php:
-    newFile: null
-    oldFile: !uuid '7ac9c76d6c291ed60bd1913b4e7d4d94aad84b26'
-  /vendor/yansongda/pay/src/Exception/ContainerNotFoundException.php:
-    newFile: null
-    oldFile: !uuid '12bebff0257fa807f29357e9d0bbf27ad6e2ba87'
-  /vendor/yansongda/pay/src/Exception/Exception.php:
-    newFile: null
-    oldFile: !uuid 'a0bdd4fff317911bef645707cb2d2a4ed11b2a0f'
-  /vendor/yansongda/pay/src/Exception/InvalidConfigException.php:
-    newFile: null
-    oldFile: !uuid '7f4395f5bcda3ead7a46b74ce423051792fa8165'
-  /vendor/yansongda/pay/src/Exception/InvalidParamsException.php:
-    newFile: null
-    oldFile: !uuid '4574f33a2f40096ac4d342b7e459b5dd0bb8d2be'
-  /vendor/yansongda/pay/src/Exception/InvalidResponseException.php:
-    newFile: null
-    oldFile: !uuid '79aa89947ee5922be66d84de84124b6704da1362'
-  /vendor/yansongda/pay/src/Exception/ServiceException.php:
-    newFile: null
-    oldFile: !uuid '84d058b51ebe7300bff88b4bce088aeb7fe5bd26'
-  /vendor/yansongda/pay/src/Exception/ServiceNotFoundException.php:
-    newFile: null
-    oldFile: !uuid 'f33c69337f73321ca163e82b388e8c9614731804'
-  /vendor/yansongda/pay/src/Functions.php:
-    newFile: null
-    oldFile: !uuid 'ccb7d3a2c60d71c3a6cf0b5d9a20412f0729ec1e'
-  /vendor/yansongda/pay/src/Logger.php:
-    newFile: null
-    oldFile: !uuid '8b3104c18539d49594959759a9853fbe9aa47274'
-  /vendor/yansongda/pay/src/Parser:
-    newFile: null
-    oldFile: !uuid 'f7da34cf238a5aad560221091fb23f877d3082c8'
-  /vendor/yansongda/pay/src/Parser/ArrayParser.php:
-    newFile: null
-    oldFile: !uuid '7c1f5ead4ea94a3dd93cc2e860531b82908f9a6b'
-  /vendor/yansongda/pay/src/Parser/CollectionParser.php:
-    newFile: null
-    oldFile: !uuid '3b5aae570e1a0e8b9c5f6008bb5adb1bb110f044'
-  /vendor/yansongda/pay/src/Parser/NoHttpRequestParser.php:
-    newFile: null
-    oldFile: !uuid '3b8004588eaeb68da87cfc6e27261119bbe60977'
-  /vendor/yansongda/pay/src/Parser/OriginResponseParser.php:
-    newFile: null
-    oldFile: !uuid '0d58b8689fe9c603f645ed816178780f542ba871'
-  /vendor/yansongda/pay/src/Parser/ResponseParser.php:
-    newFile: null
-    oldFile: !uuid 'c4f2379684398695bb273d91d08de6335ba682b6'
-  /vendor/yansongda/pay/src/Pay.php:
-    newFile: null
-    oldFile: !uuid '52f27bcab7f9287f8de0f3d1ae42222eea026096'
-  /vendor/yansongda/pay/src/Plugin:
-    newFile: null
-    oldFile: !uuid '5008e7bee816fef14e28b48a92efc752223ca44a'
-  /vendor/yansongda/pay/src/Plugin/Alipay:
-    newFile: null
-    oldFile: !uuid '7060d5bcfb738f9426bb2ea0642953f8dd5150d0'
-  /vendor/yansongda/pay/src/Plugin/Alipay/CallbackPlugin.php:
-    newFile: null
-    oldFile: !uuid '0c075d61cc5f202da2d905c0cb1e337a61d7af5f'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Data:
-    newFile: null
-    oldFile: !uuid 'c3c58d2a4dc90bfc049114aead1dd0a693e5060d'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Data/BillDownloadUrlQueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '2e9eee227624fde66d82fd6e676d9d17451f0624'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Data/BillEreceiptApplyPlugin.php:
-    newFile: null
-    oldFile: !uuid 'cc95751f5f264affb5ffa30df89e45171621bd72'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Data/BillEreceiptQueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '64d91714330c971d62886b0cdde7f198ca5065cb'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp:
-    newFile: null
-    oldFile: !uuid '6a22b7758f8a62fcf242293e720824300a494104'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp/PdeductBillStatusPlugin.php:
-    newFile: null
-    oldFile: !uuid '1e80cdc622e10b97110f2694830d332ad9a8a077'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp/PdeductPayPlugin.php:
-    newFile: null
-    oldFile: !uuid 'b41e3af3ec789d31b412f3f2236a9c9b61106fa4'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp/PdeductSignAddPlugin.php:
-    newFile: null
-    oldFile: !uuid '04f8fe042ef1a2d4af7f85003b8725ffd53449cb'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp/PdeductSignCancelPlugin.php:
-    newFile: null
-    oldFile: !uuid '866021ad65e2a85dc8fa13115ac30bc91930b02a'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Fund:
-    newFile: null
-    oldFile: !uuid '0287ec7449af22c3591c7ae2c75e45ac61b46f9f'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/AccountQueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '1a18134423c55655bb2692832fca1c3191eb0a92'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/AuthOrderFreezePlugin.php:
-    newFile: null
-    oldFile: !uuid '574ee3a3d54a4925dd53d7bc325e00bdb55ebbe1'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/AuthOrderUnfreezePlugin.php:
-    newFile: null
-    oldFile: !uuid '81ef5f927241c8d99f5ee87775d812649c5794ad'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransCommonQueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '9897f7f59520d6c8521605164ed70d17993217e9'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransOrderQueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '5f493823df44f13dd596b66ad0c20d22054ba1e8'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransPagePayPlugin.php:
-    newFile: null
-    oldFile: !uuid 'b3ad4a639df172098f942d291700e06dee921be8'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransTobankTransferPlugin.php:
-    newFile: null
-    oldFile: !uuid '394584cb3c9b8f31367afa78d5a20a47d82531c9'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransUniTransferPlugin.php:
-    newFile: null
-    oldFile: !uuid 'd75c932122f27452bc300f9b4ef1bcedfe7d24db'
-  /vendor/yansongda/pay/src/Plugin/Alipay/GeneralPlugin.php:
-    newFile: null
-    oldFile: !uuid 'a888818e8913434286310e6cd5d6150e5fe9bbf7'
-  /vendor/yansongda/pay/src/Plugin/Alipay/HtmlResponsePlugin.php:
-    newFile: null
-    oldFile: !uuid '898be61ac69a1985fd681b83a19f3e1621488040'
-  /vendor/yansongda/pay/src/Plugin/Alipay/LaunchPlugin.php:
-    newFile: null
-    oldFile: !uuid 'c0b70af28dd510f7c8cb1d82d7b905f263c194fe'
-  /vendor/yansongda/pay/src/Plugin/Alipay/PreparePlugin.php:
-    newFile: null
-    oldFile: !uuid '2ffd548aeaa7c6acd488ed6973e46fb73fe20347'
-  /vendor/yansongda/pay/src/Plugin/Alipay/RadarPlugin.php:
-    newFile: null
-    oldFile: !uuid 'ec905e1496e0526e1b84e763bb9642cb42de7535'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut:
-    newFile: null
-    oldFile: !uuid 'f4dea9f6feb45da1f9c8c1b1cbd621b3e0caeed4'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/AppShortcut.php:
-    newFile: null
-    oldFile: !uuid 'd40509c606eb2e5126435baeb10a25d2026e63be'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/CancelShortcut.php:
-    newFile: null
-    oldFile: !uuid '752ac23c54c7569fbf6541e7b197b621bb75c017'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/CloseShortcut.php:
-    newFile: null
-    oldFile: !uuid '333cae651731911c13fe9585f46358505074e161'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/MiniShortcut.php:
-    newFile: null
-    oldFile: !uuid 'c25e5904ff4836e45dd7db9fda79dbd1f4a6460c'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/PosShortcut.php:
-    newFile: null
-    oldFile: !uuid '4618673f28e57e8f06622a17d9847839356dfe22'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/QueryShortcut.php:
-    newFile: null
-    oldFile: !uuid '20b221d3c73e56a713fe346fbeafcc5c301620c6'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/RefundShortcut.php:
-    newFile: null
-    oldFile: !uuid 'd1981c2ce8795a7fd5ae3102b293409734eab710'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/ScanShortcut.php:
-    newFile: null
-    oldFile: !uuid '11488d57f00b979bf6d08613eb7e429adec9d365'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/TransferShortcut.php:
-    newFile: null
-    oldFile: !uuid '94d9ae2dfca12d03743d5638444aa943e2996f7f'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/WapShortcut.php:
-    newFile: null
-    oldFile: !uuid '878c05b65394c28dd80fba84d58d68af1e59c36b'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/WebShortcut.php:
-    newFile: null
-    oldFile: !uuid '643ea4744fa7e2e8aca7bba363d237b646d2103c'
-  /vendor/yansongda/pay/src/Plugin/Alipay/SignPlugin.php:
-    newFile: null
-    oldFile: !uuid 'e3cce0ad0ce56bfdecabc3b7f5adbea32ae404bc'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Tools:
-    newFile: null
-    oldFile: !uuid '63d8d898f11b3094e4dd11d0483671c4707acd7c'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Tools/OpenAuthTokenAppPlugin.php:
-    newFile: null
-    oldFile: !uuid '27ddd78f2a58d2974b9a25eb630d8c73382211b6'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Tools/OpenAuthTokenAppQueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '8a0fe5644899ad3fc0f7dd04641518df510f8eb2'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Tools/SystemOauthTokenPlugin.php:
-    newFile: null
-    oldFile: !uuid '336d9e987ff8f89d55462847de201b6b226dcd06'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade:
-    newFile: null
-    oldFile: !uuid '087c514a32d53875cba7b505ce7b9a523a26c615'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/AppPayPlugin.php:
-    newFile: null
-    oldFile: !uuid '639344b0d743a8ff1d45181338aa3307673c88ea'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/CancelPlugin.php:
-    newFile: null
-    oldFile: !uuid 'ac7dae27bd7f94a0c9aac6e0e1a21b55bb23ddff'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/ClosePlugin.php:
-    newFile: null
-    oldFile: !uuid '11bd54a0cf4a4c843f23e59c1eeaa3295b016902'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/CreatePlugin.php:
-    newFile: null
-    oldFile: !uuid '0929719ac88c887772c31a8189b6a29895396d95'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/FastRefundQueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '3aeae4e707b127a6b529b5cbf7d3819aac6607a3'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/OrderPlugin.php:
-    newFile: null
-    oldFile: !uuid 'b873e05c2168606297e0bbf3a5e8b7a8ceba1790'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/OrderSettlePlugin.php:
-    newFile: null
-    oldFile: !uuid '57d8caa99d9d8a24269ac1aa13fa3e081d90f120'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/PagePayPlugin.php:
-    newFile: null
-    oldFile: !uuid '7b7cfadb477311a209b0ff99f91a6f4d784f398d'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/PageRefundPlugin.php:
-    newFile: null
-    oldFile: !uuid '1ef24d9404890ade36a7d5544d7bf3055db9513d'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/PayPlugin.php:
-    newFile: null
-    oldFile: !uuid '46ec9148c91da0bf75188f57df2292cc56e57f94'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/PreCreatePlugin.php:
-    newFile: null
-    oldFile: !uuid '80d624d2418d80efdc677932460b6ea50f60d82b'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/QueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '94eb61f4e8da6b47eb6a0daea52d3acf9f87f95d'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/RefundPlugin.php:
-    newFile: null
-    oldFile: !uuid '2e352531af5e541fe3e961b3bc09f82ea9acd0b7'
-  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/WapPayPlugin.php:
-    newFile: null
-    oldFile: !uuid '8bcd324cfa6b60dfbc11885e665b19ec873220bc'
-  /vendor/yansongda/pay/src/Plugin/Alipay/User:
-    newFile: null
-    oldFile: !uuid 'cb2a9b0897e0fcef59dd77e49282e03385011268'
-  /vendor/yansongda/pay/src/Plugin/Alipay/User/InfoSharePlugin.php:
-    newFile: null
-    oldFile: !uuid 'd4abb4a70bd3118f2951b46291517a14e93a6ac1'
-  /vendor/yansongda/pay/src/Plugin/ParserPlugin.php:
-    newFile: null
-    oldFile: !uuid '4b874c5f5dcde3795dc82f824e1813c5617931c7'
-  /vendor/yansongda/pay/src/Plugin/Wechat:
-    newFile: null
-    oldFile: !uuid '566a0a6db340b3e137d6d944e77a41d257901cd3'
-  /vendor/yansongda/pay/src/Plugin/Wechat/CallbackPlugin.php:
-    newFile: null
-    oldFile: !uuid 'a4e4db86e4512b70cfa474757064dbaea423595d'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce:
-    newFile: null
-    oldFile: !uuid 'cd960d0d10b4a3cd0b60471e3959f83f59a354ca'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund:
-    newFile: null
-    oldFile: !uuid 'bd814de913d7aac4f59f9aacba9b10e8a1b81049'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund/ApplyPlugin.php:
-    newFile: null
-    oldFile: !uuid 'a680d4e54067f892665e5c99fe807176c6edb729'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund/FindPlugin.php:
-    newFile: null
-    oldFile: !uuid '841ce9f99b65a35350602471ff5913bd752ea24d'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund/FindReturnAdvancePlugin.php:
-    newFile: null
-    oldFile: !uuid '325d8faf75aef3b6e9dd4d7b779f396de4010405'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund/ReturnAdvancePlugin.php:
-    newFile: null
-    oldFile: !uuid 'd6a2a0587341ea292aab0e46fcb9ee6a738659e4'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund:
-    newFile: null
-    oldFile: !uuid 'fecd08e8d2605877eb1f0ab0b53f3abf582876a9'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Balance:
-    newFile: null
-    oldFile: !uuid 'f47dc10555abf8680e81a279a8e3683fdd41ec13'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Balance/QueryDayEndPlugin.php:
-    newFile: null
-    oldFile: !uuid '9de3e1f21a5dbff31a8baa0ea401dd221762a298'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Balance/QueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '560f42f0a8911a522da1acf13d92a9a99a081993'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing:
-    newFile: null
-    oldFile: !uuid '0833ca9254ad40b8fab2ad79b9cf8e7176471826'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/AddReceiverPlugin.php:
-    newFile: null
-    oldFile: !uuid '86943c0785ef39567aa9e9a15b7352fdd80ca02f'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/CreatePlugin.php:
-    newFile: null
-    oldFile: !uuid '609cc3695b9c18331278cbb7889f455bccedf2c3'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/DeleteReceiverPlugin.php:
-    newFile: null
-    oldFile: !uuid '3045c33d6565b2342f7a1b5e19a844a80556e6ea'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/QueryAmountsPlugin.php:
-    newFile: null
-    oldFile: !uuid '6e72e827b2a499b81f35931f0060d190529d815d'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/QueryMerchantConfigsPlugin.php:
-    newFile: null
-    oldFile: !uuid '08c5e575906eb9bbf1a36dec44471b8628638133'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/QueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '205b25429e2f801332af471e277072ab4f3a64b2'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/QueryReturnPlugin.php:
-    newFile: null
-    oldFile: !uuid '1d4184a90829d285325313b3fe3a41602259129c'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/ReturnPlugin.php:
-    newFile: null
-    oldFile: !uuid '6cbd229cf20d0da23a468a6c2f24d39606e0c5a6'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/UnfreezePlugin.php:
-    newFile: null
-    oldFile: !uuid '28360a154528aaef2102c3c9c62ef5fbb3d91669'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer:
-    newFile: null
-    oldFile: !uuid 'cf558300f48dce6075ebf9093896571418347ead'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/CreateBillReceiptPlugin.php:
-    newFile: null
-    oldFile: !uuid '481adb0198c5212d2d3b1d92cfce2ac39166c93d'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/CreateDetailReceiptPlugin.php:
-    newFile: null
-    oldFile: !uuid 'e1afb27c643c4badbb371ff80227d196dc816bf3'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/CreatePlugin.php:
-    newFile: null
-    oldFile: !uuid 'adf22a818e39ff3993425395f0b8a5988dcb6a53'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/DownloadReceiptPlugin.php:
-    newFile: null
-    oldFile: !uuid '2295a3c2e091616ed8333d71dd9ca6b14dc01d31'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryBatchDetailIdPlugin.php:
-    newFile: null
-    oldFile: !uuid '2de83c375dd41c4ce5c68bddd058335678570c9b'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryBatchIdPlugin.php:
-    newFile: null
-    oldFile: !uuid 'f8586832dacac86ed7de369e5775f03e4755f179'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryBillReceiptPlugin.php:
-    newFile: null
-    oldFile: !uuid '5dd2fa6087e8d9f138369ef020ab24fa854ad4ba'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryDetailReceiptPlugin.php:
-    newFile: null
-    oldFile: !uuid '1843673de1cc546a57052da71086899b8419d9d2'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryOutBatchDetailNoPlugin.php:
-    newFile: null
-    oldFile: !uuid 'aedaf6abca4d88112402574e114120d03588ffbc'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryOutBatchNoPlugin.php:
-    newFile: null
-    oldFile: !uuid 'd7b3683d4de6b5e0e9197052c055385ee6a91e11'
-  /vendor/yansongda/pay/src/Plugin/Wechat/GeneralPlugin.php:
-    newFile: null
-    oldFile: !uuid '0951daf342df8b4aa8dbfff17e9d03c9b509f1fe'
-  /vendor/yansongda/pay/src/Plugin/Wechat/LaunchPlugin.php:
-    newFile: null
-    oldFile: !uuid '6ffe69bedc0ac38ba8d46cafafe17ef6265a5ae5'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing:
-    newFile: null
-    oldFile: !uuid '56f8c0b19a312a40fea34c1ad3744c9d6197d46e'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon:
-    newFile: null
-    oldFile: !uuid 'ca130517503378100b6baeea9e0cfb8fa04bac83'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/CreatePlugin.php:
-    newFile: null
-    oldFile: !uuid 'c549860d2c14146424e50485f46f1838bc495eb5'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/PausePlugin.php:
-    newFile: null
-    oldFile: !uuid 'b742ed3d42cdf43a779dc8e1029c3e0b5a16555a'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryCouponDetailPlugin.php:
-    newFile: null
-    oldFile: !uuid 'bb8619c9fa11e807b717256dc035d5337b0229bf'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockDetailPlugin.php:
-    newFile: null
-    oldFile: !uuid 'a1d44e1758ebd44309dbe3e773ce3e84357c3850'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockItemsPlugin.php:
-    newFile: null
-    oldFile: !uuid '74dbcaceb805ac2151ab84f6959534e622d45b2c'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockMerchantsPlugin.php:
-    newFile: null
-    oldFile: !uuid 'e59c26e3c63400d0f7d19bc8b973ce64bccfd751'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockRefundFlowPlugin.php:
-    newFile: null
-    oldFile: !uuid '0c5c8b5730eb56b9dbccfd43c9f7d08b6f8748a9'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockUseFlowPlugin.php:
-    newFile: null
-    oldFile: !uuid 'cf0bfb81b8bb1577af97d045e4495ffdf9b7ad8e'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStocksPlugin.php:
-    newFile: null
-    oldFile: !uuid '3466cb3506bf90698eae0e8c44652500712a881f'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryUserCouponsPlugin.php:
-    newFile: null
-    oldFile: !uuid 'e5ccede7f943ce2fbf3e6fb9bafcefa3f81b831f'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/RestartPlugin.php:
-    newFile: null
-    oldFile: !uuid 'aa0908099556f28ae06ad24eb83a83380d26b2b4'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/SendPlugin.php:
-    newFile: null
-    oldFile: !uuid '3c44a5afe9c375266678a54f0d05f0f2f02363dd'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/SetCallbackPlugin.php:
-    newFile: null
-    oldFile: !uuid '7e23f3941eb4c636be6d712cf437437c9e8c0e9b'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/StartPlugin.php:
-    newFile: null
-    oldFile: !uuid 'adc2fb7e6e0f6176c4795e611b7e25764d24995d'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay:
-    newFile: null
-    oldFile: !uuid '575078c34164fc875df85438ac42eee24c656cf7'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App:
-    newFile: null
-    oldFile: !uuid 'a6f18faf7019597613b8b7192a87f548b02d4f9e'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/ClosePlugin.php:
-    newFile: null
-    oldFile: !uuid '542c599eca0a05961b77bf6270376a9604ba0c6b'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/DownloadBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '827584bfd924127595b72d8c12379626e6f48947'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/FindRefundPlugin.php:
-    newFile: null
-    oldFile: !uuid '49a2280638d314c0aa4effd308e44bae65be1439'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/GetFlowBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '5ca55e4d5e3f42da191496025b23669212d68245'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/GetTradeBillPlugin.php:
-    newFile: null
-    oldFile: !uuid 'fadf0dd0314368be4918396e37a0b84d390dd56d'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/InvokePrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid 'cd19a55b963bae0decd2cb54d9688a096985e235'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/PrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid 'cda35a63a5a5114a96f1dbc275d86824857e2ce0'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/QueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '7e169608c0991cd8f69709066a031cfa90194d21'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/RefundPlugin.php:
-    newFile: null
-    oldFile: !uuid '8ffa2c3390b6e6be30ec93818aa8243adc32d2b4'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine:
-    newFile: null
-    oldFile: !uuid 'ec88b1dbc10c4b1742ddff3c0889ffede6fca376'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/AppPrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid '7c77e822f87fc9fdbce18d8ed68934092361fe33'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/ClosePlugin.php:
-    newFile: null
-    oldFile: !uuid '84071af82080f0cf7f9c89c17e78ba5f5a7f384f'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/DownloadBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '7a1059512c63762d5f44f22e47ec31131f608384'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/FindRefundPlugin.php:
-    newFile: null
-    oldFile: !uuid '14180e0d96ae5f278e7b6c77fa8e0fb46d59bcd7'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/GetFlowBillPlugin.php:
-    newFile: null
-    oldFile: !uuid 'a8bcea00b915ee34666603ed7b9b03e7f6187a82'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/GetTradeBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '9debccb19d6c1cef4878961ecc3eb6a971070943'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/H5PrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid '19448a92cf6417904fe370a6e0f56e4ddac68be3'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/InvokeAppPrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid 'e13ad10a3748356fa563f74addc4572dc305314b'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/InvokeJsapiPrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid 'e2edf8af561fbafd9bdd4bf9c0162037b7112b47'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/InvokeMiniPrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid '65a59ae9c83a39f48f358e03612e6e2a6448e9c4'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/JsapiPrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid '640ac0d8b87871d67c9de18c20b4c94c6a49fc8e'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/MiniPrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid 'b615dc8de3ab6deefca62b52dca342ab7717039c'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/NativePrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid 'fecbd703d38b48fea8791b2037598a26efd7d62d'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/QueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '7112af7491a2a300eb91f0eac52f7652f42433ee'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/RefundPlugin.php:
-    newFile: null
-    oldFile: !uuid 'cec602f4759778062c26d29571d1fd5033e98258'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common:
-    newFile: null
-    oldFile: !uuid '535e408a20d7717d4eb0576385f9821e6ed680b4'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/ClosePlugin.php:
-    newFile: null
-    oldFile: !uuid 'ec532eb8feb389261b700f2aa7db68c2dc73d96f'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/CombinePrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid 'e7e0b9d3f8a53a0b765bb44cea1530cd873118d1'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/DownloadBillPlugin.php:
-    newFile: null
-    oldFile: !uuid 'd9746a5ea19564881c94547f52d0fd84a028a87a'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/FindRefundPlugin.php:
-    newFile: null
-    oldFile: !uuid 'ee442573021e6a37a9ebd725e0ad6b705e68bf2a'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/GetFlowBillPlugin.php:
-    newFile: null
-    oldFile: !uuid 'a170038edf763abe62a3a5c8709ce3df01226e19'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/GetTradeBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '692e2cffe75c21f6534b17daf534cf34e984baf6'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/InvokePrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid 'd0cf2ab4f6c9c8560f5e6eee7e502c1dc6465f9d'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/PrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid '12676f993b6b26c1bfcf599c0a01e72caafcb948'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/QueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '88150b2d0951bfa4b4c13493ec5060599772819c'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/RefundPlugin.php:
-    newFile: null
-    oldFile: !uuid '640a63bb0f36eb11af70c4cf3d079e1103c7b9a4'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5:
-    newFile: null
-    oldFile: !uuid '93f1e66c3ff1b4716fda89b11a5c5c89eb546107'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/ClosePlugin.php:
-    newFile: null
-    oldFile: !uuid 'ae834ef33b202910e03d5b1ef9e1b9510d212a16'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/DownloadBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '32c0576fb105acd38f815309e13de05593eb826e'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/FindRefundPlugin.php:
-    newFile: null
-    oldFile: !uuid 'ad14b593e71745d850d83beb597753d64651a21f'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/GetFlowBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '4a6e79dd61cf71abd52f402776796e0ed4d87a52'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/GetTradeBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '50b6cd661e4286d1560653dff86f19e1ea2542df'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/PrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid 'a3b63a30b0fceabc74c51624be17623216d689a6'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/QueryPlugin.php:
-    newFile: null
-    oldFile: !uuid 'fcfce1306b61793dd8afacfec3876f0a3d8703bb'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/RefundPlugin.php:
-    newFile: null
-    oldFile: !uuid 'ad96429f8e07ea9055eb2eac82ff0dc9c2569c63'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi:
-    newFile: null
-    oldFile: !uuid '933d88625a999bb1dd90f4dcb8d2037dddbbdb49'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/ClosePlugin.php:
-    newFile: null
-    oldFile: !uuid '9a7f9cfa8d763c9e158ec828493343daa1cc3368'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/DownloadBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '049f5bdf60bdfb72b4088f69182b9f8e83d22374'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/FindRefundPlugin.php:
-    newFile: null
-    oldFile: !uuid '1d760428b9fe7725b00b32e63e03365e4eba9b9d'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/GetFlowBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '85503d7bcd00ca5cfe5c3d97c02f4744a1390900'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/GetTradeBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '3006d8390d6a9859ac5e4e6343b737a9514cd156'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/InvokePrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid '0b6351d7c5cb558f85c5224ed82bd0000eb80ae7'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/PrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid '2b1c1ad912de2fb965f0c655b2f30d718ac1b19e'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/QueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '6f6855fc3afbdd47bc2691517ef81f3d8fc52646'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/RefundPlugin.php:
-    newFile: null
-    oldFile: !uuid '3bba4a7275a096c9fa9d65485e51a85f3c3605c1'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini:
-    newFile: null
-    oldFile: !uuid '895912c7ab75e22fa337ddbaadbee352a4f46089'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/ClosePlugin.php:
-    newFile: null
-    oldFile: !uuid '311fdd6f33bb9ee791a2cc18d03db6ec04a505ea'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/DownloadBillPlugin.php:
-    newFile: null
-    oldFile: !uuid 'cfc090b48950c11eaf2f9c360ac68ad36d4644db'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/FindRefundPlugin.php:
-    newFile: null
-    oldFile: !uuid '2af9ed44b0bc22b3ec2276307d34d2373cfeebd7'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/GetFlowBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '890b298973033114c7de60b022922ad447dfeb76'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/GetTradeBillPlugin.php:
-    newFile: null
-    oldFile: !uuid 'dd787950efb6fa6587994278f505f2fae136db30'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/InvokePrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid '36285a9ecfe66aa959645ae23eda6b3222d2f343'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/PrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid '28ef0e330405861e63adbe3a981ef67bab97ab52'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/QueryPlugin.php:
-    newFile: null
-    oldFile: !uuid '06bd336b0a59abc24c0a14755db8d7813b3a1842'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/RefundPlugin.php:
-    newFile: null
-    oldFile: !uuid '0417e75cd76990d39e86b270d1edb08331bfb5d6'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native:
-    newFile: null
-    oldFile: !uuid 'c1e3faf418a34e0b65e62b14897bec90e76c3e83'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/ClosePlugin.php:
-    newFile: null
-    oldFile: !uuid '1f54f34e6d62ce894976e4ed0280299820894261'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/DownloadBillPlugin.php:
-    newFile: null
-    oldFile: !uuid 'adb917c8676f748885fddff62d0ebcc36d1f4049'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/FindRefundPlugin.php:
-    newFile: null
-    oldFile: !uuid '05ae822c56d9949d7542b6a68da46bd38a32b5cc'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/GetFlowBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '921a6e091ca36bad3269d34050f72bb00cd19784'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/GetTradeBillPlugin.php:
-    newFile: null
-    oldFile: !uuid '5dc67650340e81bd3e2629fe8830a51508055747'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/PrepayPlugin.php:
-    newFile: null
-    oldFile: !uuid 'f73e0eb4f164a0d1a28ae5bf32a3b1db2d6bc9a8'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/QueryPlugin.php:
-    newFile: null
-    oldFile: !uuid 'aafb1c61334146db09c522ed3a6d3491cc074e80'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/RefundPlugin.php:
-    newFile: null
-    oldFile: !uuid '0f863f7d361857687f8bfea4f9defa83b7077bb7'
-  /vendor/yansongda/pay/src/Plugin/Wechat/PreparePlugin.php:
-    newFile: null
-    oldFile: !uuid 'd01836b2c2bf12d2bf7e2526c998232d6e8af9bf'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut:
-    newFile: null
-    oldFile: !uuid '6a2bd1da93e036130e57471b0656c982b8e1b305'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/AppShortcut.php:
-    newFile: null
-    oldFile: !uuid 'c0d50e53e6765381b0c2436d4681a6a324ae37a3'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/CloseShortcut.php:
-    newFile: null
-    oldFile: !uuid '067ba127d720af2ae2685e748f5056b443de3be1'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/MiniShortcut.php:
-    newFile: null
-    oldFile: !uuid '3e2f4ce8247d1e867ecb04f74ede72c061697322'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/MpShortcut.php:
-    newFile: null
-    oldFile: !uuid '75f59f1efce4d70248f155eacc35b592d4fd0e54'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/QueryShortcut.php:
-    newFile: null
-    oldFile: !uuid 'c8304211efa566312516475ed61193daa20fbe28'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/RefundShortcut.php:
-    newFile: null
-    oldFile: !uuid '5eacb013e127767f7ba529ced4f81057bf165396'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/ScanShortcut.php:
-    newFile: null
-    oldFile: !uuid 'f331945faaff984bd897af1c9bd23f8f329cd344'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/TransferShortcut.php:
-    newFile: null
-    oldFile: !uuid '942a562734075b6b37837b3bac8572698fc5809b'
-  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/WapShortcut.php:
-    newFile: null
-    oldFile: !uuid '0f8cc5877d56e59f63333d341ad1f759444a2c5a'
-  /vendor/yansongda/pay/src/Plugin/Wechat/SignPlugin.php:
-    newFile: null
-    oldFile: !uuid '4811999587d23bd0cec603b6148234e81c0ee7bf'
-  /vendor/yansongda/pay/src/Plugin/Wechat/WechatPublicCertsPlugin.php:
-    newFile: null
-    oldFile: !uuid '132e2ff2100bd621a07f6c333784c5d3e7bbdc10'
-  /vendor/yansongda/pay/src/Provider:
-    newFile: null
-    oldFile: !uuid '6f87427478adcfa97ea98675b0297174de5c97e4'
-  /vendor/yansongda/pay/src/Provider/AbstractProvider.php:
-    newFile: null
-    oldFile: !uuid '8105efc5074cb051d280ea01e981aacb14645fd7'
-  /vendor/yansongda/pay/src/Provider/Alipay.php:
-    newFile: null
-    oldFile: !uuid '0761efd971f08aa76e956568c3c914c97a44bd23'
-  /vendor/yansongda/pay/src/Provider/Wechat.php:
-    newFile: null
-    oldFile: !uuid '957515d1b20c612414bb55708fa0db1541103179'
-  /vendor/yansongda/pay/src/Request.php:
-    newFile: null
-    oldFile: !uuid 'cf9396532b0ef6ac6d50891352a40ee456c78a93'
-  /vendor/yansongda/pay/src/Rocket.php:
-    newFile: null
-    oldFile: !uuid '5159ea7522d1fc82f654899b0bbd4a6ee4fed7c7'
-  /vendor/yansongda/pay/src/Service:
-    newFile: null
-    oldFile: !uuid '3131128748564682de7162bf9ddaef7685a4894a'
-  /vendor/yansongda/pay/src/Service/AlipayServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '6ab7fab2c86b5927fe269ab247174ad17e2da097'
-  /vendor/yansongda/pay/src/Service/ConfigServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'de9d9e4f73cf1f4719e60d8e3f11026894dd1a09'
-  /vendor/yansongda/pay/src/Service/EventServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '1649228cc05e161ec7f890d4a495ead738b15934'
-  /vendor/yansongda/pay/src/Service/HttpServiceProvider.php:
-    newFile: null
-    oldFile: !uuid 'c2cdff1750b7b71b561b9fe61e1da41909dd5f5b'
-  /vendor/yansongda/pay/src/Service/LoggerServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '9acb238e1b727dae295cab04df339d335a66f75b'
-  /vendor/yansongda/pay/src/Service/WechatServiceProvider.php:
-    newFile: null
-    oldFile: !uuid '1b2a7584ea0e52678fc5795026112211ab3954db'
-  /vendor/yansongda/pay/src/Traits:
-    newFile: null
-    oldFile: !uuid '656272be0fb7371d5fc460ad3a2e4ec4e9de12da'
-  /vendor/yansongda/pay/src/Traits/HasWechatEncryption.php:
-    newFile: null
-    oldFile: !uuid '3768a974b92d2715d68845cd86b65bfc8a8cf586'
-  /vendor/yansongda/pay/src/Traits/SupportServiceProviderTrait.php:
-    newFile: null
-    oldFile: !uuid '6b295cb3168c4708d8a2db26ff9f052e802ec769'
-  /vendor/yansongda/supports:
-    newFile: null
-    oldFile: !uuid '9cf41ee72197c4b24e9a9021d4855fa3d0625c4d'
-  /vendor/yansongda/supports/.php-cs-fixer.php:
-    newFile: null
-    oldFile: !uuid '58427bdc4e6c4bbbd7014a23af024dee9e753b76'
-  /vendor/yansongda/supports/LICENSE:
-    newFile: null
-    oldFile: !uuid '6ceb153eceb4e0653e0676711f2761f79a17a5a9'
-  /vendor/yansongda/supports/README.md:
-    newFile: null
-    oldFile: !uuid '6794083bff5662ae9cddf647349d75a24c793516'
-  /vendor/yansongda/supports/composer.json:
-    newFile: null
-    oldFile: !uuid '9bff9b1a4b2ddfeac4645e7cdd20f964ef9b1ef4'
-  /vendor/yansongda/supports/phpstan.neon:
-    newFile: null
-    oldFile: !uuid '5fd50a9bc4efb904432d947623b8ef71a14091d2'
-  /vendor/yansongda/supports/src:
-    newFile: null
-    oldFile: !uuid '02ff2960dae93b05e9cf29ee80245cc96a40d95c'
-  /vendor/yansongda/supports/src/Arr.php:
-    newFile: null
-    oldFile: !uuid 'a888aca3a030f3e223a6cb11f72758c134463e52'
-  /vendor/yansongda/supports/src/Collection.php:
-    newFile: null
-    oldFile: !uuid '4996d831b0d74a7e937dbb5f8269a0bd036b261e'
-  /vendor/yansongda/supports/src/Config.php:
-    newFile: null
-    oldFile: !uuid 'c6e3ae975196c130dfcbe6f7e063e8382706d3b5'
-  /vendor/yansongda/supports/src/Functions.php:
-    newFile: null
-    oldFile: !uuid 'c7dfa793895a1e5f436f24059def9e6770ec2af4'
-  /vendor/yansongda/supports/src/Logger:
-    newFile: null
-    oldFile: !uuid '8be8a14680adcbd110459e21e33338b6ad8e0f1a'
-  /vendor/yansongda/supports/src/Logger.php:
-    newFile: null
-    oldFile: !uuid 'df37d0bb1b8b841ad8a795a89ced78969d0085b2'
-  /vendor/yansongda/supports/src/Logger/StdoutHandler.php:
-    newFile: null
-    oldFile: !uuid 'ef531888fae56c539808578157d02aaf33d4c3a5'
-  /vendor/yansongda/supports/src/Pipeline.php:
-    newFile: null
-    oldFile: !uuid 'c89e7070dc0e658a8a1ed5eead6a624cb5836322'
-  /vendor/yansongda/supports/src/Str.php:
-    newFile: null
-    oldFile: !uuid '36fd4b82cb5dd1eefa8e532881c248a54f514390'
-  /vendor/yansongda/supports/src/Traits:
-    newFile: null
-    oldFile: !uuid '85e1503980ca2df758194caffcd8e4b73ccafaee'
-  /vendor/yansongda/supports/src/Traits/Accessable.php:
-    newFile: null
-    oldFile: !uuid 'f7ac04e9991f8d42c731b302ab6bd6530ff3a6f3'
-  /vendor/yansongda/supports/src/Traits/Arrayable.php:
-    newFile: null
-    oldFile: !uuid '973e02a06b82166a716cf53769ae92067f5a50cf'
-  /vendor/yansongda/supports/src/Traits/HasHttpRequest.php:
-    newFile: null
-    oldFile: !uuid '3975f7feae4d9b8008205c5e461d5a59918ed0f9'
-  /vendor/yansongda/supports/src/Traits/Serializable.php:
-    newFile: null
-    oldFile: !uuid '37cd68edacbdb8f23c2195a014701819b2044c82'
-  /vendor/yansongda/supports/src/Traits/ShouldThrottle.php:
-    newFile: null
-    oldFile: !uuid 'fd77562332d4c483946856f65ecf1d9057a8569c'
-gitCommitId: !uuid 'f60abf1c7b4241034a08088e66b24ba87db7172b'
+    newFile: !uuid 'cd3751277e57c93e379dafeffcfd526b753650f7'
+    oldFile: !uuid '033e53a2e59fc9a92a5ed451f0954755f2150475'
+  /vendor/w7corp:
+    newFile: !uuid 'e82062ba31d16b4152cf106efa515705453d95cb'
+    oldFile: null
+  /vendor/w7corp/easywechat:
+    newFile: !uuid 'f8b9544ed03e911c6e4d612a3ff0e410f11f58dc'
+    oldFile: null
+  /vendor/w7corp/easywechat/CONTRIBUTING.md:
+    newFile: !uuid '134204f9c7ad8b17177c17452a995dbcc9ca1950'
+    oldFile: null
+  /vendor/w7corp/easywechat/LICENSE:
+    newFile: !uuid 'f80ba02a2f0d917794e875bdc7f6195c0dd753f4'
+    oldFile: null
+  /vendor/w7corp/easywechat/README.md:
+    newFile: !uuid 'b759091d6dc2797e58db816dd537645e2bc0d8ad'
+    oldFile: null
+  /vendor/w7corp/easywechat/composer.json:
+    newFile: !uuid 'ca5c6d06e969694039982a3c524da2ee9b0f5ebe'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs:
+    newFile: !uuid '1f4005249bea032202d7aca8e499196a62958cbb'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.editorconfig:
+    newFile: !uuid '0de500150aa48b007a153b03b66885c7bae259f3'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.prettierrc:
+    newFile: !uuid '2ecc4f4932277629d54edc6bd919f85b0f001c83'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress:
+    newFile: !uuid '3d255c2e3512f7dad7469fc9b4ff2f995537a0df'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/config.ts:
+    newFile: !uuid '6f2c2768f63a0117c3d910b2783d64a4ce6c84f9'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/headerMdPlugin.ts:
+    newFile: !uuid '677b9c8063d47a2f8865779d85167602bfbb1ac2'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme:
+    newFile: !uuid 'e691176ffe47e623a0ee12c8dcb09a3980738634'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/components:
+    newFile: !uuid 'fbaebab8b5744395876ddaa7bb5a3d24c2c3fe54'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/components/Banner.vue:
+    newFile: !uuid '60cd849d6db3c25611acfec809e5174e73a03765'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/components/Home.vue:
+    newFile: !uuid '085fbeb09e84dcc92b05df6e4d32df77cab425bb'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/components/SponsorsAside.vue:
+    newFile: !uuid 'e661d324ca9af82e29dfe43129341ed79d15789a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/components/SponsorsGroup.vue:
+    newFile: !uuid '5445800159c5e23a7df946b79e783192d9c8d265'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/components/VersionTag.vue:
+    newFile: !uuid '983221b89aee50f4f146713133cebbe3a9fb4ea5'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/index.ts:
+    newFile: !uuid '84b466bd18f65dad66330d88118cc3f4fae86cd1'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/styles:
+    newFile: !uuid 'faa8c1e2f0f3d041d14fd6e8cd52c4f33931218e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/styles/badges.css:
+    newFile: !uuid 'df66ff636ddcbd0fd4bc618a9ba5cfd36041002c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/styles/index.css:
+    newFile: !uuid '3f0c2aecc4d80c63847c83127e4691f7b6726033'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/styles/inline-demo.css:
+    newFile: !uuid '02bded846032e09c2b37cfa790471dd6e88adf61'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/styles/layout.css:
+    newFile: !uuid '4bb42fb2577e997ba27f7bc2964f8a7b24822334'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/styles/options-boxes.css:
+    newFile: !uuid '69e629659de0b8d8cbdd2f4d1a5da7cf181feeff'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/styles/pages.css:
+    newFile: !uuid '4721cec9bc0fdb66e19902be42a0311ac646a7d6'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/styles/style-guide.css:
+    newFile: !uuid 'ff0e373e833bae566d419ce3a04917704b456476'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/theme/styles/utilities.css:
+    newFile: !uuid 'f9e054b3b59004377eec54ab29362167a4dc9952'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/.vitepress/versions.ts:
+    newFile: !uuid '510112f1d27f5bc40d466eaa6c2854a0cbd5e615'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/README.md:
+    newFile: !uuid '49e68f7c3119cf991ec6aa33e5b2f63871c5c68a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/env.d.ts:
+    newFile: !uuid 'c52a2dab3baab72668889efea4ea9e16f7867764'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/package.json:
+    newFile: !uuid 'd6db11b295a879753836926c5106a6084a28aa94'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/pnpm-lock.yaml:
+    newFile: !uuid '00f9c77f8a294e0f9f16182a102c0a1bef88877c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/postcss.config.js:
+    newFile: !uuid '044cd590f7cd0aa31adc52850c35583eb591e18e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src:
+    newFile: !uuid 'da1e82082aac3da092c89018ce838c6e1a3b8f3d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x:
+    newFile: !uuid '76c23ba481b969092473565c9383d73b2617b01c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/access_token.md:
+    newFile: !uuid '851dfc748af3b97c9caec047625e31d2214429d3'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/accounts.md:
+    newFile: !uuid '4e82e725f3a308f59eb9096702d701edd3b39371'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/anaylsis.md:
+    newFile: !uuid 'cd647feba0afd4751734259a5a6b7d1a07e46f76'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/broadcast.md:
+    newFile: !uuid 'd44a200c14c4023edb763422215ff3fb2bb12fcb'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/cache.md:
+    newFile: !uuid 'b5b90a05373438cad1c3ce1df41c4849e3a8a6ba'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/card.md:
+    newFile: !uuid '77f0d4cfae359b7656ddd11fdc8e8485f8c4f24a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/configuration.md:
+    newFile: !uuid 'e32e0c0695ef3e53626ad08a2b47244e863f4401'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/contributing.md:
+    newFile: !uuid '19c33a6794c96b20a130b38becfa924374fb2a3c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/events.md:
+    newFile: !uuid 'cee0bc225b8fb508c589de658575fc5421761d67'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/index.md:
+    newFile: !uuid '70b7ac7e7694825f10ef9f2ae1d3966e928573ef'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/installation.md:
+    newFile: !uuid 'f328dae336981dcc50562880e1a9b1df4b22de93'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/integration.md:
+    newFile: !uuid 'cae38666e69edb7db14e635d2ae8ad1056d82240'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/js.md:
+    newFile: !uuid '0819dde0d6be95850ed34fae631cbcda1bf1dfbb'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/lucky-money.md:
+    newFile: !uuid 'b82051ba13f5581cfb2d20f8fe16b1aaf83f93d1'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/material.md:
+    newFile: !uuid 'f7b857ee7e9aa475809ab2825207be8b48db593f'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/menu.md:
+    newFile: !uuid '71e0242fce56b4b34f5e79543350e346f7fd3a9a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/merchant_payment.md:
+    newFile: !uuid 'f56401bce261eb97d8aecbc8e66885cc01d8c01f'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/message-transfer.md:
+    newFile: !uuid 'd6f6ac95e5502df49c39736aa8a445b16e333ce1'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/messages.md:
+    newFile: !uuid '5cca2bf18b658def85daf7f2c4180741e0c02ab1'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/mini_program.md:
+    newFile: !uuid 'ecb1396ac600c67b6a4af7a295acd6dad87ec5e6'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/miscellaneous.md:
+    newFile: !uuid 'cddfb28d77e06f55ecafcf734abad44aa03a3487'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/notice.md:
+    newFile: !uuid '2ddfa1f6ab068d0f981c92d82496488d1c5ee828'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/oauth.md:
+    newFile: !uuid 'd724960fe7ab4eb402c4e04cda2f4ab3412a0d0e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/open_platform.md:
+    newFile: !uuid 'a3c2b47ecf8a3c5a009e05dc8629c01190550b0d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/overview.md:
+    newFile: !uuid 'c8c8069f14bcd432240db31a795041818061d460'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/payment.md:
+    newFile: !uuid '339611f8b9898dbdc85fe2bd780c9c579d14e809'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/poi.md:
+    newFile: !uuid '1e6bed091249c92994a0bbe30a013aeec279ba25'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/qrcode.md:
+    newFile: !uuid '73998476115beeeb3be6a0391a0cf6b8464eefa6'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/releases.md:
+    newFile: !uuid '5f6d2da1802289ffaa9a9084e548365916c0542e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/reply.md:
+    newFile: !uuid '5c5309db2eb88ffc99435d6fc225d8f5d48bd002'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/roadmap.md:
+    newFile: !uuid '46cde9e48f630fe9d2717dc2679ccdd97a7719dd'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/semantic.md:
+    newFile: !uuid '385deb1b7a1b3f20af613eb7c75ccc980e1d5386'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/server.md:
+    newFile: !uuid '06bfdc44e746ea6a3772994e923b71896567baae'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/shake-around.md:
+    newFile: !uuid 'db842e033ced1ef925b515f38d80638b7dc11100'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/short-url.md:
+    newFile: !uuid '0fad76ad982b05bc72d03307fc090a398cf22867'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/sidebar.js:
+    newFile: !uuid '4421caaab81a39de380886941ebdace7a49cd907'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/staff.md:
+    newFile: !uuid '53fc02f478db398207125db0ed7f98a5f5099f8e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/store.md:
+    newFile: !uuid 'bc90a6efd2edab77f56cc74d036fb9d1c5cfaa51'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/troubleshooting.md:
+    newFile: !uuid '909e61daaafa83e22e9ae3283d51b406f4ec229a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/tutorial.md:
+    newFile: !uuid '0e5192df06885be1c330e99d3b96a6085264460c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/user-group.md:
+    newFile: !uuid 'd0dd45129eafda94dd9442fafc575804ddbf0a9b'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/user-tag.md:
+    newFile: !uuid '52063fa3e4d374c6d0b86f30362567a15de4d166'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/3.x/user.md:
+    newFile: !uuid '0df6d58ea75d004c966978a383feacb1e291f5db'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x:
+    newFile: !uuid '1d2396776b93f00c18d08ed3021b2471d2590210'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/basic-services:
+    newFile: !uuid '5927a38510b80b4747b0c7a56f303ed69b836998'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/basic-services/content_security.md:
+    newFile: !uuid 'da71e13a37b481c8584a937df5d4293207a8cc09'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/basic-services/jssdk.md:
+    newFile: !uuid 'c31ad675561a9b5e4276059a5f97fd87d9498362'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/basic-services/media.md:
+    newFile: !uuid '52c2be0cd9fb06eb111306211d2ff081b710a54b'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/basic-services/qrcode.md:
+    newFile: !uuid '8965fda91cfcf2c77a6ce92abec0636c50c0df34'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/basic-services/url.md:
+    newFile: !uuid '32d08c04e810592758fa5c64790ab53cf76084f1'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/contributing.md:
+    newFile: !uuid 'a389d33ec681f669219893e5fb195123c0096e4c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/customize:
+    newFile: !uuid '0cb07bcb2427b55cb458efa6757c93b5657c7c49'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/customize/access_token.md:
+    newFile: !uuid 'b61736fb89479712530308fef30dc686180353b8'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/customize/cache.md:
+    newFile: !uuid '64b9991eb0f39a9c8c5f69d32705cf8454b1577f'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/customize/replace-service.md:
+    newFile: !uuid '83868e94922ab4a69612f12df7566fba678e5869'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/index.md:
+    newFile: !uuid '5a9a1e54a250f2c6e26ad8e303d8b7843214f46c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/installation.md:
+    newFile: !uuid 'b124d689b68ea12a79776974a5fa935b3b4214f6'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/integration.md:
+    newFile: !uuid '57b9a2f299f8a552ac4347057eaf91e63be1f66e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/micro-merchant:
+    newFile: !uuid '5719f4fe13b92e98ef083e31560c31e70b3986eb'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/micro-merchant/certficates.md:
+    newFile: !uuid '18384db2c368a89ef05dda4535e7f5f198115e7d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/micro-merchant/index.md:
+    newFile: !uuid 'aaf7fe9ee9328d1a499b2e7c222e0ee805be5013'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/micro-merchant/material.md:
+    newFile: !uuid 'db877bf73c4b2af21b28af42375389a9816880d2'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/micro-merchant/media.md:
+    newFile: !uuid '74859244ce926d6eb036ec5ac901fa926b68fef9'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/micro-merchant/merchant-config.md:
+    newFile: !uuid 'b3a23527776a93bfa60ec4839eb214c99bb2ee86'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/micro-merchant/submit-application.md:
+    newFile: !uuid '4d16c7157ceaa5aaa2a776af7648086093e0b83c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/micro-merchant/upgrade.md:
+    newFile: !uuid '1669aa8f0682033a20c32312bae6ccd5db78acbd'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/micro-merchant/withdraw.md:
+    newFile: !uuid '2f69309e665901a759a950d108aa70f3d328cf3f'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program:
+    newFile: !uuid '185e6795db6c9562d60ce85463a42569f990b9f0'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program/app_code.md:
+    newFile: !uuid 'ccd3b2fd72a312d4077141ad06451456f941a2b4'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program/auth.md:
+    newFile: !uuid 'd325407e1f82cc6ab09024840545f3000b5aa526'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program/customer_service.md:
+    newFile: !uuid '9298c34123859c8217c579cfac694c3ddb72063c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program/data_cube.md:
+    newFile: !uuid '1867047eeb463d5f41afc8e96e2ac2d069c9b7da'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program/decrypt.md:
+    newFile: !uuid 'e74466d5b0ae3e5a2797a35e01b2c6b7c99801cf'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program/express.md:
+    newFile: !uuid 'bee0cebe5e93646922a51bdde764828e9435e472'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program/index.md:
+    newFile: !uuid '13e78b47e105addcee3bd47e5e5455fe8ea0b271'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program/nearby_poi.md:
+    newFile: !uuid '0cf72d08a7744fd0217017dad84581c85b588cb9'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program/plugin.md:
+    newFile: !uuid '45fa5e3131b7ef7f6a81200fe0f0db06e5e67fea'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program/soter.md:
+    newFile: !uuid '43aad3e558ea1c7c3dfc37a0e3b8672b6e688596'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program/subscribe_message.md:
+    newFile: !uuid '5a60665c640138cb57612f49fbabbb08a4896aa6'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/mini-program/template_message.md:
+    newFile: !uuid '7a271c433159a7287173028d2ead83ff502a6a6d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/miscellaneous.md:
+    newFile: !uuid 'cddfb28d77e06f55ecafcf734abad44aa03a3487'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account:
+    newFile: !uuid '9568f655f3bc9327f4bd07379cf2069e5f560aff'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/accounts.md:
+    newFile: !uuid 'bdbd37eb53ad0597b7bfe914c57f8654d353d99e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/base.md:
+    newFile: !uuid 'e8f6efbf5a5c12352f0300d7ead596e6f35850c1'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/broadcasting.md:
+    newFile: !uuid '4ad7fa071b5ae1825f33d13d1dcb2ce331498c41'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/card.md:
+    newFile: !uuid 'adaf3edc9ecba4969c442ed190167488de21bc3b'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/comment.md:
+    newFile: !uuid '48d65c5fc9dc34da581ee8b8956fe7e3b05cfc42'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/configuration.md:
+    newFile: !uuid '0afcd9014556f4eb043fc742e87aa253515b642d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/customer_service.md:
+    newFile: !uuid 'e057a0b1b21133665120ee70943d4f6e71e935eb'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/data_cube.md:
+    newFile: !uuid '4d938e7f836cae28f4bb3318621af79260bb9698'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/events.md:
+    newFile: !uuid 'bec4e664e0fc2c41dac936ec18884b10f9a8849e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/goods.md:
+    newFile: !uuid '2e31bb55849726114cc75ac81c69c4d5a8ae08f7'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/index.md:
+    newFile: !uuid '59786ab6657d8911dc5bc9ad6602099c2f88dc14'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/material.md:
+    newFile: !uuid '4ff1e227796e6f5dd65d12d4cb4ee7965a2516f8'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/menu.md:
+    newFile: !uuid '7c60113651da29b74504cd9025dcacbf74945393'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/message-transfer.md:
+    newFile: !uuid 'a56ca648882e11958f80f331a85835fc4c2b202a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/messages.md:
+    newFile: !uuid '761b23423fa7d34b47041815bb9afc6208f5fd16'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/oauth.md:
+    newFile: !uuid '559ac63226543cb80e01d31d06d04f46741082f8'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/poi.md:
+    newFile: !uuid '4e637e08538a254ba1367512456fba6ae8c9e31a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/reply.md:
+    newFile: !uuid 'a1d94528044ca01e89f9bc1cddf2b6ede82c7cd2'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/semantic.md:
+    newFile: !uuid 'c4c6f460635c3ac9d6d8e531362af8256244f788'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/server.md:
+    newFile: !uuid 'd801787554e4e872dba1ffcbc1b3542636a66b82'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/shake-around.md:
+    newFile: !uuid '3a24ef36d3887c3d82aa0e08461125d201632fea'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/store.md:
+    newFile: !uuid '00160a51b4e4f95fbe9d7e29cfeb48801002484d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/template_message.md:
+    newFile: !uuid 'b48d94cf34572246a76421e7d32e63f43ee79b31'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/tutorial.md:
+    newFile: !uuid '4419ad85f12ac4b0556353388e94363ec780926e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/user-tag.md:
+    newFile: !uuid 'f8dd0073a980609330bb6e4f2045ecdd126eb473'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/official-account/user.md:
+    newFile: !uuid '3af4015b1e9009e42c3dde9f984848ce1231b29e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/open-platform:
+    newFile: !uuid '0913f70a56d5be7e46d49c193043fdda1e6eae07'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/open-platform/authorizer-delegate.md:
+    newFile: !uuid 'd54d122046270661041d62984c9e63067649a522'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/open-platform/index.md:
+    newFile: !uuid '8d8c8696070acd3c9d29ccc4db5d080255eff838'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/open-platform/server.md:
+    newFile: !uuid 'd9277930ffc8a49c3d48bd6b89629198d7271a13'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/open-work:
+    newFile: !uuid '73aa6626106b7e200da09f736911a2aa82023716'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/open-work/index.md:
+    newFile: !uuid 'e5089bb9496f18d9fc9c1d959fe2f84f52201b25'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/open-work/provider.md:
+    newFile: !uuid 'aa6881553c32611d9635dfde087145789d3bac84'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/open-work/server.md:
+    newFile: !uuid 'e7b4ff51a887fb0d89903ae33b9062fbe76356ce'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/open-work/service.md:
+    newFile: !uuid '42b26fecb534f1c0fb087447c427d0465ac886c7'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/open-work/work.md:
+    newFile: !uuid 'c380d61dd7a8064d3dc48378cb5c2c49eb5b1e8a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/overview.md:
+    newFile: !uuid '0454d8126740b77edfa7b4ffb0f14140f04657fb'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment:
+    newFile: !uuid 'fcb48ee5c6e67e4e1cbabefd9ff9543990083264'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/bill.md:
+    newFile: !uuid '0db3a7860a6011334a8f79172ad36110acef534f'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/contract.md:
+    newFile: !uuid '834e21cd1af66f100567e37dea478a7726b0c9d6'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/index.md:
+    newFile: !uuid 'bc3759abe9628e42f71e0ad8262038e9bec96393'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/jssdk.md:
+    newFile: !uuid '5d130c948dc109740130257c8c70fe9565621da4'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/notify.md:
+    newFile: !uuid '68ad74a33414e7425c192a32fd0ee752dedb3406'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/order.md:
+    newFile: !uuid '7516daab9210a7fe72ff563091e484fb22a4c83c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/profit-sharing.md:
+    newFile: !uuid 'a7b70a382e03aa8d563440296ee363a03d1cdcd5'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/redpack.md:
+    newFile: !uuid '081ace900ebb33f5d1996cd9f928d71b71d7d731'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/refund.md:
+    newFile: !uuid 'a686360cf76c536f36f59177735e961da7beffce'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/reverse.md:
+    newFile: !uuid '04fb825bc1655d89e8ff2485e3e71a456b61017f'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/scan-pay.md:
+    newFile: !uuid 'e7b0b7d78cfe5428f5e3f50fdcfff2bf784cadb8'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/security.md:
+    newFile: !uuid 'bf75c3b3b863eeae296616587622e33e3c662899'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/payment/transfer.md:
+    newFile: !uuid '9c76791033082d6bad80f598b595c5561131c75a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/sidebar.js:
+    newFile: !uuid 'cb3325f606108e279db87f2601365f8345ca0d69'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/troubleshooting.md:
+    newFile: !uuid '1fedc67155839b0bebfd824dc0a2a399039bb175'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework:
+    newFile: !uuid '5360e41da280b669ab938e1463273de0e12d878f'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework/agents.md:
+    newFile: !uuid '7d61a22350bf62046224d99d29f41c67da98ebf8'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework/contacts.md:
+    newFile: !uuid '8657bed92be43e3e96b446db2d8faedb453b8f3c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework/external-contact.md:
+    newFile: !uuid 'd23196ade46ffd5fd10500c65551cdd4735ae138'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework/group-robot.md:
+    newFile: !uuid '305d472918407774f5d5f825c1bee29f5e363ff4'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework/index.md:
+    newFile: !uuid 'c2e20d9025e882933219bba18118a7f8f4d03c95'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework/invoice.md:
+    newFile: !uuid '320cf4fb3658c2e101ee6575b0c4363853536c0c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework/media.md:
+    newFile: !uuid 'd115b6476072945cfb5ad658f59b63cdf7f9a9c4'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework/menu.md:
+    newFile: !uuid 'bf9aad1373c7ae73577b3300956c34bab2fe8385'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework/message.md:
+    newFile: !uuid '5b6d4225f54fa7c0b9b20063578e13b52ab59651'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework/oa.md:
+    newFile: !uuid '78371b312d51e18ea20ac7103f0fca70581b05e5'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework/oauth.md:
+    newFile: !uuid 'c1d78c6333069aa2d3583b01f11d9998066dda12'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/4.x/wework/server.md:
+    newFile: !uuid '29b277828f688200bb9e69701688c1d084449109'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x:
+    newFile: !uuid 'e32b696c2d819fccf3a8026454ee5c01ad400270'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/basic-services:
+    newFile: !uuid '5a6acfa06c68e9b79d2a60ef054e6b14d74ad716'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/basic-services/content_security.md:
+    newFile: !uuid 'da71e13a37b481c8584a937df5d4293207a8cc09'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/basic-services/jssdk.md:
+    newFile: !uuid '1c46b510f187aba5758c9ef31a6217f9ea4b9251'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/basic-services/media.md:
+    newFile: !uuid '52c2be0cd9fb06eb111306211d2ff081b710a54b'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/basic-services/qrcode.md:
+    newFile: !uuid '8965fda91cfcf2c77a6ce92abec0636c50c0df34'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/basic-services/url.md:
+    newFile: !uuid '32d08c04e810592758fa5c64790ab53cf76084f1'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/contributing.md:
+    newFile: !uuid 'a389d33ec681f669219893e5fb195123c0096e4c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/customize:
+    newFile: !uuid '0cb07bcb2427b55cb458efa6757c93b5657c7c49'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/customize/access_token.md:
+    newFile: !uuid 'b61736fb89479712530308fef30dc686180353b8'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/customize/cache.md:
+    newFile: !uuid '64b9991eb0f39a9c8c5f69d32705cf8454b1577f'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/customize/replace-service.md:
+    newFile: !uuid '83868e94922ab4a69612f12df7566fba678e5869'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/index.md:
+    newFile: !uuid 'a71b5152354a0e52e0c47a2db997097bb6ae917c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/installation.md:
+    newFile: !uuid '369194c1c299ee08148d99840ac118c91bef4a36'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/integration.md:
+    newFile: !uuid '57b9a2f299f8a552ac4347057eaf91e63be1f66e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/micro-merchant:
+    newFile: !uuid '9a1fc4971b6b97f207cfd0a66ebaeae479ad661c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/micro-merchant/certficates.md:
+    newFile: !uuid '18384db2c368a89ef05dda4535e7f5f198115e7d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/micro-merchant/index.md:
+    newFile: !uuid 'bd1e20683cfe856265baf46241a5362de7c43b86'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/micro-merchant/material.md:
+    newFile: !uuid 'db877bf73c4b2af21b28af42375389a9816880d2'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/micro-merchant/media.md:
+    newFile: !uuid '74859244ce926d6eb036ec5ac901fa926b68fef9'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/micro-merchant/merchant-config.md:
+    newFile: !uuid 'b3a23527776a93bfa60ec4839eb214c99bb2ee86'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/micro-merchant/submit-application.md:
+    newFile: !uuid '4d16c7157ceaa5aaa2a776af7648086093e0b83c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/micro-merchant/upgrade.md:
+    newFile: !uuid '1669aa8f0682033a20c32312bae6ccd5db78acbd'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/micro-merchant/withdraw.md:
+    newFile: !uuid '2f69309e665901a759a950d108aa70f3d328cf3f'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program:
+    newFile: !uuid '4d1b9a390a9d2994ee7c56093ea6cb3f1e89cd7c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/app_code.md:
+    newFile: !uuid 'ccd3b2fd72a312d4077141ad06451456f941a2b4'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/auth.md:
+    newFile: !uuid 'd325407e1f82cc6ab09024840545f3000b5aa526'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/customer_service.md:
+    newFile: !uuid '9298c34123859c8217c579cfac694c3ddb72063c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/data_cube.md:
+    newFile: !uuid '1867047eeb463d5f41afc8e96e2ac2d069c9b7da'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/decrypt.md:
+    newFile: !uuid 'e74466d5b0ae3e5a2797a35e01b2c6b7c99801cf'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/express.md:
+    newFile: !uuid 'bee0cebe5e93646922a51bdde764828e9435e472'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/index.md:
+    newFile: !uuid '13e78b47e105addcee3bd47e5e5455fe8ea0b271'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/live.md:
+    newFile: !uuid 'd0f6dc843a183e15c41ebf351378f1b2f61957ec'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/nearby_poi.md:
+    newFile: !uuid '0cf72d08a7744fd0217017dad84581c85b588cb9'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/phone_number.md:
+    newFile: !uuid '678390d39217fd65af2ef9462a967e2d934ec196'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/plugin.md:
+    newFile: !uuid '45fa5e3131b7ef7f6a81200fe0f0db06e5e67fea'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/safety_control.md:
+    newFile: !uuid '6710eb42a9cd881151c337f5c30eb16af6ee07da'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/short_link.md:
+    newFile: !uuid '1297d68e76ee74213302f136246bfd045f6447b3'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/soter.md:
+    newFile: !uuid '43aad3e558ea1c7c3dfc37a0e3b8672b6e688596'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/subscribe_message.md:
+    newFile: !uuid '5a60665c640138cb57612f49fbabbb08a4896aa6'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/template_message.md:
+    newFile: !uuid '7a271c433159a7287173028d2ead83ff502a6a6d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/url_link.md:
+    newFile: !uuid 'a9d45afb6ffb126b3fccec82d0892caecdd1dfee'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/mini-program/url_scheme.md:
+    newFile: !uuid 'e928bb89216dec567ebb1caa0bac16a3dd5d28d5'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/miscellaneous.md:
+    newFile: !uuid 'cddfb28d77e06f55ecafcf734abad44aa03a3487'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account:
+    newFile: !uuid '8c22d675da7804fb78329873d1e335ad366a88fe'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/accounts.md:
+    newFile: !uuid 'bdbd37eb53ad0597b7bfe914c57f8654d353d99e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/base.md:
+    newFile: !uuid 'e8f6efbf5a5c12352f0300d7ead596e6f35850c1'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/broadcasting.md:
+    newFile: !uuid '4ad7fa071b5ae1825f33d13d1dcb2ce331498c41'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/card.md:
+    newFile: !uuid 'adaf3edc9ecba4969c442ed190167488de21bc3b'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/comment.md:
+    newFile: !uuid '48d65c5fc9dc34da581ee8b8956fe7e3b05cfc42'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/configuration.md:
+    newFile: !uuid '0afcd9014556f4eb043fc742e87aa253515b642d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/customer_service.md:
+    newFile: !uuid 'e057a0b1b21133665120ee70943d4f6e71e935eb'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/data_cube.md:
+    newFile: !uuid '4d938e7f836cae28f4bb3318621af79260bb9698'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/events.md:
+    newFile: !uuid 'bec4e664e0fc2c41dac936ec18884b10f9a8849e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/goods.md:
+    newFile: !uuid '2e31bb55849726114cc75ac81c69c4d5a8ae08f7'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/index.md:
+    newFile: !uuid '59786ab6657d8911dc5bc9ad6602099c2f88dc14'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/material.md:
+    newFile: !uuid '4ff1e227796e6f5dd65d12d4cb4ee7965a2516f8'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/menu.md:
+    newFile: !uuid '7c60113651da29b74504cd9025dcacbf74945393'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/message-transfer.md:
+    newFile: !uuid 'a56ca648882e11958f80f331a85835fc4c2b202a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/messages.md:
+    newFile: !uuid '761b23423fa7d34b47041815bb9afc6208f5fd16'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/oauth.md:
+    newFile: !uuid '66ff72eb9d5a8342ab9b5b88c0af741604b35d93'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/poi.md:
+    newFile: !uuid '4e637e08538a254ba1367512456fba6ae8c9e31a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/reply.md:
+    newFile: !uuid 'a1d94528044ca01e89f9bc1cddf2b6ede82c7cd2'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/semantic.md:
+    newFile: !uuid 'c4c6f460635c3ac9d6d8e531362af8256244f788'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/server.md:
+    newFile: !uuid '8cb1f8c82914ec730b8a0f1dbe7b0636f84a04fb'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/shake-around.md:
+    newFile: !uuid '3a24ef36d3887c3d82aa0e08461125d201632fea'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/store.md:
+    newFile: !uuid '00160a51b4e4f95fbe9d7e29cfeb48801002484d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/template_message.md:
+    newFile: !uuid 'b48d94cf34572246a76421e7d32e63f43ee79b31'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/tutorial.md:
+    newFile: !uuid '993f34ff0c3e97d53388e3d477074dee5b07b42d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/user-tag.md:
+    newFile: !uuid 'f8dd0073a980609330bb6e4f2045ecdd126eb473'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/official-account/user.md:
+    newFile: !uuid '3af4015b1e9009e42c3dde9f984848ce1231b29e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/open-platform:
+    newFile: !uuid 'e61b22a3f062e7cf61d3de412c313fc200c69195'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/open-platform/authorizer-delegate.md:
+    newFile: !uuid 'c145d4fbb825fbe9a357cc209c3850b2e5783bcb'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/open-platform/index.md:
+    newFile: !uuid '8d8c8696070acd3c9d29ccc4db5d080255eff838'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/open-platform/server.md:
+    newFile: !uuid '824094de332f17ee3bf76a274c0ba048606d108a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/open-work:
+    newFile: !uuid '5be041af9338669bb2c98be86631d1f14b3f010b'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/open-work/index.md:
+    newFile: !uuid 'e5089bb9496f18d9fc9c1d959fe2f84f52201b25'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/open-work/provider.md:
+    newFile: !uuid '5e1102f4c791fe87c4d075da480cabff19a802e7'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/open-work/server.md:
+    newFile: !uuid 'd4c5efa3ab652e14773869c7910e751ad1d1d9f0'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/open-work/service.md:
+    newFile: !uuid '9d7120e0379bf477136f1c4661541dba17a5844d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/open-work/work.md:
+    newFile: !uuid 'c380d61dd7a8064d3dc48378cb5c2c49eb5b1e8a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/overview.md:
+    newFile: !uuid '88d9ef3dd4302b7af07b8448054b9c459cbc3822'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment:
+    newFile: !uuid 'e7666759e8fd5b5bd7f333182c63a0489edcd7e2'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/bill.md:
+    newFile: !uuid '0db3a7860a6011334a8f79172ad36110acef534f'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/contract.md:
+    newFile: !uuid '834e21cd1af66f100567e37dea478a7726b0c9d6'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/index.md:
+    newFile: !uuid '7991b0bda088100813b555b051854cafa828622a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/jssdk.md:
+    newFile: !uuid '5d130c948dc109740130257c8c70fe9565621da4'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/notify.md:
+    newFile: !uuid '68ad74a33414e7425c192a32fd0ee752dedb3406'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/order.md:
+    newFile: !uuid '7516daab9210a7fe72ff563091e484fb22a4c83c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/profit-sharing.md:
+    newFile: !uuid 'a7b70a382e03aa8d563440296ee363a03d1cdcd5'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/redpack.md:
+    newFile: !uuid '96bd863e07049b27cd16a63122834d648455d4f6'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/refund.md:
+    newFile: !uuid 'a686360cf76c536f36f59177735e961da7beffce'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/reverse.md:
+    newFile: !uuid '04fb825bc1655d89e8ff2485e3e71a456b61017f'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/scan-pay.md:
+    newFile: !uuid 'e7b0b7d78cfe5428f5e3f50fdcfff2bf784cadb8'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/security.md:
+    newFile: !uuid 'bf75c3b3b863eeae296616587622e33e3c662899'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/payment/transfer.md:
+    newFile: !uuid '9c76791033082d6bad80f598b595c5561131c75a'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/sidebar.js:
+    newFile: !uuid 'fc522ffc70f3d9d59e3e172e63a3a81606207081'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/troubleshooting.md:
+    newFile: !uuid '1fedc67155839b0bebfd824dc0a2a399039bb175'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework:
+    newFile: !uuid '18a26b65b2c58a0fdde3f2d327cfa052e84f4476'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/agents.md:
+    newFile: !uuid '078ed24f86eb5934cff75c3f28b70a0f7757f0fe'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/contacts.md:
+    newFile: !uuid '6d1263bb2a63472ce7cf625e6de7a39304e67b13'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/corp-group.md:
+    newFile: !uuid '4dee99c6da7ccd1f17e4dea7250dc8ab3edfd8a6'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/external-contact.md:
+    newFile: !uuid '0a483936102d424607a9c525b548a89772d6a718'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/group-robot.md:
+    newFile: !uuid '305d472918407774f5d5f825c1bee29f5e363ff4'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/index.md:
+    newFile: !uuid 'c2e20d9025e882933219bba18118a7f8f4d03c95'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/invoice.md:
+    newFile: !uuid '320cf4fb3658c2e101ee6575b0c4363853536c0c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/jssdk.md:
+    newFile: !uuid '1f8caa9a008d4ac269a73ef3497472569292684e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/kf.md:
+    newFile: !uuid 'a5234774bd3453c4ff63d5a400356b680e284941'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/media.md:
+    newFile: !uuid '8ec323091842da13633c965f89e4d65765f57858'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/menu.md:
+    newFile: !uuid 'bf9aad1373c7ae73577b3300956c34bab2fe8385'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/message.md:
+    newFile: !uuid 'fb1931beac91d38750179624472ab183a3888314'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/mini-program.md:
+    newFile: !uuid '70679b8cc1b548c6129849bf75ce85f135ad67dd'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/mobile.md:
+    newFile: !uuid 'f5506e195f589f00f8e7b76f6d7dc783975c4169'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/msg-audit.md:
+    newFile: !uuid '822b149e4c2ff4dc6673f92d741d61ff59072d57'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/oa.md:
+    newFile: !uuid '27f48c96f65bcc9d54af2367d689e1dd58279083'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/oauth.md:
+    newFile: !uuid '344af5f869be8205b3b96fb17377903c35642ed1'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/server.md:
+    newFile: !uuid '4cbbb910443ed3d673a6e217fdd7a47257a15dd6'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/5.x/wework/to-account.md:
+    newFile: !uuid 'a8a63e75376b2f4e7bd67a564677d5fd26a34084'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x:
+    newFile: !uuid '0cdd45104082a5dd587be1e480bee48072f5d681'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/client.md:
+    newFile: !uuid '59bf3a77694233b83ccf16f89aaef52ad05f65af'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/contributing.md:
+    newFile: !uuid 'a970e723b58a33c8c348beee49174eacba4fdd70'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/index.md:
+    newFile: !uuid 'a43de58c04aee2075d3edd90df14b3b13abc2411'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/introduction.md:
+    newFile: !uuid 'd08c821e7269686b25c07570077191dcd301ae11'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/logging.md:
+    newFile: !uuid 'c104790bda214dc7ac33fa976722642f0be51f83'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/mini-app:
+    newFile: !uuid '9db3ab805b3be8a041b26395d152e8b5eac8a2a9'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/mini-app/config.md:
+    newFile: !uuid '7c69ac817ca8214dc7d8d1efc1f0cd2e79ec6e84'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/mini-app/examples.md:
+    newFile: !uuid '2e4d060a817296d7e2d1a2b3370718911351c62c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/mini-app/index.md:
+    newFile: !uuid 'ef97033abce467015f36aae7d318d1b352d5f8fa'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/mini-app/server.md:
+    newFile: !uuid '81ce2f80810b76e136f3e28af89f95b4ff84d99c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/oauth.md:
+    newFile: !uuid 'c72b0e5357893280e8c950ce21f4b1dec4bd2df0'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/official-account:
+    newFile: !uuid '0cbb443e0069d6f0c8e6954bde33aa6c4f75f053'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/official-account/config.md:
+    newFile: !uuid '6e1d004ecab1d00eb263f9c60b19b409c0fd4e1d'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/official-account/examples.md:
+    newFile: !uuid 'f6dea7c7f0db1a9abb9c19cebdc3f50cb08abe28'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/official-account/index.md:
+    newFile: !uuid 'e5b8e2bdaa6a7a46517ac82b94133555f6e35736'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/official-account/message.md:
+    newFile: !uuid '512ceef6e76a284e9419676eb0aa6d54167d2b69'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/official-account/server.md:
+    newFile: !uuid '1ceb11efb65ef2b6658ed5b20689c90716822630'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/official-account/utils.md:
+    newFile: !uuid 'dffa407485dee0c81b5a2f42f8f3dbd3db51498e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/open-platform:
+    newFile: !uuid 'f0d2d6acc987ea721369fba7e7ea1b185e034413'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/open-platform/examples.md:
+    newFile: !uuid 'efbd75c33aad73d6f621406d3accf5d7121d5faf'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/open-platform/index.md:
+    newFile: !uuid 'ff2d17fcfe4d2076794cf31b33b5d39dce9c53fa'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/open-platform/server.md:
+    newFile: !uuid '96287d474de6e67d87825a9962b3e080503b7075'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/open-work:
+    newFile: !uuid '252b38ec8d18418fb9b732aa359d181e82327a6c'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/open-work/examples.md:
+    newFile: !uuid '4855b7495867b65473f29cf1138dae3204093af1'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/open-work/index.md:
+    newFile: !uuid '872f8b13dfac08ef70398a61cb5c1bec0bd1b1cf'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/open-work/oauth.md:
+    newFile: !uuid '76067d58d4e14e20c75ef2546bbaa3b11206c543'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/open-work/server.md:
+    newFile: !uuid '0d2b024cb57b82a6db5d542cc2667abc2ae58d77'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/pay:
+    newFile: !uuid 'd16c032919ed6ad840822e4cd01251ec95885d09'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/pay/examples.md:
+    newFile: !uuid 'c0dcacb254473725ed54509ca73261153b27870f'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/pay/index.md:
+    newFile: !uuid 'f879d6df689deb5acc1f064826d09fcf5c020503'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/pay/server.md:
+    newFile: !uuid '759a918e04574a659333fa0aa74788f4d93f1836'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/pay/utils.md:
+    newFile: !uuid '59ce63b638b10ff75d827372321fa946862183b8'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/sidebar.js:
+    newFile: !uuid '481690617cf96523eba33b1abadd4fd39cd51d12'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/troubleshooting.md:
+    newFile: !uuid '71d80667f0f9f95bb356f314e348656686d0d534'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/work:
+    newFile: !uuid '8cde68b4cc063a9c1f4de17bc5a24dce5a33da01'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/work/examples.md:
+    newFile: !uuid '4855b7495867b65473f29cf1138dae3204093af1'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/work/index.md:
+    newFile: !uuid 'c12137b427262481b66d800561c2bcad2ca43b39'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/work/oauth.md:
+    newFile: !uuid '4700cb3db6a4943f3a2bc4ad07c7ad83f35c020b'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/work/server.md:
+    newFile: !uuid 'f1e48fc2b6587c870b5a045c82063e557d9694d2'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/6.x/work/utils.md:
+    newFile: !uuid '33d00e483285ad3b827238a2e6d51494d62947b0'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/index.md:
+    newFile: !uuid '2339798bf6403dfc3aaeee5be2e4c22e1f683c26'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/public:
+    newFile: !uuid '24599c8a0ee1340221dfd1d119161b0893423a5b'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/public/3d-blocks.svg:
+    newFile: !uuid 'c832c8425b75fcbc7f5837be3a919f4a2154949e'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/public/favicon.png:
+    newFile: !uuid 'f2ae30ff6f935b5b67cf51f22291b32e9f2c4596'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/public/favicon.svg:
+    newFile: !uuid '13c03843bef9d48d0362775fa47c611714c83212'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/public/logo-icon.svg:
+    newFile: !uuid '13c03843bef9d48d0362775fa47c611714c83212'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/public/logo-white.svg:
+    newFile: !uuid '210184cb67059402572353914e8906baa3cba4f8'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/public/logo.svg:
+    newFile: !uuid '1f290149e07cb2d2ddd192e47c82a59f5e854ade'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/public/overtrue.jpg:
+    newFile: !uuid '898d46dcb8f3863d3bf6b29a74521a127d542b50'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/src/public/w7team.jpg:
+    newFile: !uuid 'a748d990714ba7a47d60e638fbe010649ed3a121'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/tailwind.config.js:
+    newFile: !uuid '67eee01ff97beb44f85b455b827ad0fe48b5f2b9'
+    oldFile: null
+  /vendor/w7corp/easywechat/docs/tsconfig.json:
+    newFile: !uuid 'fc6e76ab9a474f1d0c2f2ef0bd2c143478100ce8'
+    oldFile: null
+  /vendor/w7corp/easywechat/src:
+    newFile: !uuid '659117ec978198ba8754a38952576ace9db5d4ef'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel:
+    newFile: !uuid '60643e9276f388c9e99c420c5f2db78675aefa6e'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Config.php:
+    newFile: !uuid 'c88d0673879841fcdbcf824b1427a966039ee60b'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Contracts:
+    newFile: !uuid 'b5a40f9f23456b84431b55929c1353c558b8800d'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Contracts/AccessToken.php:
+    newFile: !uuid '5e40e86d543a6fcf7e7b9a44f4f77cd2f5d4c88d'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Contracts/AccessTokenAwareHttpClient.php:
+    newFile: !uuid '25aab736c76f09309891ee7e834f65fa37861c7e'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Contracts/Aes.php:
+    newFile: !uuid '23d997dd4c44a9954f302a03675738fe5455e499'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Contracts/Arrayable.php:
+    newFile: !uuid 'ee9de56125507f952311206ff9bb0337bf644a8e'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Contracts/Config.php:
+    newFile: !uuid '9418a45053b0c485fb42b8cca4a529f626bf8f63'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Contracts/Jsonable.php:
+    newFile: !uuid '622ea958cae5b3a0652a1750fc860a1a748ee2df'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Contracts/RefreshableAccessToken.php:
+    newFile: !uuid '0ae32b9f33a42a1d0185b11f4983e85ebf65ffbf'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Contracts/Server.php:
+    newFile: !uuid 'e530c56f788bfb79c454eda966ba3d7352b8d928'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Encryptor.php:
+    newFile: !uuid 'ce730f61b5205ada52fd720bb5e8fe3ac7d7241b'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Exceptions:
+    newFile: !uuid '6e7a85dbc2533b30242e46e2c322c88b06de4104'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Exceptions/BadMethodCallException.php:
+    newFile: !uuid '6d36f2d94efaeb4f953a59f0f612996187665552'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Exceptions/BadRequestException.php:
+    newFile: !uuid 'f8e856e3dcdc0bdf4532695708a00fe2624f9e14'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Exceptions/BadResponseException.php:
+    newFile: !uuid '7ecb54251c38cdd5ba5c9f0da7c49417fd281fa9'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Exceptions/DecryptException.php:
+    newFile: !uuid '845e4e4c0dd636cc3265699cde287756f8a99e97'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Exceptions/Exception.php:
+    newFile: !uuid 'e34ca12b70b0f9ab6cd71cb0d89298915bfb6e40'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Exceptions/HttpException.php:
+    newFile: !uuid 'c87369bd208c5d7b3c050f119495043834c8c717'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Exceptions/InvalidArgumentException.php:
+    newFile: !uuid 'f2174e8ae69bb65df2ab04c074cecdfb32206fbf'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Exceptions/InvalidConfigException.php:
+    newFile: !uuid 'b808fe7d0fed1147c5d7fb25d47309b5f05ba752'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Exceptions/RuntimeException.php:
+    newFile: !uuid 'dda4f517f2c64c8be21ff100ac20c1e20c3355ea'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Exceptions/ServiceNotFoundException.php:
+    newFile: !uuid '3da7e1182fdac2842f4359ef5f561620f7fcca9b'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Form:
+    newFile: !uuid 'd60f759f309a25397f73bee3da1349e5717bd1cf'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Form/File.php:
+    newFile: !uuid '02d28ceee739f8c71d40e93d16f7914607f823c5'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Form/Form.php:
+    newFile: !uuid '186eb17ab6f31a6d2ed2c0eb77b05f9805ae4008'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/HttpClient:
+    newFile: !uuid 'bd4f1d80c844c9301ff89e71243fb418f42945d8'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/HttpClient/AccessTokenAwareClient.php:
+    newFile: !uuid '055274effeda3aa2d1dfe1066852d6a07cef00cc'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/HttpClient/AccessTokenExpiredRetryStrategy.php:
+    newFile: !uuid '733cb1e57cbb1de1ae540c30fcb65330fd84b69e'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/HttpClient/RequestUtil.php:
+    newFile: !uuid 'bacdba1530f508f9776cb5bec4c939b26a8ab36e'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/HttpClient/Response.php:
+    newFile: !uuid 'd1374039001703a7258f3a0ce90b22aaf40bbd3a'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/HttpClient/RetryableClient.php:
+    newFile: !uuid '5bcd6ed24f48837a2c23225906d80ecf5c889ec4'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Message.php:
+    newFile: !uuid 'f5ef11a3da5e02a6fac592470e40f8a5807e1ded'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/ServerResponse.php:
+    newFile: !uuid '7a449f5b6aa40e4491051f2d68ba6c18bb4ea058'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Support:
+    newFile: !uuid '4b3e0acc8abfd26a5d51baf2718c2c21c6d9940a'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Support/AesCbc.php:
+    newFile: !uuid '35951b96ba809f5a10825ba22fed091463f74968'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Support/AesEcb.php:
+    newFile: !uuid '283574728ba07efbac82b4db9b7b9f582452995b'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Support/AesGcm.php:
+    newFile: !uuid '45145d7b43f73834a52988926e38feecf2beb24a'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Support/Arr.php:
+    newFile: !uuid 'db8d17721d08f02d792bc358625990bdd37335bb'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Support/Pkcs7.php:
+    newFile: !uuid 'e6bbf80c39a343101c3a74d280ff47c2ba4bbd69'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Support/PrivateKey.php:
+    newFile: !uuid 'c011bfcba5402ae05d79bf417a1ea188fa86b7d9'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Support/PublicKey.php:
+    newFile: !uuid '71ddad31f820395f7e05366f3f22f28075c49f91'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Support/Str.php:
+    newFile: !uuid '2bf8550c16487c2eea8efcc8ef07c83a974fd6c5'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Support/UserAgent.php:
+    newFile: !uuid '62dab387a8263b2a49501a7f0bc842cf370e8c02'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Support/Xml.php:
+    newFile: !uuid '3fa6250363dadc68b0486b741fce93f8f7234e56'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Traits:
+    newFile: !uuid 'e6486809f6880658132486afda25ef733d006385'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Traits/DecryptXmlMessage.php:
+    newFile: !uuid '6ae9567252977393131c698b46a7e0b7e487e44c'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Traits/HasAttributes.php:
+    newFile: !uuid '51791c566ad261d6ab24144ce31c8939ad36f093'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Traits/HttpClientMethods.php:
+    newFile: !uuid '786fba6b6f948fd8011dd4f911c54c5bea5f3e9f'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Traits/InteractWithCache.php:
+    newFile: !uuid '3b149fb763f81f6df37a5b1a96e87636afa0c764'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Traits/InteractWithClient.php:
+    newFile: !uuid 'a2078d229d259e56530d2d2922e62f35d972ae88'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Traits/InteractWithConfig.php:
+    newFile: !uuid 'cba4259acb42487e1874949a0e3a444d835c8b1f'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Traits/InteractWithHandlers.php:
+    newFile: !uuid 'cc658725bddfc4a49b80d5c885912ef3cc97dad8'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Traits/InteractWithHttpClient.php:
+    newFile: !uuid '041fd2b328846dceb8f0804c9b00df4d2b68db5a'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Traits/InteractWithServerRequest.php:
+    newFile: !uuid '457557e1505e62e5e5dac0e57a26ecb884d1c39b'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Traits/MockableHttpClient.php:
+    newFile: !uuid '48ce89a221918093bd04d2a08d5ab28138534279'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Kernel/Traits/RespondXmlMessage.php:
+    newFile: !uuid '327185f7fa56a8a4807cce8f94a94139178491b9'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/MiniApp:
+    newFile: !uuid '2003f23d3bd919cf2930d55559c134339c6a206f'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/MiniApp/Account.php:
+    newFile: !uuid 'e3b552dc5fdd4953d88f1b464e639b22de99b52d'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/MiniApp/Application.php:
+    newFile: !uuid 'fa9163fddee7bbab7f9c0c2e6a1d621404fdfa6e'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/MiniApp/Decryptor.php:
+    newFile: !uuid '7922a6ab6cde7c4169c7b1b68856c3cca79b7c51'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/MiniApp/Server.php:
+    newFile: !uuid '4e40e0d634ba46d556003a34c1ff87ad0fbf3d60'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OfficialAccount:
+    newFile: !uuid 'bbdd9dab2d380884339a4ea10ce2cdc08653d0a2'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OfficialAccount/AccessToken.php:
+    newFile: !uuid '56c15484290537333d6da5df017e66625ee84e30'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OfficialAccount/Account.php:
+    newFile: !uuid '6be01a3f380571841f0474ad16f5b817a277e603'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OfficialAccount/Application.php:
+    newFile: !uuid '7bb829e4f1bdf6059f7fd973f3f7864c5e5d28fb'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OfficialAccount/Config.php:
+    newFile: !uuid '183dfb5f1c1a9664c77b07590e621126704332e2'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OfficialAccount/Contracts:
+    newFile: !uuid '1114e8c7cdcd18ed00b567a836dfa1a8dc8610b6'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OfficialAccount/Contracts/Account.php:
+    newFile: !uuid '4f7cc988218bcaf75e7eb17337ae49fe1b31b2f6'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OfficialAccount/Contracts/Application.php:
+    newFile: !uuid '5a4608a77effacd10860141048ad5bf0f0e8af24'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OfficialAccount/JsApiTicket.php:
+    newFile: !uuid 'fe059d36172b8b272a6a42194469a0860a81f510'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OfficialAccount/Message.php:
+    newFile: !uuid '9077e8048805595d56e1ceaf8a5c45b54bce1d24'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OfficialAccount/Server.php:
+    newFile: !uuid '7b75fb9a993a8dab1851e4466d4c76d8056eab90'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OfficialAccount/Utils.php:
+    newFile: !uuid 'c2217d4ed7b2afbce521276e7164b1b604fa2d44'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform:
+    newFile: !uuid 'c825358495ac2011461b415f87b051a5f31e6bcb'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/Account.php:
+    newFile: !uuid '6bd223cb0608f53390aa9bfcc8ca19eedb550588'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/Application.php:
+    newFile: !uuid 'f8d1190d5f12bb4ea7889d1a13d6f3ea677856f1'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/Authorization.php:
+    newFile: !uuid '129686bfcc8e2372f8bf3dd4329542d308327807'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/AuthorizerAccessToken.php:
+    newFile: !uuid 'd1e6b2bc5901cb176ce57fe898c50e99e821b383'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/ComponentAccessToken.php:
+    newFile: !uuid '5d7dc8d582a6544b57038c7b5331e4fcdc3a3946'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/Config.php:
+    newFile: !uuid 'c2e4951033d54670599b795dd1988ba285808cb1'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/Contracts:
+    newFile: !uuid '60d75c24db3905e2c5a91ea88bf99e3cde20e891'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/Contracts/Account.php:
+    newFile: !uuid '25a02b6c04a83b3589ac6a3af46f99c1c16b6609'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/Contracts/Application.php:
+    newFile: !uuid '59872919ee8f0dd5571b52943b06608f6179a2da'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/Contracts/VerifyTicket.php:
+    newFile: !uuid '3f4248c974ceec6e0ac6f7bfa8ea3b9850af23af'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/Message.php:
+    newFile: !uuid '93f67235abc1fe18896f0dbcf1d1ba508ab98043'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/Server.php:
+    newFile: !uuid 'd318e22c0be511aec75de0edd0f47e0d4a430fe0'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenPlatform/VerifyTicket.php:
+    newFile: !uuid '4be98f435e2a61cdf87843a8b9f5cf2628f49c09'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork:
+    newFile: !uuid '2085b49a0d135b42075d8c1a3598308fc64dc742'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/Account.php:
+    newFile: !uuid '13ff2362252265f0d6a0f9fee1e5b6423f3debff'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/Application.php:
+    newFile: !uuid '7bf99114e7e004dfbea06db8757b5798e48942ac'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/Authorization.php:
+    newFile: !uuid 'f98d67d905cad974b2e8996abda2c0ddc3cfab2a'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/AuthorizerAccessToken.php:
+    newFile: !uuid '31f20d359c33e0ef9571ca39cad694fd50358a0b'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/Config.php:
+    newFile: !uuid '700ba3038efab196a4d1f645b30ea3b94da9ea4f'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/Contracts:
+    newFile: !uuid '7479fcf4a97d8dd1e13bc63c3de870c36800fc0b'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/Contracts/Account.php:
+    newFile: !uuid '283a794c111ad4676c88f52346694cef29c9ecd9'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/Contracts/Application.php:
+    newFile: !uuid '028fe517c79e98a9d4463573181774f9250751c8'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/Contracts/SuiteTicket.php:
+    newFile: !uuid '1892b3ee437d3d43d1dc85880cb89b5b117c9618'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/Encryptor.php:
+    newFile: !uuid 'c0cdf3b8db287d29473fa66ae1bd76a1a004ec93'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/Message.php:
+    newFile: !uuid '75867af52517f5f8314006a2215425fca92c6e49'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/ProviderAccessToken.php:
+    newFile: !uuid '648a013daa6a30c9b8a7bd66e39450fb161b52a6'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/Server.php:
+    newFile: !uuid 'd9bbc13a4724da5e6ea173f4a986a6e6a5d8a240'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/SuiteAccessToken.php:
+    newFile: !uuid '9831b7c92cdc051a0f167b602dbc7dde07223d5f'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/SuiteEncryptor.php:
+    newFile: !uuid '1f89b8f207f861ff000eddbcc3bfc150477e6ee8'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/OpenWork/SuiteTicket.php:
+    newFile: !uuid '12a8bcff2cfcd8078aaa7fb07e88bc87d19f2803'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay:
+    newFile: !uuid '52a1faa92d3602264c970ca3f9a618ebf19f0b2a'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/Application.php:
+    newFile: !uuid 'bf6d6b75fb017d95e67799b8ae6d198eaddb8fc7'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/Client.php:
+    newFile: !uuid '66fecbe80d6cb2d6b85adbcc8c62df555f0e9732'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/Config.php:
+    newFile: !uuid '1848f8ff03553323fc5684e22ba9bed33e8b965a'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/Contracts:
+    newFile: !uuid 'ff87fce85034ba94e2536121bd848d423c4f545a'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/Contracts/Application.php:
+    newFile: !uuid '7b1a033ee1d4349ee708af6104decb10806b5185'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/Contracts/Merchant.php:
+    newFile: !uuid '27d45b3886ab83ee6555edebcd61d38173e1ad5d'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/Contracts/ResponseValidator.php:
+    newFile: !uuid '5c8b75d97d8ee893a8abc0d9aad7746ace400da0'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/LegacySignature.php:
+    newFile: !uuid '8964c2827a4c81ff17450087a14aff0b2207709a'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/Merchant.php:
+    newFile: !uuid '566f204372e2021d1b61454436d6d033fb418901'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/Message.php:
+    newFile: !uuid 'da7094a2c856165d4330d4e40b7ea90c4b26f058'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/ResponseValidator.php:
+    newFile: !uuid 'f36f216a72a283c7d766434703b4ea1efb33b749'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/Server.php:
+    newFile: !uuid '580809260b552e9cf071da30f2321884d6ea28a1'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/Signature.php:
+    newFile: !uuid 'd76745ff355e12de6f8f7c8e4a7dcebdf722716d'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/URLSchemeBuilder.php:
+    newFile: !uuid '6448ea15c0b5f51a8364a6d9218b53ca004f927c'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Pay/Utils.php:
+    newFile: !uuid '991c3105b0bacc25764abdbb527457dc790d799f'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work:
+    newFile: !uuid 'e80da5ba2823d5332d7cbd5abaf4d4f37070e93d'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work/AccessToken.php:
+    newFile: !uuid 'b4c1bfdbc8710c1a2cf6bfe16fff38e8de47696d'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work/Account.php:
+    newFile: !uuid '430e4ab564c4d7256908dd075bb4a54c9e5e51cd'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work/Application.php:
+    newFile: !uuid '89f29736563169fb4ef6fe47efe38135eb5a4ca6'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work/Config.php:
+    newFile: !uuid 'afec5e5e1411c3dfad5077fe0336c08dd079e7bc'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work/Contracts:
+    newFile: !uuid '2f42e952001f4f373ecb4d25bf017968621311a3'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work/Contracts/Account.php:
+    newFile: !uuid 'a1c77aba16bab772cc187850bd92a3102ace5f5e'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work/Contracts/Application.php:
+    newFile: !uuid '221bda3113489f0476a5b0855215466a037630b5'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work/Encryptor.php:
+    newFile: !uuid '950c7d8ae16a7ba509cb3a09cd6a7c40e0602238'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work/JsApiTicket.php:
+    newFile: !uuid 'cabeb5333ce2ff5a5fc457e8679c0e64d56e9a3e'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work/Message.php:
+    newFile: !uuid 'fe0d202133feccf4c40b46b7318f1d75dabc21c8'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work/Server.php:
+    newFile: !uuid '53903a851fcd734713f85c37e45099e9c641fef7'
+    oldFile: null
+  /vendor/w7corp/easywechat/src/Work/Utils.php:
+    newFile: !uuid '923b3fdad6845de5d53efe6a1f15bc3b29171ec8'
+    oldFile: null
+gitCommitId: !uuid '5a7d4db659ed779a783ea48acb3ec524d3d1f24e'
 renames: {
   }
-revisionId: 172
+revisionId: 173
