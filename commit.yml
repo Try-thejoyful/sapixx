@@ -2,103 +2,10 @@
 branches: {
   }
 fileChange:
-  /vendor:
-    newFile: !uuid '3f6a0985fafd4cc00664428e284927a2a0c049b1'
-    oldFile: !uuid 'cd3751277e57c93e379dafeffcfd526b753650f7'
-  /vendor/xin:
-    newFile: !uuid 'ad2b8bcc3668688f34904dd9f4617607c6a42fb7'
-    oldFile: null
-  /vendor/xin/container:
-    newFile: !uuid '36f7e38729f56e5bd29743cf925bc48a9cb0f04a'
-    oldFile: null
-  /vendor/xin/container/composer.json:
-    newFile: !uuid '24c933394479178a2dffbd6d0ee1a26b16320e12'
-    oldFile: null
-  /vendor/xin/container/src:
-    newFile: !uuid '1025e788285192b4d98cf3a33b0582607a3434bb'
-    oldFile: null
-  /vendor/xin/container/src/AssocContainer.php:
-    newFile: !uuid '995b9243d1a55322b07819accf56520b52d577c2'
-    oldFile: null
-  /vendor/xin/container/src/Container.php:
-    newFile: !uuid '0d3bbb2f1a0320770f397bf8f97b82ac617ab60a'
-    oldFile: null
-  /vendor/xin/container/src/ContainerException.php:
-    newFile: !uuid 'b15b21355b7ac225fdc531679ee00ad1da0f9579'
-    oldFile: null
-  /vendor/xin/container/src/NotFoundException.php:
-    newFile: !uuid '6c68ad9589cfdb4e7f6f1573ab0ca3a7a6810465'
-    oldFile: null
-  /vendor/xin/container/src/ProviderContainer.php:
-    newFile: !uuid '297c44d3d2e7e6d4b509447685eeb95925a22c5e'
-    oldFile: null
-  /vendor/xin/container/src/ProviderInterface.php:
-    newFile: !uuid '22c0f8875256349a0b8d77ec157cf2216cb46614'
-    oldFile: null
-  /vendor/xin/container/src/traits:
-    newFile: !uuid '3b8163cfeb5f472597d2e0d7b220124db9548765'
-    oldFile: null
-  /vendor/xin/container/src/traits/AssocContainer.php:
-    newFile: !uuid '3fe99d778133503b160347be3501a491b256308b'
-    oldFile: null
-  /vendor/xin/container/src/traits/ProviderContainer.php:
-    newFile: !uuid '7e574d11b8eb07ba55708785dbb242bb3f6cbb29'
-    oldFile: null
-  /vendor/xin/container/tests:
-    newFile: !uuid '229f02bb24b2f512795981679143434233d642bf'
-    oldFile: null
-  /vendor/xin/container/tests/basic.php:
-    newFile: !uuid '010170d74a3c9bb98c568cd6862c0a91ca4198f4'
-    oldFile: null
-  /vendor/xin/container/tests/provider.php:
-    newFile: !uuid '4299354d36b20a7c43d7daa8eb83d8f6f0eb7b69'
-    oldFile: null
-  /vendor/xin/helper:
-    newFile: !uuid '6e277333718cc40b5356c13a1659440f22bdd87a'
-    oldFile: null
-  /vendor/xin/helper/composer.json:
-    newFile: !uuid '403e8424d61ce6cc1ad9e22c13c8a1b7fb910ac5'
-    oldFile: null
-  /vendor/xin/helper/src:
-    newFile: !uuid '00972d119a3cca4364a7a1e1d7b5371115746050'
-    oldFile: null
-  /vendor/xin/helper/src/Arr.php:
-    newFile: !uuid '1bd4106e07b9f321b7811a31d8edff3691c8b0d8'
-    oldFile: null
-  /vendor/xin/helper/src/File.php:
-    newFile: !uuid 'bae62d5b0c7a41acccaa77d70dcb79ed6be2c749'
-    oldFile: null
-  /vendor/xin/helper/src/Func.php:
-    newFile: !uuid '72ad6800b1d634690f85792ffe4f4346f818f653'
-    oldFile: null
-  /vendor/xin/helper/src/Num.php:
-    newFile: !uuid 'ba8247162a50486b375bf49c50331d47988a7f97'
-    oldFile: null
-  /vendor/xin/helper/src/Position.php:
-    newFile: !uuid '7b1f1c25b1562bc5d6aefaa6c38751cb6497541b'
-    oldFile: null
-  /vendor/xin/helper/src/Regex.php:
-    newFile: !uuid 'b61657d5be82e535b7eae80100e0342783b4bb9c'
-    oldFile: null
-  /vendor/xin/helper/src/Secure.php:
-    newFile: !uuid 'dae6e71b8d81d867918691959962e000d666b1c3'
-    oldFile: null
-  /vendor/xin/helper/src/Server.php:
-    newFile: !uuid '3b5d21b8cca0a4bb6667ff2d4f36a6392b27889d'
-    oldFile: null
-  /vendor/xin/helper/src/Str.php:
-    newFile: !uuid '4c16f6cfa01bee65eab0222e70fd768929c8e7a2'
-    oldFile: null
-  /vendor/xin/helper/src/Time.php:
-    newFile: !uuid '51c0925726580d03ee4a78107c9a0f37c2166614'
-    oldFile: null
-  /vendor/xin/helper/src/Version.php:
-    newFile: !uuid 'd5582c3003f89414a1865cf81d43563f5765e363'
-    oldFile: null
-  /vendor/xin/helper/src/name_config.php:
-    newFile: !uuid 'a937cdae04fd8028b860c003785a3dea91b059b8'
-    oldFile: null
-gitCommitId: !uuid '3ac4ce80fffcaf4cf24612433801fe761eff8cee'
+  /README.md:
+    newFile: !uuid 'f7c61bd7532f52d1d7c11d08bff2a93b8911c9c6'
+    oldFile: !uuid '1ab0c3822c0cf9045e2b7fd37327a9d8ebef1fd4'
+gitCommitId: !uuid '0991b67563d166c550bbcbca0f508c5fde85d70b'
 renames: {
   }
-revisionId: 174
+revisionId: 175
