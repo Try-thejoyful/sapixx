@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 安全过滤
  */
 namespace filter;
@@ -49,13 +49,13 @@ class Filter {
             }
             return $value;
         } else {
-            $parten = array(
+            $parten =[
                 "/(javascript:)?on(click|load|key|mouse|error|abort|move|unload|change|dblclick|move|reset|resize|submit)/i",
                 "/<script(.*?)>(.*?)<\/script>/si",
                 "/<iframe(.*?)>(.*?)<\/iframe>/si",
                 "/<object.+<\/object>/isU"
-                );
-            $replace = array("\\2", "", "", "");
+            ];
+            $replace =["\\2", "", "", ""];
             $value = preg_replace($parten, $replace, $value, -1, $count);
             if ($count > 0) {
                 $value = self::filter_script($value);
@@ -73,7 +73,7 @@ class Filter {
         if (function_exists('htmlspecialchars')) {
             return htmlspecialchars($value);
         }
-        return str_replace(array("&", '"', "'", "<", ">"), array("&amp;", "&quot;", "&#039;", "&lt;", "&gt;"), $value);
+        return str_replace(["&", '"', "'", "<", ">"],["&amp;", "&quot;", "&#039;", "&lt;", "&gt;"], $value);
     }
 
     /**
@@ -82,8 +82,8 @@ class Filter {
      * @return string
      */
     public static function filter_sql($value) {
-        $sql = array("select", 'insert', "update", "delete", "\'", "\/\*","\.\.\/", "\.\/", "union", "into", "load_file", "outfile");
-        $sql_re = array("","","","","","","","","","","","");
+        $sql    = ["select", 'insert', "update", "delete", "\'", "\/\*","\.\.\/", "\.\/", "union", "into", "load_file", "outfile"];
+        $sql_re = ["","","","","","","","","","","",""];
         return str_replace($sql, $sql_re, $value);
     }
 
@@ -94,11 +94,11 @@ class Filter {
      * @return string
      */
     public static function filter_str($value) {
-        $value = str_replace(array("\0","%00","\r"), '', $value);
-        $value = preg_replace(array('/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]/','/&(?!(#[0-9]+|[a-z]+);)/is'), array('', '&amp;'), $value);
-        $value = str_replace(array("%3C",'<'), '&lt;', $value);
-        $value = str_replace(array("%3E",'>'), '&gt;', $value);
-        $value = str_replace(array('"',"'","\t"), array('&quot;','&#39;',''), $value);
+        $value = str_replace(["\0","%00","\r"], '', $value);
+        $value = preg_replace(['/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]/','/&(?!(#[0-9]+|[a-z]+);)/is'], ['', '&amp;'], $value);
+        $value = str_replace(["%3C",'<'], '&lt;', $value);
+        $value = str_replace(["%3E",'>'], '&gt;', $value);
+        $value = str_replace(['"',"'","\t"],['&quot;','&#39;',''], $value);
         return $value;
     }
 
@@ -109,7 +109,7 @@ class Filter {
      */
     public static function filter_dir($fileName) {
         $tmpname = strtolower($fileName);
-        $temp = array('://',"\0", "..");
+        $temp = ['://',"\0", ".."];
         if (str_replace($temp, '', $tmpname) !== $tmpname) {
             return false;
         }
@@ -122,7 +122,7 @@ class Filter {
      * @return array
      */
     public static function filter_path($path) {
-        $path = str_replace(array("'",'#','=','`','$','%','&',';','>'), '', $path);
+        $path = str_replace(["'",'#','=','`','$','%','&',';','>'], '', $path);
         return rtrim(preg_replace('/(\/){2,}|(\\\){1,}/', '/', $path), '/');
     }
 
@@ -132,7 +132,7 @@ class Filter {
      * @return void
      */
     public static function  filter_path_strict($path){
-        $path = self::filter_str(str_replace(array('\\','../','./','..','\'','//'),array('/','','','','',''),self::filter_path($path)));
+        $path = self::filter_str(str_replace(['\\','../','./','..','\'','//'],['/','','','','',''],self::filter_path($path)));
         return self::filter_sql($path);
     }
 
@@ -142,7 +142,7 @@ class Filter {
      * @return string
      */
     public static function filter_phptag($string) {
-        return str_replace(array('<?', '?>'), array('&lt;?', '?&gt;'), $string);
+        return str_replace(['<?', '?>'], ['&lt;?', '?&gt;'], $string);
     }
 
     /**
@@ -151,8 +151,8 @@ class Filter {
      * @return string
      */
     public static function str_out($value) {
-        $badstr = array("&", '"', "'", "<", ">", "%3C", "%3E");
-        $newstr = array("&amp;", "&quot;", "&#039;", "&lt;", "&gt;", "&lt;", "&gt;");
+        $badstr = ["&", '"', "'", "<", ">", "%3C", "%3E"];
+        $newstr = ["&amp;", "&quot;", "&#039;", "&lt;", "&gt;", "&lt;", "&gt;"];
         $value  = str_replace($newstr, $badstr, $value);
         return stripslashes($value); //下划线
     }

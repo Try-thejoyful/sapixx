@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 后台中间件
  */
 
@@ -51,10 +51,22 @@ class Admin
         //判断是否登录,没有登录直接退出
         if (empty($this->app->admin->getLogin())) {
             $this->app->admin->clearLogin();
-            return redirect((string)url('admin/index/logout'));
+            $script = '<script type="text/javascript">if(top.location.href!=self.location.href){top.location="'.(string)url('admin/index/logout').'"}else{window.location.href="'.(string)url('admin/index/logout').'"}</script>';
+            return response($script);
         }
-        $request->admin = $this->app->admin->getLogin() ? (object)$this->app->admin->getLogin() : false; //登录用户信息
-        $request->app   = $this->app->admin->getApp() ? (object)$this->app->admin->getApp() : false; //管理应用信息
+        $request->admin = $this->app->admin->getLogin() ?: false; //登录用户信息
+        $request->app   = $this->app->admin->getApp() ?: false; //管理应用信息
+        //未进入管理中心.禁止进入任何应用管理界面
+        if(!$request->app && !isset(array_flip(SYSAPP)[$module])){
+            abort(404,'请先进入应用管理中心');
+        }
+        if($request->app && $request->app->config['is_admin'] == 0){
+            abort(404,'当前应用没有独立管理中心');
+        }
+        //进入应用管理界面的,禁止跨应用管理
+        if($request->app && !isset(array_flip(SYSAPP)[$module]) && $module != $request->app->appname){
+            abort(404,'禁止直接跨应用管理,请先切换应用。');
+        }
         View::assign(['admin' => $request->admin, 'app' => $request->app,'web' => $request->web,'configs' => (array)$request->configs,'breadcrumb' => $this->breadcrumb()]);
         return $next($request);
     }

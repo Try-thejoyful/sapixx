@@ -1,8 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
+ * @author pillar<ltmn@qq.com>
  * 后台首页
  */
 namespace platform\admin\controller;
@@ -19,14 +20,6 @@ class Index extends Common
      * 后台主框架
      */
     public function index()
-    {
-        return view();
-    }
-
-    /**
-     * 后台主框架
-     */
-    public function indexAbc()
     {
         return view();
     }
@@ -59,7 +52,7 @@ class Index extends Common
     public function menu()
     {
         $app = $this->request->param('app/d',0);
-        $menu = ($app&& $this->request->app)?$this->app->configs->admin($this->request->app->appname):config('admin');
+        $menu = ($app && $this->request->app)?$this->app->configs->admin($this->request->app->appname):config('admin');
         return enjson(204,$menu);
     }
 

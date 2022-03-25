@@ -12,17 +12,16 @@
 {load href="__PUBLIC__/system.css" /}
 <style type="text/css">
 .empty{background: none;}
-.empty .empty-icon{height: 60px; width: 60px;padding:15px;display: inline-block;text-align: center;border-radius: 50%;font-size:24px;}
 </style>
 </head>
 <body>
     <div class="docs-content bg-white s-rounded">
     <div class="empty">
-<div class="empty-icon mb-16 {$code == 200?'bg-success-light':'bg-error-light'}">
+<div class="mb-16">
 {if $code == 200}
-<svg fill="none" stroke="currentColor" stroke-width="4" viewBox="0 0 48 48" width="1em" height="1em" class="arco-icon arco-icon-check"><path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path></svg>
+<svg t="1647172443076" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5484" width="60" height="60"><path d="M511.872032 1024a511.872032 511.872032 0 1 1 511.872032-511.872032 511.872032 511.872032 0 0 1-511.872032 511.872032z m-114.147463-310.962259a53.490627 53.490627 0 0 0 75.501125 0l323.247188-323.247189a53.490627 53.490627 0 0 0-75.501125-76.780804L433.043739 597.610597l-127.968008-127.968008a53.490627 53.490627 0 1 0-76.780805 75.501125z" fill="#41CC8B" p-id="5485"></path></svg>
 {else}
-<svg fill="none" stroke="currentColor" stroke-width="4" viewBox="0 0 48 48" width="1em" height="1em" class="arco-icon arco-icon-close"><path d="M9.857 9.858 24 24m0 0 14.142 14.142M24 24 38.142 9.858M24 24 9.857 38.142"></path></svg>
+<svg t="1647172652275" class="icon" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3890" width="60" height="60"><path d="M0 512A512 512 0 1 0 512 0 512 512 0 0 0 0 512z" fill="#FF8040" p-id="3891"></path><path d="M513.28 819.2a55.552 55.552 0 0 1 0-110.336 55.552 55.552 0 0 1 0 110.336z m0-179.2c-17.664 0-32.256-32.768-32.256-73.216L449.024 236.8A69.12 69.12 0 0 1 512 163.584a69.376 69.376 0 0 1 64.256 73.216l-31.232 329.728c0.256 40.448-14.08 73.472-31.744 73.472z" fill="#FFFFFF" p-id="3892"></path></svg>
 {/if}
 </div>
     <p class="empty-title text-bold text-small">{$title}</p>

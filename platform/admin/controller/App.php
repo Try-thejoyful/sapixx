@@ -1,8 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
+ * @author pillar<ltmn@qq.com>
  * 应用管理
  */
 namespace platform\admin\controller;
@@ -21,7 +22,7 @@ class App extends Common{
      */
     public function index(int $lock = 0){
         $view['list']   = SystemApp::where(['is_lock' => $lock])->order('sort desc,id desc')->paginate($this->pages);
-        $view['offapp'] = SystemApp::offapp();
+        $view['offapp'] = SystemApp::offApp(); //未安装的APP
         return view()->assign($view);
     }
 
@@ -49,11 +50,17 @@ class App extends Common{
                 'id'            => $this->request->param('id/d',0),
                 'appname'       => strtolower($this->request->param('appname/s')),
                 'title'         => $this->request->param('title/s'),
-                'about'         => $this->request->param('about/s'),
+                'logo'          => $this->request->param('logo',''),
+                'about'         => $this->request->param('about'),
                 'expire_day'    => $this->request->param('expire_day/d'),
-                'price'         => $this->request->param('price/f'),
+                'price'         => $this->request->param('price/f',0),
+                'qrcode'        => $this->request->param('qrcode/s'),
+                'theme'         => $this->request->param('theme/a',[]),
             ];
-            $this->validate($data,$data['id']?'App.edit':'App.add');
+            $this->validate($data,$data['id']?'App.edit':'App.install');
+            if(isset(array_flip(FORBIDEN)[$data['appname']])){
+                return enjson(403,$data['appname'].'为系统目录禁止创建应用');
+            }
             SystemApp::edit($data);
             return enjson(200,['url' => (string)url('app/index')]);
         }else{
@@ -89,7 +96,8 @@ class App extends Common{
         if(!$result){
             return enjson(0,'未找到应用');
         }
-        $file = PATH_APP.$result->appname.DS.'package'.DS.'database'.DS.'uninstall.sql';
+        $app_path = isset(array_flip(SYSAPP)[$result->appname])?PATH_SAPIXX:PATH_APP; //应用路径
+        $file = $app_path.$result->appname.DS.'package'.DS.'database'.DS.'uninstall.sql';
         if (file_exists($file)) {
             $array = Sql::sqlAarray($file,DB_PREFIX);
             foreach ($array as $sql) {
@@ -143,20 +151,24 @@ class App extends Common{
      */
     public function install(){
         try {
-            $appname = $this->request->param('appname');
-            if(empty($appname) || !file_exists(PATH_APP.$appname)){
+            $appname  = $this->request->param('appname');
+            if(isset(array_flip(FORBIDEN)[$appname])){
+                return enjson(403,$appname.'为系统目录禁止安装应用');
+            }
+            $app_path = isset(array_flip(SYSAPP)[$appname])?PATH_SAPIXX:PATH_APP; //应用路径
+            if(empty($appname) || !is_dir($app_path.$appname)){
                 return enjson(0,'未找到安装应用');
             }
             $param = $this->app->configs->version($appname);
             if(empty($param)){
                 return enjson(0,'未找到应用配置信息');
             }
+            if (!Dir::isDirs(PATH_STATIC)) {
+                return enjson(0,'静态资源static目录权限不足');
+            }
             $static_dir = PATH_STATIC.$appname.DS;
             if (file_exists($static_dir.'install.lock')) {
                 return enjson(0,'请删除install.lock文件后再安装');
-            }
-            if (!Dir::isDirs(PATH_STATIC)) {
-                return enjson(0,'静态资源static目录权限不足');
             }
             $app = SystemApp::column('appname');
             if(in_array($appname,$app)){
@@ -164,24 +176,28 @@ class App extends Common{
             }
             //插入数据
             $data = [
-                'title'      => $param['name'],
                 'appname'    => $appname,
+                'title'      => $param['name'],
+                'logo'       => DAMAIN.'static/'.$appname.'/logo.png',
+                'about'      => $param['about']??'',
                 'expire_day' => 7,
                 'price'      => 0
             ];
             $this->validate($data,'App.install');
-            //SQL文件
-            $filepath = PATH_APP.$appname.DS.'package'.DS;
-            $file = $filepath.'database'.DS.'install.sql';
+            $file = $app_path.$appname.DS.'package'.DS.'database'.DS.'install.sql';
             if (file_exists($file)) {
-                //创建目录
+                //创建静态资源
                 if(!Dir::mkdirs($static_dir)){
                     return enjson(0,'静态资源目录创建失败');
                 }
-                //复制文件夹
-                Dir::copyDirs($filepath.'static',$static_dir);
+                //复制资源到静态目录
+                $static = $app_path.'package'.DS.'static';
+                if (file_exists($static)) {
+                    Dir::copyDirs($static,$static_dir); 
+                }
                 //创建应用锁
                 @touch($static_dir.'install.lock');
+                //执行安装
                 $array = Sql::sqlAarray($file,DB_PREFIX);
                 foreach ($array as $sql) {
                     Db::query($sql);

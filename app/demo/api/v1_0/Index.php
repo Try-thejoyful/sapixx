@@ -19,6 +19,6 @@ class Index extends ApiController
      */
     public function index()
     {
-        return enjson(404);
+        return response('APIv1.0签名接口');
     }
 }

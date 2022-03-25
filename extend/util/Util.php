@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 常用工具库
  */
 namespace util;
@@ -39,36 +39,25 @@ class Util {
      * @param  boolean $suffix  截取后缀
      * @return string
      */
-    public static function msubstr($str, $start = 0, $length, $charset="utf-8", $suffix = true){
-        if($charset!='utf-8'){
-            $str = mb_convert_encoding($str,'utf8',$charset);
+    public static function msubstr($str, $start = 0, $length = 42,$suffix = true,$charset="utf-8"){
+        $str = strip_tags($str);
+        if(function_exists("mb_substr")){
+            $slice = mb_substr($str, $start, $length, $charset);
+            $strlen = mb_strlen($str,$charset);
+        }elseif(function_exists('iconv_substr')){
+            $slice = iconv_substr($str,$start,$length,$charset);
+            $strlen = iconv_strlen($str,$charset);
+        }else{
+            $re['utf-8']  = "/[\x01-\x7f]|[\xc2-\xdf][\x80-\xbf]|[\xe0-\xef][\x80-\xbf]{2}|[\xf0-\xff][\x80-\xbf]{3}/";
+            $re['gb2312'] = "/[\x01-\x7f]|[\xb0-\xf7][\xa0-\xfe]/";
+            $re['gbk']    = "/[\x01-\x7f]|[\x81-\xfe][\x40-\xfe]/";
+            $re['big5']   = "/[\x01-\x7f]|[\x81-\xfe]([\x40-\x7e]|\xa1-\xfe])/";
+            preg_match_all($re[$charset], $str, $match);
+            $slice = join("",array_slice($match[0], $start, $length));
+            $strlen = count($match[0]);
         }
-        $osLen = mb_strlen($str);
-        if($osLen <= $length){
-            return $str;
-        }
-        $string = mb_substr($str,$start,$length,'utf8');
-        $sLen = mb_strlen($string,'utf8');
-        $bLen = strlen($string);
-        $sCharCount = (3*$sLen-$bLen)/2;
-        if($osLen<=$sCharCount+$length){
-            $arr = preg_split('/(?<!^)(?!$)/u',mb_substr($str,$length+1,$osLen,'utf8')); //将中英混合字符串分割成数组（UTF8下有效）
-        }else {
-            $arr = preg_split('/(?<!^)(?!$)/u',mb_substr($str,$length+1,$sCharCount,'utf8'));
-        }
-        foreach($arr as $value){
-            if(ord($value)<128 && ord($value)>0){
-                $sCharCount = $sCharCount-1;
-            }else {
-                $sCharCount = $sCharCount-2;
-            }
-            if($sCharCount<=0){
-                break;
-            }
-            $string.=$value;
-        }
-        if($suffix) return $string."…";
-        return $string;
+        if($suffix && $strlen>$length)$slice.='...';
+        return $slice;
     }
 
      /**
@@ -85,7 +74,7 @@ class Util {
         }
         $t = $start_time - $time;
         if ($t < 63072000) {
-            $f = array(
+            $f = [
                 '31536000' => '年',
                 '2592000' => '个月',
                 '604800' => '星期',
@@ -93,14 +82,14 @@ class Util {
                 '3600' => '小时',
                 '60' => '分钟',
                 '1' => '秒'
-            );
+            ];
             foreach ($f as $k => $v) {
                 if (0 != $c = floor($t / (int)$k)) {
                     return $c . $v . $suffix;
                 }
             }
         }
-        return date($format, $time);
+        return date($format,$time);
     }
 
     /**

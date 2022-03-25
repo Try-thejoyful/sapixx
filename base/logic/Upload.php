@@ -1,18 +1,18 @@
 <?php
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 文件管理
  */
 namespace base\logic;
-
-use think\facade\Filesystem;
-use think\facade\View;
 use think\exception\ValidateException;
 use think\Request;
-use util\Dir;
+use think\facade\Filesystem;
+use think\facade\Config;
+use base\model\SystemAppsConfig;
+use Hashids\Hashids;
 
 class Upload {
 
@@ -26,28 +26,42 @@ class Upload {
 
     /**
      * 文件上传
-     * @param string $disk
+     * @param boolean $private
+     * @param string $bucket
+     * @param string $file
      * @return void
      */
-    public function start($disk = 'public'){
+    public function start($private = false,string $type = 'tenant',string $file = 'file'){
+        if($type == 'admin'){
+            $bucket = 'platform';
+        }else{
+            $hashids = new Hashids(config('api.jwt_salt'),6,config('api.safeid_meta'));
+            $appname = ($this->request->app?$this->request->app->appname:'storage');
+            $apps_id = $this->request->apps?'/'.$hashids->encode($this->request->apps->id):'';
+            $bucket  = $appname.$apps_id;
+        }
         //储存方式配置读取
         $uploadDriver = $this->config['default'];
-        if($disk == 'local' || $uploadDriver == 'local'){
+        if($private || $uploadDriver == 'local'){
             $uploadDriver = 'local';
+        }else{
+            if($type != 'admin'){
+                $uploadDriver = $this->getAppsConfig();
+            }
         }
         $uploadConfig = $this->config['disks'][$uploadDriver];
-        $url = $uploadConfig['url']??'';
+        if(empty($uploadConfig )){
+            return exitjson(403,'未找到配置参数');
+        }
         try {
-            //上传验证
-            $files = $this->request->file('file');
+            $files = $this->request->file($file);
+            if(empty($files)){
+                return exitjson(403,'未找到上传资源');
+            }
             validate(['file' => ['fileSize' => $this->config['filesize']*1024*1024,'fileExt'  => $this->config['fileext'],'fileMime' => $this->config['filemime']]])->check(['file' => $files]);
-            //存储桶
-            $appname = $this->request->apps?'tenant/'.$this->request->apps->app->appname:'storage';
-            $apps_id = $this->request->apps?'/'.strtolower(en_invite_code($this->request->apps->id)):'';
-            $storage = $appname.$apps_id;
-            $result = Filesystem::disk($uploadDriver)->putFile($storage,$files);
-            $httpurl  = $url.'/'.str_replace('\\','/',$result);
-            return exitjson(200,'',$httpurl);
+            $result  = Filesystem::disk($uploadDriver)->putFile($bucket,$files);
+            $httpurl = ($uploadConfig['url']??'').'/'.str_replace('\\','/',$result);
+            return exitjson(200,['url' => $httpurl]);
         }catch (ValidateException $e) {
             return exitjson(403,$e->getError());
         } catch (\Exception $e) {
@@ -55,86 +69,52 @@ class Upload {
         }
     }
 
-    /**
-     * 读取目录文件
-     * @param  [string] $path     [默认访问目录]
-     * @param  [string] $is_tpl   [是否模板目录]
-     * @return [string] $dir_path [根目录]
-     */
-    public function resource($user_storage = ''){
-        //返回常用参数
-        $view['tab']       = $this->request->param('tab/d',0);
-        $view['close']     = $this->request->param('close/d',0);
-        $view['callbacks'] = $this->request->param('callbacks/s','setImg');
-        $view['tab']       = $this->request->param('tab/d',0);
-        //根目录限制
-        $root_path  = $user_storage?PATH_RES.$user_storage.DS:PATH_RES;
-        //目录信息读取与安全处理
-        $path = $this->request->param('path/s','/');  //访问的目录
-        $folder_info = self::accessPath($path,$root_path);
-        if(!Dir::isDirs($folder_info['folder_path'])){
-            $view['files'] = ['path'=>[],'folder'=>[],'file' =>[]];
-            View::assign($view);
-            return;   //没有权限直接返回
-        } 
-        $file_list['path']     = $folder_info['folder_back'];
-        $file_list['folder']   = [];
-        $file_list['file']     = [];
-        //外网访问根域名
-        $httpurl     = $this->config['disks']['public']['url'].'/'.str_replace('\\','/',substr($folder_info['folder_path'],strlen(PATH_RES)));
-        //目录参数上一级
-        $folder_path = str_replace('\\','/',substr($folder_info['folder_path'],strlen($root_path)));
-        $file_info = scandir($folder_info['folder_path']);
-        foreach ($file_info as $key => $value) {
-            if(is_dir($folder_info['folder_path'].'/'.$value)){
-                if ($value != "." && $value != ".."){
-                    $file_list['folder'][] = ['name' => $value,'path' => $folder_path.$value]; 
+    public function getAppsConfig(){
+        //读取判断是否用户自主配置
+        try {
+            $config = SystemAppsConfig::configs('storage',true);
+            if(!empty($config)){
+                switch ($config['driver']) {
+                    case 'aliyun':
+                        $appconfig = [
+                            'type'         => 'aliyun',
+                            'endpoint'     => $config['endpoint'],
+                            'accessId'     => $config['aes_key'],
+                            'accessSecret' => $config['secret'],
+                            'bucket'       => $config['bucket'],
+                            'url'          => $config['url']
+                        ];
+                        break;
+                    case 'qiniu':
+                        $appconfig = [
+                            'type'      => 'qiniu',
+                            'accessKey' => $config['aes_key'],
+                            'secretKey' => $config['secret'],
+                            'bucket'    => $config['bucket'],
+                            'url'       => $config['url']
+                        ];
+                        break;
+                    case 'qcloud':
+                        $appconfig = [
+                            'type'      => 'qcloud','scheme' => 'https','timeout' => 60,'connect_timeout' => 60,'read_from_cdn' => false,
+                            'region'    => $config['endpoint'],
+                            'appId'     => $config['appid'],
+                            'secretId'  => $config['aes_key'],
+                            'secretKey' => $config['secret'],
+                            'bucket'    => $config['bucket'],
+                            'url'       => $config['url']
+                        ];
+                        break;
+                    default:
+                        return $this->config['default'];
+                        break;
                 }
-            }else{
-                $file_list['file'][] = ['url' => $httpurl.$value,'name' => $value,'ext' => Dir::getExt($value)];
+                Config::set(['disks' => [ $config['driver'] => $appconfig ]],'filesystem');
+                return $config['driver'];
             }
+            return $this->config['default'];;
+        } catch (\Exception $e) {
+            return exitjson(403,'自助储存配置出错');
         }
-        krsort($file_list['file']);
-        krsort($file_list['folder']);
-        if(!empty($folder_info['folder_back'])){
-            array_pop($folder_info['folder_back']);
-            array_unshift($file_list['folder'],['name' => '返回上级','path' =>  implode('/',$folder_info['folder_back'])]);
-        }
-        $view['files'] = $file_list;
-        //返回目录面包屑
-        $user_controller = empty($user_storage)?'admin':'tenant';
-        $breadcrumb[] = ['name' =>'本地服务器','url' => (string)url($user_controller.'.common/selectFiles',['tab' => $view['tab'],'close' =>$view['close'],'callbacks' => $view['callbacks']])];
-        $breadcrumb_param = '';
-        foreach ($file_list['path'] as $value) {
-            $breadcrumb_param .= '/'.$value;
-            $breadcrumb[] = ['name' =>$value,'url' => (string)url($user_controller.'.common/selectFiles',['path' => $breadcrumb_param,'tab' => $view['tab'],'close' =>$view['close'],'callbacks' => $view['callbacks']])];
-        }
-        $view['breadcrumb']  = $breadcrumb;
-        View::assign($view);
-        return $file_list;
-    }   
-
-    /**
-     * 处理访问路径参数
-     * @param  [type]  $path [当前访问路径]
-     * @return array         [上一级目录或当前目录]
-     */
-    private function accessPath($path = null,$root_path = PATH_RES){
-        $folder_path['folder_back'] = [];
-        if($path){
-            $path = str_replace('..','',str_replace('../','',str_replace('\\','/',$path)));
-            $now_path = realpath($root_path.$path);
-            if(Dir::isDirs($now_path)){
-                $back_path  = substr($now_path,strlen($root_path));
-                $folder_ary = $back_path ? explode('\\',$back_path) : [];
-                $folder_path['folder_back'] = $folder_ary;
-                $folder_path['folder_path'] = $now_path.DS;
-            }else{
-                $folder_path['folder_path'] = $root_path;
-            }
-            return $folder_path;
-        }
-        $folder_path['folder_path'] = $root_path;
-        return $folder_path;
     }
 }

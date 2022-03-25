@@ -1,7 +1,7 @@
 {extend name="./layout" /}
 {block name="style"}
 <style type="text/css">
-#app{background:url('__PUBLIC__/img/bgi.svg') no-repeat center;background-size: cover;}
+#app{background: url(__PUBLIC__/img/bgi.svg) center center/cover;}
 </style>
 {/block}
 {block name="body"}
@@ -30,15 +30,10 @@
 {/block}
 {block name="js"}
 <script type="text/javascript">
-Do('form', () => {
-    $('#form').isForm();
-    $('#captcha').click(function () {
-        $(this).attr("src", "/captcha.html?rnd=" + Math.random())
-    });
-    NProgress.start();
-    setTimeout(function () {
-        NProgress.done();
-    },1000);
+Do('form',() => {
+    var captcha = (dom)=>{$(dom).attr("src", "/captcha.html?rnd=" + Math.random())}
+    $('#form').isForm((rel)=>{200!=rel.code&&captcha("#captcha")});
+    $('#captcha').click(function () {captcha(this)});
 })
 </script>
 {/block}

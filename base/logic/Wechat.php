@@ -1,85 +1,187 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
- * 微信服务
+ * @author pillar<ltmn@qq.com>
+ * 微信公众号和小程序服务
  */
 namespace base\logic;
-use base\model\SystemApps;
-use base\model\SystemAppConfig;
-use base\model\SystemAppsToken;
-use think\Request;
-use EasyWeChat\Factory;
-use Exception;
 
-class Wechat
+use base\model\SystemAppsClient;
+use think\Request;
+use think\Service;
+use think\facade\Config;
+use EasyWeChat\OpenPlatform\AuthorizerAccessToken;
+use EasyWeChat\OpenPlatform\Application as OpenPlatform;
+use EasyWeChat\OfficialAccount\Application as Official;
+use EasyWeChat\MiniApp\Application as MiniApp;
+
+class Wechat extends Service
 {
     protected $request;
-    protected $order     = ['trade_type' => 'JSAPI'];
-    protected $jsApiList = ["checkJsApi","invokeMiniProgramAPI","launchMiniProgram","hideMenuItems",'showMenuItems','hideAllNonBaseMenuItem','showAllNonBaseMenuItem','scanQRCode',"onMenuShareTimeline","onMenuShareAppMessage","closeWindow","getNetworkType","previewImage","onVoiceRecordEnd","onVoicePlayEnd",'chooseWXPay','chooseCard','openCard','addCard','openAddress','chooseImage','previewImage','uploadImage','downloadImage','getLocalImgData'];
-    protected $apps_id  = 0;
-    protected $platform  = false;
-    protected $config    = [];
+    protected $api;
+    protected $config; //开发平台配置
+    protected $client; //租户应用配置
+    protected $openPlatform = false;
+    protected $jssdk = ["checkJsApi","invokeMiniProgramAPI","launchMiniProgram","hideMenuItems",'showMenuItems','hideAllNonBaseMenuItem','showAllNonBaseMenuItem','scanQRCode',"onMenuShareTimeline","onMenuShareAppMessage","closeWindow","getNetworkType","previewImage","onVoiceRecordEnd","onVoicePlayEnd",'chooseWXPay','chooseCard','openCard','addCard','openAddress','chooseImage','previewImage','uploadImage','downloadImage','getLocalImgData'];
+    protected $data  = [];
 
-    public function __construct(Request $request,$apps_id = 0)
+    public function __construct(Request $request)
     {
         $this->request  = $request;
-        $this->config   = app('config')->get('config');
-        $this->apps_id  = $apps_id ?: ($this->request->apps->id ?? 0);
+    }
+
+    /**
+     * 开放平台实例
+     * @return object
+     */
+    public function openPlatform(){
+        try {
+            $wechat_open = Config::get('config.wechat_open');
+            $config = [
+                'app_id'  => $wechat_open['app_id'],
+                'secret'  => $wechat_open['secret'],
+                'token'   => $wechat_open['token'],
+                'aes_key' => $wechat_open['aes_key'],
+                'http'    => [
+                    'timeout' => 5,
+                    'retry'   => true, 
+                ]
+            ]; 
+            return new OpenPlatform($config);
+        } catch (\Exception $e) {
+            return abort(11003,$e->getMessage());
+        }
+    }
+    
+    /**
+     * 开放平台接入测试实例
+     * @param boolean $is_officialAccess
+     * @param string|null $appid
+     * @return void
+     */
+    public function testOpenPlatform($is_officialAccess = false,string $appid = null){
+        try {
+            $app = $this->openPlatform();
+            $account = $app->getAccount();
+            $config  = ['app_id' => $account->getAppId(),'secret' => $account->getSecret(),'token' => $account->getToken(),'aes_key' => $account->getAesKey()];  
+            $componentAccessToken  = $app->getComponentAccessToken();
+            $authorizerAccessToken =  new AuthorizerAccessToken($appid,$componentAccessToken->getToken());
+            if($is_officialAccess){
+                return $app->getOfficialAccount($authorizerAccessToken,$config)->getServer();
+            }else{
+                return $app->getMiniApp($authorizerAccessToken,$config)->getServer();
+            }
+        } catch (\Exception $e) {
+            exitjson(11003,$e->getMessage());
+        }
+    }
+
+    /**
+     * 拼接授权地址
+     * @param boolean $url
+     * @param integer $auth_type
+     * @return string
+     */
+    public function getAuthorizationUrl($url = false,$auth_type = 3){
+        $app     = $this->openPlatform();
+        $api     = $app->getClient();
+        $account = $app->getAccount();
+        $componentAccessToken = $app->getComponentAccessToken()->getToken(); //第三方平台component_access_token
+        $response = $api->post('/cgi-bin/component/api_create_preauthcode',['json' => [
+            'component_access_token' => $componentAccessToken,
+            'component_appid'        => $account->getAppId()
+        ]]);
+        $content = $response->toArray();
+        if(isset($content['errcode'])){
+            return abort($content['errcode'],$content['errmsg']);
+        }
+        $queries = [
+            'component_appid' => $account->getAppId(),
+            'pre_auth_code'   => $content['pre_auth_code'],
+            'redirect_uri'    => $url,
+            'auth_type'       => $auth_type,
+        ];
+        return 'https://mp.weixin.qq.com/cgi-bin/componentloginpage?'.http_build_query($queries);
+    }
+
+    /**
+     * 开放平台授权应用信息
+     * @param boolean $url
+     * @param integer $auth_type
+     * @return string
+     */
+    public function getAuthorizerInfo($appid){
+        $app     = $this->openPlatform();
+        $api     = $app->getClient();
+        $account = $app->getAccount();
+        $componentAccessToken = $app->getComponentAccessToken()->getToken(); //第三方平台component_access_token
+        //获取授权预授权码pre_auth_code
+        $response = $api->post('/cgi-bin/component/api_get_authorizer_info',['json' => [
+            'component_access_token' => $componentAccessToken,
+            'component_appid'        => $account->getAppId(),
+            'authorizer_appid'       => $appid
+        ]]);
+        $content = $response->toArray();
+        if(isset($content['errcode'])){
+            return abort($content['errcode'],$content['errmsg']);
+        }
+        return $content;
     }
 
      /**
-     * 微信开放平台配置 https://open.weixin.qq.com
+     * 读取配置
      * @return void
      */
-    public function open(){
-        return Factory::openPlatform($this->config['we_open']);
-    }
-
-    /**
-     * 是否是总后台配置信息
-     * @param boolean $platform
-     */
-    public function platform(bool $platform = true){
-        $this->platform  = $platform;
-        return $this;
-    }
-
-    /**
-     * 编译生成JSSDK配置
-     * @param array $jsApiList
-     */
-    public function jsApiList($jsApiList = []){
-        $jsApiList = $jsApiList ?: $this->$jsApiList;
-        return self::app()->jssdk->buildConfig($jsApiList,false);
-    }
-
-    /**
-     * 公众号
-     * @return void
-     */
-    public function mp(bool $platform = false)
-    {
-        self::platform($platform); //是否平台
-        if($this->platform  == true){
-            return Factory::officialAccount($this->config['we_account']);
-        }
-        if($this->weapp_id){
-            $weapp = SystemApps::where(['id' => $weapp_id])->find();
-            if(empty($weapp) || empty($weapp->mp_appid)){
-                return false;
+    private function getClient($type = 'api'){
+        try {
+            switch ($type) {
+                case 'wechatapp':
+                    $this->client = SystemAppsClient::where(['title' => $type])->apps()->find();
+                    break;
+                case 'wechatmp':
+                    $this->client = SystemAppsClient::where(['title' => $type])->apps()->find();
+                    break;
+                case 'admin':
+                    $this->client = (object)Config::get('config.wechat_account');
+                    $this->client->title = 'admin';
+                    break;
+                default:
+                    $this->client = $this->request->client;
+                    break;
             }
-            if($weapp->miniapp->is_openapp){
-                return Factory::officialAccount(['app_id' => $weapp->mp_appid,'secret' => $weapp->mp_secret,'token' => $weapp->mp_token,'aes_key' => $weapp->mp_aes_key]);
-            }else{
-                $refreshToken = SystemAppsToken::refreshToken($weapp->id,$weapp->mp_appid);
-                if(!$refreshToken){
-                    return false;
+            if(empty($this->client) || empty($this->client->appid)){
+                abort(11001,'API微信接入配置有误');
+            }
+            $this->openPlatform = $this->client->app->config['is_open_wechat']??false;
+            if($this->openPlatform){
+                if(empty($this->client->config)){
+                    exitjson(11001,'应用未授权,请先授权');
                 }
-                return self::open()->officialAccount($weapp->mp_appid,$refreshToken['refreshToken']);
+                $expires_in = time()-$this->client->update_time;
+                if($expires_in > 7200){
+                    $rel = $this->openPlatform()->refreshAuthorizerToken($this->client->appid,$this->client->config['authorizer_refresh_token']);
+                    if(isset($rel['errcode'])){
+                        exitjson($rel['errcode'],$rel['errmsg']);
+                    }
+                    $authorizer = $this->client->config;
+                    $authorizer['expires_in']               = $rel['expires_in'];
+                    $authorizer['authorizer_access_token']  = $rel['authorizer_access_token'];
+                    $authorizer['authorizer_refresh_token'] = $rel['authorizer_refresh_token'];
+                    $this->client->update_time  = time();
+                    $this->client->save();
+                    $this->client->config = $authorizer;
+                }
+            }else{
+                if(empty($this->client->secret)){
+                    exitjson(11001,'app_secret未配置');
+                }
+
             }
+            return $this;
+        } catch (\Exception $e) {
+            exitjson(10001,$e->getMessage());
         }
     }
 
@@ -87,178 +189,121 @@ class Wechat
      * 小程序服务
      * @return void
      */
-    public function app()
+    public function data(array $data = [],string $type ='api')
     {
-        $weapp = SystemApps::where(['id' => $this->weapp_id])->find();
-        if(empty($weapp) || empty($weapp->miniapp_appid)){
-            return false;
-        }
-        if($weapp->miniapp->is_openapp){
-            return Factory::miniProgram(['app_id' => $weapp->miniapp_appid,'secret' => $weapp->miniapp_secret]);
-        }else{
-            $refreshToken = SystemAppsToken::refreshToken($weapp->id,$weapp->miniapp_appid);
-            if(!$refreshToken){
-                return false;
-            }
-            return self::open()->miniProgram($weapp->miniapp_appid,$refreshToken['refreshToken']);
-        }
-    }
-
-    /**
-     * 以下是支付服务
-     * ##############################################
-     * 生成订单号
-     * @param string $order
-     * @return void
-     */
-    public function orderNo(string $order_no = ''){
-        $this->order['out_trade_no'] =  $order_no;
-        return $this;
-    }
-
-    /**
-     * 支付回调网址
-     * @param string $url
-     * @return void
-     */
-    public function notifyUrl(string $url){
-        $this->order['notify_url'] =  $url;
-        return $this;
-    } 
-
-    /**
-     * 买单金额
-     * @param float $money 元
-     * @return void
-     */
-    public function amount(float $amount){
-        $this->order['total_fee'] =  $amount*100;
-        return $this;
-    } 
-
-    /**
-     * 发起支付的OPNDID
-     */
-    public function openid(string $openid){
-        $this->order['openid'] =  $openid;
-        return $this;
-    }
-    
-    /**
-     * 发起支付内容说明
-     */
-    public function body(string $body){
-        $this->order['body'] =  $body;
-        return $this;
-    }
-
-    /**
-     * 是否服务商
-     */
-    public function isp(string $mchid){
-        $this->order['sub_mchid'] =  $mchid;
-        return $this;
-    }
-
-    /**
-     * 微信支付统一下单参数
-     * mchid //商户号（空是正常支付,不为空是微信服务商模式支付）（非必填）
-     */
-    public function order(array $data){
-        $this->order  = array_merge($this->order,$data);
-        return $this;
-    }
-
-    /**
-     * 通知处理
-     * @param integer $weapp_id
-     * @param boolean $weapp
-     * @return void
-     */
-    public function notify($callback,bool $is_weapp = true){
-        try{
-            $response = self::wepay($is_weapp)->handlePaidNotify($callback);
-            return $response->send();
-        }catch (Exception $e) {
-            exitjson(403,$e->getMessage());
-        }
-    }
-
-    /**
-     * 支付
-     * @return void
-     */
-    public function payment(bool $is_weapp = true)
-    {
-        try{
-            if($this->order['trade_type'] == 'JSAPI' && empty($this->order['openid'])){
-                exitjson(403,'JSAPI模式下,缺少openid参数');
-            }
-            $wechat = self::wepay($is_weapp);
-            $result = $wechat->order->unify($this->order);
-            if($result['return_code'] == 'SUCCESS')
-            {
-                if($result['result_code'] == 'SUCCESS')
-                {
-                    if($this->order['trade_type'] == 'JSAPI')
-                    {
-                        return $wechat->jssdk->sdkConfig($result['prepay_id']);
-                    }else{
-                        return $result;
-                    }
+        $this->getClient($type);
+        try {
+            $this->data = array_merge($this->data,$data);
+            if($this->openPlatform){
+                $app = $this->openPlatform();
+                $authorizerAccessToken = new AuthorizerAccessToken($this->client->appid,$app->getComponentAccessToken()->getToken());
+                if($this->client->title == 'wechatapp'){
+                    $this->api = $app->getMiniApp($authorizerAccessToken);
                 }else{
-                    exitjson(403,$result['err_code_des']);
+                    $this->api = $app->getOfficialAccount($authorizerAccessToken);
+                }
+                $account = $app->getAccount();
+                if(isset($this->data['component_appid'])){
+                    $this->data['component_appid']        = $account->getAppId();
+                }
+                if(isset($this->data['component_access_token'])){
+                    $this->data['component_access_token'] = $authorizerAccessToken->getToken();
                 }
             }else{
-                exitjson(403,$result['return_msg']);
+                $config = [
+                    'app_id'  => $this->client->appid,
+                    'secret'  => $this->client->secret,
+                    'token'   => $this->client->token,
+                    'aes_key' => $this->client->aes_key,
+                    'http'    => ['timeout' => 5,'retry' => true]
+                ];
+                $this->api = $this->client->title == 'wechatapp' ? new MiniApp($config) : new Official($config);
             }
-        }catch (Exception $e) {
-            exitjson(403,$e->getMessage());
+            if(isset($this->data['appid'])){
+                $this->data['appid']  = $this->client->appid;
+            }
+            if(isset($this->data['secret'])){
+                $this->data['secret'] = $this->client->secret;
+            } 
+            return $this;
+        } catch (\Exception $e) {
+            exitjson(10001,$e->getMessage());
         }
     }
     
     /**
-     * 小程序发起支付类型
+     * 返回实例
      * @return void
      */
-    public function wepay(bool $is_weapp = true)
+    public function new(){
+        return $this->api;
+    }
+
+    /**
+     * POST接口Body快捷入口
+     * @param string $uri
+     * @return void
+     */
+    public function postBody(string $uri,bool $getBody = false){
+        $this->data = ['body' => $this->data];
+        return $this->post($uri,$getBody);
+    }
+
+    /**
+     * POST接口Json快捷入口
+     * @param string $uri
+     * @return void
+     */
+    public function postJson(string $uri,bool $getBody = false){
+        $this->data = ['json' => $this->data];
+        return $this->post($uri,$getBody);
+    }
+
+    /**
+     * POST接口xml快捷入口
+     * @param string $uri
+     * @return void
+     */
+    public function postXml(string $uri,bool $getBody = false){
+        $this->data = ['xml' => $this->data];
+        return $this->post($uri,$getBody);
+    }
+
+    /**
+     * POST接口
+     * @return void
+     */
+    public function post(string $uri,bool $getBody = false)
     {
-        try{
-            //平台发起支付
-            if($this->platform  == true){
-                return Factory::payment($this->config['we_pay']);
+        try {
+            $response = $this->api->getClient()->post($uri,$this->data );
+            if($getBody){
+                return $response;
+            }else{
+                $content  = $response->toArray();
+                return apidata($content['errcode']??200,$content['errmsg']??'',$content);
             }
-            //应用发起支付
-            if($this->weapp_id){
-                $config = SystemAppConfig::config($this->weapp_id);
-                if(empty($config)){
-                    exitjson(403,'请确认微信支付配置是否有问题');
-                }
-                $weapp = SystemApps::field('miniapp_appid,mp_appid,is_psp,psp_appid')->where(['id' => $this->weapp_id])->find();
-                if(empty($is_weapp)){
-                    if(empty($weapp->mp_appid)){
-                        exitjson(403,'未开通公众号支付');
-                    }
-                    $config['app_id'] = $weapp->mp_appid;
-                }else{
-                    if(empty($weapp->miniapp_appid)){
-                        exitjson(403,'未开通小程序支付');
-                    }
-                    $config['app_id'] = $weapp->miniapp_appid;
-                }
-                if(empty($this->order['sub_mchid'])){
-                    return Factory::payment($config);
-                }else{
-                    if($weapp->is_psp && empty($weapp->psp_appid)){
-                        exitjson(403,'未配置服务商APPID');
-                    }
-                    $config['app_id'] = $weapp->psp_appid;
-                    return Factory::payment($config)->setSubMerchant($this->order['sub_mchid'],empty($is_weapp) ? $weapp->mp_appid : $weapp->miniapp_appid);
-                }
+        } catch (\Exception $e) {
+            exitjson(10001,$e->getMessage());
+        }
+    }
+
+    /**
+     * Get接口
+     * @return void
+     */
+    public function get(string $uri,bool $getBody = false)
+    {
+        try {
+            $response = $this->api->getClient()->get($uri,['query' => $this->data]);
+            if($getBody){
+                return $response;
+            }else{
+                $content = $response->toArray();
+                return apidata($content['errcode']??200,$content['errmsg']??'',$content);
             }
-            exitjson(403,'未找到支付发起支付的应用');
-        }catch (Exception $e) {
-            exitjson(403,$e->getMessage());
+        } catch (\Exception $e) {
+            exitjson(10001,$e->getMessage());
         }
     }
 }

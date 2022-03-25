@@ -1,8 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
+ * @author pillar<ltmn@qq.com>
  * 应用管理
  */
 namespace platform\admin\controller;
@@ -63,7 +64,7 @@ class Apps extends Common{
             if(!$app){
                 return enjson(0,'未找到应用');
             }
-            $data['tenant_id'] = $app->id;
+            $data['tenant_id'] = $param['tenant_id'];
             $data['app_id']    = $param['app_id'];
             $data['title']     = $param['title'];
             $data['about']     = $param['about'];

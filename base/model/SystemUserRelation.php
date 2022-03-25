@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 
  * 用户关系
  */
@@ -87,7 +87,7 @@ class SystemUserRelation extends BaseModel{
         $data = [];
         $i = 0;
         foreach ($layer as $value) {
-            $data[$i]['name']       = $value->user->nickname;
+            $data[$i]['name']       = $value->user->nickname.' ( '.($value->user->phone??'未绑定').' )';
             $data[$i]['title']      = $value->user->invite_code;
             $data[$i]['id']         = $value['uid'];
             $data[$i]['isParent']   = self::where(['parent_id' => $value->uid,'layer' => 1])->count() ? true : false;

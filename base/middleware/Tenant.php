@@ -1,19 +1,17 @@
 <?php
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
- * 
+ * @author pillar<ltmn@qq.com>
  * 客户中间件
  */
-
 namespace base\middleware;
 
 use think\App;
 use think\facade\Request;
 use think\facade\View;
-
+use base\model\SystemApps;
 class Tenant
 {
 
@@ -46,11 +44,22 @@ class Tenant
         }
         if (empty($this->app->tenant->getLogin())) {
             $this->app->tenant->clearLogin();
-            return redirect((string)url('tenant/index/login'));
+            $script = '<script type="text/javascript">if(top.location.href!=self.location.href){top.location="'.(string)url('tenant/index/logout').'"}else{window.location.href="'.(string)url('tenant/index/logout').'"}</script>';
+            return response($script);
         }
         $request->tenant = $this->app->tenant->getLogin();
         $request->apps   = $this->app->tenant->getApps();
-        View::assign(['tenant' => $request->tenant, 'apps' => $request->apps,'web' => $request->web,'configs' => (array)$request->configs,'breadcrumb' => $this->breadcrumb()]);
+        $request->app    = $request->apps?$request->apps->app:false;
+        if($request->app && !isset(array_flip(SYSAPP)[$module]) && $module != $request->app->appname){
+            abort(404,'请先开通应用,已开通的需要先切换管理。');
+        }
+        //判断过期应用
+        if($request->apps && $request->apps->getData('end_time') <= time()){
+            $this->app->tenant->clearApps();
+            SystemApps::where(['id' =>$request->apps->id])->update(['is_lock' => 1]);
+            abort(404,'你的应用已于 '.$request->apps->end_time.' 过期,请先续费');
+        }
+        View::assign(['tenant' => $request->tenant,'apps' => $request->apps,'app' => $request->app,'web' => $request->web,'configs' => (array)$request->configs,'breadcrumb' => $this->breadcrumb()]);
         return $next($request);
     }
 

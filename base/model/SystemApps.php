@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 会员应用管理
  */
 
@@ -29,7 +29,15 @@ class SystemApps extends BaseModel
      */
     public function app()
     {
-        return $this->hasOne('SystemApp', 'id', 'app_id');
+        return $this->hasOne('SystemApp', 'id', 'app_id')->cache(true);
+    }
+
+    /**
+     * 读取应用配置信息
+     */
+    public function client()
+    {
+        return $this->hasMany('SystemAppsClient','apps_id');
     }
 
     /**
@@ -37,7 +45,7 @@ class SystemApps extends BaseModel
      */
     public function tenant()
     {
-        return $this->hasOne('SystemTenant', 'id', 'tenant_id');
+        return $this->hasOne('SystemTenant', 'id', 'tenant_id')->cache(true);
     }
 
     /**
@@ -45,7 +53,7 @@ class SystemApps extends BaseModel
      */
     public function user()
     {
-        return $this->hasOne('SystemUser', 'id', 'uid');
+        return $this->hasOne('SystemUser', 'id', 'uid')->cache(true);
     }
 
     /**

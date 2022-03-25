@@ -4,10 +4,17 @@
 // +----------------------------------------------------------------------
 return [
     // 默认磁盘
-    'default'  => env('filesystem.driver','local'),
+    'default'  => env('filesystem.driver','public'),
     'filesize' => '10', //MB
-    'fileext'  => 'jpeg,jpg,gif,bmp,png,doc,xls,mp4,m4a,mp3,aac', //文件类型
-    'filemime' => 'image/jpeg,image/png,image/gif,image/webp,video/mp4,audio/mpeg,audio/midi,audio/mp4a,audio/x-m4a,audio/ogg,video/webm,audio/aac,audio/x-aac,audio/wav,audio/x-wav,audio/aiff',
+    'fileext'  => 'jpeg,jpg,gif,bmp,png,pem,doc,docx,xls,xlsx,ppt,pptx,pdf,mp4,m4a,mp3,aac', //文件类型
+    'filemime' => 'image/jpg,image/jpeg,image/png,image/gif,audio/mpeg,image/webp,text/plain,application/octet-stream,
+                video/mp4,audio/mpeg,audio/midi,audio/mp4a,audio/x-m4a,audio/ogg,video/webm,audio/aac,audio/x-aac,audio/wav,audio/x-wav,audio/aiff,
+                application/pdf,application/zip,
+                application/msword,
+                application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                application/vnd.ms-excel,
+                application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,
+                application/vnd.openxmlformats-officedocument.presentationml.presentation',
     // 磁盘列表
     'disks'   => [
 
@@ -47,7 +54,7 @@ return [
         'qcloud' => [
             'type'            => 'qcloud',
             'region'          => 'ap-beijing', //bucket 所属区域 英文
-            'appId'           => '', // 域名中数字部分
+            'appId'           => '', //域名中数字部分
             'secretId'        => '',
             'secretKey'       => '',
             'bucket'          => '',

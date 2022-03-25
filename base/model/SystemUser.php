@@ -1,13 +1,14 @@
 <?php
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 用户表
  */
 namespace base\model;
 use base\BaseModel;
+use invite\Invite;
 
 class SystemUser extends BaseModel{
    
@@ -18,7 +19,7 @@ class SystemUser extends BaseModel{
      */
     public static function onAfterInsert($data)
     {
-        $data->invite_code = en_invite_code($data->id);
+        $data->invite_code = Invite::enCode($data->id);
         return $data->save(); 
     }
 
@@ -33,14 +34,22 @@ class SystemUser extends BaseModel{
             if(validate()->isMobile($value)){
                 $query->where('phone','=', $value);
             }else{
-                $value = de_invite_code(strtoupper($value));
-                if($value ){
-                    $query->where('id','=', $value);
-                }else{
-                    $query->where('nickname','like','%'.$value.'%');
-                }
+                $query->where('nickname','like','%'.$value.'%');
             }
         }
+    }
+
+
+    //用户头像
+    public function getFaceAttr($value)
+    {
+        return $value?:DAMAIN.'common/img/nickname.png';
+    }
+
+    //用户昵称
+    public function getNicknameAttr($value)
+    {
+        return $value?:'匿名用户';
     }
 
     /**
@@ -51,11 +60,35 @@ class SystemUser extends BaseModel{
         if(empty($invite_code)){
             return;
         }
-        $uid = de_invite_code(strtoupper($invite_code));
+        $uid = Invite::deCode($invite_code);
         if(empty($uid)){
             return;
         }
         $invite = self::apps()->where(['id' => $uid])->field('id')->find();
         return $invite->id ?? false;
+    }
+
+    /**
+     * 创建微信用户
+     * @param string  $invite_code  邀请码
+     */
+    public static function addWechatUser($data){
+        $rel = self::apps()->where(['unionid' => $data['unionid'],'is_delete' => 0])->find();
+        if($rel){
+            if($rel->is_lock){   //被锁定
+                return false;
+            }
+            return $rel;
+        }
+        $data['apps_id'] = $data['apps_id'];
+        $data['unionid'] = $data['unionid'];
+        $result = self::create($data);
+        if($result && !empty($data['invite'])){
+            $invite = self::isInvite($data['invite']);
+            if($invite){
+                SystemUserRelation::addLayer($result->id,$invite);
+            }
+        }
+        return $result;
     }
 }

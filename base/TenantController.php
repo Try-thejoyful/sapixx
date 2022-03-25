@@ -1,12 +1,11 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 租户础控制器
  */
-
 namespace base;
 
 use base\model\SystemUser;
@@ -31,18 +30,24 @@ class TenantController extends BaseController
    /**
      * 租户端搜索用户公共方法
      */
-    public function slectUser(){ 
+    public function selectUser(){ 
         if(IS_AJAX){
             $keyword = $this->request->param('keyword/s');
-            if(empty($keyword)){
-                return enjson(204);
-            }
-            $list = SystemUser::apps()->withSearch(['keyword'],['keyword' => $keyword])->where(['is_delete' => 0,'is_lock'=> 0])->hidden(['safe_password','password'])->limit(5)->select();
-            $list->filter(function($value){
-                $value->text = $value->nickname.($value->phone?'[Tel:'.$value->phone.']':'');
-                return $value;
-            });
+            $page    = $this->request->param('page/d',1);
+            $list = SystemUser::apps()->withSearch(['keyword'],['keyword' => $keyword])->where(['is_delete' => 0,'is_lock'=> 0])->field(['id','apps_id','invite_code','face','nickname','phone'])->page($page,10)->select();
             return enjson(200,$list->toArray());
+        }
+    }
+
+    /**
+     * 文件统一上传服务
+     */
+    public function upload(){
+        if(IS_POST){
+            $private = $this->request->param('private/d',0);
+            return json($this->app->upload->start($private?true:false,'tenant'));
+        }else{
+            $this->error('Not Found',404);
         }
     }
 }

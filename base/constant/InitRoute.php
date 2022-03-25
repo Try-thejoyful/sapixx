@@ -1,21 +1,20 @@
 <?php
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
- * 
+ * @author pillar<ltmn@qq.com>
  * API访问全局入口控制
  */
 
 declare(strict_types=1);
 
 namespace base\constant;
-use Closure;
 use think\App;
-use think\Response;
-use think\Request;
 use think\facade\Config;
+use filter\Filter;
+use Hashids\Hashids;
+use base\model\SystemAppsClient;
 
 /**
  * API解析到指定的应用
@@ -33,6 +32,12 @@ class InitRoute
     protected $name;
 
     /**
+     * 应用三方库
+     * @var string
+     */
+    protected $composer;
+    
+    /**
      * 应用路径
      * @var string
      */
@@ -42,7 +47,7 @@ class InitRoute
      * 是否API
      * @var string
      */
-    protected $isApi;
+    protected $is_api;
 
     /**
      * API版本
@@ -50,18 +55,12 @@ class InitRoute
      */
     protected $version;
 
-    /**
-     * 系统应用
-     * @var array
-     */
-    protected $sapixx  = ['admin','tenant','apis','index','install'];
-    
     public function __construct(App $app)
     {
         $this->app     = $app;
         $this->path    = $this->app->request->pathinfo();
         $pathinfo      = explode('/',$this->path);
-        $this->isApi   = trim(strtolower(reset($pathinfo)));
+        $this->is_api  = trim(strtolower(current($pathinfo)));
         $this->version = trim(strtolower(next($pathinfo) ?: ''));
         $this->name    = trim(strtolower(next($pathinfo) ?: ''));
     }
@@ -69,38 +68,43 @@ class InitRoute
     /**
      * 多应用解析
      * @access public
-     * @param Request $request
-     * @param Closure $next
-     * @return Response
      */
-    public function handle($request, \Closure $next)
+    public function handle()
     {
         $this->checkInstall();
-        $this->apiDomain(); 
-        if ($this->isApi == 'api') {
-            $this->parseAppApi();  //REST-API
+        $this->setDomain();
+        if ($this->is_api == 'api') {
+            $this->parseApi();
         } else {
-            $this->parseSysApp();  //系统应用
-        }
-        return $next($request);
+            $this->parseSapixx();
+            $this->parseWeb();
+        } 
+        $this->LoadAppComposer();
     }
 
     /**
      * 解析多应用API
      * @return bool
      */
-    protected function parseAppApi(): bool
+    protected function parseApi(): bool
     {
-        if (empty($this->version) || !preg_match("/^[v]\d{1}?(\.(0|[1-9]\d?)){1,2}$/", $this->version)) {
+        //是否为应用API配置独立的访问域名
+        $api_sub_domain = Config::get('api.api_sub_domain');
+        if (!empty($api_sub_domain) && $api_sub_domain != $this->app->request->domain()) {
+            abort(404,'当前访问非API有效域名');
+        }
+        //检测API规则
+        if (empty($this->version) || !preg_match('/((^([a-zA-Z]*)$)|(^[v]\d{1}?(\.(0|[1-9]\d?)){1,2})$)/',$this->version)) {
             exitjson(404, 'API版本规则不正确,仅支持(v1.x)');
         }
+        //检查API路径
         if (empty($this->name) || !is_dir($this->app->getBasePath() . $this->name . DS)) {
             exitjson(404, '未找到应用');
         }
-        $method = $this->app->request->param('method/s');  //获取接口地址
         Config::set(['controller_layer' => 'api' . DS . str_replace('.', '_', $this->version)], 'route');
         $this->app->http->name($this->name);
-        $this->app->request->setPathinfo($method ?: ltrim(substr($this->path, strlen($this->isApi . '/' . $this->version . '/' . $this->name)), '/'));
+        $this->app->request->setPathinfo(ltrim(substr($this->path, strlen($this->is_api . '/' . $this->version . '/' . $this->name)), '/'));
+        $this->composer = $this->name.DS;
         return true;
     }
 
@@ -108,22 +112,77 @@ class InitRoute
      * 解析系统API
      * @return bool
      */
-    protected function parseSysApp(): bool
+    protected function parseSapixx(): bool
     {
-        $appname = $this->isApi ?: Config::get('app.default_app');
-        if(in_array($appname,$this->sapixx)){
+        //解析多域名
+        $bind = $this->app->config->get('app.domain_bind',[]);
+        if (!empty($bind)) {
+            $subDomain = $this->app->request->subDomain();
+            $domain    = $this->app->request->host(true);
+            if (isset($bind[$domain])) {
+                $appname = $bind[$domain];
+            } elseif (isset($bind[$subDomain])) {
+                $appname = $bind[$subDomain];
+            }else{
+                abort(404,'未找到域名解析应用');
+            }
+            $appname = $this->is_api=='apis'?'apis':$appname;
+        }else{
+            $appname = $this->is_api ?: Config::get('app.default_app');
+        }
+        //判断是否系统应用
+        if(isset(array_flip(SYSAPP)[$appname])){
             $is_apis = $this->setAppsPath($appname);
             if ($appname == 'apis' && $is_apis) {
-                if (empty($this->version) || !preg_match('/^[A-Za-z0-9][\w|\.]*$/', $this->version)) {
+                if (empty($this->version) || !preg_match('/((^([a-zA-Z]*)$)|(^[v]\d{1}?(\.(0|[1-9]\d?)){1,2})$)/',$this->version)) {
                     exitjson(403, 'API版本规则错误');
                 }
-                $method = $this->app->request->param('method/s');  //获取接口地址
-                Config::set(['controller_layer' => str_replace('.', '_', $this->version)], 'route');  //设置控制器版本目录
+                Config::set(['controller_layer' => 'controller'.DS.str_replace('.', '_', $this->version)], 'route');
                 $this->app->http->name($appname);
-                $this->app->request->setPathinfo($method ?: ltrim(substr($this->path, strlen($appname . '/' . $this->version)), '/'));
+                $this->app->request->setPathinfo(ltrim(substr($this->path, strlen($appname . '/' . $this->version)), '/'));
             }
+        }else{
+            $this->composer = $appname.DS;
         }
         return true;
+    }
+
+    /**
+     * 解析WEB路径
+     */
+    protected function parseWeb()
+    {
+        if($this->is_api == 'web' && !$this->app->request->is_domain){
+            if (empty($this->version) || !preg_match('/^([a-zA-Z0-9]){6}$/',$this->version)) {
+                abort(404,'未找到你访问的服务');
+            }
+            $hashids = new Hashids(config('api.jwt_salt'),6,config('api.safeid_meta'));
+            $client_id = $hashids->decode($this->version);
+            if(empty($client_id[0])){
+                abort(404,'你访问的URL不存在');
+            }
+            $client = SystemAppsClient::where(['id' => $client_id[0]])->cache(true)->find();
+            if(empty($client)){
+                abort(404,'你访问的URL不存在');
+            }
+            //检测是否设置了子域名
+            if(!empty($client->domain)){
+                redirect('//'.$client->domain)->send() or die;
+            }
+            $this->app->request->client = $client;
+            $this->app->http->name($client->app->appname);
+            Config::set(['controller_layer' => 'web'.DS.$client->title],'route');
+            Config::set(['view_path' => PATH_APP.$client->app->appname.DS.'web' . DS.'view'.DS.$client->title.DS], 'view'); 
+            $this->app->request->setPathinfo(ltrim(substr($this->path,strlen($this->is_api.'/'.$this->version)),'/'));
+        }
+    }
+
+    /**
+     * 多域名解析
+     */
+    private function setDomain()
+    {
+        $this->app->request->is_domain = false;
     }
 
     /**
@@ -132,32 +191,17 @@ class InitRoute
      */
     protected function setAppsPath($appname): bool
     {
-        $path = PATH_SAPIXX . $appname . DS;
+        $path = PATH_SAPIXX.$appname.DS;
         if (!is_dir($path)) {
             return false;
         }
         $this->app->http->path($path); 
-        Config::set(['app_namespace' => 'platform\\' . $appname], 'app'); 
+        $this->app->setAppPath($path);
+        Config::set(['app_namespace' => 'platform\\'.$appname], 'app'); 
         Config::set(['view_path' => $path . 'view' . DS], 'view'); 
         return true;
     }
 
-    /**
-     * 判断API域名是否正确
-     * @return bool
-     */
-    protected function apiDomain(): bool
-    {
-        if ($this->isApi == 'api' || $this->isApi == 'apis') {
-            $api_sub_domain = Config::get('api.api_sub_domain');
-            if (!empty($api_sub_domain) && $api_sub_domain != $this->app->request->domain()) {
-                exitjson(404,'当前访问非API有效域名');
-            }
-        }
-        return true;
-    }
-
-    
     /**
      * 检查是否已经正常安装系统
      */
@@ -165,7 +209,18 @@ class InitRoute
     {
         if (!file_exists(PATH_RUNTIME."install.lock")) {
             Config::set(['default_app' => 'install'],'app');
-            $this->isApi = 'install';
+            $this->is_api = 'install';
+        }
+    }
+
+    /**
+     * 载入应用独立资源包
+     */
+    private function LoadAppComposer()
+    {
+        $autoLoadFile = $this->app->getAppPath().$this->composer.'vendor'.DS.'autoload.php';
+        if(file_exists($autoLoadFile)){
+            require_once $autoLoadFile;
         }
     }
 }

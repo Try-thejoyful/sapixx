@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 常用目录与文件
  */
 namespace util;
@@ -123,7 +123,7 @@ class Dir {
      * @return array
      * 搜索给定地址下目录列表
      */
-    public static function getDir($dir,$except)
+    public static function getDir($dir,$except = [])
     {
         $dirArray[] = NULL;
         if(false != ($handle = opendir($dir))){

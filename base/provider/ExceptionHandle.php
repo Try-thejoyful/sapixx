@@ -79,8 +79,8 @@ class ExceptionHandle extends Handle
         if ($e instanceof HttpException && $request->isAjax()) {
             return enjson(403, $e->getMessage());
         }
-        View::assign(['error_message' => $e->getMessage(), 'httpCode' => $httpCode ?: self::HTTP_SUCCESS]);
-        // 其他错误交给系统处理
-        return parent::render($request, $e);
+        
+        View::assign(['message' => $e->getMessage(),'title' => '友情提示', 'code' => $httpCode ?: self::HTTP_SUCCESS]);
+        return parent::render($request,$e);
     }
 }

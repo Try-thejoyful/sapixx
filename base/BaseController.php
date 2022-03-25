@@ -1,12 +1,11 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 控制器基类
  **/
-
 declare(strict_types=1);
 
 namespace base;
@@ -91,11 +90,7 @@ abstract class BaseController
      * @return void
      */
     public function __call($method, $args){
-        if (IS_DEBUG) {
-            return $this->error('The requested URL '.$method.' was not found on this server.');
-        }else{
-            return $this->error('未找到 '.$method.' 路径');
-        }
+        abort(404,'未找到你请求的URL "'.$method.'" 页面资源');
     }
 
     //设置分页信息
@@ -103,7 +98,6 @@ abstract class BaseController
     {
         return ['list_rows' => $num, 'query' => $query ?: $this->param]; //默认翻页参数
     }
-    
 
     /**
      * 初始化请求配置

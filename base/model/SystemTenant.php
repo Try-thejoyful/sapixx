@@ -1,10 +1,10 @@
 <?php
 
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 
  * 用户管理
  */
@@ -80,7 +80,9 @@ class SystemTenant extends BaseModel
         } else {
             $data['parent_id'] = 0;
             if(empty($data['password'])){
-                $data['password'] = password_hash(md5(123456), PASSWORD_DEFAULT);
+                $data['password'] = password_hash(md5(123456),PASSWORD_DEFAULT);
+            }else{
+                $data['password'] = password_hash(md5($param['password']),PASSWORD_DEFAULT);
             }
             if(empty($data['safe_password'])){
                 $data['safe_password'] = password_hash(md5(substr($param['phone_id'],-6)), PASSWORD_DEFAULT);

@@ -13,7 +13,7 @@ return [
 
     'listen' => [
         'AppInit'   => ['base\constant\InitApp'],
-        'HttpRun'   => [],
+        'HttpRun'   => ['base\constant\InitRoute'],
         'HttpEnd'   => [],
         'LogLevel'  => [],
         'LogWrite'  => [],

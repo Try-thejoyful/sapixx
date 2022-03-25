@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2022 https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 时间快捷类
 **/
 namespace time;
@@ -160,9 +160,9 @@ class Time
      * @param int $day
      * @return int
      */
-    public static function daysAfter($day = 1)
+    public static function daysAfter($day = 1,$nowTime = 0)
     {
-        $nowTime = time();
+        $nowTime = $nowTime?:time();
         return $nowTime + self::daysToSecond($day);
     }
 

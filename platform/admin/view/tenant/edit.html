@@ -22,11 +22,11 @@
             </div>
             <div class="form-group">
                 <label class="form-label">登录密码 <span class="text-gray text-tiny">不填,初始话密码为123456</span></label>
-                <input class="form-input" type="password" name="password"  />
+                <input class="form-input" data-rule="length(6~16)" type="password" name="password"  />
             </div>
             <div class="form-group">
                 <label class="form-label">安全密码 <span class="text-gray text-tiny">不填,初始安全密码为手机号后6位</span</label>
-                <input class="form-input" type="password" name="safe_password" />
+                <input class="form-input" data-rule="integer;length(6)" type="password" name="safe_password" />
             </div>
             <div class="form-group">
                 <button type="submit" class="btn" primary>确定</button>

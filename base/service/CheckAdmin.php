@@ -1,16 +1,17 @@
 <?php
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 后台管理切换Session事件
  */
 
 namespace base\service;
-
-use think\facade\Request;
 use think\facade\Session;
+use think\facade\Request;
+use base\model\SystemApp;
+use code\Code;
 
 class CheckAdmin
 {
@@ -19,13 +20,15 @@ class CheckAdmin
      * 管理员Session名称
      * @var string
      */
-    protected $admin_session_name = 'sapixx_admin';
+    protected $admin_session = 'sapixx_admin';
+    protected $admin_key     = 'sapixx_admin_key';
 
     /**
      * 管理员当前管理的APPID名称
      * @var string
      */
-    protected $apps_session_name = 'sapixx_apps';
+    protected $app_session     = 'sapixx_apps';
+    protected $app_session_key = 'sapixx_apps_key';
 
     /**
      * 构造方法
@@ -34,8 +37,10 @@ class CheckAdmin
      */
     public function __construct()
     {
-        $this->admin_session_name = uuid(5,false,Request::host(true) . "sapixx_admin");
-        $this->apps_session_name = uuid(5,false,Request::host(true) . "sapixx_apps");
+        $this->admin_session   = uuid(5,false,Request::host(true) . "sapixx_admin");
+        $this->admin_key       = uuid(5,false,Request::host(true) . "sapixx_admin_key");
+        $this->app_session     = uuid(5,false,Request::host(true) . "sapixx_app");
+        $this->app_session_key = uuid(5,false,Request::host(true) . "sapixx_app_key");
     }
 
     /**
@@ -45,7 +50,13 @@ class CheckAdmin
      */
     public function getLogin()
     {
-        return Session::has($this->admin_session_name) ? Session::get($this->admin_session_name) : false;
+        if (Session::has($this->admin_session)) {
+            $admin = Code::de(Session::get($this->admin_session),$this->admin_key);
+            if ($admin) {
+                return json_decode($admin);
+            }
+        }
+        return false;
     }
 
 
@@ -55,7 +66,13 @@ class CheckAdmin
      */
     public function setLogin($param)
     {
-        Session::set($this->admin_session_name, ['username'  => $param->username,'last_login_time' =>$param->last_login_time,'last_login_ip' => $param->last_login_ip, 'id' => $param->id]);
+        $data = [
+            'username'        => $param->username,
+            'last_login_time' => $param->last_login_time,
+            'last_login_ip'   => $param->last_login_ip,
+            'id'              => $param->id
+        ];
+        Session::set($this->admin_session,Code::en(json_encode($data),$this->admin_key));
         Session::save();
     }
 
@@ -65,8 +82,8 @@ class CheckAdmin
      */
     public function clearLogin()
     {
-        Session::delete($this->admin_session_name);
-        Session::delete($this->apps_session_name);
+        Session::delete($this->admin_session);
+        Session::delete($this->app_session);
         Session::save();
     }
 
@@ -78,7 +95,14 @@ class CheckAdmin
      */
     public function getApp()
     {
-        return Session::has($this->apps_session_name) ? Session::get($this->apps_session_name) : false;
+        if (Session::has($this->app_session)) {
+            $app = Code::de(Session::get($this->app_session),$this->app_session_key);
+            if ($app) {
+                $app = json_decode($app);
+                return SystemApp::where(['id' => $app->appid])->find();
+            }
+            return false;
+        }
     }
 
     /**
@@ -87,7 +111,7 @@ class CheckAdmin
      */
     public function setApp($param)
     {
-        Session::set($this->apps_session_name,$param);
+        Session::set($this->app_session,Code::en(json_encode($param),$this->app_session_key));
         Session::save();
     }
 
@@ -97,7 +121,7 @@ class CheckAdmin
      */
     public function clearApp()
     {
-        Session::delete($this->apps_session_name);
+        Session::delete($this->app_session);
         Session::save();
     }
 }

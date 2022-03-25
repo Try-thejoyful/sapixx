@@ -28,8 +28,8 @@
         <tr>
             <td class="w60 text-center"><input disabled name="sort" class="form-input text-center" type="text" value="0"  /></td>
             <td>
-                <div class="tile tile-centered w600">
-                    <div class="tile-icon"><img class="w50 rounded img-responsive" src="{$rs.logo}"></div>
+                <div class="tile tile-centered">
+                    <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$rs.logo}"></div>
                     <div class="tile-content">
                         <div class="text-dark">{$rs.name} <span class="text-tiny">v{$rs.var}</span></div>
                         <div class="text-gray">{$rs.about}</div>
@@ -50,8 +50,8 @@
                 <div class="tile tile-centered">
                     <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$rs.logo}"></div>
                     <div class="tile-content">
-                        <div class="text-dark">{$rs.title} <span class="text-tiny">v{$rs.config.var??''}</span></div>
-                        <div class="text-gray">{$rs.config.about??''}</div>
+                        <div class="text-dark">{$rs.title} <span class="text-tiny">v{$rs.config.var??'1.0.0'}</span></div>
+                        <div class="text-gray">{$rs.config.about??'应用 /app/'.$rs.appname.'/config/version.php 配置信息异常'}</div>
                     </div>
                     <div class="tile-action btn-group">
                     {if isset($rs.config.is_admin) && $rs.config.is_admin == 1}
@@ -61,7 +61,7 @@
                     </div>
                 </div>
             </td>
-            <td class="text-center"><span class="tag {$rs.config.is_open_wechat?'tag-success':''}">{$rs.config.open_wechat_text??''}</span></td>
+            <td class="text-center"><span class="tag {$rs.config.is_open_wechat?'tag-success':''}">{$rs.config.open_wechat_text??'应用异常'}</span></td>
             <td class="text-right">{$rs.expire_day}天</td>
             <td class="text-right"><span class="widget-price text-dark">{$rs.price}</span></td>
             <td><a class="act status status-{$rs.is_lock?'':'success'}" href="{:url('app/islock',['id'=>$rs.id])}" title="锁定/解锁">{$rs.locktext}</a></td>

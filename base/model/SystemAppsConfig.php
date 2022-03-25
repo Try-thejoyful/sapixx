@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 用户支付配置表
  */
 
@@ -14,6 +14,15 @@ class SystemAppsConfig extends BaseModel{
 
     protected $json      = ['config'];
     protected $jsonAssoc = true;
+
+    
+     /**
+     * 发布状态
+     */
+    public function send()
+    {
+        return $this->hasOne('SystemAppsRelease','client_id');
+    }
 
    /**
      * 获取配置参数

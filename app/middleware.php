@@ -16,6 +16,4 @@ return [
     // \think\middleware\CheckRequestCache::class,
     //表单令牌
     // \think\middleware\FormTokenCheck::class,
-    //路由初始化
-    \base\constant\InitRoute::class 
 ];

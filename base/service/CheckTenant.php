@@ -1,14 +1,15 @@
 <?php
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
- * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
- * @author: pillar <ltmn@qq.com>
+ * @author pillar<ltmn@qq.com>
  * 租户登录管理
  */
 
 namespace base\service;
 
+use think\facade\Session;
 use think\facade\Cookie;
 use think\facade\Request;
 use base\model\SystemTenant;
@@ -22,25 +23,15 @@ class CheckTenant
      * 租户Session名称
      * @var string
      */
-    protected $tenant_name = 'sapixx_tenant';
-
-    /**
-     * 租户数据秘钥
-     * @var string
-     */
-    protected $tenant_key  = 'sapixx_tenant_key';
+    protected $tenant_session = 'sapixx_tenant';
+    protected $tenant_key    = 'sapixx_tenant_key';
     
     /**
      * 租户当前管理的应用
      * @var string
      */
-    protected $apps_name   = 'sapixx_tenant_apps';
-
-    /**
-     * 租户应用秘钥
-     * @var string
-     */
-    protected $apps_key    = 'sapixx_apps_key';
+    protected $apps_session  = 'sapixx_tenant_apps';
+    protected $apps_key      = 'sapixx_tenant_apps_key';
 
     /**
      * 构造方法
@@ -49,20 +40,51 @@ class CheckTenant
      */
     public function __construct()
     {
-        $this->tenant_key = uuid(4,false,Request::host(true)."sapixx_tenant_key");
-        $this->apps_key   = uuid(4,false,Request::host(true)."sapixx_apps_key");
+        $this->tenant_session = uuid(4,false,Request::host(true)."sapixx_tenant");
+        $this->tenant_key     = uuid(4,false,Request::host(true)."sapixx_tenant_key");
+        $this->apps_session   = uuid(4,false,Request::host(true)."sapixx_tenant_apps");
+        $this->apps_key       = uuid(4,false,Request::host(true)."sapixx_tenant_apps_key");
     }
 
     /**
      * ##########################################
-     * 判断管理员是否登录
+     * 保存登录密码
+     * @access public
+     */
+    public function setTempPassword(array $param)
+    {
+        Cookie::forever('temp_login_id',Code::en(json_encode($param)));
+        Cookie::save();
+    }
+
+     /*** 
+      * 获取登录密码
+     */
+    public function getTempPassword()
+    {
+        if (Cookie::has('temp_login_id')) {
+            return json_decode(Code::de(Cookie::get('temp_login_id')),true);
+        }
+    } 
+
+     /*** 
+      * 清楚记住密码
+     */
+    public function clearTempPassword()
+    {
+        Cookie::delete('temp_login_id');
+    } 
+
+    /**
+     * ##########################################
+     * 判断是否登录
      * @access public
      * @return boolean
      */
     public function getLogin()
     {
-        if (Cookie::has($this->tenant_name)) {
-            $tenant_id = Code::de(Cookie::get($this->tenant_name),$this->tenant_key);
+        if (Session::has($this->tenant_session)) {
+            $tenant_id = Code::de(Session::get($this->tenant_session),$this->tenant_key);
             if ($tenant_id) {
                 return SystemTenant::where(['id' => $tenant_id, 'is_lock' => 0])->hidden(['password','safe_password'])->find();
             }
@@ -76,8 +98,8 @@ class CheckTenant
      */
     public function setLogin($id)
     {
-        Cookie::set($this->tenant_name,Code::en($id,$this->tenant_key),28800);
-        Cookie::save();
+        Session::set($this->tenant_session,Code::en($id,$this->tenant_key));
+        Session::save();
     }
 
     /**
@@ -86,9 +108,9 @@ class CheckTenant
      */
     public function clearLogin()
     {
-        Cookie::delete($this->tenant_name);
-        Cookie::delete($this->apps_name);
-        Cookie::save();
+        Session::delete($this->tenant_session);
+        Session::delete($this->apps_session);
+        Session::save();
     }
 
     /**
@@ -99,8 +121,8 @@ class CheckTenant
      */
     public function getApps($param = '')
     {
-        if (Cookie::has($this->apps_name)) {
-            $weapp_id = Code::de(Cookie::get($this->apps_name),$this->apps_key);
+        if (Session::has($this->apps_session)) {
+            $weapp_id = Code::de(Session::get($this->apps_session),$this->apps_key);
             if ($weapp_id) {
                 $apps = SystemApps::where(['id' => $weapp_id, 'is_lock' => 0])->find();
                 if($apps){
@@ -121,8 +143,8 @@ class CheckTenant
      */
     public function setApps($id)
     {
-        Cookie::set($this->apps_name,Code::en($id,$this->apps_key),28800);
-        Cookie::save();
+        Session::set($this->apps_session,Code::en($id,$this->apps_key));
+        Session::save();
     }
 
     /**
@@ -131,7 +153,7 @@ class CheckTenant
      */
     public function clearApps()
     {
-        Cookie::delete($this->apps_name);
-        Cookie::save();
+        Session::delete($this->apps_session);
+        Session::save();
     }
 }

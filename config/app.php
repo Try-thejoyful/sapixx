@@ -35,10 +35,11 @@ return [
     'jump_tmpl'        => app()->getRootPath() . 'base/view/jump.html',
     //404错误模板
     'http_exception_template'    =>  [
-        404 =>  app()->getRootPath() . 'base/view/result.html',
+        404 =>  app()->getRootPath() . 'base/view/jump.html',
+        403 =>  app()->getRootPath() . 'base/view/jump.html',
     ],
     // 显示错误信息
     'show_error_msg'   => false,
     // 错误显示信息,非调试模式有效
-    'error_message'    => '页面错误！请稍后再试～',
+    'error_message'    => '未找到请求的URL地址',
 ];

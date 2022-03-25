@@ -23,7 +23,7 @@ use Godruoyi\Snowflake\Snowflake;
 function exitjson($code = 200, $msg = '', $data = [])
 {
     header('Content-type:application/json;charset=utf-8');
-    exit(json_encode(apidata($code, $msg, $data)));
+    exit(json_encode(apidata($code, $msg, $data),JSON_UNESCAPED_UNICODE));
 }
 
 /**
@@ -45,11 +45,10 @@ function enjson($code = 200, $msg = '', $data = [])
  * @param bool|string $domain 域名
  * @return UrlBuild
  */
-function api(string $version = '1.0',string $url = '', array $vars = [], $domain = false): UrlBuild
+function api(string $version = 'v1.0',string $url = '', array $vars = [], $domain = false): string
 {
-    return Route::buildUrl($url, $vars)->domain($domain)->root('/api/v'.$version);
+    return (string)Route::buildUrl($url, $vars)->domain($domain)->root('/api/'.$version);
 }
-
 
 /**
  * Url生成
@@ -58,11 +57,10 @@ function api(string $version = '1.0',string $url = '', array $vars = [], $domain
  * @param bool|string $domain 域名
  * @return UrlBuild
  */
-function apis(string $url = '', array $vars = [], $domain = false): UrlBuild
+function apis(string $url = '', array $vars = [], $domain = false): string
 {
-    return Route::buildUrl($url, $vars)->domain($domain)->root('/apis');
+    return (string)Route::buildUrl($url, $vars)->domain($domain)->root('/apis');
 }
-
 
 /**
  * 友好的调试打印方法
@@ -107,45 +105,6 @@ function money($amount)
 {
     $amount = round($amount, 2);
     return sprintf("%01.2f", $amount);
-}
-
-/**
- * 生成邀请码
- * @param int $id 要加密换算的唯一ID
- */
-function en_invite_code($id)
-{
-    static $source_string = 'E5FCDG3HQA4B1NOPIJ2RSTUV67MWX89KLYZ';
-    $num  = $id;
-    $code = '';
-    while ($num > 0) {
-        $mod  = $num % 35;
-        $num  = ($num - $mod) / 35;
-        $code = $source_string[$mod] . $code;
-    }
-    if (empty($code[3])) {
-        $code = str_pad($code, 4, '0', STR_PAD_LEFT);
-    }
-    return $code;
-}
-
-/**
- * 解密邀请码
- * @param string $code 要解密经过en_code函数加密ID
- */
-function de_invite_code($code)
-{
-    static $source_string = 'E5FCDG3HQA4B1NOPIJ2RSTUV67MWX89KLYZ';
-    if (strrpos($code, '0') !== false) {
-        $code = substr($code, strrpos($code, '0') + 1);
-    }
-    $len  = strlen($code);
-    $code = strrev($code);
-    $num  = 0;
-    for ($i = 0; $i < $len; $i++) {
-        $num += strpos($source_string, $code[$i]) * pow(35, $i);
-    }
-    return $num;
 }
 
 /**
