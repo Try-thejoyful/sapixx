@@ -3,36 +3,54 @@ branches: {
   }
 fileChange:
   /platform:
-    newFile: !uuid '77a1d95b4df2fafb14e1f5ae6d530469655a190e'
-    oldFile: !uuid '6e5289402f5f678f9e35a161362a2a5c5c2e419b'
+    newFile: !uuid 'dac15c64241e28c6178a7d9898405234d22bef17'
+    oldFile: !uuid '77a1d95b4df2fafb14e1f5ae6d530469655a190e'
   /platform/apis:
-    newFile: !uuid '0c7ff2786286e3b7e4ccc4d410d90b83556b927e'
-    oldFile: !uuid '87e067cd63405453fe674ab89b7f6ed434496370'
-  /platform/apis/config:
-    newFile: !uuid 'c1282a61181bee773ac68689d57e5211bb3bb697'
+    newFile: !uuid 'f73daa9b68ccf587a9d3a838611b58f4a3e887fa'
+    oldFile: !uuid '0c7ff2786286e3b7e4ccc4d410d90b83556b927e'
+  /platform/apis/service:
+    newFile: null
+    oldFile: !uuid '5894e3e2676cfd1d9a59031c2d6ec12b00591142'
+  /platform/apis/service/Error.php:
+    newFile: null
+    oldFile: !uuid 'bb87fea403ff4bf2753b1711df29b0251a87492c'
+  /platform/apis/service/index.php:
+    newFile: null
+    oldFile: !uuid '8bdc379e3f46c843ab5e16c081c7ee14fc4669bc'
+  /platform/apis/v1_0:
+    newFile: null
+    oldFile: !uuid 'b943065ee9da1b89991d82f66bef49197578f9c1'
+  /platform/apis/v1_0/Error.php:
+    newFile: null
+    oldFile: !uuid '7546d23349a10f1e32a27e0f7ea06f27e7f44882'
+  /platform/apis/v1_0/Index.php:
+    newFile: null
+    oldFile: !uuid '10b88b5693be33fa2175efef9a8797f035515ca5'
+  /platform/apis/v1_0/Member.php:
+    newFile: null
+    oldFile: !uuid '5b3fd42cab5111d3dca8dbcca17fbf86fee63634'
+  /platform/apis/v1_0/User.php:
+    newFile: null
+    oldFile: !uuid 'f024992d8df2926312203673f987d8df9a0547f4'
+  /platform/apis/v1_0/Weapp.php:
+    newFile: null
+    oldFile: !uuid 'dc3fefb6031461cddd3c12f50eaad1a72a6692b9'
+  /platform/apis/v1_0/WechatOpen.php:
+    newFile: null
+    oldFile: !uuid 'ffc65f8de293be2cf6e76d52ba77474fa0c6fa74'
+  /platform/apis/validate:
+    newFile: !uuid '56eb4d563fb9597e1d877bc93bdbd19254ef66f1'
     oldFile: null
-  /platform/apis/config/version.php:
-    newFile: !uuid '92d1f2bdfcb15bfdc85613203449dfc3584d4c93'
+  /platform/apis/validate/Weapp.php:
+    newFile: !uuid '6bef86d85de99a30f9d9b9061d741779f387e0cc'
     oldFile: null
-  /platform/apis/controller:
-    newFile: !uuid 'f8a51528be3ce3973d704bf398402defedb8c1e0'
-    oldFile: null
-  /platform/apis/controller/common:
-    newFile: !uuid 'f516b5628f717070d762e35139c00d882c084662'
-    oldFile: null
-  /platform/apis/controller/common/Upload.php:
-    newFile: !uuid '6013c400751c51ee03d9f341bd0c5fdee1725e0d'
-    oldFile: null
-  /platform/apis/controller/common/Weapp.php:
-    newFile: !uuid '08e33c948a87035bf0cb2bbb0df1203ea4d0321e'
-    oldFile: null
-  /platform/apis/controller/service:
-    newFile: !uuid 'a837153d5dfb19d30018640a705c33e7e0a69263'
-    oldFile: null
-  /platform/apis/controller/service/Wechat.php:
-    newFile: !uuid '8b3046ae5060d0af669ad3c0ad12457416cfdd42'
-    oldFile: null
-gitCommitId: !uuid 'cf9b82f77edcc562b97a0a544167c3ba160b2222'
+  /platform/apis/wechat:
+    newFile: null
+    oldFile: !uuid '6f0392428f4663b74c9f90f7552f6118ef94ca8b'
+  /platform/apis/wechat/Error.php:
+    newFile: null
+    oldFile: !uuid 'c0bd6ff364e654571517b6d0395b648b0e6a0328'
+gitCommitId: !uuid '36bb933b66de3130538910bb06cf133c8827bffd'
 renames: {
   }
-revisionId: 162
+revisionId: 163
