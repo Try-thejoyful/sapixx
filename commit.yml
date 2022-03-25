@@ -3,1076 +3,867 @@ branches: {
   }
 fileChange:
   /vendor:
-    newFile: !uuid 'cfb6485187b3f1ee8c6d4c910619fac6e895ed39'
-    oldFile: !uuid 'd86a8e5afd2d4bd08cc9536e0e8607b98515c39a'
-  /vendor/psr:
-    newFile: !uuid 'aefa3d5499a3146da71803b66ce80bfcb48d3329'
-    oldFile: !uuid '08bb9c4c75585f6243a10a0a56539f77c2a6b865'
-  /vendor/psr/event-dispatcher:
+    newFile: !uuid '033e53a2e59fc9a92a5ed451f0954755f2150475'
+    oldFile: !uuid 'cfb6485187b3f1ee8c6d4c910619fac6e895ed39'
+  /vendor/yansongda:
     newFile: null
-    oldFile: !uuid '6414ebc3e8c0a3bdde04e390cbe1c013994466ae'
-  /vendor/psr/event-dispatcher/.editorconfig:
+    oldFile: !uuid '133c771dc53d1026f3e97992934695af1f411207'
+  /vendor/yansongda/pay:
     newFile: null
-    oldFile: !uuid '164f092d66af0ce1153a2f07554183b05581367a'
-  /vendor/psr/event-dispatcher/.gitignore:
+    oldFile: !uuid '5c53578c1969cf5057ffd2327beb748d34a821b4'
+  /vendor/yansongda/pay/CHANGELOG.md:
     newFile: null
-    oldFile: !uuid '3a9875b460f3bab5c185900528ba5efe1a18de33'
-  /vendor/psr/event-dispatcher/LICENSE:
+    oldFile: !uuid '96cdb52857167691b3026d067accad3c10bca9f3'
+  /vendor/yansongda/pay/LICENSE:
     newFile: null
-    oldFile: !uuid '3f1559b2ad6a91d451af17c73208f58984d08e66'
-  /vendor/psr/event-dispatcher/README.md:
+    oldFile: !uuid '501400d5b85d87fc61c028b83bf23be7eb9b2a77'
+  /vendor/yansongda/pay/README.md:
     newFile: null
-    oldFile: !uuid '294214afb76a71b0ba11ffaf5901652b75dc027b'
-  /vendor/psr/event-dispatcher/composer.json:
+    oldFile: !uuid '636efaf311fc10bfc382e1f2eb147937d7953f69'
+  /vendor/yansongda/pay/composer.json:
     newFile: null
-    oldFile: !uuid '667a7144873167575c68b3adab7c9382206b296e'
-  /vendor/psr/event-dispatcher/src:
+    oldFile: !uuid 'e5903bfb90c44c893177f7d07c6b919f71fea203'
+  /vendor/yansongda/pay/phpstan.neon:
     newFile: null
-    oldFile: !uuid '187d63ab98709c0685890329cb2125fc758fa685'
-  /vendor/psr/event-dispatcher/src/EventDispatcherInterface.php:
+    oldFile: !uuid '71dd837f9045dd9b1627122ce5f7d0ddd53879df'
+  /vendor/yansongda/pay/src:
     newFile: null
-    oldFile: !uuid '4306fa91560605ee1419f4535275dea32db19e04'
-  /vendor/psr/event-dispatcher/src/ListenerProviderInterface.php:
+    oldFile: !uuid '539fdf36281ff5d2e11a7013d6d606a6c0758eb6'
+  /vendor/yansongda/pay/src/Contract:
     newFile: null
-    oldFile: !uuid 'bdacb6e9c6fa98a582f46f25e5360cbdb350e421'
-  /vendor/psr/event-dispatcher/src/StoppableEventInterface.php:
+    oldFile: !uuid '9d0bf4be5d0aae0c949e08db9fd89ab1ec179b5c'
+  /vendor/yansongda/pay/src/Contract/ConfigInterface.php:
     newFile: null
-    oldFile: !uuid '595508164673a7974a32509fc7605a6d6f8941c4'
-  /vendor/qiniu:
-    newFile: !uuid '5cea6f5df037158773009035cfffd17ce9cbd2e6'
-    oldFile: !uuid '201dfe82e78f4cc74b758d243dd70dd862d0ccf8'
-  /vendor/qiniu/php-sdk:
-    newFile: !uuid '3fe6c27db967f7d288b58c3db817291c62fe2ddb'
-    oldFile: !uuid 'b46809e32fe70cc3e64d87d92e647876f7f35cd1'
-  /vendor/qiniu/php-sdk/CHANGELOG.md:
-    newFile: !uuid 'befd1ce1a1dbe8be8ec9738ca1cec50f84c0be5e'
-    oldFile: !uuid '91362071ff812d4211bd3479ed90c8ff9349a1df'
-  /vendor/qiniu/php-sdk/autoload.php:
-    newFile: !uuid 'b553d1c0206fa5235bb2a992eb0540879ee0fec9'
-    oldFile: !uuid '4379b91daba77db544907ef14e509c9545f8b29b'
-  /vendor/qiniu/php-sdk/composer.json:
-    newFile: !uuid 'bf5c725233565660d96efdb11f7536da6901c86a'
-    oldFile: !uuid '27f26b6aef5247a0c10c41640b4d727af654b90d'
-  /vendor/qiniu/php-sdk/examples:
-    newFile: !uuid '31d9bca296553bce475e810f2d79d3123a04db5b'
-    oldFile: !uuid 'f98fbc4753e87438473029c4ce60f02a5c1e8b07'
-  /vendor/qiniu/php-sdk/examples/rs_change_mime.php:
-    newFile: !uuid 'f4442aa60d6e52a104d839fc443f69ec025f72a1'
-    oldFile: !uuid '399143de29a09d1824bceeaf7723dd427513a7f4'
-  /vendor/qiniu/php-sdk/examples/rs_change_status.php:
-    newFile: !uuid 'bedf61c32c54189f0f583511b2a7893d59b85293'
-    oldFile: !uuid '40d243bf2923e830f0f3379e3563a747beaf2138'
-  /vendor/qiniu/php-sdk/examples/rs_change_type.php:
-    newFile: !uuid '79ed7c895599e868abb3e994a867d7ce42e478fe'
-    oldFile: !uuid '4b87c6fd71919ab47bd3c95f4765e729277e0006'
-  /vendor/qiniu/php-sdk/examples/rs_copy.php:
-    newFile: !uuid 'aae4d9616ffec92a3a7bd1996f6ed0ace5d614f9'
-    oldFile: !uuid '2e5937417ebe6db5dc612c71c890330ef3d50594'
-  /vendor/qiniu/php-sdk/examples/rs_delete.php:
-    newFile: !uuid 'ad97266edbd76beb2ba9bffad7fdad05332fc526'
-    oldFile: !uuid 'a41cf22bba6e685951fb6a5dd323969c5473822b'
-  /vendor/qiniu/php-sdk/examples/rs_delete_after_days.php:
-    newFile: !uuid '96e55de902dcb03bf048d4b59a3e372a17b88d62'
-    oldFile: !uuid '546d7ccb664b84170755680cfe4321f13f60a4af'
-  /vendor/qiniu/php-sdk/examples/rs_move.php:
-    newFile: !uuid 'a399665890c3dab429c6f65cfe021ebb16e7076d'
-    oldFile: !uuid 'bffbfb6664ecf165ff14c33a35bbe1085979eff6'
-  /vendor/qiniu/php-sdk/examples/rs_prefetch.php:
-    newFile: !uuid '28af1150c5bdeb4456cba3ed9f57679a5cc95e81'
-    oldFile: !uuid '6ddc3603f627df4bb76ad3e7d60ee3e7f43c724c'
-  /vendor/qiniu/php-sdk/src:
-    newFile: !uuid '30000078e0d83e5cb18d8685008436c262871c83'
-    oldFile: !uuid '028a6d4b57e8d342b12b2dd6a476019fa7562f44'
-  /vendor/qiniu/php-sdk/src/Qiniu:
-    newFile: !uuid 'ba1a069d03195ce53701ee6dbe71d22f60f2e655'
-    oldFile: !uuid '701cb68869568347856f999c89e347b1e3b3a512'
-  /vendor/qiniu/php-sdk/src/Qiniu/Auth.php:
-    newFile: !uuid '22cd3953e636caa51e7163ac702b017e41b0ffeb'
-    oldFile: !uuid '8452ac0555c9e78ec8bac4a6eabbb5b6a7784ff0'
-  /vendor/qiniu/php-sdk/src/Qiniu/Config.php:
-    newFile: !uuid '4b70feb8b85c2f69ee7538ec52ed75798fdc6bdf'
-    oldFile: !uuid '77c4238791b877a74d045631b6555d423c4312bf'
-  /vendor/qiniu/php-sdk/src/Qiniu/Enum:
-    newFile: !uuid 'f901e4cedf40fbfb701f2a59f980c9970f79c3e7'
-    oldFile: null
-  /vendor/qiniu/php-sdk/src/Qiniu/Enum/QiniuEnum.php:
-    newFile: !uuid '28afac875cae909a484642440e52bba00320579a'
-    oldFile: null
-  /vendor/qiniu/php-sdk/src/Qiniu/Enum/SplitUploadVersion.php:
-    newFile: !uuid '42eb8d7c32e51fba2fc9a215f1d202658957070e'
-    oldFile: null
-  /vendor/qiniu/php-sdk/src/Qiniu/Http:
-    newFile: !uuid 'ef34fec1abfc56c83b79f902d8250325f09d294d'
-    oldFile: !uuid '36753f56b53c8d1d4d47199e87f9718cc97cc573'
-  /vendor/qiniu/php-sdk/src/Qiniu/Http/Client.php:
-    newFile: !uuid '3735aab43a064f17911df8edaf3935a7b234a511'
-    oldFile: !uuid 'd6d4d63d30a7933f32bb0369e9dbc5d5c2710845'
-  /vendor/qiniu/php-sdk/src/Qiniu/Http/Header.php:
-    newFile: !uuid '2bf65c21131ef8c9c6e887f0cebd4d74444e1ea3'
-    oldFile: null
-  /vendor/qiniu/php-sdk/src/Qiniu/Http/Response.php:
-    newFile: !uuid 'bb50dd9aad1d3d1bc710558613ca6a42c77b84cc'
-    oldFile: !uuid '2008cc6ae6faa903065524aa4f2705d7448c4ae3'
-  /vendor/qiniu/php-sdk/src/Qiniu/Storage:
-    newFile: !uuid 'f6950b6ebc8f8bec60fcf489b4f15cf6aa2bcab9'
-    oldFile: !uuid '2cdb5833aa70683148c35f51d95f1fed7930059a'
-  /vendor/qiniu/php-sdk/src/Qiniu/Storage/BucketManager.php:
-    newFile: !uuid '90c2aa42b1c7843fa2c622f0cee277931d8c41a8'
-    oldFile: !uuid '600cb6c79207f12dadf1835d3759125e2304e504'
-  /vendor/qiniu/php-sdk/src/Qiniu/Storage/FormUploader.php:
-    newFile: !uuid '453cc389fef7ae9cf515cd3927713dd943dfdbc8'
-    oldFile: !uuid '1267004e5c703846b404c9aba645ce03d69698b9'
-  /vendor/qiniu/php-sdk/src/Qiniu/Storage/ResumeUploader.php:
-    newFile: !uuid 'eedc9afe873b7cef1176ae24040f25826dd71977'
-    oldFile: !uuid '45829b8873f384b5fd08d4098a35a34256430518'
-  /vendor/qiniu/php-sdk/tests:
-    newFile: !uuid '9f3afeadeb0ce70fd8062078331dff45f32826db'
-    oldFile: !uuid '94fcd13408045c9ae9c35d969b5695e45819aaea'
-  /vendor/qiniu/php-sdk/tests/Qiniu:
-    newFile: !uuid '5f4679eabcaa8ba830c2941d2314dc7509322847'
-    oldFile: !uuid '04a52663a093e74c1a7c56ac3686f201962de82a'
-  /vendor/qiniu/php-sdk/tests/Qiniu/Tests:
-    newFile: !uuid '4da86bdae3767c0d144d175161e8da1b51cadf40'
-    oldFile: !uuid '948b7d0732343f942fb655d7c9db4fed85e3091e'
-  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/AuthTest.php:
-    newFile: !uuid '8c6c531a7327d451d252f5410aa60f6dbeab6c1b'
-    oldFile: !uuid '712cbd57a3c07f7b967a725b70dbd8cb4019dca9'
-  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/BucketTest.php:
-    newFile: !uuid 'bd8142bfdeda4666bdce1035d00c4dd1acaf580e'
-    oldFile: !uuid '098ef133ed28a4425fc0b9e553b17d488cff075a'
-  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/ConfigTest.php:
-    newFile: !uuid '9f7a7ac8a72851dec07a8d172f737fbce0cdd131'
-    oldFile: null
-  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/FormUpTest.php:
-    newFile: !uuid '402cc39d7964123afc6ba1f2073a5cf9f44a7149'
-    oldFile: !uuid '4813eed973464b6a803ab316c66179c7c4e6f80d'
-  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/HeaderTest.php:
-    newFile: !uuid 'b7ecd1f963318ce6ad1ad8f953ce7060a4a17a71'
-    oldFile: null
-  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/ResumeUpTest.php:
-    newFile: !uuid '48fb04a7d37c16dcce4bce199386ed3ee2412998'
-    oldFile: !uuid '8cd88c225fdfad98338e5eb1174c6e8e9cc95f9f'
-  /vendor/services.php:
-    newFile: !uuid 'e496a1d23814f96c369be17ac4129c3f5aaa7c70'
-    oldFile: !uuid '19ce8ff4784f4d6e44e4de77499a0c3adb1bf083'
-  /vendor/songshenzong:
-    newFile: !uuid '52833d62f77a6cc8e0e5a4388485118f6aa3b26a'
-    oldFile: null
-  /vendor/songshenzong/support:
-    newFile: !uuid 'dfd14fefd263d8780423ea4fd091485119f8521c'
-    oldFile: null
-  /vendor/songshenzong/support/.gitignore:
-    newFile: !uuid 'e8144b267c1a15c1c7dca1c7f6c035e2d7afd7fb'
-    oldFile: null
-  /vendor/songshenzong/support/.travis.yml:
-    newFile: !uuid '5fc36f964e75daeb83a70c402f479dc0acfa1ac7'
-    oldFile: null
-  /vendor/songshenzong/support/CHANGELOG.md:
-    newFile: !uuid 'ab009bf680c371e812b149f324d72e640d312324'
-    oldFile: null
-  /vendor/songshenzong/support/LICENSE.txt:
-    newFile: !uuid '6bdfed4040263f6a6f53971c742679f25da8051b'
-    oldFile: null
-  /vendor/songshenzong/support/README.md:
-    newFile: !uuid 'ca217d429e77c04d9c983cfa412343681663f244'
-    oldFile: null
-  /vendor/songshenzong/support/composer.json:
-    newFile: !uuid '61da3c709a3a683cf34231518cb0906e3087972c'
-    oldFile: null
-  /vendor/songshenzong/support/phpunit.xml:
-    newFile: !uuid 'ee3926d290deaa43f60a91c751341d0d28d2d9b7'
-    oldFile: null
-  /vendor/songshenzong/support/src:
-    newFile: !uuid '8a63466ecd5c65b5c2a70437cf6a146c3b328b93'
-    oldFile: null
-  /vendor/songshenzong/support/src/Arrays.php:
-    newFile: !uuid '910e2c735b8399407816e9cadc57118e709252d6'
-    oldFile: null
-  /vendor/songshenzong/support/src/BashEcho.php:
-    newFile: !uuid '35ca0d5e128879eb933c25b521029cb39a11625e'
-    oldFile: null
-  /vendor/songshenzong/support/src/BashEchoHelpers.php:
-    newFile: !uuid '372d00630376da9734f64f738cddcb1c4757a1e2'
-    oldFile: null
-  /vendor/songshenzong/support/src/Env.php:
-    newFile: !uuid 'de9002a9ac817258c84348191c9ea1f8e709154a'
-    oldFile: null
-  /vendor/songshenzong/support/src/OS.php:
-    newFile: !uuid '7af044e3d488e30e9be2e8e2815d52a19eea3ff8'
-    oldFile: null
-  /vendor/songshenzong/support/src/Strings.php:
-    newFile: !uuid 'a5cb566c76183a1c7c155580a98d6eac62dae9ed'
-    oldFile: null
-  /vendor/songshenzong/support/src/StringsFacade.php:
-    newFile: !uuid '3b8d1d5f423fcf9348746bb121d80d11ee2960ed'
-    oldFile: null
-  /vendor/songshenzong/support/src/StringsHelpers.php:
-    newFile: !uuid 'bc4b13dc5598df3770d0f332b9f292430888423e'
-    oldFile: null
-  /vendor/songshenzong/support/src/StringsServiceProvider.php:
-    newFile: !uuid '1145f4778b0ef25563d756ccf2d39a2e9579ed4b'
-    oldFile: null
-  /vendor/songshenzong/support/src/Time.php:
-    newFile: !uuid '82bd1a1376f0495bd3f4d49067006df108e4a7ef'
-    oldFile: null
-  /vendor/songshenzong/support/src/Traits:
-    newFile: !uuid '4402b2e01f9b6a8669182b75d1b4df1afe7e4fcb'
-    oldFile: null
-  /vendor/songshenzong/support/src/Traits/Str.php:
-    newFile: !uuid '29f44a3866bab85049db129d4d55220b3725e324'
-    oldFile: null
-  /vendor/songshenzong/support/src/Traits/Uri.php:
-    newFile: !uuid '02e75665f377eb95aeb1193b9ca49bbd7764c62a'
-    oldFile: null
-  /vendor/songshenzong/support/tests:
-    newFile: !uuid 'eb1c778f658e1fbad0b0c538a707c8b10c934ba9'
-    oldFile: null
-  /vendor/songshenzong/support/tests/Core:
-    newFile: !uuid '3b76ac572c5d598664e92eb3f4e5258475770ad5'
-    oldFile: null
-  /vendor/songshenzong/support/tests/Core/EchoBashTest.php:
-    newFile: !uuid '7cefe0aaa369beaa9d160ca4766c232e59efcc47'
-    oldFile: null
-  /vendor/songshenzong/support/tests/Core/StrTest.php:
-    newFile: !uuid 'd85e31fff21dcecae11ada2e827066f657ad5e52'
-    oldFile: null
-  /vendor/songshenzong/support/tests/OSTest.php:
-    newFile: !uuid '301a45ce632ac871e6e3f91942afb37d4eb01ab7'
-    oldFile: null
-  /vendor/songshenzong/support/tests/TimeTest.php:
-    newFile: !uuid '99610c3077531cc636b524d41c312e03e119957f'
-    oldFile: null
-  /vendor/songshenzong/support/tests/bootstrap.php:
-    newFile: !uuid 'fefd973afa965296254bfd6e1778305a620d5784'
-    oldFile: null
-  /vendor/symfony:
-    newFile: !uuid '8c0c361eccb50737f1ea7809f1a8a77ba5001ab4'
-    oldFile: !uuid '4990ae5b2f2f2e785489b45a6ae33046239af32a'
-  /vendor/symfony/cache:
-    newFile: !uuid '827295e640aa5a30bf4a5d2152cebc73bd7e3dc7'
-    oldFile: !uuid '80683f19907e5686d4bdc2630ba5c131f49bf7aa'
-  /vendor/symfony/cache/Adapter:
-    newFile: !uuid '001faf1559cb7ec73d01cce66cb07e674b810633'
-    oldFile: !uuid 'b6ad6a7f7467c12a0134ab7c417d6e3aa59f2939'
-  /vendor/symfony/cache/Adapter/AbstractAdapter.php:
-    newFile: !uuid '0d1c671fe1c00b0d1d898a151a4055d068206f60'
-    oldFile: !uuid '3209f5c2031647e8bc9c51c4abe73250c08cb9e2'
-  /vendor/symfony/cache/Adapter/AbstractTagAwareAdapter.php:
-    newFile: !uuid 'a384b16adf55fd039f7b1cff8abfa5db9029f8ea'
-    oldFile: !uuid '4f69c2a4001814757eea369f06abf371e776b2a9'
-  /vendor/symfony/cache/Adapter/MemcachedAdapter.php:
-    newFile: !uuid '5c2933fcfd3f8364462a29a07bfb7e26e727f06a'
-    oldFile: !uuid 'ab4e87cf7c4d80874fe3174a5dbefc5720ec91bd'
-  /vendor/symfony/cache/Adapter/RedisTagAwareAdapter.php:
-    newFile: !uuid '865491e19141a982cb1518dc6871b1d9999d3f35'
-    oldFile: !uuid '58456e68350611b53cbd602f2cbc99971681aebc'
-  /vendor/symfony/cache/Traits:
-    newFile: !uuid '2fb924fa424fc42cfaf7bd96f70c169d1409feb6'
-    oldFile: !uuid '0a68ea579b0ed1353c8dbd3485105f353122c6bb'
-  /vendor/symfony/cache/Traits/AbstractAdapterTrait.php:
-    newFile: !uuid 'f0173c4220708deb9916a00ada55327ef7cc92b6'
-    oldFile: !uuid '3912edeca0e9b2adbba690538a3e85d63ac8cbdd'
-  /vendor/symfony/cache/Traits/RedisTrait.php:
-    newFile: !uuid '149c9d4c984103b7e6278f53cef6b64155e022f1'
-    oldFile: !uuid '6347bde71fad865db3a162ab801075ec4173f06c'
-  /vendor/symfony/event-dispatcher:
+    oldFile: !uuid 'f646be71cba2e06c43041a36e447e4a8b0e0747e'
+  /vendor/yansongda/pay/src/Contract/ContainerInterface.php:
     newFile: null
-    oldFile: !uuid 'bc0bc8065c331720d6dbdbceab8176c12cfd9646'
-  /vendor/symfony/event-dispatcher-contracts:
+    oldFile: !uuid 'cb91536e9fc5f7b4d5fcbec75f8d75ff2659edf0'
+  /vendor/yansongda/pay/src/Contract/EventDispatcherInterface.php:
     newFile: null
-    oldFile: !uuid '8f7392b7bff3ea91bfae54daa3ce315489cddab2'
-  /vendor/symfony/event-dispatcher-contracts/.gitignore:
+    oldFile: !uuid '9c2368de0cb14320d62eacabfdce7f06656ce021'
+  /vendor/yansongda/pay/src/Contract/HttpClientInterface.php:
     newFile: null
-    oldFile: !uuid 'c49a5d8df5c6548379f00c77fe572a7217bce218'
-  /vendor/symfony/event-dispatcher-contracts/CHANGELOG.md:
+    oldFile: !uuid 'a877cfae4f365cf20c6bbc88c1fd83626e708119'
+  /vendor/yansongda/pay/src/Contract/LoggerInterface.php:
     newFile: null
-    oldFile: !uuid '7932e26132d319374a768a73230e78c12535987c'
-  /vendor/symfony/event-dispatcher-contracts/Event.php:
+    oldFile: !uuid '47f5d9bcbed83ae39ab07f36ff9bbb6219b2b99a'
+  /vendor/yansongda/pay/src/Contract/ParserInterface.php:
     newFile: null
-    oldFile: !uuid '384a650b8a4b344bce6aa281a538ac7f8cf3dca6'
-  /vendor/symfony/event-dispatcher-contracts/EventDispatcherInterface.php:
+    oldFile: !uuid 'bc5942ea0921713cf8ad921264708e6d0cd623a0'
+  /vendor/yansongda/pay/src/Contract/PluginInterface.php:
     newFile: null
-    oldFile: !uuid '351dc51312cc64f12c925f6b670cad5df7aeaaaa'
-  /vendor/symfony/event-dispatcher-contracts/LICENSE:
+    oldFile: !uuid '979a5e0a0953845e927b7e3b65f9df77d5a638fb'
+  /vendor/yansongda/pay/src/Contract/ProviderInterface.php:
     newFile: null
-    oldFile: !uuid '2358414536d95db06556df29da2239a99165f9c0'
-  /vendor/symfony/event-dispatcher-contracts/README.md:
+    oldFile: !uuid '4c7b27a79033b15f23eb31bc9e55c1176b41b214'
+  /vendor/yansongda/pay/src/Contract/ServiceProviderInterface.php:
     newFile: null
-    oldFile: !uuid 'b1ab4c00ceae2b153571cb7f110afa14f0d37cd1'
-  /vendor/symfony/event-dispatcher-contracts/composer.json:
+    oldFile: !uuid '32464031617e24a3518968a26fc2c7d8a057dd5b'
+  /vendor/yansongda/pay/src/Contract/ShortcutInterface.php:
     newFile: null
-    oldFile: !uuid 'b4c3933baee49b321fb2a7d689045e05c54af42a'
-  /vendor/symfony/event-dispatcher/Attribute:
+    oldFile: !uuid '24e6e33d1acd47ab55d1117fe482768a22534072'
+  /vendor/yansongda/pay/src/Event:
     newFile: null
-    oldFile: !uuid '30fcc1446fc24fd4c3cd46f23642008782406c9a'
-  /vendor/symfony/event-dispatcher/Attribute/AsEventListener.php:
+    oldFile: !uuid 'bb42f6b5175d6a4ff06454d0b357888a333d46c8'
+  /vendor/yansongda/pay/src/Event.php:
     newFile: null
-    oldFile: !uuid 'bb931b82dc2b10683f1a58105421055b1624e743'
-  /vendor/symfony/event-dispatcher/CHANGELOG.md:
+    oldFile: !uuid '1da969976788d416aa59c991019923fa700c7007'
+  /vendor/yansongda/pay/src/Event/ApiRequested.php:
     newFile: null
-    oldFile: !uuid '76b2eab6bfd1f7c61e57acb91040b288871d00cb'
-  /vendor/symfony/event-dispatcher/Debug:
+    oldFile: !uuid 'c5539ca25428ea4f055db34be2ad49e9e7bff2cb'
+  /vendor/yansongda/pay/src/Event/ApiRequesting.php:
     newFile: null
-    oldFile: !uuid 'b963e6f679a05c97d8bd66d59d99dd343c0846fd'
-  /vendor/symfony/event-dispatcher/Debug/TraceableEventDispatcher.php:
+    oldFile: !uuid 'f5f5db770c361fc22a126ab996a2217c045cd288'
+  /vendor/yansongda/pay/src/Event/CallbackReceived.php:
     newFile: null
-    oldFile: !uuid '7fe26db1529a64ce7a73323948f7f9adaf727e09'
-  /vendor/symfony/event-dispatcher/Debug/WrappedListener.php:
+    oldFile: !uuid '87cad1cde025e3806a76a915afa3a5762785f608'
+  /vendor/yansongda/pay/src/Event/Event.php:
     newFile: null
-    oldFile: !uuid 'a986bb9717d46da2db5ebcad7d4d98007833316b'
-  /vendor/symfony/event-dispatcher/DependencyInjection:
+    oldFile: !uuid 'e59800dc5cd106f9ccccc407c94a44ce22936910'
+  /vendor/yansongda/pay/src/Event/MethodCalled.php:
     newFile: null
-    oldFile: !uuid '1823fb2914174adf04f65ec98267b6fdaaa19765'
-  /vendor/symfony/event-dispatcher/DependencyInjection/AddEventAliasesPass.php:
+    oldFile: !uuid '7121a51c4ffccfa1397b366a69241accca7375bb'
+  /vendor/yansongda/pay/src/Event/PayFinish.php:
     newFile: null
-    oldFile: !uuid '13b4336aa4eebd5511913dade10798f96a7f1576'
-  /vendor/symfony/event-dispatcher/DependencyInjection/RegisterListenersPass.php:
+    oldFile: !uuid 'b913ca4c35ea89c760b1e7141468e6e333da20f4'
+  /vendor/yansongda/pay/src/Event/PayStarted.php:
     newFile: null
-    oldFile: !uuid '90bdeb4fb227a35151113c0c76e43530393d93d1'
-  /vendor/symfony/event-dispatcher/EventDispatcher.php:
+    oldFile: !uuid 'c34bd84a6853f1224594f6e1ab2c5437b5ac60c7'
+  /vendor/yansongda/pay/src/Exception:
     newFile: null
-    oldFile: !uuid '33d91b7d28e3d03e3a24b8429ea6b19eb992a52b'
-  /vendor/symfony/event-dispatcher/EventDispatcherInterface.php:
+    oldFile: !uuid 'aa992d9823a7eb5db2cb0d639f9b1e2f3abfdadf'
+  /vendor/yansongda/pay/src/Exception/ContainerDependencyException.php:
     newFile: null
-    oldFile: !uuid '97a3017a44c88edc5bd9f31b2d03bbe38f868ba2'
-  /vendor/symfony/event-dispatcher/EventSubscriberInterface.php:
+    oldFile: !uuid 'bb7fbbca02ea83d52508b0567f9fd063b54dd14d'
+  /vendor/yansongda/pay/src/Exception/ContainerException.php:
     newFile: null
-    oldFile: !uuid '2085e428e91527946227200f30ba9d42561978d3'
-  /vendor/symfony/event-dispatcher/GenericEvent.php:
+    oldFile: !uuid '7ac9c76d6c291ed60bd1913b4e7d4d94aad84b26'
+  /vendor/yansongda/pay/src/Exception/ContainerNotFoundException.php:
     newFile: null
-    oldFile: !uuid '68a20306334c3466c054a96a8c8b8c26b311ef03'
-  /vendor/symfony/event-dispatcher/ImmutableEventDispatcher.php:
+    oldFile: !uuid '12bebff0257fa807f29357e9d0bbf27ad6e2ba87'
+  /vendor/yansongda/pay/src/Exception/Exception.php:
     newFile: null
-    oldFile: !uuid '655ae3de45e056445e3bf3fda1ec7335224bad6e'
-  /vendor/symfony/event-dispatcher/LICENSE:
+    oldFile: !uuid 'a0bdd4fff317911bef645707cb2d2a4ed11b2a0f'
+  /vendor/yansongda/pay/src/Exception/InvalidConfigException.php:
     newFile: null
-    oldFile: !uuid '88bf75bb4d6a2898be0558b61cfe48996d33ffbf'
-  /vendor/symfony/event-dispatcher/README.md:
+    oldFile: !uuid '7f4395f5bcda3ead7a46b74ce423051792fa8165'
+  /vendor/yansongda/pay/src/Exception/InvalidParamsException.php:
     newFile: null
-    oldFile: !uuid 'dcdb68d218115930279b622e813932b10f4a7fda'
-  /vendor/symfony/event-dispatcher/composer.json:
+    oldFile: !uuid '4574f33a2f40096ac4d342b7e459b5dd0bb8d2be'
+  /vendor/yansongda/pay/src/Exception/InvalidResponseException.php:
     newFile: null
-    oldFile: !uuid '53a86ee9df7b9eb6d91c0989f36a84b1e7a8ea7e'
-  /vendor/symfony/http-client:
-    newFile: !uuid '1e126e9830d892462a527d64d11b902a383b1c18'
-    oldFile: null
-  /vendor/symfony/http-client-contracts:
-    newFile: !uuid 'fac84ecd19ba4ed84a1be09479d2250141a7a4c3'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/.gitignore:
-    newFile: !uuid 'c49a5d8df5c6548379f00c77fe572a7217bce218'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/CHANGELOG.md:
-    newFile: !uuid '7932e26132d319374a768a73230e78c12535987c'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/ChunkInterface.php:
-    newFile: !uuid '0800cb3665e3a040b2ecc3143c3c74ce0d6813fd'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Exception:
-    newFile: !uuid '183105b3e239157a761a6ce00ca9c14456e50adf'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Exception/ClientExceptionInterface.php:
-    newFile: !uuid '22d2b456a6e08613d2bb568cbf736ad1bbc6205e'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Exception/DecodingExceptionInterface.php:
-    newFile: !uuid '971a7a29b3d671ac2e373ee6e6ecd42ff3864518'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Exception/ExceptionInterface.php:
-    newFile: !uuid 'e553b47a1d64d49588ee72d2e6e595912b34fbda'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Exception/HttpExceptionInterface.php:
-    newFile: !uuid '17865ed367d248b4c12d1a63582930027948c163'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Exception/RedirectionExceptionInterface.php:
-    newFile: !uuid 'edd9b8a9bb6e58405f1e56a2dd4c00610e9c099b'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Exception/ServerExceptionInterface.php:
-    newFile: !uuid '9bfe1354b52460b7309b246541e3c8da8002f908'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Exception/TimeoutExceptionInterface.php:
-    newFile: !uuid '08acf9fb6db90daaa1ab0255735c827844f45171'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Exception/TransportExceptionInterface.php:
-    newFile: !uuid '0c8d131a058e7af42114c94c802cbcd23999f05d'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/HttpClientInterface.php:
-    newFile: !uuid 'bc8d196f4b88476edd172935ff867dba48093ddb'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/LICENSE:
-    newFile: !uuid '2358414536d95db06556df29da2239a99165f9c0'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/README.md:
-    newFile: !uuid '03b3a69b7020872371e6d2cbe8987c7bf9d2670a'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/ResponseInterface.php:
-    newFile: !uuid '62d0f8f52f36bf8765d026099f605bb5e70dcf56'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/ResponseStreamInterface.php:
-    newFile: !uuid 'fa3e5db6c8d049b4202b922c088352985da97991'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Test:
-    newFile: !uuid 'dfcd1916b0a4a0d7ed6e06017bea61fbb54f2b0e'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Test/Fixtures:
-    newFile: !uuid 'ae84c728f1bae13a2a3938ab2c407884e5a4b821'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Test/Fixtures/web:
-    newFile: !uuid 'feef8aec5eb8fa59647ed276704954b0adddeb25'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Test/Fixtures/web/index.php:
-    newFile: !uuid '30a7049758d0dc5e28800768b0b0da2105aaeb14'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Test/HttpClientTestCase.php:
-    newFile: !uuid '2bcffcdd2e4c11954ebc4ddc3a8319371ded1d01'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/Test/TestHttpServer.php:
-    newFile: !uuid '086d907f1a62205fe81c820552316702057a703f'
-    oldFile: null
-  /vendor/symfony/http-client-contracts/composer.json:
-    newFile: !uuid 'a26300f4a78dd1cf3c3013018d0bd9f3db9f5ec9'
-    oldFile: null
-  /vendor/symfony/http-client/AmpHttpClient.php:
-    newFile: !uuid '322e188847a2731142bfd56130fdf33c8bbab645'
-    oldFile: null
-  /vendor/symfony/http-client/AsyncDecoratorTrait.php:
-    newFile: !uuid '1a2aa4fb06781af820b29bc90bc39249c2131d49'
-    oldFile: null
-  /vendor/symfony/http-client/CHANGELOG.md:
-    newFile: !uuid '7c2fc2273b96a98850c668b47d7fb13bbdd188c9'
-    oldFile: null
-  /vendor/symfony/http-client/CachingHttpClient.php:
-    newFile: !uuid '0271fda6472667ffe182891c686dd63fb1245e56'
-    oldFile: null
-  /vendor/symfony/http-client/Chunk:
-    newFile: !uuid 'a5cc37d229d6d3eedb0f8c06b303a9c11a5c067d'
-    oldFile: null
-  /vendor/symfony/http-client/Chunk/DataChunk.php:
-    newFile: !uuid 'e2365cd0b6d6efe4a65cc708918f51ce43e5ebcd'
-    oldFile: null
-  /vendor/symfony/http-client/Chunk/ErrorChunk.php:
-    newFile: !uuid 'a989c39a78d621379a254cff6970ff8f090e50bb'
-    oldFile: null
-  /vendor/symfony/http-client/Chunk/FirstChunk.php:
-    newFile: !uuid 'd891ca856d347ab72f49fa327938bb840008a7e9'
-    oldFile: null
-  /vendor/symfony/http-client/Chunk/InformationalChunk.php:
-    newFile: !uuid 'fbc3ccbd18a3b13a55514b75128bdaf27effb763'
-    oldFile: null
-  /vendor/symfony/http-client/Chunk/LastChunk.php:
-    newFile: !uuid '84095d39257e8362611d9058dc9fa0019991de30'
-    oldFile: null
-  /vendor/symfony/http-client/Chunk/ServerSentEvent.php:
-    newFile: !uuid '1f55ba4d7afa8c746dcdee8b26a0b477aee770ad'
-    oldFile: null
-  /vendor/symfony/http-client/CurlHttpClient.php:
-    newFile: !uuid 'c545900059594f9872cf6c0cf5ed2a1296488597'
-    oldFile: null
-  /vendor/symfony/http-client/DataCollector:
-    newFile: !uuid '4f7d35a9b8ff5423538e6e49659890b94ee79262'
-    oldFile: null
-  /vendor/symfony/http-client/DataCollector/HttpClientDataCollector.php:
-    newFile: !uuid '02f1d51d494e7e69804c01dd006bfc0447caf3e6'
-    oldFile: null
-  /vendor/symfony/http-client/DecoratorTrait.php:
-    newFile: !uuid 'a08b725c99d690b5d9eeca4daff4a73534b29726'
-    oldFile: null
-  /vendor/symfony/http-client/DependencyInjection:
-    newFile: !uuid '5da4508e46398317e2e9b39fd726bf98fe11c1c2'
-    oldFile: null
-  /vendor/symfony/http-client/DependencyInjection/HttpClientPass.php:
-    newFile: !uuid 'b127c1ba60a0c812a5f88cf69e60a2de5d763d58'
-    oldFile: null
-  /vendor/symfony/http-client/EventSourceHttpClient.php:
-    newFile: !uuid '11c54848e5182b7bc900476c520e4edd7d0a1295'
-    oldFile: null
-  /vendor/symfony/http-client/Exception:
-    newFile: !uuid 'efc6391b7c22296502b0429e69154c009af9ef48'
-    oldFile: null
-  /vendor/symfony/http-client/Exception/ClientException.php:
-    newFile: !uuid '4264534c01909515f174e608c9b5b5fd3ae08cba'
-    oldFile: null
-  /vendor/symfony/http-client/Exception/EventSourceException.php:
-    newFile: !uuid '30ab7957c5e326cfbb89cf32a56ee5939e673393'
-    oldFile: null
-  /vendor/symfony/http-client/Exception/HttpExceptionTrait.php:
-    newFile: !uuid '7ab27524faa0f911173704e7b0b7269cc53c32f2'
-    oldFile: null
-  /vendor/symfony/http-client/Exception/InvalidArgumentException.php:
-    newFile: !uuid '6c2fae76fc08506a1fd9e8114235bc9022e421a1'
-    oldFile: null
-  /vendor/symfony/http-client/Exception/JsonException.php:
-    newFile: !uuid '54502e6269bda01f7a440c440fe2e3f368fdfd27'
-    oldFile: null
-  /vendor/symfony/http-client/Exception/RedirectionException.php:
-    newFile: !uuid '5b936702ca836b6a8cec7bc829cdf601e201c66d'
-    oldFile: null
-  /vendor/symfony/http-client/Exception/ServerException.php:
-    newFile: !uuid 'c6f827310c6ade9154e448a8e00c6537bac97586'
-    oldFile: null
-  /vendor/symfony/http-client/Exception/TimeoutException.php:
-    newFile: !uuid 'a9155cc8f612cbe96ec8d12cc678714ee55d0bfb'
-    oldFile: null
-  /vendor/symfony/http-client/Exception/TransportException.php:
-    newFile: !uuid 'a3a80c6dc64e4e98e929a10e67c019d0b5181c0d'
-    oldFile: null
-  /vendor/symfony/http-client/HttpClient.php:
-    newFile: !uuid '824c72b281404f0a1f223fb9abea79efd0d06f6a'
-    oldFile: null
-  /vendor/symfony/http-client/HttpClientTrait.php:
-    newFile: !uuid '755d1cffbb8c72ed09a913d318e810fd5804f76d'
-    oldFile: null
-  /vendor/symfony/http-client/HttpOptions.php:
-    newFile: !uuid '4167b78b4fa06a09bc5e807cd191750dcde020cf'
-    oldFile: null
-  /vendor/symfony/http-client/HttplugClient.php:
-    newFile: !uuid '5e399a38a62d923f4ed55cca7ef9b9d262e2049c'
-    oldFile: null
-  /vendor/symfony/http-client/Internal:
-    newFile: !uuid '11d56501d662b5b22577ba25bf8e58d0ae87de2c'
-    oldFile: null
-  /vendor/symfony/http-client/Internal/AmpBody.php:
-    newFile: !uuid 'a6ff7635b36bf34b3062a5ac4d7700b4dc7ee8b2'
-    oldFile: null
-  /vendor/symfony/http-client/Internal/AmpClientState.php:
-    newFile: !uuid '28906e6290edc57fd9df60cdd2a82974c2e1737f'
-    oldFile: null
-  /vendor/symfony/http-client/Internal/AmpListener.php:
-    newFile: !uuid '37c43d148ed701435bfe0392cec3acf08d8f5d4c'
-    oldFile: null
-  /vendor/symfony/http-client/Internal/AmpResolver.php:
-    newFile: !uuid '12880236fe56b69445bab98b7f7541f8101ce4b1'
-    oldFile: null
-  /vendor/symfony/http-client/Internal/Canary.php:
-    newFile: !uuid '968764019a57d2ad1f1de355fc72346a5c62d5ca'
-    oldFile: null
-  /vendor/symfony/http-client/Internal/ClientState.php:
-    newFile: !uuid 'bc12cdcd7e30636339f1a4d47a4cbcb045b266ea'
-    oldFile: null
-  /vendor/symfony/http-client/Internal/CurlClientState.php:
-    newFile: !uuid 'dc900d9beae581377136040ea4db9aac408be1a0'
-    oldFile: null
-  /vendor/symfony/http-client/Internal/DnsCache.php:
-    newFile: !uuid 'cf33cccea0f7872d6426bb6025495b99cc937d52'
-    oldFile: null
-  /vendor/symfony/http-client/Internal/HttplugWaitLoop.php:
-    newFile: !uuid 'e3685c4d4d75d52a47b9708983451cb3f20711c2'
-    oldFile: null
-  /vendor/symfony/http-client/Internal/NativeClientState.php:
-    newFile: !uuid 'b44191e93c7f3e4f9752fbd235837f1292f63393'
-    oldFile: null
-  /vendor/symfony/http-client/Internal/PushedResponse.php:
-    newFile: !uuid '51c94e9ba4d31cb9a8cdde5055e99d5c6bfb789f'
-    oldFile: null
-  /vendor/symfony/http-client/LICENSE:
-    newFile: !uuid '74cdc2dbf6dbec4aea949b7bd47e3ee1e8c421e7'
-    oldFile: null
-  /vendor/symfony/http-client/MockHttpClient.php:
-    newFile: !uuid 'ecb2423d5bd03b7c93b976f7432dffdabc87d966'
-    oldFile: null
-  /vendor/symfony/http-client/NativeHttpClient.php:
-    newFile: !uuid 'dc931cc4975c7f95da3f6a3c373b6aacf65e2d64'
-    oldFile: null
-  /vendor/symfony/http-client/NoPrivateNetworkHttpClient.php:
-    newFile: !uuid 'd3ea5ad5ee7f60832746a16ce5b181418265620f'
-    oldFile: null
-  /vendor/symfony/http-client/Psr18Client.php:
-    newFile: !uuid '64898edfa2bcb2922fdc415b42886210447a7347'
-    oldFile: null
-  /vendor/symfony/http-client/README.md:
-    newFile: !uuid '0c55ccc11887674f199e2bf1bd824caaa4db4d94'
-    oldFile: null
-  /vendor/symfony/http-client/Response:
-    newFile: !uuid '14801ec9016429116ba94cfb2f4a00cf93c67337'
-    oldFile: null
-  /vendor/symfony/http-client/Response/AmpResponse.php:
-    newFile: !uuid '5508401293f9f75e64cef4274c121815a3cb41ae'
-    oldFile: null
-  /vendor/symfony/http-client/Response/AsyncContext.php:
-    newFile: !uuid 'a0295102536eb636ce175853e3115b82f0f04f29'
-    oldFile: null
-  /vendor/symfony/http-client/Response/AsyncResponse.php:
-    newFile: !uuid '4bc76a8edf0b6f4df87670aac5c13ee98bba67f6'
-    oldFile: null
-  /vendor/symfony/http-client/Response/CommonResponseTrait.php:
-    newFile: !uuid '448b854248324f848a3c8a8636ff183812787cdb'
-    oldFile: null
-  /vendor/symfony/http-client/Response/CurlResponse.php:
-    newFile: !uuid '53e4a1fda7ebdb52115766cb89ef3180292cd659'
-    oldFile: null
-  /vendor/symfony/http-client/Response/HttplugPromise.php:
-    newFile: !uuid '09ed10df33b020457f332cbcfb9e7811baebd5a5'
-    oldFile: null
-  /vendor/symfony/http-client/Response/MockResponse.php:
-    newFile: !uuid '5dde67da27e7d1e418abe948af302e247e168234'
-    oldFile: null
-  /vendor/symfony/http-client/Response/NativeResponse.php:
-    newFile: !uuid 'a00c758ae221b20486c29660d99ed2dc657d6282'
-    oldFile: null
-  /vendor/symfony/http-client/Response/ResponseStream.php:
-    newFile: !uuid '3fea27a77d02d0eea3deafbd2b212c6b51052f41'
-    oldFile: null
-  /vendor/symfony/http-client/Response/StreamWrapper.php:
-    newFile: !uuid '03b07a2dcbfe0442a8aead335a513feea9f5c2c2'
-    oldFile: null
-  /vendor/symfony/http-client/Response/StreamableInterface.php:
-    newFile: !uuid 'eb1f9335c7d34e4f6e03f15620e2f04d8f5fd526'
-    oldFile: null
-  /vendor/symfony/http-client/Response/TraceableResponse.php:
-    newFile: !uuid 'f8a7ceedccaa3f65675199aa9854a962da403fa0'
-    oldFile: null
-  /vendor/symfony/http-client/Response/TransportResponseTrait.php:
-    newFile: !uuid '802ba83f24552fb153204c16e77fbb98ebfdfd9d'
-    oldFile: null
-  /vendor/symfony/http-client/Retry:
-    newFile: !uuid 'b6ce00b47f2966d6b50cd0e3b9c57576cb0d8c6d'
-    oldFile: null
-  /vendor/symfony/http-client/Retry/GenericRetryStrategy.php:
-    newFile: !uuid '9d1473c34a9b36d1b36891a4ee1ff932c0d038e1'
-    oldFile: null
-  /vendor/symfony/http-client/Retry/RetryStrategyInterface.php:
-    newFile: !uuid '25764336eadad685ada474a5ee04098f86264a9b'
-    oldFile: null
-  /vendor/symfony/http-client/RetryableHttpClient.php:
-    newFile: !uuid '3c7c7aae0e93a32711912991d1b703f3c96828f5'
-    oldFile: null
-  /vendor/symfony/http-client/ScopingHttpClient.php:
-    newFile: !uuid '74bb82045f48814c1d1d13b275d7e73fa5b535dc'
-    oldFile: null
-  /vendor/symfony/http-client/TraceableHttpClient.php:
-    newFile: !uuid 'bca2859d41fc2f65e36d359f78adc33155f3ac5d'
-    oldFile: null
-  /vendor/symfony/http-client/composer.json:
-    newFile: !uuid '02a7653b529023aa2ac84875b8b4e0f3b88ca302'
-    oldFile: null
-  /vendor/symfony/http-foundation:
-    newFile: !uuid '83b3cd2b37c573a6ff97b14492cca515ed59274b'
-    oldFile: !uuid '9141f36dc3f0ce12913468ae329658112789c6c7'
-  /vendor/symfony/http-foundation/Response.php:
-    newFile: !uuid '3d20e26076f491c50feac4a2e3cc796e8025b114'
-    oldFile: !uuid 'accacff8e549b555b5b49145aae8d7011d0b0f89'
-  /vendor/symfony/http-foundation/Session:
-    newFile: !uuid '43193f1f18e7c7c14a16f1aff1b6581ad0151b27'
-    oldFile: !uuid 'e9473b37d5e3d4faef40ba5d272d7393ed983966'
-  /vendor/symfony/http-foundation/Session/Storage:
-    newFile: !uuid '0b88a411b4edc4e272c54f45ba35c8c27b16472f'
-    oldFile: !uuid '4c306f809824f23376738c396cb7b8ca8c220dd6'
-  /vendor/symfony/http-foundation/Session/Storage/Handler:
-    newFile: !uuid 'e36f4f66405c585dc2e72e628f443d6df7f42a8c'
-    oldFile: !uuid 'e782c54b1fcd42a89e5471fddea0f7fff891a460'
-  /vendor/symfony/http-foundation/Session/Storage/Handler/RedisSessionHandler.php:
-    newFile: !uuid 'daae6702999edc403d5597b4290d6a7ad6c60558'
-    oldFile: !uuid 'db9c189d2c43315e3d628abab21e19e7aa846527'
-  /vendor/symfony/http-foundation/Session/Storage/MockFileSessionStorage.php:
-    newFile: !uuid 'd5fbd52afee76346a7a175891607b444aea4c121'
-    oldFile: !uuid '4e0e0e52f052e571f6b744e48d90ee7128e1233a'
-  /vendor/symfony/mime:
-    newFile: !uuid 'ee5e46d2f7978036100671617d184dbd8dfe0fdf'
-    oldFile: null
-  /vendor/symfony/mime/Address.php:
-    newFile: !uuid 'c3b7e16edf6174ed9d55384cdefb9eebd9626e59'
-    oldFile: null
-  /vendor/symfony/mime/BodyRendererInterface.php:
-    newFile: !uuid 'd6921726556274a6cbbd596c65cc6ceb447785d1'
-    oldFile: null
-  /vendor/symfony/mime/CHANGELOG.md:
-    newFile: !uuid 'b076e4e8678a6e1f15258b0b80c9c01e9ec72543'
-    oldFile: null
-  /vendor/symfony/mime/CharacterStream.php:
-    newFile: !uuid 'e1b64b50fa745d7043b63b5f272842b5b6335c68'
-    oldFile: null
-  /vendor/symfony/mime/Crypto:
-    newFile: !uuid '21617d1e2cd032297da44c08082dbab8c5c85f6e'
-    oldFile: null
-  /vendor/symfony/mime/Crypto/DkimOptions.php:
-    newFile: !uuid 'cf57c50e9994f9aae9d52760ef3972dc844f7444'
-    oldFile: null
-  /vendor/symfony/mime/Crypto/DkimSigner.php:
-    newFile: !uuid 'ce07747dfdfe6ea0c14d478bd3898b997fe5173e'
-    oldFile: null
-  /vendor/symfony/mime/Crypto/SMime.php:
-    newFile: !uuid 'cba95f2101d29e33971f9006639960ee98fcd3ca'
-    oldFile: null
-  /vendor/symfony/mime/Crypto/SMimeEncrypter.php:
-    newFile: !uuid '0ccf2cd5efdf3e182916dd295321680f594b8b88'
-    oldFile: null
-  /vendor/symfony/mime/Crypto/SMimeSigner.php:
-    newFile: !uuid '79a61a2772e4795a2980711751a1d42000a0047c'
-    oldFile: null
-  /vendor/symfony/mime/DependencyInjection:
-    newFile: !uuid '29fa339359c48960a5d2b71e97e79ea134c62b81'
-    oldFile: null
-  /vendor/symfony/mime/DependencyInjection/AddMimeTypeGuesserPass.php:
-    newFile: !uuid '5b2e66b5c2b11652b46a2eb35d7e980d9a7be054'
-    oldFile: null
-  /vendor/symfony/mime/Email.php:
-    newFile: !uuid '788e4f351263b5bd7029b8c85f411c05bb2d91d8'
-    oldFile: null
-  /vendor/symfony/mime/Encoder:
-    newFile: !uuid '247ebbcf2f05f8b058946c5c703be7721299f52e'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/AddressEncoderInterface.php:
-    newFile: !uuid 'de477d884f50552900de73aaaa91e334d3c1b844'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/Base64ContentEncoder.php:
-    newFile: !uuid '440868af70c57ba3d3765f586678e53f667be0ca'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/Base64Encoder.php:
-    newFile: !uuid '710647857a75ded368c35d4db86af6b134b4a1ab'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/Base64MimeHeaderEncoder.php:
-    newFile: !uuid '5c06f6d9a6c67b7fb7af76d7247e88e343e9903f'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/ContentEncoderInterface.php:
-    newFile: !uuid 'a45ad04c2a0d649bfa26ff84fab9a1ad83eaffa4'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/EightBitContentEncoder.php:
-    newFile: !uuid '82831209eb553140a494d7b4946730cff12a41cf'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/EncoderInterface.php:
-    newFile: !uuid 'bbf6d48866c86d96841dc24f019b619e5bd71534'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/IdnAddressEncoder.php:
-    newFile: !uuid 'b56e7e3963010a6612d6fd60c8195762581a90ce'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/MimeHeaderEncoderInterface.php:
-    newFile: !uuid 'fff2c782bf5eb747c54066a596e217378167188d'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/QpContentEncoder.php:
-    newFile: !uuid '4703cc2e68d2ea20e381d013a6db05546190dd0d'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/QpEncoder.php:
-    newFile: !uuid '0b4bcf538de34aae0116b8601116e7a4c915863e'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/QpMimeHeaderEncoder.php:
-    newFile: !uuid 'd1d38375fade991b0480bb71eda74bbb310c47ed'
-    oldFile: null
-  /vendor/symfony/mime/Encoder/Rfc2231Encoder.php:
-    newFile: !uuid '4d93dc641be7295859221b28b24ddcb512955bda'
-    oldFile: null
-  /vendor/symfony/mime/Exception:
-    newFile: !uuid 'dd4f73c13ca32e5e2868517869e34ec3c27309ee'
-    oldFile: null
-  /vendor/symfony/mime/Exception/AddressEncoderException.php:
-    newFile: !uuid '51ee2e06fac3188d3843cb6e1dfe9f41eea80485'
-    oldFile: null
-  /vendor/symfony/mime/Exception/ExceptionInterface.php:
-    newFile: !uuid '11933900f9834ac7ed181c9b149f4c6d377672b2'
-    oldFile: null
-  /vendor/symfony/mime/Exception/InvalidArgumentException.php:
-    newFile: !uuid 'e89ebae206564f211b4bf9c947b554906fe378f9'
-    oldFile: null
-  /vendor/symfony/mime/Exception/LogicException.php:
-    newFile: !uuid '0508ee73c614b082276f55c0432b326ccf13ecce'
-    oldFile: null
-  /vendor/symfony/mime/Exception/RfcComplianceException.php:
-    newFile: !uuid '26e4a5099bda2dc0890c71fc454a22f04d2b710e'
-    oldFile: null
-  /vendor/symfony/mime/Exception/RuntimeException.php:
-    newFile: !uuid 'fb018b00652773844e4776647606ff7706e471e3'
-    oldFile: null
-  /vendor/symfony/mime/FileBinaryMimeTypeGuesser.php:
-    newFile: !uuid '5d6bee847c346cad04b5856db7f0f27459207f27'
-    oldFile: null
-  /vendor/symfony/mime/FileinfoMimeTypeGuesser.php:
-    newFile: !uuid 'c40a8196dd476a36aa1b18a13c1b553711e8b29c'
-    oldFile: null
-  /vendor/symfony/mime/Header:
-    newFile: !uuid '2d1693af851d21c8955f8311f155ee5937cecb5c'
-    oldFile: null
-  /vendor/symfony/mime/Header/AbstractHeader.php:
-    newFile: !uuid 'ededf24f57ba321be1b18b3e7cfb1e4546f9c081'
-    oldFile: null
-  /vendor/symfony/mime/Header/DateHeader.php:
-    newFile: !uuid 'b07dfedeb2b8eb9ba3fa8bd2a959aa4941698a48'
-    oldFile: null
-  /vendor/symfony/mime/Header/HeaderInterface.php:
-    newFile: !uuid '092fc238a323e5d4ade7b0bd9e12c17dd948893a'
-    oldFile: null
-  /vendor/symfony/mime/Header/Headers.php:
-    newFile: !uuid '115928155e961f156fd8542df1de5975f768b39e'
-    oldFile: null
-  /vendor/symfony/mime/Header/IdentificationHeader.php:
-    newFile: !uuid '40fd7c36d6946e194a60aa4e5edcb40546b43ebe'
-    oldFile: null
-  /vendor/symfony/mime/Header/MailboxHeader.php:
-    newFile: !uuid '877e72e358de42f2a69138b1080d184a4faeb359'
-    oldFile: null
-  /vendor/symfony/mime/Header/MailboxListHeader.php:
-    newFile: !uuid 'e6e6ce195d724ee15283c9a4bd2ed6d0a8079002'
-    oldFile: null
-  /vendor/symfony/mime/Header/ParameterizedHeader.php:
-    newFile: !uuid 'ac5ccc58e9edb983a15e19541d2e3f28f7073173'
-    oldFile: null
-  /vendor/symfony/mime/Header/PathHeader.php:
-    newFile: !uuid 'af267bb10289ef352406816780b2142af32755d9'
-    oldFile: null
-  /vendor/symfony/mime/Header/UnstructuredHeader.php:
-    newFile: !uuid '668b0be7f01053e0e6923c37c68e91abb51c898d'
-    oldFile: null
-  /vendor/symfony/mime/LICENSE:
-    newFile: !uuid '298be14166c20afc938d954bfed02b633a9f39e3'
-    oldFile: null
-  /vendor/symfony/mime/Message.php:
-    newFile: !uuid 'a60d0f5273d099914382b2ee634f3e8c72c761f7'
-    oldFile: null
-  /vendor/symfony/mime/MessageConverter.php:
-    newFile: !uuid '788a5ff99663260d675318d567d2369f3984d5b9'
-    oldFile: null
-  /vendor/symfony/mime/MimeTypeGuesserInterface.php:
-    newFile: !uuid '30ee3b64a09863cd5f68415bb023747bb1626d17'
-    oldFile: null
-  /vendor/symfony/mime/MimeTypes.php:
-    newFile: !uuid '77cdcc23c95a51bb9ea16bfd9fbdeb59ee6d74a2'
-    oldFile: null
-  /vendor/symfony/mime/MimeTypesInterface.php:
-    newFile: !uuid '17d45ad2123b274e05a3e63687b58bc248314b02'
-    oldFile: null
-  /vendor/symfony/mime/Part:
-    newFile: !uuid '57a6a6ea3d6ff4ca68aeb7f81f68dbf922d8cc41'
-    oldFile: null
-  /vendor/symfony/mime/Part/AbstractMultipartPart.php:
-    newFile: !uuid '685d250627e432f1ef53ba04a3cce465e83934ae'
-    oldFile: null
-  /vendor/symfony/mime/Part/AbstractPart.php:
-    newFile: !uuid '93892d9df6eecfd5d2a7b0dde3f6ac4906fea8b1'
-    oldFile: null
-  /vendor/symfony/mime/Part/DataPart.php:
-    newFile: !uuid 'b6002b0dfe4ffaa26b879705b5b6c447e6cf9a39'
-    oldFile: null
-  /vendor/symfony/mime/Part/MessagePart.php:
-    newFile: !uuid '1b5c23e2bc41182b56e0a94aed1b96fff9412fc0'
-    oldFile: null
-  /vendor/symfony/mime/Part/Multipart:
-    newFile: !uuid '92139246b2d499c8a89f18627ee185b72666080d'
-    oldFile: null
-  /vendor/symfony/mime/Part/Multipart/AlternativePart.php:
-    newFile: !uuid 'fd75423476296567422637af293fef330b89c144'
-    oldFile: null
-  /vendor/symfony/mime/Part/Multipart/DigestPart.php:
-    newFile: !uuid '27537f15b9791bbe95c4ad0875997178c1c45322'
-    oldFile: null
-  /vendor/symfony/mime/Part/Multipart/FormDataPart.php:
-    newFile: !uuid '5f473ed25b3b5c998b1a40b510282cb07c2a7544'
-    oldFile: null
-  /vendor/symfony/mime/Part/Multipart/MixedPart.php:
-    newFile: !uuid 'c8d7028cdd94a92b30727b7e1c2e35346d6d24a2'
-    oldFile: null
-  /vendor/symfony/mime/Part/Multipart/RelatedPart.php:
-    newFile: !uuid '08fdd5fa977ce67b5bab9437865d31e960a377e7'
-    oldFile: null
-  /vendor/symfony/mime/Part/SMimePart.php:
-    newFile: !uuid '29e9dd19eb25d0d05fbb235b25a8d21065abcef5'
-    oldFile: null
-  /vendor/symfony/mime/Part/TextPart.php:
-    newFile: !uuid '75e9f9c2daea809671b1b85102b1086d35dc0554'
-    oldFile: null
-  /vendor/symfony/mime/README.md:
-    newFile: !uuid '8e4d5c77f607f4ffb081639457635d89c5d516fa'
-    oldFile: null
-  /vendor/symfony/mime/RawMessage.php:
-    newFile: !uuid 'ed051aab65f988111f60a1e77fe1f19b8fc3569a'
-    oldFile: null
-  /vendor/symfony/mime/Resources:
-    newFile: !uuid '0b5afdd65432407fe53f3fd53cf2c290c8b3a78b'
-    oldFile: null
-  /vendor/symfony/mime/Resources/bin:
-    newFile: !uuid '6cc7ff5bd80e741175cf8175323935edf6dedc5b'
-    oldFile: null
-  /vendor/symfony/mime/Resources/bin/update_mime_types.php:
-    newFile: !uuid '9f13bf3e1f968186874e2b51a0185d627f65145a'
-    oldFile: null
-  /vendor/symfony/mime/Test:
-    newFile: !uuid '66d086f5b6f0a04857ea75ff305be73c59bf0c22'
-    oldFile: null
-  /vendor/symfony/mime/Test/Constraint:
-    newFile: !uuid '6e41b2dc883742a4b3106ffe6b420859aa421eb8'
-    oldFile: null
-  /vendor/symfony/mime/Test/Constraint/EmailAddressContains.php:
-    newFile: !uuid 'e32e3d9513bed28d43d76aa289e432b158e141aa'
-    oldFile: null
-  /vendor/symfony/mime/Test/Constraint/EmailAttachmentCount.php:
-    newFile: !uuid 'a0ee81ddd7a132d43f16c413dac19227dae2781b'
-    oldFile: null
-  /vendor/symfony/mime/Test/Constraint/EmailHasHeader.php:
-    newFile: !uuid 'ef4a28585b618ed154e6b3999731022b86048f2d'
-    oldFile: null
-  /vendor/symfony/mime/Test/Constraint/EmailHeaderSame.php:
-    newFile: !uuid '45cf2253cc82d21ec0841b623b9c42e3d1ac6231'
-    oldFile: null
-  /vendor/symfony/mime/Test/Constraint/EmailHtmlBodyContains.php:
-    newFile: !uuid '67ab85eb693f0f31f3edc9989907bcc14fadd470'
-    oldFile: null
-  /vendor/symfony/mime/Test/Constraint/EmailTextBodyContains.php:
-    newFile: !uuid 'f31655fd0fc522b3a64eeff26e7447e4dc027840'
-    oldFile: null
-  /vendor/symfony/mime/composer.json:
-    newFile: !uuid 'f80f03412004b1ae5ab93e22394743a4d38770fb'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-idn:
-    newFile: !uuid 'fa8f8f5c30acb988632a0f95d65215c9f1b96734'
-    oldFile: !uuid '87ff0927f7609555644cab67da9a3b3a71197e24'
-  /vendor/symfony/polyfill-intl-idn/Resources:
-    newFile: !uuid '110032c71661ee7cb16dc3c68de09aa0ccb9edfb'
-    oldFile: !uuid '2cc5faf87051e02021459bb726047aea5c889e2b'
-  /vendor/symfony/polyfill-intl-idn/Resources/unidata:
-    newFile: !uuid '059f2cc69583ce12605d37e11f947c208f882154'
-    oldFile: !uuid '99b7ee19c132dcfabca6633ef433ee29829072e3'
-  /vendor/symfony/polyfill-intl-idn/Resources/unidata/Regex.php:
-    newFile: !uuid '5c1c51ddeecce8c3729e39d698d70176f02a0042'
-    oldFile: !uuid 'c4b9778e5b0b21f91d38ab51999798fbfddfbbe7'
-  /vendor/symfony/polyfill-intl-idn/bootstrap80.php:
-    newFile: !uuid 'a62c2d69bf74808b04e146167ba4e8edc3b898ed'
-    oldFile: !uuid '6c2b729232bb77ad7eac90ff893a085fccbfde48'
-  /vendor/symfony/polyfill-intl-idn/composer.json:
-    newFile: !uuid 'c5a2a462a7a56c3159b46bdddf307cca89d91539'
-    oldFile: !uuid '450d1e7b2f6d0b01a319974c1706d44c8a8db457'
-  /vendor/symfony/polyfill-intl-normalizer:
-    newFile: !uuid '8383833425f28602108b473641587862350de9e5'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/LICENSE:
-    newFile: !uuid '4cd8bdd3007da4d62985ec9e5ca81a1e18ae34d1'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/Normalizer.php:
-    newFile: !uuid '4443c2322af9b70ad4a6d4b1fd0a359d08bdb2cd'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/README.md:
-    newFile: !uuid '15060c5f1fa413a56739ebb3126a3b966eba29d4'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/Resources:
-    newFile: !uuid '9db04013cde22a8e7841217838d23ed5fab318cf'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/Resources/stubs:
-    newFile: !uuid 'aef160d23512faccb85b743fb4c804bb1916c63d'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/Resources/stubs/Normalizer.php:
-    newFile: !uuid '0fdfc890a2a8c5dee5e9d461ce90f0fdb55f4518'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/Resources/unidata:
-    newFile: !uuid '3816b822223c2e2b2d025e09c223598b729f5351'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/Resources/unidata/canonicalComposition.php:
-    newFile: !uuid 'db4764419e7e69041699e33c337beaac6cf319f2'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/Resources/unidata/canonicalDecomposition.php:
-    newFile: !uuid '5a3e8e0969d62e73b1a96cbd3f963382cc0c1111'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/Resources/unidata/combiningClass.php:
-    newFile: !uuid 'ec90f36eb65c636149d1de8f122e47649cefcbe2'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/Resources/unidata/compatibilityDecomposition.php:
-    newFile: !uuid '1574902893cc426f0993da8ac3918a90430eb3a7'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/bootstrap.php:
-    newFile: !uuid '3608e5c05d6d2100fca66e7fa521c4d61b42eada'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/bootstrap80.php:
-    newFile: !uuid 'e36d1a9477003b3c952e9f45219977bcdf1ef48f'
-    oldFile: null
-  /vendor/symfony/polyfill-intl-normalizer/composer.json:
-    newFile: !uuid '393edf701a6ec47d7fa5e437d06da37c24e5c88a'
-    oldFile: null
-  /vendor/symfony/polyfill-php80:
-    newFile: !uuid 'f165cf11d06b571266c949306a58d9d585a0904a'
-    oldFile: !uuid '4005f132b82efd91edf17514ac7c2af2d0f3b9dc'
-  /vendor/symfony/polyfill-php80/Php80.php:
-    newFile: !uuid '362dd1a9596dde63ee3005474875af806f461b0a'
-    oldFile: !uuid '5fef5118420d305d59bffc58c005bb97978d6c9e'
-  /vendor/symfony/polyfill-php80/PhpToken.php:
-    newFile: !uuid 'fe6e6910562e57fe06d08125c7eb45f302f89994'
-    oldFile: null
-  /vendor/symfony/polyfill-php80/Resources:
-    newFile: !uuid '38723b738dc858ca54b70be8a17e0da83a0796b8'
-    oldFile: !uuid '5cbef807d8c81a656804fa6a827e7d2145d90abb'
-  /vendor/symfony/polyfill-php80/Resources/stubs:
-    newFile: !uuid 'f03ab0a802cff8c665a983f23d240a4790d32451'
-    oldFile: !uuid 'fa55e96e31f801ebfea678134cca13481d624000'
-  /vendor/symfony/polyfill-php80/Resources/stubs/PhpToken.php:
-    newFile: !uuid '72f10812b36de72bfd50b4c60919ce646fef57f8'
-    oldFile: null
-  /vendor/symfony/var-dumper:
-    newFile: !uuid '6dbba8697d60259d47296183d0a55b87ee265d3e'
-    oldFile: !uuid 'e7af1f38baa7432efe7339d71b7b87c3de2a9938'
-  /vendor/symfony/var-dumper/Caster:
-    newFile: !uuid '756f49826cf15156b96b8b46297fbc4391bd2a4d'
-    oldFile: !uuid '3a4bdcc310b19f92b98aa9dfdf3b139d21bba12f'
-  /vendor/symfony/var-dumper/Caster/MysqliCaster.php:
-    newFile: !uuid 'bfe6f0822d65aa8a8684a16340af6bd163e32dc9'
-    oldFile: null
-  /vendor/symfony/var-dumper/Cloner:
-    newFile: !uuid '76cba915853f5604133e210977ad96efca069c84'
-    oldFile: !uuid '9bd166962573bd4c32b1242941120b8121350a52'
-  /vendor/symfony/var-dumper/Cloner/AbstractCloner.php:
-    newFile: !uuid 'd2e5039b8daf103f07ebba7ea85eccf87160018e'
-    oldFile: !uuid 'eeac88295399ee03db82f6b2185bde76063e3fe8'
-  /vendor/symfony/var-dumper/Dumper:
-    newFile: !uuid '0cf08e7578ecb0561714521713fcd1fd904b60ae'
-    oldFile: !uuid '79f9dc59a00be74f15ec1e568b1bc3727b9bdf72'
-  /vendor/symfony/var-dumper/Dumper/HtmlDumper.php:
-    newFile: !uuid '88e5ba9284030be8c7db6d9b0bc5c76bb409e57e'
-    oldFile: !uuid '8409a0c741325ae5cc95acbfbc3a455b1f2fb309'
-  /vendor/symfony/var-exporter:
-    newFile: !uuid 'eee7a610acd264fdc09e6a18124a8a057dfca164'
-    oldFile: !uuid '1a0fb75e67e73df61cae34720699f4f7b69230ee'
-  /vendor/symfony/var-exporter/Internal:
-    newFile: !uuid '3cb5c26632e5480785ae6b408bc71e0e28ba8080'
-    oldFile: !uuid '2532544a16b7f2c0c864721b9d35d09aab34ea8a'
-  /vendor/symfony/var-exporter/Internal/Exporter.php:
-    newFile: !uuid '95f6d79dc506cecd7818426b7260fbeec1851e58'
-    oldFile: !uuid '73a56105984c53f5224b67299a25b68b3881a733'
-  /vendor/symfony/var-exporter/Internal/Hydrator.php:
-    newFile: !uuid '5ed6bdc948e632fc18628264488a50e012f0a2a6'
-    oldFile: !uuid '364d292d916e727dbc8cd26435e360cabe66cfe0'
-  /vendor/topthink:
-    newFile: !uuid '150fa6b402711bcf96845c3addfd71eeb19563c6'
-    oldFile: !uuid 'a72738d8d275e7da2ce6cd390b81ca63e27b880e'
-  /vendor/topthink/think-orm:
-    newFile: !uuid '29d263396a279d46d37dde6426fc843c56d958fa'
-    oldFile: !uuid 'f0651ca62279260cd5ea8aabae6753f878845ef2'
-  /vendor/topthink/think-orm/src:
-    newFile: !uuid '80e5677ecde6e41659119c9083194cadb825722a'
-    oldFile: !uuid '6d8dd6b821ecb42b02734bb26a2d617845392ade'
-  /vendor/topthink/think-orm/src/db:
-    newFile: !uuid 'ab545ff53db36c7b6e73882d945e7cee4797758b'
-    oldFile: !uuid '15ec3f6e386d8c8a15ce2b5155d5acfe836d9fc3'
-  /vendor/topthink/think-orm/src/db/BaseQuery.php:
-    newFile: !uuid '0880addb042ff513aeb244c85137769d67e20f0a'
-    oldFile: !uuid 'cccd8ef8db76c4ae24320d339a38acadc98a62a4'
-  /vendor/topthink/think-orm/src/db/Builder.php:
-    newFile: !uuid '938ed4db3b2710881a5edf4e1f0a1f49cafcce93'
-    oldFile: !uuid '06e689fc73cfe82755a84d6383f65aeff0f37b34'
-  /vendor/topthink/think-orm/src/db/PDOConnection.php:
-    newFile: !uuid '77a0b014e80a681e5c59af225aedaff5d5bc9ca4'
-    oldFile: !uuid '40ac99e960aec40070da4c3d49193d31af3c9c4b'
-  /vendor/topthink/think-orm/src/db/concern:
-    newFile: !uuid '204c84c759104814345d798b335387eefe56f23d'
-    oldFile: !uuid '0b7ca9e0926f0de64e3debfd61130265afdf737b'
-  /vendor/topthink/think-orm/src/db/concern/WhereQuery.php:
-    newFile: !uuid '5f2ed47dce99baaa208ea3ded03d5f8fe8613597'
-    oldFile: !uuid 'ef845f5dc598f2459baf9699bce903934d24f313'
-  /vendor/topthink/think-orm/src/model:
-    newFile: !uuid 'a896c8cc2d49ab47ba03f6def7e084675a7512d4'
-    oldFile: !uuid '6ec5cdbf8e9f607b83ffc1c6266a1433cf0afc55'
-  /vendor/topthink/think-orm/src/model/Collection.php:
-    newFile: !uuid '9d31e205c26fb7a1b9663c3ba1e019ac05c57e8d'
-    oldFile: !uuid 'c8ff385a67871bedd50ac57a24844c176fd38d5a'
-  /vendor/topthink/think-orm/src/model/Relation.php:
-    newFile: !uuid '3aa22be0a82c37f3d246131c14b1bba2ae986f3f'
-    oldFile: !uuid '358842d6e5206034756700959db434378f0e5d7c'
-  /vendor/topthink/think-orm/src/model/concern:
-    newFile: !uuid '8f0c5442ca0df23341984daf9c2e8e31e4b61329'
-    oldFile: !uuid 'a626b9dd29476e080680e529f3e90dcc04b53d63'
-  /vendor/topthink/think-orm/src/model/concern/Attribute.php:
-    newFile: !uuid '897d327f08ae240aca211010370c2c600525b454'
-    oldFile: !uuid 'e4aa07b4b3e4305e6a93149a260dcd0bbe512bf3'
-gitCommitId: !uuid 'd007a7290c80c9ed88f0f3e21b85c6e749edfa0f'
-renames:
-  /vendor/songshenzong/support/LICENSE.txt: /vendor/psr/event-dispatcher/LICENSE
-  /vendor/symfony/http-client-contracts/.gitignore: /vendor/symfony/event-dispatcher-contracts/.gitignore
-  /vendor/symfony/http-client-contracts/CHANGELOG.md: /vendor/symfony/event-dispatcher-contracts/CHANGELOG.md
-  /vendor/symfony/http-client-contracts/LICENSE: /vendor/symfony/event-dispatcher-contracts/LICENSE
-  /vendor/symfony/http-client-contracts/README.md: /vendor/symfony/event-dispatcher-contracts/README.md
-  /vendor/symfony/http-client-contracts/composer.json: /vendor/symfony/event-dispatcher-contracts/composer.json
-  /vendor/symfony/http-client/LICENSE: /vendor/symfony/event-dispatcher/LICENSE
-  /vendor/symfony/mime/LICENSE: /vendor/symfony/event-dispatcher/LICENSE
-  /vendor/symfony/polyfill-intl-normalizer/LICENSE: /vendor/symfony/event-dispatcher/LICENSE
-revisionId: 171
+    oldFile: !uuid '79aa89947ee5922be66d84de84124b6704da1362'
+  /vendor/yansongda/pay/src/Exception/ServiceException.php:
+    newFile: null
+    oldFile: !uuid '84d058b51ebe7300bff88b4bce088aeb7fe5bd26'
+  /vendor/yansongda/pay/src/Exception/ServiceNotFoundException.php:
+    newFile: null
+    oldFile: !uuid 'f33c69337f73321ca163e82b388e8c9614731804'
+  /vendor/yansongda/pay/src/Functions.php:
+    newFile: null
+    oldFile: !uuid 'ccb7d3a2c60d71c3a6cf0b5d9a20412f0729ec1e'
+  /vendor/yansongda/pay/src/Logger.php:
+    newFile: null
+    oldFile: !uuid '8b3104c18539d49594959759a9853fbe9aa47274'
+  /vendor/yansongda/pay/src/Parser:
+    newFile: null
+    oldFile: !uuid 'f7da34cf238a5aad560221091fb23f877d3082c8'
+  /vendor/yansongda/pay/src/Parser/ArrayParser.php:
+    newFile: null
+    oldFile: !uuid '7c1f5ead4ea94a3dd93cc2e860531b82908f9a6b'
+  /vendor/yansongda/pay/src/Parser/CollectionParser.php:
+    newFile: null
+    oldFile: !uuid '3b5aae570e1a0e8b9c5f6008bb5adb1bb110f044'
+  /vendor/yansongda/pay/src/Parser/NoHttpRequestParser.php:
+    newFile: null
+    oldFile: !uuid '3b8004588eaeb68da87cfc6e27261119bbe60977'
+  /vendor/yansongda/pay/src/Parser/OriginResponseParser.php:
+    newFile: null
+    oldFile: !uuid '0d58b8689fe9c603f645ed816178780f542ba871'
+  /vendor/yansongda/pay/src/Parser/ResponseParser.php:
+    newFile: null
+    oldFile: !uuid 'c4f2379684398695bb273d91d08de6335ba682b6'
+  /vendor/yansongda/pay/src/Pay.php:
+    newFile: null
+    oldFile: !uuid '52f27bcab7f9287f8de0f3d1ae42222eea026096'
+  /vendor/yansongda/pay/src/Plugin:
+    newFile: null
+    oldFile: !uuid '5008e7bee816fef14e28b48a92efc752223ca44a'
+  /vendor/yansongda/pay/src/Plugin/Alipay:
+    newFile: null
+    oldFile: !uuid '7060d5bcfb738f9426bb2ea0642953f8dd5150d0'
+  /vendor/yansongda/pay/src/Plugin/Alipay/CallbackPlugin.php:
+    newFile: null
+    oldFile: !uuid '0c075d61cc5f202da2d905c0cb1e337a61d7af5f'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Data:
+    newFile: null
+    oldFile: !uuid 'c3c58d2a4dc90bfc049114aead1dd0a693e5060d'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Data/BillDownloadUrlQueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '2e9eee227624fde66d82fd6e676d9d17451f0624'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Data/BillEreceiptApplyPlugin.php:
+    newFile: null
+    oldFile: !uuid 'cc95751f5f264affb5ffa30df89e45171621bd72'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Data/BillEreceiptQueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '64d91714330c971d62886b0cdde7f198ca5065cb'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp:
+    newFile: null
+    oldFile: !uuid '6a22b7758f8a62fcf242293e720824300a494104'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp/PdeductBillStatusPlugin.php:
+    newFile: null
+    oldFile: !uuid '1e80cdc622e10b97110f2694830d332ad9a8a077'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp/PdeductPayPlugin.php:
+    newFile: null
+    oldFile: !uuid 'b41e3af3ec789d31b412f3f2236a9c9b61106fa4'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp/PdeductSignAddPlugin.php:
+    newFile: null
+    oldFile: !uuid '04f8fe042ef1a2d4af7f85003b8725ffd53449cb'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp/PdeductSignCancelPlugin.php:
+    newFile: null
+    oldFile: !uuid '866021ad65e2a85dc8fa13115ac30bc91930b02a'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund:
+    newFile: null
+    oldFile: !uuid '0287ec7449af22c3591c7ae2c75e45ac61b46f9f'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/AccountQueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '1a18134423c55655bb2692832fca1c3191eb0a92'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/AuthOrderFreezePlugin.php:
+    newFile: null
+    oldFile: !uuid '574ee3a3d54a4925dd53d7bc325e00bdb55ebbe1'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/AuthOrderUnfreezePlugin.php:
+    newFile: null
+    oldFile: !uuid '81ef5f927241c8d99f5ee87775d812649c5794ad'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransCommonQueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '9897f7f59520d6c8521605164ed70d17993217e9'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransOrderQueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '5f493823df44f13dd596b66ad0c20d22054ba1e8'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransPagePayPlugin.php:
+    newFile: null
+    oldFile: !uuid 'b3ad4a639df172098f942d291700e06dee921be8'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransTobankTransferPlugin.php:
+    newFile: null
+    oldFile: !uuid '394584cb3c9b8f31367afa78d5a20a47d82531c9'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransUniTransferPlugin.php:
+    newFile: null
+    oldFile: !uuid 'd75c932122f27452bc300f9b4ef1bcedfe7d24db'
+  /vendor/yansongda/pay/src/Plugin/Alipay/GeneralPlugin.php:
+    newFile: null
+    oldFile: !uuid 'a888818e8913434286310e6cd5d6150e5fe9bbf7'
+  /vendor/yansongda/pay/src/Plugin/Alipay/HtmlResponsePlugin.php:
+    newFile: null
+    oldFile: !uuid '898be61ac69a1985fd681b83a19f3e1621488040'
+  /vendor/yansongda/pay/src/Plugin/Alipay/LaunchPlugin.php:
+    newFile: null
+    oldFile: !uuid 'c0b70af28dd510f7c8cb1d82d7b905f263c194fe'
+  /vendor/yansongda/pay/src/Plugin/Alipay/PreparePlugin.php:
+    newFile: null
+    oldFile: !uuid '2ffd548aeaa7c6acd488ed6973e46fb73fe20347'
+  /vendor/yansongda/pay/src/Plugin/Alipay/RadarPlugin.php:
+    newFile: null
+    oldFile: !uuid 'ec905e1496e0526e1b84e763bb9642cb42de7535'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut:
+    newFile: null
+    oldFile: !uuid 'f4dea9f6feb45da1f9c8c1b1cbd621b3e0caeed4'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/AppShortcut.php:
+    newFile: null
+    oldFile: !uuid 'd40509c606eb2e5126435baeb10a25d2026e63be'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/CancelShortcut.php:
+    newFile: null
+    oldFile: !uuid '752ac23c54c7569fbf6541e7b197b621bb75c017'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/CloseShortcut.php:
+    newFile: null
+    oldFile: !uuid '333cae651731911c13fe9585f46358505074e161'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/MiniShortcut.php:
+    newFile: null
+    oldFile: !uuid 'c25e5904ff4836e45dd7db9fda79dbd1f4a6460c'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/PosShortcut.php:
+    newFile: null
+    oldFile: !uuid '4618673f28e57e8f06622a17d9847839356dfe22'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/QueryShortcut.php:
+    newFile: null
+    oldFile: !uuid '20b221d3c73e56a713fe346fbeafcc5c301620c6'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/RefundShortcut.php:
+    newFile: null
+    oldFile: !uuid 'd1981c2ce8795a7fd5ae3102b293409734eab710'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/ScanShortcut.php:
+    newFile: null
+    oldFile: !uuid '11488d57f00b979bf6d08613eb7e429adec9d365'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/TransferShortcut.php:
+    newFile: null
+    oldFile: !uuid '94d9ae2dfca12d03743d5638444aa943e2996f7f'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/WapShortcut.php:
+    newFile: null
+    oldFile: !uuid '878c05b65394c28dd80fba84d58d68af1e59c36b'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/WebShortcut.php:
+    newFile: null
+    oldFile: !uuid '643ea4744fa7e2e8aca7bba363d237b646d2103c'
+  /vendor/yansongda/pay/src/Plugin/Alipay/SignPlugin.php:
+    newFile: null
+    oldFile: !uuid 'e3cce0ad0ce56bfdecabc3b7f5adbea32ae404bc'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Tools:
+    newFile: null
+    oldFile: !uuid '63d8d898f11b3094e4dd11d0483671c4707acd7c'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Tools/OpenAuthTokenAppPlugin.php:
+    newFile: null
+    oldFile: !uuid '27ddd78f2a58d2974b9a25eb630d8c73382211b6'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Tools/OpenAuthTokenAppQueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '8a0fe5644899ad3fc0f7dd04641518df510f8eb2'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Tools/SystemOauthTokenPlugin.php:
+    newFile: null
+    oldFile: !uuid '336d9e987ff8f89d55462847de201b6b226dcd06'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade:
+    newFile: null
+    oldFile: !uuid '087c514a32d53875cba7b505ce7b9a523a26c615'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/AppPayPlugin.php:
+    newFile: null
+    oldFile: !uuid '639344b0d743a8ff1d45181338aa3307673c88ea'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/CancelPlugin.php:
+    newFile: null
+    oldFile: !uuid 'ac7dae27bd7f94a0c9aac6e0e1a21b55bb23ddff'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/ClosePlugin.php:
+    newFile: null
+    oldFile: !uuid '11bd54a0cf4a4c843f23e59c1eeaa3295b016902'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/CreatePlugin.php:
+    newFile: null
+    oldFile: !uuid '0929719ac88c887772c31a8189b6a29895396d95'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/FastRefundQueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '3aeae4e707b127a6b529b5cbf7d3819aac6607a3'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/OrderPlugin.php:
+    newFile: null
+    oldFile: !uuid 'b873e05c2168606297e0bbf3a5e8b7a8ceba1790'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/OrderSettlePlugin.php:
+    newFile: null
+    oldFile: !uuid '57d8caa99d9d8a24269ac1aa13fa3e081d90f120'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/PagePayPlugin.php:
+    newFile: null
+    oldFile: !uuid '7b7cfadb477311a209b0ff99f91a6f4d784f398d'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/PageRefundPlugin.php:
+    newFile: null
+    oldFile: !uuid '1ef24d9404890ade36a7d5544d7bf3055db9513d'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/PayPlugin.php:
+    newFile: null
+    oldFile: !uuid '46ec9148c91da0bf75188f57df2292cc56e57f94'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/PreCreatePlugin.php:
+    newFile: null
+    oldFile: !uuid '80d624d2418d80efdc677932460b6ea50f60d82b'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/QueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '94eb61f4e8da6b47eb6a0daea52d3acf9f87f95d'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/RefundPlugin.php:
+    newFile: null
+    oldFile: !uuid '2e352531af5e541fe3e961b3bc09f82ea9acd0b7'
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/WapPayPlugin.php:
+    newFile: null
+    oldFile: !uuid '8bcd324cfa6b60dfbc11885e665b19ec873220bc'
+  /vendor/yansongda/pay/src/Plugin/Alipay/User:
+    newFile: null
+    oldFile: !uuid 'cb2a9b0897e0fcef59dd77e49282e03385011268'
+  /vendor/yansongda/pay/src/Plugin/Alipay/User/InfoSharePlugin.php:
+    newFile: null
+    oldFile: !uuid 'd4abb4a70bd3118f2951b46291517a14e93a6ac1'
+  /vendor/yansongda/pay/src/Plugin/ParserPlugin.php:
+    newFile: null
+    oldFile: !uuid '4b874c5f5dcde3795dc82f824e1813c5617931c7'
+  /vendor/yansongda/pay/src/Plugin/Wechat:
+    newFile: null
+    oldFile: !uuid '566a0a6db340b3e137d6d944e77a41d257901cd3'
+  /vendor/yansongda/pay/src/Plugin/Wechat/CallbackPlugin.php:
+    newFile: null
+    oldFile: !uuid 'a4e4db86e4512b70cfa474757064dbaea423595d'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce:
+    newFile: null
+    oldFile: !uuid 'cd960d0d10b4a3cd0b60471e3959f83f59a354ca'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund:
+    newFile: null
+    oldFile: !uuid 'bd814de913d7aac4f59f9aacba9b10e8a1b81049'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund/ApplyPlugin.php:
+    newFile: null
+    oldFile: !uuid 'a680d4e54067f892665e5c99fe807176c6edb729'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund/FindPlugin.php:
+    newFile: null
+    oldFile: !uuid '841ce9f99b65a35350602471ff5913bd752ea24d'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund/FindReturnAdvancePlugin.php:
+    newFile: null
+    oldFile: !uuid '325d8faf75aef3b6e9dd4d7b779f396de4010405'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund/ReturnAdvancePlugin.php:
+    newFile: null
+    oldFile: !uuid 'd6a2a0587341ea292aab0e46fcb9ee6a738659e4'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund:
+    newFile: null
+    oldFile: !uuid 'fecd08e8d2605877eb1f0ab0b53f3abf582876a9'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Balance:
+    newFile: null
+    oldFile: !uuid 'f47dc10555abf8680e81a279a8e3683fdd41ec13'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Balance/QueryDayEndPlugin.php:
+    newFile: null
+    oldFile: !uuid '9de3e1f21a5dbff31a8baa0ea401dd221762a298'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Balance/QueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '560f42f0a8911a522da1acf13d92a9a99a081993'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing:
+    newFile: null
+    oldFile: !uuid '0833ca9254ad40b8fab2ad79b9cf8e7176471826'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/AddReceiverPlugin.php:
+    newFile: null
+    oldFile: !uuid '86943c0785ef39567aa9e9a15b7352fdd80ca02f'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/CreatePlugin.php:
+    newFile: null
+    oldFile: !uuid '609cc3695b9c18331278cbb7889f455bccedf2c3'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/DeleteReceiverPlugin.php:
+    newFile: null
+    oldFile: !uuid '3045c33d6565b2342f7a1b5e19a844a80556e6ea'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/QueryAmountsPlugin.php:
+    newFile: null
+    oldFile: !uuid '6e72e827b2a499b81f35931f0060d190529d815d'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/QueryMerchantConfigsPlugin.php:
+    newFile: null
+    oldFile: !uuid '08c5e575906eb9bbf1a36dec44471b8628638133'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/QueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '205b25429e2f801332af471e277072ab4f3a64b2'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/QueryReturnPlugin.php:
+    newFile: null
+    oldFile: !uuid '1d4184a90829d285325313b3fe3a41602259129c'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/ReturnPlugin.php:
+    newFile: null
+    oldFile: !uuid '6cbd229cf20d0da23a468a6c2f24d39606e0c5a6'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/UnfreezePlugin.php:
+    newFile: null
+    oldFile: !uuid '28360a154528aaef2102c3c9c62ef5fbb3d91669'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer:
+    newFile: null
+    oldFile: !uuid 'cf558300f48dce6075ebf9093896571418347ead'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/CreateBillReceiptPlugin.php:
+    newFile: null
+    oldFile: !uuid '481adb0198c5212d2d3b1d92cfce2ac39166c93d'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/CreateDetailReceiptPlugin.php:
+    newFile: null
+    oldFile: !uuid 'e1afb27c643c4badbb371ff80227d196dc816bf3'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/CreatePlugin.php:
+    newFile: null
+    oldFile: !uuid 'adf22a818e39ff3993425395f0b8a5988dcb6a53'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/DownloadReceiptPlugin.php:
+    newFile: null
+    oldFile: !uuid '2295a3c2e091616ed8333d71dd9ca6b14dc01d31'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryBatchDetailIdPlugin.php:
+    newFile: null
+    oldFile: !uuid '2de83c375dd41c4ce5c68bddd058335678570c9b'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryBatchIdPlugin.php:
+    newFile: null
+    oldFile: !uuid 'f8586832dacac86ed7de369e5775f03e4755f179'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryBillReceiptPlugin.php:
+    newFile: null
+    oldFile: !uuid '5dd2fa6087e8d9f138369ef020ab24fa854ad4ba'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryDetailReceiptPlugin.php:
+    newFile: null
+    oldFile: !uuid '1843673de1cc546a57052da71086899b8419d9d2'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryOutBatchDetailNoPlugin.php:
+    newFile: null
+    oldFile: !uuid 'aedaf6abca4d88112402574e114120d03588ffbc'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryOutBatchNoPlugin.php:
+    newFile: null
+    oldFile: !uuid 'd7b3683d4de6b5e0e9197052c055385ee6a91e11'
+  /vendor/yansongda/pay/src/Plugin/Wechat/GeneralPlugin.php:
+    newFile: null
+    oldFile: !uuid '0951daf342df8b4aa8dbfff17e9d03c9b509f1fe'
+  /vendor/yansongda/pay/src/Plugin/Wechat/LaunchPlugin.php:
+    newFile: null
+    oldFile: !uuid '6ffe69bedc0ac38ba8d46cafafe17ef6265a5ae5'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing:
+    newFile: null
+    oldFile: !uuid '56f8c0b19a312a40fea34c1ad3744c9d6197d46e'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon:
+    newFile: null
+    oldFile: !uuid 'ca130517503378100b6baeea9e0cfb8fa04bac83'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/CreatePlugin.php:
+    newFile: null
+    oldFile: !uuid 'c549860d2c14146424e50485f46f1838bc495eb5'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/PausePlugin.php:
+    newFile: null
+    oldFile: !uuid 'b742ed3d42cdf43a779dc8e1029c3e0b5a16555a'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryCouponDetailPlugin.php:
+    newFile: null
+    oldFile: !uuid 'bb8619c9fa11e807b717256dc035d5337b0229bf'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockDetailPlugin.php:
+    newFile: null
+    oldFile: !uuid 'a1d44e1758ebd44309dbe3e773ce3e84357c3850'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockItemsPlugin.php:
+    newFile: null
+    oldFile: !uuid '74dbcaceb805ac2151ab84f6959534e622d45b2c'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockMerchantsPlugin.php:
+    newFile: null
+    oldFile: !uuid 'e59c26e3c63400d0f7d19bc8b973ce64bccfd751'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockRefundFlowPlugin.php:
+    newFile: null
+    oldFile: !uuid '0c5c8b5730eb56b9dbccfd43c9f7d08b6f8748a9'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockUseFlowPlugin.php:
+    newFile: null
+    oldFile: !uuid 'cf0bfb81b8bb1577af97d045e4495ffdf9b7ad8e'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStocksPlugin.php:
+    newFile: null
+    oldFile: !uuid '3466cb3506bf90698eae0e8c44652500712a881f'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryUserCouponsPlugin.php:
+    newFile: null
+    oldFile: !uuid 'e5ccede7f943ce2fbf3e6fb9bafcefa3f81b831f'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/RestartPlugin.php:
+    newFile: null
+    oldFile: !uuid 'aa0908099556f28ae06ad24eb83a83380d26b2b4'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/SendPlugin.php:
+    newFile: null
+    oldFile: !uuid '3c44a5afe9c375266678a54f0d05f0f2f02363dd'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/SetCallbackPlugin.php:
+    newFile: null
+    oldFile: !uuid '7e23f3941eb4c636be6d712cf437437c9e8c0e9b'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/StartPlugin.php:
+    newFile: null
+    oldFile: !uuid 'adc2fb7e6e0f6176c4795e611b7e25764d24995d'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay:
+    newFile: null
+    oldFile: !uuid '575078c34164fc875df85438ac42eee24c656cf7'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App:
+    newFile: null
+    oldFile: !uuid 'a6f18faf7019597613b8b7192a87f548b02d4f9e'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/ClosePlugin.php:
+    newFile: null
+    oldFile: !uuid '542c599eca0a05961b77bf6270376a9604ba0c6b'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/DownloadBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '827584bfd924127595b72d8c12379626e6f48947'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/FindRefundPlugin.php:
+    newFile: null
+    oldFile: !uuid '49a2280638d314c0aa4effd308e44bae65be1439'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/GetFlowBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '5ca55e4d5e3f42da191496025b23669212d68245'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/GetTradeBillPlugin.php:
+    newFile: null
+    oldFile: !uuid 'fadf0dd0314368be4918396e37a0b84d390dd56d'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/InvokePrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid 'cd19a55b963bae0decd2cb54d9688a096985e235'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/PrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid 'cda35a63a5a5114a96f1dbc275d86824857e2ce0'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/QueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '7e169608c0991cd8f69709066a031cfa90194d21'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/RefundPlugin.php:
+    newFile: null
+    oldFile: !uuid '8ffa2c3390b6e6be30ec93818aa8243adc32d2b4'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine:
+    newFile: null
+    oldFile: !uuid 'ec88b1dbc10c4b1742ddff3c0889ffede6fca376'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/AppPrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid '7c77e822f87fc9fdbce18d8ed68934092361fe33'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/ClosePlugin.php:
+    newFile: null
+    oldFile: !uuid '84071af82080f0cf7f9c89c17e78ba5f5a7f384f'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/DownloadBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '7a1059512c63762d5f44f22e47ec31131f608384'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/FindRefundPlugin.php:
+    newFile: null
+    oldFile: !uuid '14180e0d96ae5f278e7b6c77fa8e0fb46d59bcd7'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/GetFlowBillPlugin.php:
+    newFile: null
+    oldFile: !uuid 'a8bcea00b915ee34666603ed7b9b03e7f6187a82'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/GetTradeBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '9debccb19d6c1cef4878961ecc3eb6a971070943'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/H5PrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid '19448a92cf6417904fe370a6e0f56e4ddac68be3'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/InvokeAppPrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid 'e13ad10a3748356fa563f74addc4572dc305314b'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/InvokeJsapiPrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid 'e2edf8af561fbafd9bdd4bf9c0162037b7112b47'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/InvokeMiniPrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid '65a59ae9c83a39f48f358e03612e6e2a6448e9c4'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/JsapiPrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid '640ac0d8b87871d67c9de18c20b4c94c6a49fc8e'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/MiniPrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid 'b615dc8de3ab6deefca62b52dca342ab7717039c'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/NativePrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid 'fecbd703d38b48fea8791b2037598a26efd7d62d'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/QueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '7112af7491a2a300eb91f0eac52f7652f42433ee'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/RefundPlugin.php:
+    newFile: null
+    oldFile: !uuid 'cec602f4759778062c26d29571d1fd5033e98258'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common:
+    newFile: null
+    oldFile: !uuid '535e408a20d7717d4eb0576385f9821e6ed680b4'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/ClosePlugin.php:
+    newFile: null
+    oldFile: !uuid 'ec532eb8feb389261b700f2aa7db68c2dc73d96f'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/CombinePrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid 'e7e0b9d3f8a53a0b765bb44cea1530cd873118d1'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/DownloadBillPlugin.php:
+    newFile: null
+    oldFile: !uuid 'd9746a5ea19564881c94547f52d0fd84a028a87a'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/FindRefundPlugin.php:
+    newFile: null
+    oldFile: !uuid 'ee442573021e6a37a9ebd725e0ad6b705e68bf2a'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/GetFlowBillPlugin.php:
+    newFile: null
+    oldFile: !uuid 'a170038edf763abe62a3a5c8709ce3df01226e19'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/GetTradeBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '692e2cffe75c21f6534b17daf534cf34e984baf6'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/InvokePrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid 'd0cf2ab4f6c9c8560f5e6eee7e502c1dc6465f9d'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/PrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid '12676f993b6b26c1bfcf599c0a01e72caafcb948'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/QueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '88150b2d0951bfa4b4c13493ec5060599772819c'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/RefundPlugin.php:
+    newFile: null
+    oldFile: !uuid '640a63bb0f36eb11af70c4cf3d079e1103c7b9a4'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5:
+    newFile: null
+    oldFile: !uuid '93f1e66c3ff1b4716fda89b11a5c5c89eb546107'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/ClosePlugin.php:
+    newFile: null
+    oldFile: !uuid 'ae834ef33b202910e03d5b1ef9e1b9510d212a16'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/DownloadBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '32c0576fb105acd38f815309e13de05593eb826e'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/FindRefundPlugin.php:
+    newFile: null
+    oldFile: !uuid 'ad14b593e71745d850d83beb597753d64651a21f'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/GetFlowBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '4a6e79dd61cf71abd52f402776796e0ed4d87a52'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/GetTradeBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '50b6cd661e4286d1560653dff86f19e1ea2542df'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/PrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid 'a3b63a30b0fceabc74c51624be17623216d689a6'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/QueryPlugin.php:
+    newFile: null
+    oldFile: !uuid 'fcfce1306b61793dd8afacfec3876f0a3d8703bb'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/RefundPlugin.php:
+    newFile: null
+    oldFile: !uuid 'ad96429f8e07ea9055eb2eac82ff0dc9c2569c63'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi:
+    newFile: null
+    oldFile: !uuid '933d88625a999bb1dd90f4dcb8d2037dddbbdb49'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/ClosePlugin.php:
+    newFile: null
+    oldFile: !uuid '9a7f9cfa8d763c9e158ec828493343daa1cc3368'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/DownloadBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '049f5bdf60bdfb72b4088f69182b9f8e83d22374'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/FindRefundPlugin.php:
+    newFile: null
+    oldFile: !uuid '1d760428b9fe7725b00b32e63e03365e4eba9b9d'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/GetFlowBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '85503d7bcd00ca5cfe5c3d97c02f4744a1390900'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/GetTradeBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '3006d8390d6a9859ac5e4e6343b737a9514cd156'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/InvokePrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid '0b6351d7c5cb558f85c5224ed82bd0000eb80ae7'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/PrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid '2b1c1ad912de2fb965f0c655b2f30d718ac1b19e'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/QueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '6f6855fc3afbdd47bc2691517ef81f3d8fc52646'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/RefundPlugin.php:
+    newFile: null
+    oldFile: !uuid '3bba4a7275a096c9fa9d65485e51a85f3c3605c1'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini:
+    newFile: null
+    oldFile: !uuid '895912c7ab75e22fa337ddbaadbee352a4f46089'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/ClosePlugin.php:
+    newFile: null
+    oldFile: !uuid '311fdd6f33bb9ee791a2cc18d03db6ec04a505ea'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/DownloadBillPlugin.php:
+    newFile: null
+    oldFile: !uuid 'cfc090b48950c11eaf2f9c360ac68ad36d4644db'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/FindRefundPlugin.php:
+    newFile: null
+    oldFile: !uuid '2af9ed44b0bc22b3ec2276307d34d2373cfeebd7'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/GetFlowBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '890b298973033114c7de60b022922ad447dfeb76'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/GetTradeBillPlugin.php:
+    newFile: null
+    oldFile: !uuid 'dd787950efb6fa6587994278f505f2fae136db30'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/InvokePrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid '36285a9ecfe66aa959645ae23eda6b3222d2f343'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/PrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid '28ef0e330405861e63adbe3a981ef67bab97ab52'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/QueryPlugin.php:
+    newFile: null
+    oldFile: !uuid '06bd336b0a59abc24c0a14755db8d7813b3a1842'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/RefundPlugin.php:
+    newFile: null
+    oldFile: !uuid '0417e75cd76990d39e86b270d1edb08331bfb5d6'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native:
+    newFile: null
+    oldFile: !uuid 'c1e3faf418a34e0b65e62b14897bec90e76c3e83'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/ClosePlugin.php:
+    newFile: null
+    oldFile: !uuid '1f54f34e6d62ce894976e4ed0280299820894261'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/DownloadBillPlugin.php:
+    newFile: null
+    oldFile: !uuid 'adb917c8676f748885fddff62d0ebcc36d1f4049'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/FindRefundPlugin.php:
+    newFile: null
+    oldFile: !uuid '05ae822c56d9949d7542b6a68da46bd38a32b5cc'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/GetFlowBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '921a6e091ca36bad3269d34050f72bb00cd19784'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/GetTradeBillPlugin.php:
+    newFile: null
+    oldFile: !uuid '5dc67650340e81bd3e2629fe8830a51508055747'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/PrepayPlugin.php:
+    newFile: null
+    oldFile: !uuid 'f73e0eb4f164a0d1a28ae5bf32a3b1db2d6bc9a8'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/QueryPlugin.php:
+    newFile: null
+    oldFile: !uuid 'aafb1c61334146db09c522ed3a6d3491cc074e80'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/RefundPlugin.php:
+    newFile: null
+    oldFile: !uuid '0f863f7d361857687f8bfea4f9defa83b7077bb7'
+  /vendor/yansongda/pay/src/Plugin/Wechat/PreparePlugin.php:
+    newFile: null
+    oldFile: !uuid 'd01836b2c2bf12d2bf7e2526c998232d6e8af9bf'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut:
+    newFile: null
+    oldFile: !uuid '6a2bd1da93e036130e57471b0656c982b8e1b305'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/AppShortcut.php:
+    newFile: null
+    oldFile: !uuid 'c0d50e53e6765381b0c2436d4681a6a324ae37a3'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/CloseShortcut.php:
+    newFile: null
+    oldFile: !uuid '067ba127d720af2ae2685e748f5056b443de3be1'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/MiniShortcut.php:
+    newFile: null
+    oldFile: !uuid '3e2f4ce8247d1e867ecb04f74ede72c061697322'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/MpShortcut.php:
+    newFile: null
+    oldFile: !uuid '75f59f1efce4d70248f155eacc35b592d4fd0e54'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/QueryShortcut.php:
+    newFile: null
+    oldFile: !uuid 'c8304211efa566312516475ed61193daa20fbe28'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/RefundShortcut.php:
+    newFile: null
+    oldFile: !uuid '5eacb013e127767f7ba529ced4f81057bf165396'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/ScanShortcut.php:
+    newFile: null
+    oldFile: !uuid 'f331945faaff984bd897af1c9bd23f8f329cd344'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/TransferShortcut.php:
+    newFile: null
+    oldFile: !uuid '942a562734075b6b37837b3bac8572698fc5809b'
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/WapShortcut.php:
+    newFile: null
+    oldFile: !uuid '0f8cc5877d56e59f63333d341ad1f759444a2c5a'
+  /vendor/yansongda/pay/src/Plugin/Wechat/SignPlugin.php:
+    newFile: null
+    oldFile: !uuid '4811999587d23bd0cec603b6148234e81c0ee7bf'
+  /vendor/yansongda/pay/src/Plugin/Wechat/WechatPublicCertsPlugin.php:
+    newFile: null
+    oldFile: !uuid '132e2ff2100bd621a07f6c333784c5d3e7bbdc10'
+  /vendor/yansongda/pay/src/Provider:
+    newFile: null
+    oldFile: !uuid '6f87427478adcfa97ea98675b0297174de5c97e4'
+  /vendor/yansongda/pay/src/Provider/AbstractProvider.php:
+    newFile: null
+    oldFile: !uuid '8105efc5074cb051d280ea01e981aacb14645fd7'
+  /vendor/yansongda/pay/src/Provider/Alipay.php:
+    newFile: null
+    oldFile: !uuid '0761efd971f08aa76e956568c3c914c97a44bd23'
+  /vendor/yansongda/pay/src/Provider/Wechat.php:
+    newFile: null
+    oldFile: !uuid '957515d1b20c612414bb55708fa0db1541103179'
+  /vendor/yansongda/pay/src/Request.php:
+    newFile: null
+    oldFile: !uuid 'cf9396532b0ef6ac6d50891352a40ee456c78a93'
+  /vendor/yansongda/pay/src/Rocket.php:
+    newFile: null
+    oldFile: !uuid '5159ea7522d1fc82f654899b0bbd4a6ee4fed7c7'
+  /vendor/yansongda/pay/src/Service:
+    newFile: null
+    oldFile: !uuid '3131128748564682de7162bf9ddaef7685a4894a'
+  /vendor/yansongda/pay/src/Service/AlipayServiceProvider.php:
+    newFile: null
+    oldFile: !uuid '6ab7fab2c86b5927fe269ab247174ad17e2da097'
+  /vendor/yansongda/pay/src/Service/ConfigServiceProvider.php:
+    newFile: null
+    oldFile: !uuid 'de9d9e4f73cf1f4719e60d8e3f11026894dd1a09'
+  /vendor/yansongda/pay/src/Service/EventServiceProvider.php:
+    newFile: null
+    oldFile: !uuid '1649228cc05e161ec7f890d4a495ead738b15934'
+  /vendor/yansongda/pay/src/Service/HttpServiceProvider.php:
+    newFile: null
+    oldFile: !uuid 'c2cdff1750b7b71b561b9fe61e1da41909dd5f5b'
+  /vendor/yansongda/pay/src/Service/LoggerServiceProvider.php:
+    newFile: null
+    oldFile: !uuid '9acb238e1b727dae295cab04df339d335a66f75b'
+  /vendor/yansongda/pay/src/Service/WechatServiceProvider.php:
+    newFile: null
+    oldFile: !uuid '1b2a7584ea0e52678fc5795026112211ab3954db'
+  /vendor/yansongda/pay/src/Traits:
+    newFile: null
+    oldFile: !uuid '656272be0fb7371d5fc460ad3a2e4ec4e9de12da'
+  /vendor/yansongda/pay/src/Traits/HasWechatEncryption.php:
+    newFile: null
+    oldFile: !uuid '3768a974b92d2715d68845cd86b65bfc8a8cf586'
+  /vendor/yansongda/pay/src/Traits/SupportServiceProviderTrait.php:
+    newFile: null
+    oldFile: !uuid '6b295cb3168c4708d8a2db26ff9f052e802ec769'
+  /vendor/yansongda/supports:
+    newFile: null
+    oldFile: !uuid '9cf41ee72197c4b24e9a9021d4855fa3d0625c4d'
+  /vendor/yansongda/supports/.php-cs-fixer.php:
+    newFile: null
+    oldFile: !uuid '58427bdc4e6c4bbbd7014a23af024dee9e753b76'
+  /vendor/yansongda/supports/LICENSE:
+    newFile: null
+    oldFile: !uuid '6ceb153eceb4e0653e0676711f2761f79a17a5a9'
+  /vendor/yansongda/supports/README.md:
+    newFile: null
+    oldFile: !uuid '6794083bff5662ae9cddf647349d75a24c793516'
+  /vendor/yansongda/supports/composer.json:
+    newFile: null
+    oldFile: !uuid '9bff9b1a4b2ddfeac4645e7cdd20f964ef9b1ef4'
+  /vendor/yansongda/supports/phpstan.neon:
+    newFile: null
+    oldFile: !uuid '5fd50a9bc4efb904432d947623b8ef71a14091d2'
+  /vendor/yansongda/supports/src:
+    newFile: null
+    oldFile: !uuid '02ff2960dae93b05e9cf29ee80245cc96a40d95c'
+  /vendor/yansongda/supports/src/Arr.php:
+    newFile: null
+    oldFile: !uuid 'a888aca3a030f3e223a6cb11f72758c134463e52'
+  /vendor/yansongda/supports/src/Collection.php:
+    newFile: null
+    oldFile: !uuid '4996d831b0d74a7e937dbb5f8269a0bd036b261e'
+  /vendor/yansongda/supports/src/Config.php:
+    newFile: null
+    oldFile: !uuid 'c6e3ae975196c130dfcbe6f7e063e8382706d3b5'
+  /vendor/yansongda/supports/src/Functions.php:
+    newFile: null
+    oldFile: !uuid 'c7dfa793895a1e5f436f24059def9e6770ec2af4'
+  /vendor/yansongda/supports/src/Logger:
+    newFile: null
+    oldFile: !uuid '8be8a14680adcbd110459e21e33338b6ad8e0f1a'
+  /vendor/yansongda/supports/src/Logger.php:
+    newFile: null
+    oldFile: !uuid 'df37d0bb1b8b841ad8a795a89ced78969d0085b2'
+  /vendor/yansongda/supports/src/Logger/StdoutHandler.php:
+    newFile: null
+    oldFile: !uuid 'ef531888fae56c539808578157d02aaf33d4c3a5'
+  /vendor/yansongda/supports/src/Pipeline.php:
+    newFile: null
+    oldFile: !uuid 'c89e7070dc0e658a8a1ed5eead6a624cb5836322'
+  /vendor/yansongda/supports/src/Str.php:
+    newFile: null
+    oldFile: !uuid '36fd4b82cb5dd1eefa8e532881c248a54f514390'
+  /vendor/yansongda/supports/src/Traits:
+    newFile: null
+    oldFile: !uuid '85e1503980ca2df758194caffcd8e4b73ccafaee'
+  /vendor/yansongda/supports/src/Traits/Accessable.php:
+    newFile: null
+    oldFile: !uuid 'f7ac04e9991f8d42c731b302ab6bd6530ff3a6f3'
+  /vendor/yansongda/supports/src/Traits/Arrayable.php:
+    newFile: null
+    oldFile: !uuid '973e02a06b82166a716cf53769ae92067f5a50cf'
+  /vendor/yansongda/supports/src/Traits/HasHttpRequest.php:
+    newFile: null
+    oldFile: !uuid '3975f7feae4d9b8008205c5e461d5a59918ed0f9'
+  /vendor/yansongda/supports/src/Traits/Serializable.php:
+    newFile: null
+    oldFile: !uuid '37cd68edacbdb8f23c2195a014701819b2044c82'
+  /vendor/yansongda/supports/src/Traits/ShouldThrottle.php:
+    newFile: null
+    oldFile: !uuid 'fd77562332d4c483946856f65ecf1d9057a8569c'
+gitCommitId: !uuid 'f60abf1c7b4241034a08088e66b24ba87db7172b'
+renames: {
+  }
+revisionId: 172
