@@ -2,13 +2,19 @@
 branches: {
   }
 fileChange:
-  /public:
-    newFile: !uuid '548fcde7cbfcf3fc9f9a3fb2afadb18123b9aa00'
-    oldFile: !uuid '587f597d8cad847cfd4c8b94f8b5d50e725882f6'
-  /public/.htaccess:
-    newFile: !uuid 'f1adcc2fa88bcd113de92b6ff9d9335eba839676'
-    oldFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
-gitCommitId: !uuid 'b19fd97e88e23be9d5faeea3e981e5245b9cc3e5'
+  /platform:
+    newFile: !uuid '5c991e41e619cc3d815b0878fb081e71676bb6dd'
+    oldFile: !uuid '514cb1eaa5a597dae4bc3ac2eab8af9eca801375'
+  /platform/install:
+    newFile: !uuid '3b786bb4b4bc1ecfeb0058137fb60193c2b02ec4'
+    oldFile: !uuid '2a9d13ecb615f0d01d7bed4d8298a59317f1f548'
+  /platform/install/data:
+    newFile: !uuid '80003e56a01fd78193137dcde1e79ed135b51a82'
+    oldFile: !uuid '285edd6283c9e66a8f86c8684cb56b3a863ee3ad'
+  /platform/install/data/install.sql:
+    newFile: !uuid '080fe944e5827c00fb6369eaab8266cd97bb6de2'
+    oldFile: !uuid '207038c90ec0ecb0fa75f43e8ee8815cba2dff01'
+gitCommitId: !uuid 'a87acba1ebd0cccaaa5537f368d58a510ec4f08d'
 renames: {
   }
-revisionId: 177
+revisionId: 178
