@@ -2,46 +2,46 @@
 branches: {
   }
 fileChange:
-  /app:
-    newFile: !uuid '4202a574fe14bf02413908925076eac7d5deaaf9'
-    oldFile: !uuid '561fd0505c7387467c618ec6f3531ffc51065c2b'
-  /app/build.php:
-    newFile: !uuid 'bfd9a87caaa4f28b38b8821fefed923fd73e9a5a'
-    oldFile: !uuid '249bb4a6d25ec1e326b0d49d1e55af5101404ed0'
-  /app/event.php:
-    newFile: !uuid '40ed69219bac85f7a2c2d12b5666562c44a8c969'
-    oldFile: !uuid '5a65c7f741135af4da73c5f34e1d30dddaf27005'
+  /base:
+    newFile: !uuid '784b0160b84ace62c135b39c12101d0a451d17a4'
+    oldFile: !uuid 'a5aed98b16cc8813f142a687a94b4de3e740df11'
+  /base/model:
+    newFile: !uuid '0f92c676eaa9fce9da85cc30dadd3e559542d985'
+    oldFile: !uuid 'a4fc79d79885e62f4df2d3f66f5e3a468be7933e'
+  /base/model/SystemApp.php:
+    newFile: !uuid '9da34298018616792f9e3090a413c04f39a5326b'
+    oldFile: !uuid 'd8c380428b9a64ca8911c44be646a2ddd158ddaf'
+  /base/model/SystemAppsClient.php:
+    newFile: !uuid 'dd9d725c22e6114126d863b08cb93336dd6661af'
+    oldFile: !uuid '81d47eadddc97e33e3ca00c1543d3033849bd96d'
   /platform:
-    newFile: !uuid 'f382ba1eaa6c1dfc39912bb1f406811e9167fe97'
-    oldFile: !uuid 'fb375cf5542b68f7efc0748d68db1cfd1a7624cf'
+    newFile: !uuid 'd484ac681813926c35f2d71993e4df8aa4add302'
+    oldFile: !uuid 'f382ba1eaa6c1dfc39912bb1f406811e9167fe97'
   /platform/tenant:
-    newFile: !uuid '0bc468ae897d7269945f8ddbc706ec30d2e1da9a'
-    oldFile: !uuid '6b6add082ffec2074943937d15b0753e1ff9d9fc'
+    newFile: !uuid '98da3ca15dffac2a4ff89f9be3b7fb585ee61625'
+    oldFile: !uuid '0bc468ae897d7269945f8ddbc706ec30d2e1da9a'
   /platform/tenant/controller:
-    newFile: !uuid '36b3228ed758ec3d342353e67eb6a319c2aed5ec'
-    oldFile: !uuid 'e15cc96fbf96f5f8eba38418b7d0db32d9070846'
-  /platform/tenant/controller/Store.php:
-    newFile: !uuid '35398d2d2756c4baf7ea0730962b56348cbe6b65'
-    oldFile: !uuid '3080e0f0edb16a866abf221602a025657a2c0f98'
+    newFile: !uuid '03591b459f6c2710b010ce3fc8ccd22f9aa24526'
+    oldFile: !uuid '36b3228ed758ec3d342353e67eb6a319c2aed5ec'
+  /platform/tenant/controller/Apps.php:
+    newFile: !uuid '5f4176675f427196f0659b7375941f814902ac6a'
+    oldFile: !uuid 'c5b8c591135c3b75e52387c754113657f7357705'
   /platform/tenant/view:
-    newFile: !uuid '4e8c4bfce96d093c4f83ab3e5b0646ad935ffc55'
-    oldFile: !uuid '8afd33fad5a868ad831eebc3cedd5b42ef284222'
+    newFile: !uuid '0a8727054188618160f86e249c8904770b4b8dae'
+    oldFile: !uuid '4e8c4bfce96d093c4f83ab3e5b0646ad935ffc55'
   /platform/tenant/view/apps:
-    newFile: !uuid '1705429f40ebcaceb6a03b9f9abeba02bbf86add'
-    oldFile: !uuid 'ae17689ac9924a1d557e3cd0b8d82c3b549832ab'
+    newFile: !uuid 'e4fa55829f984c7604f403f7c32bf5e268979427'
+    oldFile: !uuid '1705429f40ebcaceb6a03b9f9abeba02bbf86add'
+  /platform/tenant/view/apps/api_wechat.html:
+    newFile: null
+    oldFile: !uuid 'd5af855337ba6ecee024b604b1e94e645cb869dc'
+  /platform/tenant/view/apps/client_config.html:
+    newFile: !uuid '75cc99b876a2a620be928f410b2291528a2b283c'
+    oldFile: null
   /platform/tenant/view/apps/index.html:
-    newFile: !uuid '915837aceb9539a7874181e48e97a90982b55bec'
-    oldFile: !uuid 'cc96056a65144d07722f9b813b67c4237b183f3f'
-  /platform/tenant/view/store:
-    newFile: !uuid '440437d9635b6fdc3f966a41ef1b221c067ef56d'
-    oldFile: !uuid '642b96ddc6fd75e0899b17607775992172680b10'
-  /platform/tenant/view/store/index.html:
-    newFile: !uuid 'ecac5794527bcdeeff70261a7854fb05d98f96d0'
-    oldFile: !uuid 'dcd46bf09c26570ba2d7eef0f870068b4f651fe8'
-  /platform/tenant/view/store/onbuy.html:
-    newFile: !uuid '451fe8ffc64a2ca1e2adbab41fee5b63b29f1ca5'
-    oldFile: !uuid '02d05e0aec9aeef81db010c67c54bebd98ae8179'
-gitCommitId: !uuid '907fbb6198bee85895d14b13cded904fc68ba799'
-renames: {
-  }
-revisionId: 180
+    newFile: !uuid 'f4df6a6f753a27a38277adb38c7292332014e4c1'
+    oldFile: !uuid '915837aceb9539a7874181e48e97a90982b55bec'
+gitCommitId: !uuid '7385e5d0aaabd3ef19e445c24310270330c4e627'
+renames:
+  /platform/tenant/view/apps/client_config.html: /platform/tenant/view/apps/api_wechat.html
+revisionId: 181
