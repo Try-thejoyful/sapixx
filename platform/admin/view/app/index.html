@@ -51,7 +51,7 @@
                     <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$rs.logo}"></div>
                     <div class="tile-content">
                         <div class="text-dark">{$rs.title} <span class="text-tiny">v{$rs.config.var??'1.0.0'}</span></div>
-                        <div class="text-gray">{$rs.config.about??'应用 /app/'.$rs.appname.'/config/version.php 配置信息异常'}</div>
+                        <div class="text-gray">{$rs.about}</div>
                     </div>
                     <div class="tile-action btn-group">
                     {if isset($rs.config.is_admin) && $rs.config.is_admin == 1}

@@ -22,7 +22,7 @@ class Account extends Common{
     public function index(int $types = 0,int $money = 0){
         $apps = SystemApps::where(['tenant_id'=>$this->request->tenant->id,'is_lock'=>$types])->order('is_default desc,id desc')->select();
         $apps->filter(function($value){
-            $value->logo = $value->logo ?: DAMAIN."static/{$value->app->appname}/logo.png";
+            $value->logo = $value->logo ?: $value->app->logo;
             return $value;
         });
         $view['apps'] = $apps;
