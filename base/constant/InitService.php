@@ -15,7 +15,6 @@ use base\service\CheckAdmin;
 use base\service\CheckTenant;
 use base\service\CheckUser;
 use base\service\CheckJwt;
-use think\facade\Route;
 
 /**
  * 微信应用基础服务
