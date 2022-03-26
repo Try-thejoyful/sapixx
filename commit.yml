@@ -3,15 +3,15 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid 'c94e3b0e3dbf0f809410cb1729e470d8a9af7407'
-    oldFile: !uuid '2feb85a2535e295fb2e4f2a9236768da6fbd9eea'
+    newFile: !uuid 'a7c73cc32c1671a288dbc6fc8e54fd4bcb1d266f'
+    oldFile: !uuid 'c94e3b0e3dbf0f809410cb1729e470d8a9af7407'
   /base/constant:
-    newFile: !uuid '763a3018fcfde36ac557fa5950deee287912c83d'
-    oldFile: !uuid 'bc3c67f804a2ea8380c9d2a179d31e81da044668'
-  /base/constant/InitDomain.php:
-    newFile: null
-    oldFile: !uuid '71a1c27552ec410344445cad1051e2f8712180e3'
-gitCommitId: !uuid 'e7e24d97a65ae2c60de26b0ed4f476e1918c5d6f'
+    newFile: !uuid '20047d3b4393ead9e73e52924a16accb5e46ac66'
+    oldFile: !uuid '763a3018fcfde36ac557fa5950deee287912c83d'
+  /base/constant/InitService.php:
+    newFile: !uuid '3572e8a3d8efb4b7a5d555a386a4c5ff5d6a3a51'
+    oldFile: !uuid 'c51b3ce632645f875b105b206d1e2ac0a4935a3c'
+gitCommitId: !uuid '685337d7cd46f169f42cbabfdcc07d56efb4eb02'
 renames: {
   }
-revisionId: 186
+revisionId: 187
