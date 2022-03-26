@@ -50,14 +50,19 @@ class Tenant
         $request->tenant = $this->app->tenant->getLogin();
         $request->apps   = $this->app->tenant->getApps();
         $request->app    = $request->apps?$request->apps->app:false;
-        if($request->app && !isset(array_flip(SYSAPP)[$module]) && $module != $request->app->appname){
-            abort(404,'请先开通应用,已开通的需要先切换管理。');
+        //空应用访问
+        if(!$request->apps && !isset(array_flip(SYSAPP)[$module])){
+            abort(404,'没有找到你访问应用');
         }
-        //判断过期应用
+        //禁止跨应用
+        if($request->app && !isset(array_flip(SYSAPP)[$module]) && $module != $request->app->appname){
+            abort(403,'请先开通应用,已开通的需要先切换管理。');
+        }
+        //判断应用过期
         if($request->apps && $request->apps->getData('end_time') <= time()){
             $this->app->tenant->clearApps();
             SystemApps::where(['id' =>$request->apps->id])->update(['is_lock' => 1]);
-            abort(404,'你的应用已于 '.$request->apps->end_time.' 过期,请先续费');
+            abort(403,'你的应用已于 '.$request->apps->end_time.' 过期,请先续费');
         }
         View::assign(['tenant' => $request->tenant,'apps' => $request->apps,'app' => $request->app,'web' => $request->web,'configs' => (array)$request->configs,'breadcrumb' => $this->breadcrumb()]);
         return $next($request);

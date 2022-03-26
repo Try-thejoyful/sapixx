@@ -91,15 +91,15 @@ class InitRoute
         //是否为应用API配置独立的访问域名
         $api_sub_domain = Config::get('api.api_sub_domain');
         if (!empty($api_sub_domain) && $api_sub_domain != $this->app->request->domain()) {
-            abort(404,'当前访问非API有效域名');
+            abort(403,'当前访问非API有效域名');
         }
         //检测API规则
         if (empty($this->version) || !preg_match('/((^([a-zA-Z]*)$)|(^[v]\d{1}?(\.(0|[1-9]\d?)){1,2})$)/',$this->version)) {
-            exitjson(404, 'API版本规则不正确,仅支持(v1.x)');
+            exitjson(403, 'API版本规则不正确,仅支持(v1.x)');
         }
         //检查API路径
         if (empty($this->name) || !is_dir($this->app->getBasePath() . $this->name . DS)) {
-            exitjson(404, '未找到应用');
+            exitjson(404,'没有找到应用');
         }
         Config::set(['controller_layer' => 'api' . DS . str_replace('.', '_', $this->version)], 'route');
         $this->app->http->name($this->name);
@@ -154,20 +154,16 @@ class InitRoute
     {
         if($this->is_api == 'web' && !$this->app->request->is_domain){
             if (empty($this->version) || !preg_match('/^([a-zA-Z0-9]){6}$/',$this->version)) {
-                abort(404,'未找到你访问的服务');
+                abort(404,'API版本规则错误');
             }
             $hashids = new Hashids(config('api.jwt_salt'),6,config('api.safeid_meta'));
             $client_id = $hashids->decode($this->version);
             if(empty($client_id[0])){
-                abort(404,'你访问的URL不存在');
+                abort(404,'应用ID解码失败');
             }
             $client = SystemAppsClient::where(['id' => $client_id[0]])->cache(true)->find();
             if(empty($client)){
-                abort(404,'你访问的URL不存在');
-            }
-            //检测是否设置了子域名
-            if(!empty($client->domain)){
-                redirect('//'.$client->domain)->send() or die;
+                abort(404,'访问的服务不存在');
             }
             $this->app->request->client = $client;
             $this->app->http->name($client->app->appname);
@@ -183,6 +179,21 @@ class InitRoute
     private function setDomain()
     {
         $this->app->request->is_domain = false;
+        if($this->is_api != 'install'){
+            $subDomain = Filter::filter_str($this->app->request->host(true));
+            $client = SystemAppsClient::where(['domain' => $subDomain])->cache()->find();
+            if(empty($client)){
+                return;
+            }
+            if($this->is_api == 'web'){
+                redirect('//'.$client->domain)->send() or die;
+            }
+            $this->app->request->client    = $client;
+            $this->app->request->is_domain = true;
+            Config::set(['domain_bind' => [$client->domain => $client->app->appname]], 'app');
+            Config::set(['controller_layer' => 'web'.DS.$client->title],'route');
+            Config::set(['view_path' => PATH_APP.$client->app->appname.DS.'web' . DS.'view'.DS.$client->title.DS], 'view'); 
+        }
     }
 
     /**

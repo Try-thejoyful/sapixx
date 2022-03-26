@@ -28,14 +28,14 @@ return [
     //默认返回类型
     'default_return_type'  => 'html',
     // 异常页面的模板文件
-    'exception_tmpl'   => app()->getRootPath() . 'base/view/exception_tmpl.html',
+    'exception_tmpl'   => app()->getRootPath() . 'base/view/500.html',
     //跳转提示
     'return_tmpl'      => app()->getRootPath() . 'base/view/result.html',
     //提示并跳转
     'jump_tmpl'        => app()->getRootPath() . 'base/view/jump.html',
     //404错误模板
     'http_exception_template'    =>  [
-        404 =>  app()->getRootPath() . 'base/view/jump.html',
+        404 =>  app()->getRootPath() . 'base/view/404.html',
         403 =>  app()->getRootPath() . 'base/view/jump.html',
     ],
     // 显示错误信息
