@@ -43,8 +43,8 @@
         <div class="cols">
             <div class="col space space-align-center text-bold"><i class="icon bi-shuffle icon-2x mr-8"></i>接入终端</div>
             <div class="col col-auto btn-group">
-                <a primary outline class="btn" href="{:url('apps/apiWechat',['type' => 'wechatmp'])}" >{$app.config.is_open_wechat?'授权微信公众号':'微信公众号'}</a>
-                <a  primary outline class="btn" href="{:url('apps/apiWechat',['type' => 'wechatapp'])}" >{$app.config.is_open_wechat?'授权微信小程序':'微信小程序'}</a>
+                <a primary outline class="btn" href="{:url('apps/clientConfig',['type' => 'wechatmp'])}" >{$app.config.is_open_wechat?'授权微信公众号':'微信公众号'}</a>
+                <a  primary outline class="btn" href="{:url('apps/clientConfig',['type' => 'wechatapp'])}" >{$app.config.is_open_wechat?'授权微信小程序':'微信小程序'}</a>
             </div>
         </div>
     </div>
@@ -70,7 +70,7 @@
                 <td>{:app('util')->msubstr($vo.secret)}</td>
                 <td>
                     <div class="btn-group">
-                    <a gray class="btn" href="{:url('apps/apiWechat',['type' => $vo.title])}">配置</a>
+                    <a gray class="btn" href="{:url('apps/clientConfig',['type' => $vo.title])}">配置</a>
                     {if $app.config.is_open_wechat}
                         {if $vo.title == 'wechatapp'}<a gray class="btn {$vo.config?'text-success':'text-error'}" href="{:url('wechat/wechatapp',['type' => $vo.title])}">{$vo.config?($vo.send?($app.config.open_wechat_tpl_id>$vo.send.tpl_id?'升级':'管理'):'发布'):'授权'}</a>{/if}
                         {if $vo.title == 'wechatmp'}<a gray class="btn {$vo.config?'text-success':'text-error'}" href="{:url('wechat/wechatmp',['type' => $vo.title])}">{:$vo.config?'管理':'授权'}</a>{/if}

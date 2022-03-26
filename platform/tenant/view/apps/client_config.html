@@ -3,12 +3,15 @@
 <div class="card">
     <div class="card-header">
         <div class="tile tile-centered">
-            <div class="tile-icon"><img class="w30 rounded img-responsive" src="{$logo.logo??''}"></div>
-            <div class="tile-content"><div class="tile-title">{$logo.title??''}</div></div>
+            <div class="tile-icon"><img class="w40 rounded img-responsive" src="{$logo.logo??''}"></div>
+            <div class="tile-content">
+                <div class="tile-title">{$logo.title??''}</div>
+                <div class="tile-subtitle text-gray mt-4">网址：<a href="{$domain}" target="_blank">{$domain}</div>
+            </div>
         </div>
     </div>
     <div class="card-body">
-        <form id="form" action="{:url('apps/apiWechat',['type' => $Request.param.type])}">
+        <form id="form" action="{:url('apps/clientConfig',['type' => $Request.param.type])}">
             <div class="form-group">
                 <label class="form-label">服务器(URL) <span class="text-tiny text-gray">请先保存配置</span></label>
                 <input disabled  class="form-input form-error" type="text" value="{$Request.domain}/apis/service/wechat/{$info.appid??'$APPID$'}/get/{$info.id_code??'0'}" />

@@ -13,8 +13,16 @@ use util\Dir;
 
 class SystemApp extends BaseModel{
 
-    protected $json      = ['theme'];
-    protected $jsonAssoc = true;
+    protected $json          = ['theme'];
+    protected $jsonAssoc     = true;
+    protected static $title  = [
+        'web'       => 'PC/H5',
+        'app'       => 'APP',
+        'wechatmp'  => '微信公众号',
+        'wechatapp' => '微信小程序',
+        'douyinapp' => '抖音小程序',
+        'alipayapp' => '支付宝程序'
+    ];
 
     //获取器应用类型
     public function getConfigAttr($value,$data)
@@ -51,12 +59,11 @@ class SystemApp extends BaseModel{
     public static function getAppConfig($config):array
     {
         //应用类型
-        $type_data = ['web'=>'PC/H5','app'=>'APP','wechatmp'=>'微信公众号','wechatapp'=>'微信小程序','douyinapp'=>'抖音小程序','alipayapp'=>'支付宝程序'];
-        $types     = [];
-        foreach (explode('|',$config['types'])  as $value) {
-            $types[] = isset($type_data[$value]) ? $type_data[$value]:'APP类型异常';
+        $types = [];
+        foreach ( explode('|',$config['types']) as $value) {
+            $types[$value] = self::$title[$value]??'异常应用';
         }
-        $config['types'] = $types;
+        $config['types']   = $types;
         //支付方式
         $config['payment'] = [];
         if($config['is_wechatpay']){

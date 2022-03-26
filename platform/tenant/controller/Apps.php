@@ -59,12 +59,12 @@ class Apps extends Common{
     } 
 
     /**
-     * 微信公众号/小程序配置
+     * 接入终端配置
      */
-    public function apiWechat(){
+    public function ClientConfig(){
         $title = $this->request->param('type/s','web');
-        if(!in_array($title,explode('|',config('version')['types']??[]))){
-            $this->error('未找到配置信息');
+        if(!isset($this->request->app->config['types'][$title])){
+            $this->error('当前应用,不支持接入终端类型');
         }
         $is_open_wechat = $this->request->app->config['is_open_wechat']?:0;
         if(IS_POST){
@@ -90,6 +90,11 @@ class Apps extends Common{
             $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'微信公众号']]);
             $view['info'] = $info;
             $view['logo'] = SystemAppsClient::getTypes($title);
+            if(empty($info)){
+                $view['domain'] = DAMAIN.'web/$client_id$';
+            }else{
+                $view['domain'] = DAMAIN.'web/'.$info->id_code;
+            }
             return view()->assign($view);
         }
     }

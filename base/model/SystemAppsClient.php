@@ -14,9 +14,25 @@ use Hashids\Hashids;
 class SystemAppsClient extends BaseModel
 {
 
-    protected $json      = ['config'];
-    protected $jsonAssoc = true;
-    
+    protected $json              = ['config'];
+    protected $jsonAssoc         = true;
+    protected static $title      = [
+        'web'       => 'PC/H5',
+        'app'       => 'APP',
+        'wechatmp'  => '微信公众号',
+        'wechatapp' => '微信小程序',
+        'douyinapp' => '抖音小程序',
+        'alipayapp' => '支付宝程序'
+    ];
+    protected static $logo = [
+        'web'       => DAMAIN.'common/img/web.svg',
+        'app'       => DAMAIN.'common/img/app.svg',
+        'wechatmp'  => DAMAIN.'common/img/wechatmp.svg',
+        'wechatapp' => DAMAIN.'common/img/wechatapp.svg',
+        'douyinapp' => DAMAIN.'common/img/douyinapp.svg',
+        'alipayapp' => DAMAIN.'common/img/alipay.svg'
+    ];  
+
     /**
      * 关联系统应用
      */
@@ -39,21 +55,36 @@ class SystemAppsClient extends BaseModel
     public function release()
     {
         return $this->hasOne('SystemAppsRelease', 'client_id','id');
-    }   
-
-    //应用类型
-    public static function getNameAttr($value,$data)
-    {
-        $title     = $data['title']??'web';
-        $type_data = ['wechatmp'=>'微信公众号','wechatapp'=>'微信小程序','douyinapp'=>'抖音小程序','alipayapp'=>'支付宝程序','web' => 'PC/H5/APP'];
-        return $type_data[$title];
     }
+
 
     //ID加密
     public function getIdCodeAttr($value,$data)
     {
         $hashids = new Hashids(config('api.jwt_salt'),6,config('api.safeid_meta'));
         return $hashids->encode($data['id']);
+    }
+
+    /**
+     * 应用类型
+     * @param string $value
+     * @param array $data
+     * @return void
+     */
+    public static function getNameAttr($value,$data)
+    {
+        return self::$title[$data['title']??'web']??'异常应用';
+    }
+
+  
+    /**
+     * 判断应用配置类型和名称
+     * @param string $value
+     * @return array
+     */
+    public static function getTypes($value):array
+    {
+        return ['logo' => DAMAIN.'common/img/'.$value.'.svg','title' => self::$title[$value??'web']??'异常应用'];
     }
 
     /**
@@ -65,27 +96,9 @@ class SystemAppsClient extends BaseModel
     public static function getLogoAttr($value,$data)
     {
         $title = $data['title']??'web';
-        $data  = [
-            'wechatmp'  => DAMAIN.'common/img/wechatmp.svg',
-            'wechatapp' => DAMAIN.'common/img/wechatapp.svg',
-            'douyinapp' => DAMAIN.'common/img/douyinapp.svg',
-            'alipayapp' => DAMAIN.'common/img/alipay.svg',
-            'web'       => DAMAIN.'common/img/web.svg',
-            'app'       => DAMAIN.'common/img/app.svg'
-        ];
-        return $data[$title];
+        return self::$logo[$title];
     }
 
-    /**
-     * 判断应用配置类型和名称
-     * @param string $value
-     * @return array
-     */
-    public static function getTypes($value):array
-    {
-        $data = ['web'=>'PC/H5','app'=>'APP','wechatmp'=>'微信公众号','wechatapp'=>'微信小程序','douyinapp'=>'抖音小程序','alipayapp'=>'支付宝程序'];
-        return ['logo' => DAMAIN.'common/img/'.$value.'.svg','title' => $data[$value]??'其它'];
-    }
 
    /**
      * 获取配置参数
