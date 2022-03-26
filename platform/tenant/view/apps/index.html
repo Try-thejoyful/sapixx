@@ -31,7 +31,7 @@
                     <ul class="list">
                         <li class="list-item">开通时间<span class="ml-16 text-gray">{$apps.create_time}</span></li>
                         <li class="list-item">更新时间<span class="ml-16 text-gray">{$apps.update_time}</span></li>
-                        <li class="list-item">到期时间<span class="ml-16 text-gray">{$apps.end_time|date='Y-m-d'}</span></li>
+                        <li class="list-item">到期时间<span class="ml-16 text-gray">{$apps.end_time|date='Y-m-d'}</span> <a href="{:url('account/appsRenewal',['id' => $apps->id])}" class="ml-8 tag tag-error">续期</a></li>
                     </ul>
                 </div>
             </div>

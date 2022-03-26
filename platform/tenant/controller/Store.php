@@ -19,7 +19,7 @@ class Store extends Common{
      * 应用商店
      */
     public function index(){
-        $view['breadcrumb'] = [['name'=>'应用商品','url' => (string)url('tenant/store')],['name' => '应用列表']];
+        $view['breadcrumb'] = [['name'=>'应用商店','url' => (string)url('store/index')],['name' => '应用列表']];
         $view['list'] = SystemApp::where(['is_lock' => 0])->order('sort asc,id desc')->paginate($this->setPage(12));
         return view()->assign($view);
     }
@@ -55,7 +55,7 @@ class Store extends Common{
                     $price = money($buyapp->price*$this->request->tenant->agent->discount/10);
                 }
                 if (!SystemTenant::moneyDec($this->request->tenant->id,$price)) {
-                    return enjson(403,'余额不足,请充值');
+                    return enjson(403,'余额不足,请充值。');
                 }
                 //增加账单
                 SystemTenantBill::create(['tenant_id' => $this->request->tenant->id,'state' => 1,'money' => -$price,'message' => '下单'.$buyapp->title.'应用','order_sn' => uuid()]);
@@ -66,13 +66,14 @@ class Store extends Common{
             $order['title']     = $data['title'];
             $order['about']     = $data['about'];
             $order['end_time']  = Time::daysAfter(365);
-            SystemApps::create($order);
-            return enjson(200,'开通成功,授权你的应用即可开始使用',['url' => (string)url('account/index')]);
+            $rel = SystemApps::create($order);
+            return enjson(204,'应用成功开通',$rel);
         } else {
             $view['info'] = SystemApp::where(['id' => $this->request->param('id/d')])->find();
             if(!$view['info']){
                 $this->error('未找到应用');
             }
+            $view['breadcrumb'] = [['name'=>'应用商店','url' => (string)url('store/index')],['name' => '应用开通']];
             return view()->assign($view);
         }
     }

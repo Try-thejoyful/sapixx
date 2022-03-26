@@ -10,7 +10,7 @@
                 <div class="tile-icon"><img class="w80 rounded img-responsive" src="{$vo.logo}"></div>
                 <div class="tile-content">
                     <div class="tile-title h5">{$vo.title}</div>
-                    <div class="tile-subtitle mt-8">{$vo.config.about??''}</div>
+                    <div class="tile-subtitle mt-8">{$vo.about??''}</div>
                 </div>
                 <div class="tile-action text-gray"><span class="widget-price text-error text-big text-bold">{$vo.price}</span>/年</div>
             </div>
@@ -24,19 +24,12 @@
             </ul>
         </div>
         <div class="card-footer">
-            <button href="{:url('store/onbuy',['id' => $vo.id])}" class="btn btn-block win" outline primary>{if $tenant->agent}<span class="text-error">{$tenant->agent->discount}折</span>{/if}购买应用</button>
+            <a href="{:url('store/onbuy',['id' => $vo.id])}" class="btn btn-block" outline primary>{if $tenant->agent}<span class="text-error">{$tenant->agent->discount}折</span>{/if}购买应用</a>
         </div>
     </div> 
     </div>
     {/if}
     {/foreach}
 </div>
-<div class="{$list->hasPages()?'card-footer mt-8':'d-hide'}">{$list|raw}</div>
-{/block}
-{block name="js"}
-<script type="text/javascript">
-    Do('base',function(){
-        $('.win').win({title:'开通应用'})
-    })
-</script>
+{notempty name='$list->hasPages()'}<div class="card-footer mt-8">{$list|raw}</div>{/notempty}
 {/block}

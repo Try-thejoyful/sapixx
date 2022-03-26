@@ -6,7 +6,7 @@
             <div class="tile-icon"><img class="w80 rounded img-responsive" src="{$info.logo}"></div>
             <div class="tile-content">
                 <div class="tile-title h5">{$info.title}</div>
-                <div class="tile-subtitle mt-8">{$info.config.about??''}</div>
+                <div class="tile-subtitle mt-8">{$info.about??''}</div>
             </div>
             <div class="tile-action text-gray"><span class="widget-price text-error text-big text-bold">{$info.price}</span>/年</div>
         </div>
@@ -24,7 +24,7 @@
             </div>
             <div class="form-group">
                 <label class="form-label">应用简述</label>
-                <textarea autocomplete="off" data-rule="required" class="form-input h60" type="text" name="about" />{$info.about}</textarea>
+                <textarea autocomplete="off" data-rule="required" class="form-input h60" type="text" name="about" /></textarea>
             </div>
             <div class="form-group">
                 <label class="form-label">安全密码 <span class="text-gray text-tiny">初始安全密码为手机号后6位</span></label>
@@ -34,7 +34,7 @@
                 <label class="form-checkbox"><input data-rule="required" type="checkbox" name="agree" value="1"><i class="form-icon"></i> 我已了解：应用一经开通,不支持退款。</label>
             </div>
             <div class="form-group">
-                <button type="submit" class="btn btn-block" outline primary>
+                <button type="submit" class="btn" outline primary>
                 {if $tenant->agent}<span class="text-error widget-price">{:money($info.price*$tenant->agent->discount/10)}/年</span>{/if} 立即开通
                 </button>
             </div>
@@ -44,8 +44,17 @@
 {/block}
 {block name='js'}
 <script type="text/javascript">
-    Do('form', function () {
-        $('#form').isForm();
+    Do('base','form', function () {
+        $(document).isPjax();
+        $('#form').isForm((rel)=>{
+            if(204 == rel.code){
+                parent.layer.toast(rel.message,{skin: 'success'});
+                $(this).requestUrl({confirm:false,uri:"{:url('account/manage')}?id="+rel.data.id},(data)=>{
+                    parent.getMenu(1);
+                    window.location.href= "{:url('tenant/apps/index')}"
+                })
+            }
+        });
     });
 </script>  
 {/block}
