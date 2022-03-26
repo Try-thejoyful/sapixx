@@ -79,12 +79,12 @@ class SystemTenant extends BaseModel
             return self::update($data);
         } else {
             $data['parent_id'] = 0;
-            if(empty($data['password'])){
+            if(empty($param['password'])){
                 $data['password'] = password_hash(md5(123456),PASSWORD_DEFAULT);
             }else{
                 $data['password'] = password_hash(md5($param['password']),PASSWORD_DEFAULT);
             }
-            if(empty($data['safe_password'])){
+            if(empty($param['safe_password'])){
                 $data['safe_password'] = password_hash(md5(substr($param['phone_id'],-6)), PASSWORD_DEFAULT);
             }
             $data['login_ip']    = request()->ip();
