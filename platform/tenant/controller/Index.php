@@ -58,12 +58,12 @@ class Index extends Common
             if ($rel) {
                 $this->app->tenant->clearLogin();
                 //批量处理锁定应用
-                $apps_ids = SystemApps::where(['tenant_id' => 1,'is_lock' => 0])->whereTime('end_time','<=',time())->column('id');
+                $apps_ids = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->whereTime('end_time','<=',time())->column('id');
                 if(!empty($apps_ids)){
                     SystemApps::where(['id' => $apps_ids])->update(['is_lock' => 1]);
                 }
                 //读取默认应用
-                $weapp = SystemApps::where(['tenant_id' => 1,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->select();
+                $weapp = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->select();
                 if(!$weapp->isEmpty()){
                     $this->app->tenant->setApps($weapp->toArray()[0]['id']);
                 }
