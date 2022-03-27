@@ -37,7 +37,7 @@ class Apps extends Common{
         }
         $list = SystemApps::where($condition)->order('id desc')->paginate($this->pages);
         $list->filter(function($value){
-            $value->logo = $value->logo ?: DAMAIN."static/{$value->app->appname}/logo.png";
+            $value->logo = $value->logo ?: $value->app->logo;
             return $value;
         });
         $view['list'] = $list;

@@ -8,13 +8,14 @@
  */
 declare(strict_types=1);
 namespace base\constant;
-
 use think\Service;
+use think\Request;
 use base\service\AppConfig;
 use base\service\CheckAdmin;
 use base\service\CheckTenant;
 use base\service\CheckUser;
 use base\service\CheckJwt;
+use util\Dir;
 
 /**
  * 微信应用基础服务
@@ -32,7 +33,7 @@ class InitService extends Service
     ];
 
     /**
-     * 注册系统服务将服务绑定到容器中
+     * 注册服务到容器中
      * @return void
      */
     public function register()
@@ -41,14 +42,28 @@ class InitService extends Service
     }
 
     /**
-     * 在所有的系统服务注册完成之后调用，用于定义启动某个系统服务之前需要做的操作
+     * 启动服务
      * @return void
      */
-    public function boot()
+    public function boot(Request $request)
     {
-        //启动服务,简单某个事件并执行
-        // $this->app->event->listen('HttpRun',function () {
-        //     $this->app->middleware->add(InitDomain::class);
-        // });
+        if ($request->isCli()) {
+            $appPath = Dir::getDir(PATH_APP,FORBIDEN);
+            $files = [];
+            foreach ($appPath as $value) {
+                $file = PATH_APP.$value.DS.'console'.$this->app->getConfigExt();
+                if (file_exists($file)) {
+                    $files[] = require_once $file;
+                }
+            }
+            $title = [];
+            $class = [];
+            array_walk_recursive($files, function($value,$key) use (&$class,&$title) {
+                array_push($class,$value);
+                array_push($title,$key);
+            });
+            $console = array_combine($title,$class);
+            $this->commands($console);
+        }
     }
 }
