@@ -34,7 +34,7 @@ class Apps extends Validate{
         'app_id'               => '应用未上架应用商店',
         'apps_id'              => '未找到你的应用',
         'title'                => '应用名称必填',
-        'about'                => '应用简述必须在20-70个字以内',
+        'about'                => '应用简述必须填写',
         'safepassword.require' => '安全密码必须输入',
         'safepassword.integer' => '安全密码仅支持数字',
         'safepassword.length'  => '安全密码仅支持6位数字',
@@ -61,7 +61,7 @@ class Apps extends Validate{
 
 
     // 自定义验证规则
-    protected function checkDriver($value, $rule)
+    protected function checkDriver($value,$rule)
     {
         switch ($value) {
             case 'default':

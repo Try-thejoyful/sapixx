@@ -50,6 +50,7 @@ return [
      */
     'wechat_account' => [
         'account' => true,//是否开启扫码关注登录
+        'text'    => '欢迎使用『SAPI++』SaaS引擎', //扫码登录/绑定后默认回复文本
         'appid'   => '', //APPID
         'secret'  => '',
         'token'   => '',  //如不填写则默认为“TOKEN”

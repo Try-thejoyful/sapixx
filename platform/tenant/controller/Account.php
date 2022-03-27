@@ -84,6 +84,10 @@ class Account extends Common{
         }
     }
 
+    /**
+     * 绑定微信扫码登录
+     * @return void
+     */
     public function bindWechat()
     {
         if (IS_AJAX) {
@@ -108,7 +112,6 @@ class Account extends Common{
             return view()->assign($view);
         }
     }
-
 
 
     /**
@@ -292,36 +295,46 @@ class Account extends Common{
      * @return void
      */
     public function bindWechatQrcode(){
-        $rel = app('wechat')->data([
-            'expire_seconds' => 60,
-            'action_name'    => 'QR_STR_SCENE',
-            'action_info'    => [
-                'scene' => [
-                    'scene_str' => input('scene/s','login')
+        if(IS_POST){
+            $access_code = app('code')->en($this->request->tenant->id,'','ENCODE',60);
+            $rel = app('wechat')->data([
+                'expire_seconds' => 60,
+                'action_name'    => 'QR_STR_SCENE',
+                'action_info'    => [
+                    'scene' => [
+                        'scene_str' => $access_code
+                    ]
                 ]
-            ]
-        ],'admin')->postJson('cgi-bin/qrcode/create');
-        if($rel['code'] == 200){
-            Cookie::set('login_ticket',$rel['data']['ticket'],$rel['data']['expire_seconds']);
-            return enjson(204,['url' => $rel['url']]);
+            ],'admin')->postJson('cgi-bin/qrcode/create');
+            if($rel['code'] == 200){
+                Cookie::set('login_ticket',$access_code,$rel['data']['expire_seconds']);
+                return enjson(204,['url' => $rel['url']]);
+            }
+            return json($rel);
         }
-        return json($rel);
+        return enjson(404);
     }
 
     /**
      *检查绑定是否成功
      */
     public function checkWechatQrcode(){
-        if(Cookie::has('login_ticket')){
-            $ticket = Cookie::get('login_ticket');
-            $tenant = $this->request->tenant;
-            if($ticket == $tenant->ticket){
-                $tenant->ticket = null;
-                $tenant->save();
-                Cookie::delete('login_ticket');
-                return enjson(200,['url' => (string)url('tenant/account/index')]); 
+        if(IS_POST){
+            if(Cookie::has('login_ticket')){
+                $ticket = Cookie::get('login_ticket');
+                $access_code = app('code')->de($ticket);
+                if(!$access_code){
+                    return enjson(403,'二维码已过期');
+                }
+                $tenant = $this->request->tenant;
+                if(strcmp($ticket,$tenant->ticket) == 0){
+                    $tenant->ticket = null;
+                    $tenant->save();
+                    Cookie::delete('login_ticket');
+                    return enjson(200,['url' => (string)url('tenant/account/index')]); 
+                }
             }
         }
-        return enjson(204); 
+        return enjson(204);
     }
 }

@@ -34,7 +34,7 @@ class Tenant
         $controller = strtolower(trim($request->controller()));
         $action     = strtolower(trim($request->action()));
         //不需要登录验证的页面
-        $noLogin = ['tenant' => ['index' => ['login','register','logout','forgot','getsms','getphonesms']]];
+        $noLogin = ['tenant' => ['index' => ['login','register','logout','forgot','wechatqrcode','checkwechatqrcode','getsms','getphonesms']]];
         //如果当前访问是无需登录验证则直接返回
         if (isset($noLogin[$module])) {
             if (isset($noLogin[$module][$controller]) && in_array($action, $noLogin[$module][$controller])) {

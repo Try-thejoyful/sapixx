@@ -536,7 +536,7 @@ progress[danger]:indeterminate{background:#eef0f3 linear-gradient(to right,var(-
 .progress .progress-text{margin-left:0px;}
 /* tips */
 .tips{position:relative}
-.tips::after{background:var(--gray-2);border-radius:2px;bottom:100%;color:var(--orange-6);content:attr(data-tips);display:block;font-size:12px;left:50%;max-width:320px;opacity:0;overflow:hidden;padding:0px 12px;pointer-events:none;position:absolute;text-overflow:ellipsis;transform:translate(-50%,8px);transition:opacity .2s,transform .2s;white-space:pre;z-index:300}
+.tips::after{background:var(--gray-2);border-radius:6px;bottom:100%;color:var(--orange-6);content:attr(data-tips);display:block;font-size:14px;left:50%;opacity:0;overflow:hidden;padding:0px 16px;pointer-events:none;position:absolute;text-overflow:ellipsis;transform:translate(-50%,8px);transition:opacity .2s,transform .2s;white-space:pre;z-index:300}
 .tips:focus::after,.tips:hover::after{opacity:1;transform:translate(-50%,-4px)}
 .tips.disabled,.tips[disabled]{pointer-events:auto}
 .tips.tips-right::after{bottom:50%;left:98%;transform:translate(-4px,50%)}

@@ -193,7 +193,7 @@ class Wechat extends Service
     {
         $this->getClient($type);
         try {
-            $this->data = array_merge($this->data,$data);
+            $this->data = $data;
             if($this->openPlatform){
                 $app = $this->openPlatform();
                 $authorizerAccessToken = new AuthorizerAccessToken($this->client->appid,$app->getComponentAccessToken()->getToken());

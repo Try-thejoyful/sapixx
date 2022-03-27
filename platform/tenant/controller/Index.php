@@ -10,6 +10,7 @@ namespace platform\tenant\controller;
 use base\model\SystemTenant;
 use base\model\SystemApps;
 use think\facade\Config;
+use think\facade\Cookie;
 
 class Index extends Common
 {
@@ -63,7 +64,7 @@ class Index extends Common
                     SystemApps::where(['id' => $apps_ids])->update(['is_lock' => 1]);
                 }
                 //读取默认应用
-                $weapp = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->select();
+                $weapp = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->limit(2)->select();
                 if(!$weapp->isEmpty()){
                     $this->app->tenant->setApps($weapp->toArray()[0]['id']);
                 }
@@ -80,6 +81,59 @@ class Index extends Common
             $view['login']  = $this->app->tenant->getTempPassword();
             return view()->assign($view);
         }
+    }
+
+    /**
+     * 生成绑定二维码
+     * @return void
+     */
+    public  function wechatQrcode(){
+        if(IS_POST){
+            $access_code = app('code')->en(uuid(0),'','ENCODE',60);
+            $rel = app('wechat')->data(['expire_seconds' => 60,'action_name' => 'QR_STR_SCENE','action_info' => ['scene' => ['scene_str' => $access_code]]],'admin')->postJson('cgi-bin/qrcode/create');
+            if($rel['code'] == 200){
+                Cookie::set('login_ticket',$access_code,$rel['data']['expire_seconds']);
+                return enjson(204,['url' => $rel['url']]);
+            }
+            return json($rel);
+        }
+        return enjson(404);
+    }
+
+    /**
+     *检查绑定是否成功
+     */
+    public  function checkWechatQrcode(){
+        if(IS_POST){
+            if(Cookie::has('login_ticket')){
+                $ticket = Cookie::get('login_ticket');
+                $access_code = app('code')->de($ticket);
+                if(!$access_code){
+                    return enjson(403,'二维码已过期');
+                }
+                $tenant = SystemTenant::where(['ticket' => $access_code,'is_lock' => 0])->hidden(['safe_password,password,phone_id'])->find();
+                if ($tenant) {
+                    $tenant->login_time = time();
+                    $tenant->login_ip   = request()->ip();
+                    $tenant->ticket     = null;
+                    $tenant->save();
+                    $this->app->tenant->clearLogin();
+                    //批量处理锁定应用
+                    $apps_ids = SystemApps::where(['tenant_id' => $tenant->id,'is_lock' => 0])->whereTime('end_time','<=',time())->column('id');
+                    if(!empty($apps_ids)){
+                        SystemApps::where(['id' => $apps_ids])->update(['is_lock' => 1]);
+                    }
+                    //读取默认应用
+                    $weapp = SystemApps::where(['tenant_id' => $tenant->id,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->limit(2)->select();
+                    if(!$weapp->isEmpty()){
+                        $this->app->tenant->setApps($weapp->toArray()[0]['id']);
+                    }
+                    $this->app->tenant->setLogin($tenant->id);
+                    return enjson(302,['url' => (string)url('tenant/index/index')]);
+                }
+            }
+        }
+        return enjson(204,'检测中'); 
     }
 
     /**
@@ -104,7 +158,7 @@ class Index extends Common
                 return enjson(403, '手机号重复');
             }
             //验证码通过
-            $data['username']   = '租户_'.getcode(6);
+            $data['username']   = '用户_'.getcode(6);
             $data['phone_id']   = $param['phone_id'];
             $data['login_time'] = time();
             $data['login_ip']   = request()->ip();
