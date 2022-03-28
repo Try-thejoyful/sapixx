@@ -9,13 +9,15 @@
     {include file="index/layoutlogin" /}
     <div class="login-content space-justify-center cols col-gapless">
         <div class="card w500" id="login" x-data="scanShow()">
-            <div class="login_type" @click="open"><div id="account" class="scan-icon"><i></i><div class="tooltip-content">微信扫码</div></div></div>
             <div class="card-header"><div class="card-title text-bold">{$configs.name}</div><div class="card-subtitle mt-4">{$configs.about}</div></div>
+            {if config('config.wechat_account.account') == true}
+            <div class="login_type" @click="open"><div id="account" class="scan-icon"><i></i><div class="tooltip-content">微信扫码</div></div></div>
             <div class="card-body" x-show="show === true">
                 <div id="qrcode" class="auto w260 auto c-hand loading tips tips-bottom" data-tips="点击换二维码"></div>
                 <div class="text-center text-gray outtime">倒计时 <b id="wait" class="text-error">60</b> 秒后失效</div>
                 <div class="text-center mt-8">微信扫码<span class="text-gray">(未绑定扫码无效)</span></div>
             </div>
+            {/if}
             <form id="form" class="form-horizontal form-lg" action="{:url('tenant/index/login')}" x-show="show === false">
             <div class="card-body">
                 <div class="form-group input-group">
@@ -52,6 +54,9 @@ Do('form','http','qrcode',() => {
     $('#form').isForm((rel)=>{200!=rel.code&&captcha("#captcha")});
     $('#captcha').click(function () {captcha(this)});
 })
+</script>
+{if config('config.wechat_account.account') == true}
+<script type="text/javascript">
 var isQrcode;
 function scanShow(){return{show: false,open() {
     this.show = !this.show
@@ -74,8 +79,14 @@ function scanShow(){return{show: false,open() {
     }
     if(this.show === false){
         $('#wait').text('60');
+        $('#qrcode > canvas').remove();
         clearInterval(isQrcode);
     }
 }}}
 </script>
+{else}
+<script type="text/javascript">
+function scanShow(){return{show: false}}
+</script>
+{/if}
 {/block}
