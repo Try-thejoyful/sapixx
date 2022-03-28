@@ -23,6 +23,18 @@ class Index extends Common
         return view();
     }
 
+    /**
+     * 应用控制台跳转
+     */
+    public function welcome()
+    {
+        if($this->request->apps){
+            return redirect((string)url($this->request->app->appname.'/tenant/index'));
+        }else{
+            return redirect((string)url('tenant/store/index'));
+        }
+    }
+
    /**
      * 管理菜单
      * @return json
