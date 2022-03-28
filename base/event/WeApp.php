@@ -17,7 +17,6 @@ class WeApp
     */
     public function onMessage($param)
     {
-        Log::write($param,'信息');
         return '信息';
     }
 
@@ -26,7 +25,6 @@ class WeApp
     */
     public function onScan($param)
     {
-        Log::write($param,'扫码');
         return '扫码';
     }
 
@@ -35,7 +33,6 @@ class WeApp
     */
     public function onSubscribe($param)
     {
-        Log::write($param,'关注');
         return '关注';
     }
 
@@ -44,7 +41,6 @@ class WeApp
     */
     public function onUnsubscriben($param)
     {
-        Log::write($param,'取关');
         return '取关';
     }
 }

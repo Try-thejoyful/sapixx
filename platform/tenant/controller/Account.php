@@ -337,4 +337,19 @@ class Account extends Common{
         }
         return enjson(204);
     }
+
+    /**
+     * 查询应用
+     * @param integer $title 用户ID
+     */
+    public function apps(){
+        $apps = SystemApps::with(['app'	=> function($query) {
+            $query->field('logo,id,appname');
+        }])->where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0])->field('id,app_id,title,logo')->order('is_default desc,id desc')->select();
+        $apps->filter(function($value){
+            $value->logo = $value->logo ?: $value->app->logo;
+            return $value;
+        });
+        return enjson(204,$apps);
+    }
 }

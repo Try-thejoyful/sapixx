@@ -9,6 +9,7 @@
 use think\Response;
 use think\facade\Config;
 use think\facade\Route;
+use think\facade\Request;
 use think\route\Url as UrlBuild;
 use Ramsey\Uuid\Uuid;
 use Godruoyi\Snowflake\Snowflake;
@@ -60,6 +61,26 @@ function api(string $version = 'v1.0',string $url = '', array $vars = [], $domai
 function apis(string $url = '', array $vars = [], $domain = false): string
 {
     return (string)Route::buildUrl($url, $vars)->domain($domain)->root('/apis');
+}
+
+/**
+ * Url生成
+ * @param string      $url    路由地址
+ * @param array       $vars   变量
+ * @param bool|string $domain 域名
+ * @return UrlBuild
+ */
+function web(string $url = '', array $vars = [], $domain = false): string
+{
+    $appname = app('http')->getName();
+    if ($key = array_search($appname,config('app.domain_bind'))) {
+        isset($bind[$_SERVER['SERVER_NAME']]) && $domain = $_SERVER['SERVER_NAME'];
+        $domain = is_bool($domain) ? $key : $domain;
+    }else{
+        $root = '/web';
+        $url  = substr(Request::baseUrl(),5,11) . '/' . $url;
+    }
+    return (string)Route::buildUrl($url, $vars)->domain($domain)->root($root??'');
 }
 
 /**
