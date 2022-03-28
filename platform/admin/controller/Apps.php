@@ -161,7 +161,7 @@ class Apps extends Common{
             $list->filter(function($value){
                 $value->text = $value->title;
                 $value->logo = $value->logo;
-                $value->var  = $value->config['var'];
+                $value->var  = $value->config['var']??'1.0';
                 return $value;
             });
             return enjson(200,$list->toArray());

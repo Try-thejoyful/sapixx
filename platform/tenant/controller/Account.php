@@ -339,7 +339,7 @@ class Account extends Common{
     }
 
     /**
-     * 查询应用
+     * 读取租户并返回JSON
      * @param integer $title 用户ID
      */
     public function apps(){

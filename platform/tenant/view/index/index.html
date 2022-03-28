@@ -1,12 +1,15 @@
 {extend name="./layout" /}
 {block name="body"}
-<div class="layoutMain moon">
+<div class="layoutMain moon" x-data="changeApp()">
     <div id="header" class="space space-align-center cols">
         <div class="col-auto"><div class="layoutLogo"></div></div>
         <div class="col">
-            <div class="btn-group">
-                <a href="{:url('tenant/index/index')}" target="_top" class="btn"><i class="icon bi-house"></i> 控制台</a>
-                <a href="{:url('tenant/store/index')}" target="iframe" class="btn"><i class="icon bi-bag-plus"></i> 应用商店</a>
+            <div class="btn-group change-app-btn">
+                <a href="javascript:;" class="btn" @click="open"><i class="icon icon-2x bi-ui-checks-grid"></i></a>
+                <a href="{:url('tenant/index/index')}" target="_top" class="btn"><i class="icon icon-2x bi-house"></i> 控制台</a>
+                <a href="{:url('tenant/store/index')}" target="iframe" class="btn"><i class="icon icon-2x bi-bag-plus"></i> 应用商店</a>
+                <div x-show="show" @click="show = false" class="change-app shadow-xl"></div>
+                <div class="change-app-shade" x-show="show" @click="show = false" ></div>
             </div>
         </div>
         <div class="col-auto">
@@ -25,8 +28,7 @@
 </div>
 {/block}
 {block name="js"}
-{literal} 
-<script id="menu-tpl" type="text/html">
+{literal}<script id="menu-tpl" type="text/html">
 {{each data value}}
 <div class="accordion">
     <input hidden type="checkbox" id="accordion-{{$index}}" name="accordion-checkbox" {{$index == 0? 'checked':''}}>
@@ -37,7 +39,24 @@
 </div>
 {{/each}}
 </script>
-{/literal}
+<script id="change-app" type="text/html">
+{{if data}}
+<div class="cols col-gapless">
+{{each data value}}
+    <div class="col col-3 p-8 text-center link rounded" @click="manage({{value.id}})" >
+        <img src="{{value.logo}}" class="w60 h60 rounded img-fit-cover">
+        <p class="pt-4 text-gray">{{value.title}}</p>
+    </div>
+{{/each}}
+</div>
+{{else}}
+<div class="empty">
+    <div class="empty-icon text-primary"><i class="icon bi-menu-app"></i></div>
+    <p class="empty-title text-bold">没有应用</p><p class="empty-subtitle text-tiny">你还没有开通任何应用,现在去开通</p>
+    <p class="empty-title mt-16"><a class="btn" href="{{url}}" target="iframe" primary>开通应用</a></p>
+</div>
+{{/if}} 
+</script>{/literal}
 <script type="text/javascript">
 Do('http',() => {
     getMenu();
@@ -47,5 +66,19 @@ function getMenu() {
         $("#menu").html(template('menu-tpl',{data: rel.data}));
     })
 }
+</script>
+<script type="text/javascript">
+function changeApp(){return {show: false,open() {
+    this.show = !this.show
+    if(this.show === true){
+        http.get("{:url('account/apps')}",(rel) =>{
+            $(".change-app").html(template('change-app',{data: $.isEmptyObject(rel.data)?'':rel.data,url:'{:url("tenant/store/index")}'}));
+        })
+    }},manage(id){
+        http.get("{:url('account/manage')}?id="+id,(rel) =>{
+            getMenu()
+        })
+    }
+}}
 </script>
 {/block}
