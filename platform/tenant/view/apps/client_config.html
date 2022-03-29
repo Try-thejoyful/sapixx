@@ -3,19 +3,25 @@
 <div class="card">
     <div class="card-header">
         <div class="tile tile-centered">
-            <div class="tile-icon"><img class="w50 rounded img-responsive" src="{$logo.logo??''}"></div>
+            <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$logo.logo??''}"></div>
             <div class="tile-content">
-                <div class="tile-title">{$logo.title??''}</div>
-                <div class="tile-subtitle text-gray mt-4">独立域名:<a class="link" href="{$domain}" target="_blank">{$domain}</a></div>
+                <div class="tile-title">{$logo.title??''} <span class="text-tiny text-gray">仅限开通Web访问服务的</span></div>
+                <div class="tile-subtitle input-group mt-4">
+                    <div class="input-addon">Web访问</div>
+                    <a class="input-addon form-success tips" title="点击访问" href="{$domain}" target="_blank"><i class="icon bi-box-arrow-up-right"></i></a>
+                    <input disabled  class="form-input form-success" type="text" value="{$domain}" />
+                </div>
             </div>
         </div>
     </div>
     <div class="card-body">
         <form id="form" action="{:url('apps/clientConfig',['type' => $Request.param.type])}">
+            {if $Request.param.type =='wechatmp' || $Request.param.type =='wechatapp'}
             <div class="form-group">
                 <label class="form-label">服务器(URL) <span class="text-tiny text-gray">请先保存配置</span></label>
                 <input disabled  class="form-input form-error" type="text" value="{$Request.domain}/apis/service/wechat/{$info.appid??'$APPID$'}/get/{$info.id_code??'0'}" />
             </div>
+            {/if}
             <div class="form-group">
                 <label class="form-label">AppID <span class="text-gray text-tiny">{$app->config['is_open_wechat']?'一键授权应用禁止修改':($info.name??'').'的APPID'}</span></label>
                 <input {$app->config['is_open_wechat']?'readonly':''} class="form-input" type="text" name="appid" value="{$info.appid??''}" data-rule="required;letters_num"/>

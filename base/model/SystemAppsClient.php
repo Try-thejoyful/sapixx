@@ -14,15 +14,15 @@ use Hashids\Hashids;
 class SystemAppsClient extends BaseModel
 {
 
-    protected $json              = ['config'];
-    protected $jsonAssoc         = true;
-    protected static $title      = [
-        'web'       => 'PC/H5',
+    protected $json          = ['config'];
+    protected $jsonAssoc     = true;
+    protected static $title  = [
+        'web'       => 'Web',
         'app'       => 'APP',
-        'wechatmp'  => '微信公众号',
-        'wechatapp' => '微信小程序',
-        'douyinapp' => '抖音小程序',
-        'alipayapp' => '支付宝程序'
+        'wechatmp'  => '公众号',
+        'wechatapp' => '小程序',
+        'alipayapp' => '支付宝',
+        'douyinapp' => '字节跳动'
     ];
     protected static $logo = [
         'web'       => DAMAIN.'common/img/web.svg',
@@ -84,7 +84,7 @@ class SystemAppsClient extends BaseModel
      */
     public static function getTypes($value):array
     {
-        return ['logo' => DAMAIN.'common/img/'.$value.'.svg','title' => self::$title[$value??'web']??'异常应用'];
+        return ['logo' => self::$logo[$value],'title' => self::$title[$value??'web']??'异常应用'];
     }
 
     /**

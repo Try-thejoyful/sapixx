@@ -43,12 +43,15 @@
         <div class="cols">
             <div class="col space space-align-center text-bold"><i class="icon bi-shuffle icon-2x mr-8"></i>接入终端</div>
             <div class="col col-auto btn-group">
-                <a primary outline class="btn" href="{:url('apps/clientConfig',['type' => 'wechatmp'])}" >{$app.config.is_open_wechat?'授权微信公众号':'微信公众号'}</a>
-                <a  primary outline class="btn" href="{:url('apps/clientConfig',['type' => 'wechatapp'])}" >{$app.config.is_open_wechat?'授权微信小程序':'微信小程序'}</a>
+                {if isset($app.config.types['web'])}<a primary outline class="btn" href="{:url('apps/clientConfig',['type' => 'web'])}">{$app.config.types['web']??'Web'}</a>{/if}
+                {if isset($app.config.types['app'])}<a primary outline class="btn" href="{:url('apps/clientConfig',['type' => 'app'])}">{$app.config.types['app']??'APP'}</a>{/if}
+                {if isset($app.config.types['wechatmp'])}<a primary outline class="btn" href="{:url('apps/clientConfig',['type' => 'wechatmp'])}" >{$app.config.types['wechatmp']??'公众号'}</a>{/if}
+                {if isset($app.config.types['wechatapp'])}<a primary outline class="btn" href="{:url('apps/clientConfig',['type' => 'wechatapp'])}" >{$app.config.types['wechatapp']??'小程序'}</a>{/if}
+                {if isset($app.config.types['alipayapp'])}<a primary outline class="btn" href="{:url('apps/clientConfig',['type' => 'alipayapp'])}">{$app.config.types['alipayapp']??'支付宝'}</a>{/if}
+                {if isset($app.config.types['douyinapp'])}<a primary outline class="btn" href="{:url('apps/clientConfig',['type' => 'douyinapp'])}">{$app.config.types['douyinapp']??'字节跳动'}</a>{/if}
             </div>
         </div>
     </div>
-    
    <div class="card-body">
        <table class="table table-hover">
            <thead><tr><th class="w140">接入终端</th><th class="w80">client_id</th><th class="w200">api_id</th><th>api_secret</th><th class="w160">AppID</th><th>AppSecret</th><th class="w140">配置</th></tr></thead>

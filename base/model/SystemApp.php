@@ -16,12 +16,12 @@ class SystemApp extends BaseModel{
     protected $json          = ['theme'];
     protected $jsonAssoc     = true;
     protected static $title  = [
-        'web'       => 'PC/H5',
+        'web'       => 'Web',
         'app'       => 'APP',
-        'wechatmp'  => '微信公众号',
-        'wechatapp' => '微信小程序',
-        'douyinapp' => '抖音小程序',
-        'alipayapp' => '支付宝程序'
+        'wechatmp'  => '公众号',
+        'wechatapp' => '小程序',
+        'alipayapp' => '支付宝',
+        'douyinapp' => '字节跳动'
     ];
 
     //获取器应用类型
