@@ -64,6 +64,7 @@ Do('http',() => {
 function getMenu() {
     http.get("{:url('tenant/index/menu')}", (rel) => {
         $("#menu").html(template('menu-tpl',{data: rel.data}));
+        frames["iframe"].location.href = "{:url('tenant/index/welcome')}";
     })
 }
 </script>
@@ -75,9 +76,7 @@ function changeApp(){return {show: false,open() {
             $(".change-app").html(template('change-app',{data: $.isEmptyObject(rel.data)?'':rel.data,url:'{:url("tenant/store/index")}'}));
         })
     }},manage(id){
-        http.get("{:url('account/manage')}?id="+id,(rel) =>{
-            getMenu()
-        })
+        http.get("{:url('account/manage')}?id="+id,(rel) =>{getMenu()})
     }
 }}
 </script>
