@@ -154,12 +154,12 @@ class InitRoute
     {
         if($this->is_api == 'web' && !$this->app->request->is_domain){
             if (empty($this->version) || !preg_match('/^([a-zA-Z0-9]){6}$/',$this->version)) {
-                abort(404,'未找到你访问的服务');
+                abort(404,'WEB路径访问错误');
             }
             $hashids = new Hashids(config('api.jwt_salt'),6,config('api.safeid_meta'));
             $client_id = $hashids->decode($this->version);
             if(empty($client_id[0])){
-                abort(404,'你访问的URL不存在');
+                abort(404,'应用ID解码失败');
             }
             $client = SystemAppsClient::where(['id' => $client_id[0]])->cache(true)->find();
             if(empty($client)){
