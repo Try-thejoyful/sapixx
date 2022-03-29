@@ -6,9 +6,9 @@
             <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$logo.logo??''}"></div>
             <div class="tile-content">
                 <div class="tile-title">{$logo.title??''} <span class="text-tiny text-gray">仅限开通Web访问服务的</span></div>
-                <div class="tile-subtitle input-group mt-4">
+                <div class="tile-subtitle input-group mt-8">
                     <div class="input-addon">Web访问</div>
-                    <a class="input-addon form-success tips" title="点击访问" href="{$domain}" target="_blank"><i class="icon bi-box-arrow-up-right"></i></a>
+                    {if $is_web}<a class="input-addon form-success tips" title="点击访问" href="{$domain}" target="_blank"><i class="icon bi-box-arrow-up-right"></i></a>{/if}
                     <input disabled  class="form-input form-success" type="text" value="{$domain}" />
                 </div>
             </div>

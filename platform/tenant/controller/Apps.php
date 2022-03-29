@@ -88,12 +88,17 @@ class Apps extends Common{
                 $this->jump('请先授权应用',(string)url('tenant/wechat/'.$title));
             }
             $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'微信公众号']]);
-            $view['info'] = $info;
-            $view['logo'] = SystemAppsClient::getTypes($title);
-            if(empty($info)){
-                $view['domain'] = DAMAIN.'web/$client_id$';
-            }else{
-                $view['domain'] = DAMAIN.'web/'.$info->id_code;
+            $view['info']   = $info;
+            $view['logo']   = SystemAppsClient::getTypes($title);
+            $view['domain'] = '应用未提供Web服务';
+            $view['is_web'] = false;
+            if(is_dir(PATH_APP.$this->request->app->appname.DS.'web'.DS.$title)){
+                if(empty($info)){
+                    $view['domain'] = 'Web服务保存配置后开启';
+                }else{
+                    $view['is_web'] = true;
+                    $view['domain'] = $info->domain?'//'.$info->domain:(DAMAIN.'web/'.$info->id_code);
+                }
             }
             return view()->assign($view);
         }
