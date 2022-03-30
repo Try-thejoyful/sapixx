@@ -3,45 +3,81 @@ branches: {
   }
 fileChange:
   /platform:
-    newFile: !uuid 'f5605427aea2de50ea5290be1a31939827cda6af'
-    oldFile: !uuid '87567d7cd233fb88e582eac01bf34123c9e0894c'
+    newFile: !uuid 'b44e61c27c1b1eb1009586127d81edaa9d5f0d84'
+    oldFile: !uuid 'f5605427aea2de50ea5290be1a31939827cda6af'
+  /platform/admin:
+    newFile: !uuid '2c296f23098c0d0ae20781a02cc56f27d50ecd46'
+    oldFile: !uuid 'dd26f97e3fc13d7a681d4693b47ee9ca45bb8db3'
+  /platform/admin/view:
+    newFile: !uuid 'd6bd448177e2a04d10bf3ae36f46e3cdf55feb95'
+    oldFile: !uuid '350b707ee40cb5880a8701fbb087cce30a8e1248'
+  /platform/admin/view/agent:
+    newFile: !uuid '3b75fa76be6c959c1121d568228f777c20c8d756'
+    oldFile: !uuid 'd0315f74c63d8e51b53b53520867258a21cc8afe'
+  /platform/admin/view/agent/index.html:
+    newFile: !uuid '658f166295779307c347e74d6640892a638bb114'
+    oldFile: !uuid '7dfd0fc3caf2b62ec4fa19a432a97623799dc5ad'
+  /platform/admin/view/app:
+    newFile: !uuid '17c97e36ff5f6e101ac4da9ee3eb7f23926e9dad'
+    oldFile: !uuid '1b3b41612fd22c3c2a70b3e818d699a02d6f6314'
+  /platform/admin/view/app/details.html:
+    newFile: !uuid '66954ca7fa657b7ca6ec90088ed5a3577b706cd4'
+    oldFile: !uuid 'ae2b5f0f0ff5dacf093cbb3ce98c645558462a09'
+  /platform/admin/view/app/index.html:
+    newFile: !uuid '6c78bc978f31c8eca46fd3874fdf42b5ba81c3d0'
+    oldFile: !uuid 'ac2097e58a52528568ff99ea2b5d6c04df1203d7'
+  /platform/admin/view/apps:
+    newFile: !uuid '8fada6bb0db315d139ba6628bd5434f4291bfb51'
+    oldFile: !uuid '3c91c0fed40a8a0bc187418a40acc9ba64c2d944'
+  /platform/admin/view/apps/index.html:
+    newFile: !uuid '16a5c1afc5ed1c8d040e0375b05cb2abeb125c06'
+    oldFile: !uuid '78955eb2bd32b4e9a08e29976c16e6ba8e45acbf'
+  /platform/admin/view/tenant:
+    newFile: !uuid '39d3ffba81c9294a39f0581b41123101dc5a817d'
+    oldFile: !uuid '6db4080c7ee00d1ca66649738cd6c06c84c078b6'
+  /platform/admin/view/tenant/details.html:
+    newFile: !uuid '2e679484b43bf51fd8b36af300a86e40995fa241'
+    oldFile: !uuid 'b3f6f6290b635ca33e0e614c3cd9b25aafdca316'
+  /platform/admin/view/tenant/index.html:
+    newFile: !uuid '014323d6b7fc79f7feff83b999e408f496c4d362'
+    oldFile: !uuid 'eb203ce95518caac84c1fcd89e71a4efb833ed48'
   /platform/tenant:
-    newFile: !uuid '740982e32d256566a83cea90d72465ac5b7e47f4'
-    oldFile: !uuid 'da8bac0a313f3c5fcb5e400523f106434515b738'
-  /platform/tenant/controller:
-    newFile: !uuid 'ec15aaba3ad211d2f2e63e0b4cc1332748c2fc11'
-    oldFile: !uuid '4a4710df6f4e5f4eb8e1cad28de2c0e8b0173761'
-  /platform/tenant/controller/Account.php:
-    newFile: !uuid '138c46de27326b2f444bc2c2f45567f1129beaf0'
-    oldFile: !uuid '69f17b6e1e2ad22a71979ac198cef3efc3ac3aa6'
-  /platform/tenant/controller/Apps.php:
-    newFile: !uuid '29b5e285cde3e36e17a9a70bd0635ee05468b976'
-    oldFile: !uuid 'd4d0daee88aded8724dc16bf5f9bf8a45b3fc36f'
-  /platform/tenant/validate:
-    newFile: !uuid '44383d5598045d3ddf3263f2afd1a00b5a4f6348'
-    oldFile: !uuid '502e89b231fde80ba38c41ab7b0b2c39cd20d86d'
-  /platform/tenant/validate/Apps.php:
-    newFile: !uuid '69f641031f8dd6b6a9cbf18295cee6d8b7d61885'
-    oldFile: !uuid '136b6566cefa35b1eabdaff238aebf0d8c8be1c8'
+    newFile: !uuid '6168ccda80d24acc7f027ed5139ad7f5383f3bbc'
+    oldFile: !uuid '740982e32d256566a83cea90d72465ac5b7e47f4'
   /platform/tenant/view:
-    newFile: !uuid 'fc597b84f85e68a9a00b43328779f4570ed843d9'
-    oldFile: !uuid 'e8b0d02445c1433cdbf16b98fa8681c134182708'
+    newFile: !uuid '816a57f60d870b9a361596c14793fac3801a2f55'
+    oldFile: !uuid 'fc597b84f85e68a9a00b43328779f4570ed843d9'
   /platform/tenant/view/account:
-    newFile: !uuid '219253dbf6d869e27fa79b5dc19f0402c17ade2b'
-    oldFile: !uuid 'f0818812a22d2f5aad2890a3d973ee951deee2b4'
-  /platform/tenant/view/account/recharge.html:
-    newFile: !uuid '50df67a70a5ebb5c26908b528cc0c5f6e8e838be'
-    oldFile: !uuid '33239cf1dbf4ee95a593674f8e13fa8816bcaae3'
+    newFile: !uuid '1f1a22b19159fc88a0abc82542a5cb7d459ee333'
+    oldFile: !uuid '219253dbf6d869e27fa79b5dc19f0402c17ade2b'
+  /platform/tenant/view/account/index.html:
+    newFile: !uuid 'a9cd060faa44cc3b1a998f62cba96186718e6634'
+    oldFile: !uuid '727a2946442be1554a1ed8aa3838787112514993'
   /platform/tenant/view/apps:
-    newFile: !uuid 'cfcd1a86282aa581797a0458b350d2f116118a95'
-    oldFile: !uuid 'fc309df42a02dbb42dae745ddf63911660ecfe9d'
-  /platform/tenant/view/apps/config_wechat_pay.html:
-    newFile: !uuid '6d87e6501a513c386f19e3c246d67e759f677050'
-    oldFile: !uuid 'dc30508634beef6a31933651fd81c1f71c15ec31'
-  /platform/tenant/view/apps/config_wechat_sp.html:
-    newFile: !uuid '51de2724fabb123dfee28437ef0f91730d4272c4'
-    oldFile: !uuid 'c17b3c65509299692b8e9dfbb0a1b8dae27f03c8'
-gitCommitId: !uuid '38c8539f38d9f8edcc0430e97f02477be57fc8f9'
+    newFile: !uuid 'ac8a6fdb0545de31374e40c8a4e110403c307ca9'
+    oldFile: !uuid 'cfcd1a86282aa581797a0458b350d2f116118a95'
+  /platform/tenant/view/apps/index.html:
+    newFile: !uuid '365aa5c58d62b9e365ce0a8ff11308c898abfab5'
+    oldFile: !uuid '0392cb5520b2a57e2a5fd32581ea9e681d455054'
+  /platform/tenant/view/store:
+    newFile: !uuid '879af28d334262681ed89ae7f3357c4f24f5f11a'
+    oldFile: !uuid '9c4076028daf4093390d95932108f9045137d122'
+  /platform/tenant/view/store/onbuy.html:
+    newFile: !uuid '144bd16beefeb2cf1a56505b92a2ca4b7ae22af4'
+    oldFile: !uuid '451fe8ffc64a2ca1e2adbab41fee5b63b29f1ca5'
+  /platform/tenant/view/user:
+    newFile: !uuid '9cd95b61ec7e608572dc6d16f86d91ab375a2eeb'
+    oldFile: !uuid 'eaf2ff3db04a45b254636a3dabfbc39804a8b716'
+  /platform/tenant/view/user/index.html:
+    newFile: !uuid 'efcfbb7a09b3756d4aa5208457bf3a0bd66884af'
+    oldFile: !uuid '975a76fbd3751fce709285a4fd7a440d4f019cf2'
+  /platform/tenant/view/wechat:
+    newFile: !uuid 'f4d811d5b13f8b06ae6d412e1c8c594eabd6626b'
+    oldFile: !uuid '9bcb74be71921b72693f2934f635d2038a560ba1'
+  /platform/tenant/view/wechat/wechatapp.html:
+    newFile: !uuid '772ae7241edc962446ac0e508a6caefb090467a5'
+    oldFile: !uuid 'caec585c355c09bc257bbb7bda54b840fa4f1ccd'
+gitCommitId: !uuid '2f0feb5c7e2e12363cfb72f0c742a040e111ea39'
 renames: {
   }
-revisionId: 201
+revisionId: 202
