@@ -8,7 +8,7 @@
                 <a href="javascript:;" class="btn" @click="open"><i class="icon icon-2x bi-ui-checks-grid"></i></a>
                 <a href="{:url('tenant/index/index')}" target="_top" class="btn"><i class="icon icon-2x bi-house"></i> 控制台</a>
                 <a href="{:url('tenant/store/index')}" target="iframe" class="btn"><i class="icon icon-2x bi-bag-plus"></i> 应用商店</a>
-                <div x-show="show" @click="show = false" class="change-app shadow-xl"></div>
+                <div class="change-app shadow-xl" x-show="show" @click="show = false" x-transition.duration.300ms></div>
                 <div class="change-app-shade" x-show="show" @click="show = false" ></div>
             </div>
         </div>

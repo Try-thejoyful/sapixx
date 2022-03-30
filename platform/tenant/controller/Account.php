@@ -35,7 +35,7 @@ class Account extends Common{
             $condition[] = ['money',$money == 1?'>':'<',0];
         }
         $view['bill']       = SystemTenantBill::where($condition)->order('id desc')->paginate($this->pages);
-         $view['breadcrumb'] = [['name' =>'控制台'],['name' =>'我的帐号','url' => (string)url('account/index')]];
+         $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')]];
         return view()->assign($view);
     }
 
@@ -51,7 +51,7 @@ class Account extends Common{
             SystemTenant::update($data);
             return enjson(200,['url' => (string)url('account/index')]);
         }else{
-            $view['breadcrumb'] = [['name' =>'控制台'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'基本信息']];
+            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'基本信息']];
             return view()->assign($view);
         }
     }
@@ -79,7 +79,7 @@ class Account extends Common{
             SystemTenant::update($data);
             return enjson(200,['url' => (string)url('account/index')]);
         } else {
-            $view['breadcrumb'] = [['name' =>'控制台'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'绑定手机']];
+            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'绑定手机']];
             return view()->assign($view);
         }
     }
@@ -108,7 +108,7 @@ class Account extends Common{
             SystemTenant::update($data);
             return enjson(200,['url' => (string)url('account/index')]);
         } else {
-            $view['breadcrumb'] = [['name' =>'控制台'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'绑定微信']];
+            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'绑定微信']];
             return view()->assign($view);
         }
     }
@@ -131,7 +131,7 @@ class Account extends Common{
             SystemTenant::update($data);
             return enjson(200,['is_parent' => true,'url' => (string)url('tenant/index/logout')]);
         } else {
-            $view['breadcrumb'] = [['name' =>'控制台'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'修改密码']];
+            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'修改密码']];
             return view()->assign($view);
         }
     }
@@ -157,7 +157,7 @@ class Account extends Common{
             SystemTenant::update($data);
             return enjson(200,['url' => (string)url('account/index')]);
         } else {
-            $view['breadcrumb'] = [['name' =>'控制台'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'安全密码']];
+            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'安全密码']];
             return view()->assign($view);
         }
     }
@@ -173,8 +173,9 @@ class Account extends Common{
                 'agree' => $this->request->param('agree/d',0)
             ];
             $this->validate($param,'Account.recharge');
+            app('wepay')->data();
         }else{
-            $view['breadcrumb'] = [['name' =>'控制台'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'帐号充值']];
+            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'帐号充值']];
             return view()->assign($view);
         }
     } 
@@ -224,7 +225,7 @@ class Account extends Common{
             }
             $apps->logo   = $apps->logo ?: DAMAIN."static/{$apps->app->appname}/logo.png";
             $view['info'] = $apps;
-            $view['breadcrumb'] = [['name' =>'控制台'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>$apps->title],['name' =>'应用续期']];
+            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'应用续期']];
             return view()->assign($view);
         }
     } 

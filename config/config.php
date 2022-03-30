@@ -34,13 +34,32 @@ return [
     ],
 
     /**
-     * 微信支付
-     * 购买应用的收款商户号
+     * 微信服务商
+     */
+    'wechat_sp' => [
+        'appid'          => '',  //发起微信支付的APPID
+        'mchid'          => '',  //收款商户号
+        'secret'         => '',  //API密钥
+        'cert'           => '',  //支付证书 根路径 app()->getRuntimePath()
+        'certkey'        => '',  //证书密钥
+        'secretv3'       => '',  //APIv3密钥
+        'serial_no'      => '',  //APIv3证书序列号
+        'platform_certs' => '',  //APIv3平台证书
+    ],
+
+    /**
+     * 
+     * 微信支付商户号
      */
     'wechat_pay' => [
-        'app_id' => '',  //发起微信支付的APPID
-        'mch_id' => '', //收款商户号
-        'key'    => '', //API密钥
+        'appid'          => '',  //发起微信支付的APPID
+        'mchid'          => '',  //收款商户号
+        'secret'         => '',  //API密钥
+        'cert'           => '',  //支付证书 根路径 app()->getRuntimePath()
+        'certkey'        => '',  //证书密钥
+        'secretv3'       => '',  //APIv3密钥
+        'serial_no'      => '',  //APIv3证书序列号
+        'platform_certs' => '',  //APIv3平台证书
     ],
 
     /**

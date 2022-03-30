@@ -1,12 +1,12 @@
 {extend name="./layout" /}
 {block name='main'}
-<div class="card">
+<div class="card" x-data="{title:'{$info.title??''}',about:'{$info.about??''}'}">
     <div class="card-header">
-        <div class="tile tile-centered">
+        <div class="tile">
             <div class="tile-icon"><img class="w50 rounded img-responsive" src="{$info.logo}"></div>
             <div class="tile-content">
-                <div class="tile-title">{$info.title}</div>
-                <div class="tile-subtitle text-gray">{$info.about??''}</div>
+                <div class="tile-title" x-text="title">{$info.title}</div>
+                <div class="tile-subtitle text-gray"  x-text="about">{$info.about??''}</div>
             </div>
         </div>
     </div>
@@ -19,11 +19,11 @@
             </div>
             <div class="form-group">
                 <label class="form-label">应用名称</label>
-                <input autocomplete="off" data-rule="required" class="form-input" type="text" name="title" value="{$info.title}"/>
+                <input autocomplete="off" data-rule="required" class="form-input" type="text" name="title" value="{$info.title}" x-model="title"/>
             </div>
             <div class="form-group">
                 <label class="form-label">应用简述</label>
-                <textarea autocomplete="off" data-rule="required" class="form-input h100" type="text" name="about" />{$info.about}</textarea>
+                <textarea autocomplete="off" data-rule="required" class="form-input h100" type="text" name="about" x-model="about" />{$info.about}</textarea>
             </div>
             <div class="form-group">
                 <button type="submit" class="btn btn-block" >确定</button>
