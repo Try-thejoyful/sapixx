@@ -173,6 +173,7 @@ class Account extends Common{
                 'agree' => $this->request->param('agree/d',0)
             ];
             $this->validate($param,'Account.recharge');
+            
             app('wepay')->data();
         }else{
             $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'帐号充值']];
@@ -197,7 +198,7 @@ class Account extends Common{
                 return enjson(403,'你输入的安全密码不正确');
             }
             //读取应用
-            $apps  = SystemApps::where(['id' => $data['apps_id']])->find();
+            $apps = SystemApps::where(['id' => $data['apps_id']])->find();
             if (empty($apps)) {
                 return enjson(403,'未找到你开通的应用');
             }

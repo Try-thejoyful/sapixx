@@ -61,7 +61,7 @@ class Apps extends Common{
     /**
      * 接入终端配置
      */
-    public function ClientConfig(){
+    public function clientConfig(){
         $title = $this->request->param('type/s','web');
         if(!isset($this->request->app->config['types'][$title])){
             $this->error('当前应用,不支持接入终端类型');
@@ -112,14 +112,18 @@ class Apps extends Common{
             $param = [
                 'is_platform_psp' => $this->request->param('is_platform_psp/d',0),
                 'is_psp'          => $this->request->param('is_psp/d',0),
-                'appid'           => $this->request->param('appid/s'),
                 'mchid'           => $this->request->param('mchid/s'),
                 'secret'          => $this->request->param('secret/s'),
                 'cert'            => $this->request->param('cert/s'),
-                'certkey'         => $this->request->param('certkey/s')
+                'certkey'         => $this->request->param('certkey/s'),
+                'secretv3'        => $this->request->param('secretv3/s'),
+                'serial_no'       => $this->request->param('serial_no/s'),
+                'platform_certs'  => $this->request->param('platform_certs/s')
             ];
-            $this->validate($param,'Apps.payment');
-            $param['is_psp'] = $param['is_platform_psp']?0:$param['is_psp'];
+            $this->validate($param,'Apps.wechatpay');
+            if($param['is_platform_psp'] && $param['is_psp'] ){
+                return enjson(403,'服务商模式仅能启用一个');
+            }
             $rel = SystemAppsConfig::configs('wechatpay');
             if($rel){
                 $data['id']     = $rel['id'];
@@ -145,15 +149,16 @@ class Apps extends Common{
     public function configWechatSp(){
         if(IS_POST){
             $param = [
-                'appid'    => $this->request->param('appid/s'),
-                'mchid'    => $this->request->param('mchid/s'),
-                'secret'   => $this->request->param('secret/s'),
-                'secretv3' => $this->request->param('secretv3/s'),
-                'cert_id'  => $this->request->param('cert_id/s'),
-                'cert'     => $this->request->param('cert/s'),
-                'certkey'  => $this->request->param('certkey/s')
+                'appid'          => $this->request->param('appid/s'),
+                'mchid'          => $this->request->param('mchid/s'),
+                'secret'         => $this->request->param('secret/s'),
+                'cert'           => $this->request->param('cert/s'),
+                'certkey'        => $this->request->param('certkey/s'),
+                'secretv3'       => $this->request->param('secretv3/s'),
+                'serial_no'      => $this->request->param('serial_no/s'),
+                'platform_certs' => $this->request->param('platform_certs/s')
             ];
-            $this->validate($param,'Apps.payment');
+            $this->validate($param,'Apps.wechatsp');
             $rel = SystemAppsConfig::configs('wechatsp');
             if($rel){
                 $data['id']     = $rel['id'];

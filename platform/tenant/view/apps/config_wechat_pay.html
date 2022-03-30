@@ -11,8 +11,8 @@
         </div>
     </div>
     <div class="card-body">
-    <div class="toast toast-warning">平台服务商/自助服务商两种模式只能使用其中一种</div>
     <form id="form" action="{:url('apps/configWechatPay')}">
+            <div class="toast toast-warning">平台服务商/自助服务商两种模式只能使用其中一种</div>
             <div class="form-group">
                 <label class="form-label">平台服务商模式</label>
                 <label class="form-switch"><input type="checkbox" name="is_platform_psp" value="1" {if isset($info.is_platform_psp) && $info.is_platform_psp == 1}checked{/if}><i class="form-icon"></i> </label>
@@ -51,6 +51,22 @@
                     <button type="button" class="btn" id="certkey" gray><i class="icon bi-upload"></i> 上传</button>
                 </div>
             </div>
+            <div class="toast toast-warning">微信支付APIV3接口配置</div>
+            <div class="form-group">
+                <label class="form-label">APIv3证书序列号</label>
+                <input autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="serial_no" value="{$info.serial_no??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">APIv3密钥</label>
+                <input autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="secretv3" value="{$info.secretv3??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">APIv3平台证书</label>
+                <div class="input-group">
+                    <input readonly autocomplete="off" class="form-input" type="text" name="platform_certs" value="{$info.platform_certs??''}"/>
+                    <button type="button" class="btn" id="platform_certs" gray><i class="icon bi-upload"></i> 上传</button>
+                </div>
+            </div>
             <div class="form-group mt-24">
                 <button type="submit" class="btn" primary>保存配置</button>
             </div>
@@ -67,6 +83,9 @@ Do('form','upload',function () {
     });
     $('#certkey').upload({multiple:false,private:true},(rel)=>{
         $("input[name='certkey']").val(rel.url)
+    });
+    $('#platform_certs').upload({multiple:false,private:true},(rel)=>{
+        $("input[name='platform_certs']").val(rel.url)
     });
 });
 </script>

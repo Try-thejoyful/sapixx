@@ -10,8 +10,8 @@
             </div>
         </div>
     </div>
-    <div class="toast toast-warning">支付不涉及退款、付款到零钱等业务的为了支付安全不建议上传证书。</div>
     <div class="card-body">
+        <div class="toast toast-warning">支付不涉及退款、付款到零钱等业务的为了支付安全不建议上传证书。</div>
         <form id="form" action="{:url('apps/configWechatSp')}">
             <div class="form-group">
                 <label class="form-label">APPID</label>
@@ -26,14 +26,6 @@
                 <input autocomplete="off" data-rule="required;letters_num" class="form-input" type="text" name="secret" value="{$info.secret??''}"/>
             </div>
             <div class="form-group">
-                <label class="form-label">APIv3密钥</label>
-                <input autocomplete="off" data-rule="required;letters_num" class="form-input" type="text" name="secretv3" value="{$info.secretv3??''}"/>
-            </div>
-            <div class="form-group">
-                <label class="form-label">序列号</label>
-                <input autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="cert_id" value="{$info.cert_id??''}"/>
-            </div>
-            <div class="form-group">
                 <label class="form-label">证书Cert</label>
                 <div class="input-group">
                     <input readonly autocomplete="off" class="form-input" type="text" name="cert" value="{$info.cert??''}"/>
@@ -45,6 +37,22 @@
                 <div class="input-group">
                     <input readonly autocomplete="off" class="form-input" type="text" name="certkey" value="{$info.certkey??''}"/>
                     <button type="button" class="btn" id="certkey" gray><i class="icon bi-upload"></i> 上传</button>
+                </div>
+            </div>
+            <div class="toast toast-warning">微信支付APIV3接口配置</div>
+            <div class="form-group">
+                <label class="form-label">APIv3证书序列号</label>
+                <input autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="serial_no" value="{$info.serial_no??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">APIv3密钥</label>
+                <input autocomplete="off" data-rule="required;letters_num" class="form-input" type="text" name="secretv3" value="{$info.secretv3??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">APIv3平台证书</label>
+                <div class="input-group">
+                    <input readonly autocomplete="off" class="form-input" type="text" name="platform_certs" value="{$info.platform_certs??''}"/>
+                    <button type="button" class="btn" id="platform_certs" gray><i class="icon bi-upload"></i> 上传</button>
                 </div>
             </div>
             <div class="form-group mt-24">
@@ -63,6 +71,9 @@
         });
         $('#certkey').upload({multiple:false,private:true},(rel)=>{
             $("input[name='certkey']").val(rel.url)
+        });
+        $('#platform_certs').upload({multiple:false,private:true},(rel)=>{
+            $("input[name='platform_certs']").val(rel.url)
         });
     });
 </script>
