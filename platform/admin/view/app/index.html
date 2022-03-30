@@ -80,7 +80,6 @@
 {block name="js"}
 <script type="text/javascript">
 Do('base',function(){
-    $(document).isPjax();
     $('input[name=sort]').changeUrl({uri:"{:url('app/sort')}"});
     $('.act').actUrl({is_delete:true,text:'确认改变当前状态?'})
     $('.actDel').actUrl({is_delete:true,text:'有数据的禁止卸载,卸载后不可恢复。','content':'卸载应用'})

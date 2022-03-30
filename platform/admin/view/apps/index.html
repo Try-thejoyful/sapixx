@@ -65,10 +65,9 @@
 {/block}
 {block name="js"}
 <script type="text/javascript">
-    Do('base',function(){
-        $(document).isPjax();
-        $('.act').actUrl({is_delete:true,text:'确认改变当前状态?'})
-        $('.win').win({reload:true})
-    })
+Do('base',function(){
+    $('.act').actUrl({is_delete:true,text:'确认改变当前状态?'})
+    $('.win').win({reload:true})
+})
 </script>
 {/block}

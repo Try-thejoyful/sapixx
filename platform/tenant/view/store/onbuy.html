@@ -44,17 +44,16 @@
 {/block}
 {block name='js'}
 <script type="text/javascript">
-    Do('base','form', function () {
-        $(document).isPjax();
-        $('#form').isForm((rel)=>{
-            if(204 == rel.code){
-                parent.layer.toast(rel.message,{skin: 'success'});
-                $(this).requestUrl({confirm:false,uri:"{:url('account/manage')}?id="+rel.data.id},(data)=>{
-                    parent.getMenu(1);
-                    window.location.href= "{:url('tenant/apps/index')}"
-                })
-            }
-        });
+Do('base','form', function () {
+    $('#form').isForm((rel)=>{
+        if(204 == rel.code){
+            parent.layer.toast(rel.message,{skin: 'success'});
+            $(this).requestUrl({confirm:false,uri:"{:url('account/manage')}?id="+rel.data.id},(data)=>{
+                parent.getMenu(1);
+                window.location.href= "{:url('tenant/apps/index')}"
+            })
+        }
     });
+});
 </script>  
 {/block}

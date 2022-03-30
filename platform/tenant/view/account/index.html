@@ -167,7 +167,6 @@
 {block name="js"}
 <script type="text/javascript">
 Do('base',function(){
-    $(document).isPjax();
     $('.act').actUrl({text:'确定设置为默认应用?'})
     $('.manage').actUrl({text:'你确定要管理这个应用?'},(rel) =>{
         parent.layer.toast(rel.message, {skin: 'success'});
