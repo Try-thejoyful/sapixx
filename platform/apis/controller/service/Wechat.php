@@ -8,7 +8,6 @@
 namespace platform\apis\controller\service;
 use base\ApiController;
 use think\facade\Event;
-
 class Wechat extends ApiController{
 
     /**
@@ -54,7 +53,7 @@ class Wechat extends ApiController{
             $response = $server->serve();
             return $response->getBody();
         } catch (\Exception $e) {
-            return abort(404,'微信消息解析失败');
+            return abort(404,$e->getMessage());
         }
     }
 
@@ -86,7 +85,7 @@ class Wechat extends ApiController{
             $response = $server->serve();
             return $response->send();
         } catch (\Exception $e) {
-            return abort(404);
+            return abort(404,$e->getMessage());
         }
     }
 

@@ -97,7 +97,7 @@ class WePlatform
                     return $text;
                 }
                 $tenant->wechat_id = $message['FromUserName'];
-                $tenant->ticket    = $message['EventKey'];
+                $tenant->ticket    = $eventey;
             }
             $tenant->save();
             return config('config.wechat_account.text');

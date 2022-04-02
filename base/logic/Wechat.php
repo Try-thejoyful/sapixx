@@ -44,11 +44,10 @@ class Wechat extends Service
                 'secret'  => $wechat_open['secret'],
                 'token'   => $wechat_open['token'],
                 'aes_key' => $wechat_open['aes_key'],
-                'http'    => [
-                    'timeout' => 5,
-                    'retry'   => true, 
-                ]
             ]; 
+            $config['http']['timeout'] = 5;
+            $config['http']['retry']   = true;
+            $config['http']['throw']   = false;
             return new OpenPlatform($config);
         } catch (\Exception $e) {
             return abort(11003,$e->getMessage());
@@ -93,13 +92,15 @@ class Wechat extends Service
             'component_access_token' => $componentAccessToken,
             'component_appid'        => $account->getAppId()
         ]]);
-        $content = $response->toArray();
-        if(isset($content['errcode'])){
-            return abort($content['errcode'],$content['errmsg']);
+        if ($response->isFailed()) {
+            return abort(10001,$response);
+        }
+        if(isset($response['errcode'])){
+            return abort($response['errcode'],$response['errmsg']);
         }
         $queries = [
             'component_appid' => $account->getAppId(),
-            'pre_auth_code'   => $content['pre_auth_code'],
+            'pre_auth_code'   => $response['pre_auth_code'],
             'redirect_uri'    => $url,
             'auth_type'       => $auth_type,
         ];
@@ -117,17 +118,18 @@ class Wechat extends Service
         $api     = $app->getClient();
         $account = $app->getAccount();
         $componentAccessToken = $app->getComponentAccessToken()->getToken(); //第三方平台component_access_token
-        //获取授权预授权码pre_auth_code
         $response = $api->post('/cgi-bin/component/api_get_authorizer_info',['json' => [
             'component_access_token' => $componentAccessToken,
             'component_appid'        => $account->getAppId(),
             'authorizer_appid'       => $appid
         ]]);
-        $content = $response->toArray();
-        if(isset($content['errcode'])){
-            return abort($content['errcode'],$content['errmsg']);
+        if ($response->isFailed()) {
+            return abort(10001,$response);
         }
-        return $content;
+        if(isset($response['errcode'])){
+            return abort($response['errcode'],$response['errmsg']);
+        }
+        return $response;
     }
 
      /**
@@ -215,8 +217,10 @@ class Wechat extends Service
                     'secret'  => $this->client->secret,
                     'token'   => $this->client->token,
                     'aes_key' => $this->client->aes_key,
-                    'http'    => ['timeout' => 5,'retry' => true]
                 ];
+                $config['http']['timeout'] = 5;
+                $config['http']['retry']   = true;
+                $config['http']['throw']   = false;
                 $this->api = $this->client->title == 'wechatapp' ? new MiniApp($config) : new Official($config);
             }
             if(isset($this->data['appid'])){
@@ -275,16 +279,14 @@ class Wechat extends Service
      */
     public function post(string $uri,bool $getBody = false)
     {
-        try {
-            $response = $this->api->getClient()->post($uri,$this->data);
-            if($getBody){
-                return $response;
-            }else{
-                $content  = $response->toArray();
-                return apidata($content['errcode']??200,$content['errmsg']??'',$content);
-            }
-        } catch (\Exception $e) {
-            exitjson(10001,$e->getMessage());
+        $response = $this->api->getClient()->post($uri,$this->data);
+        if ($response->isFailed()) {
+            return apidata(10001,$response);
+        }
+        if($getBody){
+            return $response;
+        }else{
+            return apidata($response['errcode']??200,$response['errmsg']??'',$response->toArray());
         }
     }
 
@@ -294,16 +296,14 @@ class Wechat extends Service
      */
     public function get(string $uri,bool $getBody = false)
     {
-        try {
-            $response = $this->api->getClient()->get($uri,['query' => $this->data]);
-            if($getBody){
-                return $response;
-            }else{
-                $content = $response->toArray();
-                return apidata($content['errcode']??200,$content['errmsg']??'',$content);
-            }
-        } catch (\Exception $e) {
-            exitjson(10001,$e->getMessage());
+        $response = $this->api->getClient()->get($uri,['query' => $this->data]);
+        if ($response->isFailed()) {
+            return apidata(10001,$response);
+        }
+        if($getBody){
+            return $response;
+        }else{
+            return apidata($response['errcode']??200,$response['errmsg']??'',$response->toArray());
         }
     }
 }
