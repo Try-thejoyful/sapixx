@@ -2,28 +2,37 @@
 branches: {
   }
 fileChange:
-  /vendor:
-    newFile: !uuid '8c8b80a5cefb677225206b8c8be5dc381d6e7069'
-    oldFile: !uuid '931bf69a37b99d5ea8bbb9848cea3fa9bf51a436'
-  /vendor/w7corp:
-    newFile: !uuid '31cbda5d494431cc12f3dc65d3bd53c9248e60d7'
-    oldFile: !uuid '721519be25e37699bade736e88f2a5ee7344abe2'
-  /vendor/w7corp/easywechat:
-    newFile: !uuid 'e1832139d30453ea10cea939a7659cba7b3d7e32'
-    oldFile: !uuid '0305c464bb839f77871a1e0f8eff76657e201f61'
-  /vendor/w7corp/easywechat/src:
-    newFile: !uuid 'd471c4edb870d38a2e765bb3b012919788faf4d4'
-    oldFile: !uuid 'b3b531502e4d0faf11d82edb1e2e50e89cc328e0'
-  /vendor/w7corp/easywechat/src/Kernel:
-    newFile: !uuid 'b22a2495cd1b004101f3e687c235220c15c07527'
-    oldFile: !uuid 'ac910a0533be13d593cf7a30c893dd575ba65f50'
-  /vendor/w7corp/easywechat/src/Kernel/Traits:
-    newFile: !uuid 'f46fdd4c59797b0e0355aae9e98ac81853dc3a54'
-    oldFile: !uuid 'e6486809f6880658132486afda25ef733d006385'
-  /vendor/w7corp/easywechat/src/Kernel/Traits/HttpClientMethods.php:
-    newFile: null
-    oldFile: !uuid '786fba6b6f948fd8011dd4f911c54c5bea5f3e9f'
-gitCommitId: !uuid '9cc96394d951d884fae7e6faf338d70bbdc85223'
+  /base:
+    newFile: !uuid '372fbc4200cfdd08dbcdac228d7ded6796bf43cf'
+    oldFile: !uuid 'e8000c672be65acf8dea271a6e925cceb94481bd'
+  /base/event:
+    newFile: !uuid '7a7fa7fb487dee0ab4007dae73b4e421ac9be7f7'
+    oldFile: !uuid 'acd543fa3c093daaeef6b286fb4881c22b68f90a'
+  /base/event/WePlatform.php:
+    newFile: !uuid '7e3cbdbf54c4b1987a1c764fe8f7b550707f043e'
+    oldFile: !uuid '851b9f8cc08e9691ee0f8bcc265842db49cc66b2'
+  /base/logic:
+    newFile: !uuid '1dc9aefc1fb5b6fb7782b627b19eeed84ef46ff3'
+    oldFile: !uuid 'cd74189f143d8dfe9d0ca75cdda64d83ace1dc1e'
+  /base/logic/Wechat.php:
+    newFile: !uuid '64f3eb968fb6512bcf6e7bcb2b413460f809bd66'
+    oldFile: !uuid '4eb8901e73349b987fd89692d53e9b344c5a8414'
+  /platform:
+    newFile: !uuid '8065956db4515b1827c3a42ab77eb0fbff183693'
+    oldFile: !uuid '45a9f816ebe66aeb3a032ffedc963a6613ca04bd'
+  /platform/apis:
+    newFile: !uuid '81071faed1753747cd8791d8f2d6c590139f173f'
+    oldFile: !uuid '727dee9461ec1c8dd7bb29a17b1ef4e733a3f53b'
+  /platform/apis/controller:
+    newFile: !uuid '7e42b8bd1c386167ae814398d077bb03f7a6091e'
+    oldFile: !uuid 'a4e27061957e3ca27b9d728677b1fe8b6da8118b'
+  /platform/apis/controller/service:
+    newFile: !uuid '8cebee9bc97617bbc2a5b185cb4c12f2d77b6783'
+    oldFile: !uuid '9843726cc574ce3afb873a97c175f8821951377a'
+  /platform/apis/controller/service/Wechat.php:
+    newFile: !uuid 'c92a59a19dd111cf9fc8982b90bc6906210d6456'
+    oldFile: !uuid '0244be63e2b75cabf0c8d08a82d8776c9003d172'
+gitCommitId: !uuid '23ccced72b1908e3f81eacaf372ca9e3f57721f2'
 renames: {
   }
-revisionId: 204
+revisionId: 205
