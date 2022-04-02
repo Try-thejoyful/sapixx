@@ -2,37 +2,3829 @@
 branches: {
   }
 fileChange:
-  /base:
-    newFile: !uuid '372fbc4200cfdd08dbcdac228d7ded6796bf43cf'
-    oldFile: !uuid 'e8000c672be65acf8dea271a6e925cceb94481bd'
-  /base/event:
-    newFile: !uuid '7a7fa7fb487dee0ab4007dae73b4e421ac9be7f7'
-    oldFile: !uuid 'acd543fa3c093daaeef6b286fb4881c22b68f90a'
-  /base/event/WePlatform.php:
-    newFile: !uuid '7e3cbdbf54c4b1987a1c764fe8f7b550707f043e'
-    oldFile: !uuid '851b9f8cc08e9691ee0f8bcc265842db49cc66b2'
-  /base/logic:
-    newFile: !uuid '1dc9aefc1fb5b6fb7782b627b19eeed84ef46ff3'
-    oldFile: !uuid 'cd74189f143d8dfe9d0ca75cdda64d83ace1dc1e'
-  /base/logic/Wechat.php:
-    newFile: !uuid '64f3eb968fb6512bcf6e7bcb2b413460f809bd66'
-    oldFile: !uuid '4eb8901e73349b987fd89692d53e9b344c5a8414'
-  /platform:
-    newFile: !uuid '8065956db4515b1827c3a42ab77eb0fbff183693'
-    oldFile: !uuid '45a9f816ebe66aeb3a032ffedc963a6613ca04bd'
-  /platform/apis:
-    newFile: !uuid '81071faed1753747cd8791d8f2d6c590139f173f'
-    oldFile: !uuid '727dee9461ec1c8dd7bb29a17b1ef4e733a3f53b'
-  /platform/apis/controller:
-    newFile: !uuid '7e42b8bd1c386167ae814398d077bb03f7a6091e'
-    oldFile: !uuid 'a4e27061957e3ca27b9d728677b1fe8b6da8118b'
-  /platform/apis/controller/service:
-    newFile: !uuid '8cebee9bc97617bbc2a5b185cb4c12f2d77b6783'
-    oldFile: !uuid '9843726cc574ce3afb873a97c175f8821951377a'
-  /platform/apis/controller/service/Wechat.php:
-    newFile: !uuid 'c92a59a19dd111cf9fc8982b90bc6906210d6456'
-    oldFile: !uuid '0244be63e2b75cabf0c8d08a82d8776c9003d172'
-gitCommitId: !uuid '23ccced72b1908e3f81eacaf372ca9e3f57721f2'
+  /composer.json:
+    newFile: !uuid '2918018f7c6a3ba60ff989c123546362f122e679'
+    oldFile: !uuid '1b4392484814ebadade4825c0c039b8bb8fc7c77'
+  /composer.lock:
+    newFile: !uuid 'f625066e6399d467e7c227d6eec4ce1db107e3bd'
+    oldFile: !uuid '0da5a059e6d4e5ed17e17217a726b7dcae24437c'
+  /vendor:
+    newFile: !uuid '37959036685880cee711b1261b2ebcff35626c56'
+    oldFile: !uuid '8c8b80a5cefb677225206b8c8be5dc381d6e7069'
+  /vendor/adbario:
+    newFile: null
+    oldFile: !uuid '91b3a22b988fad364ce647f5ebf439475b130a67'
+  /vendor/adbario/php-dot-notation:
+    newFile: null
+    oldFile: !uuid 'f976b699bbd49c94d1f6d7e04086d5474c31681c'
+  /vendor/adbario/php-dot-notation/LICENSE.md:
+    newFile: null
+    oldFile: !uuid 'fe013238b7e6b8573db3d4c20626e5e711c83177'
+  /vendor/adbario/php-dot-notation/composer.json:
+    newFile: null
+    oldFile: !uuid 'b7b82cb49ae38e68c7e0b7ab6bcb2c5737b94ea6'
+  /vendor/adbario/php-dot-notation/src:
+    newFile: null
+    oldFile: !uuid '18849697ad72a1ccf7792eafb492121b0297b72d'
+  /vendor/adbario/php-dot-notation/src/Dot.php:
+    newFile: null
+    oldFile: !uuid '8d504d9e642332888e87f35af2154218a1212c1e'
+  /vendor/adbario/php-dot-notation/src/helpers.php:
+    newFile: null
+    oldFile: !uuid 'ffdc82687bc3f8b37b0494b62b35937473af5a53'
+  /vendor/alibabacloud:
+    newFile: null
+    oldFile: !uuid '1550b7d9b54e90a808e7524132d6d72c7b8a8d17'
+  /vendor/alibabacloud/tea:
+    newFile: null
+    oldFile: !uuid '9d95a0a813fc72bddad6f63bb0652e8256df81c3'
+  /vendor/alibabacloud/tea-fileform:
+    newFile: null
+    oldFile: !uuid '98f2925b0d8f491c10191f0767ff689763e2eb52'
+  /vendor/alibabacloud/tea-fileform/.gitignore:
+    newFile: null
+    oldFile: !uuid '84837df36872bbc5e426d3617b71642f8535be72'
+  /vendor/alibabacloud/tea-fileform/.php_cs.dist:
+    newFile: null
+    oldFile: !uuid '8617ec2fa9fb43c430d808f1adbe8b70cbc34bc6'
+  /vendor/alibabacloud/tea-fileform/README-CN.md:
+    newFile: null
+    oldFile: !uuid '8d2523821deaf67b10058aba54b427dd852f3127'
+  /vendor/alibabacloud/tea-fileform/README.md:
+    newFile: null
+    oldFile: !uuid '9917f3c046bd4a2e7462a79b37342bf690bb61fb'
+  /vendor/alibabacloud/tea-fileform/composer.json:
+    newFile: null
+    oldFile: !uuid '151fe7b7c0998698c615ff0e9bc01cd8c14c2822'
+  /vendor/alibabacloud/tea-fileform/phpunit.xml:
+    newFile: null
+    oldFile: !uuid '8306a799a62d97363907d47437bd7ed7a82e26fd'
+  /vendor/alibabacloud/tea-fileform/src:
+    newFile: null
+    oldFile: !uuid 'ac5deac50ae8589713bdd3bbaa5a9bc2e8ec07cc'
+  /vendor/alibabacloud/tea-fileform/src/FileForm:
+    newFile: null
+    oldFile: !uuid '05a3a537a659eea2d28d6239f67c0a477acf03d9'
+  /vendor/alibabacloud/tea-fileform/src/FileForm.php:
+    newFile: null
+    oldFile: !uuid 'ee44cbb517f450ebbb1487844b6caf3c371e39bf'
+  /vendor/alibabacloud/tea-fileform/src/FileForm/FileField.php:
+    newFile: null
+    oldFile: !uuid '243b0bf3b8bfb95c5fa1c4bfb60f58bd542c960c'
+  /vendor/alibabacloud/tea-fileform/src/FileFormStream.php:
+    newFile: null
+    oldFile: !uuid 'a2cc246295c8490ba1c3829eef5a1460b9cbcceb'
+  /vendor/alibabacloud/tea-fileform/tests:
+    newFile: null
+    oldFile: !uuid '4925c6347bcfc3b72ba25dc0828633ea273f151b'
+  /vendor/alibabacloud/tea-fileform/tests/FileFormTest.php:
+    newFile: null
+    oldFile: !uuid '67d24e8c3005f5783b3910687b3be94612b4c727'
+  /vendor/alibabacloud/tea-fileform/tests/bootstrap.php:
+    newFile: null
+    oldFile: !uuid 'c62c4e81b359170335aa81061517391451743769'
+  /vendor/alibabacloud/tea/.php_cs.dist:
+    newFile: null
+    oldFile: !uuid '8617ec2fa9fb43c430d808f1adbe8b70cbc34bc6'
+  /vendor/alibabacloud/tea/CHANGELOG.md:
+    newFile: null
+    oldFile: !uuid 'a3b6a53325cd15b45bf1b5b6592166f79aedb24d'
+  /vendor/alibabacloud/tea/LICENSE.md:
+    newFile: null
+    oldFile: !uuid 'ec13fccd342924f860e7966ff7935207282d2584'
+  /vendor/alibabacloud/tea/README.md:
+    newFile: null
+    oldFile: !uuid 'a8cbe661edbab634b08e878110ae41c7a1fa4526'
+  /vendor/alibabacloud/tea/composer.json:
+    newFile: null
+    oldFile: !uuid '87dd0bfa5410185255a7e0962d05ad16d527013c'
+  /vendor/alibabacloud/tea/src:
+    newFile: null
+    oldFile: !uuid 'ef821ae1ba2585136c42c89c7bf4f597ff3f28ae'
+  /vendor/alibabacloud/tea/src/Exception:
+    newFile: null
+    oldFile: !uuid 'f7a60ca5ad0d86c6cc2981b38c3a8bef728518e5'
+  /vendor/alibabacloud/tea/src/Exception/TeaError.php:
+    newFile: null
+    oldFile: !uuid '3d8fb9c2c9e216fee90fda90d919c63cc97f5211'
+  /vendor/alibabacloud/tea/src/Exception/TeaRetryError.php:
+    newFile: null
+    oldFile: !uuid '30aa7f8ef2aac1a82a5ca16bc1947fd34ac3a70d'
+  /vendor/alibabacloud/tea/src/Exception/TeaUnableRetryError.php:
+    newFile: null
+    oldFile: !uuid '257fb0424ee1bc08fcef67bf03dcf4e6f4990243'
+  /vendor/alibabacloud/tea/src/Helper.php:
+    newFile: null
+    oldFile: !uuid 'c9efd97838bb69ae073d567f4cc822bd8155a987'
+  /vendor/alibabacloud/tea/src/Model.php:
+    newFile: null
+    oldFile: !uuid '538b55c536fce95f9755f9fdf0321efb34009c98'
+  /vendor/alibabacloud/tea/src/Parameter.php:
+    newFile: null
+    oldFile: !uuid '0718d1efa2f31ff31aba6bfaa0160632dd3548b5'
+  /vendor/alibabacloud/tea/src/Request.php:
+    newFile: null
+    oldFile: !uuid '0a8b790df0a167cb9dde46742d7f867a8bd23785'
+  /vendor/alibabacloud/tea/src/Response.php:
+    newFile: null
+    oldFile: !uuid '1eab91ffd24ecddeae76d008b32744d6bf6b45cd'
+  /vendor/alibabacloud/tea/src/Tea.php:
+    newFile: null
+    oldFile: !uuid 'e050f4aa162ba50a6000300d0bfbba42bf86df76'
+  /vendor/alipaysdk:
+    newFile: null
+    oldFile: !uuid 'f4f1855df2efa3fb6de9f4c72acf491a2b5da6bc'
+  /vendor/alipaysdk/easysdk:
+    newFile: null
+    oldFile: !uuid '5277cc8bda264b69259622394960dff160306adf'
+  /vendor/alipaysdk/easysdk/.gitattributes:
+    newFile: null
+    oldFile: !uuid 'dd68a15bf026e2e43fef54cd4f296e07b99b2b8a'
+  /vendor/alipaysdk/easysdk/.gitignore:
+    newFile: null
+    oldFile: !uuid 'c92a6be4eeaf2812852818d4fb44f010b4df9418'
+  /vendor/alipaysdk/easysdk/APIDoc.md:
+    newFile: null
+    oldFile: !uuid '38b00fccd8114f209dd5e75b6d25cf781b093ce8'
+  /vendor/alipaysdk/easysdk/CHANGELOG:
+    newFile: null
+    oldFile: !uuid 'c80c5f35ad082ffcfaf636e59b6d585734de4842'
+  /vendor/alipaysdk/easysdk/LICENSE:
+    newFile: null
+    oldFile: !uuid '8d8fa6ec4cbb65a08f6a1ab6a8f38cec45d5518c'
+  /vendor/alipaysdk/easysdk/README.md:
+    newFile: null
+    oldFile: !uuid '1d5e73ad144e631f6c5c2bb765f0d2e7ee80c711'
+  /vendor/alipaysdk/easysdk/composer.json:
+    newFile: null
+    oldFile: !uuid '04ab7183153923e7b1fbc9d40ab185f7d9ea153f'
+  /vendor/alipaysdk/easysdk/csharp:
+    newFile: null
+    oldFile: !uuid 'bd008d3a3e4197118fcfc778542bf1cf47830f29'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK:
+    newFile: null
+    oldFile: !uuid '6572a942e349adc10c6844eeb0bf653f560b36e6'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK.sln:
+    newFile: null
+    oldFile: !uuid '117bda9677667508734541e41c70bdde20288c2b'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/AlipayEasySDK.csproj:
+    newFile: null
+    oldFile: !uuid '8c5c1c15c229922957ec613180e756714a173b35'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base:
+    newFile: null
+    oldFile: !uuid 'edd9030215b1a573d5d208265e8d931d785e2865'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/Image:
+    newFile: null
+    oldFile: !uuid '9509152b14d7183961e5f42da9de8d006c834d4c'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/Image/Client.cs:
+    newFile: null
+    oldFile: !uuid '96bc6db8896a0d2776e3a49e6bdeede7923b6452'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/Image/Models:
+    newFile: null
+    oldFile: !uuid 'ae51e7e3327880c06b64890613e23616e3f9d0c3'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/Image/Models/AlipayOfflineMaterialImageUploadResponse.cs:
+    newFile: null
+    oldFile: !uuid '2d331a9116c92d4ea38404f547a62e240723394a'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/OAuth:
+    newFile: null
+    oldFile: !uuid 'ab2d138a692f10d42cef0e29421e7d3165baeecb'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/OAuth/Client.cs:
+    newFile: null
+    oldFile: !uuid '0f62c9bf35d2589039c94fcb19231db79cb6bb05'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/OAuth/Models:
+    newFile: null
+    oldFile: !uuid '41c62f62805a8823c36d5c13a6cd7f46491f932a'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/OAuth/Models/AlipaySystemOauthTokenResponse.cs:
+    newFile: null
+    oldFile: !uuid '373a4db71e654ccfca54f697ac363941d9aeb7a6'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/Qrcode:
+    newFile: null
+    oldFile: !uuid '6792ca7e51b8bb5c49f0f9481274d264710bf1ba'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/Qrcode/Client.cs:
+    newFile: null
+    oldFile: !uuid 'cf76c21b823a8ef67cae05cd3985c1152674be18'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/Qrcode/Models:
+    newFile: null
+    oldFile: !uuid '383c6a151ed70754fd164d59b3622ba6714dffdc'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/Qrcode/Models/AlipayOpenAppQrcodeCreateResponse.cs:
+    newFile: null
+    oldFile: !uuid '2d4bd8e516163db5fc20e091f2212ae4c9f35f41'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/Video:
+    newFile: null
+    oldFile: !uuid '77c7a00265ec35e14484c74fe70cb9ec7521cfbf'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/Video/Client.cs:
+    newFile: null
+    oldFile: !uuid 'f9e3dcee5b39e4cfa2c9b6bdab665b2208f475af'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/Video/Models:
+    newFile: null
+    oldFile: !uuid '4ca56b565852aa13be7f3241f517833e4cb33742'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Base/Video/Models/AlipayOfflineMaterialImageUploadResponse.cs:
+    newFile: null
+    oldFile: !uuid '2b4e9900dcba9837f912127b317909a0013585cf'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Factory:
+    newFile: null
+    oldFile: !uuid 'f4b47be550b85cb4c7bf94e5fa5988ae29cc76c3'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Factory/Factory.cs:
+    newFile: null
+    oldFile: !uuid '32af2a282ba232816c572ced077050260af3adb2'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing:
+    newFile: null
+    oldFile: !uuid 'b969640e9df787f6790ff4c448b2468766b3fe83'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife:
+    newFile: null
+    oldFile: !uuid 'f6d5cc656d176dce6b2d0bdc93b7984a7cb92ea9'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Client.cs:
+    newFile: null
+    oldFile: !uuid '86553fb4c3ab404f3b4798796d05059ef4211552'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models:
+    newFile: null
+    oldFile: !uuid '4a21052472acaa56028b2e38fdf27b7547ed2f59'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models/AlipayOpenPublicLifeMsgRecallResponse.cs:
+    newFile: null
+    oldFile: !uuid '32008340debf617ea33156ab7854a48664e7bd8f'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models/AlipayOpenPublicMessageContentCreateResponse.cs:
+    newFile: null
+    oldFile: !uuid '3f8b7befdc9fc8bcd075cdab6d486eed088bcfa7'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models/AlipayOpenPublicMessageContentModifyResponse.cs:
+    newFile: null
+    oldFile: !uuid '17e922b760ba8d976cbdd1fb2d5d49057e1775ef'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models/AlipayOpenPublicMessageSingleSendResponse.cs:
+    newFile: null
+    oldFile: !uuid '7d625b20f27ad8520b76fb2643dd51a024e3afb0'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models/AlipayOpenPublicMessageTotalSendResponse.cs:
+    newFile: null
+    oldFile: !uuid '2f23fde8eace2acca8e4c521c4e0151abafc9a83'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models/AlipayOpenPublicSettingCategoryQueryResponse.cs:
+    newFile: null
+    oldFile: !uuid '71822afdc4990f549dcfae59734d2cfdd8a44a6a'
+  ? /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models/AlipayOpenPublicTemplateMessageIndustryModifyResponse.cs
+  : newFile: null
+    oldFile: !uuid 'cf3bd3eba9eeaf7b69889c25f093954eec00a10f'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models/Article.cs:
+    newFile: null
+    oldFile: !uuid 'f924d40cc4a15a326f177907c49fcb6baa8abd54'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models/Context.cs:
+    newFile: null
+    oldFile: !uuid 'c3821dfbfc725c238fd0a96c892cc2bfef956171'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models/Keyword.cs:
+    newFile: null
+    oldFile: !uuid 'fc9ff0d361c3cecdcf8c91a59d2d1cbc62297ad0'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models/Template.cs:
+    newFile: null
+    oldFile: !uuid '67c41981e038117b9a625416ff48cd61d62293e7'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/OpenLife/Models/Text.cs:
+    newFile: null
+    oldFile: !uuid 'df451488f2f9ac9051536d92dd924eaed7a4cffb'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/Pass:
+    newFile: null
+    oldFile: !uuid '1b898e206ea007319b0278f9c897141919518ac1'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/Pass/Client.cs:
+    newFile: null
+    oldFile: !uuid 'a91d2339e305818d61e8a28b65b324ddc5417274'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/Pass/Models:
+    newFile: null
+    oldFile: !uuid '7373ca289220bd5f87296090a095499dfc7ca20e'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/Pass/Models/AlipayPassInstanceAddResponse.cs:
+    newFile: null
+    oldFile: !uuid '4bbf8a1b2441723f4d76567c76cd18628ac6e5ff'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/Pass/Models/AlipayPassInstanceUpdateResponse.cs:
+    newFile: null
+    oldFile: !uuid '62895e4b201306b86464228c3f349d23723978f8'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/Pass/Models/AlipayPassTemplateAddResponse.cs:
+    newFile: null
+    oldFile: !uuid 'c2fafc8e2800beb821402178697359af0c9fd3c5'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/Pass/Models/AlipayPassTemplateUpdateResponse.cs:
+    newFile: null
+    oldFile: !uuid 'aca9f7456b6c44259544f48d3bcca14d9508f09d'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/TemplateMessage:
+    newFile: null
+    oldFile: !uuid '16feb04cc2444389c39bbec3dcfa23d8b486ac86'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/TemplateMessage/Client.cs:
+    newFile: null
+    oldFile: !uuid '603371815a289efadde35f15e2ec7e68fa350a77'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/TemplateMessage/Models:
+    newFile: null
+    oldFile: !uuid '0167fefeb5b7e3ebf736bc3fab056f9b9959fb93'
+  ? /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Marketing/TemplateMessage/Models/AlipayOpenAppMiniTemplatemessageSendResponse.cs
+  : newFile: null
+    oldFile: !uuid 'd8d800414a72ad6e62a19483b7c43d11779323eb'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Member:
+    newFile: null
+    oldFile: !uuid 'd79278b1756166da25bd9fdc818a49b0a31d2501'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Member/Identification:
+    newFile: null
+    oldFile: !uuid '224bb14e7b85f29b271a3f5f2e9eb3990c4925f4'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Member/Identification/Client.cs:
+    newFile: null
+    oldFile: !uuid '68837edef7c5ea4934a88314048a8d810a330ac0'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Member/Identification/Models:
+    newFile: null
+    oldFile: !uuid 'c53fa4c565ce3dda5e9824dadadf13032849a01e'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Member/Identification/Models/AlipayUserCertifyOpenCertifyResponse.cs:
+    newFile: null
+    oldFile: !uuid '8a2b09ee41fd2dec55542b5d49b79130d3b901e8'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Member/Identification/Models/AlipayUserCertifyOpenInitializeResponse.cs:
+    newFile: null
+    oldFile: !uuid 'ee2a27001390115c67869109e15096368745f118'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Member/Identification/Models/AlipayUserCertifyOpenQueryResponse.cs:
+    newFile: null
+    oldFile: !uuid '218be3e92687fabaddd8c3c74c8bfa3eca971ca8'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Member/Identification/Models/IdentityParam.cs:
+    newFile: null
+    oldFile: !uuid 'a5e70dbae80871fc5a337c56057da6135db5efe3'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Member/Identification/Models/MerchantConfig.cs:
+    newFile: null
+    oldFile: !uuid '6ffe99bf3c5bcac64159670fa1bff44d4dc4ed77'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment:
+    newFile: null
+    oldFile: !uuid '3a189f8eea3bf915a7e2e623c7cdae78e0e2a114'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/App:
+    newFile: null
+    oldFile: !uuid '05f787adca8a2f2ff1b9460613e7f6255f65a147'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/App/Client.cs:
+    newFile: null
+    oldFile: !uuid '0d9fcbc3104a5613f9446f0024ba76358b5a606b'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/App/Models:
+    newFile: null
+    oldFile: !uuid '69e550f9deb444e3a37f73bf45495ec1af409070'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/App/Models/AlipayTradeAppPayResponse.cs:
+    newFile: null
+    oldFile: !uuid '8cfb07018578e3d4e7a0db4e7bf97473b76d22ce'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common:
+    newFile: null
+    oldFile: !uuid 'd51f441b73a97899f3ab6d25aa8c4471bd75f7e5'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Client.cs:
+    newFile: null
+    oldFile: !uuid '77b1dd88fdd8a5ef9e084ef47f77ce11367e2ff2'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models:
+    newFile: null
+    oldFile: !uuid 'b699020905c8c3a2543aa88e24bdacf21ac12fb5'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models/AlipayDataDataserviceBillDownloadurlQueryResponse.cs:
+    newFile: null
+    oldFile: !uuid '3796deb79913adc091a68565452633670ea4d2af'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models/AlipayTradeCancelResponse.cs:
+    newFile: null
+    oldFile: !uuid 'a2e22805c64252a230cfac23cd1a199f167e3d30'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models/AlipayTradeCloseResponse.cs:
+    newFile: null
+    oldFile: !uuid '27486344e36489d081578db6439cea3860c0323c'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models/AlipayTradeCreateResponse.cs:
+    newFile: null
+    oldFile: !uuid '7f9cda4427261aa93d1e80863eec23b32dfb8a24'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models/AlipayTradeFastpayRefundQueryResponse.cs:
+    newFile: null
+    oldFile: !uuid 'c1a068617933cc960bf20f01dbd216248711cff0'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models/AlipayTradeQueryResponse.cs:
+    newFile: null
+    oldFile: !uuid 'feb4e61d44252288d1134ee3ae1af73096f6ac81'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models/AlipayTradeRefundResponse.cs:
+    newFile: null
+    oldFile: !uuid '7aff7f05625539d645a172ea15f097dd97d50e57'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models/PresetPayToolInfo.cs:
+    newFile: null
+    oldFile: !uuid 'd81568028cc24af9f2c90995161b96d339f8ec18'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models/RefundRoyaltyResult.cs:
+    newFile: null
+    oldFile: !uuid '2dd8a3084824e84cd3f5dfd3c02a01ef887e2d88'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models/TradeFundBill.cs:
+    newFile: null
+    oldFile: !uuid '08084bc6b944ed0c2c354793eb768b577347ad20'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models/TradeSettleDetail.cs:
+    newFile: null
+    oldFile: !uuid '375e7c6867d0afd0faee1f43b3b34744d6a86912'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Common/Models/TradeSettleInfo.cs:
+    newFile: null
+    oldFile: !uuid '31fbef4ca47df1d115b050ab0cfd20583dc96026'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/FaceToFace:
+    newFile: null
+    oldFile: !uuid '79cff21deb469679f46adfa86b2e2b5adfa3003a'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/FaceToFace/Client.cs:
+    newFile: null
+    oldFile: !uuid '7c7f3721b64a3db7528e096eb304bdbf42d170db'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/FaceToFace/Models:
+    newFile: null
+    oldFile: !uuid 'a77dc926da7d3f8df7453a8cbd006f398d9f0310'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/FaceToFace/Models/AlipayTradePayResponse.cs:
+    newFile: null
+    oldFile: !uuid 'c7a4aeb7db026e995222d675d9ae89b95e4b5814'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/FaceToFace/Models/AlipayTradePrecreateResponse.cs:
+    newFile: null
+    oldFile: !uuid 'e87ecc504c81f51a256d4c1d1f7423bff8a225b1'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/FaceToFace/Models/TradeFundBill.cs:
+    newFile: null
+    oldFile: !uuid '6d0ea18b72b91eca5c495acff9c1773aab67afc1'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/FaceToFace/Models/VoucherDetail.cs:
+    newFile: null
+    oldFile: !uuid 'd2ba17738756d2afb3ffeee521b0eb30f97e8ef0'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Huabei:
+    newFile: null
+    oldFile: !uuid '7f938160a4af1f30dcd4bfcbe25f1a553f74e1fe'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Huabei/Client.cs:
+    newFile: null
+    oldFile: !uuid '6f74a7ed9a09924f19d90dc32ea3b60c1f778a5c'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Huabei/Models:
+    newFile: null
+    oldFile: !uuid '5132da93f4e225f408ec2494a4adb4d12572b336'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Huabei/Models/AlipayTradeCreateResponse.cs:
+    newFile: null
+    oldFile: !uuid '6c67775c1a375a2ae3b09c7c08598866413e641a'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Huabei/Models/HuabeiConfig.cs:
+    newFile: null
+    oldFile: !uuid 'ddc73b76c92f54901c310f5bbc13139b06761d99'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Page:
+    newFile: null
+    oldFile: !uuid '93f1a1abe08b6651fa96e7407764156eac50a8c6'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Page/Client.cs:
+    newFile: null
+    oldFile: !uuid 'fe1470ac2035bc50ccd8ace5dd32ca31f368b4dc'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Page/Models:
+    newFile: null
+    oldFile: !uuid 'e7517189ef510c882ba5e97ef49f79fda3c6c2aa'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Page/Models/AlipayTradePagePayResponse.cs:
+    newFile: null
+    oldFile: !uuid '874884a36f636d4f4f5732a719f496b2b49c19ae'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Wap:
+    newFile: null
+    oldFile: !uuid 'de2f2d66cdc5c38d129c04391414a234dc83283e'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Wap/Client.cs:
+    newFile: null
+    oldFile: !uuid 'cbd631e560d777854f154d5a660290edea78b21f'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Wap/Models:
+    newFile: null
+    oldFile: !uuid '702a2b58b7ecc4173315e109564d9c22fdbd2d78'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Payment/Wap/Models/AlipayTradeWapPayResponse.cs:
+    newFile: null
+    oldFile: !uuid 'c73fc7fa70150217a9817044d789c171db16b499'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Security:
+    newFile: null
+    oldFile: !uuid '95438114c6e7ca5cc2a0fdba6cf9f818b3c33a11'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Security/TextRisk:
+    newFile: null
+    oldFile: !uuid '7b9eea0d7243d970ba985a804484a9b7737e613d'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Security/TextRisk/Client.cs:
+    newFile: null
+    oldFile: !uuid '5f45d63ea280a7b0395f781267a1a81533e3da4d'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Security/TextRisk/Models:
+    newFile: null
+    oldFile: !uuid 'd1e623b0d0a53940f6207e4665b9d56147d07b7f'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Security/TextRisk/Models/AlipaySecurityRiskContentDetectResponse.cs:
+    newFile: null
+    oldFile: !uuid '2810bdb32ae35af33b4774c7f7e9ea94e94570ba'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Util:
+    newFile: null
+    oldFile: !uuid '26f28f29b4c1a5df8a3826e202beea45c16b6031'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Util/AES:
+    newFile: null
+    oldFile: !uuid '99f25644e1f0cb4aacbf918043efe33c1449dc92'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Util/AES/Client.cs:
+    newFile: null
+    oldFile: !uuid '883dbe2a904cb35cbf18ecce7ff99a276bc16154'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Util/Generic:
+    newFile: null
+    oldFile: !uuid '40ded9172847d136b5f29747c4490b51dad6e21a'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Util/Generic/Client.cs:
+    newFile: null
+    oldFile: !uuid 'ce88344a021bb49d4c678fcf0f03c1eeee2744c5'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Util/Generic/Models:
+    newFile: null
+    oldFile: !uuid '17deffede0a3889e3a29eff01cf626aceb55cc29'
+  /vendor/alipaysdk/easysdk/csharp/AlipayEasySDK/Util/Generic/Models/AlipayOpenApiGenericResponse.cs:
+    newFile: null
+    oldFile: !uuid 'a4ca514e2312925d6fce3f0163a31f4782be2811'
+  /vendor/alipaysdk/easysdk/csharp/README.md:
+    newFile: null
+    oldFile: !uuid '7101c9c89215492c72ddd290123fdd2f28fc3471'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest:
+    newFile: null
+    oldFile: !uuid 'a3ae5f2c24c38e41d54c6610f789edf1d2fba6de'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Base:
+    newFile: null
+    oldFile: !uuid '1390fc46f0d128b313062f66dbc0e5b05e98f826'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Base/Image:
+    newFile: null
+    oldFile: !uuid '7ccca55a1dd77c4d686d2335c9d3a7963d28572c'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Base/Image/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '88a5b81787f3a2618795a83fcb4f5398c5b656c6'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Base/OAuth:
+    newFile: null
+    oldFile: !uuid 'b612bbf39ebd9fced9b9d5ea4e58a04d540a10a7'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Base/OAuth/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '6bd7a87a700b965980a1dbea79dfa42299a47cc5'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Base/Qrcode:
+    newFile: null
+    oldFile: !uuid 'c91cd0373b248ae7802324fa199708af60f0b22d'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Base/Qrcode/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '4f01d96da999e369089eabfa46e513d0c3ab8241'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Base/Video:
+    newFile: null
+    oldFile: !uuid 'b46f4ef186d7849ab343d0ea71faac16a3594145'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Base/Video/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '37d6e050401bcf63e997da0912c23036a1655e33'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Fixture:
+    newFile: null
+    oldFile: !uuid '11519426e0d301b15c346f33b6b1770932125143'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Fixture/alipayCertPublicKey_RSA2.crt:
+    newFile: null
+    oldFile: !uuid 'fd7c0a07d395d303c00814191be56b194e0c3680'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Fixture/alipayRootCert.crt:
+    newFile: null
+    oldFile: !uuid 'd370e5b30e8cf283c65b7affb04202c05b2af314'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Fixture/appCertPublicKey_2019051064521003.crt:
+    newFile: null
+    oldFile: !uuid 'ad22ab9b3d5988c4edd275cb518d2b4775315c63'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Fixture/privateKey.json:
+    newFile: null
+    oldFile: !uuid '39daf4d611825011dcadce8d313de4548eb5335d'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Fixture/sample.mp4:
+    newFile: null
+    oldFile: !uuid '26fb8b24ff1928299353599748b703c421e3d5c6'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Fixture/sample.png:
+    newFile: null
+    oldFile: !uuid '066ec3bd01f74dd899ae5931cda736214ad3eb0c'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Marketing:
+    newFile: null
+    oldFile: !uuid 'ecb742d2ab22c7b1c9f4ade3a393e78e973e2c7d'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Marketing/OpenLife:
+    newFile: null
+    oldFile: !uuid '47a1218dd681186a99d233ea5607de077b33a01c'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Marketing/OpenLife/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '872e4f1359ebdaaf13f41305b77cbf1e18cf7446'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Marketing/Pass:
+    newFile: null
+    oldFile: !uuid '6ee758a54c19d91d3a6e71e6a162e4aeab500e63'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Marketing/Pass/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '2ed33a16c5dc9a6761b229e3f3bc5f377d6efcda'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Marketing/TemplateMessage:
+    newFile: null
+    oldFile: !uuid 'ab552928702ea1b7257e03a3877ae62d8cfcdade'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Marketing/TemplateMessage/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '0c7b11a4a38d037fd4e03eb1d203f7b1ed08bdaf'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Member:
+    newFile: null
+    oldFile: !uuid '17a99e8c91594db9f851bea3631b888658c66d8f'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Member/Identification:
+    newFile: null
+    oldFile: !uuid '2cd1af855cccac66e65b5822d15d5cf5c21a27a5'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Member/Identification/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid 'c09d5e19db966c1b5ccb531665f0d7af1a0c115b'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment:
+    newFile: null
+    oldFile: !uuid 'ccd94806662ffb7e08d99570ed6f792a9a16074d'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment/App:
+    newFile: null
+    oldFile: !uuid '1837c14f8bb00946e29b5793bfdf55af941548cd'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment/App/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '1137fb54eb15967cfd80495a21885a28b8116093'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment/Common:
+    newFile: null
+    oldFile: !uuid '01068ad20c12b50f6a98307be1064910d0364c1b'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment/Common/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '2087f22bcc59fb05730da1b4c5b9a52dd7558a3a'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment/FaceToFace:
+    newFile: null
+    oldFile: !uuid 'efb03b4a459ef901eae51df1f75bf0f4f7fa8747'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment/FaceToFace/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid 'b5a2c2cb7d22dd2d7f8cde00ae4726e9e456de14'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment/Huabei:
+    newFile: null
+    oldFile: !uuid '125234998580ed62d43569c7e712d31575df3974'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment/Huabei/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '137f6852081522e4d2f9277a78ef4b7ebb15a81f'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment/Page:
+    newFile: null
+    oldFile: !uuid 'b1f277c3b93676afc758a2b0e2388c394ec3439d'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment/Page/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '05398e9a40e5d90394dc1a1c06d3147b076aec7d'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment/Wap:
+    newFile: null
+    oldFile: !uuid '9e9f9f0dfff3beb0f77a496953502955e219b3a7'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Payment/Wap/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '7b8b512d606ee91893e9d4f8cab26b7fe4515d3e'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Security:
+    newFile: null
+    oldFile: !uuid '5ebb71195ded8b0a6c5fb42448f3e821ec646c48'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Security/TextRisk:
+    newFile: null
+    oldFile: !uuid '0c37912c068411afcdf094744ecf2525570b28f2'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Security/TextRisk/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '54f2d71845a68f8a5033de77a4e1b4c332528002'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/TestAccount.cs:
+    newFile: null
+    oldFile: !uuid '5ce42994961191c0e2054c30ad9794d13933676a'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/UnitTest.csproj:
+    newFile: null
+    oldFile: !uuid 'bf79a6f45063adcc7789376c066c3db4ecff1534'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Util:
+    newFile: null
+    oldFile: !uuid '21cd54ab25a3d9075a091b180cdc449f34a47748'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Util/AES:
+    newFile: null
+    oldFile: !uuid '8fd81ba57ce2213df2b866ead9e0d9a6d2f72a26'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Util/AES/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '77370fb84d064db061ae831cc4e5885a5c3c772f'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Util/Generic:
+    newFile: null
+    oldFile: !uuid '8dccb5db02ad75c9aa827a464e93cc08ddd28284'
+  /vendor/alipaysdk/easysdk/csharp/UnitTest/Util/Generic/ClientTest.cs:
+    newFile: null
+    oldFile: !uuid '003ef76b8559620845520303de46811d3f93e10e'
+  /vendor/alipaysdk/easysdk/java:
+    newFile: null
+    oldFile: !uuid 'dfc3ee8d9a38a4dee8c35dab11e8ea99f5a2b1fd'
+  /vendor/alipaysdk/easysdk/java/README.md:
+    newFile: null
+    oldFile: !uuid 'aa9e1f1ab5ae69d7902f9e0a9f03f0bf9048d850'
+  /vendor/alipaysdk/easysdk/java/pom.xml:
+    newFile: null
+    oldFile: !uuid 'f65dea1f4f6c78d7261299576222301b80f1826f'
+  /vendor/alipaysdk/easysdk/java/src:
+    newFile: null
+    oldFile: !uuid '443d5f0ba429ec026dc7c2539b7fbca80fb3e24f'
+  /vendor/alipaysdk/easysdk/java/src/main:
+    newFile: null
+    oldFile: !uuid 'b8356a3a9d4e639e4e883bd00d11db83df607b2e'
+  /vendor/alipaysdk/easysdk/java/src/main/java:
+    newFile: null
+    oldFile: !uuid 'd1af7e84c71e21b175c3289f665c0c5e6e3f2c98'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com:
+    newFile: null
+    oldFile: !uuid '20f67b50db9a1358c3ff98df2caea638298a3ab6'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay:
+    newFile: null
+    oldFile: !uuid 'e481f54426382ffd590f50644ec2c2cce4eff179'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk:
+    newFile: null
+    oldFile: !uuid '14b98f07d7ed2aebe0f46df3cbccbf2042222e74'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base:
+    newFile: null
+    oldFile: !uuid 'acb8e1ff72069ab631b45199665183c6a947745d'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/image:
+    newFile: null
+    oldFile: !uuid 'd58944b2ad2e70f244b01949611e0bffa1300517'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/image/Client.java:
+    newFile: null
+    oldFile: !uuid '7aec66d0f9d311224b8ffdac1b903782b9eb242e'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/image/models:
+    newFile: null
+    oldFile: !uuid '9807d94846122ea747755dab5b33c1d31ce5b0b6'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/image/models/AlipayOfflineMaterialImageUploadResponse.java
+  : newFile: null
+    oldFile: !uuid '89a32fa7d4293f89fb4800913cec6418f33ddff1'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/oauth:
+    newFile: null
+    oldFile: !uuid '739c3ad3cf92e63648918c7660a35447c0b32744'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/oauth/Client.java:
+    newFile: null
+    oldFile: !uuid '8d93a3ffb5cd9806df3e1ab91905f9462220dd6a'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/oauth/models:
+    newFile: null
+    oldFile: !uuid '36a7800353ce8861e75fef8589e6687b05cf9e1f'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/oauth/models/AlipaySystemOauthTokenResponse.java:
+    newFile: null
+    oldFile: !uuid '44053f78ae0cae89e2d0a1f45b0328275f840e0e'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/qrcode:
+    newFile: null
+    oldFile: !uuid '3c0d9a3732de5afb77a9e4ee0bc76a6564cfc9cf'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/qrcode/Client.java:
+    newFile: null
+    oldFile: !uuid '14297c83a902acafaa403f45c7fcce4303e3d933'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/qrcode/models:
+    newFile: null
+    oldFile: !uuid 'df51159b5aa2c8407d8ebe269991f2262753a7ab'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/qrcode/models/AlipayOpenAppQrcodeCreateResponse.java:
+    newFile: null
+    oldFile: !uuid 'a0b4c9288e9661c44ae659071ae98012ab51d015'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/video:
+    newFile: null
+    oldFile: !uuid 'a441a0daf4c7a1e118d2687c8cc09421fbb1c759'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/video/Client.java:
+    newFile: null
+    oldFile: !uuid 'cad06e56cbbc74220614b4d446acf6e4b22628ba'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/video/models:
+    newFile: null
+    oldFile: !uuid '2272e8f928384748eda2960d433a867c61757464'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/base/video/models/AlipayOfflineMaterialImageUploadResponse.java
+  : newFile: null
+    oldFile: !uuid '5e9a40a49153f3d36bb81c607e44a0d671b6faa4'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/factory:
+    newFile: null
+    oldFile: !uuid '6d6c072711cd2406e40748ba2bfddbad65925c7f'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/factory/Factory.java:
+    newFile: null
+    oldFile: !uuid '5e7bf18085be9fb307df03e69ae9a7b0d5ea5751'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/kms:
+    newFile: null
+    oldFile: !uuid 'e3e155dc4c0be9cf15d60c6303aba40f606b78e8'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/kms/aliyun:
+    newFile: null
+    oldFile: !uuid '9f25b56ca2508cea0919aca86775adfddd233026'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/kms/aliyun/AliyunKMSClient.java:
+    newFile: null
+    oldFile: !uuid '9a48c03262bd773ba650b01539df089aacc9ca65'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/kms/aliyun/AliyunKMSConfig.java:
+    newFile: null
+    oldFile: !uuid '7ae544b7653f631cadee850d6c47f9cb6d8c3f12'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/kms/aliyun/AliyunKMSSigner.java:
+    newFile: null
+    oldFile: !uuid '4c9b5c04735a4a4b7968bd511e5a91e3964aaa9b'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/kms/aliyun/AliyunRpcClient.java:
+    newFile: null
+    oldFile: !uuid '347ab7981ab4f125cb169b17cd7f00e469d30851'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/kms/aliyun/models:
+    newFile: null
+    oldFile: !uuid '396b71e636a4c00db60e00ce7a2ec3de166fcf41'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/kms/aliyun/models/AsymmetricSignRequest.java:
+    newFile: null
+    oldFile: !uuid '4f520ffeed2eca5bc42265dfb8181bec9304ac85'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/kms/aliyun/models/AsymmetricSignResponse.java:
+    newFile: null
+    oldFile: !uuid '8f4e0eb8305a21d797dce1582975f76841ca34e8'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/kms/aliyun/models/GetPublicKeyRequest.java:
+    newFile: null
+    oldFile: !uuid '28af5b0ab025f205c6c85bf5b9de3f54794c7586'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/kms/aliyun/models/GetPublicKeyResponse.java:
+    newFile: null
+    oldFile: !uuid '26911c2074a0438bb64e6ca162932d4de2b5e6c8'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/kms/aliyun/models/RuntimeOptions.java:
+    newFile: null
+    oldFile: !uuid 'baf0c083c2e3b1407929e43208764d288b6ee340'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing:
+    newFile: null
+    oldFile: !uuid 'b6ae28d1a9bd6f291ab50c435c01db072a7ef358'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife:
+    newFile: null
+    oldFile: !uuid '716cf07ce60e4206dbab238104f239e74a565be0'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/Client.java:
+    newFile: null
+    oldFile: !uuid '0a0a1735a5b09e16bf80bb52767cb57a25dec1b8'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models:
+    newFile: null
+    oldFile: !uuid 'e05e9b91e1c9e1db2a1c8d2c1b5b5d0768883675'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models/AlipayOpenPublicLifeMsgRecallResponse.java
+  : newFile: null
+    oldFile: !uuid '7e6692d489b088183dc8810b15cb80a7cb1b2feb'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models/AlipayOpenPublicMessageContentCreateResponse.java
+  : newFile: null
+    oldFile: !uuid '6e8d664329d5a29c05cd14ac6815a7a670a70091'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models/AlipayOpenPublicMessageContentModifyResponse.java
+  : newFile: null
+    oldFile: !uuid '16ad7ed89c6bfa8606e350ab6c456c294722d17d'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models/AlipayOpenPublicMessageSingleSendResponse.java
+  : newFile: null
+    oldFile: !uuid 'd3658905f2fd120fbff70c89c91414ea3b0ba475'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models/AlipayOpenPublicMessageTotalSendResponse.java
+  : newFile: null
+    oldFile: !uuid 'd7d7ec429e928beb9a1c8d362962144ae39579ed'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models/AlipayOpenPublicSettingCategoryQueryResponse.java
+  : newFile: null
+    oldFile: !uuid '11101cbd73dd1ac7dbea65fc9c6a0b59d6e763bf'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models/AlipayOpenPublicTemplateMessageIndustryModifyResponse.java
+  : newFile: null
+    oldFile: !uuid '9571062cdfbb535fdc005cacad2a8381914d307d'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models/Article.java:
+    newFile: null
+    oldFile: !uuid '9925396208c011d1b6758853e424731773dc4875'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models/Context.java:
+    newFile: null
+    oldFile: !uuid 'c672f63a3c98ea0a12d0b61947b417251c45597f'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models/Keyword.java:
+    newFile: null
+    oldFile: !uuid '6b67e8e48482f14dfc2abd9248aa1b32d4915801'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models/Template.java:
+    newFile: null
+    oldFile: !uuid 'da3e14df1847ed8c10d810f6fdbe146e5aab60a6'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/openlife/models/Text.java:
+    newFile: null
+    oldFile: !uuid '4aa165baa2c368fba81c806ce01db2482119da84'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/pass:
+    newFile: null
+    oldFile: !uuid '4127942e7c142b556137cc26bb9a55be7f5ce5ea'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/pass/Client.java:
+    newFile: null
+    oldFile: !uuid '3f1912604ae8d932ece08f2a8ee88e113794c9c7'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/pass/models:
+    newFile: null
+    oldFile: !uuid 'ce424f82fc0f0d99a1d3e202eee39d1b3817d249'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/pass/models/AlipayPassInstanceAddResponse.java:
+    newFile: null
+    oldFile: !uuid 'fa6d81bc7e510ddd62b9c79729b9d75eee42a45a'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/pass/models/AlipayPassInstanceUpdateResponse.java
+  : newFile: null
+    oldFile: !uuid '3d2dfb03abd00982f308eae331e923161a81772d'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/pass/models/AlipayPassTemplateAddResponse.java:
+    newFile: null
+    oldFile: !uuid 'a3b378ad2d29a5b5ce4bfc6acff57a57948d94d4'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/pass/models/AlipayPassTemplateUpdateResponse.java
+  : newFile: null
+    oldFile: !uuid '4ad213aeba5299b7abdecd1a709fe448d56963e9'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/templatemessage:
+    newFile: null
+    oldFile: !uuid '79c601bcb711066e0a967c320cd7c63407a446a1'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/templatemessage/Client.java:
+    newFile: null
+    oldFile: !uuid '98e8c2047b99144ae7eb5219a259a27eb1f3d75f'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/templatemessage/models:
+    newFile: null
+    oldFile: !uuid '23a6233b608116fe9805bc242a7af0b40604c572'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/marketing/templatemessage/models/AlipayOpenAppMiniTemplatemessageSendResponse.java
+  : newFile: null
+    oldFile: !uuid 'ae35ddb6782b7eb74e3a2aef2337602bf4aebfd0'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/member:
+    newFile: null
+    oldFile: !uuid '65c77c32234ea7cbe2bfcec983d5ba2c56d63121'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/member/identification:
+    newFile: null
+    oldFile: !uuid '7bc36e1b655ae0d179715bec81e935f2ad8a3d09'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/member/identification/Client.java:
+    newFile: null
+    oldFile: !uuid 'b6f2f29c3baef6b805e2c6e1aa694bfbb9e57a70'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/member/identification/models:
+    newFile: null
+    oldFile: !uuid 'c0c4778693da37b1fa0eca0078c5b6a6d0804709'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/member/identification/models/AlipayUserCertifyOpenCertifyResponse.java
+  : newFile: null
+    oldFile: !uuid '5359f245265d870a42e764bbe7026c0f5930b39c'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/member/identification/models/AlipayUserCertifyOpenInitializeResponse.java
+  : newFile: null
+    oldFile: !uuid '8acb6ee574647ee7295281a5045bce8532fc50af'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/member/identification/models/AlipayUserCertifyOpenQueryResponse.java
+  : newFile: null
+    oldFile: !uuid '72778bc6f472cf5888878be1e277d1ad659794bb'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/member/identification/models/IdentityParam.java:
+    newFile: null
+    oldFile: !uuid '92c5eed52762dfe400f20e28f6eb6d2ea9369589'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/member/identification/models/MerchantConfig.java:
+    newFile: null
+    oldFile: !uuid '66cea9d72ef6675e2ab65d90c2e876f8726d98bc'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment:
+    newFile: null
+    oldFile: !uuid 'f68c303be2f1c3ff7ef52e4dd07ec73f65bc571b'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/app:
+    newFile: null
+    oldFile: !uuid '871efadca621f2f9c25d41f99d1217404df6e594'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/app/Client.java:
+    newFile: null
+    oldFile: !uuid 'a4c8b2959106f5bd92a9e10913f8b27d60e2b5ac'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/app/models:
+    newFile: null
+    oldFile: !uuid '9509fa5563d844904ee623086775ef6d3cd4b12c'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/app/models/AlipayTradeAppPayResponse.java:
+    newFile: null
+    oldFile: !uuid '12ef2d240672e354b2bcb297967d4a883e99a27d'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common:
+    newFile: null
+    oldFile: !uuid '412c155a085bfc07f308ded52e67f92f25e50feb'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/Client.java:
+    newFile: null
+    oldFile: !uuid '55ec8bcd2f6016fbca29f841007bdaae29b72f70'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models:
+    newFile: null
+    oldFile: !uuid 'e66da35bd084e157196789e3f668b693d9ab80fd'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models/AlipayDataDataserviceBillDownloadurlQueryResponse.java
+  : newFile: null
+    oldFile: !uuid 'b256badd60826bf2e374d3cceba108879ae669c9'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models/AlipayTradeCancelResponse.java:
+    newFile: null
+    oldFile: !uuid '0c31fefcd221ae472cef9f2320fa0d0c4733d9c7'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models/AlipayTradeCloseResponse.java:
+    newFile: null
+    oldFile: !uuid '3b1290f573d2da7f56fec328824f187b4927ed6d'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models/AlipayTradeCreateResponse.java:
+    newFile: null
+    oldFile: !uuid '7665582ca2dce84e5a99fe1d63ff63e79c072c76'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models/AlipayTradeFastpayRefundQueryResponse.java
+  : newFile: null
+    oldFile: !uuid 'bb74826400eec35fc75ca6b30c0127cf9928c904'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models/AlipayTradeQueryResponse.java:
+    newFile: null
+    oldFile: !uuid 'a961e6ddb2464b962e1eb66ac715bb43c8c3e0c7'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models/AlipayTradeRefundResponse.java:
+    newFile: null
+    oldFile: !uuid '14c338260b24da610bfb784d45377e7d6c2792eb'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models/PresetPayToolInfo.java:
+    newFile: null
+    oldFile: !uuid '243ff74528efd08e43340bd8956b2d8e7b07cb3d'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models/RefundRoyaltyResult.java:
+    newFile: null
+    oldFile: !uuid 'f77e28d177caf07394c0a827e914b26ad493881e'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models/TradeFundBill.java:
+    newFile: null
+    oldFile: !uuid '7476dad1523f2b4d067c600488e1904864d7d24a'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models/TradeSettleDetail.java:
+    newFile: null
+    oldFile: !uuid '32e69b40476aacc6061dc10a9c38a64667abeea6'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/common/models/TradeSettleInfo.java:
+    newFile: null
+    oldFile: !uuid '59f0f54252b02523d6f2f1a43df929c1a2dbfdbe'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/facetoface:
+    newFile: null
+    oldFile: !uuid '34716cb29f264f8e20a7081296d8f879cbf40147'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/facetoface/Client.java:
+    newFile: null
+    oldFile: !uuid '59fd0ddbf03049749f71a5abf0b641bc11cde53c'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/facetoface/models:
+    newFile: null
+    oldFile: !uuid '6beefabb69cf08229c72a39b39eeb414639f09cf'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/facetoface/models/AlipayTradePayResponse.java:
+    newFile: null
+    oldFile: !uuid 'c2ad1cc29d5c64030aec531fc968b47adf29d825'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/facetoface/models/AlipayTradePrecreateResponse.java
+  : newFile: null
+    oldFile: !uuid '7a779311f4c26589254fb49a50c23bfbce199942'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/facetoface/models/TradeFundBill.java:
+    newFile: null
+    oldFile: !uuid 'afe9b5faa5f0bfef091096c41107c0afca1339b4'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/facetoface/models/VoucherDetail.java:
+    newFile: null
+    oldFile: !uuid '294ea986d1d74ba5140f8c0fe4ab381b6e2777b2'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/huabei:
+    newFile: null
+    oldFile: !uuid '7199a54209dd7ee351d6e8a3a91c84e4ac5d27fe'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/huabei/Client.java:
+    newFile: null
+    oldFile: !uuid 'd7e8ba351c3652868d8d7b955259767f2930bc75'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/huabei/models:
+    newFile: null
+    oldFile: !uuid '402514bcfcde051a0bdd2a0a222d849bdea38d1c'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/huabei/models/AlipayTradeCreateResponse.java:
+    newFile: null
+    oldFile: !uuid '62014a0ff56c01c0997b7566413c168f70bd0180'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/huabei/models/HuabeiConfig.java:
+    newFile: null
+    oldFile: !uuid '2126002110acf143fa83acfe7564e190e1a25689'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/page:
+    newFile: null
+    oldFile: !uuid 'b0c1a4991ffa4c504be540e1cb74987aa3d7e75d'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/page/Client.java:
+    newFile: null
+    oldFile: !uuid 'beb5c12dac76f1580f3ccccd802db9e163a71f0f'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/page/models:
+    newFile: null
+    oldFile: !uuid '49c6b1e6e05eee575e72e9209e49872c7f6dcc55'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/page/models/AlipayTradePagePayResponse.java:
+    newFile: null
+    oldFile: !uuid '5cddc1ba9357e4556fe5dc4ac9fe71fd05cbc325'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/wap:
+    newFile: null
+    oldFile: !uuid 'fbbe189372c0f52b5eb9c6477686dbf78c2e1c20'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/wap/Client.java:
+    newFile: null
+    oldFile: !uuid '1625217306e1dd389903f0f7ca9dd90d9a8169e9'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/wap/models:
+    newFile: null
+    oldFile: !uuid '440365d47c1e91d58474529e85a1b54dcf184be5'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/payment/wap/models/AlipayTradeWapPayResponse.java:
+    newFile: null
+    oldFile: !uuid '8de5beee8cd4ab5cbbd700ed9d483fae1e677428'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/security:
+    newFile: null
+    oldFile: !uuid '2a425b03b50a57bc495b18be0ce40eec89282f95'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/security/textrisk:
+    newFile: null
+    oldFile: !uuid '760bb78d6e23186a36b442794c582c7aac0a2716'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/security/textrisk/Client.java:
+    newFile: null
+    oldFile: !uuid 'c16aa0bdc64b2445beb4c46c70d88f001122de8f'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/security/textrisk/models:
+    newFile: null
+    oldFile: !uuid '4dd383aac839dd4120c165394088e90ec52f2e07'
+  ? /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/security/textrisk/models/AlipaySecurityRiskContentDetectResponse.java
+  : newFile: null
+    oldFile: !uuid '889dcf070c4d3abb029c4fdf2351b69c77ccd0c3'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/util:
+    newFile: null
+    oldFile: !uuid '09263ee1880a6e194ffb2594f994e60b39308681'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/util/aes:
+    newFile: null
+    oldFile: !uuid 'ca5e5c3ecd8e72636eb66a64d0c485ae590d2bc6'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/util/aes/Client.java:
+    newFile: null
+    oldFile: !uuid 'eb160bf481326fe2a141eee163dc24b9905131c8'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/util/generic:
+    newFile: null
+    oldFile: !uuid '0d1ffbd8b05d20090362490f945f996f26367d37'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/util/generic/Client.java:
+    newFile: null
+    oldFile: !uuid '2ef79ad5cea373d5680ce6ba83db4362f5db1c22'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/util/generic/models:
+    newFile: null
+    oldFile: !uuid 'c81701a7ac5328a296b8b6718552f23965caf3bb'
+  /vendor/alipaysdk/easysdk/java/src/main/java/com/alipay/easysdk/util/generic/models/AlipayOpenApiGenericResponse.java:
+    newFile: null
+    oldFile: !uuid '4fb5ff892267799a2dede5d4cd669bda9e96179f'
+  /vendor/alipaysdk/easysdk/java/src/test:
+    newFile: null
+    oldFile: !uuid '0945fb06546df3d8f25c23de9f7d044b1a984737'
+  /vendor/alipaysdk/easysdk/java/src/test/java:
+    newFile: null
+    oldFile: !uuid '7b2eaa0ed2677f7acfe1862df2b6f2ef202598fb'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com:
+    newFile: null
+    oldFile: !uuid 'ae2912999ec5395dfbb01a1376be863c7ce50ac7'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay:
+    newFile: null
+    oldFile: !uuid 'a2b6f8112e86470e6986c7a247142f61849efb7e'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk:
+    newFile: null
+    oldFile: !uuid 'b570098d4e52838a0db914bf59b849d90588673c'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/TestAccount.java:
+    newFile: null
+    oldFile: !uuid '820abe0d14116e9b76bf2aeab7463a6623813620'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/base:
+    newFile: null
+    oldFile: !uuid '37efa727fc975ec776741c336c1c07e1b64a0deb'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/base/image:
+    newFile: null
+    oldFile: !uuid '87254ea22cfdd2af22383621ef899d65e1cc4c90'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/base/image/ClientTest.java:
+    newFile: null
+    oldFile: !uuid 'd9099adba9e1938bf94ef0a79f9b74303293a87b'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/base/oauth:
+    newFile: null
+    oldFile: !uuid '194115a1c38f6c082f4af6f6c861fbf6be3f0537'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/base/oauth/ClientTest.java:
+    newFile: null
+    oldFile: !uuid '646fa50e2fb85a1c4bd4d5b217c65101524be868'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/base/qrcode:
+    newFile: null
+    oldFile: !uuid 'ec0deb055c94c155ea88a493d8a6124ec1e32d46'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/base/qrcode/ClientTest.java:
+    newFile: null
+    oldFile: !uuid 'bd8a133a5c6034e5f685fd8c323179fd5928b8bf'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/base/video:
+    newFile: null
+    oldFile: !uuid '097da7d8651daa73bc925df6febfb51702f8ede0'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/base/video/ClientTest.java:
+    newFile: null
+    oldFile: !uuid 'e400cbcbd9dc0593485e4e97d2a83ee8ae868310'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/kms:
+    newFile: null
+    oldFile: !uuid 'f1ae228b4b9cd6cd5d9cef29e93df84254dc9b45'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/kms/aliyun:
+    newFile: null
+    oldFile: !uuid '3553a97b175db39334fc2de03e0cb62ec88be580'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/kms/aliyun/ClientTest.java:
+    newFile: null
+    oldFile: !uuid '68c41ad4ac5888153851e9025c9069b65b30ae82'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/marketing:
+    newFile: null
+    oldFile: !uuid '29a03052c95595493d8f06f303dba8ba9f969ac4'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/marketing/openlife:
+    newFile: null
+    oldFile: !uuid '0dec91b706762f1d28c0e2fb0110401e38b05e05'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/marketing/openlife/ClientTest.java:
+    newFile: null
+    oldFile: !uuid 'ccb69987e2b7316fe7f3aa9f2199e3f238e5dccc'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/marketing/pass:
+    newFile: null
+    oldFile: !uuid '9a85bc179a9fc385136b16799db5440383e68bb0'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/marketing/pass/ClientTest.java:
+    newFile: null
+    oldFile: !uuid 'e96fff91b1ceaad3c4f6c8664c29de8d125dcb99'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/marketing/templatemessage:
+    newFile: null
+    oldFile: !uuid '4e55022a2d2a4ec7d9aa1eecf8d849ff5466f1e4'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/marketing/templatemessage/ClientTest.java:
+    newFile: null
+    oldFile: !uuid '721a87f8fb272d57156d2cc823d5efed009bbb11'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/member:
+    newFile: null
+    oldFile: !uuid 'aef012d120ec8c3ca37f1151091c6ba8bc590f71'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/member/identification:
+    newFile: null
+    oldFile: !uuid '578befa5ac6d7293568f45c037fe1036978e3d5a'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/member/identification/ClientTest.java:
+    newFile: null
+    oldFile: !uuid 'cfbc3bfa9e139eba197433a895d0587fea781890'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment:
+    newFile: null
+    oldFile: !uuid '29d489d36afacbbeac9019363a42c576ea1b6121'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment/app:
+    newFile: null
+    oldFile: !uuid 'e195bf5d22805f4042a82814b6c92e2626ae4da1'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment/app/ClientTest.java:
+    newFile: null
+    oldFile: !uuid '30abf0ef5856c7597746d2d6838ef1e9efd3ddd1'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment/common:
+    newFile: null
+    oldFile: !uuid '8a5e24cd63c960040f3c430d75fe7d69df2ab590'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment/common/ClientTest.java:
+    newFile: null
+    oldFile: !uuid '58dafc8017440d59396c1b3483bde22f96eeece9'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment/facetoface:
+    newFile: null
+    oldFile: !uuid '96707331c0d05f5a82e43f649717c33275fee51a'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment/facetoface/ClientTest.java:
+    newFile: null
+    oldFile: !uuid '14c599e133dbea3cebf9c0de8bfadefe0d627384'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment/huabei:
+    newFile: null
+    oldFile: !uuid '446004dc63e020223dbc9b2dd6d1234cd42e92e2'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment/huabei/ClientTest.java:
+    newFile: null
+    oldFile: !uuid '021fb8fec67dc17b5bf7ca9392f0df08feb9c510'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment/page:
+    newFile: null
+    oldFile: !uuid 'f7af3b38115c445f6e88e1e762b8e43c6e0403f1'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment/page/ClientTest.java:
+    newFile: null
+    oldFile: !uuid '75d54bf163b041b05012f0f489cfeca12c90a083'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment/wap:
+    newFile: null
+    oldFile: !uuid '1e7721f2ec98d0fee3dd2ecab96ae53f21336ef2'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/payment/wap/ClientTest.java:
+    newFile: null
+    oldFile: !uuid 'fa53911d965c74f316b204b56933e5649eafb589'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/security:
+    newFile: null
+    oldFile: !uuid 'ff3a5f966f75dc832686f4208e7ad8f542613777'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/security/textrisk:
+    newFile: null
+    oldFile: !uuid '706d69d1f43b723f4a65c2e5ce286174b33381eb'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/security/textrisk/ClientTest.java:
+    newFile: null
+    oldFile: !uuid '14d8b4e0baf6e33308bfcefeedc58d24bd5d8129'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/util:
+    newFile: null
+    oldFile: !uuid '46ec2ee6ff1d54f6002a4b8a49e793478ab36cf5'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/util/aes:
+    newFile: null
+    oldFile: !uuid '783d1b8c4678fdc5ef0952c2fc97f1a7528d8345'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/util/aes/ClientTest.java:
+    newFile: null
+    oldFile: !uuid '78af7c815a64a47d27e507b60a30cec1708f2596'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/util/generic:
+    newFile: null
+    oldFile: !uuid '91a8cb5d9855ea4bee020efb19ceb509d1535776'
+  /vendor/alipaysdk/easysdk/java/src/test/java/com/alipay/easysdk/util/generic/ClientTest.java:
+    newFile: null
+    oldFile: !uuid '9c8ddb8c1dad128e9de964ba086ff8870c6c3834'
+  /vendor/alipaysdk/easysdk/java/src/test/resources:
+    newFile: null
+    oldFile: !uuid '34def9050f7e12476ad0d13d969efe7050d99c95'
+  /vendor/alipaysdk/easysdk/java/src/test/resources/fixture:
+    newFile: null
+    oldFile: !uuid 'e96a5f44ce368e5ea9e1ed79554cf09890b82195'
+  /vendor/alipaysdk/easysdk/java/src/test/resources/fixture/alipayCertPublicKey_RSA2.crt:
+    newFile: null
+    oldFile: !uuid 'fd7c0a07d395d303c00814191be56b194e0c3680'
+  /vendor/alipaysdk/easysdk/java/src/test/resources/fixture/alipayRootCert.crt:
+    newFile: null
+    oldFile: !uuid 'd370e5b30e8cf283c65b7affb04202c05b2af314'
+  /vendor/alipaysdk/easysdk/java/src/test/resources/fixture/aliyunAccessKey.json:
+    newFile: null
+    oldFile: !uuid '6a20aabf862a4271d1c2ce8e436c42213ca85b50'
+  /vendor/alipaysdk/easysdk/java/src/test/resources/fixture/appCertPublicKey_2019051064521003.crt:
+    newFile: null
+    oldFile: !uuid 'ad22ab9b3d5988c4edd275cb518d2b4775315c63'
+  /vendor/alipaysdk/easysdk/java/src/test/resources/fixture/privateKey.json:
+    newFile: null
+    oldFile: !uuid '39daf4d611825011dcadce8d313de4548eb5335d'
+  /vendor/alipaysdk/easysdk/java/src/test/resources/fixture/sample.mp4:
+    newFile: null
+    oldFile: !uuid '26fb8b24ff1928299353599748b703c421e3d5c6'
+  /vendor/alipaysdk/easysdk/java/src/test/resources/fixture/sample.png:
+    newFile: null
+    oldFile: !uuid '066ec3bd01f74dd899ae5931cda736214ad3eb0c'
+  /vendor/alipaysdk/easysdk/kernel:
+    newFile: null
+    oldFile: !uuid '41933280ec6f888d756b506d2fc1a3cda11e2f4f'
+  /vendor/alipaysdk/easysdk/kernel/csharp:
+    newFile: null
+    oldFile: !uuid 'bd5ce370d08a0c4230e9359122634775ae08adf8'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel:
+    newFile: null
+    oldFile: !uuid '45bfcfb9dd9ff492f9140f2d65a8214f184b5c3a'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel.sln:
+    newFile: null
+    oldFile: !uuid '2f43badc77d47f53c7975b1e318a4129b72ca82a'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/EasySDKKernel.csproj:
+    newFile: null
+    oldFile: !uuid '3d16610d75265954e554aafecb1d7939e7716e69'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel:
+    newFile: null
+    oldFile: !uuid 'addf3a9df5bdb0e57a5452ffc3c3cc6efa06dada'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/AlipayConstants.cs:
+    newFile: null
+    oldFile: !uuid 'f1b0f5ae89489e57e821415bac58266b03e23b0f'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/CertEnvironment.cs:
+    newFile: null
+    oldFile: !uuid '61c18d53441cec4231b88af74b65d5ad1437437f'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Client.cs:
+    newFile: null
+    oldFile: !uuid 'dfb84df84cc5eee7e6712010927c4f16e588de1a'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Config.cs:
+    newFile: null
+    oldFile: !uuid '4ca345ae394f31afeb0c21a2020e189e057198b2'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Context.cs:
+    newFile: null
+    oldFile: !uuid '21fe48a98fd2304a479cdbd6fcfe7ee21efa7cc7'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Util:
+    newFile: null
+    oldFile: !uuid '03d08a62a081e9ff806b4f4a001a6362da61e89c'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Util/AES.cs:
+    newFile: null
+    oldFile: !uuid '351acb7303981ad2950ed61dc160af30a617b9fe'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Util/AntCertificationUtil.cs:
+    newFile: null
+    oldFile: !uuid '006d70f153c76541d39b81890d819652b5d0d1f8'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Util/ArgumentValidator.cs:
+    newFile: null
+    oldFile: !uuid '228f898072bcc62d34a72115c30533e7376470bc'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Util/DictionaryUtil.cs:
+    newFile: null
+    oldFile: !uuid 'e9e843ffecba75badef6e092d338ce030d339576'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Util/JsonUtil.cs:
+    newFile: null
+    oldFile: !uuid '61ba186dbf07b2e7b8b0f06f68a0d79922a55cfd'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Util/MultipartUtil.cs:
+    newFile: null
+    oldFile: !uuid 'bec7d38d15732cf52662fdf1c452fc14f379ba40'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Util/PageUtil.cs:
+    newFile: null
+    oldFile: !uuid 'e6a0a2b392b14b3154bbae44d600102d7551e05b'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Util/ResponseChecker.cs:
+    newFile: null
+    oldFile: !uuid '040c3d17a3667997e96e558339cb783e79d393d8'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Util/SignContentExtractor.cs:
+    newFile: null
+    oldFile: !uuid '1dda8b1052e874d591fef6da20d60387ca3d374d'
+  /vendor/alipaysdk/easysdk/kernel/csharp/EasySDKKernel/Kernel/Util/Signer.cs:
+    newFile: null
+    oldFile: !uuid '292468941fdaa3504380d65d4ef0d2d742a45e07'
+  /vendor/alipaysdk/easysdk/kernel/java:
+    newFile: null
+    oldFile: !uuid '4132c56ed1bb4e91b984d28222c0c87142961cfa'
+  /vendor/alipaysdk/easysdk/kernel/java/pom.xml:
+    newFile: null
+    oldFile: !uuid '33dcac3cafec2fde3a2c9f76bf13800ac3c65dce'
+  /vendor/alipaysdk/easysdk/kernel/java/src:
+    newFile: null
+    oldFile: !uuid 'a1d43c0038735654dc3df3e553f546b2ed78639e'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main:
+    newFile: null
+    oldFile: !uuid 'f25bcc095119af69ed58f6904736a4dfd8bdb2c7'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java:
+    newFile: null
+    oldFile: !uuid 'a0152ad025cd69d23b356266b7dd05ed7a543c9e'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com:
+    newFile: null
+    oldFile: !uuid '03f0be43cfbf4b14402466c8f417f042d6b41ad0'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay:
+    newFile: null
+    oldFile: !uuid '167bfebe29c548ea2c5e747a7fcb501e696efe29'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk:
+    newFile: null
+    oldFile: !uuid '384b893601311520eeb27eadc263eb0cb299ef92'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel:
+    newFile: null
+    oldFile: !uuid 'a076b43bfb62bb24018a5af7c8201810e7f5d95b'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/AlipayConstants.java:
+    newFile: null
+    oldFile: !uuid 'a7208cff6637fdc6c4a3dccb065d6e29fdfec3bf'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/CertEnvironment.java:
+    newFile: null
+    oldFile: !uuid '835456d9badaae742ad4e0ad058d35de889b5b63'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/Client.java:
+    newFile: null
+    oldFile: !uuid '950f87470379fc955a63303c8221d726706f5bdb'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/Config.java:
+    newFile: null
+    oldFile: !uuid 'a4c96f0b3d7e4a458c230c6710ea5c12d71ed3b3'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/Context.java:
+    newFile: null
+    oldFile: !uuid '429ae4dc02a185589aeccbd61c4ef7ac75c053c2'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/util:
+    newFile: null
+    oldFile: !uuid '0db5aef51c4c963cafa50e04db7e6354d83daae7'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/util/AES.java:
+    newFile: null
+    oldFile: !uuid '1f6af4e0ffa2223a5f47679910724b782405cd40'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/util/AntCertificationUtil.java:
+    newFile: null
+    oldFile: !uuid 'f7ebf5050336b4f500ce9d4e3aa1a39146851fcc'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/util/JsonUtil.java:
+    newFile: null
+    oldFile: !uuid '91cdaca9d093cb233947d19057f2e573eeafda89'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/util/MultipartUtil.java:
+    newFile: null
+    oldFile: !uuid 'baa73a25fe1df0f961a2121dcddd7042daa56dc8'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/util/PageUtil.java:
+    newFile: null
+    oldFile: !uuid '6cd98d886265aca242cd99e8ce53bc637659efb9'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/util/ResponseChecker.java:
+    newFile: null
+    oldFile: !uuid '97bed6f070cf31f2dac08bde60e855f58df85b48'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/util/SignContentExtractor.java:
+    newFile: null
+    oldFile: !uuid '403c89c58d55d49badab61f2efaf105a63bb0db9'
+  /vendor/alipaysdk/easysdk/kernel/java/src/main/java/com/alipay/easysdk/kernel/util/Signer.java:
+    newFile: null
+    oldFile: !uuid 'ee8178915ff8b36512132f6edb63c04bd4a7f662'
+  /vendor/alipaysdk/easysdk/php:
+    newFile: null
+    oldFile: !uuid 'd27251f5bcb2ec69f0abffc31dc6e292a0a86ba7'
+  /vendor/alipaysdk/easysdk/php/README.md:
+    newFile: null
+    oldFile: !uuid '5c5f291e02e94a574d238ef3bdfd817d4029aa7e'
+  /vendor/alipaysdk/easysdk/php/src:
+    newFile: null
+    oldFile: !uuid '8a759f864dfffca55cabef83f646bbab7b8f59a9'
+  /vendor/alipaysdk/easysdk/php/src/Base:
+    newFile: null
+    oldFile: !uuid 'b5ec88c1dd58b8234ca875cabe9b2c3c40846504'
+  /vendor/alipaysdk/easysdk/php/src/Base/Image:
+    newFile: null
+    oldFile: !uuid 'ae027dc15463808e2d97e6f212b2b4eac4fb48cb'
+  /vendor/alipaysdk/easysdk/php/src/Base/Image/Client.php:
+    newFile: null
+    oldFile: !uuid '8bbcd90cd40fc7cfd4492788e20f2a41295a10d0'
+  /vendor/alipaysdk/easysdk/php/src/Base/Image/Models:
+    newFile: null
+    oldFile: !uuid '2404f8e581170e2ac3188b181df06fd03f4d7e07'
+  /vendor/alipaysdk/easysdk/php/src/Base/Image/Models/AlipayOfflineMaterialImageUploadResponse.php:
+    newFile: null
+    oldFile: !uuid '2e55ea305cfd081f860eea9813a1999006dfd52e'
+  /vendor/alipaysdk/easysdk/php/src/Base/OAuth:
+    newFile: null
+    oldFile: !uuid 'db2326837787765688b500748505b26cbbe97a6f'
+  /vendor/alipaysdk/easysdk/php/src/Base/OAuth/Client.php:
+    newFile: null
+    oldFile: !uuid '8c23817de45fc43d929e5cb5f8f75b37a970d195'
+  /vendor/alipaysdk/easysdk/php/src/Base/OAuth/Models:
+    newFile: null
+    oldFile: !uuid '4efd08e3f93e082313a641edfc89ae553989028d'
+  /vendor/alipaysdk/easysdk/php/src/Base/OAuth/Models/AlipaySystemOauthTokenResponse.php:
+    newFile: null
+    oldFile: !uuid 'e9ccd22224e198b4eeb566ea2efedb462b14cabf'
+  /vendor/alipaysdk/easysdk/php/src/Base/Qrcode:
+    newFile: null
+    oldFile: !uuid '2cc7a640dc2e6a7919d0cb64b49fd28680f99fac'
+  /vendor/alipaysdk/easysdk/php/src/Base/Qrcode/Client.php:
+    newFile: null
+    oldFile: !uuid '7555e88b958fc258196fdcd8714bcc5b67e158c8'
+  /vendor/alipaysdk/easysdk/php/src/Base/Qrcode/Models:
+    newFile: null
+    oldFile: !uuid '5fdfa1a2eb3144a17de4eb8c7c7dac9377230bf8'
+  /vendor/alipaysdk/easysdk/php/src/Base/Qrcode/Models/AlipayOpenAppQrcodeCreateResponse.php:
+    newFile: null
+    oldFile: !uuid '88f254f4e59f3b235c2d15e19a65c5016aa2bb4b'
+  /vendor/alipaysdk/easysdk/php/src/Base/Video:
+    newFile: null
+    oldFile: !uuid '871d0c402b51a75aeb4e6f419146f2c0abc869dd'
+  /vendor/alipaysdk/easysdk/php/src/Base/Video/Client.php:
+    newFile: null
+    oldFile: !uuid 'a469df9c6b8353f52df79930ab7ff6f0e88dab94'
+  /vendor/alipaysdk/easysdk/php/src/Base/Video/Models:
+    newFile: null
+    oldFile: !uuid '689f2266816d4952e41c550a75738bf030355805'
+  /vendor/alipaysdk/easysdk/php/src/Base/Video/Models/AlipayOfflineMaterialImageUploadResponse.php:
+    newFile: null
+    oldFile: !uuid '12afa5b24d71ea5c020ffb407d37f62a1b40a1e5'
+  /vendor/alipaysdk/easysdk/php/src/Kernel:
+    newFile: null
+    oldFile: !uuid 'e27be8530304d59f23d84ed64660e8900410fece'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/AlipayConstants.php:
+    newFile: null
+    oldFile: !uuid '9cd8e74787cd327d8df47f08ac62f9672c867609'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/CertEnvironment.php:
+    newFile: null
+    oldFile: !uuid '7361b0cf315e4a61f65aad0149bf6e29943ab0fb'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Config.php:
+    newFile: null
+    oldFile: !uuid '7a212c6a477ca9174b4b065e5a1cf58ea6a9214b'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/EasySDKKernel.php:
+    newFile: null
+    oldFile: !uuid 'e217549e004abfbb1aeed96569306f006038c3d5'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Exceptions:
+    newFile: null
+    oldFile: !uuid '537948937acc59f3b49c3f7ae69f0949f865a559'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Exceptions/RuntimeException.php:
+    newFile: null
+    oldFile: !uuid 'cd6ca678a4329031dd8cce88d3e57ab6f130da53'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Factory.php:
+    newFile: null
+    oldFile: !uuid '1a4b6e5834d6361d86354e87036b52ac70b09d33'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Util:
+    newFile: null
+    oldFile: !uuid '4f726017b3eda7710b91e558d8fc4203eee59875'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Util/AES.php:
+    newFile: null
+    oldFile: !uuid '284e723705057c627fb43fd132209f9da12a11fd'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Util/AlipayEncrypt.php:
+    newFile: null
+    oldFile: !uuid '71ecff50612d675214db3e114d8a6b241d06e855'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Util/AntCertificationUtil.php:
+    newFile: null
+    oldFile: !uuid '3fe077aa74c73734684450ee24a674c2f79ffc8d'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Util/JsonUtil.php:
+    newFile: null
+    oldFile: !uuid '65f0ab3064426063066e702128f9a9adc58781d8'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Util/PageUtil.php:
+    newFile: null
+    oldFile: !uuid 'a0bdf6d873b3ce0f6960da433c4773836389444f'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Util/ResponseChecker.php:
+    newFile: null
+    oldFile: !uuid 'dc374cdaa407a20efd23a478690c2438e6174865'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Util/SignContentExtractor.php:
+    newFile: null
+    oldFile: !uuid '83eff2c5fe869535af65362cb5d92d344d3d06a3'
+  /vendor/alipaysdk/easysdk/php/src/Kernel/Util/Signer.php:
+    newFile: null
+    oldFile: !uuid 'fb5e314193b7550f75a1910163f6d4185d36d5cc'
+  /vendor/alipaysdk/easysdk/php/src/Marketing:
+    newFile: null
+    oldFile: !uuid '000a491d00a8e7904070a32995a4e626fcc3e562'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife:
+    newFile: null
+    oldFile: !uuid 'ad1e19d1267b48cc7dfb74ff3e7a197d37a5ff67'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Client.php:
+    newFile: null
+    oldFile: !uuid 'a641bb953648d9f55ffc8a513d6215e130c2052f'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models:
+    newFile: null
+    oldFile: !uuid '94eb13cc772c07f39516a099db60d62fe5566fc2'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models/AlipayOpenPublicLifeMsgRecallResponse.php:
+    newFile: null
+    oldFile: !uuid '986ca038689e1a2937878270ac452d61ccc842c6'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models/AlipayOpenPublicMessageContentCreateResponse.php:
+    newFile: null
+    oldFile: !uuid 'b14b2191c5b987e0128270c88b33ceef461eaed3'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models/AlipayOpenPublicMessageContentModifyResponse.php:
+    newFile: null
+    oldFile: !uuid '7d365ed355756bd08b911d2ddc011593b60a4bed'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models/AlipayOpenPublicMessageSingleSendResponse.php:
+    newFile: null
+    oldFile: !uuid 'e4f91696130cf6f6ab2f7832cc8f574bd79a97f3'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models/AlipayOpenPublicMessageTotalSendResponse.php:
+    newFile: null
+    oldFile: !uuid 'b9c29017073d49966faa0f17699b70b9025a1fad'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models/AlipayOpenPublicSettingCategoryQueryResponse.php:
+    newFile: null
+    oldFile: !uuid 'b78fdbef25069b0e5fc3d899ee59af26134dcd1f'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models/AlipayOpenPublicTemplateMessageIndustryModifyResponse.php:
+    newFile: null
+    oldFile: !uuid '8f40765eee12eeaea75f2c80d87dc6ac8bb8f9b9'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models/Article.php:
+    newFile: null
+    oldFile: !uuid 'cdabefa186075ba60258fa7a1a036ccd87e41221'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models/Context.php:
+    newFile: null
+    oldFile: !uuid '1c0daf76d77b2170f94a6e7ee6959ddd7842d540'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models/Keyword.php:
+    newFile: null
+    oldFile: !uuid '438b28e9e33ceafba9a546284dda16de3676721c'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models/Template.php:
+    newFile: null
+    oldFile: !uuid 'e413af5d2d7c46e1d9432a7f072d2afca519063c'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/OpenLife/Models/Text.php:
+    newFile: null
+    oldFile: !uuid 'bbd9582fca6d92958cc0d4025e1c400f7596c62b'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/Pass:
+    newFile: null
+    oldFile: !uuid '22ec2b2e251c96de4dffb4f54656c216d20c901f'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/Pass/Client.php:
+    newFile: null
+    oldFile: !uuid '693bae0795cd1f4775f90b229d395cb6f65b5f92'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/Pass/Models:
+    newFile: null
+    oldFile: !uuid '6477400d78f2ccf3ebc2f2383bcda3c556f9b084'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/Pass/Models/AlipayPassInstanceAddResponse.php:
+    newFile: null
+    oldFile: !uuid '02dc9a3d2582637d9c8271dc181ccf5327551bd2'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/Pass/Models/AlipayPassInstanceUpdateResponse.php:
+    newFile: null
+    oldFile: !uuid 'd2f71891826681092dc26063e45b0c55a887696c'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/Pass/Models/AlipayPassTemplateAddResponse.php:
+    newFile: null
+    oldFile: !uuid '825a0f6d67d5e2502c17ca4911be0247d22f5375'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/Pass/Models/AlipayPassTemplateUpdateResponse.php:
+    newFile: null
+    oldFile: !uuid '6d70475cfb49d6d639192e6013476e60c247fd24'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/TemplateMessage:
+    newFile: null
+    oldFile: !uuid '251d93d0a7ec0c78394d134a9fca8412f5ecc19b'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/TemplateMessage/Client.php:
+    newFile: null
+    oldFile: !uuid '4f9096d2b9b09611f7bd466dedf182955760cea2'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/TemplateMessage/Models:
+    newFile: null
+    oldFile: !uuid '38072488d61d65c71a91643022d1a24bdef3f477'
+  /vendor/alipaysdk/easysdk/php/src/Marketing/TemplateMessage/Models/AlipayOpenAppMiniTemplatemessageSendResponse.php:
+    newFile: null
+    oldFile: !uuid '6af50e7a7cc4fddb8dbd00fd92a47a14559a4da9'
+  /vendor/alipaysdk/easysdk/php/src/Member:
+    newFile: null
+    oldFile: !uuid 'aee5aeddbd05ffa40b3144d63c2ed2a5ead41931'
+  /vendor/alipaysdk/easysdk/php/src/Member/Identification:
+    newFile: null
+    oldFile: !uuid 'c2a98984e96b74fcc656b1511379093a085b94b7'
+  /vendor/alipaysdk/easysdk/php/src/Member/Identification/Client.php:
+    newFile: null
+    oldFile: !uuid '482e4b6aef501e18565c88cf285fe97c98174bed'
+  /vendor/alipaysdk/easysdk/php/src/Member/Identification/Models:
+    newFile: null
+    oldFile: !uuid 'dade829ccea121860ecf6114c51f10a069a12688'
+  /vendor/alipaysdk/easysdk/php/src/Member/Identification/Models/AlipayUserCertifyOpenCertifyResponse.php:
+    newFile: null
+    oldFile: !uuid '19d786da82d08724763a01290f91d0fedc36ace0'
+  /vendor/alipaysdk/easysdk/php/src/Member/Identification/Models/AlipayUserCertifyOpenInitializeResponse.php:
+    newFile: null
+    oldFile: !uuid 'fd3e3d5fa16dcbe27580ed10ad1e7537682732cb'
+  /vendor/alipaysdk/easysdk/php/src/Member/Identification/Models/AlipayUserCertifyOpenQueryResponse.php:
+    newFile: null
+    oldFile: !uuid '612ae040dedbff3b623bdf228211c79239c1cca7'
+  /vendor/alipaysdk/easysdk/php/src/Member/Identification/Models/IdentityParam.php:
+    newFile: null
+    oldFile: !uuid 'f4183b654df2e18d9f6488cd9c12b346ee7d6294'
+  /vendor/alipaysdk/easysdk/php/src/Member/Identification/Models/MerchantConfig.php:
+    newFile: null
+    oldFile: !uuid 'c2aab279c00331f0c36cecfd079b70c67353e74d'
+  /vendor/alipaysdk/easysdk/php/src/Payment:
+    newFile: null
+    oldFile: !uuid 'f9ec5d7e1fefbb092d88ba2e29a411cc56afc7ed'
+  /vendor/alipaysdk/easysdk/php/src/Payment/App:
+    newFile: null
+    oldFile: !uuid '7107c9f8c46444fd7fbbb985eab62143437f6b88'
+  /vendor/alipaysdk/easysdk/php/src/Payment/App/Client.php:
+    newFile: null
+    oldFile: !uuid '689f6f260832b4f04e35441b1c7cc6f899977763'
+  /vendor/alipaysdk/easysdk/php/src/Payment/App/Models:
+    newFile: null
+    oldFile: !uuid '376a1e4fd531728f0c920bf36ed54f32bb96922e'
+  /vendor/alipaysdk/easysdk/php/src/Payment/App/Models/AlipayTradeAppPayResponse.php:
+    newFile: null
+    oldFile: !uuid '496f2eceaee2eb0edfd76a957540e2a793bffa9b'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common:
+    newFile: null
+    oldFile: !uuid 'b1754c06915b1d030f74c9dcf5d72cf14310ce4b'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Client.php:
+    newFile: null
+    oldFile: !uuid '81aaab01f0aa7e3423201b9129f9507ac0e99be3'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models:
+    newFile: null
+    oldFile: !uuid 'd2210c893fbb1cd7560f2ef76a111f37fbd4235a'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models/AlipayDataDataserviceBillDownloadurlQueryResponse.php:
+    newFile: null
+    oldFile: !uuid 'cff56a2d5bdc9d35b4cd50913b3616f1528ceb32'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models/AlipayTradeCancelResponse.php:
+    newFile: null
+    oldFile: !uuid '9ff93d4d77cacedba434c37838675c5925acc798'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models/AlipayTradeCloseResponse.php:
+    newFile: null
+    oldFile: !uuid '3946bb4f28c2577af1b3c6516cee5d86c412aff5'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models/AlipayTradeCreateResponse.php:
+    newFile: null
+    oldFile: !uuid '2a302160c70392036e3aead07de0b30215276080'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models/AlipayTradeFastpayRefundQueryResponse.php:
+    newFile: null
+    oldFile: !uuid '20de242f59f0bdaba5de4744ba5baa953a55d841'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models/AlipayTradeQueryResponse.php:
+    newFile: null
+    oldFile: !uuid '2c5200d45a314f51822b0e02a62e94178cb3967b'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models/AlipayTradeRefundResponse.php:
+    newFile: null
+    oldFile: !uuid '61de39813283d8ac4388362ee721736e85f19235'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models/PresetPayToolInfo.php:
+    newFile: null
+    oldFile: !uuid '7e7fd25a8aaadc929a27f1fc7f4c6c8abbb7fc68'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models/RefundRoyaltyResult.php:
+    newFile: null
+    oldFile: !uuid 'f85e754751d9a4b84ae20e219bb8e5424f7565b3'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models/TradeFundBill.php:
+    newFile: null
+    oldFile: !uuid '3d201728e42a658f2e594e68917b0e81dd4d2459'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models/TradeSettleDetail.php:
+    newFile: null
+    oldFile: !uuid '1bed575fd17ee43e0f6ae60ef22370fe131d3e5a'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Common/Models/TradeSettleInfo.php:
+    newFile: null
+    oldFile: !uuid '8973d830b5b8f1eae32565f8f27442120e4a35b8'
+  /vendor/alipaysdk/easysdk/php/src/Payment/FaceToFace:
+    newFile: null
+    oldFile: !uuid 'ba637763d38863c8a47600a8b1985d1582bcd08d'
+  /vendor/alipaysdk/easysdk/php/src/Payment/FaceToFace/Client.php:
+    newFile: null
+    oldFile: !uuid 'dce8790970966a25c707cfbcf566a6f874b5d6df'
+  /vendor/alipaysdk/easysdk/php/src/Payment/FaceToFace/Models:
+    newFile: null
+    oldFile: !uuid '906eb839a74dd89acd0b115877440d1b0a23292f'
+  /vendor/alipaysdk/easysdk/php/src/Payment/FaceToFace/Models/AlipayTradePayResponse.php:
+    newFile: null
+    oldFile: !uuid 'e8372c0ab268f97be7a2a796bbfd84a7afc8eecb'
+  /vendor/alipaysdk/easysdk/php/src/Payment/FaceToFace/Models/AlipayTradePrecreateResponse.php:
+    newFile: null
+    oldFile: !uuid '51db6bed5a2168528e3ab3e9c8de01bd066d6d1d'
+  /vendor/alipaysdk/easysdk/php/src/Payment/FaceToFace/Models/TradeFundBill.php:
+    newFile: null
+    oldFile: !uuid '2da4b814061b639d1e918b69f85fb4b26596f356'
+  /vendor/alipaysdk/easysdk/php/src/Payment/FaceToFace/Models/VoucherDetail.php:
+    newFile: null
+    oldFile: !uuid '37893989af51afab7d90fe1d4cb4bfca9ec5c66b'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Huabei:
+    newFile: null
+    oldFile: !uuid '8273c3ef9e26d0c1159c3ef2411ad62d7a9b76b6'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Huabei/Client.php:
+    newFile: null
+    oldFile: !uuid 'aa348c8a8a49ed203c2fc556bec31fccd7a759e2'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Huabei/Models:
+    newFile: null
+    oldFile: !uuid '6a28126cf019a373a04b5701fc8cd5e6c916f1ab'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Huabei/Models/AlipayTradeCreateResponse.php:
+    newFile: null
+    oldFile: !uuid 'fae338fb52b009e13753ef7e2f82c6e05e5a103d'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Huabei/Models/HuabeiConfig.php:
+    newFile: null
+    oldFile: !uuid '67f281835c595efc70af89a1d90c661c16c92a96'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Page:
+    newFile: null
+    oldFile: !uuid 'cd11eb588b5782ee3c3148409579d971054b3a2e'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Page/Client.php:
+    newFile: null
+    oldFile: !uuid 'a34a222c1d70d0a35e1ed183133e39b4cdd1702c'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Page/Models:
+    newFile: null
+    oldFile: !uuid 'b9ced648abe90626347105c27eade15abbb978fa'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Page/Models/AlipayTradePagePayResponse.php:
+    newFile: null
+    oldFile: !uuid '5fb93ae33e389f4bcf44e770a648567da7199e86'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Wap:
+    newFile: null
+    oldFile: !uuid '684f196480cd0d6cfd93bc4176e0ae43af367642'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Wap/Client.php:
+    newFile: null
+    oldFile: !uuid '5e58217fbfd18035fe712af37faa27686a707813'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Wap/Models:
+    newFile: null
+    oldFile: !uuid '4b7274c4f40875741e73628342ffd557182d983a'
+  /vendor/alipaysdk/easysdk/php/src/Payment/Wap/Models/AlipayTradeWapPayResponse.php:
+    newFile: null
+    oldFile: !uuid '1b577d9308b18b351b17637262332a3999884ab0'
+  /vendor/alipaysdk/easysdk/php/src/Security:
+    newFile: null
+    oldFile: !uuid '87795914ddd6a70ca0957a243778409a91cabcca'
+  /vendor/alipaysdk/easysdk/php/src/Security/TextRisk:
+    newFile: null
+    oldFile: !uuid '0f98434c0884ca9dc355eb498bbfe0ad6759fdab'
+  /vendor/alipaysdk/easysdk/php/src/Security/TextRisk/Client.php:
+    newFile: null
+    oldFile: !uuid '9d964afdab85a6f65d262d1fd670e019a3d3296a'
+  /vendor/alipaysdk/easysdk/php/src/Security/TextRisk/Models:
+    newFile: null
+    oldFile: !uuid 'c8097d94690eb4e44ab91f9143fb0ec0e53d40e1'
+  /vendor/alipaysdk/easysdk/php/src/Security/TextRisk/Models/AlipaySecurityRiskContentDetectResponse.php:
+    newFile: null
+    oldFile: !uuid '4f2696c6593e54602a33a7808bcd6ffc0a43ef82'
+  /vendor/alipaysdk/easysdk/php/src/Util:
+    newFile: null
+    oldFile: !uuid 'ae5b0506e0087ce925ffc62e5ec2a7c110c52b13'
+  /vendor/alipaysdk/easysdk/php/src/Util/AES:
+    newFile: null
+    oldFile: !uuid '75144b41c63b27b3fd934a381b78843ddc7c9ecd'
+  /vendor/alipaysdk/easysdk/php/src/Util/AES/Client.php:
+    newFile: null
+    oldFile: !uuid '5e9ad09472fd93f754519090490e03c4994f0d82'
+  /vendor/alipaysdk/easysdk/php/src/Util/Generic:
+    newFile: null
+    oldFile: !uuid 'd9f70bc11ebf5bb2029f65ed22a19311324a41f4'
+  /vendor/alipaysdk/easysdk/php/src/Util/Generic/Client.php:
+    newFile: null
+    oldFile: !uuid 'cd70eebac75722f142ebe76d82ef7eb465788021'
+  /vendor/alipaysdk/easysdk/php/src/Util/Generic/Models:
+    newFile: null
+    oldFile: !uuid '8a38532a1d5a2156a8afde62f18fa482c7a62c34'
+  /vendor/alipaysdk/easysdk/php/src/Util/Generic/Models/AlipayOpenApiGenericResponse.php:
+    newFile: null
+    oldFile: !uuid '825fd05430e2237aeb8e2b45210b697fa5f24766'
+  /vendor/alipaysdk/easysdk/php/test:
+    newFile: null
+    oldFile: !uuid '116441c2476a37458d974f909cff9add4770eed0'
+  /vendor/alipaysdk/easysdk/php/test/TestAccount.php:
+    newFile: null
+    oldFile: !uuid 'abd2fecca4cafe335fcaff9c6c75a7fd241620f6'
+  /vendor/alipaysdk/easysdk/php/test/base:
+    newFile: null
+    oldFile: !uuid '8ba2c6d130ba9727653fb208345d8b4434121b59'
+  /vendor/alipaysdk/easysdk/php/test/base/image:
+    newFile: null
+    oldFile: !uuid '729f55aa1fa06aa54d6ad3d3e97cfcb57f7f19aa'
+  /vendor/alipaysdk/easysdk/php/test/base/image/ClientTest.php:
+    newFile: null
+    oldFile: !uuid '149a4e242aa3c9d53e26a87eba4371a8c5ce1a07'
+  /vendor/alipaysdk/easysdk/php/test/base/oauth:
+    newFile: null
+    oldFile: !uuid '4bc0a0c8ba6f15c3fe96f1e560c1f935b410ecf0'
+  /vendor/alipaysdk/easysdk/php/test/base/oauth/ClientTest.php:
+    newFile: null
+    oldFile: !uuid '565334b44a3b52223875e5670c87a86fbea3e4f5'
+  /vendor/alipaysdk/easysdk/php/test/base/qrcode:
+    newFile: null
+    oldFile: !uuid '8d77dade839de315c2f43265d2b50bb677bac58b'
+  /vendor/alipaysdk/easysdk/php/test/base/qrcode/ClientTest.php:
+    newFile: null
+    oldFile: !uuid 'f8c75bb3af3de646ae68b31403623eae2bcfa075'
+  /vendor/alipaysdk/easysdk/php/test/base/video:
+    newFile: null
+    oldFile: !uuid 'f8ee860055bd570d6bfe4cb8480d5a375a849444'
+  /vendor/alipaysdk/easysdk/php/test/base/video/ClientTest.php:
+    newFile: null
+    oldFile: !uuid 'be9b1894f15f0d9760bb0029bf5feca85ca4d23f'
+  /vendor/alipaysdk/easysdk/php/test/marketing:
+    newFile: null
+    oldFile: !uuid '3641609ebaa62ecee82b5100416ad91c90d1b085'
+  /vendor/alipaysdk/easysdk/php/test/marketing/openlife:
+    newFile: null
+    oldFile: !uuid 'db27e69b697db63f38b8146dcf3cbdb6df50db2d'
+  /vendor/alipaysdk/easysdk/php/test/marketing/openlife/ClientTest.php:
+    newFile: null
+    oldFile: !uuid '3b96d46e79e2071370416ecb15c6c1176076fb86'
+  /vendor/alipaysdk/easysdk/php/test/marketing/pass:
+    newFile: null
+    oldFile: !uuid '9b3c4533107caa6d82de28eced1cb2f75db09402'
+  /vendor/alipaysdk/easysdk/php/test/marketing/pass/ClientTest.php:
+    newFile: null
+    oldFile: !uuid '729991fad0b8d8ff7999c7223ddec974b4d8b954'
+  /vendor/alipaysdk/easysdk/php/test/marketing/templatemessage:
+    newFile: null
+    oldFile: !uuid 'e3ab38194205d66dd19fe4ea43034f56f8654898'
+  /vendor/alipaysdk/easysdk/php/test/marketing/templatemessage/ClientTest.php:
+    newFile: null
+    oldFile: !uuid '77abaa72130cd776af33408c6457b13e7fb8469e'
+  /vendor/alipaysdk/easysdk/php/test/member:
+    newFile: null
+    oldFile: !uuid '3e5a977950a3b51eaab63338d63edf377d9ca7ec'
+  /vendor/alipaysdk/easysdk/php/test/member/identification:
+    newFile: null
+    oldFile: !uuid '6526ee0607a8030e14a347d95102b7fa2ea4c7f8'
+  /vendor/alipaysdk/easysdk/php/test/member/identification/ClientTest.php:
+    newFile: null
+    oldFile: !uuid '6c0bd0339f70b1b804cdba75fef95f18e39df7ab'
+  /vendor/alipaysdk/easysdk/php/test/payment:
+    newFile: null
+    oldFile: !uuid '76a4c20e0c582fd6301f4e9d07ddb54d426de3e3'
+  /vendor/alipaysdk/easysdk/php/test/payment/app:
+    newFile: null
+    oldFile: !uuid '142438de421ab6aa915606b14c2f78c207adb59f'
+  /vendor/alipaysdk/easysdk/php/test/payment/app/ClientTest.php:
+    newFile: null
+    oldFile: !uuid '93f70835b1cea131c28e7439414e45b508c2ba30'
+  /vendor/alipaysdk/easysdk/php/test/payment/common:
+    newFile: null
+    oldFile: !uuid '3b6821c8ad880eda97ad8103bea54fcc280e2d97'
+  /vendor/alipaysdk/easysdk/php/test/payment/common/ClientTest.php:
+    newFile: null
+    oldFile: !uuid '817027571fee03f45b9199776397a78a6ca9c0bc'
+  /vendor/alipaysdk/easysdk/php/test/payment/facetoface:
+    newFile: null
+    oldFile: !uuid '5b620a22e8f17fc75ce3830ceae5950c9c907c68'
+  /vendor/alipaysdk/easysdk/php/test/payment/facetoface/ClientTest.php:
+    newFile: null
+    oldFile: !uuid '0194204289e1332af8c6620b4a03e8c923082c1a'
+  /vendor/alipaysdk/easysdk/php/test/payment/huabei:
+    newFile: null
+    oldFile: !uuid '83d375abc91ee5b43f19f39bc6b0bcc8fda0129e'
+  /vendor/alipaysdk/easysdk/php/test/payment/huabei/ClientTest.php:
+    newFile: null
+    oldFile: !uuid 'eff72537692cc000b59bb2c17b390c27e260e956'
+  /vendor/alipaysdk/easysdk/php/test/payment/page:
+    newFile: null
+    oldFile: !uuid 'bc4f09954ac9c8cbeffc4cf99834358bea87e02b'
+  /vendor/alipaysdk/easysdk/php/test/payment/page/ClientTest.php:
+    newFile: null
+    oldFile: !uuid 'c87114441d16a7c9d0da96b0f1e2922536e1d950'
+  /vendor/alipaysdk/easysdk/php/test/payment/wap:
+    newFile: null
+    oldFile: !uuid '6af89f1654825851caba260e28a81ef88bdba3c3'
+  /vendor/alipaysdk/easysdk/php/test/payment/wap/ClientTest.php:
+    newFile: null
+    oldFile: !uuid 'e66053b93e091abb0100c7c87b95f774841502d7'
+  /vendor/alipaysdk/easysdk/php/test/resources:
+    newFile: null
+    oldFile: !uuid '32c07fbdb9254a14d17de73cb5c8f1707b6cd433'
+  /vendor/alipaysdk/easysdk/php/test/resources/fixture:
+    newFile: null
+    oldFile: !uuid '7068a309491909dafe31e39ceda4fc0c2526312f'
+  /vendor/alipaysdk/easysdk/php/test/resources/fixture/alipayCertPublicKey_RSA2.crt:
+    newFile: null
+    oldFile: !uuid 'fd7c0a07d395d303c00814191be56b194e0c3680'
+  /vendor/alipaysdk/easysdk/php/test/resources/fixture/alipayRootCert.crt:
+    newFile: null
+    oldFile: !uuid '76417c538f5305efe694e9b7ae4dd978045be20f'
+  /vendor/alipaysdk/easysdk/php/test/resources/fixture/appCertPublicKey_2019051064521003.crt:
+    newFile: null
+    oldFile: !uuid 'ad22ab9b3d5988c4edd275cb518d2b4775315c63'
+  /vendor/alipaysdk/easysdk/php/test/resources/fixture/privateKey.json:
+    newFile: null
+    oldFile: !uuid '39daf4d611825011dcadce8d313de4548eb5335d'
+  /vendor/alipaysdk/easysdk/php/test/resources/fixture/sample.mp4:
+    newFile: null
+    oldFile: !uuid '26fb8b24ff1928299353599748b703c421e3d5c6'
+  /vendor/alipaysdk/easysdk/php/test/resources/fixture/sample.png:
+    newFile: null
+    oldFile: !uuid '066ec3bd01f74dd899ae5931cda736214ad3eb0c'
+  /vendor/alipaysdk/easysdk/php/test/security:
+    newFile: null
+    oldFile: !uuid '9777f8dacda17d12e8e0cb4093e1eb9aaefa5402'
+  /vendor/alipaysdk/easysdk/php/test/security/textrisk:
+    newFile: null
+    oldFile: !uuid '8f30b6039d54ba7aeab4a26dd1266c6d5dfd0690'
+  /vendor/alipaysdk/easysdk/php/test/security/textrisk/ClientTest.php:
+    newFile: null
+    oldFile: !uuid 'ca09b495d9c07cdb12bf65f581bb09bf40f9a553'
+  /vendor/alipaysdk/easysdk/php/test/util:
+    newFile: null
+    oldFile: !uuid 'ee9a49567203897b06deeb835a42aab4e1fe2ef2'
+  /vendor/alipaysdk/easysdk/php/test/util/aes:
+    newFile: null
+    oldFile: !uuid 'f48702031144664ea681e1e17330cea037aa1559'
+  /vendor/alipaysdk/easysdk/php/test/util/aes/ClientTest.php:
+    newFile: null
+    oldFile: !uuid '816008bb480ed3ebe7d1d329a6d6667ae6e585f9'
+  /vendor/alipaysdk/easysdk/php/test/util/generic:
+    newFile: null
+    oldFile: !uuid '1abd80397a60b52a7974cfe69a52edfa3f212593'
+  /vendor/alipaysdk/easysdk/php/test/util/generic/ClientTest.php:
+    newFile: null
+    oldFile: !uuid 'd704d44562793792290da02439d39f9230e87e9b'
+  /vendor/alipaysdk/easysdk/tea:
+    newFile: null
+    oldFile: !uuid '5c96143967d6531db0e20b190faf5ea16a330421'
+  /vendor/alipaysdk/easysdk/tea/base:
+    newFile: null
+    oldFile: !uuid 'a756d0e1e135d266310fafd3c80c758a4e5abfe0'
+  /vendor/alipaysdk/easysdk/tea/base/image:
+    newFile: null
+    oldFile: !uuid '9d5808790ecadfe6461e9c857a9ba9337d9203df'
+  /vendor/alipaysdk/easysdk/tea/base/image/Teafile:
+    newFile: null
+    oldFile: !uuid '0999cc4be41e6323b8c5b7ff6fdd0a33b2be329a'
+  /vendor/alipaysdk/easysdk/tea/base/image/main.tea:
+    newFile: null
+    oldFile: !uuid '76327ba45f64f0c6998497af132abbfcdcc0fba6'
+  /vendor/alipaysdk/easysdk/tea/base/oauth:
+    newFile: null
+    oldFile: !uuid '6e4f0901c4edb8ca5af991af0b509164d22172b0'
+  /vendor/alipaysdk/easysdk/tea/base/oauth/Teafile:
+    newFile: null
+    oldFile: !uuid '2d971336390b79b7ed9f7db426103fb8cc660c05'
+  /vendor/alipaysdk/easysdk/tea/base/oauth/main.tea:
+    newFile: null
+    oldFile: !uuid 'c544a90d97818ea27b328a957218388b4b871065'
+  /vendor/alipaysdk/easysdk/tea/base/qrcode:
+    newFile: null
+    oldFile: !uuid 'a7ec4c5a3484dc76de63dc3f78db98f83d079e0e'
+  /vendor/alipaysdk/easysdk/tea/base/qrcode/Teafile:
+    newFile: null
+    oldFile: !uuid '48b2d4065e053e0a7ecab4ba9460761104405d4d'
+  /vendor/alipaysdk/easysdk/tea/base/qrcode/main.tea:
+    newFile: null
+    oldFile: !uuid '6ec344edf767b984798b16ccfcf5f594107aa861'
+  /vendor/alipaysdk/easysdk/tea/base/video:
+    newFile: null
+    oldFile: !uuid 'e2ea3a98677de894acde73148331f369e140cbea'
+  /vendor/alipaysdk/easysdk/tea/base/video/Teafile:
+    newFile: null
+    oldFile: !uuid 'e504f5ebc6398c71e69dc3c897e0ee30d788d9e4'
+  /vendor/alipaysdk/easysdk/tea/base/video/main.tea:
+    newFile: null
+    oldFile: !uuid '9877153d15144c9ff9d04cb4bd4b8ae8aafa25b4'
+  /vendor/alipaysdk/easysdk/tea/kernel:
+    newFile: null
+    oldFile: !uuid '2fb705e04e907d8114369fba7fe71a78cd569121'
+  /vendor/alipaysdk/easysdk/tea/kernel/Teafile:
+    newFile: null
+    oldFile: !uuid '6666344d5e33bd481c449858073d0ed9adfbbc7a'
+  /vendor/alipaysdk/easysdk/tea/kernel/main.tea:
+    newFile: null
+    oldFile: !uuid 'c7d3aa42d1964eda0ae90adc5b21806c013ad5f8'
+  /vendor/alipaysdk/easysdk/tea/marketing:
+    newFile: null
+    oldFile: !uuid '220f952d81b57f4d446bb6723c1e9accf11620a1'
+  /vendor/alipaysdk/easysdk/tea/marketing/openlife:
+    newFile: null
+    oldFile: !uuid '10b0a8841eaa496300206ce1a0caa9ab078393c1'
+  /vendor/alipaysdk/easysdk/tea/marketing/openlife/Teafile:
+    newFile: null
+    oldFile: !uuid '704b255e904b3ed48043f47983201c7309f06003'
+  /vendor/alipaysdk/easysdk/tea/marketing/openlife/main.tea:
+    newFile: null
+    oldFile: !uuid '4533527d9766cbd2e10acfd200ffde51d0d93dd4'
+  /vendor/alipaysdk/easysdk/tea/marketing/pass:
+    newFile: null
+    oldFile: !uuid '77421a65c81f64527f134a059d803877df6d2161'
+  /vendor/alipaysdk/easysdk/tea/marketing/pass/Teafile:
+    newFile: null
+    oldFile: !uuid 'd0e7498ed775ca56c64f39554f66d731929e4378'
+  /vendor/alipaysdk/easysdk/tea/marketing/pass/main.tea:
+    newFile: null
+    oldFile: !uuid 'a14ac3b8b7b107716b45a1ea05f60989adc9d4c6'
+  /vendor/alipaysdk/easysdk/tea/marketing/templateMessage:
+    newFile: null
+    oldFile: !uuid 'bb6990e9245dd1232a7ce334e8b3d607ec5cb365'
+  /vendor/alipaysdk/easysdk/tea/marketing/templateMessage/Teafile:
+    newFile: null
+    oldFile: !uuid '9ba709aba61b8b300310e029843f69c5f68b4416'
+  /vendor/alipaysdk/easysdk/tea/marketing/templateMessage/main.tea:
+    newFile: null
+    oldFile: !uuid 'ec49801e86f23f6d36836c313052ccdb457db8bd'
+  /vendor/alipaysdk/easysdk/tea/member:
+    newFile: null
+    oldFile: !uuid '7f9cc2a9e90faf4428b5ce6376427df3af2c09c5'
+  /vendor/alipaysdk/easysdk/tea/member/identification:
+    newFile: null
+    oldFile: !uuid 'b9bfa78640c7f6b90c378b0f50d44c96609a5865'
+  /vendor/alipaysdk/easysdk/tea/member/identification/Teafile:
+    newFile: null
+    oldFile: !uuid '9e5cf34cca5fd8868761bb62054f8fd1711fc33f'
+  /vendor/alipaysdk/easysdk/tea/member/identification/main.tea:
+    newFile: null
+    oldFile: !uuid '664ee3deee28baba17955854ca6851d778b40a56'
+  /vendor/alipaysdk/easysdk/tea/payment:
+    newFile: null
+    oldFile: !uuid 'e0ea8bcd044ef82d813d8ce259d85f6975ebf96c'
+  /vendor/alipaysdk/easysdk/tea/payment/app:
+    newFile: null
+    oldFile: !uuid 'e2e54a98506063d5f88d5afcdfd0b584a40e3b28'
+  /vendor/alipaysdk/easysdk/tea/payment/app/Teafile:
+    newFile: null
+    oldFile: !uuid 'ce73a531838ecb56cac0f2034e24b2f5e4d5bb2e'
+  /vendor/alipaysdk/easysdk/tea/payment/app/main.tea:
+    newFile: null
+    oldFile: !uuid '0f35d86420f09b86ccfdf4971a92928071b6b17a'
+  /vendor/alipaysdk/easysdk/tea/payment/common:
+    newFile: null
+    oldFile: !uuid 'f83003224888d025da5294c3f882c01d6e204c04'
+  /vendor/alipaysdk/easysdk/tea/payment/common/Teafile:
+    newFile: null
+    oldFile: !uuid '5e129c3fb4806a0e1989bcfc9fb51223a5644503'
+  /vendor/alipaysdk/easysdk/tea/payment/common/main.tea:
+    newFile: null
+    oldFile: !uuid '9d3af9a87fac979d91a437039c1e62a239e87242'
+  /vendor/alipaysdk/easysdk/tea/payment/faceToFace:
+    newFile: null
+    oldFile: !uuid '1f48e602bdd690dd8d3b203e83e4389f49bf1ffd'
+  /vendor/alipaysdk/easysdk/tea/payment/faceToFace/Teafile:
+    newFile: null
+    oldFile: !uuid '676d572645d7d43765cf67a74353e6c5867e5fc9'
+  /vendor/alipaysdk/easysdk/tea/payment/faceToFace/main.tea:
+    newFile: null
+    oldFile: !uuid '76b85febce4f9ffccadee2e87e08f456cd260c91'
+  /vendor/alipaysdk/easysdk/tea/payment/huabei:
+    newFile: null
+    oldFile: !uuid '9f6c44150e6818673844c2e4dd79403afc789f43'
+  /vendor/alipaysdk/easysdk/tea/payment/huabei/Teafile:
+    newFile: null
+    oldFile: !uuid '907b62566dea2c6a80fb8cfad760a863bcd7ecd0'
+  /vendor/alipaysdk/easysdk/tea/payment/huabei/main.tea:
+    newFile: null
+    oldFile: !uuid '3aa998ca43f07578420297b545b0a2b2ec9b304c'
+  /vendor/alipaysdk/easysdk/tea/payment/page:
+    newFile: null
+    oldFile: !uuid 'e03a339b2b245b78053868be67629df267d2b9d8'
+  /vendor/alipaysdk/easysdk/tea/payment/page/Teafile:
+    newFile: null
+    oldFile: !uuid '28803ac7ca74daec03678aa8afbc6860944147f1'
+  /vendor/alipaysdk/easysdk/tea/payment/page/main.tea:
+    newFile: null
+    oldFile: !uuid '84616c8d2d82abee0ed1f12c9bbe06decd0f2a0a'
+  /vendor/alipaysdk/easysdk/tea/payment/wap:
+    newFile: null
+    oldFile: !uuid '1fa2ee44950a5786edf848aaefd7aa7967c38c7c'
+  /vendor/alipaysdk/easysdk/tea/payment/wap/Teafile:
+    newFile: null
+    oldFile: !uuid '90a19630fa7b9a8720a54b7b2a591460e55e29bb'
+  /vendor/alipaysdk/easysdk/tea/payment/wap/main.tea:
+    newFile: null
+    oldFile: !uuid 'c819dcac5dac697c0535fdc876656b979cc11a90'
+  /vendor/alipaysdk/easysdk/tea/security:
+    newFile: null
+    oldFile: !uuid '8ea3bbc05d8125483fb600423253f0bb1d305c72'
+  /vendor/alipaysdk/easysdk/tea/security/textRisk:
+    newFile: null
+    oldFile: !uuid 'dad7b7abf114c515eb460185e113ba4ba9f3f067'
+  /vendor/alipaysdk/easysdk/tea/security/textRisk/Teafile:
+    newFile: null
+    oldFile: !uuid 'f396ccb384d0312ece4b446abb2358e175f462e6'
+  /vendor/alipaysdk/easysdk/tea/security/textRisk/main.tea:
+    newFile: null
+    oldFile: !uuid '555c8b3c0d129cae0153aa97d9aa9e601518b3eb'
+  /vendor/alipaysdk/easysdk/tea/util:
+    newFile: null
+    oldFile: !uuid '0cc887968b2c450653172ac064c95ac129c263f7'
+  /vendor/alipaysdk/easysdk/tea/util/aes:
+    newFile: null
+    oldFile: !uuid 'a833680205323594831fbe69b2d68e633f3ca6fe'
+  /vendor/alipaysdk/easysdk/tea/util/aes/Teafile:
+    newFile: null
+    oldFile: !uuid 'f2031cad6980c2198c72dbaa4202076ae9959b64'
+  /vendor/alipaysdk/easysdk/tea/util/aes/main.tea:
+    newFile: null
+    oldFile: !uuid 'b07a420b4c674722b7c15f37c4b2686fb9f1aa27'
+  /vendor/alipaysdk/easysdk/tea/util/generic:
+    newFile: null
+    oldFile: !uuid '6cb7e37cd3dae2251238d67cc326f564aeba0810'
+  /vendor/alipaysdk/easysdk/tea/util/generic/Teafile:
+    newFile: null
+    oldFile: !uuid 'f692d207402263c95db2c5dc0d237bea97e0da34'
+  /vendor/alipaysdk/easysdk/tea/util/generic/main.tea:
+    newFile: null
+    oldFile: !uuid '0e7c60e41752b4b7c2aafc7a231790a9ff359c85'
+  /vendor/bin:
+    newFile: !uuid 'e3a106e5c7a1b53d58e6b17e8a731c99cb4b7ae6'
+    oldFile: !uuid '72f319750d5f582db1896c62ba664467a9583168'
+  /vendor/bin/jp.php:
+    newFile: null
+    oldFile: !uuid '48e336472c6bfc96ca7cb208baf92c2b908662c0'
+  /vendor/bin/jp.php.bat:
+    newFile: null
+    oldFile: !uuid 'a494c79f41bb4f2988b94544b9072a722f50e33c'
+  /vendor/composer:
+    newFile: !uuid '41a2b174d7e1909f0761e648095545e4fd21976d'
+    oldFile: !uuid '8592e866e45cc476b9d11293b626fa80cb551d2d'
+  /vendor/composer.json:
+    newFile: null
+    oldFile: !uuid '5d5ba1bc4052e30d31ace6275c1d622ba7410dc4'
+  /vendor/composer.lock:
+    newFile: null
+    oldFile: !uuid 'f1c91d6062820a53556dcdd120ad4b42d584eb25'
+  /vendor/composer/autoload_files.php:
+    newFile: !uuid '58b91d197713e7bf7414baea7f9d201dccab6777'
+    oldFile: !uuid 'd0d62b7b829d66549dee9dfcdeb88db514c17555'
+  /vendor/composer/autoload_namespaces.php:
+    newFile: !uuid '7cb803d03797482fb6e4a77076e4fe3a131b8fdb'
+    oldFile: !uuid 'ea87f30c3e1696590aafb1a1c6862eda3cd41880'
+  /vendor/composer/autoload_psr4.php:
+    newFile: !uuid '912426acdd38c544f58bf71629c8da0481de54e7'
+    oldFile: !uuid 'f7a63ff7b94b391be2e98f783ff2cfbb93997bc1'
+  /vendor/composer/autoload_static.php:
+    newFile: !uuid 'c33acf470ff34f949373b8cf91449ad17d009fbc'
+    oldFile: !uuid '28bcdf14a4aa095499d3ed50d43a4a304e09a7b2'
+  /vendor/composer/installed.json:
+    newFile: !uuid '3577b965d452a91024bc10a310010ab932a14072'
+    oldFile: !uuid '73f4c56888996cb9c326cd593e8aab6928f60e71'
+  /vendor/composer/installed.php:
+    newFile: !uuid '0f30690c5275fe6cfd790c8c956a20090090728b'
+    oldFile: !uuid '3ea926e71350064b56218246617959aac536652c'
+  /vendor/danielstjules:
+    newFile: null
+    oldFile: !uuid '99eb699741c1d7386b7b4c7a785c9472cdf5233a'
+  /vendor/danielstjules/stringy:
+    newFile: null
+    oldFile: !uuid '9feaabadf96badf80ba8f53e29cd2171b641f60e'
+  /vendor/danielstjules/stringy/CHANGELOG.md:
+    newFile: null
+    oldFile: !uuid '3f135756ba2e7d643b74fe9fd40732a522e154d7'
+  /vendor/danielstjules/stringy/LICENSE.txt:
+    newFile: null
+    oldFile: !uuid '0b70302490bfb954f4a7b48f59f9bf6db54febfd'
+  /vendor/danielstjules/stringy/README.md:
+    newFile: null
+    oldFile: !uuid 'df48e39acb363de008490008c1ba8ca87da79c77'
+  /vendor/danielstjules/stringy/composer.json:
+    newFile: null
+    oldFile: !uuid '092989f4579479a16d52a9c33499d37a44a87135'
+  /vendor/danielstjules/stringy/src:
+    newFile: null
+    oldFile: !uuid 'b9aebd2458d03dfdf4c9ebad7901a83dec7d9483'
+  /vendor/danielstjules/stringy/src/Create.php:
+    newFile: null
+    oldFile: !uuid 'c6a2f44a92181b42c35ef5a43d4c400b06e07820'
+  /vendor/danielstjules/stringy/src/StaticStringy.php:
+    newFile: null
+    oldFile: !uuid '11f9a065dc32af496f307f003c1a20da72a02141'
+  /vendor/danielstjules/stringy/src/Stringy.php:
+    newFile: null
+    oldFile: !uuid 'ccb6f5aaf6d6baed4824c315e8c37a4a8195c5c4'
+  /vendor/mtdowling:
+    newFile: null
+    oldFile: !uuid '79413310d694284057a1af61b81c4d4b110ad11e'
+  /vendor/mtdowling/jmespath.php:
+    newFile: null
+    oldFile: !uuid '5b2b22307caa393f31fdab4b9fa5ace437925127'
+  /vendor/mtdowling/jmespath.php/CHANGELOG.md:
+    newFile: null
+    oldFile: !uuid 'd97dffb01fd1ac61b7487e4bc25eed59f4b822dc'
+  /vendor/mtdowling/jmespath.php/LICENSE:
+    newFile: null
+    oldFile: !uuid '5c970a421926698a60f5969e672d471a9d0fe48a'
+  /vendor/mtdowling/jmespath.php/README.rst:
+    newFile: null
+    oldFile: !uuid 'b65ee46653b7f3812e57f877e98c312628738935'
+  /vendor/mtdowling/jmespath.php/bin:
+    newFile: null
+    oldFile: !uuid 'daf95ff0499e9421447ff9565cb4730eca7c29fa'
+  /vendor/mtdowling/jmespath.php/bin/jp.php:
+    newFile: null
+    oldFile: !uuid 'c8433b589d843948031ff4eef9a10897ca657ba2'
+  /vendor/mtdowling/jmespath.php/bin/perf.php:
+    newFile: null
+    oldFile: !uuid 'aa9395922ed3d51d844443d930c3b8ab78532040'
+  /vendor/mtdowling/jmespath.php/composer.json:
+    newFile: null
+    oldFile: !uuid '6b70068369b77b036cbeb6e37e1ad44b8e927074'
+  /vendor/mtdowling/jmespath.php/src:
+    newFile: null
+    oldFile: !uuid '756fb1b16ae9eafb97f3978a532fd45ba4758286'
+  /vendor/mtdowling/jmespath.php/src/AstRuntime.php:
+    newFile: null
+    oldFile: !uuid '03f5f1a1a47097fc422619220615fe259f9029ad'
+  /vendor/mtdowling/jmespath.php/src/CompilerRuntime.php:
+    newFile: null
+    oldFile: !uuid 'c26b09cc72d1c781a0d7a0bfd44c13af5a9f523b'
+  /vendor/mtdowling/jmespath.php/src/DebugRuntime.php:
+    newFile: null
+    oldFile: !uuid '4052561725d4aefb81bbd94a4578edf4642bbca4'
+  /vendor/mtdowling/jmespath.php/src/Env.php:
+    newFile: null
+    oldFile: !uuid 'b22cf25f9beca74ff4d82099ab21e2f7f5788121'
+  /vendor/mtdowling/jmespath.php/src/FnDispatcher.php:
+    newFile: null
+    oldFile: !uuid '0af3ca7411f412f5cb05644ab74b602d655f01c4'
+  /vendor/mtdowling/jmespath.php/src/JmesPath.php:
+    newFile: null
+    oldFile: !uuid 'd24e5160dd13b78d60f163603ae2fdb4ae18d148'
+  /vendor/mtdowling/jmespath.php/src/Lexer.php:
+    newFile: null
+    oldFile: !uuid 'c98ffb666607dce5544e668797037808bcdf747f'
+  /vendor/mtdowling/jmespath.php/src/Parser.php:
+    newFile: null
+    oldFile: !uuid '0733f20950c267609a14d23b37a5c4fc9d125b9f'
+  /vendor/mtdowling/jmespath.php/src/SyntaxErrorException.php:
+    newFile: null
+    oldFile: !uuid '68683d066403d904099077f7b0b00840e8ccd24f'
+  /vendor/mtdowling/jmespath.php/src/TreeCompiler.php:
+    newFile: null
+    oldFile: !uuid 'fe27f41a424b06cf44c1a73c91e4dcb097353698'
+  /vendor/mtdowling/jmespath.php/src/TreeInterpreter.php:
+    newFile: null
+    oldFile: !uuid '934c5060105d4914f2e2eb46a892c54d0e56b89b'
+  /vendor/mtdowling/jmespath.php/src/Utils.php:
+    newFile: null
+    oldFile: !uuid '9e69fef06656077bd66c2e36cff464efd2c24774'
+  /vendor/opis:
+    newFile: !uuid '559672b805feae47d014b82dc78be0acc4468fb8'
+    oldFile: null
+  /vendor/opis/closure:
+    newFile: !uuid 'eee2c4e1beafafb0bd2e267a5cd2021011ed290b'
+    oldFile: null
+  /vendor/opis/closure/CHANGELOG.md:
+    newFile: !uuid '16c9e3daed85998fd1203014a88ab09773bb20af'
+    oldFile: null
+  /vendor/opis/closure/LICENSE:
+    newFile: !uuid '9c0a19ba2a068a52af78df5a80cc7ce7706dbad3'
+    oldFile: null
+  /vendor/opis/closure/NOTICE:
+    newFile: !uuid 'ae5caa628632a13b6a2b285db5d12ebc7ca65d93'
+    oldFile: null
+  /vendor/opis/closure/README.md:
+    newFile: !uuid 'f5f3ad8cd9637a2793f020e9f09b46f397855178'
+    oldFile: null
+  /vendor/opis/closure/autoload.php:
+    newFile: !uuid '2354ea565ea7fa4e6ed9f1e01d59936d916902d8'
+    oldFile: null
+  /vendor/opis/closure/composer.json:
+    newFile: !uuid '5d7d77acfc3c0667ab5fa6db1533862c2613a60e'
+    oldFile: null
+  /vendor/opis/closure/functions.php:
+    newFile: !uuid '38dcb91ff9ecadb8266232d477afb293e70ac901'
+    oldFile: null
+  /vendor/opis/closure/src:
+    newFile: !uuid '822931283ab0ccdfca6fc7840e52cc5bf45cb48e'
+    oldFile: null
+  /vendor/opis/closure/src/Analyzer.php:
+    newFile: !uuid '9618b1c764853a404487f38babc29e6df2dc058d'
+    oldFile: null
+  /vendor/opis/closure/src/ClosureContext.php:
+    newFile: !uuid 'd8f13d9db93fabf409002020ce0dd9dd1375cf2d'
+    oldFile: null
+  /vendor/opis/closure/src/ClosureScope.php:
+    newFile: !uuid '3afd9b550d777d97f1391197549fe58d66dc5a09'
+    oldFile: null
+  /vendor/opis/closure/src/ClosureStream.php:
+    newFile: !uuid 'd77d97c829ff96362eb64249f3e65c904a06b6c7'
+    oldFile: null
+  /vendor/opis/closure/src/ISecurityProvider.php:
+    newFile: !uuid '54e2e20aedb42acd96ebaf6fe8c3e8ed4558d5ff'
+    oldFile: null
+  /vendor/opis/closure/src/ReflectionClosure.php:
+    newFile: !uuid '1f6a8322d9332b72beb81e7342c3d14ddd804891'
+    oldFile: null
+  /vendor/opis/closure/src/SecurityException.php:
+    newFile: !uuid 'b65f5cb83f617aea63a1bb284fb1cafc46fd9d79'
+    oldFile: null
+  /vendor/opis/closure/src/SecurityProvider.php:
+    newFile: !uuid '19529173a2d614db439e9d1363c19764787fe91b'
+    oldFile: null
+  /vendor/opis/closure/src/SelfReference.php:
+    newFile: !uuid '425edf275717c290d67aec3016fcf752fd04ae2b'
+    oldFile: null
+  /vendor/opis/closure/src/SerializableClosure.php:
+    newFile: !uuid '1025ff51b190c2d04341ba08110571b9b6ef3023'
+    oldFile: null
+  /vendor/php-di:
+    newFile: !uuid '0e38ce643b263f76584257a355cb53e5428f120c'
+    oldFile: null
+  /vendor/php-di/invoker:
+    newFile: !uuid 'b9ea05f476e70a324f4a39755c6b8f110dfaf9dd'
+    oldFile: null
+  /vendor/php-di/invoker/.github:
+    newFile: !uuid '2da43a2035bb5cfcce347d67ef2e0a4bd3424f72'
+    oldFile: null
+  /vendor/php-di/invoker/.github/CONTRIBUTING.md:
+    newFile: !uuid '7ff968f945ad4d5f9d3b1f1ab1699799653c90fb'
+    oldFile: null
+  /vendor/php-di/invoker/.github/FUNDING.yml:
+    newFile: !uuid '12bc4cdc3b647884a8902c52e7f3c5ef3b064ddc'
+    oldFile: null
+  /vendor/php-di/invoker/.github/pull_request_template.md:
+    newFile: !uuid '712d96fc035bdcb04fb87966351142ee64f6884a'
+    oldFile: null
+  /vendor/php-di/invoker/.github/workflows:
+    newFile: !uuid '3b8244f1705b1cabdc7b2eefb8e34494512f15de'
+    oldFile: null
+  /vendor/php-di/invoker/.github/workflows/ci.yml:
+    newFile: !uuid '33c81110f553499a02c1e0ed14800613bf1009ab'
+    oldFile: null
+  /vendor/php-di/invoker/.phpcs.xml.dist:
+    newFile: !uuid '9e33c112d76242b7deec2dc8af6e2f957d20d576'
+    oldFile: null
+  /vendor/php-di/invoker/CONTRIBUTING.md:
+    newFile: !uuid '852fd1aa3a115681fedf7f6cceb9c056177fb8be'
+    oldFile: null
+  /vendor/php-di/invoker/LICENSE:
+    newFile: !uuid 'b2b04161b1669ba0ca1cb076ef6a3fb605195388'
+    oldFile: null
+  /vendor/php-di/invoker/README.md:
+    newFile: !uuid '34bc22e786d97d9fab00e89f5d0fdf48a4745633'
+    oldFile: null
+  /vendor/php-di/invoker/composer.json:
+    newFile: !uuid 'e78e406ca3f09cc80a7d3ba00faf0688c5cae2ae'
+    oldFile: null
+  /vendor/php-di/invoker/doc:
+    newFile: !uuid '9d0a93e85fdf9b6133420efa6d18dbd7579ebed6'
+    oldFile: null
+  /vendor/php-di/invoker/doc/parameter-resolvers.md:
+    newFile: !uuid 'bfccb7f10e980293abfc5beae30aea19b0c18253'
+    oldFile: null
+  /vendor/php-di/invoker/src:
+    newFile: !uuid '7c24be1b33fc391d5f3ae524b3499c6264c6c7fc'
+    oldFile: null
+  /vendor/php-di/invoker/src/CallableResolver.php:
+    newFile: !uuid 'e3b11b28e1e4a8735ad6d476a4a732204e427b91'
+    oldFile: null
+  /vendor/php-di/invoker/src/Exception:
+    newFile: !uuid '304e7d1a1576476c3f0ce4c07129cc9ff1e24283'
+    oldFile: null
+  /vendor/php-di/invoker/src/Exception/InvocationException.php:
+    newFile: !uuid '90f6585e55bf7f8b1a808fba1e1ee95684635a60'
+    oldFile: null
+  /vendor/php-di/invoker/src/Exception/NotCallableException.php:
+    newFile: !uuid '7f6cb3cf1c6c3fb0e25ba895f644a239b201cb34'
+    oldFile: null
+  /vendor/php-di/invoker/src/Exception/NotEnoughParametersException.php:
+    newFile: !uuid 'c6a854298be2769699013a3d401c0968ca6d9ba2'
+    oldFile: null
+  /vendor/php-di/invoker/src/Invoker.php:
+    newFile: !uuid 'f7957b7fb388b5eb6ee9a17e5bcdc46da85299f3'
+    oldFile: null
+  /vendor/php-di/invoker/src/InvokerInterface.php:
+    newFile: !uuid '06f00644168a2c60fd7032327e8c1df5321f3921'
+    oldFile: null
+  /vendor/php-di/invoker/src/ParameterResolver:
+    newFile: !uuid '5aaeeb96fbbb73bd8a4b0b9ac1023098e088cbef'
+    oldFile: null
+  /vendor/php-di/invoker/src/ParameterResolver/AssociativeArrayResolver.php:
+    newFile: !uuid 'f3d9029ec8a4456be895e1a76613abbd76163761'
+    oldFile: null
+  /vendor/php-di/invoker/src/ParameterResolver/Container:
+    newFile: !uuid '225fb49f969cc8d9b626275a65f80a073d7eafe4'
+    oldFile: null
+  /vendor/php-di/invoker/src/ParameterResolver/Container/ParameterNameContainerResolver.php:
+    newFile: !uuid '126e14ccaf0011442765c033817a041640974c37'
+    oldFile: null
+  /vendor/php-di/invoker/src/ParameterResolver/Container/TypeHintContainerResolver.php:
+    newFile: !uuid '014956e9f756f089a9c0c8b7c0f540215dd6eeb1'
+    oldFile: null
+  /vendor/php-di/invoker/src/ParameterResolver/DefaultValueResolver.php:
+    newFile: !uuid '3fdf7b783055f01dbc4e7ceaca9ed96640b7cb9d'
+    oldFile: null
+  /vendor/php-di/invoker/src/ParameterResolver/NumericArrayResolver.php:
+    newFile: !uuid '07d8ece557980ba71789af2dd28efa2e3ce10763'
+    oldFile: null
+  /vendor/php-di/invoker/src/ParameterResolver/ParameterResolver.php:
+    newFile: !uuid '85046c36907a3b53e54a99e2df38bdb7efaf3773'
+    oldFile: null
+  /vendor/php-di/invoker/src/ParameterResolver/ResolverChain.php:
+    newFile: !uuid 'ec8f81faf0a11a0fb59bd76535a4a0a301a25d39'
+    oldFile: null
+  /vendor/php-di/invoker/src/ParameterResolver/TypeHintResolver.php:
+    newFile: !uuid '3ccc2e0393a910e6eff09a73c295fd2c63432b92'
+    oldFile: null
+  /vendor/php-di/invoker/src/Reflection:
+    newFile: !uuid '1bc993edd92ecc12c930b27985d9793dcfacb522'
+    oldFile: null
+  /vendor/php-di/invoker/src/Reflection/CallableReflection.php:
+    newFile: !uuid '3f19f33b79333373e605e5eee18c59d6db5eeaae'
+    oldFile: null
+  /vendor/php-di/php-di:
+    newFile: !uuid '2da6fe5bec4666ee1e299e8ab0ca89b3ba1197f7'
+    oldFile: null
+  /vendor/php-di/php-di/LICENSE:
+    newFile: !uuid 'c2b9aa4420c6d26dcff117f8d50107b45ed7ef07'
+    oldFile: null
+  /vendor/php-di/php-di/README.md:
+    newFile: !uuid '7993546db5fb06b54a7ac80a5de8c7f3ce220359'
+    oldFile: null
+  /vendor/php-di/php-di/change-log.md:
+    newFile: !uuid '94fe4e66d727e240f8b6d9c6634f07b56871ec13'
+    oldFile: null
+  /vendor/php-di/php-di/composer.json:
+    newFile: !uuid '0874f2d805f1159e3096791d181b20521af2ec2b'
+    oldFile: null
+  /vendor/php-di/php-di/src:
+    newFile: !uuid 'eb1a71b453cc209b551831215ddd8e653c848b12'
+    oldFile: null
+  /vendor/php-di/php-di/src/Annotation:
+    newFile: !uuid '02ab709dda21fc1dbd26ae116e5bfff2cce7bc70'
+    oldFile: null
+  /vendor/php-di/php-di/src/Annotation/Inject.php:
+    newFile: !uuid 'c0eef199d71bd0d36a457174f8408678b64a5422'
+    oldFile: null
+  /vendor/php-di/php-di/src/Annotation/Injectable.php:
+    newFile: !uuid 'ea159449cbf44c7f16226f3fbc732d5c74a0ba94'
+    oldFile: null
+  /vendor/php-di/php-di/src/CompiledContainer.php:
+    newFile: !uuid '31fc017fe2335aa62460284cc4b7edf66608869b'
+    oldFile: null
+  /vendor/php-di/php-di/src/Compiler:
+    newFile: !uuid '647914c1263975f63a47f09152a7adfa3b1189b4'
+    oldFile: null
+  /vendor/php-di/php-di/src/Compiler/Compiler.php:
+    newFile: !uuid '8abc32d693aea1ede0a0055328b209749e525810'
+    oldFile: null
+  /vendor/php-di/php-di/src/Compiler/ObjectCreationCompiler.php:
+    newFile: !uuid '9f19d4c0048ff29f0ceb9e0a746716c73cea3447'
+    oldFile: null
+  /vendor/php-di/php-di/src/Compiler/RequestedEntryHolder.php:
+    newFile: !uuid '68b5bc2dc617d40f2bde532341f2d5f7a366e7a8'
+    oldFile: null
+  /vendor/php-di/php-di/src/Compiler/Template.php:
+    newFile: !uuid 'e053639c8028208b2bf172c6cc7706524ec8a9dd'
+    oldFile: null
+  /vendor/php-di/php-di/src/Container.php:
+    newFile: !uuid 'a9c95de2dd8e43eadd4554f749e55754307f8c09'
+    oldFile: null
+  /vendor/php-di/php-di/src/ContainerBuilder.php:
+    newFile: !uuid '3ee747f43d29e27edbac7fe672a74e0407b6d083'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition:
+    newFile: !uuid '5b73201fa67522c885d94029c2bb7b74ed53620b'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/ArrayDefinition.php:
+    newFile: !uuid 'ef77100caa0331208742962758412c7a539588f0'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/ArrayDefinitionExtension.php:
+    newFile: !uuid 'b49487332826f3e2152e5086f1cc766fa3c5ca52'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/AutowireDefinition.php:
+    newFile: !uuid '25dc3ecbca349498ecf21fb183f9dd2506559c1c'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/DecoratorDefinition.php:
+    newFile: !uuid '44894855bf87039a6459c58f8755478063323fd2'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Definition.php:
+    newFile: !uuid '696838dc239234bea1f10acd2caed5322afc4e06'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Dumper:
+    newFile: !uuid 'bf04ac826341d80a05cd483246a69e3c5f655d07'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Dumper/ObjectDefinitionDumper.php:
+    newFile: !uuid 'b99695ff25644ec2eb02c0cd6428add13db27b27'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/EnvironmentVariableDefinition.php:
+    newFile: !uuid 'b2a80c3e420cc0bd545ad531c16ca214a5baa79a'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Exception:
+    newFile: !uuid 'e57fbca0f62a73c8a8024f08563646f5090d7c3e'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Exception/InvalidAnnotation.php:
+    newFile: !uuid '630c34a08b3f19e0bcc3085c39d673ae0d8018be'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Exception/InvalidDefinition.php:
+    newFile: !uuid 'f00d93ef5e3f70b9468ab0ff59ae3b7d3f99dc52'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/ExtendsPreviousDefinition.php:
+    newFile: !uuid '0b26933cb62dd5e20661c7b3d5390ddc02ddba7f'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/FactoryDefinition.php:
+    newFile: !uuid 'ed0936f005b4e2fd4da551a552115f6406fa49bf'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Helper:
+    newFile: !uuid '90dfaad17bc18a2e33460f2c8ca4e890803ddd22'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Helper/AutowireDefinitionHelper.php:
+    newFile: !uuid '8dfa4e2d5267f3f1b926d7187bb5fd0b1825f0bc'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Helper/CreateDefinitionHelper.php:
+    newFile: !uuid 'aeae071ca7b837f10428cd1afbae4b6f8feda7c6'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Helper/DefinitionHelper.php:
+    newFile: !uuid '327167e661f927fab6e3fcc2e7e3c97b8f0c9618'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Helper/FactoryDefinitionHelper.php:
+    newFile: !uuid '0a223197cc5866535825e2e4a96ce878eb495e81'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/InstanceDefinition.php:
+    newFile: !uuid '4c281c6edeb2a559cd3a96ff50c0dedb0164dc83'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/ObjectDefinition:
+    newFile: !uuid '9fbae930b0d3b5304388c9c7ab60690dabfb5681'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/ObjectDefinition.php:
+    newFile: !uuid '8d8d5b66858351f11b1543be9c98b9f88a9ca565'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/ObjectDefinition/MethodInjection.php:
+    newFile: !uuid '5fb67ce0a72f8eb76404b4bd8fd7db4dde3a6cc7'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/ObjectDefinition/PropertyInjection.php:
+    newFile: !uuid '307ba643da5de46dafb49d075a577e382cd6acc6'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Reference.php:
+    newFile: !uuid '5b4597a82db66549d56fbba74e1cfd49d189f1b4'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Resolver:
+    newFile: !uuid 'c941d2ca5df18e4b91bcc0ef8c2d76e5fac4178a'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Resolver/ArrayResolver.php:
+    newFile: !uuid '72d5ed4c0bd3873fcde95ffc966e5e3a3a07fcd6'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Resolver/DecoratorResolver.php:
+    newFile: !uuid '03585eae5bf9a6e1b3f92a39e738ffad9d72129e'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Resolver/DefinitionResolver.php:
+    newFile: !uuid '56b53834649ebf0c4cd05338bdcebddcad9bfb34'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Resolver/EnvironmentVariableResolver.php:
+    newFile: !uuid '77f5b927226cda6fa973adbcb2fbb791f67bacac'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Resolver/FactoryResolver.php:
+    newFile: !uuid 'c36a1aa7b40e490c047dd6bcd77a6b574e8d14ad'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Resolver/InstanceInjector.php:
+    newFile: !uuid '60ea24a3a595efb71a9ddaa8737f6bf9989b52a2'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Resolver/ObjectCreator.php:
+    newFile: !uuid '3f1f1e6246aaa3d36c4548200bb3d5561c80d7fa'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Resolver/ParameterResolver.php:
+    newFile: !uuid 'c9a4640eb58bd20bfcc67a4130ea8d46e82a4000'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Resolver/ResolverDispatcher.php:
+    newFile: !uuid '7c0edcc584d6f090f26f2212752d37d81026a2da'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/SelfResolvingDefinition.php:
+    newFile: !uuid '7452403898aee9189a826f2d62df2664ea83e202'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Source:
+    newFile: !uuid '9963c71fa0885b8f8057eeadb4e584a4a25b8d5f'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Source/AnnotationBasedAutowiring.php:
+    newFile: !uuid 'ee3273a04c6ef53555b3b4872368083fa4b73aac'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Source/Autowiring.php:
+    newFile: !uuid 'ae7682afb862ff3371a850de19d3b297a61ec5eb'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Source/DefinitionArray.php:
+    newFile: !uuid '88f2cacb79be2031a00c8d5c5cba9ad27824d536'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Source/DefinitionFile.php:
+    newFile: !uuid '0c6caffe4588d171562fafdc7814aeb71b3f576c'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Source/DefinitionNormalizer.php:
+    newFile: !uuid '99ea36bfe753c72e3efedfffc4cb0c59f5aeceb5'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Source/DefinitionSource.php:
+    newFile: !uuid '5aa95dd4b7c4c7efed4c42e98a13d43a669f2ce1'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Source/MutableDefinitionSource.php:
+    newFile: !uuid '04221741f9d2367c09bcb4be12c3f14338ba3434'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Source/NoAutowiring.php:
+    newFile: !uuid 'dda3e30c691517c17cd6585d9fd3b0ae315a7da4'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Source/ReflectionBasedAutowiring.php:
+    newFile: !uuid 'fdc3748215169fd886dcb8b0dcad6d9c2b6a4ab1'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Source/SourceCache.php:
+    newFile: !uuid '6487c2c0c0039900c8f58e0bad5e64a30a6c85fb'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/Source/SourceChain.php:
+    newFile: !uuid 'b82d618bdcb38990da8e308dd52bd0f8fe8bc799'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/StringDefinition.php:
+    newFile: !uuid '52207e76ebb8b4edc26004784464a432301d069f'
+    oldFile: null
+  /vendor/php-di/php-di/src/Definition/ValueDefinition.php:
+    newFile: !uuid 'd64758291adce4daf25bac211a8226756074cb91'
+    oldFile: null
+  /vendor/php-di/php-di/src/DependencyException.php:
+    newFile: !uuid '63b5fdd455f85eeb107cc24cdf0886e7a337b0cf'
+    oldFile: null
+  /vendor/php-di/php-di/src/Factory:
+    newFile: !uuid 'e72849ff9f603a60b254bca887023c0e6970c74f'
+    oldFile: null
+  /vendor/php-di/php-di/src/Factory/RequestedEntry.php:
+    newFile: !uuid '2f4d51e12dfa34971d5507594a33c0eed218b117'
+    oldFile: null
+  /vendor/php-di/php-di/src/FactoryInterface.php:
+    newFile: !uuid '59b410ff2e9f4d057b3779c9b5a3702acc9570b4'
+    oldFile: null
+  /vendor/php-di/php-di/src/Invoker:
+    newFile: !uuid '918914687b2c74db1f9678daa897d0b474b21766'
+    oldFile: null
+  /vendor/php-di/php-di/src/Invoker/DefinitionParameterResolver.php:
+    newFile: !uuid 'b17ebd9fd85a14be7364f4493784910b417ca8c0'
+    oldFile: null
+  /vendor/php-di/php-di/src/Invoker/FactoryParameterResolver.php:
+    newFile: !uuid 'f5ace8795aad5c999045460100c689fc5f172870'
+    oldFile: null
+  /vendor/php-di/php-di/src/NotFoundException.php:
+    newFile: !uuid '67dbacd214e3055400a25731b175e27090c429e4'
+    oldFile: null
+  /vendor/php-di/php-di/src/Proxy:
+    newFile: !uuid '48f3d90aeed9b960be4123277110881a6ada53c3'
+    oldFile: null
+  /vendor/php-di/php-di/src/Proxy/ProxyFactory.php:
+    newFile: !uuid '9894bd89f37e04eccfd0db678ee410ebc024d769'
+    oldFile: null
+  /vendor/php-di/php-di/src/functions.php:
+    newFile: !uuid '0504edb58dc5fd8390dafcb5a6b8195e898f0c82'
+    oldFile: null
+  /vendor/php-di/php-di/support.md:
+    newFile: !uuid '22dd39ae5ad2d09ae20b5e35f140ed31f4c5955a'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader:
+    newFile: !uuid '208e0a06a361650f2ba2fc844dfba09427b07922'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/.gitattributes:
+    newFile: !uuid '912292cf405522d9a655a5b58cea1abaf8c27f9b'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/.github:
+    newFile: !uuid 'd6394f5b6678ae9e5f2ee9cbe4c30fa1eed708f7'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/.github/workflows:
+    newFile: !uuid '44447dfabae4e6698a3504739f08e10f44f5d8c3'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/.github/workflows/ci.yml:
+    newFile: !uuid '5b7421d092295acb2b3e121ce77e8b51655e6ef5'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/.gitignore:
+    newFile: !uuid '9abe1357607774f29ed82b783b7ec1776db59a83'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/.phpcs.xml.dist:
+    newFile: !uuid '191db9686fec24ea2210b00e7ecbc1332cf7c937'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/LICENSE:
+    newFile: !uuid 'f3d2a026f12fa73917b2f5508a18fd5d7b20a4d3'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/README.md:
+    newFile: !uuid 'bfaa6c316e4a0c66f8c52a0a92df01307a17b214'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/composer.json:
+    newFile: !uuid '64d7262fa51921bcd90a0645f829454fe43df822'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/src:
+    newFile: !uuid '26792ab3e977ac4690b939cf6500da6ef5415eec'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/src/PhpDocReader:
+    newFile: !uuid '2bf56e6211632ef9abc2226ec1c37eea32564188'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/src/PhpDocReader/AnnotationException.php:
+    newFile: !uuid '1466a9bc3211d2b62ec4a03ca53b277c86ca1d5c'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/src/PhpDocReader/PhpDocReader.php:
+    newFile: !uuid 'f0fec54492a634799768b44ff08b90e9bea21bef'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/src/PhpDocReader/PhpParser:
+    newFile: !uuid '4033e811a6fa8257eee5f75fd4502e1bb808614a'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/src/PhpDocReader/PhpParser/TokenParser.php:
+    newFile: !uuid '1f6ec701881d16dc4612c9f8346e60cabd9dddee'
+    oldFile: null
+  /vendor/php-di/phpdoc-reader/src/PhpDocReader/PhpParser/UseStatementParser.php:
+    newFile: !uuid '39515df4ae6a80703d4730335b2d68c1a787c626'
+    oldFile: null
+  /vendor/pimple:
+    newFile: null
+    oldFile: !uuid '21a9ff13a5e8e6b2ba424a71b7a7760cbcc9fd3a'
+  /vendor/pimple/pimple:
+    newFile: null
+    oldFile: !uuid 'f9b82934e6a4fe6b1246aeebbbc133403314f167'
+  /vendor/pimple/pimple/.github:
+    newFile: null
+    oldFile: !uuid '560c0c7b96a5960a9f57800ecb35139c7fb1297e'
+  /vendor/pimple/pimple/.github/workflows:
+    newFile: null
+    oldFile: !uuid 'a5d63d41f017acb2deaa7b7f42e9d139453e2a83'
+  /vendor/pimple/pimple/.github/workflows/tests.yml:
+    newFile: null
+    oldFile: !uuid '09b67600c16f8dacaf627b6951b05bc703c7fcf7'
+  /vendor/pimple/pimple/.gitignore:
+    newFile: null
+    oldFile: !uuid 'a5c7ed6986c3c3cef7e28287ae10027f2db8bad8'
+  /vendor/pimple/pimple/.php_cs.dist:
+    newFile: null
+    oldFile: !uuid '2787bb4070095380703c37f58dbcab1fea152603'
+  /vendor/pimple/pimple/CHANGELOG:
+    newFile: null
+    oldFile: !uuid '08059e5e7a4cf7713ddcf30c7a5064051f6afefb'
+  /vendor/pimple/pimple/LICENSE:
+    newFile: null
+    oldFile: !uuid '3e2a9e1e6d226236afa9f5f8fffd78db265cd2b7'
+  /vendor/pimple/pimple/README.rst:
+    newFile: null
+    oldFile: !uuid '708183959c9da4d19d2a4cf1e94914b425b8c290'
+  /vendor/pimple/pimple/composer.json:
+    newFile: null
+    oldFile: !uuid 'ca6a58190c9831149548b454e9cdc174c90541a4'
+  /vendor/pimple/pimple/phpunit.xml.dist:
+    newFile: null
+    oldFile: !uuid '89902022a0eeb5d0bf9345423c69459d6a1b098c'
+  /vendor/pimple/pimple/src:
+    newFile: null
+    oldFile: !uuid 'f82ee43c60fa25438df4c5c2ac4ae74e9c5702e1'
+  /vendor/pimple/pimple/src/Pimple:
+    newFile: null
+    oldFile: !uuid 'd022822a25586083cb711c828a8a5804ac89bcdb'
+  /vendor/pimple/pimple/src/Pimple/Container.php:
+    newFile: null
+    oldFile: !uuid '586a0b77de354030db2be33a16d0c0b4ef233322'
+  /vendor/pimple/pimple/src/Pimple/Exception:
+    newFile: null
+    oldFile: !uuid '1bbe4a9c3ac63663394e517f43bc38fa64beacbf'
+  /vendor/pimple/pimple/src/Pimple/Exception/ExpectedInvokableException.php:
+    newFile: null
+    oldFile: !uuid '7228421b15ad44a729bec2f277a5890fe6fea908'
+  /vendor/pimple/pimple/src/Pimple/Exception/FrozenServiceException.php:
+    newFile: null
+    oldFile: !uuid 'e4d2f6d366aed87cd68de558b257b7e16e216124'
+  /vendor/pimple/pimple/src/Pimple/Exception/InvalidServiceIdentifierException.php:
+    newFile: null
+    oldFile: !uuid '91e82f98c3f87b67771e9f3460b1fd1087a6e9dd'
+  /vendor/pimple/pimple/src/Pimple/Exception/UnknownIdentifierException.php:
+    newFile: null
+    oldFile: !uuid 'fb6b626e25758e80566fd962062e1aeb80cad25f'
+  /vendor/pimple/pimple/src/Pimple/Psr11:
+    newFile: null
+    oldFile: !uuid '4d223fb0672acbdec45bcfb73dcfc4849ee3e82e'
+  /vendor/pimple/pimple/src/Pimple/Psr11/Container.php:
+    newFile: null
+    oldFile: !uuid 'e18592ebcac20503ca9bd617fb7db3a10814cf2f'
+  /vendor/pimple/pimple/src/Pimple/Psr11/ServiceLocator.php:
+    newFile: null
+    oldFile: !uuid '714b8826ae0caddd0d21d412db2082dbc98a7402'
+  /vendor/pimple/pimple/src/Pimple/ServiceIterator.php:
+    newFile: null
+    oldFile: !uuid 'ebafac16ae33b179078887543ededa72441e82a1'
+  /vendor/pimple/pimple/src/Pimple/ServiceProviderInterface.php:
+    newFile: null
+    oldFile: !uuid 'abf90d82e1f1fbd8acd6fb1c797ebc96fea5e0ae'
+  /vendor/pimple/pimple/src/Pimple/Tests:
+    newFile: null
+    oldFile: !uuid 'ca2cb1b0e6d990e4f6adde7ee929a350896952d0'
+  /vendor/pimple/pimple/src/Pimple/Tests/Fixtures:
+    newFile: null
+    oldFile: !uuid 'fe8b21db3af65565e6c61507a54b1ef1fbd5d842'
+  /vendor/pimple/pimple/src/Pimple/Tests/Fixtures/Invokable.php:
+    newFile: null
+    oldFile: !uuid 'aba453bfc6e11764ee098ea2a3467c2ac017e2f6'
+  /vendor/pimple/pimple/src/Pimple/Tests/Fixtures/NonInvokable.php:
+    newFile: null
+    oldFile: !uuid '33cd4e548640c088a68babebe0f10ddc85540ee4'
+  /vendor/pimple/pimple/src/Pimple/Tests/Fixtures/PimpleServiceProvider.php:
+    newFile: null
+    oldFile: !uuid 'f6ca0a8dc685ca58c4e16e541c8ac740c4526375'
+  /vendor/pimple/pimple/src/Pimple/Tests/Fixtures/Service.php:
+    newFile: null
+    oldFile: !uuid 'd71b184ddf7f104a0c75d64d6330c5e0ef5b6dfc'
+  /vendor/pimple/pimple/src/Pimple/Tests/PimpleServiceProviderInterfaceTest.php:
+    newFile: null
+    oldFile: !uuid '097a7fd96f6ec896a4d771cd02582b821b2dca29'
+  /vendor/pimple/pimple/src/Pimple/Tests/PimpleTest.php:
+    newFile: null
+    oldFile: !uuid 'ffa50a6a74dbc4c1f547a68c8994cadff786a5ec'
+  /vendor/pimple/pimple/src/Pimple/Tests/Psr11:
+    newFile: null
+    oldFile: !uuid '5d2b4b813d13097bbf4946c7ee2024c9a470bd49'
+  /vendor/pimple/pimple/src/Pimple/Tests/Psr11/ContainerTest.php:
+    newFile: null
+    oldFile: !uuid 'd47b9c3f009e0a84627056595ced557a9efbdf99'
+  /vendor/pimple/pimple/src/Pimple/Tests/Psr11/ServiceLocatorTest.php:
+    newFile: null
+    oldFile: !uuid 'bd2d335be67374063cb6b270936c556832cf2a92'
+  /vendor/pimple/pimple/src/Pimple/Tests/ServiceIteratorTest.php:
+    newFile: null
+    oldFile: !uuid '2bb935f312ab09545cc2faba242e7634531b8e71'
+  /vendor/psr:
+    newFile: !uuid '08bb9c4c75585f6243a10a0a56539f77c2a6b865'
+    oldFile: !uuid 'aefa3d5499a3146da71803b66ce80bfcb48d3329'
+  /vendor/psr/event-dispatcher:
+    newFile: !uuid '6414ebc3e8c0a3bdde04e390cbe1c013994466ae'
+    oldFile: null
+  /vendor/psr/event-dispatcher/.editorconfig:
+    newFile: !uuid '164f092d66af0ce1153a2f07554183b05581367a'
+    oldFile: null
+  /vendor/psr/event-dispatcher/.gitignore:
+    newFile: !uuid '3a9875b460f3bab5c185900528ba5efe1a18de33'
+    oldFile: null
+  /vendor/psr/event-dispatcher/LICENSE:
+    newFile: !uuid '3f1559b2ad6a91d451af17c73208f58984d08e66'
+    oldFile: null
+  /vendor/psr/event-dispatcher/README.md:
+    newFile: !uuid '294214afb76a71b0ba11ffaf5901652b75dc027b'
+    oldFile: null
+  /vendor/psr/event-dispatcher/composer.json:
+    newFile: !uuid '667a7144873167575c68b3adab7c9382206b296e'
+    oldFile: null
+  /vendor/psr/event-dispatcher/src:
+    newFile: !uuid '187d63ab98709c0685890329cb2125fc758fa685'
+    oldFile: null
+  /vendor/psr/event-dispatcher/src/EventDispatcherInterface.php:
+    newFile: !uuid '4306fa91560605ee1419f4535275dea32db19e04'
+    oldFile: null
+  /vendor/psr/event-dispatcher/src/ListenerProviderInterface.php:
+    newFile: !uuid 'bdacb6e9c6fa98a582f46f25e5360cbdb350e421'
+    oldFile: null
+  /vendor/psr/event-dispatcher/src/StoppableEventInterface.php:
+    newFile: !uuid '595508164673a7974a32509fc7605a6d6f8941c4'
+    oldFile: null
+  /vendor/ramsey:
+    newFile: !uuid '0e458292c04309743fe46e416ea065837b300136'
+    oldFile: !uuid '7942d9d60f898f487b6e950917d113438cbcc8b0'
+  /vendor/ramsey/collection:
+    newFile: !uuid 'e3269e500f57163871999fd5488d46eed09ad425'
+    oldFile: !uuid 'c8bbaab2a8b8c4741cc350426b69b17acd4b0339'
+  /vendor/ramsey/collection/bin:
+    newFile: null
+    oldFile: !uuid 'b54d3536d2251d9f7913834adb4e8ba341754592'
+  /vendor/ramsey/collection/bin/README.md:
+    newFile: null
+    oldFile: !uuid '9124dd77ebde2e15276ff1bea1fa742fdb0702b6'
+  /vendor/services.php:
+    newFile: !uuid '3254fbbd06a960c793440b693ac22ee8ba622a2b'
+    oldFile: !uuid '41a35c44abee7817ec2b7dea2dcb4f974f2d5649'
+  /vendor/songshenzong:
+    newFile: null
+    oldFile: !uuid '52833d62f77a6cc8e0e5a4388485118f6aa3b26a'
+  /vendor/songshenzong/support:
+    newFile: null
+    oldFile: !uuid 'dfd14fefd263d8780423ea4fd091485119f8521c'
+  /vendor/songshenzong/support/.gitignore:
+    newFile: null
+    oldFile: !uuid 'e8144b267c1a15c1c7dca1c7f6c035e2d7afd7fb'
+  /vendor/songshenzong/support/.travis.yml:
+    newFile: null
+    oldFile: !uuid '5fc36f964e75daeb83a70c402f479dc0acfa1ac7'
+  /vendor/songshenzong/support/CHANGELOG.md:
+    newFile: null
+    oldFile: !uuid 'ab009bf680c371e812b149f324d72e640d312324'
+  /vendor/songshenzong/support/LICENSE.txt:
+    newFile: null
+    oldFile: !uuid '6bdfed4040263f6a6f53971c742679f25da8051b'
+  /vendor/songshenzong/support/README.md:
+    newFile: null
+    oldFile: !uuid 'ca217d429e77c04d9c983cfa412343681663f244'
+  /vendor/songshenzong/support/composer.json:
+    newFile: null
+    oldFile: !uuid '61da3c709a3a683cf34231518cb0906e3087972c'
+  /vendor/songshenzong/support/phpunit.xml:
+    newFile: null
+    oldFile: !uuid 'ee3926d290deaa43f60a91c751341d0d28d2d9b7'
+  /vendor/songshenzong/support/src:
+    newFile: null
+    oldFile: !uuid '8a63466ecd5c65b5c2a70437cf6a146c3b328b93'
+  /vendor/songshenzong/support/src/Arrays.php:
+    newFile: null
+    oldFile: !uuid '910e2c735b8399407816e9cadc57118e709252d6'
+  /vendor/songshenzong/support/src/BashEcho.php:
+    newFile: null
+    oldFile: !uuid '35ca0d5e128879eb933c25b521029cb39a11625e'
+  /vendor/songshenzong/support/src/BashEchoHelpers.php:
+    newFile: null
+    oldFile: !uuid '372d00630376da9734f64f738cddcb1c4757a1e2'
+  /vendor/songshenzong/support/src/Env.php:
+    newFile: null
+    oldFile: !uuid 'de9002a9ac817258c84348191c9ea1f8e709154a'
+  /vendor/songshenzong/support/src/OS.php:
+    newFile: null
+    oldFile: !uuid '7af044e3d488e30e9be2e8e2815d52a19eea3ff8'
+  /vendor/songshenzong/support/src/Strings.php:
+    newFile: null
+    oldFile: !uuid 'a5cb566c76183a1c7c155580a98d6eac62dae9ed'
+  /vendor/songshenzong/support/src/StringsFacade.php:
+    newFile: null
+    oldFile: !uuid '3b8d1d5f423fcf9348746bb121d80d11ee2960ed'
+  /vendor/songshenzong/support/src/StringsHelpers.php:
+    newFile: null
+    oldFile: !uuid 'bc4b13dc5598df3770d0f332b9f292430888423e'
+  /vendor/songshenzong/support/src/StringsServiceProvider.php:
+    newFile: null
+    oldFile: !uuid '1145f4778b0ef25563d756ccf2d39a2e9579ed4b'
+  /vendor/songshenzong/support/src/Time.php:
+    newFile: null
+    oldFile: !uuid '82bd1a1376f0495bd3f4d49067006df108e4a7ef'
+  /vendor/songshenzong/support/src/Traits:
+    newFile: null
+    oldFile: !uuid '4402b2e01f9b6a8669182b75d1b4df1afe7e4fcb'
+  /vendor/songshenzong/support/src/Traits/Str.php:
+    newFile: null
+    oldFile: !uuid '29f44a3866bab85049db129d4d55220b3725e324'
+  /vendor/songshenzong/support/src/Traits/Uri.php:
+    newFile: null
+    oldFile: !uuid '02e75665f377eb95aeb1193b9ca49bbd7764c62a'
+  /vendor/songshenzong/support/tests:
+    newFile: null
+    oldFile: !uuid 'eb1c778f658e1fbad0b0c538a707c8b10c934ba9'
+  /vendor/songshenzong/support/tests/Core:
+    newFile: null
+    oldFile: !uuid '3b76ac572c5d598664e92eb3f4e5258475770ad5'
+  /vendor/songshenzong/support/tests/Core/EchoBashTest.php:
+    newFile: null
+    oldFile: !uuid '7cefe0aaa369beaa9d160ca4766c232e59efcc47'
+  /vendor/songshenzong/support/tests/Core/StrTest.php:
+    newFile: null
+    oldFile: !uuid 'd85e31fff21dcecae11ada2e827066f657ad5e52'
+  /vendor/songshenzong/support/tests/OSTest.php:
+    newFile: null
+    oldFile: !uuid '301a45ce632ac871e6e3f91942afb37d4eb01ab7'
+  /vendor/songshenzong/support/tests/TimeTest.php:
+    newFile: null
+    oldFile: !uuid '99610c3077531cc636b524d41c312e03e119957f'
+  /vendor/songshenzong/support/tests/bootstrap.php:
+    newFile: null
+    oldFile: !uuid 'fefd973afa965296254bfd6e1778305a620d5784'
+  /vendor/xin:
+    newFile: null
+    oldFile: !uuid 'ad2b8bcc3668688f34904dd9f4617607c6a42fb7'
+  /vendor/xin/container:
+    newFile: null
+    oldFile: !uuid '36f7e38729f56e5bd29743cf925bc48a9cb0f04a'
+  /vendor/xin/container/composer.json:
+    newFile: null
+    oldFile: !uuid '24c933394479178a2dffbd6d0ee1a26b16320e12'
+  /vendor/xin/container/src:
+    newFile: null
+    oldFile: !uuid '1025e788285192b4d98cf3a33b0582607a3434bb'
+  /vendor/xin/container/src/AssocContainer.php:
+    newFile: null
+    oldFile: !uuid '995b9243d1a55322b07819accf56520b52d577c2'
+  /vendor/xin/container/src/Container.php:
+    newFile: null
+    oldFile: !uuid '0d3bbb2f1a0320770f397bf8f97b82ac617ab60a'
+  /vendor/xin/container/src/ContainerException.php:
+    newFile: null
+    oldFile: !uuid 'b15b21355b7ac225fdc531679ee00ad1da0f9579'
+  /vendor/xin/container/src/NotFoundException.php:
+    newFile: null
+    oldFile: !uuid '6c68ad9589cfdb4e7f6f1573ab0ca3a7a6810465'
+  /vendor/xin/container/src/ProviderContainer.php:
+    newFile: null
+    oldFile: !uuid '297c44d3d2e7e6d4b509447685eeb95925a22c5e'
+  /vendor/xin/container/src/ProviderInterface.php:
+    newFile: null
+    oldFile: !uuid '22c0f8875256349a0b8d77ec157cf2216cb46614'
+  /vendor/xin/container/src/traits:
+    newFile: null
+    oldFile: !uuid '3b8163cfeb5f472597d2e0d7b220124db9548765'
+  /vendor/xin/container/src/traits/AssocContainer.php:
+    newFile: null
+    oldFile: !uuid '3fe99d778133503b160347be3501a491b256308b'
+  /vendor/xin/container/src/traits/ProviderContainer.php:
+    newFile: null
+    oldFile: !uuid '7e574d11b8eb07ba55708785dbb242bb3f6cbb29'
+  /vendor/xin/container/tests:
+    newFile: null
+    oldFile: !uuid '229f02bb24b2f512795981679143434233d642bf'
+  /vendor/xin/container/tests/basic.php:
+    newFile: null
+    oldFile: !uuid '010170d74a3c9bb98c568cd6862c0a91ca4198f4'
+  /vendor/xin/container/tests/provider.php:
+    newFile: null
+    oldFile: !uuid '4299354d36b20a7c43d7daa8eb83d8f6f0eb7b69'
+  /vendor/xin/helper:
+    newFile: null
+    oldFile: !uuid '6e277333718cc40b5356c13a1659440f22bdd87a'
+  /vendor/xin/helper/composer.json:
+    newFile: null
+    oldFile: !uuid '403e8424d61ce6cc1ad9e22c13c8a1b7fb910ac5'
+  /vendor/xin/helper/src:
+    newFile: null
+    oldFile: !uuid '00972d119a3cca4364a7a1e1d7b5371115746050'
+  /vendor/xin/helper/src/Arr.php:
+    newFile: null
+    oldFile: !uuid '1bd4106e07b9f321b7811a31d8edff3691c8b0d8'
+  /vendor/xin/helper/src/File.php:
+    newFile: null
+    oldFile: !uuid 'bae62d5b0c7a41acccaa77d70dcb79ed6be2c749'
+  /vendor/xin/helper/src/Func.php:
+    newFile: null
+    oldFile: !uuid '72ad6800b1d634690f85792ffe4f4346f818f653'
+  /vendor/xin/helper/src/Num.php:
+    newFile: null
+    oldFile: !uuid 'ba8247162a50486b375bf49c50331d47988a7f97'
+  /vendor/xin/helper/src/Position.php:
+    newFile: null
+    oldFile: !uuid '7b1f1c25b1562bc5d6aefaa6c38751cb6497541b'
+  /vendor/xin/helper/src/Regex.php:
+    newFile: null
+    oldFile: !uuid 'b61657d5be82e535b7eae80100e0342783b4bb9c'
+  /vendor/xin/helper/src/Secure.php:
+    newFile: null
+    oldFile: !uuid 'dae6e71b8d81d867918691959962e000d666b1c3'
+  /vendor/xin/helper/src/Server.php:
+    newFile: null
+    oldFile: !uuid '3b5d21b8cca0a4bb6667ff2d4f36a6392b27889d'
+  /vendor/xin/helper/src/Str.php:
+    newFile: null
+    oldFile: !uuid '4c16f6cfa01bee65eab0222e70fd768929c8e7a2'
+  /vendor/xin/helper/src/Time.php:
+    newFile: null
+    oldFile: !uuid '51c0925726580d03ee4a78107c9a0f37c2166614'
+  /vendor/xin/helper/src/Version.php:
+    newFile: null
+    oldFile: !uuid 'd5582c3003f89414a1865cf81d43563f5765e363'
+  /vendor/xin/helper/src/name_config.php:
+    newFile: null
+    oldFile: !uuid 'a937cdae04fd8028b860c003785a3dea91b059b8'
+  /vendor/yansongda:
+    newFile: !uuid '31a49d0cd29c39adf78c90364528fcc5bfd639ab'
+    oldFile: null
+  /vendor/yansongda/pay:
+    newFile: !uuid '44976f820de1add6003757d1fa0a25dc54899719'
+    oldFile: null
+  /vendor/yansongda/pay/CHANGELOG.md:
+    newFile: !uuid '6e7fe7fac1e528584a197717992f62b284cfe0de'
+    oldFile: null
+  /vendor/yansongda/pay/LICENSE:
+    newFile: !uuid '501400d5b85d87fc61c028b83bf23be7eb9b2a77'
+    oldFile: null
+  /vendor/yansongda/pay/README.md:
+    newFile: !uuid '230ec1b04115c3ad00389a4ebbc8a729ff94fb2c'
+    oldFile: null
+  /vendor/yansongda/pay/composer.json:
+    newFile: !uuid '1f9876df49c4fe6b17b6a5f8689984abcd217b24'
+    oldFile: null
+  /vendor/yansongda/pay/phpstan.neon:
+    newFile: !uuid 'b3bb919c5e4cb73ae8c555e8ecb0050a1bc7cdd7'
+    oldFile: null
+  /vendor/yansongda/pay/src:
+    newFile: !uuid 'b286702c3ed4ffde48a1a65ef5b88766c1e69d14'
+    oldFile: null
+  /vendor/yansongda/pay/src/Contract:
+    newFile: !uuid '76cccc12c7b1372178c87e1599abc8e6d90794a0'
+    oldFile: null
+  /vendor/yansongda/pay/src/Contract/ConfigInterface.php:
+    newFile: !uuid '5b0cf67ac9ea6b2de2f6659792ca5956d61490b3'
+    oldFile: null
+  /vendor/yansongda/pay/src/Contract/ContainerInterface.php:
+    newFile: !uuid 'b385d0501fc62c38672f64091ef7bc86cae6b96f'
+    oldFile: null
+  /vendor/yansongda/pay/src/Contract/EventDispatcherInterface.php:
+    newFile: !uuid '9c2368de0cb14320d62eacabfdce7f06656ce021'
+    oldFile: null
+  /vendor/yansongda/pay/src/Contract/HttpClientInterface.php:
+    newFile: !uuid 'ee516321d604fad459523ba5a8aac19a7001e122'
+    oldFile: null
+  /vendor/yansongda/pay/src/Contract/LoggerInterface.php:
+    newFile: !uuid '47f5d9bcbed83ae39ab07f36ff9bbb6219b2b99a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Contract/ParserInterface.php:
+    newFile: !uuid 'bc5942ea0921713cf8ad921264708e6d0cd623a0'
+    oldFile: null
+  /vendor/yansongda/pay/src/Contract/PluginInterface.php:
+    newFile: !uuid '979a5e0a0953845e927b7e3b65f9df77d5a638fb'
+    oldFile: null
+  /vendor/yansongda/pay/src/Contract/ProviderInterface.php:
+    newFile: !uuid '7e6671c33f5ed69007bd1565436ebef5cd34902d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Contract/ServiceProviderInterface.php:
+    newFile: !uuid '53ce7d1ceeae735602b8174daddc3f197cef8fb2'
+    oldFile: null
+  /vendor/yansongda/pay/src/Contract/ShortcutInterface.php:
+    newFile: !uuid '24e6e33d1acd47ab55d1117fe482768a22534072'
+    oldFile: null
+  /vendor/yansongda/pay/src/Event:
+    newFile: !uuid '36c7f6bd8ce3d6ad2ba59fd372a106bbcecb37a6'
+    oldFile: null
+  /vendor/yansongda/pay/src/Event.php:
+    newFile: !uuid '86cb965238a67438275399c1b919a972ef05e3f0'
+    oldFile: null
+  /vendor/yansongda/pay/src/Event/ApiRequested.php:
+    newFile: !uuid 'c5539ca25428ea4f055db34be2ad49e9e7bff2cb'
+    oldFile: null
+  /vendor/yansongda/pay/src/Event/ApiRequesting.php:
+    newFile: !uuid 'f5f5db770c361fc22a126ab996a2217c045cd288'
+    oldFile: null
+  /vendor/yansongda/pay/src/Event/CallbackReceived.php:
+    newFile: !uuid 'fc763cd68d523a4c7f88de529b46ca1664012373'
+    oldFile: null
+  /vendor/yansongda/pay/src/Event/Event.php:
+    newFile: !uuid '7947c1ece8ad1fe4b6b28b283ba39dfb0064fcb9'
+    oldFile: null
+  /vendor/yansongda/pay/src/Event/MethodCalled.php:
+    newFile: !uuid 'f83b73f4002fc7b7f400c12fd0a7de60fac7b3ee'
+    oldFile: null
+  /vendor/yansongda/pay/src/Event/PayFinish.php:
+    newFile: !uuid 'b913ca4c35ea89c760b1e7141468e6e333da20f4'
+    oldFile: null
+  /vendor/yansongda/pay/src/Event/PayStarted.php:
+    newFile: !uuid 'b60b6f9a9086c0b530fb4460ed67b9d5e2c9e15a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Exception:
+    newFile: !uuid '68e766bce43143f42cc18bf7e5c02c902d9c1790'
+    oldFile: null
+  /vendor/yansongda/pay/src/Exception/ContainerException.php:
+    newFile: !uuid '7ac9c76d6c291ed60bd1913b4e7d4d94aad84b26'
+    oldFile: null
+  /vendor/yansongda/pay/src/Exception/ContainerNotFoundException.php:
+    newFile: !uuid '12bebff0257fa807f29357e9d0bbf27ad6e2ba87'
+    oldFile: null
+  /vendor/yansongda/pay/src/Exception/Exception.php:
+    newFile: !uuid 'e1f5231d564ae0f71a98eac216b139561b30406b'
+    oldFile: null
+  /vendor/yansongda/pay/src/Exception/InvalidConfigException.php:
+    newFile: !uuid '7f4395f5bcda3ead7a46b74ce423051792fa8165'
+    oldFile: null
+  /vendor/yansongda/pay/src/Exception/InvalidParamsException.php:
+    newFile: !uuid '4574f33a2f40096ac4d342b7e459b5dd0bb8d2be'
+    oldFile: null
+  /vendor/yansongda/pay/src/Exception/InvalidResponseException.php:
+    newFile: !uuid 'cf1e535d9ac2562cc59a94f56d402068be9ccc91'
+    oldFile: null
+  /vendor/yansongda/pay/src/Exception/ServiceException.php:
+    newFile: !uuid '84d058b51ebe7300bff88b4bce088aeb7fe5bd26'
+    oldFile: null
+  /vendor/yansongda/pay/src/Exception/ServiceNotFoundException.php:
+    newFile: !uuid 'f33c69337f73321ca163e82b388e8c9614731804'
+    oldFile: null
+  /vendor/yansongda/pay/src/Functions.php:
+    newFile: !uuid '01be2bdcf11aca935c92783789eab3ddffc4714f'
+    oldFile: null
+  /vendor/yansongda/pay/src/Logger.php:
+    newFile: !uuid 'ac8f0db71464d79de78fc9ec901a206041980db4'
+    oldFile: null
+  /vendor/yansongda/pay/src/Parser:
+    newFile: !uuid 'fbb0aff93f836b0f8137e1fef72018b15ede3d1c'
+    oldFile: null
+  /vendor/yansongda/pay/src/Parser/ArrayParser.php:
+    newFile: !uuid '7c1f5ead4ea94a3dd93cc2e860531b82908f9a6b'
+    oldFile: null
+  /vendor/yansongda/pay/src/Parser/CollectionParser.php:
+    newFile: !uuid '485b462deff2cf4e67c48a0b31f93b8f7f82f057'
+    oldFile: null
+  /vendor/yansongda/pay/src/Parser/NoHttpRequestParser.php:
+    newFile: !uuid '3b8004588eaeb68da87cfc6e27261119bbe60977'
+    oldFile: null
+  /vendor/yansongda/pay/src/Parser/OriginResponseParser.php:
+    newFile: !uuid '0d58b8689fe9c603f645ed816178780f542ba871'
+    oldFile: null
+  /vendor/yansongda/pay/src/Parser/ResponseParser.php:
+    newFile: !uuid 'c4f2379684398695bb273d91d08de6335ba682b6'
+    oldFile: null
+  /vendor/yansongda/pay/src/Pay.php:
+    newFile: !uuid '092f677ea988c7e1ea962bacc91bb79136b71bbe'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin:
+    newFile: !uuid '7cf3ace4c8a9379cfd434d83ddbfef792de360d4'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay:
+    newFile: !uuid 'b553182b7a0df2c2e79271787f7acca12f217044'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/CallbackPlugin.php:
+    newFile: !uuid 'd755a67ffe4980473fb0997a4eebfbc5199d4e1a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Data:
+    newFile: !uuid 'c3c58d2a4dc90bfc049114aead1dd0a693e5060d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Data/BillDownloadUrlQueryPlugin.php:
+    newFile: !uuid '2e9eee227624fde66d82fd6e676d9d17451f0624'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Data/BillEreceiptApplyPlugin.php:
+    newFile: !uuid 'cc95751f5f264affb5ffa30df89e45171621bd72'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Data/BillEreceiptQueryPlugin.php:
+    newFile: !uuid '64d91714330c971d62886b0cdde7f198ca5065cb'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp:
+    newFile: !uuid '6a22b7758f8a62fcf242293e720824300a494104'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp/PdeductBillStatusPlugin.php:
+    newFile: !uuid '1e80cdc622e10b97110f2694830d332ad9a8a077'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp/PdeductPayPlugin.php:
+    newFile: !uuid 'b41e3af3ec789d31b412f3f2236a9c9b61106fa4'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp/PdeductSignAddPlugin.php:
+    newFile: !uuid '04f8fe042ef1a2d4af7f85003b8725ffd53449cb'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Ebpp/PdeductSignCancelPlugin.php:
+    newFile: !uuid '866021ad65e2a85dc8fa13115ac30bc91930b02a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund:
+    newFile: !uuid '0287ec7449af22c3591c7ae2c75e45ac61b46f9f'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/AccountQueryPlugin.php:
+    newFile: !uuid '1a18134423c55655bb2692832fca1c3191eb0a92'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/AuthOrderFreezePlugin.php:
+    newFile: !uuid '574ee3a3d54a4925dd53d7bc325e00bdb55ebbe1'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/AuthOrderUnfreezePlugin.php:
+    newFile: !uuid '81ef5f927241c8d99f5ee87775d812649c5794ad'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransCommonQueryPlugin.php:
+    newFile: !uuid '9897f7f59520d6c8521605164ed70d17993217e9'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransOrderQueryPlugin.php:
+    newFile: !uuid '5f493823df44f13dd596b66ad0c20d22054ba1e8'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransPagePayPlugin.php:
+    newFile: !uuid 'b3ad4a639df172098f942d291700e06dee921be8'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransTobankTransferPlugin.php:
+    newFile: !uuid '394584cb3c9b8f31367afa78d5a20a47d82531c9'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Fund/TransUniTransferPlugin.php:
+    newFile: !uuid 'd75c932122f27452bc300f9b4ef1bcedfe7d24db'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/GeneralPlugin.php:
+    newFile: !uuid 'a888818e8913434286310e6cd5d6150e5fe9bbf7'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/HtmlResponsePlugin.php:
+    newFile: !uuid '898be61ac69a1985fd681b83a19f3e1621488040'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/LaunchPlugin.php:
+    newFile: !uuid 'f8b412f70f14161822b110cd0d17da2e8667e54c'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/PreparePlugin.php:
+    newFile: !uuid 'd58c00c7d664ffc24d2b153dc83cbce3d4871f63'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/RadarPlugin.php:
+    newFile: !uuid 'dbb81f7beffb539135ce84e09d04dd1a7938e45f'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut:
+    newFile: !uuid 'f4dea9f6feb45da1f9c8c1b1cbd621b3e0caeed4'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/AppShortcut.php:
+    newFile: !uuid 'd40509c606eb2e5126435baeb10a25d2026e63be'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/CancelShortcut.php:
+    newFile: !uuid '752ac23c54c7569fbf6541e7b197b621bb75c017'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/CloseShortcut.php:
+    newFile: !uuid '333cae651731911c13fe9585f46358505074e161'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/MiniShortcut.php:
+    newFile: !uuid 'c25e5904ff4836e45dd7db9fda79dbd1f4a6460c'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/PosShortcut.php:
+    newFile: !uuid '4618673f28e57e8f06622a17d9847839356dfe22'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/QueryShortcut.php:
+    newFile: !uuid '20b221d3c73e56a713fe346fbeafcc5c301620c6'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/RefundShortcut.php:
+    newFile: !uuid 'd1981c2ce8795a7fd5ae3102b293409734eab710'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/ScanShortcut.php:
+    newFile: !uuid '11488d57f00b979bf6d08613eb7e429adec9d365'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/TransferShortcut.php:
+    newFile: !uuid '94d9ae2dfca12d03743d5638444aa943e2996f7f'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/WapShortcut.php:
+    newFile: !uuid '878c05b65394c28dd80fba84d58d68af1e59c36b'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Shortcut/WebShortcut.php:
+    newFile: !uuid '643ea4744fa7e2e8aca7bba363d237b646d2103c'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/SignPlugin.php:
+    newFile: !uuid 'f40f45829d768764e8f452b87b086e7f69ea2db7'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Tools:
+    newFile: !uuid '63d8d898f11b3094e4dd11d0483671c4707acd7c'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Tools/OpenAuthTokenAppPlugin.php:
+    newFile: !uuid '27ddd78f2a58d2974b9a25eb630d8c73382211b6'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Tools/OpenAuthTokenAppQueryPlugin.php:
+    newFile: !uuid '8a0fe5644899ad3fc0f7dd04641518df510f8eb2'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Tools/SystemOauthTokenPlugin.php:
+    newFile: !uuid '336d9e987ff8f89d55462847de201b6b226dcd06'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade:
+    newFile: !uuid '6550d4012e528fcf9c1ec9e69270d63c6414e99d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/AppPayPlugin.php:
+    newFile: !uuid '9b1cfe3cffa1b3e1d38e789918d63f40067e032d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/CancelPlugin.php:
+    newFile: !uuid 'ac7dae27bd7f94a0c9aac6e0e1a21b55bb23ddff'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/ClosePlugin.php:
+    newFile: !uuid '11bd54a0cf4a4c843f23e59c1eeaa3295b016902'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/CreatePlugin.php:
+    newFile: !uuid '0929719ac88c887772c31a8189b6a29895396d95'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/FastRefundQueryPlugin.php:
+    newFile: !uuid '3aeae4e707b127a6b529b5cbf7d3819aac6607a3'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/OrderPlugin.php:
+    newFile: !uuid 'b873e05c2168606297e0bbf3a5e8b7a8ceba1790'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/OrderSettlePlugin.php:
+    newFile: !uuid '57d8caa99d9d8a24269ac1aa13fa3e081d90f120'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/PagePayPlugin.php:
+    newFile: !uuid '85a505c7950de98f0e5bf75dc9cdb49dc4d1ea69'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/PageRefundPlugin.php:
+    newFile: !uuid '1ef24d9404890ade36a7d5544d7bf3055db9513d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/PayPlugin.php:
+    newFile: !uuid '17722626043debb9609a67792542b41a882c552f'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/PreCreatePlugin.php:
+    newFile: !uuid '7d39581ea3722df46bee291d41377dad1b2b7dfd'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/QueryPlugin.php:
+    newFile: !uuid '94eb61f4e8da6b47eb6a0daea52d3acf9f87f95d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/RefundPlugin.php:
+    newFile: !uuid '2e352531af5e541fe3e961b3bc09f82ea9acd0b7'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/Trade/WapPayPlugin.php:
+    newFile: !uuid '738de71c3b69af4e081bcbe1592cbf29eeec4f33'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/User:
+    newFile: !uuid 'cb2a9b0897e0fcef59dd77e49282e03385011268'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Alipay/User/InfoSharePlugin.php:
+    newFile: !uuid 'd4abb4a70bd3118f2951b46291517a14e93a6ac1'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/ParserPlugin.php:
+    newFile: !uuid '6f2973a6467615feb342aedba954ee237d05f50d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat:
+    newFile: !uuid '07eb0a2d5e23790764c3bbfcafeb3e46200096ea'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/CallbackPlugin.php:
+    newFile: !uuid 'ecc52dae2aa61be68ed574346aa4b1f03516b60a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce:
+    newFile: !uuid '27c4ad39cbd22b78ae323febbcb3b29765c5a70b'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund:
+    newFile: !uuid '4d7217daaae5869d8077aa95cf3a25a2a3fc0f1a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund/ApplyPlugin.php:
+    newFile: !uuid 'b9fdecc70005ec56d2bc23910539e22d88a04e3a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund/FindPlugin.php:
+    newFile: !uuid '9fcc22ea3624e74814062053b2d64c9ba6cd6500'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund/FindReturnAdvancePlugin.php:
+    newFile: !uuid 'e55e9dee4eaad48362c0f37a1fa860b039a8368d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Ecommerce/Refund/ReturnAdvancePlugin.php:
+    newFile: !uuid '56662b2e516f0fd0473fb59cb5759cb9b90cae8a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund:
+    newFile: !uuid '74d16a7bbcebe8aab9aee1d77b64368ff2ac085a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Balance:
+    newFile: !uuid 'f47dc10555abf8680e81a279a8e3683fdd41ec13'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Balance/QueryDayEndPlugin.php:
+    newFile: !uuid '9de3e1f21a5dbff31a8baa0ea401dd221762a298'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Balance/QueryPlugin.php:
+    newFile: !uuid '560f42f0a8911a522da1acf13d92a9a99a081993'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing:
+    newFile: !uuid '8f48f8610400e97c0813ec426cd0f13353c7f86c'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/AddReceiverPlugin.php:
+    newFile: !uuid '2c5fd1bcace2995f5d93000117f7c894d808ae5b'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/CreatePlugin.php:
+    newFile: !uuid 'fa3361ce64e9dc1f1538b9134468600c62a74632'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/DeleteReceiverPlugin.php:
+    newFile: !uuid 'db2a6b531cb18888a7c29e9c3d7b24b4f2a68e48'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/QueryAmountsPlugin.php:
+    newFile: !uuid '6e72e827b2a499b81f35931f0060d190529d815d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/QueryMerchantConfigsPlugin.php:
+    newFile: !uuid 'dedf7f2188750936be5a3fa18dfb006cf75b7220'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/QueryPlugin.php:
+    newFile: !uuid 'abdf058a6a2be7030b8d8d2e2019f23a11128dd8'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/QueryReturnPlugin.php:
+    newFile: !uuid '5863f73a1e2707bd403832282f9d9e0dd8a6dbd0'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/ReturnPlugin.php:
+    newFile: !uuid 'cf2c2376bdbdd1b435205f4b3da0045b88e74d47'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Profitsharing/UnfreezePlugin.php:
+    newFile: !uuid '2f25ff849377a580d48f44d734432d5f0822798a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer:
+    newFile: !uuid '232afdba7ad3c42cf753dd95d67f9e19040a2652'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/CreateBillReceiptPlugin.php:
+    newFile: !uuid '481adb0198c5212d2d3b1d92cfce2ac39166c93d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/CreateDetailReceiptPlugin.php:
+    newFile: !uuid 'e1afb27c643c4badbb371ff80227d196dc816bf3'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/CreatePlugin.php:
+    newFile: !uuid '865419070f86355a5d1a1a90f84e86bdbc3944e2'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/DownloadReceiptPlugin.php:
+    newFile: !uuid '2295a3c2e091616ed8333d71dd9ca6b14dc01d31'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryBatchDetailIdPlugin.php:
+    newFile: !uuid '457d5bdce040bbf51ea47ffd904a43e79e582673'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryBatchIdPlugin.php:
+    newFile: !uuid 'f8586832dacac86ed7de369e5775f03e4755f179'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryBillReceiptPlugin.php:
+    newFile: !uuid '5dd2fa6087e8d9f138369ef020ab24fa854ad4ba'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryDetailReceiptPlugin.php:
+    newFile: !uuid '1843673de1cc546a57052da71086899b8419d9d2'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryOutBatchDetailNoPlugin.php:
+    newFile: !uuid 'aedaf6abca4d88112402574e114120d03588ffbc'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Fund/Transfer/QueryOutBatchNoPlugin.php:
+    newFile: !uuid 'd7b3683d4de6b5e0e9197052c055385ee6a91e11'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/GeneralPlugin.php:
+    newFile: !uuid '920eb9a2a3e2614bc4c36e4e77db44866417b1ca'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/LaunchPlugin.php:
+    newFile: !uuid 'c1e25d8e354ed6ddb5dd49f1d6d44a9e855635f0'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing:
+    newFile: !uuid '802e21c712a00866cc9a042307f2e009e62b6871'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon:
+    newFile: !uuid '252856c25f7cec2c1bd448974770641e837fd7c8'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/CreatePlugin.php:
+    newFile: !uuid 'c549860d2c14146424e50485f46f1838bc495eb5'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/PausePlugin.php:
+    newFile: !uuid 'b742ed3d42cdf43a779dc8e1029c3e0b5a16555a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryCouponDetailPlugin.php:
+    newFile: !uuid 'b12dfaad103aca2ca9ea9b6a2c1f2e7f88b2b733'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockDetailPlugin.php:
+    newFile: !uuid 'a1d44e1758ebd44309dbe3e773ce3e84357c3850'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockItemsPlugin.php:
+    newFile: !uuid '74dbcaceb805ac2151ab84f6959534e622d45b2c'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockMerchantsPlugin.php:
+    newFile: !uuid 'e59c26e3c63400d0f7d19bc8b973ce64bccfd751'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockRefundFlowPlugin.php:
+    newFile: !uuid '0c5c8b5730eb56b9dbccfd43c9f7d08b6f8748a9'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStockUseFlowPlugin.php:
+    newFile: !uuid 'cf0bfb81b8bb1577af97d045e4495ffdf9b7ad8e'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryStocksPlugin.php:
+    newFile: !uuid '3466cb3506bf90698eae0e8c44652500712a881f'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/QueryUserCouponsPlugin.php:
+    newFile: !uuid 'e5ccede7f943ce2fbf3e6fb9bafcefa3f81b831f'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/RestartPlugin.php:
+    newFile: !uuid 'aa0908099556f28ae06ad24eb83a83380d26b2b4'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/SendPlugin.php:
+    newFile: !uuid '3c44a5afe9c375266678a54f0d05f0f2f02363dd'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/SetCallbackPlugin.php:
+    newFile: !uuid '603d54b52b0a0917f2d4ac5ae5989b108011a62d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Marketing/Coupon/StartPlugin.php:
+    newFile: !uuid 'adc2fb7e6e0f6176c4795e611b7e25764d24995d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay:
+    newFile: !uuid 'c487396df85f1dc506b2112932e19535b32a6bb5'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App:
+    newFile: !uuid '9ee3c21292fc50dcb31fa7c7169f06d01974fc03'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/ClosePlugin.php:
+    newFile: !uuid '542c599eca0a05961b77bf6270376a9604ba0c6b'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/DownloadBillPlugin.php:
+    newFile: !uuid '827584bfd924127595b72d8c12379626e6f48947'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/FindRefundPlugin.php:
+    newFile: !uuid '49a2280638d314c0aa4effd308e44bae65be1439'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/GetFlowBillPlugin.php:
+    newFile: !uuid '5ca55e4d5e3f42da191496025b23669212d68245'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/GetTradeBillPlugin.php:
+    newFile: !uuid 'fadf0dd0314368be4918396e37a0b84d390dd56d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/InvokePrepayPlugin.php:
+    newFile: !uuid '20ca2c334936431967eff2014091ec91ea95e04f'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/PrepayPlugin.php:
+    newFile: !uuid 'cda35a63a5a5114a96f1dbc275d86824857e2ce0'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/QueryPlugin.php:
+    newFile: !uuid '7e169608c0991cd8f69709066a031cfa90194d21'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/App/RefundPlugin.php:
+    newFile: !uuid '8ffa2c3390b6e6be30ec93818aa8243adc32d2b4'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine:
+    newFile: !uuid '64bc53ed70da77832e18a7fd2bfcfe50dd399fb6'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/AppPrepayPlugin.php:
+    newFile: !uuid '7c77e822f87fc9fdbce18d8ed68934092361fe33'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/ClosePlugin.php:
+    newFile: !uuid '70e6e02d94be93c3d98a6a048b3207381eab7aaa'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/DownloadBillPlugin.php:
+    newFile: !uuid '7a1059512c63762d5f44f22e47ec31131f608384'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/FindRefundPlugin.php:
+    newFile: !uuid '14180e0d96ae5f278e7b6c77fa8e0fb46d59bcd7'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/GetFlowBillPlugin.php:
+    newFile: !uuid 'a8bcea00b915ee34666603ed7b9b03e7f6187a82'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/GetTradeBillPlugin.php:
+    newFile: !uuid '9debccb19d6c1cef4878961ecc3eb6a971070943'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/H5PrepayPlugin.php:
+    newFile: !uuid '19448a92cf6417904fe370a6e0f56e4ddac68be3'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/InvokeAppPrepayPlugin.php:
+    newFile: !uuid 'e13ad10a3748356fa563f74addc4572dc305314b'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/InvokeJsapiPrepayPlugin.php:
+    newFile: !uuid 'e2edf8af561fbafd9bdd4bf9c0162037b7112b47'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/InvokeMiniPrepayPlugin.php:
+    newFile: !uuid '65a59ae9c83a39f48f358e03612e6e2a6448e9c4'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/JsapiPrepayPlugin.php:
+    newFile: !uuid '640ac0d8b87871d67c9de18c20b4c94c6a49fc8e'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/MiniPrepayPlugin.php:
+    newFile: !uuid 'b615dc8de3ab6deefca62b52dca342ab7717039c'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/NativePrepayPlugin.php:
+    newFile: !uuid 'fecbd703d38b48fea8791b2037598a26efd7d62d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/QueryPlugin.php:
+    newFile: !uuid '7112af7491a2a300eb91f0eac52f7652f42433ee'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Combine/RefundPlugin.php:
+    newFile: !uuid 'cec602f4759778062c26d29571d1fd5033e98258'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common:
+    newFile: !uuid '2f547bdae15ecfa96a75c5a79a206fe4610f70a0'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/ClosePlugin.php:
+    newFile: !uuid '0ff2eb3c1d5342dc2bb09436b96fdaaf8deabdcc'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/CombinePrepayPlugin.php:
+    newFile: !uuid 'bdf144f5896d4dad63475817b4bada1b2d699da2'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/DownloadBillPlugin.php:
+    newFile: !uuid 'd9746a5ea19564881c94547f52d0fd84a028a87a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/FindRefundPlugin.php:
+    newFile: !uuid 'ee442573021e6a37a9ebd725e0ad6b705e68bf2a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/GetFlowBillPlugin.php:
+    newFile: !uuid 'a170038edf763abe62a3a5c8709ce3df01226e19'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/GetTradeBillPlugin.php:
+    newFile: !uuid '692e2cffe75c21f6534b17daf534cf34e984baf6'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/InvokePrepayPlugin.php:
+    newFile: !uuid '138391b9e322b2ba97b092894b115fecd3423c0d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/PrepayPlugin.php:
+    newFile: !uuid '7e07138e5ac73c664f170a47f7436f40238d1b55'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/QueryPlugin.php:
+    newFile: !uuid '4d9128d361de31028ec7342c571adfdccefa9692'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Common/RefundPlugin.php:
+    newFile: !uuid '640a63bb0f36eb11af70c4cf3d079e1103c7b9a4'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5:
+    newFile: !uuid '93f1e66c3ff1b4716fda89b11a5c5c89eb546107'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/ClosePlugin.php:
+    newFile: !uuid 'ae834ef33b202910e03d5b1ef9e1b9510d212a16'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/DownloadBillPlugin.php:
+    newFile: !uuid '32c0576fb105acd38f815309e13de05593eb826e'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/FindRefundPlugin.php:
+    newFile: !uuid 'ad14b593e71745d850d83beb597753d64651a21f'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/GetFlowBillPlugin.php:
+    newFile: !uuid '4a6e79dd61cf71abd52f402776796e0ed4d87a52'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/GetTradeBillPlugin.php:
+    newFile: !uuid '50b6cd661e4286d1560653dff86f19e1ea2542df'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/PrepayPlugin.php:
+    newFile: !uuid 'a3b63a30b0fceabc74c51624be17623216d689a6'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/QueryPlugin.php:
+    newFile: !uuid 'fcfce1306b61793dd8afacfec3876f0a3d8703bb'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/H5/RefundPlugin.php:
+    newFile: !uuid 'ad96429f8e07ea9055eb2eac82ff0dc9c2569c63'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi:
+    newFile: !uuid '933d88625a999bb1dd90f4dcb8d2037dddbbdb49'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/ClosePlugin.php:
+    newFile: !uuid '9a7f9cfa8d763c9e158ec828493343daa1cc3368'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/DownloadBillPlugin.php:
+    newFile: !uuid '049f5bdf60bdfb72b4088f69182b9f8e83d22374'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/FindRefundPlugin.php:
+    newFile: !uuid '1d760428b9fe7725b00b32e63e03365e4eba9b9d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/GetFlowBillPlugin.php:
+    newFile: !uuid '85503d7bcd00ca5cfe5c3d97c02f4744a1390900'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/GetTradeBillPlugin.php:
+    newFile: !uuid '3006d8390d6a9859ac5e4e6343b737a9514cd156'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/InvokePrepayPlugin.php:
+    newFile: !uuid '0b6351d7c5cb558f85c5224ed82bd0000eb80ae7'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/PrepayPlugin.php:
+    newFile: !uuid '2b1c1ad912de2fb965f0c655b2f30d718ac1b19e'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/QueryPlugin.php:
+    newFile: !uuid '6f6855fc3afbdd47bc2691517ef81f3d8fc52646'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Jsapi/RefundPlugin.php:
+    newFile: !uuid '3bba4a7275a096c9fa9d65485e51a85f3c3605c1'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini:
+    newFile: !uuid '1cc4b66be9c0f57dbf049b983821bb34addbdafd'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/ClosePlugin.php:
+    newFile: !uuid '311fdd6f33bb9ee791a2cc18d03db6ec04a505ea'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/DownloadBillPlugin.php:
+    newFile: !uuid 'cfc090b48950c11eaf2f9c360ac68ad36d4644db'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/FindRefundPlugin.php:
+    newFile: !uuid '2af9ed44b0bc22b3ec2276307d34d2373cfeebd7'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/GetFlowBillPlugin.php:
+    newFile: !uuid '890b298973033114c7de60b022922ad447dfeb76'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/GetTradeBillPlugin.php:
+    newFile: !uuid 'dd787950efb6fa6587994278f505f2fae136db30'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/InvokePrepayPlugin.php:
+    newFile: !uuid 'c662b92b222ef8cf2edc7c8316fa56f8dc618cb9'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/PrepayPlugin.php:
+    newFile: !uuid '28ef0e330405861e63adbe3a981ef67bab97ab52'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/QueryPlugin.php:
+    newFile: !uuid '06bd336b0a59abc24c0a14755db8d7813b3a1842'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Mini/RefundPlugin.php:
+    newFile: !uuid '0417e75cd76990d39e86b270d1edb08331bfb5d6'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native:
+    newFile: !uuid 'c1e3faf418a34e0b65e62b14897bec90e76c3e83'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/ClosePlugin.php:
+    newFile: !uuid '1f54f34e6d62ce894976e4ed0280299820894261'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/DownloadBillPlugin.php:
+    newFile: !uuid 'adb917c8676f748885fddff62d0ebcc36d1f4049'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/FindRefundPlugin.php:
+    newFile: !uuid '05ae822c56d9949d7542b6a68da46bd38a32b5cc'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/GetFlowBillPlugin.php:
+    newFile: !uuid '921a6e091ca36bad3269d34050f72bb00cd19784'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/GetTradeBillPlugin.php:
+    newFile: !uuid '5dc67650340e81bd3e2629fe8830a51508055747'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/PrepayPlugin.php:
+    newFile: !uuid 'f73e0eb4f164a0d1a28ae5bf32a3b1db2d6bc9a8'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/QueryPlugin.php:
+    newFile: !uuid 'aafb1c61334146db09c522ed3a6d3491cc074e80'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Pay/Native/RefundPlugin.php:
+    newFile: !uuid '0f863f7d361857687f8bfea4f9defa83b7077bb7'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/PreparePlugin.php:
+    newFile: !uuid '5db8674c7ee85a5d1ea3ea57f8951aabd4c9d797'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut:
+    newFile: !uuid '6a2bd1da93e036130e57471b0656c982b8e1b305'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/AppShortcut.php:
+    newFile: !uuid 'c0d50e53e6765381b0c2436d4681a6a324ae37a3'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/CloseShortcut.php:
+    newFile: !uuid '067ba127d720af2ae2685e748f5056b443de3be1'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/MiniShortcut.php:
+    newFile: !uuid '3e2f4ce8247d1e867ecb04f74ede72c061697322'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/MpShortcut.php:
+    newFile: !uuid '75f59f1efce4d70248f155eacc35b592d4fd0e54'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/QueryShortcut.php:
+    newFile: !uuid 'c8304211efa566312516475ed61193daa20fbe28'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/RefundShortcut.php:
+    newFile: !uuid '5eacb013e127767f7ba529ced4f81057bf165396'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/ScanShortcut.php:
+    newFile: !uuid 'f331945faaff984bd897af1c9bd23f8f329cd344'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/TransferShortcut.php:
+    newFile: !uuid '942a562734075b6b37837b3bac8572698fc5809b'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/Shortcut/WapShortcut.php:
+    newFile: !uuid '0f8cc5877d56e59f63333d341ad1f759444a2c5a'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/SignPlugin.php:
+    newFile: !uuid 'bd45c1fa1967f9a1dbb827c34daa6dbeaa462de4'
+    oldFile: null
+  /vendor/yansongda/pay/src/Plugin/Wechat/WechatPublicCertsPlugin.php:
+    newFile: !uuid '132e2ff2100bd621a07f6c333784c5d3e7bbdc10'
+    oldFile: null
+  /vendor/yansongda/pay/src/Provider:
+    newFile: !uuid 'c590bd61282a921b44be1968f081ccf4da35a337'
+    oldFile: null
+  /vendor/yansongda/pay/src/Provider/AbstractProvider.php:
+    newFile: !uuid '39e51d5440b651d8c4812350ee3e15c41e2a49ab'
+    oldFile: null
+  /vendor/yansongda/pay/src/Provider/Alipay.php:
+    newFile: !uuid '2e99f4ee812f49864d9b5a7f1a982939da320c67'
+    oldFile: null
+  /vendor/yansongda/pay/src/Provider/Wechat.php:
+    newFile: !uuid '3cbf8160fcbba9367b9b123aa98c9d5d0bd4e63b'
+    oldFile: null
+  /vendor/yansongda/pay/src/Request.php:
+    newFile: !uuid '825db03f102d5be86592b0e38cabfff44f6475d3'
+    oldFile: null
+  /vendor/yansongda/pay/src/Rocket.php:
+    newFile: !uuid 'c6cb94d9b076f1bfdd003bf92d2c6ff97f0877f6'
+    oldFile: null
+  /vendor/yansongda/pay/src/Service:
+    newFile: !uuid '422016ece609386e5c9b91f740aa6d342c63436d'
+    oldFile: null
+  /vendor/yansongda/pay/src/Service/AlipayServiceProvider.php:
+    newFile: !uuid '44c84f411d72faac8a02fbe3cd111f7656497d8b'
+    oldFile: null
+  /vendor/yansongda/pay/src/Service/ConfigServiceProvider.php:
+    newFile: !uuid 'cf5d951da0413551d673e28b23c4ad1528ac3de1'
+    oldFile: null
+  /vendor/yansongda/pay/src/Service/ContainerServiceProvider.php:
+    newFile: !uuid 'd49156adbdfa80f721111fff2747ed6a32b2616f'
+    oldFile: null
+  /vendor/yansongda/pay/src/Service/EventServiceProvider.php:
+    newFile: !uuid '1313ec233c9515ecd68350040f4a9cb164d82c21'
+    oldFile: null
+  /vendor/yansongda/pay/src/Service/HttpServiceProvider.php:
+    newFile: !uuid '89849af1a0c41b83947c5017da444b40c1a59ae4'
+    oldFile: null
+  /vendor/yansongda/pay/src/Service/LoggerServiceProvider.php:
+    newFile: !uuid '06c3957260792a9afd9ae9ff65883a86eae77f28'
+    oldFile: null
+  /vendor/yansongda/pay/src/Service/WechatServiceProvider.php:
+    newFile: !uuid '9cdae4b3f92e6b5d05739cef4c486e3e758c0b88'
+    oldFile: null
+  /vendor/yansongda/pay/src/Traits:
+    newFile: !uuid '95fc011f226496cea6a8d7eaa2f7741f48f58a46'
+    oldFile: null
+  /vendor/yansongda/pay/src/Traits/HasWechatEncryption.php:
+    newFile: !uuid 'e5aa44b67796ed33bb1dc467e29064884e8675de'
+    oldFile: null
+  /vendor/yansongda/pay/src/Traits/SupportServiceProviderTrait.php:
+    newFile: !uuid '62e798958718710407e1e8eb5af4c416fe333a4a'
+    oldFile: null
+  /vendor/yansongda/supports:
+    newFile: !uuid '0ca91847ff706d090c8fdb53f1a51d2b9d5176ea'
+    oldFile: null
+  /vendor/yansongda/supports/.php-cs-fixer.php:
+    newFile: !uuid '58427bdc4e6c4bbbd7014a23af024dee9e753b76'
+    oldFile: null
+  /vendor/yansongda/supports/LICENSE:
+    newFile: !uuid '6ceb153eceb4e0653e0676711f2761f79a17a5a9'
+    oldFile: null
+  /vendor/yansongda/supports/README.md:
+    newFile: !uuid '6794083bff5662ae9cddf647349d75a24c793516'
+    oldFile: null
+  /vendor/yansongda/supports/composer.json:
+    newFile: !uuid 'bff965c7a73e3c8453b3901faa7ef31ff9043cd3'
+    oldFile: null
+  /vendor/yansongda/supports/phpstan.neon:
+    newFile: !uuid '5fd50a9bc4efb904432d947623b8ef71a14091d2'
+    oldFile: null
+  /vendor/yansongda/supports/src:
+    newFile: !uuid 'b5f25ca27487792c8cb4a7b9fc7cd947b490bae1'
+    oldFile: null
+  /vendor/yansongda/supports/src/Arr.php:
+    newFile: !uuid 'a888aca3a030f3e223a6cb11f72758c134463e52'
+    oldFile: null
+  /vendor/yansongda/supports/src/Collection.php:
+    newFile: !uuid '292d27881759ae5488b64389b04669c6f12cadcf'
+    oldFile: null
+  /vendor/yansongda/supports/src/Config.php:
+    newFile: !uuid 'c6e3ae975196c130dfcbe6f7e063e8382706d3b5'
+    oldFile: null
+  /vendor/yansongda/supports/src/Functions.php:
+    newFile: !uuid '4d0c9f8e31085971f07ba9fa0fb85e8efdc8d21d'
+    oldFile: null
+  /vendor/yansongda/supports/src/Logger:
+    newFile: !uuid '8be8a14680adcbd110459e21e33338b6ad8e0f1a'
+    oldFile: null
+  /vendor/yansongda/supports/src/Logger.php:
+    newFile: !uuid '35ac7c3a58d66be5566b36850dc2a8b684a68e45'
+    oldFile: null
+  /vendor/yansongda/supports/src/Logger/StdoutHandler.php:
+    newFile: !uuid 'ef531888fae56c539808578157d02aaf33d4c3a5'
+    oldFile: null
+  /vendor/yansongda/supports/src/Pipeline.php:
+    newFile: !uuid '8a6ea204e7ec147c6bdbaf1d5c8ef55f50ce8fe4'
+    oldFile: null
+  /vendor/yansongda/supports/src/Str.php:
+    newFile: !uuid 'a2a19d3633d300b8f381c27ed79be2b5242b8fe8'
+    oldFile: null
+  /vendor/yansongda/supports/src/Traits:
+    newFile: !uuid 'f088d0b6be6b714b38f4fac29f33df8afe2ab722'
+    oldFile: null
+  /vendor/yansongda/supports/src/Traits/Accessable.php:
+    newFile: !uuid '8e5abd8678cc09862092f343d6af8c5c6741c76f'
+    oldFile: null
+  /vendor/yansongda/supports/src/Traits/Arrayable.php:
+    newFile: !uuid '973e02a06b82166a716cf53769ae92067f5a50cf'
+    oldFile: null
+  /vendor/yansongda/supports/src/Traits/Serializable.php:
+    newFile: !uuid '1cace58b16050f32236bc99f34acfba2773b6214'
+    oldFile: null
+gitCommitId: !uuid '592ea043acdba71848e8955a8b04415a9edab2a9'
 renames: {
   }
-revisionId: 205
+revisionId: 206
