@@ -7,11 +7,8 @@
  * 后台中间件
  */
 namespace base\middleware;
-
 use think\App;
 use think\facade\View;
-use Hashids\Hashids;
-use base\model\SystemAppsClient;
 
 class Web
 {
@@ -23,10 +20,10 @@ class Web
         $this->app = $app;
     }
 
-    public function handle($request, \Closure $next)
+    public function handle($request,\Closure $next)
     {
         //读取站点信息
-        $client = $request->client?:self::getApps();
+        $client = $request->client;
         if(empty($client)){
             abort(404,'访问应用不存在或未开通服务');
         }
@@ -40,24 +37,6 @@ class Web
         $request->web     = $request->config->site;
         View::assign(['web' => $request->web,'app' => $request->app,'configs' => (array)$request->configs]);
         return $next($request);
-    }
-
-    /**
-     * 读取应用信息
-     * @return bool|object
-     */
-    protected function getApps()
-    {
-        $get_id = $this->app->request->param('get/s');
-        if(empty($get_id)){
-            return false;
-        }
-        $hashids   = new Hashids(config('api.jwt_salt'),6,config('api.safeid_meta'));
-        $client_id = $hashids->decode($get_id);
-        if(empty($client_id[0])){
-            return false;
-        }
-        return SystemAppsClient::where(['id' => intval($client_id[0])])->cache(true)->find();
     }
 
     public function end(\think\Response $response)
