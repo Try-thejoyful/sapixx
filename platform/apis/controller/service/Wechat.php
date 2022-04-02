@@ -7,7 +7,6 @@
  */
 namespace platform\apis\controller\service;
 use base\ApiController;
-use think\facade\Log;
 use think\facade\Event;
 
 class Wechat extends ApiController{

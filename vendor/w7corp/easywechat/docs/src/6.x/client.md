@@ -6,6 +6,14 @@
 $api = $app->getClient();
 
 $response = $api->post('/cgi-bin/user/info/updateremark', [
+    'json' => [
+            "openid" => "oDF3iY9ffA-hqb2vVvbr7qxf6A0Q",
+            "remark" => "pangzi"
+        ]
+    ]);
+
+// or
+$response = $api->postJson('/cgi-bin/user/info/updateremark', [
     "openid" => "oDF3iY9ffA-hqb2vVvbr7qxf6A0Q",
     "remark" => "pangzi"
 ]);
@@ -16,6 +24,7 @@ $response = $api->post('/cgi-bin/user/info/updateremark', [
 ```php
 get(string $uri, array $options = []): Symfony\Contracts\HttpClient\ResponseInterface
 post(string $uri, array $options = []): Symfony\Contracts\HttpClient\ResponseInterface
+postJson(string $url, array $options = []): Symfony\Contracts\HttpClient\ResponseInterface
 patch(string $uri, array $options = []): Symfony\Contracts\HttpClient\ResponseInterface
 put(string $uri, array $options = []): Symfony\Contracts\HttpClient\ResponseInterface
 delete(string $uri, array $options = []): Symfony\Contracts\HttpClient\ResponseInterface
@@ -41,17 +50,17 @@ $response = $api->get('/cgi-bin/user/list'， [
 
 ```php
 $response = $api->post('/cgi-bin/user/info/updateremark', [
-    'body' => [
+    'body' => json_encode([
             "openid" => "oDF3iY9ffA-hqb2vVvbr7qxf6A0Q",
             "remark" => "pangzi"
-        ]
+        ])
     ]);
 ```
 
 或者可以简写为：
 
 ```php
-$response = $api->post('/cgi-bin/user/info/updateremark', [
+$response = $api->postJson('/cgi-bin/user/info/updateremark', [
         "openid" => "oDF3iY9ffA-hqb2vVvbr7qxf6A0Q",
         "remark" => "pangzi"
     ]);
@@ -147,6 +156,42 @@ $response = $api->post('cgi-bin/media/upload?type=image', $options);
 
 API Client 基于 [symfony/http-client](https://github.com/symfony/http-client) 实现，你可以通过以下方式对响应值进行访问：
 
+### 异常处理 <version-tag>6.3.0+</version-tag>
+
+当请求失败，例如状态码不为 200 时，默认访问响应内容都会抛出异常：
+
+```php
+$response->getContent(); // 这里会抛出异常
+```
+
+如果你不希望默认抛出异常，而希望自己处理，可以在配置文件指定 `http.throw` 参数为 `false`：
+
+```php
+$config = [
+  //...
+  'http' => [
+    'throw' => false,
+    //...
+  ],
+  ]
+];
+```
+
+这样，你就可以在调用 API 时，自己处理异常：
+
+```php
+$response = $api->get('/cgi-bin/user/get', [
+    'query' => [
+        'openid' => 'oDF3iY9ffA-hqb2vVvbr7qxf6A0Q',
+    ]
+]);
+
+if ($response->isFailed()) {
+    // 出错了，处理异常
+}
+
+return $response;
+```
 
 ### 数组式访问
 
@@ -166,16 +211,25 @@ $response->getStatusCode();
 // 200
 ```
 
+### 判断业务是否成功/失败 <version-tag>6.3.0+</version-tag>
+
+比如状态码是 200，但是公众号接口返回 40029 code 错误：
+
+```php
+$response->isSuccessful();  // false
+$response->isFailed();      // true
+```
+
 ### 获取响应头
 
 ```php
-$response->getHeaders(); 
+$response->getHeaders();
 // ['content-type' => ['application/json;encoding=utf-8'], '...']
 
-$response->getHeader('content-type'); 
+$response->getHeader('content-type');
 // ['application/json;encoding=utf-8']
 
-$response->getHeaderLine('content-type'); 
+$response->getHeaderLine('content-type');
 // 'application/json;encoding=utf-8'
 ```
 
@@ -191,7 +245,7 @@ $response->toArray();
 $response->toArray(false); // 失败不抛出异常
 // ["foo" => "bar"]
 
-// 获取 json 
+// 获取 json
 $response->toJson();
 $response->toJson(false);
 // {"foo":"bar"}
@@ -199,6 +253,24 @@ $response->toJson(false);
 // 将内容转换成流返回
 $response->toStream();
 $response->toStream(false); // 失败不抛出异常
+```
+
+### 保存到文件 <version-tag>6.3.0+</version-tag>
+
+你可以方便的将内容直接存储到文件：
+
+```php
+$path = $response->saveAs('/path/to/file.jpg');
+// /path/to/file.jpg
+```
+
+### 转换为 Data URLs <version-tag>6.3.0+</version-tag>
+
+你可以将内容转换为[Data URLs](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Basics_of_HTTP/Data_URIs)
+
+```php
+$dataUrl = $response->toDataUrl();
+// data:image/png,%89PNG%0D%0A...
 ```
 
 ### 获取其他上下文信息
@@ -225,10 +297,10 @@ $httpLogs = $response->getInfo('debug');
 
 ```php
 // 这段代码会立即执行，并不会发起网络请求
-$response = $api->post('/cgi-bin/user/info/updateremark', [
+$response = $api->postJson('/cgi-bin/user/info/updateremark', [
     "openid" => "oDF3iY9ffA-hqb2vVvbr7qxf6A0Q",
     "remark" => "pangzi"
-])
+]);
 
 // 当你尝试访问 $response 的信息时，才会发起请求并等待返回
 $contentType = $response->getHeaders()['content-type'][0];
@@ -280,8 +352,7 @@ $responses['users']->toArray();
 
 ```php
     'http' => [
-        'timeout' => 5,
-
+        //...
         'retry' => true, // 使用默认配置
         // 'retry' => [
         //     // 仅以下状态码重试

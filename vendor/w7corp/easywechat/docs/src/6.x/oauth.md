@@ -27,13 +27,13 @@ OAuth 是一个关于授权（authorization）的开放网络标准，在全世�
 
 > - **公众平台网页授权获取用户信息**
 
-    **授权 URL**: `https://open.weixin.qq.com/connect/oauth2/authorize`
-    **Scopes**: `snsapi_base` 与 `snsapi_userinfo`
+**授权 URL**: `https://open.weixin.qq.com/connect/oauth2/authorize`  
+**Scopes**: `snsapi_base` 与 `snsapi_userinfo`
 
 > - **开放平台网页登录**
 
-    **授权 URL**: `https://open.weixin.qq.com/connect/qrconnect`
-    **Scopes**: `snsapi_login`
+**授权 URL**: `https://open.weixin.qq.com/connect/qrconnect`  
+**Scopes**: `snsapi_login`
 
 他们的逻辑都一样：
 
@@ -101,14 +101,14 @@ $user = $oauth->userFromCode($code);
 - `$user->getNickname(); ` 对应微信的 `nickname`
 - `$user->getName(); ` 对应微信的 `nickname`
 - `$user->getAvatar(); ` 头像地址
-- `$user->getRaw(); ` 原始 API 返回的结果
+- ~~`$user->getRaw(); ` 原始 API 返回的结果~~
 - `$user->getAccessToken(); ` `access_token`
 - `$user->getRefreshToken(); ` `refresh_token`
 - `$user->getExpiresIn(); ` `expires_in`，Access Token 过期时间
 - `$user->getTokenResponse(); ` 返回 `access_token` 时的响应值
 
-> r`里没有`openid`， `$user->id` 便是 `openid`.
-> 如果你想拿微信返回给你的原样的全部信息，请使用：$user->getRaw();
+> `$user` 里没有`openid`， `$user->id` 便是 `openid`.
+> 如果你想拿微信返回给你的原样的全部信息，请使用：~~$user->getRaw();~~$user->getAttributes();
 
 当 `scope` 为 `snsapi_base` 时 `$oauth->userFromCode($code);` 对象里只有 `id`，没有其它信息。
 
@@ -133,14 +133,15 @@ $config = [
 
 $app = new Application($config);
 
-$oauth = $oauth;
+$oauth = $app->getOauth();
 
 // 未登录
+//callback_url 是授权回调的URL
 if (empty($_SESSION['wechat_user'])) {
 
   $_SESSION['intend_url'] = 'user/profile';
-
-  $redirectUrl = $oauth->redirect();
+  //生成完整的授权URL
+  $redirectUrl = $oauth->redirect('callback_url');
 
   header("Location: {$redirectUrl}");
   exit;

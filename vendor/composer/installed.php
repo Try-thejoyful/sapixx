@@ -716,12 +716,12 @@
             'dev_requirement' => false,
         ),
         'w7corp/easywechat' => array(
-            'pretty_version' => '6.x-dev',
-            'version' => '6.9999999.9999999.9999999-dev',
+            'pretty_version' => '6.3.2',
+            'version' => '6.3.2.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../w7corp/easywechat',
             'aliases' => array(),
-            'reference' => '3cc7a66894536f02e8bb26ca4d18db15bb6d75d7',
+            'reference' => '34d5eb22f61458b2efbe662ae895338b2a66c0a1',
             'dev_requirement' => false,
         ),
         'xin/container' => array(

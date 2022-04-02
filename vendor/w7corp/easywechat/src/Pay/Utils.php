@@ -2,6 +2,7 @@
 
 namespace EasyWeChat\Pay;
 
+use EasyWeChat\Kernel\Exceptions\InvalidConfigException;
 use EasyWeChat\Kernel\Support\Str;
 use EasyWeChat\Pay\Contracts\Merchant as MerchantInterface;
 use JetBrains\PhpStorm\ArrayShape;
@@ -25,22 +26,28 @@ class Utils
         'signType' => "string",
         'paySign' => "string",
     ])]
-    public function buildBridgeConfig(string $prepayId, string $appId): array
+    public function buildBridgeConfig(string $prepayId, string $appId, string $signType = 'RSA'): array
     {
         $params = [
             'appId' => $appId,
             'timeStamp' => strval(time()),
             'nonceStr' => Str::random(),
             'package' => "prepay_id=$prepayId",
-            'signType' => 'RSA',
+            'signType' => $signType,
         ];
 
         $message = $params['appId'] . "\n" .
-            $params['timeStamp'] . "\n" .
-            $params['nonceStr'] . "\n" .
-            $params['package'] . "\n";
+                   $params['timeStamp'] . "\n" .
+                   $params['nonceStr'] . "\n" .
+                   $params['package'] . "\n";
 
-        $params['paySign'] = $this->createSignature($message);
+        // v2
+        if ($signType != 'RSA') {
+            $params['paySign'] = $this->createV2Signature($params);
+        } else {
+            // v3
+            $params['paySign'] = $this->createSignature($message);
+        }
 
         return $params;
     }
@@ -58,9 +65,9 @@ class Utils
         'paySign' => "string",
         'timestamp' => "string",
     ])]
-    public function buildSdkConfig(string $prepayId, string $appId): array
+    public function buildSdkConfig(string $prepayId, string $appId, string $signType = 'RSA'): array
     {
-        $params = $this->buildBridgeConfig($prepayId, $appId);
+        $params = $this->buildBridgeConfig($prepayId, $appId, $signType);
 
         $params['timestamp'] = $params['timeStamp'];
         unset($params['timeStamp']);
@@ -81,9 +88,9 @@ class Utils
         'signType' => "string",
         'paySign' => "string",
     ])]
-    public function buildMiniAppConfig(string $prepayId, string $appId): array
+    public function buildMiniAppConfig(string $prepayId, string $appId, string $signType = 'RSA'): array
     {
-        return $this->buildBridgeConfig($prepayId, $appId);
+        return $this->buildBridgeConfig($prepayId, $appId, $signType);
     }
 
     /**
@@ -112,9 +119,9 @@ class Utils
         ];
 
         $message = $params['appid'] . "\n" .
-            $params['timestamp'] . "\n" .
-            $params['noncestr'] . "\n" .
-            $params['prepayid'] . "\n";
+                   $params['timestamp'] . "\n" .
+                   $params['noncestr'] . "\n" .
+                   $params['prepayid'] . "\n";
 
         $params['sign'] = $this->createSignature($message);
 
@@ -126,5 +133,31 @@ class Utils
         \openssl_sign($message, $signature, $this->merchant->getPrivateKey(), 'sha256WithRSAEncryption');
 
         return \base64_encode($signature);
+    }
+
+    /**
+     * @throws \EasyWeChat\Kernel\Exceptions\InvalidConfigException
+     */
+    public function createV2Signature(array $params): string
+    {
+        $method = 'md5';
+        $secretKey = $this->merchant->getV2SecretKey();
+
+        if (empty($secretKey)) {
+            throw new InvalidConfigException('Missing v2 secret key.');
+        }
+
+        if ('HMAC-SHA256' === $params['signType']) {
+            $method = function ($str) use ($secretKey) {
+                return hash_hmac('sha256', $str, $secretKey);
+            };
+        }
+
+        ksort($params);
+
+        $params['key'] = $secretKey;
+
+        // @phpstan-ignore-next-line
+        return \strtoupper((string) \call_user_func_array($method, [\urldecode(\http_build_query($params))]));
     }
 }

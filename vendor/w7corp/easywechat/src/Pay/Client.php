@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace EasyWeChat\Pay;
 
+use EasyWeChat\Kernel\HttpClient\HttpClientMethods;
+use EasyWeChat\Kernel\HttpClient\RequestUtil;
 use EasyWeChat\Kernel\HttpClient\Response;
 use EasyWeChat\Kernel\Support\PrivateKey;
 use EasyWeChat\Kernel\Support\PublicKey;
 use EasyWeChat\Kernel\Support\UserAgent;
 use EasyWeChat\Kernel\Support\Xml;
-use EasyWeChat\Kernel\Traits\HttpClientMethods;
 use EasyWeChat\Kernel\Traits\MockableHttpClient;
 use Mockery\Mock;
 use Nyholm\Psr7\Uri;
@@ -53,14 +54,19 @@ class Client implements HttpClientInterface
         '/global/v3/',
     ];
 
+    protected bool $throw = true;
+
     /**
      * @param  array<string, mixed> $defaultOptions
      */
     public function __construct(protected Merchant $merchant, ?HttpClientInterface $client = null, array $defaultOptions = [])
     {
+        $this->throw = !!($defaultOptions['throw'] ?? true);
+
         $this->defaultOptions = array_merge(self::OPTIONS_DEFAULTS, $this->defaultOptions);
 
         if (!empty($defaultOptions)) {
+            $defaultOptions = RequestUtil::formatDefaultOptions($this->defaultOptions);
             [, $this->defaultOptions] = self::prepareRequest(null, null, $defaultOptions, $this->defaultOptions);
         }
 
@@ -110,7 +116,7 @@ class Client implements HttpClientInterface
             }
         }
 
-        return new Response($this->client->request($method, $url, $options));
+        return new Response($this->client->request($method, $url, $options), throw: $this->throw);
     }
 
     protected function isV3Request(string $url): bool

@@ -62,13 +62,13 @@ class Api
             return true;
         }
         $sign      = Request::param('sign/s'); 
-        $timestamp = Request::param('timestamp/s');
+        $timestamp = Request::param('timestamp/d');
         $nonce_str = Request::param('nonce_str/s');
         if (empty($sign) || empty($timestamp) || empty($nonce_str)) {
             return exitjson(11003);
         }
-        if (time()-$timestamp > Config::get('api.api_sige_time') || intval(time()-$timestamp) <= 0 ) {
-            return exitjson(11005);
+        if (time()-$timestamp > Config::get('api.api_sige_time')) {
+            return exitjson(11004);
         }
         $param['api_id']    = $client->api_id;
         $param['timestamp'] = $timestamp;

@@ -46,8 +46,9 @@ function enjson($code = 200, $msg = '', $data = [])
  * @param bool|string $domain 域名
  * @return UrlBuild
  */
-function api(string $version = 'v1.0',string $url = '', array $vars = [], $domain = false): string
+function api(string $version = 'v1.0',string $url = '', array $vars = [], $domain = true): string
 {
+    $domain = config('api.api_sub_domain')?:$domain;
     return (string)Route::buildUrl($url, $vars)->domain($domain)->root('/api/'.$version);
 }
 
@@ -58,8 +59,9 @@ function api(string $version = 'v1.0',string $url = '', array $vars = [], $domai
  * @param bool|string $domain 域名
  * @return UrlBuild
  */
-function apis(string $url = '', array $vars = [], $domain = false): string
+function apis(string $url = '', array $vars = [], $domain = true): string
 {
+    $domain = config('api.api_sub_domain')?:$domain;
     return (string)Route::buildUrl($url, $vars)->domain($domain)->root('/apis');
 }
 

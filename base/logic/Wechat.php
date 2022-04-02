@@ -138,10 +138,10 @@ class Wechat extends Service
         try {
             switch ($type) {
                 case 'wechatapp':
-                    $this->client = SystemAppsClient::where(['title' => $type])->apps()->find();
+                    $this->client = SystemAppsClient::where(['title' => 'wechatapp'])->apps()->find();
                     break;
                 case 'wechatmp':
-                    $this->client = SystemAppsClient::where(['title' => $type])->apps()->find();
+                    $this->client = SystemAppsClient::where(['title' => 'wechatmp'])->apps()->find();
                     break;
                 case 'admin':
                     $this->client = (object)Config::get('config.wechat_account');
@@ -276,7 +276,7 @@ class Wechat extends Service
     public function post(string $uri,bool $getBody = false)
     {
         try {
-            $response = $this->api->getClient()->post($uri,$this->data );
+            $response = $this->api->getClient()->post($uri,$this->data);
             if($getBody){
                 return $response;
             }else{

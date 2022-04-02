@@ -5214,12 +5214,12 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.x-dev",
-            "version_normalized": "6.9999999.9999999.9999999-dev",
+            "version": "6.3.2",
+            "version_normalized": "6.3.2.0",
             "dist": {
                 "type": "zip",
-                "url": "https://mirrors.tencent.com/repository/composer/w7corp/easywechat/6.x-dev/w7corp-easywechat-6.x-dev.zip",
-                "reference": "3cc7a66894536f02e8bb26ca4d18db15bb6d75d7",
+                "url": "https://mirrors.tencent.com/repository/composer/w7corp/easywechat/6.3.2/w7corp-easywechat-6.3.2.zip",
+                "reference": "34d5eb22f61458b2efbe662ae895338b2a66c0a1",
                 "shasum": ""
             },
             "require": {
@@ -5240,6 +5240,7 @@
                 "symfony/http-client": "^5.4|^6.0",
                 "symfony/http-foundation": "^5.4|^6.0",
                 "symfony/mime": "^5.4|^6.0",
+                "symfony/polyfill-php81": "^1.25",
                 "symfony/psr-http-message-bridge": "^2.1.2"
             },
             "require-dev": {
@@ -5252,7 +5253,7 @@
                 "phpunit/phpunit": "^9.5",
                 "symfony/var-dumper": "^5.2"
             },
-            "time": "2022-03-17T09:07:05+00:00",
+            "time": "2022-03-31T10:17:14+00:00",
             "type": "library",
             "extra": {
                 "hooks": {
@@ -5263,7 +5264,13 @@
                     ],
                     "pre-push": [
                         "composer check-style"
-                    ]
+                    ],
+                    "config": {
+                        "stop-on-failure": [
+                            "pre-commit",
+                            "pre-push"
+                        ]
+                    }
                 }
             },
             "installation-source": "dist",

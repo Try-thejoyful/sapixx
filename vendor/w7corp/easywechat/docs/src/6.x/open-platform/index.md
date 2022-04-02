@@ -15,6 +15,29 @@ $config = [
   'secret' => 'f1c242f4f28f735d4687abb469072axx',   // 开放平台账号的 secret
   'token' => 'easywechat',  // 开放平台账号的 token
   'aes_key' => ''   // 明文模式请勿填写 EncodingAESKey
+
+  /**
+   * 接口请求相关配置，超时时间等，具体可用参数请参考：
+   * https://github.com/symfony/symfony/blob/5.3/src/Symfony/Contracts/HttpClient/HttpClientInterface.php
+   */
+  'http' => [
+      'throw'  => true, // 状态码非 200、300 时是否抛出异常，默认为开启
+      'timeout' => 5.0,
+      // 'base_uri' => 'https://api.weixin.qq.com/', // 如果你在国外想要覆盖默认的 url 的时候才使用，根据不同的模块配置不同的 uri
+
+      'retry' => true, // 使用默认重试配置
+      //  'retry' => [
+      //      // 仅以下状态码重试
+      //      'http_codes' => [429, 500]
+      //       // 最大重试次数
+      //      'max_retries' => 3,
+      //      // 请求间隔 (毫秒)
+      //      'delay' => 1000,
+      //      // 如果设置，每次重试的等待时间都会增加这个系数
+      //      // (例如. 首次:1000ms; 第二次: 3 * 1000ms; etc.)
+      //      'multiplier' => 3
+      //  ],
+  ],
 ];
 
 $app = new Application($config);
@@ -141,15 +164,40 @@ $authorization->toJson();
 
 ```
 
+## 创建预授权码 <version-tag>6.3.0+</version-tag>
+
+你可以通过下面的方式创建预授权码：
+
+```php
+$reponse = $app->createPreAuthorizationCode();
+// {
+//   "pre_auth_code": "Cx_Dk6qiBE0Dmx4eKM-2SuzA...",
+//   "expires_in": 600
+// }
+```
+
+## 生成授权页地址 <version-tag>6.3.0+</version-tag>
+
+你可以通过下面方法生成一个授权页地址，引导用户进行授权：
+
+```php
+// 自动获取预授权码模式
+$url = $app->createPreAuthorizationUrl('http://easywechat.com/callback');
+
+// 或者指定预授权码
+$preAuthCode = 'createPreAuthorizationCode 得到的预授权码 pre_auth_code';
+$url = $app->createPreAuthorizationUrl('http://easywechat.com/callback', $preAuthCode);
+```
+
 ## 获取/刷新接口调用令牌
 
 在公众号/小程序接口调用令牌 `authorizer_access_token` 失效时，可以使用刷新令牌 `authorizer_refresh_token` 获取新的接口调用令牌。
 
-> authorizer_access_token`有效期为 2 小时，开发者需要缓存 `authorizer_access_token`，避免获取/刷新接口调用令牌的 API 调用触发每日限额。
+> `authorizer_access_token` 有效期为 2 小时，开发者需要缓存 `authorizer_access_token`，避免获取/刷新接口调用令牌的 API 调用触发每日限额。
 
 ```php
 $authorizerAppId = '授权方 appid';
-$authorizerRefreshToken = '刷新令牌，上一步得到的 authorizer_refresh_token';
+$authorizerRefreshToken = '上一步得到的 authorizer_refresh_token';
 
 $app->refreshAuthorizerToken($authorizerAppId, $authorizerRefreshToken)
 
@@ -164,7 +212,7 @@ $app->refreshAuthorizerToken($authorizerAppId, $authorizerRefreshToken)
 
 ## 代替公众号/小程序请求 API
 
-代替公众号/小程序请求，需要首先拿到 `EasyWeChat\OpenPlatform\AuthorizerAccessToken`，用以代替公众号的 Access Token，官方流程说明：[开发前必读 /Token生成介绍](https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/2.0/api/Before_Develop/creat_token.html) 。
+代替公众号/小程序请求，需要首先拿到 `EasyWeChat\OpenPlatform\AuthorizerAccessToken`，用以代替公众号的 Access Token，官方流程说明：[开发前必读 /Token 生成介绍](https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/2.0/api/Before_Develop/creat_token.html) 。
 
 ### 获取 AuthorizerAccessToken
 
@@ -178,19 +226,37 @@ $authorizerAccessToken = $authorization->getAccessToken();
 
 > 🚨 Authorizer Access Token 只有 2 小时有效期，不建议将它存储到数据库，当然如果你不得不这么做，请记得参考上面 「**获取/刷新接口调用令牌**」章节刷新。
 
-如果想要使用缓存的 `authorizer_access_token`，那么你也可以从缓存中取出它来初始化一个 AuthorizerAccessToken： 
-
-```php
-use EasyWeChat\OpenPlatform\AuthorizerAccessToken;
-
-// $token 为你存到数据库的授权码 authorizer_access_token
-$authorizerAccessToken = new AuthorizerAccessToken($authorizerAppId, $token);
-```
-
 ### 代公众号调用
 
+**方式一：使用 authorizer_refresh_token** <version-tag>6.3.0+</version-tag>
+
+此方式适用于大部分场景，将授权信息存储到数据库中，代替调用时取出对应公众号的 authorizer_refresh_token 即可。
+
 ```php
+$authorizerRefreshToken = '公众号授权时得到的 authorizer_refresh_token';
+$officialAccount = $app->getOfficialAccountWithRefreshToken($appId, $authorizerRefreshToken);
+```
+
+**方式二：使用 authorizer_access_token** <version-tag>6.3.0+</version-tag>
+
+此方案适用于使用独立的中央授权服务单独维护授权信息的方式。
+
+```php
+$authorizerAccessToken = '公众号授权时得到的 authorizer_access_token';
+$officialAccount = $app->getOfficialAccountWithAccessToken($appId, $authorizerAccessToken);
+```
+
+**方式三：使用 AuthorizerAccessToken 类**
+
+不推荐，请使用方式一或者二，此方法由于设计之初没有充分考虑到使用场景，导致使用很麻烦。
+
+```php
+// $token 为你存到数据库的授权码 authorizer_access_token
+$authorizerAccessToken = new AuthorizerAccessToken($authorizerAppId, $token);
 $officialAccount = $app->getOfficialAccount($authorizerAccessToken);
+
+
+使用以上方式初始化公众号对象后，可以直接调用公众号的 API 方法，如：
 
 // 调用公众号接口
 $response = $officialAccount->getClient()->get('cgi-bin/users/list');
@@ -202,7 +268,20 @@ $response = $officialAccount->getClient()->get('cgi-bin/users/list');
 
 ### 代小程序调用
 
+小程序和公众号使用方式一样，同样有三种方式：
+
 ```php
+// 方式一：使用 authorizer_refresh_token
+$authorizerRefreshToken = '公众号授权时得到的 authorizer_refresh_token';
+$officialAccount = $app->getOfficialAccountWithRefreshToken($appId, $authorizerRefreshToken);
+
+// 方式二：使用 authorizer_access_token
+$authorizerAccessToken = '公众号授权时得到的 authorizer_access_token';
+$officialAccount = $app->getOfficialAccountWithAccessToken($appId, $authorizerAccessToken);
+
+// 方式三：不推荐
+// $token 为你存到数据库的授权码 authorizer_access_token
+$authorizerAccessToken = new AuthorizerAccessToken($authorizerAppId, $token);
 $miniApp = $app->getMiniApp($authorizerAccessToken);
 
 // 调用小程序接口

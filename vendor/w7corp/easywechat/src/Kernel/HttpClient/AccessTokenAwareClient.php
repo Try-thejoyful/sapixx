@@ -6,7 +6,6 @@ namespace EasyWeChat\Kernel\HttpClient;
 
 use EasyWeChat\Kernel\Contracts\AccessToken as AccessTokenInterface;
 use EasyWeChat\Kernel\Contracts\AccessTokenAwareHttpClient as AccessTokenAwareHttpClientInterface;
-use EasyWeChat\Kernel\Traits\HttpClientMethods;
 use EasyWeChat\Kernel\Traits\MockableHttpClient;
 use Symfony\Component\HttpClient\AsyncDecoratorTrait;
 use Symfony\Component\HttpClient\HttpClient;
@@ -23,6 +22,8 @@ class AccessTokenAwareClient implements AccessTokenAwareHttpClientInterface
     public function __construct(
         ?HttpClientInterface $client = null,
         protected ?AccessTokenInterface $accessToken = null,
+        protected ?\Closure $failureJudge = null,
+        protected bool $throw = true
     ) {
         $this->client = $client ?? HttpClient::create();
     }
@@ -46,7 +47,11 @@ class AccessTokenAwareClient implements AccessTokenAwareHttpClientInterface
 
         $options = RequestUtil::formatBody($options);
 
-        return new Response($this->client->request($method, ltrim($url, '/'), $options));
+        return new Response(
+            response: $this->client->request($method, ltrim($url, '/'), $options),
+            failureJudge: $this->failureJudge,
+            throw: $this->throw
+        );
     }
 
     /**

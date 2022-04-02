@@ -31,7 +31,7 @@ class SystemAppsClient extends BaseModel
         'wechatapp' => DAMAIN.'common/img/wechatapp.svg',
         'douyinapp' => DAMAIN.'common/img/douyinapp.svg',
         'alipayapp' => DAMAIN.'common/img/alipay.svg'
-    ];  
+    ];
 
     /**
      * 关联系统应用
@@ -47,7 +47,15 @@ class SystemAppsClient extends BaseModel
     public function apps()
     {
         return $this->hasOne('SystemApps', 'id','apps_id')->cache(true);
-    }   
+    }
+
+     /**
+     * 读取对应终端的用户ID
+     */
+    public function user()
+    {
+        return $this->hasOne('SystemUserRuid','client_id','id');
+    }
 
      /**
      * 判断租户应用状态
@@ -56,7 +64,6 @@ class SystemAppsClient extends BaseModel
     {
         return $this->hasOne('SystemAppsRelease', 'client_id','id');
     }
-
 
     //ID加密
     public function getIdCodeAttr($value,$data)
