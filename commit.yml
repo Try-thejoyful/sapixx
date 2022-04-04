@@ -3,15 +3,144 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid 'b235762483567603300f5373fe80c48cc429c10d'
-    oldFile: !uuid '372fbc4200cfdd08dbcdac228d7ded6796bf43cf'
-  /base/middleware:
-    newFile: !uuid 'd8306e1ef81b31cb9534ce8b9b276778075f322f'
-    oldFile: !uuid '3c58b8676e3c8f65d3d1429aabe88c0880f8fa41'
-  /base/middleware/Web.php:
-    newFile: !uuid '7746af472de1516d1402072f9ab3766b0ef310b5'
-    oldFile: !uuid 'c4f365d5aa756d0ea9afdec9ff23cef494ec084b'
-gitCommitId: !uuid '35b44b7166b81a09520b4713fafeac86c3e585cd'
+    newFile: !uuid '522088c453d774d625c4c02b85dbf3861ae52890'
+    oldFile: !uuid 'b235762483567603300f5373fe80c48cc429c10d'
+  /base/ApiController.php:
+    newFile: !uuid '3783a1de731920ef227c842b602c77219d7516a2'
+    oldFile: !uuid '0adc6d7497ed0f87cd4507adfebefa4bdaeaf24d'
+  /base/command:
+    newFile: !uuid '3a31fd68af14e944ea6aaf1a9c32ea50e0f272de'
+    oldFile: null
+  /base/command/WepayCertDownload.php:
+    newFile: !uuid '644836374002ae6b54a819713baa71d9185a727e'
+    oldFile: null
+  /base/constant:
+    newFile: !uuid 'a8057da5453fa68fc7d6633d509fec0ff51054bb'
+    oldFile: !uuid 'b534b9c863fc7c8e0b1904e6a74df769bd93b89e'
+  /base/constant/InitApp.php:
+    newFile: !uuid '61070e1d5d7103409220d7bfef4ffb47435cc137'
+    oldFile: !uuid 'ef613316caeaed55907bcbd310c6e4c8713a44ca'
+  /base/logic:
+    newFile: !uuid '1cb9c11b29786837cf008d1718383e81d4991552'
+    oldFile: !uuid '1dc9aefc1fb5b6fb7782b627b19eeed84ef46ff3'
+  /base/logic/Wechat.php:
+    newFile: !uuid '8ffeb7724b1b24325187eba90ee0771231c95c1b'
+    oldFile: !uuid '64f3eb968fb6512bcf6e7bcb2b413460f809bd66'
+  /base/logic/Wepay.php:
+    newFile: !uuid '4bbd50a2d38287801a52c9c77cf2f9035855f4b2'
+    oldFile: !uuid '8d644ceb140e71bed990c4396850c69e99fa325a'
+  /base/model:
+    newFile: !uuid 'ec17613bcf24acfa5b76f0e41ce2de43912fbe22'
+    oldFile: !uuid '037154b8586af6499ae3a8785d7d617511a3ff0a'
+  /base/model/SystemAppsClient.php:
+    newFile: !uuid 'c1cfea548562045b352a96acd7c433748449ccfe'
+    oldFile: !uuid '254cfaf3bd45b9120aafb065d07c56935a0a1745'
+  /base/model/SystemAppsConfig.php:
+    newFile: !uuid 'f174164258846d69ab94fa9915bf312b68710550'
+    oldFile: !uuid 'd9a75e66490cc3e4a1cff6c634c27d665567d1c8'
+  /base/model/SystemUser.php:
+    newFile: !uuid 'b163016f948f029e1de83b4fc3de3215748bec15'
+    oldFile: !uuid 'd9ce6d339eb9b141807e5336ff6a8ca86d79497a'
+  /base/model/SystemUserRuid.php:
+    newFile: !uuid '9a5f2b20e7fec06cee3aedb234e1050da56bc3f9'
+    oldFile: !uuid '32c25af7e94ce5c8d3b7c7813191a78c578e6b74'
+  /config:
+    newFile: !uuid '432b073dbdb9e2935b9c7eb8619cb97595091d5f'
+    oldFile: !uuid '7c1129ec6795bd2dd735f991887afcdf236a6a1b'
+  /config/console.php:
+    newFile: !uuid 'e5ef58c605bd30b189232d917d04afdfb1ad83df'
+    oldFile: !uuid 'b43991d03c1f76469bfd16a0d7faae7c5281ca91'
+  /platform:
+    newFile: !uuid '1fab7a6afc8d512f750e15e8901acf120ad9ba02'
+    oldFile: !uuid '8065956db4515b1827c3a42ab77eb0fbff183693'
+  /platform/apis:
+    newFile: !uuid 'ea8849d87262504efcade62c2b0419fe43db1c61'
+    oldFile: !uuid '81071faed1753747cd8791d8f2d6c590139f173f'
+  /platform/apis/controller:
+    newFile: !uuid '8fbbc63d25fc9c6b48a566ff01460f272061e064'
+    oldFile: !uuid '7e42b8bd1c386167ae814398d077bb03f7a6091e'
+  /platform/apis/controller/common:
+    newFile: !uuid 'b998ee645f068e305a5f1ef31e0f5dcbed4021e0'
+    oldFile: !uuid 'f516b5628f717070d762e35139c00d882c084662'
+  /platform/apis/controller/common/Weapp.php:
+    newFile: !uuid '36242a20b4bf1bfe3929698750bf865ebaa06e45'
+    oldFile: !uuid '08e33c948a87035bf0cb2bbb0df1203ea4d0321e'
+  /platform/apis/controller/service:
+    newFile: !uuid '7bb7b6d3b9fbe126a020d815e303e3908ee29d5a'
+    oldFile: !uuid '8cebee9bc97617bbc2a5b185cb4c12f2d77b6783'
+  /platform/apis/controller/service/Tenant.php:
+    newFile: !uuid '02ba1f0d366943e914c6e0f9f86d21dc7252d93c'
+    oldFile: null
+  /platform/apis/controller/service/Wechat.php:
+    newFile: !uuid '8209ba9ddff66e1f91eb50d664970c6aa0c75c8c'
+    oldFile: !uuid 'c92a59a19dd111cf9fc8982b90bc6906210d6456'
+  /platform/install:
+    newFile: !uuid 'f2e44045e3eac03dc3d7f734c12cedb0106638b8'
+    oldFile: !uuid '3b786bb4b4bc1ecfeb0058137fb60193c2b02ec4'
+  /platform/install/data:
+    newFile: !uuid '971c7a15ebb47c17e085fc6e715f996515b2774e'
+    oldFile: !uuid '80003e56a01fd78193137dcde1e79ed135b51a82'
+  /platform/install/data/install.sql:
+    newFile: !uuid '7875f9e26c2aeabff4c227ce5b73c1114830c1b4'
+    oldFile: !uuid '080fe944e5827c00fb6369eaab8266cd97bb6de2'
+  /platform/tenant:
+    newFile: !uuid 'b48e1e8452a2d7316ddbb80d2704c2f743b45d20'
+    oldFile: !uuid '6168ccda80d24acc7f027ed5139ad7f5383f3bbc'
+  /platform/tenant/config:
+    newFile: !uuid 'ef7edab79322c0fb2632ffc825fc67f8bade5b26'
+    oldFile: !uuid '99ee1612eff28dacc6895d8ccac748be23ecde60'
+  /platform/tenant/config/tenant.php:
+    newFile: !uuid '301eb887c8034063ed97189687d216c2e3b14a7f'
+    oldFile: !uuid '2e3bc4b0b3a9a81b5c09867fe1c6945b2189de25'
+  /platform/tenant/controller:
+    newFile: !uuid 'eb30987222e9647f40152658d249573fcb02f75a'
+    oldFile: !uuid 'ec15aaba3ad211d2f2e63e0b4cc1332748c2fc11'
+  /platform/tenant/controller/Account.php:
+    newFile: !uuid '1c615756a2b5e68c8cda0dce89bd6adb359ea5ee'
+    oldFile: !uuid '138c46de27326b2f444bc2c2f45567f1129beaf0'
+  /platform/tenant/controller/Apps.php:
+    newFile: !uuid 'd9929568116df0c7d255c0206f99a134d0adbae6'
+    oldFile: !uuid '29b5e285cde3e36e17a9a70bd0635ee05468b976'
+  /platform/tenant/controller/Index.php:
+    newFile: !uuid '30ab1c4193fc9e7a096c72aeb64c3acd6aa6ef71'
+    oldFile: !uuid '5d9f8eb383bfa0dff1a110aa78e56fe67e5e4773'
+  /platform/tenant/validate:
+    newFile: !uuid 'efb20ff040b511e875265930324bbf82b5fd690b'
+    oldFile: !uuid '44383d5598045d3ddf3263f2afd1a00b5a4f6348'
+  /platform/tenant/validate/Apps.php:
+    newFile: !uuid '2a973f6a9ec6bac83cebe75fc4bd13230c6ad587'
+    oldFile: !uuid '69f641031f8dd6b6a9cbf18295cee6d8b7d61885'
+  /platform/tenant/view:
+    newFile: !uuid 'f345d1ac5a33efe0c9be0b07480c6208ce529ebc'
+    oldFile: !uuid '816a57f60d870b9a361596c14793fac3801a2f55'
+  /platform/tenant/view/account:
+    newFile: !uuid '1a290737a58fac69e1f358c26ae82327dfe35dfb'
+    oldFile: !uuid '1f1a22b19159fc88a0abc82542a5cb7d459ee333'
+  /platform/tenant/view/account/recharge.html:
+    newFile: !uuid '480f32ea4e95357559e1234a397b9fd67b4e4f3b'
+    oldFile: !uuid '50df67a70a5ebb5c26908b528cc0c5f6e8e838be'
+  /platform/tenant/view/apps:
+    newFile: !uuid 'f9e73f11f6e302aaca0e25a115809dd5573dc52e'
+    oldFile: !uuid 'ac8a6fdb0545de31374e40c8a4e110403c307ca9'
+  /platform/tenant/view/apps/config_wechat_pay.html:
+    newFile: !uuid 'f90e8e76897b5589f81d1cc188ee750bc16b56fe'
+    oldFile: !uuid '6d87e6501a513c386f19e3c246d67e759f677050'
+  /platform/tenant/view/store:
+    newFile: !uuid '870078d4825288c6e49d1757aad0d07cedd922f1'
+    oldFile: !uuid '879af28d334262681ed89ae7f3357c4f24f5f11a'
+  /platform/tenant/view/store/tryout.html:
+    newFile: !uuid 'bb7275187a282ce06efa896b5d4a7f28464bcca5'
+    oldFile: null
+  /public:
+    newFile: !uuid '3a483ab27e6a6fc0e4c713f32058b923962a5eb0'
+    oldFile: !uuid 'e5ec23072897865fdbdf2f85418c1fcd75b3e552'
+  /public/common:
+    newFile: !uuid 'f0bd374fd2808e5b350445e6592c204fba2e5733'
+    oldFile: !uuid '25ade7811360f0aca0149338d0a886ff125abe93'
+  /public/common/system.css:
+    newFile: !uuid '9664b18d6005e6256fc5b04204ef38c02e36cb82'
+    oldFile: !uuid 'ea734bbd6796e8d301719bef0690155f86b7da3a'
+gitCommitId: !uuid 'b02415ed738ff737ab4afcb027e3bf0e50237f6a'
 renames: {
   }
-revisionId: 207
+revisionId: 208
