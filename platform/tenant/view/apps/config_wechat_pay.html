@@ -23,7 +23,7 @@
             </div>
             <div class="form-group">
                 <label class="form-label">APPID</label>
-                <input disabled  class="form-input" type="text" name="appid" value="无需填写,自动绑定接入终端配置中的公众号/小程序APPID"/>
+                <input data-rule="required;letters_num" class="form-input" type="text" name="appid" value="{$info.appid??''}"/>
             </div>
             <div class="form-group">
                 <label class="form-label">商户号</label>

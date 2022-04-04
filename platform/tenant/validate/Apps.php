@@ -52,8 +52,7 @@ class Apps extends Validate{
         'edit'       => ['title','about'],
         'config'     => ['appid','secret','token','aes_key'], //普通应用接入配置
         'configOpen' => ['appid','token','aes_key'], //开发平台应用的计入配置
-        'wechatpay'  => ['mchid','secret'],
-        'wechatsp'   => ['appid','mchid','secret'],
+        'wechatpay'  => ['appid','mchid','secret'],
         'alipay'     => ['appid','cert','certkey'],
         'onbuy'      => ['app_id','title','about','safepassword','agree'],
         'renewal'    => ['apps_id','safepassword','agree'],

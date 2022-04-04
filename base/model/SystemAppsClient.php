@@ -52,7 +52,7 @@ class SystemAppsClient extends BaseModel
      /**
      * 读取对应终端的用户ID
      */
-    public function user()
+    public function ruid()
     {
         return $this->hasOne('SystemUserRuid','client_id','id');
     }

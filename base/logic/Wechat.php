@@ -24,6 +24,7 @@ class Wechat extends Service
     protected $config; //开发平台配置
     protected $client; //租户应用配置
     protected $openPlatform = false;
+    protected $type       = 'api';
     protected $jssdk = ["checkJsApi","invokeMiniProgramAPI","launchMiniProgram","hideMenuItems",'showMenuItems','hideAllNonBaseMenuItem','showAllNonBaseMenuItem','scanQRCode',"onMenuShareTimeline","onMenuShareAppMessage","closeWindow","getNetworkType","previewImage","onVoiceRecordEnd","onVoicePlayEnd",'chooseWXPay','chooseCard','openCard','addCard','openAddress','chooseImage','previewImage','uploadImage','downloadImage','getLocalImgData'];
     protected $data  = [];
 
@@ -136,9 +137,9 @@ class Wechat extends Service
      * 读取配置
      * @return void
      */
-    private function getClient($type = 'api'){
+    private function getClient(){
         try {
-            switch ($type) {
+            switch ($this->type) {
                 case 'wechatapp':
                     $this->client = SystemAppsClient::where(['title' => 'wechatapp'])->apps()->find();
                     break;
@@ -191,9 +192,9 @@ class Wechat extends Service
      * 小程序服务
      * @return void
      */
-    public function data(array $data = [],string $type ='api')
+    public function data(array $data = [])
     {
-        $this->getClient($type);
+        $this->getClient();
         try {
             $this->data = $data;
             if($this->openPlatform){
@@ -236,6 +237,16 @@ class Wechat extends Service
     }
     
     /**
+     *  支付终端
+     * @return void
+     */
+    public function client($type = 'admin')
+    {
+        $this->type = $type;
+        return $this;
+    }
+    
+    /**
      * 返回实例
      * @return void
      */
@@ -248,9 +259,9 @@ class Wechat extends Service
      * @param string $uri
      * @return void
      */
-    public function postBody(string $uri,bool $getBody = false){
+    public function postBody(string $uri){
         $this->data = ['body' => $this->data];
-        return $this->post($uri,$getBody);
+        return $this->post($uri);
     }
 
     /**
@@ -258,9 +269,9 @@ class Wechat extends Service
      * @param string $uri
      * @return void
      */
-    public function postJson(string $uri,bool $getBody = false){
+    public function postJson(string $uri){
         $this->data = ['json' => $this->data];
-        return $this->post($uri,$getBody);
+        return $this->post($uri);
     }
 
     /**
@@ -268,42 +279,34 @@ class Wechat extends Service
      * @param string $uri
      * @return void
      */
-    public function postXml(string $uri,bool $getBody = false){
+    public function postXml(string $uri){
         $this->data = ['xml' => $this->data];
-        return $this->post($uri,$getBody);
+        return $this->post($uri);
     }
 
     /**
      * POST接口
      * @return void
      */
-    public function post(string $uri,bool $getBody = false)
+    public function post(string $uri)
     {
         $response = $this->api->getClient()->post($uri,$this->data);
         if ($response->isFailed()) {
-            return apidata(10001,$response);
+            return exitjson(10001,$response['errmsg']);
         }
-        if($getBody){
-            return $response;
-        }else{
-            return apidata($response['errcode']??200,$response['errmsg']??'',$response->toArray());
-        }
+        return $response;
     }
 
     /**
      * Get接口
      * @return void
      */
-    public function get(string $uri,bool $getBody = false)
+    public function get(string $uri)
     {
         $response = $this->api->getClient()->get($uri,['query' => $this->data]);
         if ($response->isFailed()) {
-            return apidata(10001,$response);
+            return exitjson(10001,$response['errmsg']);
         }
-        if($getBody){
-            return $response;
-        }else{
-            return apidata($response['errcode']??200,$response['errmsg']??'',$response->toArray());
-        }
+        return $response;
     }
 }

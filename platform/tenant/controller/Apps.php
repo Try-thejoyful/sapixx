@@ -112,6 +112,7 @@ class Apps extends Common{
             $param = [
                 'is_platform_psp' => $this->request->param('is_platform_psp/d',0),
                 'is_psp'          => $this->request->param('is_psp/d',0),
+                'appid'           => $this->request->param('appid/s'),
                 'mchid'           => $this->request->param('mchid/s'),
                 'secret'          => $this->request->param('secret/s'),
                 'cert'            => $this->request->param('cert/s'),
@@ -158,7 +159,7 @@ class Apps extends Common{
                 'serial_no'      => $this->request->param('serial_no/s'),
                 'platform_certs' => $this->request->param('platform_certs/s')
             ];
-            $this->validate($param,'Apps.wechatsp');
+            $this->validate($param,'Apps.wechatpay');
             $rel = SystemAppsConfig::configs('wechatsp');
             if($rel){
                 $data['id']     = $rel['id'];

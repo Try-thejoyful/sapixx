@@ -21,7 +21,7 @@
                 <label class="form-checkbox"><input data-rule="required" type="checkbox" name="agree" value="1"><i class="form-icon"></i> 我已了解：充值的款项只可用于平台消费，切不支持退款。</label>
             </div>
             <div class="form-group mt-24">
-                <button type="submit" class="btn btn-lg" success outline>微信充值</button>
+                <button id="recharge" type="submit" class="btn btn-lg" success outline>微信充值</button>
             </div>
         </form> 
     </div>
@@ -29,8 +29,24 @@
 {/block}}
 {block name='js'}
 <script type="text/javascript">
-Do('form',()=>{
-    $('#form').isForm();
+Do('qrcode','http','form', function () {
+    $('#form').isForm((rel) => {
+        if(204 == rel.code){
+            var interval
+            layer.confirm('<div id="qrcode" class="w260 h260"></div>',{btn: ['支付完成'],title:'微信扫码',shade:false,id:100,end:function(){
+                clearInterval(interval);
+                $("#recharge").removeAttr("disabled");
+            }},function (index) {
+                layer.close(index);
+            },setTimeout(function () {
+                $("#recharge").attr({"disabled":"disabled"});
+                $("#qrcode").qrcode({render: "canvas",text:rel.data.code_url,background:"#ffffff",foreground:"#333333"});
+                interval = setInterval(function() {
+                    http.post("{:url('account/checkRecharge')}"+'?ordersn='+rel.data.out_trade_no)
+                },2000);
+            },100));
+        }
+    });
 });
 </script>
 {/block}

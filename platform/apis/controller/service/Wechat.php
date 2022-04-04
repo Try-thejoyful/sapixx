@@ -35,7 +35,7 @@ class Wechat extends ApiController{
             }else{
                 $client = $this->request->client;
                 Event::subscribe($client?'base\event\WeApp':'base\event\WePlatform');
-                $app = app('wechat')->data(['appid' => $appid],$client?'tenant':'admin')->new();
+                $app = app('wechat')->client($client?'tenant':'admin')->data(['appid' => $appid])->new();
                 $server = $app->getServer();
                 $server->addEventListener('subscribe',function($message) use ($client){
                     return Event::trigger('Subscribe',['message' =>$message,'client' => $client])[0]; 

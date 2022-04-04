@@ -13,5 +13,4 @@ class ApiController extends BaseController
 
     protected $middleware = ['api'];
 
-
 }

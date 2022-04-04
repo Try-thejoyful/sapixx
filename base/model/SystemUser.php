@@ -75,7 +75,7 @@ class SystemUser extends BaseModel{
     public static function addWechatUser($data){
         $rel = self::apps()->where(['unionid' => $data['unionid'],'is_delete' => 0])->find();
         if($rel){
-            if($rel->is_lock){   //被锁定
+            if($rel->is_lock){ //被锁定
                 return false;
             }
             return $rel;

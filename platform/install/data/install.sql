@@ -139,7 +139,6 @@ CREATE TABLE `ai_system_apps_config` (
   `apps_id` int(11) DEFAULT NULL,
   `title` char(30) DEFAULT NULL,
   `config` text,
-  `cert` text,
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `APPSID` (`apps_id`,`title`) USING BTREE

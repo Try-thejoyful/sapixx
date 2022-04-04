@@ -8,7 +8,6 @@ return [
         'icon' => 'info-square',
         'menu' => [
             ['name' =>'会员管理','url'=> (string)url('user/index')],
-            ['name' =>'我的帐号','url'=> (string)url('account/index')],
             ['name' =>'关于应用','url'=> (string)url('apps/index')],
         ]
     ] 

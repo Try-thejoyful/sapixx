@@ -96,18 +96,23 @@ class Index extends Common
     }
 
     /**
-     * 生成绑定二维码
+     * 生成登录二维码
      * @return void
      */
     public  function wechatQrcode(){
         if(IS_POST){
             $access_code = app('code')->en(uuid(0),'','ENCODE',60);
-            $rel = app('wechat')->data(['expire_seconds' => 60,'action_name' => 'QR_STR_SCENE','action_info' => ['scene' => ['scene_str' => $access_code]]],'admin')->postJson('cgi-bin/qrcode/create');
-            if($rel['code'] == 200){
-                Cookie::set('login_ticket',$access_code,$rel['data']['expire_seconds']);
-                return enjson(204,['url' => $rel['url']]);
-            }
-            return json($rel);
+            $response = app('wechat')->client('admin')->data([
+                'expire_seconds' => 60,
+                'action_name' => 'QR_STR_SCENE',
+                'action_info' => [
+                    'scene' => [
+                        'scene_str' => $access_code
+                        ]
+                    ]
+            ])->postJson('cgi-bin/qrcode/create');
+            Cookie::set('login_ticket',$access_code,$response['expire_seconds']);
+            return enjson(204,['url' => $response['url']]);
         }
         return enjson(404);
     }

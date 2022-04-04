@@ -40,12 +40,12 @@ class Weapp extends ApiController
                     $data['secret'] = $this->request->client->secret;
                     $apiurl = 'sns/jscode2session';
                 }
-                $wechat = app('wechat')->data($data)->get($apiurl);
-                if($wechat['code'] != 200){
-                    return enjson(11101,$wechat['message']);
+                $response = app('wechat')->data($data)->get($apiurl);
+                if(empty($response['unionid'])){
+                    $response['unionid'] = $response['openid'];
                 }
                 //判断是登录还是注册
-                $rel = SystemUser::addWechatUser(['unionid' => $wechat['data']['unionid'],'apps_id' => $this->request->apps->id,'invite' => $param['invite']]);
+                $rel = SystemUser::addWechatUser(['unionid' => $response['unionid'],'apps_id' => $this->request->apps->id,'invite' => $param['invite']]);
                 if(empty($rel)){
                     return enjson(11106);
                 }
@@ -53,8 +53,8 @@ class Weapp extends ApiController
                 $ruid['uid']       = $rel->id;
                 $ruid['client_id'] = $this->request->client->id;
                 $ruid['apps_id']   = $this->request->apps->id;
-                $ruid['login_id']  = $wechat['data']['openid'];
-                $ruid['secret']    = $wechat['data']['session_key'];
+                $ruid['login_id']  = $response['openid'];
+                $ruid['secret']    = $response['session_key'];
                 $result = SystemUserRuid::addWechatUserRuid($ruid);
                 if(empty($result)){
                     return enjson(403,'用户认证失败');

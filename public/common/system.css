@@ -16,7 +16,7 @@ body{background-color:var(--gray-2);color: var(--gray-8);}
 #login #show_qrcode{width: 240px;margin: auto;padding: 20px 20px 0px;}
 #login #show_qrcode img{width: 200px;height: 200px;text-align: center;}
 /*后台框架 */
-.layoutMain{display: flex;flex: 1;flex-direction: column;overflow: auto;position:absolute;top: 0px;right: 0px;bottom:0px;left: 0;min-width:1240px;}
+.layoutMain{display: flex;flex: 1;flex-direction: column;overflow-y:hidden;overflow-x: auto;position:absolute;top: 0px;right: 0px;bottom:0px;left: 0;min-width:1240px;}
 .layoutMain #header{z-index:10;position:absolute;top: 0px;right: 0px;left: 0px;width: 100%;height: 60px;padding: 0 16px;}
 .layoutMain.sun #header{background-color:var(--color-white);border-bottom: 1px solid var(--gray-3);}
 .layoutMain.moon #header{background-color:var(--blue-6);border-bottom: 1px transparent;}

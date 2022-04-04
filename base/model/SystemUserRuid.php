@@ -33,8 +33,6 @@ class SystemUserRuid extends BaseModel{
      */
     public static function addWechatUserRuid($data){
         $rel = self::apps()->where(['uid' => $data['uid'],'client_id' => $data['client_id'],'login_id' => $data['login_id']])->find();
-
-        
         if($rel){
             $rel->login_ip    = request()->ip();
             $rel->update_time = time();

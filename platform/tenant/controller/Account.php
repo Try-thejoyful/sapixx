@@ -35,7 +35,7 @@ class Account extends Common{
             $condition[] = ['money',$money == 1?'>':'<',0];
         }
         $view['bill']       = SystemTenantBill::where($condition)->order('id desc')->paginate($this->pages);
-         $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')]];
+        $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')]];
         return view()->assign($view);
     }
 
@@ -173,14 +173,17 @@ class Account extends Common{
                 'agree' => $this->request->param('agree/d',0)
             ];
             $this->validate($param,'Account.recharge');
-            
-            app('wepay')->data();
+            $data['description']  = '租户微信充值';
+            $data['out_trade_no'] = uuid();
+            $rel = app('wepay')->client('admin')->data($data)->fee(0.01)->notify(apis('service/tenant/recharge'))->postJson('v3/pay/transactions/native');
+            $data['code_url'] = $rel['code_url'];
+            SystemTenantBill::create(['tenant_id' => $this->request->tenant->id,'state' => 0,'money' => $param['money'],'order_sn' => $data['out_trade_no']]);
+            return enjson(204,$data);
         }else{
             $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'帐号充值']];
             return view()->assign($view);
         }
     } 
-
     
     /**
      * 应用续期
@@ -233,7 +236,6 @@ class Account extends Common{
 
     /**
      * 设置为默认应用
-     *
      * @param integer $id
      * @return void
      */
@@ -277,7 +279,6 @@ class Account extends Common{
         return enjson(204,$sms);
     }
 
-
     /**
      * 切换管理已开通的应用
      * @param integer $id 用户ID
@@ -298,23 +299,41 @@ class Account extends Common{
      */
     public function bindWechatQrcode(){
         if(IS_POST){
-            $access_code = app('code')->en($this->request->tenant->id,'','ENCODE',60);
-            $rel = app('wechat')->data([
-                'expire_seconds' => 60,
-                'action_name'    => 'QR_STR_SCENE',
-                'action_info'    => [
-                    'scene' => [
-                        'scene_str' => $access_code
+            try {
+                $access_code = app('code')->en($this->request->tenant->id,'','ENCODE',60);
+                $response = app('wechat')->client('admin')->data([
+                    'expire_seconds' => 60,
+                    'action_name'    => 'QR_STR_SCENE',
+                    'action_info'    => [
+                        'scene' => [
+                            'scene_str' => $access_code
+                        ]
                     ]
-                ]
-            ],'admin')->postJson('cgi-bin/qrcode/create');
-            if($rel['code'] == 200){
-                Cookie::set('login_ticket',$access_code,$rel['data']['expire_seconds']);
-                return enjson(204,['url' => $rel['url']]);
+                ])->postJson('cgi-bin/qrcode/create');
+                Cookie::set('login_ticket',$access_code,$response['expire_seconds']);
+                return enjson(204,['url' => $response['url']]);
+            } catch (\Exception $e) {
+                exitjson(10001,$e->getMessage());
             }
-            return json($rel);
         }
         return enjson(404);
+    }
+
+    /**
+     *检查充值是否成功
+     */
+    public function checkRecharge(){
+        if(IS_POST){
+            $ordersn = $this->request->param('ordersn/s');
+            if(empty($ordersn)){
+                return enjson(403,'订单号不能为空');
+            }
+            $rel = SystemTenantBill::where(['order_sn' => $ordersn,'tenant_id' => $this->request->tenant->id,'state' => 1])->find();
+            if(!empty($rel)){
+                return enjson(200,['url' => (string)url('tenant/account/index')]); 
+            }
+        }
+        return enjson(204);
     }
 
     /**

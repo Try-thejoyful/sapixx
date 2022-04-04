@@ -15,8 +15,7 @@ class SystemAppsConfig extends BaseModel{
     protected $json      = ['config'];
     protected $jsonAssoc = true;
 
-    
-     /**
+    /**
      * 发布状态
      */
     public function send()
