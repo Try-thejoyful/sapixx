@@ -33,7 +33,7 @@ class Web
         $request->client  = $client;
         $request->apps    = $client->apps;
         $request->app     = $client->app;
-        //读取站点信息
+        $request->user    = $this->app->user->getLogin($request->param('token',''));
         $request->config  = (object)$this->app->config->get('config');
         $request->configs = (object)$this->app->config->get('version');
         $request->web     = $request->config->site;
