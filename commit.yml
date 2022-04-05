@@ -3,15 +3,15 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid 'e18b89b5ae97b6b8a6883fbe1b9c80ce590468a9'
-    oldFile: !uuid '5843d99e3483dc93b51796913316719ab2e1df33'
+    newFile: !uuid '1fba1ec4898bee047bebdee72e3d448875826311'
+    oldFile: !uuid 'e18b89b5ae97b6b8a6883fbe1b9c80ce590468a9'
   /base/middleware:
-    newFile: !uuid 'df75a537461d8f6dc971e5974fee662946899847'
-    oldFile: !uuid 'ac372116d5a055769d10cb8f62c614743f5828e8'
-  /base/middleware/Wechat.php:
-    newFile: !uuid '0d812b5715f81c452130c5dea1d3fe61a362e662'
-    oldFile: !uuid '45654eccdaa9819775017df4c5194e4847306153'
-gitCommitId: !uuid 'f9ea5284cca139d41504307dda07dbd2718f8fbb'
+    newFile: !uuid '93fcd107621bd61fb742ea043f3ebd479b44dc67'
+    oldFile: !uuid 'df75a537461d8f6dc971e5974fee662946899847'
+  /base/middleware/Web.php:
+    newFile: !uuid '0b7553f04e4fa47a1fa95927e2f98a3605e26911'
+    oldFile: !uuid '5e6e78a7f41fa1589d654349abcb47dad0946764'
+gitCommitId: !uuid 'b58d6fbcfa92d892a1c4d1fbcf4f8a4c534d447d'
 renames: {
   }
-revisionId: 210
+revisionId: 211
