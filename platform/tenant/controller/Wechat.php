@@ -93,7 +93,7 @@ class Wechat extends Common{
     public function authorize(int $type = 1){
         $auth_type = $type == 1 ? 1 : 2;
         try {
-            $callback = app('wechat')->getAuthorizationUrl(apis('service/wechat/redirect',['type' => $auth_type],true),$auth_type);
+            $callback = app('wechat')->getAuthorizationUrl(apis('service/tenant/redirect',['type' => $auth_type],true),$auth_type);
             return redirect(urldecode($callback));
         }catch (\Exception $e) {
             $this->error($e->getMessage());
@@ -103,7 +103,7 @@ class Wechat extends Common{
     /**
      * 授权回调处理
      */
-    public function wechatAuth(int $type = 1){
+    public function getAuth(int $type = 1){
         switch ($type) {
             case 1:
                 $title = 'wechatmp';

@@ -4911,12 +4911,17 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.3.2",
-            "version_normalized": "6.3.2.0",
+            "version": "6.3.3",
+            "version_normalized": "6.3.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/w7corp/easywechat.git",
+                "reference": "b9d0ed8e99160a931b8567262e189b9bded40178"
+            },
             "dist": {
                 "type": "zip",
-                "url": "https://mirrors.tencent.com/repository/composer/w7corp/easywechat/6.3.2/w7corp-easywechat-6.3.2.zip",
-                "reference": "34d5eb22f61458b2efbe662ae895338b2a66c0a1",
+                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/b9d0ed8e99160a931b8567262e189b9bded40178",
+                "reference": "b9d0ed8e99160a931b8567262e189b9bded40178",
                 "shasum": ""
             },
             "require": {
@@ -4950,7 +4955,7 @@
                 "phpunit/phpunit": "^9.5",
                 "symfony/var-dumper": "^5.2"
             },
-            "time": "2022-03-31T10:17:14+00:00",
+            "time": "2022-04-02T03:37:51+00:00",
             "type": "library",
             "extra": {
                 "hooks": {
@@ -4976,6 +4981,7 @@
                     "EasyWeChat\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4992,6 +4998,16 @@
                 "wechat",
                 "weixin",
                 "weixin-sdk"
+            ],
+            "support": {
+                "issues": "https://github.com/w7corp/easywechat/issues",
+                "source": "https://github.com/w7corp/easywechat/tree/6.3.3"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/overtrue",
+                    "type": "github"
+                }
             ],
             "install-path": "../w7corp/easywechat"
         },

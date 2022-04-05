@@ -6,9 +6,9 @@
  * @author pillar<ltmn@qq.com>
  * 租户登录管理
  */
+declare(strict_types=1);
 
 namespace base\service;
-
 use think\facade\Session;
 use think\facade\Cookie;
 use think\facade\Request;

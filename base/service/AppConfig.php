@@ -6,6 +6,7 @@
  * @author pillar<ltmn@qq.com>
  * 跨应用读取配置
  */
+declare(strict_types=1);
 
 namespace base\service;
 use think\Request;

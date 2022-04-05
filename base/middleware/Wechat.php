@@ -4,11 +4,9 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 微信控制器
+ * 微信公众号中间件
  */
-
 namespace base\middleware;
-
 use think\App;
 use think\facade\View;
 use base\model\SystemAppsClient;
@@ -37,30 +35,13 @@ class Wechat
         $request->apps    = $client->apps;
         $request->app     = $client->app;
         //判断是否登录,没有登录直接退出
-        if (empty($this->app->user->getLogin())) {
+        if (empty($this->app->user->getLogin($request->param('token')))) {
             $this->app->user->clearLogin();
-            $wechat = app('wechat')->data([],'wechatapp')->new();
-            code(apis('service/wechat/redirect',['get' =>$client->idcode],true));
-
-            $url = $wechat->getOauth()->redirect(apis('service/wechat/redirect',['get' =>$client->idcode],true));
-            code($url);
-            // code(apis('service/wechat/redirect',['get' => $auth_type],true));
-
-            $queries = [
-                'component_appid' => $account->getAppId(),
-                'pre_auth_code'   => $content['pre_auth_code'],
-                'redirect_uri'    => $url,
-                'auth_type'       => $auth_type,
-            ];
-            return 'https://mp.weixin.qq.com/cgi-bin/componentloginpage?'.http_build_query($queries);
-
-            // $wechat->$oauth
-            // $redirectUrl = $wechat->scopes(['snsapi_userinfo'])->redirect();
-            // code($redirectUrl);
-            $callback = app('wechat')->getAuthorizationUrl(apis('service/wechat/redirect',['type' => $auth_type],true),$auth_type);
-            return redirect(urldecode($callback));
+            $app = app('wechat')->new();
+            $url = $app->getOauth()->scopes(['snsapi_base'])->redirect(apis('service/login/official',['get' =>$client->idcode,'invite' => $request->param('invite/s')],true));
+            return redirect($url);
         }
-        $request->user    = $this->app->user->getLogin();
+        $request->user    = $this->app->user->getLogin($request->param('token'));
         $request->config  = (object)$this->app->config->get('config');
         $request->configs = (object)$this->app->config->get('version');
         $request->web     = $request->config->site;

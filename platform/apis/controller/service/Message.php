@@ -3,12 +3,12 @@
  * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
  * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
  * @link https://www.sapixx.com
- * 微信认证服务
+ * 微信消息与开放平台认证服务
  */
 namespace platform\apis\controller\service;
 use base\ApiController;
 use think\facade\Event;
-class Wechat extends ApiController{
+class Message extends ApiController{
 
     /**
      * 微信事件推送
@@ -53,7 +53,7 @@ class Wechat extends ApiController{
             $response = $server->serve();
             return $response->getBody();
         } catch (\Exception $e) {
-            return abort(404,$e->getMessage());
+            return abort(404,'请求方式不正确:'.$e->getMessage());
         }
     }
 
@@ -85,24 +85,7 @@ class Wechat extends ApiController{
             $response = $server->serve();
             return $response->send();
         } catch (\Exception $e) {
-            return abort(404,$e->getMessage());
+            return abort(404,'请求方式不正确:'.$e->getMessage());
         }
-    }
-
-    /**
-     * 公众号小程序授权返回后重定向
-     * @return void
-     */
-    public function redirect(){
-        $type = $this->request->param('type/d',3);
-        if($type != 1 && $type != 2){
-            return abort(404,'未找到要授权的应用类型');
-        }
-        $auth_code = $this->request->param('auth_code/s');
-        if(empty($auth_code)){
-            return abort(404,'授权码获取失败,请重新授权!');
-        }
-        $url = (string)url('tenant/wechat/wechatAuth',['type' => $type,'auth_code' => $auth_code]);
-        $this->jump('正在同步授权信息,请稍后',urldecode($url));
     }
 }

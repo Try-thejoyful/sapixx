@@ -65,7 +65,7 @@ return [
     /**
      * 管理端认证服务号
      * 用户扫码关注并登录租户端(限服务号)
-     * 消息与事件接收 https://*.com/apis/service/wechat/$APPID$
+     * 消息与事件接收 https://*.com/apis/service/message/$APPID$
      */
     'wechat_account' => [
         'account' => true,//是否开启扫码关注登录

@@ -78,17 +78,27 @@ class SystemUser extends BaseModel{
             if($rel->is_lock){ //被锁定
                 return false;
             }
-            return $rel;
-        }
-        $data['apps_id'] = $data['apps_id'];
-        $data['unionid'] = $data['unionid'];
-        $result = self::create($data);
-        if($result && !empty($data['invite'])){
-            $invite = self::isInvite($data['invite']);
-            if($invite){
-                SystemUserRelation::addLayer($result->id,$invite);
+            if(isset($data['nickname']) && isset($data['face']) ){
+                $rel->nickname = $data['nickname'];
+                $rel->face     = $data['face'];
+                $rel->save();
             }
+            return $rel;
+        }else{
+            if(isset($data['nickname']) && isset($data['face']) ){
+                $data['nickname'] = $data['nickname'];
+                $data['face']     = $data['face'];
+             }
+            $data['apps_id']  = $data['apps_id'];
+            $data['unionid']  = $data['unionid'];
+            $result = self::create($data);
+            if($result && !empty($data['invite'])){
+                $invite = self::isInvite($data['invite']);
+                if($invite){
+                    SystemUserRelation::addLayer($result->id,$invite);
+                }
+            }
+            return $result;
         }
-        return $result;
     }
 }

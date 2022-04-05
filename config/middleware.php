@@ -6,11 +6,7 @@ return [
         'tenant'  => base\middleware\Tenant::class, //租户控制器中间件
         'web'     => base\middleware\Web::class,    //无限制控制器中间件
         'wechat'  => base\middleware\Wechat::class, //微信控制器中间件
-        'api'     => base\middleware\Api::class,    //API控制器中间件
-        'apiToken' => [
-            base\middleware\Api::class,
-            base\middleware\ApiToken::class
-        ]
+        'api'     => base\middleware\Api::class     //API控制器中间件
     ],
     //优先级设置
     'priority' => [

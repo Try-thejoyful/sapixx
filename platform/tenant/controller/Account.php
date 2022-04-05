@@ -175,7 +175,7 @@ class Account extends Common{
             $this->validate($param,'Account.recharge');
             $data['description']  = '租户微信充值';
             $data['out_trade_no'] = uuid();
-            $rel = app('wepay')->client('admin')->data($data)->fee(0.01)->notify(apis('service/tenant/recharge'))->postJson('v3/pay/transactions/native');
+            $rel = app('wepay')->client('admin')->data($data)->fee($param['money'])->notify(apis('service/tenant/recharge'))->postJson('v3/pay/transactions/native');
             $data['code_url'] = $rel['code_url'];
             SystemTenantBill::create(['tenant_id' => $this->request->tenant->id,'state' => 0,'money' => $param['money'],'order_sn' => $data['out_trade_no']]);
             return enjson(204,$data);
@@ -299,22 +299,18 @@ class Account extends Common{
      */
     public function bindWechatQrcode(){
         if(IS_POST){
-            try {
-                $access_code = app('code')->en($this->request->tenant->id,'','ENCODE',60);
-                $response = app('wechat')->client('admin')->data([
-                    'expire_seconds' => 60,
-                    'action_name'    => 'QR_STR_SCENE',
-                    'action_info'    => [
-                        'scene' => [
-                            'scene_str' => $access_code
-                        ]
+            $access_code = app('code')->en($this->request->tenant->id,'','ENCODE',60);
+            $response = app('wechat')->client('admin')->data([
+                'expire_seconds' => 60,
+                'action_name'    => 'QR_STR_SCENE',
+                'action_info'    => [
+                    'scene' => [
+                        'scene_str' => $access_code
                     ]
-                ])->postJson('cgi-bin/qrcode/create');
-                Cookie::set('login_ticket',$access_code,$response['expire_seconds']);
-                return enjson(204,['url' => $response['url']]);
-            } catch (\Exception $e) {
-                exitjson(10001,$e->getMessage());
-            }
+                ]
+            ])->postJson('cgi-bin/qrcode/create');
+            Cookie::set('login_ticket',$access_code,$response['expire_seconds']);
+            return enjson(204,['url' => $response['url']]);
         }
         return enjson(404);
     }

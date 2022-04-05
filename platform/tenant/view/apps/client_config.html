@@ -19,7 +19,7 @@
             {if $Request.param.type =='wechatmp' || $Request.param.type =='wechatapp'}
             <div class="form-group">
                 <label class="form-label">服务器(URL) <span class="text-tiny text-gray">请先保存配置</span></label>
-                <input disabled  class="form-input form-error" type="text" value="{$Request.domain}/apis/service/wechat/{$info.appid??'$APPID$'}/get/{$info.id_code??'0'}" />
+                <input disabled  class="form-input form-error" type="text" value="{$Request.domain}/apis/service/message/{$info.appid??'$APPID$'}/get/{$info.id_code??'0'}" />
             </div>
             {/if}
             <div class="form-group">

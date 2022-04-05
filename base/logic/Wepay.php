@@ -40,10 +40,10 @@ class Wepay extends Service{
      * 读取配置
      * @return void
      */
-    private function getClient($type = 'wecahtapp'){
+    private function getClient(){
         try {
             $this->wechat_sp = false;
-            if($type == 'admin'){
+            if($this->type  == 'admin'){
                 $this->config = (object)Config::get('config.wechat_pay');
                 $this->config->is_platform_psp = 0;
                 $this->config->is_psp = 0;
@@ -99,8 +99,6 @@ class Wepay extends Service{
         }
         $config['http']['throw'] = false;
         $this->api = new Application($config);
-        $account = $this->api->getMerchant();
-        $this->data['mch_id'] = $account->getMerchantId();
         return $this;
     }
     
@@ -119,7 +117,7 @@ class Wepay extends Service{
      * @return void
      */
     public function new(){
-        $this->getClient($this->type);
+        $this->getClient();
         $this->setConfig();
         return $this->api;
     }
@@ -130,7 +128,7 @@ class Wepay extends Service{
      */
     public function data(array $data = [])
     {
-        $this->getClient($this->type);
+        $this->getClient();
         $this->data = array_merge($this->data,$data);
         return $this;
     }
@@ -149,48 +147,41 @@ class Wepay extends Service{
      * 公众号小程序
        * @return void
      */
-    public function jsapi(string $notify_url)
+    public function jsapi()
     {
         $this->data['trade_type'] = 'JSAPI';
-        $this->data['notify_url'] = $notify_url;
         return $this;
     }
 
     /**
      * APP支付
-       * @return void
      */
-    public function app(string $notify_url)
+    public function app()
     {
         $this->data['trade_type'] = 'APP';
-        $this->data['notify_url'] = $notify_url;
         return $this;
     }
 
     /**
      * 扫一扫
-     * @return void
      */
-    public function native(string $notify_url)
+    public function scan()
     {
         $this->data['trade_type'] = 'NATIVE';
-        $this->data['notify_url'] = $notify_url;
         return $this;
     }
 
     /**
      *  H5支付
-     * @return void
      */
-    public function h5(string $notify_url)
+    public function h5()
     {
         $this->data['trade_type'] = 'MWEB';
-        $this->data['notify_url'] = $notify_url;
         return $this;
     }
 
     /**
-     *  通知的网址
+     * 通知的网址
      * @return void
      */
     public function notify(string $notify_url)
@@ -200,42 +191,44 @@ class Wepay extends Service{
     }
 
     /**
-     * POST接口xml快捷入口
+     * POST接口xml快捷入口(v2)
      * @param string $uri
      * @return void
      */
     public function postXml(string $uri){
         $this->setConfig();
         if($this->isV3Request($uri) && $this->wechat_sp){
-            $this->data['sp_appid']  = $this->wechat_sp->appid;
-            $this->data['sp_mchid']  = $this->wechat_sp->mchid;
-            $this->data['sub_appid'] = $this->config->appid;
-            $this->data['sub_mchid'] = $this->config->mchid;
+            $this->data['appid']      = $this->wechat_sp->appid;
+            $this->data['mch_id']     = $this->wechat_sp->mchid;
+            $this->data['sub_appid']  = $this->config->appid;
+            $this->data['sub_mch_id'] = $this->config->mchid;
+        }else{
+            $this->data['appid']  = $this->config->appid;
+            $this->data['mch_id'] = $this->config->mchid;
         }
         $this->data = ['xml' => $this->data];
         return $this->post($uri);
     }
 
     /**
-     * POST接口Json快捷入口
+     * POST接口Json快捷入口(v3)
      * @param string $uri
      * @return void
      */
     public function postJson(string $uri){
         $this->setConfig();
-        if($this->isV3Request($uri)){
-            if(isset($this->data['total_fee'])){
-                $this->data['amount']['total'] = (int)$this->data['total_fee'];
-                unset($this->data['total_fee']);
-            }
-            $this->data['mchid'] = (string)$this->data['mch_id'];
-            unset($this->data['mch_id']);
+        if($this->wechat_sp){
+            $this->data['sp_appid']  = (string)$this->wechat_sp->appid;
+            $this->data['sp_mchid']  = (string)$this->wechat_sp->mchid;
+            $this->data['sub_appid'] = (string)$this->config->appid;
+            $this->data['sub_mchid'] = (string)$this->config->mchid;
+        }else{
+            $this->data['appid']  = (string)$this->config->appid;
+            $this->data['mchid']  = (string)$this->config->mchid;
         }
-        if($this->isV3Request($uri) && $this->wechat_sp){
-            $this->data['appid']      = $this->wechat_sp->appid;
-            $this->data['mch_id']     = $this->wechat_sp->mchid;
-            $this->data['sub_appid']  = $this->config->appid;
-            $this->data['sub_mch_id'] = $this->config->mchid;
+        if(isset($this->data['total_fee'])){
+            $this->data['amount']['total'] = (int)$this->data['total_fee'];
+            unset($this->data['total_fee']);
         }
         $this->data = ['json' => $this->data];
         return $this->post($uri);

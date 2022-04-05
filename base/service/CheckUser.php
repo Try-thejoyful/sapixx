@@ -4,8 +4,10 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 用户登录Session管理
+ * 用户登录支持token模式和Session两种方式
  */
+declare(strict_types=1);
+
 namespace base\service;
 use think\facade\Session;
 use think\facade\Request;
@@ -39,13 +41,15 @@ class CheckUser
      * @access public
      * @return boolean
      */
-    public function getLogin()
+    public function getLogin(string $token = '')
     {
         if (Session::has($this->user_session)) {
-            $user_id = Code::de(Session::get($this->user_session),$this->user_key);
-            if ($user_id) {
-                return SystemUser::where(['id' => $user_id, 'is_lock' => 0])->hidden(['password','safe_password'])->find();
+            $uid = Code::de(Session::get($this->user_session),$this->user_key);
+            if ($uid) {
+                return SystemUser::where(['id' => $uid, 'is_lock' => 0,'is_delete' => 0])->hidden(['password','safe_password'])->find();
             }
+        }else{
+            return $this->getToken($token);
         }
         return false;
     }
@@ -68,5 +72,25 @@ class CheckUser
     {
         Session::delete($this->user_session);
         Session::save();
+    }
+
+    /**
+     * 通过token判断登录
+     * @return void
+     */
+    protected function getToken(string $token = '')
+    {
+        if(empty($token)){
+            $header = Request::header();
+            if (empty($header['sapixx-token'])) {
+                return false;
+            }
+            $token = $header['sapixx-token'];
+        }
+        $uid = app('jwt')->deJwt($token);
+        if(!$uid){
+            return false;
+        }
+        return SystemUser::where(['id' => $uid, 'is_lock' => 0,'is_delete' => 0])->hidden(['password','safe_password'])->find();
     }
 }

@@ -6,6 +6,7 @@
  * @author pillar<ltmn@qq.com>
  * 后台管理切换Session事件
  */
+declare(strict_types=1);
 
 namespace base\service;
 use think\facade\Session;

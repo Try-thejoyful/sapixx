@@ -695,12 +695,12 @@
             'dev_requirement' => false,
         ),
         'w7corp/easywechat' => array(
-            'pretty_version' => '6.3.2',
-            'version' => '6.3.2.0',
+            'pretty_version' => '6.3.3',
+            'version' => '6.3.3.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../w7corp/easywechat',
             'aliases' => array(),
-            'reference' => '34d5eb22f61458b2efbe662ae895338b2a66c0a1',
+            'reference' => 'b9d0ed8e99160a931b8567262e189b9bded40178',
             'dev_requirement' => false,
         ),
         'xxtime/flysystem-aliyun-oss' => array(

@@ -80,7 +80,7 @@ function web(string $url = '', array $vars = [], $domain = false): string
         $domain = is_bool($domain) ? $key : $domain;
     }else{
         $root = '/web';
-        $url  = substr(Request::baseUrl(),5,6) . '/' . $url;
+        $url  = substr(Request::baseUrl(),5,6).'/'.($url?:strtolower(Request::controller()).'/'.strtolower(Request::action()));
     }
     return (string)Route::buildUrl($url, $vars)->domain($domain)->root($root??'');
 }
