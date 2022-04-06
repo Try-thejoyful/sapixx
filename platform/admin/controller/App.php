@@ -152,12 +152,15 @@ class App extends Common{
     public function install(){
         try {
             $appname  = $this->request->param('appname');
+            if(empty($appname)){
+                return enjson(0,'安装应用未找到');
+            }
             if(isset(array_flip(FORBIDEN)[$appname])){
                 return enjson(403,$appname.'为系统目录禁止安装应用');
             }
-            $app_path = isset(array_flip(SYSAPP)[$appname])?PATH_SAPIXX:PATH_APP; //应用路径
-            if(empty($appname) || !is_dir($app_path.$appname)){
-                return enjson(0,'未找到安装应用');
+            $app_path = (isset(array_flip(SYSAPP)[$appname])?PATH_SAPIXX:PATH_APP).$appname.DS; //应用路径
+            if(!is_dir($app_path)){
+                return enjson(0,'未找到安装应用路径');
             }
             $param = $this->app->configs->version($appname);
             if(empty($param)){
@@ -168,7 +171,7 @@ class App extends Common{
             }
             $static_dir = PATH_STATIC.$appname.DS;
             if (file_exists($static_dir.'install.lock')) {
-                return enjson(0,'请删除install.lock文件后再安装');
+                return enjson(0,'请删除[public/static/'.$appname.'/install.lock]锁文件再安装');
             }
             $app = SystemApp::column('appname');
             if(in_array($appname,$app)){
@@ -184,8 +187,8 @@ class App extends Common{
                 'price'      => 0
             ];
             $this->validate($data,'App.install');
-            $file = $app_path.$appname.DS.'package'.DS.'database'.DS.'install.sql';
-            if (file_exists($file)) {
+            $install_sql = $app_path.'package'.DS.'database'.DS.'install.sql';
+            if (file_exists($install_sql)) {
                 //创建静态资源
                 if(!Dir::mkdirs($static_dir)){
                     return enjson(0,'静态资源目录创建失败');
@@ -198,7 +201,7 @@ class App extends Common{
                 //创建应用锁
                 @touch($static_dir.'install.lock');
                 //执行安装
-                $array = Sql::sqlAarray($file,DB_PREFIX);
+                $array = Sql::sqlAarray($install_sql,DB_PREFIX);
                 foreach ($array as $sql) {
                     Db::query($sql);
                 }

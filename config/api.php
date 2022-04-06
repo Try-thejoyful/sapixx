@@ -15,7 +15,7 @@ return [
     //API签名有效期
     'api_sige_time'         => 60 * 5,
 
-    //jwt加密key(64位)
+    //jwt加密key(可以是完整正式秘钥)
     'jwt_secret_key'        => '5g85eNCZlBFDhpAaCCJTvuAafDzPn2J0Ad2W7nMS1j0eYPlV9Xj9770XuIARYpcQ',
 
     //默认加盐(64位)

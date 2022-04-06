@@ -150,9 +150,6 @@ class Wechat extends Service
                 $expires_in = time()-$this->client->update_time;
                 if($expires_in > 7200){
                     $response = $this->openPlatform()->refreshAuthorizerToken($this->client->appid,$this->client->config['authorizer_refresh_token']);
-                    if ($response->isFailed()) {
-                        exitjson($response['errcode'],$response['errmsg']);
-                    }
                     $authorizer = $this->client->config;
                     $authorizer['expires_in']               = $response['expires_in'];
                     $authorizer['authorizer_access_token']  = $response['authorizer_access_token'];

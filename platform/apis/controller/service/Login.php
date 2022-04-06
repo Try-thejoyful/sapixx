@@ -18,6 +18,9 @@ class Login extends ApiController{
      */
     public function weapp(){
         if(IS_POST){
+            if(!$this->request->client){
+                return enjson(11005);
+            }
             $param = [
                 'code'   => $this->request->param('code/s'),
                 'invite' => $this->request->param('invite/s',''),
@@ -66,6 +69,9 @@ class Login extends ApiController{
      * @return void
      */
     public function official(){
+        if(!$this->request->client){
+            return enjson(11005);
+        }  
         $param = [
             'get'    => $this->request->param('get/s'),
             'code'   => $this->request->param('code/s'),

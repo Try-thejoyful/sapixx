@@ -39,7 +39,6 @@ class CheckUser
      * ##########################################
      * 判断是否登录
      * @access public
-     * @return boolean
      */
     public function getLogin(string $token = '')
     {
@@ -54,6 +53,18 @@ class CheckUser
         return false;
     }
 
+    /**
+     * getLogin 别名
+     * @return void
+     */
+    public function getUser()
+    {
+        $user = $this->getLogin();
+        if(!$user){
+            exitjson(11102);
+        }
+        return $user;
+    }
     /**
      * 登录后台管理Session
      * @access public

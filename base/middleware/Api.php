@@ -27,14 +27,12 @@ class Api
 
     public function handle($request, \Closure $next)
     {
+        //判断免绑定应用的公共路由
         $noSign = Config('route.controller_layer');
         $client = self::getApps($noSign);
-        //除公共APIS接口外,其它API必须读取到应用
         if ($noSign != 'controller\service' && (empty($client) || !empty($client->apps->is_lock))){
             return enjson(11005,'API请求应用未找到'); 
-        }
-        //判断是否读取到应用
-        if(!empty($client)){
+        }else{
             $request->client  = $client;
             $request->apps    = $client->apps;
             $request->app     = $client->app;
@@ -44,7 +42,7 @@ class Api
             }
         }
         //API签名验证
-        if ($noSign != 'api\service' && $noSign != 'controller\service') {
+        if ($noSign != 'api\service' && $noSign != 'controller\service'){
             $this->checkSign($client);
         }
         $request->config  = (object)$this->app->config->get('config');
@@ -85,35 +83,30 @@ class Api
      */
     protected function getApps($noSign)
     {
-        //免签名流程
-        if ($noSign == 'api\service' || $noSign == 'controller\service') {
-            $get_id = Request::param('get/s');
-            if(empty($get_id)){
-                return false;
-            }
-            $hashids = new Hashids(config('api.jwt_salt'),6,config('api.safeid_meta'));
-            $client_id = $hashids->decode($get_id);
-            if(empty($client_id[0])){
-                return false;
-            }
-            return SystemAppsClient::where(['id' => $client_id[0]])->cache(true)->find();
-        }
-        //开启调试
-        if(IS_DEBUG){
-            $api_id = Request::param('apiid/d');
-        }
-        //关闭调试
-        if(!IS_DEBUG || empty($api_id)){
+        $get_id = Request::param('get/s');
+        if(empty($get_id)){
             $header = Request::header();
             if (empty($header['sapixx-apiid'])) {
                 return false;
             }
             $api_id = $header['sapixx-apiid'];
+            if (strlen($api_id) != 18 || !ctype_digit((string)$api_id)) {
+                return false;
+            }
+            return SystemAppsClient::where(['api_id' => $api_id])->cache(true)->find();
+        }else{
+            if(strlen($get_id) != 6){
+                return false;
+            }
+            if(IS_DEBUG || ($noSign == 'api\service' || $noSign == 'controller\service')){
+                $hashids = new Hashids(config('api.jwt_salt'),6,config('api.safeid_meta'));
+                $client_id = $hashids->decode($get_id);
+                if(empty($client_id[0])){
+                    return false;
+                }
+                return SystemAppsClient::where(['id' => $client_id[0]])->cache(true)->find();
+            }
         }
-        if (empty($api_id) || !preg_match('/^[A-Za-z0-9][\w]*$/',$api_id)) {
-            return false;
-        }
-        return SystemAppsClient::where(['api_id' => $api_id])->cache(true)->find();
     }
 
     public function end(\think\Response $response)
