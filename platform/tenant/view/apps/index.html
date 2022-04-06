@@ -87,7 +87,6 @@
        </table>
    </div>
 <!-- 判断是否显示支付配置 -->
-    {if $configs.is_wechatpay or $configs.is_alipay}
     <div class="card-header"><div class="space space-align-center text-bold"><i class="icon bi-credit-card icon-2x mr-8"></i>应用配置</div></div>
     <div class="card-body">
         <table class="table table-hover table-space">
@@ -149,7 +148,6 @@
             </tbody>
         </table>
     </div>
-    {/if}
 </div>
 {/block}
 {block name="js"}
