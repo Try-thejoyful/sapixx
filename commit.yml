@@ -3,21 +3,21 @@ branches: {
   }
 fileChange:
   /app:
-    newFile: !uuid '59ee40e78eafc70a0024c7157e18c633aa076e71'
-    oldFile: !uuid '0276a533ebb0599bd633f23ca6382a9808228b48'
+    newFile: !uuid '17508747f98774ba979b732813c15bc9e0b5526e'
+    oldFile: !uuid '59ee40e78eafc70a0024c7157e18c633aa076e71'
   /app/demo:
-    newFile: !uuid '58b4cbaad8d4d3866ee24914e0766d8422e515ed'
-    oldFile: !uuid 'cfe27373b64ae47eac710b8de9c64182aaee6959'
+    newFile: !uuid '3bb141deffc1c01bb1da2c5311654f19049154be'
+    oldFile: !uuid '58b4cbaad8d4d3866ee24914e0766d8422e515ed'
   /app/demo/config:
-    newFile: !uuid '91bcbc018cf19742cf013c11680003b8bd01df6f'
-    oldFile: !uuid '5830cfb85ab026cb02a8100c70c36e0a48ef21d7'
-  /app/demo/config/Admin.php:
-    newFile: null
-    oldFile: !uuid '26add59de32cfdc4f4f7e01b7ef47e22c2fa794f'
-  /app/demo/config/Tenant.php:
-    newFile: null
-    oldFile: !uuid 'e625de843e1f79243735a697dd4227f88516aa8c'
-gitCommitId: !uuid '675658a7de870ef44cb1c2a971c56a109b303b9d'
+    newFile: !uuid '376c10d8931f5b89e86531b990e85c4ea7a05e30'
+    oldFile: !uuid '91bcbc018cf19742cf013c11680003b8bd01df6f'
+  /app/demo/config/admin.php:
+    newFile: !uuid '26add59de32cfdc4f4f7e01b7ef47e22c2fa794f'
+    oldFile: null
+  /app/demo/config/tenant.php:
+    newFile: !uuid 'e625de843e1f79243735a697dd4227f88516aa8c'
+    oldFile: null
+gitCommitId: !uuid '93edcaf3f2ea26c047cdc8c09b5ac03725c019d8'
 renames: {
   }
-revisionId: 214
+revisionId: 215
