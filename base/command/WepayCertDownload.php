@@ -122,7 +122,7 @@ class WepayCertDownload extends Command
             echo '无效的ApiV3Key，长度应为32个字节';die; 
         }
         $encryptCertificate = $data['encrypt_certificate'];//证书内容
-        $ciphertext         = $encryptCertificate['ciphertext'];//加密后的证书内容;         
+        $ciphertext         = $encryptCertificate['ciphertext'];//加密后的证书内容;
         $associated_data    = $encryptCertificate['associated_data'];//加密证书的随机串,固定值:certificate; 
         $nonce              = $encryptCertificate['nonce'];//加密证书的随机串,加密证书的随机串
         return sodium_crypto_aead_aes256gcm_decrypt(base64_decode($ciphertext),$associated_data,$nonce,$aesKey); 

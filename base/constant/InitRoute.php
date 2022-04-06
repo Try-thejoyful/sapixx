@@ -6,9 +6,7 @@
  * @author pillar<ltmn@qq.com>
  * API访问全局入口控制
  */
-
 declare(strict_types=1);
-
 namespace base\constant;
 use think\App;
 use think\facade\Config;
@@ -101,7 +99,7 @@ class InitRoute
         if (empty($this->name) || !is_dir($this->app->getBasePath() . $this->name . DS)) {
             exitjson(404,'没有找到应用');
         }
-        Config::set(['controller_layer' => 'api' . DS . str_replace('.', '_', $this->version)], 'route');
+        Config::set(['controller_layer' => 'api\\'.str_replace('.', '_', $this->version)], 'route');
         $this->app->http->name($this->name);
         $this->app->request->setPathinfo(ltrim(substr($this->path, strlen($this->is_api . '/' . $this->version . '/' . $this->name)), '/'));
         $this->composer = $this->name.DS;
@@ -137,7 +135,7 @@ class InitRoute
                 if (empty($this->version) || !preg_match('/((^([a-zA-Z]*)$)|(^[v]\d{1}?(\.(0|[1-9]\d?)){1,2})$)/',$this->version)) {
                     exitjson(403, 'API版本规则错误');
                 }
-                Config::set(['controller_layer' => 'controller'.DS.str_replace('.', '_', $this->version)], 'route');
+                Config::set(['controller_layer' => 'controller\\'.str_replace('.', '_', $this->version)], 'route');
                 $this->app->http->name($appname);
                 $this->app->request->setPathinfo(ltrim(substr($this->path, strlen($appname . '/' . $this->version)), '/'));
             }
@@ -167,7 +165,7 @@ class InitRoute
             }
             $this->app->request->client = $client;
             $this->app->http->name($client->app->appname);
-            Config::set(['controller_layer' => 'web'.DS.$client->title],'route');
+            Config::set(['controller_layer' => 'web\\'.$client->title],'route');
             Config::set(['view_path' => PATH_APP.$client->app->appname.DS.'web' . DS.'view'.DS.$client->title.DS], 'view'); 
             $this->app->request->setPathinfo(ltrim(substr($this->path,strlen($this->is_api.'/'.$this->version)),'/'));
         }
