@@ -2,22 +2,22 @@
 branches: {
   }
 fileChange:
-  /app:
-    newFile: !uuid '17508747f98774ba979b732813c15bc9e0b5526e'
-    oldFile: !uuid '59ee40e78eafc70a0024c7157e18c633aa076e71'
-  /app/demo:
-    newFile: !uuid '3bb141deffc1c01bb1da2c5311654f19049154be'
-    oldFile: !uuid '58b4cbaad8d4d3866ee24914e0766d8422e515ed'
-  /app/demo/config:
-    newFile: !uuid '376c10d8931f5b89e86531b990e85c4ea7a05e30'
-    oldFile: !uuid '91bcbc018cf19742cf013c11680003b8bd01df6f'
-  /app/demo/config/admin.php:
-    newFile: !uuid '26add59de32cfdc4f4f7e01b7ef47e22c2fa794f'
-    oldFile: null
-  /app/demo/config/tenant.php:
-    newFile: !uuid 'e625de843e1f79243735a697dd4227f88516aa8c'
-    oldFile: null
-gitCommitId: !uuid '93edcaf3f2ea26c047cdc8c09b5ac03725c019d8'
+  /base:
+    newFile: !uuid '5b378dddd53ea996d4476ea3d67a1e0c67f224d6'
+    oldFile: !uuid 'c062c30d0a9d63bd3b09c353280b5a7f7a4b59e5'
+  /base/command:
+    newFile: !uuid '88dfc232d7108c40a4ef0a003faba085d25d8951'
+    oldFile: !uuid '3a31fd68af14e944ea6aaf1a9c32ea50e0f272de'
+  /base/command/WepayCertDownload.php:
+    newFile: !uuid 'ca811db79a837c3e34893a980c4037e6fe27f454'
+    oldFile: !uuid '644836374002ae6b54a819713baa71d9185a727e'
+  /base/constant:
+    newFile: !uuid '96bb86a8f010b1a34406cc06bf684f2da8ebc21b'
+    oldFile: !uuid 'a8057da5453fa68fc7d6633d509fec0ff51054bb'
+  /base/constant/InitRoute.php:
+    newFile: !uuid 'e35bdc602d1b712b06586d4728b364126cf9697c'
+    oldFile: !uuid 'a29fbdb808a8f75bbcf8c44c81853be72a005fd4'
+gitCommitId: !uuid 'b9f5eba56b9dcf59e10adef6a7440233c391ad3a'
 renames: {
   }
-revisionId: 215
+revisionId: 216
