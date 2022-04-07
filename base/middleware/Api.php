@@ -34,7 +34,7 @@ class Api
         if ($noSign != 'controller\service' && (empty($client) || !empty($client->apps->is_lock))){
             return enjson(11005,'API请求应用未找到'); 
         }
-        //应用信息不空的,复制给请求传承给控制器
+        //应用信息,赋值给请求器并传值给控制器
         if (!empty($client)){
             $request->client  = $client;
             $request->apps    = $client->apps;
