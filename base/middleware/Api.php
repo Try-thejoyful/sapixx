@@ -30,9 +30,12 @@ class Api
         //判断免绑定应用的公共路由
         $noSign = Config('route.controller_layer');
         $client = self::getApps($noSign);
+        //必须读取到应用信息
         if ($noSign != 'controller\service' && (empty($client) || !empty($client->apps->is_lock))){
             return enjson(11005,'API请求应用未找到'); 
-        }else{
+        }
+        //应用信息不空的,复制给请求传承给控制器
+        if (!empty($client)){
             $request->client  = $client;
             $request->apps    = $client->apps;
             $request->app     = $client->app;
