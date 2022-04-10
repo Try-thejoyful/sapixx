@@ -67,5 +67,51 @@ class Ary
         }
         return $arr;
     }
+
+    /**
+     * 判断书中是否存在某个Key的值,
+     * @param  array  $array  
+     * @param  string $key  取值或使用”.“号从嵌套数组中获取值
+     * @param  string $default 如果指定键不存在的话则返回该默认值
+     * @return string|array
+     */
+    function array_get($array, $key, $default = null){
+        if (is_null($key)) {
+            return $array; 
+        }
+        if (isset($array[$key])) {
+            return $array[$key];
+        }
+        foreach (explode('.', $key) as $segment) {
+            if (!is_array($array) || !array_key_exists($segment, $array)) {
+                return value($default);
+            }
+            $array = $array[$segment];
+        }
+        return $array;
+    }
+
     
+    /**
+     * array_int 参数强制转换为整形
+     * @param  string|array $array  要强制转换的参数是字符串1,2,3还是数组[1,2,3]
+     * @param  bool         $is_ary 返回是字符串1,2,3还是数组[1,2,3]
+     * @return string|array
+     */
+    function array_int($ids, $is_ary = false)
+    {
+        if (empty($ids)) {
+            return $is_ary ? [] : '';
+        }
+        if (is_array($ids)) {
+            $ids_ary = $ids;
+        } else {
+            $ids_ary = explode(',', trim($ids,','));
+        }
+        $id_array = [];
+        foreach ($ids_ary as $key => $value) {
+            $id_array[$key] = intval($value);
+        }
+        return $is_ary ? $id_array : implode(',', $id_array);
+    }
 }

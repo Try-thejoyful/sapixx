@@ -10,7 +10,7 @@
                     </div>
                     <div class="tile-content">
                         <div class="tile-title text-large">{$tenant.username}</div>
-                        <small class="tile-subtitle text-gray">{$tenant.phone_id|en_phone}</small>
+                        <small class="tile-subtitle text-gray">{:app('util')->hideStr($tenant.phone_id)}</small>
                     </div>
                     <div class="tile-action">
                         <a class="btn btn-sm" href="{:url('account/recharge',['id' => $tenant->id])}" outline warning>充值</a>
@@ -85,8 +85,8 @@
             </div>
         </div>
     </div>
-    <div class="card-body">
-        <table class="table table-hover table-space">
+    <div class="card-table">
+        <table class="table table-onborder table-xl table-hover table-space">
             <thead><tr><th>应用名称</th><th class="w70">默认</th><th class="w70">状态</th><th class="w100">到期时间</th><th class="w120">创建时间</th><th class="w100">更新时间</th></tr></thead>
             <tbody>
                 {empty name="apps"}
@@ -141,22 +141,21 @@
         </div>
     </div>
     {notempty name="bill"}
-    <div class="card-body">
-        <table class="table table-hover">
+    <div class="card-table">
+        <table class="table table-onborder table-hover">
             <thead>
-                <tr><th class="w80 text-center">类型</th><th class="w100">金额</th><th class="w80">状态</th><th>说明</th><th class="w140">时间</th></tr>
+                <tr><th class="w80 text-center">类型</th><th class="w100">金额</th><th class="w80">类型</th><th>说明</th><th class="w140">时间</th></tr>
             </thead>
             <tbody>
             {foreach $bill as $vo}
             <tr>
-                <td class="text-center"><span class="tag tag-{$vo.money>0?'primary':'warning'}">{$vo.state}</span></td>
+                <td class="text-center"><span class="tag tag-{$vo.money>0?'primary':'warning'}">{$vo.types}</span></td>
                 <td class="widget-price">{$vo.money}</td>
-                <td><span class="lock status status-{$vo.state?'success':''}">{$vo.state?'成功':'失败'}</span></td>
+                <td><span class="lock status status-{$vo.state?'success':''}">{$vo.state_text}</span></td>
                 <td>{$vo.message}</td>
                 <td>{$vo.update_time|date='Y-m-d H:i:s'}</td>
             </tr>
             {/foreach}
-           
             </tbody>
         </table>
     </div>

@@ -45,7 +45,8 @@ class TenantController extends BaseController
     public function upload(){
         if(IS_POST){
             $private = $this->request->param('private/d',0);
-            return json($this->app->upload->start($private?true:false,'tenant'));
+            $local   = $this->request->param('local/d',0);
+            return json($local?$this->app->upload->local():$this->app->upload->start($private));
         }else{
             $this->error('Not Found',404);
         }

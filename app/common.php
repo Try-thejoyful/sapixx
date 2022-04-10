@@ -111,16 +111,6 @@ function getcode($limit = 4)
 }
 
 /**
- * 隐藏手机号中间四位
- * @param string $phone
- * @return 从第三个字符隐藏4个字符
- */
-function en_phone(string $phone, $s = 3, $d = 4)
-{
-    return substr_replace($phone, '****', $s, $d);
-}
-
-/**
  * 格式化钱保留小数点
  * @param float $amount
  */
@@ -161,29 +151,6 @@ function uuid($type = 0,$number = false,$data = '',)
             break;
     }
     return $number ? $uuid->getInteger()->toString() : $uuid->toString();
-}
-
-/**
- * Ids 参数强制转换为整形
- * @param  string|array $array  要强制转换的参数是字符串1,2,3还是数组[1,2,3]
- * @param  bool         $is_ary 返回是字符串1,2,3还是数组[1,2,3]
- * @return string|array
- */
-function ids($ids, $is_ary = false)
-{
-    if (empty($ids)) {
-        return $is_ary ? [] : '';
-    }
-    if (is_array($ids)) {
-        $ids_ary = $ids;
-    } else {
-        $ids_ary = explode(',', trim($ids, ','));
-    }
-    $id_array = [];
-    foreach ($ids_ary as $key => $value) {
-        $id_array[$key] = intval($value);
-    }
-    return $is_ary ? $id_array : implode(',', $id_array);
 }
 
 /**

@@ -7,7 +7,7 @@
         <form id="form" action="{:url('account/phone')}">
             <div class="form-group">
                 <label class="form-label">已绑手机</label>
-                <input disabled class="form-input" type="text" value="{$tenant.phone_id|en_phone}" />
+                <input disabled class="form-input" type="text" value="{:app('util')->hideStr($tenant.phone_id)}" />
             </div>
             <div class="form-group">
                 <label class="form-label">新手机号</label>

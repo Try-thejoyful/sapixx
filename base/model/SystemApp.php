@@ -60,7 +60,7 @@ class SystemApp extends BaseModel{
     {
         //应用类型
         $types = [];
-        foreach ( explode('|',$config['types']) as $value) {
+        foreach (explode('|',$config['types']) as $value) {
             $types[$value] = self::$title[$value]??'异常应用';
         }
         $config['types']   = $types;

@@ -241,8 +241,14 @@ class Wepay extends Service{
      */
     public function post(string $uri){
         $response = $this->api->getClient()->post($uri,$this->data);
-        if ($response->isFailed()) {
-            return exitjson(10001,$response['return_msg']??$response['message']);
+        if($this->isV3Request($uri)){
+            if ($response->isFailed() || isset($response['code'])) {
+                return exitjson(10002,$response['message']);
+            }
+        }else{
+            if ($response->isFailed() || ($response['return_code']??'FAIL') != 'SUCCESS') {
+                return exitjson(10002,$response['return_msg']);
+            }
         }
         return $response;
     }

@@ -69,23 +69,23 @@ class Apps extends Common{
         $is_open_wechat = $this->request->app->config['is_open_wechat']?:0;
         if(IS_POST){
             $param = [
-                'appid'  => $this->request->param('appid/s'),
-                'token'  => $this->request->param('token/s','TOKEN'),
-                'aes_key'=> $this->request->param('aes_key/s'),
+                'appid'   => $this->request->param('appid/s'),
+                'token'   => $this->request->param('token/s','TOKEN'),
+                'aes_key' => $this->request->param('aes_key/s'),
+                'secret'  => $this->request->param('secret/s'),
+                'title'   => $title,
+                'app_id'  => $this->request->apps->app_id,
+                'apps_id' => $this->request->apps->id,
             ];
-            if(!$is_open_wechat){
-                $param['secret'] = $this->request->param('secret/s');
-            }
-            $this->validate($param,$is_open_wechat?'Apps.configOpen':'Apps.config');
-            $param['title']   = $title;
-            $param['app_id']  = $this->request->apps->app_id;
-            $param['apps_id'] = $this->request->apps->id;
+            $this->validate($param,'Apps.config');
             SystemAppsClient::edit($param);
             return enjson(200,['url' => (string)url('apps/index')]);
         }else{
             $info = SystemAppsClient::configs($title);
-            if($is_open_wechat && empty($info->config)){
-                $this->jump('请先授权应用',(string)url('tenant/wechat/'.$title));
+            if($title == 'wechatmp' || $title == 'wechatapp'){
+                if($is_open_wechat && empty($info->config)){
+                    return redirect((string)url('tenant/wechat/'.$title));
+                }
             }
             $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'微信公众号']]);
             $view['info']   = $info;

@@ -18,6 +18,7 @@ class AccessTokenAwareClient implements AccessTokenAwareHttpClientInterface
     use HttpClientMethods;
     use RetryableClient;
     use MockableHttpClient;
+    use RequestWithPresets;
 
     public function __construct(
         ?HttpClientInterface $client = null,
@@ -39,13 +40,13 @@ class AccessTokenAwareClient implements AccessTokenAwareHttpClientInterface
      * @param array<string, mixed> $options
      * @throws \Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface
      */
-    public function request(string $method, string $url, array $options = []): \Symfony\Contracts\HttpClient\ResponseInterface
+    public function request(string $method, string $url, array $options = []): Response
     {
         if ($this->accessToken) {
             $options['query'] = \array_merge((array) ($options['query'] ?? []), $this->accessToken->toQuery());
         }
 
-        $options = RequestUtil::formatBody($options);
+        $options = RequestUtil::formatBody($this->mergeThenResetPrepends($options));
 
         return new Response(
             response: $this->client->request($method, ltrim($url, '/'), $options),

@@ -118,7 +118,7 @@ class SystemAppsClient extends BaseModel
     /**
      * 编辑修改
      * @param $param
-     * @return void
+     * @return object
      */
     public static function edit($param){
         $data['appid']       = $param['appid'];
@@ -139,13 +139,14 @@ class SystemAppsClient extends BaseModel
         if($rel){
             $data['id'] = $rel->id;
             SystemAppsClient::update($data);
+            return $rel;
         }else{
             $data['title']      = $param['title'];
             $data['apps_id']    = $param['apps_id'];
             $data['app_id']     = $param['app_id'];
             $data['api_id']     = uuid(0);
             $data['api_secret'] = uuid(2);
-            SystemAppsClient::create($data);
+            return SystemAppsClient::create($data);
         }
     }
 }

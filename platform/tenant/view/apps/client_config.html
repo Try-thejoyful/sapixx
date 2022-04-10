@@ -18,34 +18,36 @@
         <form id="form" action="{:url('apps/clientConfig',['type' => $Request.param.type])}">
             {if $Request.param.type =='wechatmp' || $Request.param.type =='wechatapp'}
             <div class="form-group">
-                <label class="form-label">服务器(URL) <span class="text-tiny text-gray">请先保存配置</span></label>
-                <input disabled  class="form-input form-error" type="text" value="{$Request.domain}/apis/service/message/{$info.appid??'$APPID$'}/get/{$info.id_code??'0'}" />
+                <label class="form-label">微信响应(URL) <span class="text-tiny text-gray">在URL后面加 ?echostr=sapixx 参数可以验证URL配置 </span></label>
+                {if $info}
+                <input disabled class="form-input form-error" type="text" value="{$Request.domain}/apis/service/message/{$info.appid??'$APPID$'}/get/{$info.id_code??'$client_id$'}" />
+                {else}
+                <input disabled class="form-input form-error" type="text" value="请先保存配置" />
+                {/if}
             </div>
             {/if}
             <div class="form-group">
-                <label class="form-label">AppID <span class="text-gray text-tiny">{$app->config['is_open_wechat']?'一键授权应用禁止修改':($info.name??'').'的APPID'}</span></label>
-                <input {$app->config['is_open_wechat']?'readonly':''} class="form-input" type="text" name="appid" value="{$info.appid??''}" data-rule="required;letters_num"/>
+                <label class="form-label">AppID <span class="text-gray text-tiny">{$app->config['is_open_wechat']?'一键授权后禁止修改':($info.name??'').'的APPID'}</span></label>
+                <input class="form-input" type="text" name="appid" value="{$info.appid??''}" data-rule="required;letters_num" />
             </div>
-            {if empty($app->config['is_open_wechat'])}
             <div class="form-group">
-                <label class="form-label">AppSecret <span class="text-gray text-tiny">{$app->config['is_open_wechat']?'一键授权应用禁止修改':'不少于42位长度'}</span></label>
+                <label class="form-label">AppSecret <span class="text-tiny text-gray">一般由接入方提供，若不提供的可随机生成。</span></label>
                 <div class="input-group">
-                    <input autocomplete="off" class="form-input" type="text" name="secret" value="{$info.secret??''}" data-rule="required;letters_num"/>
+                    <input data-rule="required;letters_num;length(32)" autocomplete="off" class="form-input" type="text" name="secret" value="{$info.secret??''}" />
                     <button type="button" class="btn" id="secret" gray><i class="icon icon-2x bi-arrow-repeat"></i> 生成</button>
                 </div>
             </div>
-            {/if}
             <div class="form-group">
                 <label class="form-label">Token</label>
                 <div class="input-group">
-                    <input autocomplete="off" class="form-input" type="text" name="token" value="{$info.token??''}" data-rule="required;letters_num"/>
+                    <input data-rule="required;letters_num;length(32)" autocomplete="off" class="form-input" type="text" name="token" value="{$info.token??''}" />
                     <button type="button" class="btn" id="token" gray><i class="icon icon-2x bi-arrow-repeat"></i> 生成</button>
                 </div>
             </div>
             <div class="form-group">
-                <label class="form-label">EncodingAESKey <span class="text-tiny text-gray">兼容与安全模式下请一定要填写</span></label>
+                <label class="form-label">EncodingAESKey <span class="text-tiny text-gray">消息加密Key.不小于43位</span></label>
                 <div class="input-group">
-                    <input autocomplete="off" class="form-input" type="text" name="aes_key" value="{$info.aes_key??''}" data-rule="required;letters_num" />
+                    <input data-rule="required;letters_num;length(43)" autocomplete="off" class="form-input" type="text" name="aes_key" value="{$info.aes_key??''}" />
                     <button type="button" class="btn" id="aes_key" gray><i class="icon icon-2x bi-arrow-repeat"></i> 生成</button>
                 </div>
             </div>

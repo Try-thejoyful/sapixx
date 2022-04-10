@@ -56,15 +56,14 @@ class Tag extends TagLib{
     {
         $name   = isset($tag['name']) ? $this->autoBuildVar($tag['name']) : '[]';
         $index  = isset($tag['index']) ? $this->autoBuildVar($tag['index']) : '$index';
-        $num    = isset($tag['num']) ? $this->autoBuildVar($tag['num']) : 0;
-        $num    = isset($tag['name']) ? $num : 1;
+        $num    = isset($tag['num']) ? $this->autoBuildVar($tag['num']) : 1;
         $dom    = $tag['id'] ?? '';
         $parseStr = '<div class="cols '.$dom.'" data-name="'.$dom.'">';
         $parseStr .='<input type="hidden" class="ui-img-num" value="'.$num.'" />';
         $parseStr .='<input type="hidden" class="ui-img-index" value="<?php echo ' . $index . '??"";?>" name="'.$dom.'_index" >';
         $parseStr .='<?php if(!empty(' . $name . ')  && is_array(' . $name . ')): ?>';
         $parseStr .='<?php foreach(' . $name . ' as $item): ?>';
-        $parseStr .='<div class="col col-auto pb-8 ui-img">';
+        $parseStr .='<div class="col col-auto ui-img mb-8 mt-8">';
         $parseStr .='  <div class="<?php if(isset('.$index.') && $item == '.$index.'):echo "card-activate shadow"; endif;?> card card-hover card-sm w160">';
         $parseStr .='    <div class="card-image">';
         $parseStr .='      <input class="ui-img-input" type="hidden" name="'.$dom.'[]" value="<?php echo $item;?>" />';
@@ -79,7 +78,7 @@ class Tag extends TagLib{
         $parseStr .='</div>';
         $parseStr .='<?php endforeach;?>';
         $parseStr .='<?php elseif(empty(' . $name . ') && !empty(' . $index . ')): ?>';
-        $parseStr .='<div class="col col-auto pb-8 ui-img">';
+        $parseStr .='<div class="col col-auto ui-img mb-8 mt-8">';
         $parseStr .='  <div class="card card-hover card-activate shadow card-sm w160">';
         $parseStr .='    <div class="card-image">';
         $parseStr .='      <input class="ui-img-input" type="hidden" name="'.$dom.'[]" value="<?php  echo ' . $index . '??"";?>" />';
@@ -93,7 +92,7 @@ class Tag extends TagLib{
         $parseStr .='  </div>';
         $parseStr .='</div>';
         $parseStr .= '<?php endif;?>';
-        $parseStr .='<div class="col col-auto pb-8 ui-img-botton">';
+        $parseStr .='<div class="col col-auto ui-img-botton mb-8 mt-8">';
         $parseStr .='<div class="card card-hover card-sm w160" id="'.$dom.'" data-name="'.$dom.'">';
         $parseStr .='<div class="card-image"><img class="img-responsive img-width h100" src="__PUBLIC__/img/upload.svg" /></div>';
         $parseStr .='<div class="card-footer btn-group btn-group-block"><button outline gray type="button" class="btn text-primary"><i class="icon icon-1x bi-cloud-arrow-up"></i> 选择文件</button></div>';

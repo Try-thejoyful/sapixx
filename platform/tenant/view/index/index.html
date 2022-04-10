@@ -8,16 +8,17 @@
                 <a href="javascript:;" class="btn" @click="open"><i class="icon icon-2x bi-ui-checks-grid"></i></a>
                 <a href="{:url('tenant/index/index')}" target="_top" class="btn"><i class="icon icon-2x bi-house"></i> 控制台</a>
                 <a href="{:url('tenant/store/index')}" target="iframe" class="btn"><i class="icon icon-2x bi-bag-plus"></i> 应用商店</a>
-                <div class="change-app shadow-xl" x-show="show" @click="show = false" x-transition.duration.300ms></div>
+                <div class="change-app round shadow-xl" x-show="show" @click="show = false" x-transition.duration.300ms></div>
                 <div class="change-app-shade" x-show="show" @click="show = false" ></div>
             </div>
         </div>
         <div class="col-auto">
             <div class="dropdown dropdown-right"> 
-                <a href="{:url('tenant/account/index')}" class="btn" target="iframe"><i class="icon bi-person-circle"></i> {$tenant.username}</a>
-                <button type="button" class="btn dropdown-toggle" icon><i class="icon bi-caret-down-fill"></i></button>
+                <a href="{:url('tenant/account/index')}" class="btn" target="iframe"><i class="icon icon-2x bi-person-circle"></i> {$tenant.username}</a>
+                <button type="button" class="btn dropdown-toggle" icon><i class="icon icon-2x bi-caret-down-fill"></i></button>
                 <ul class="menu">
-                    <li class="menu-item"><a target="iframe" class="win" href="{:url('account/password')}"><i class="icon bi-lock"></i> 修改密码</a></li>
+                    <li class="menu-item"><a target="iframe" class="win" href="{:url('account/index')}"><i class="icon bi-person"></i> 帐号中心</a></li>
+                    <li class="menu-item"><a target="iframe" class="win" href="{:url('account/password')}"><i class="icon bi-key"></i> 修改密码</a></li>
                     <li class="menu-item"><a target="_top" href="{:url('tenant/index/logout')}"><i class="icon bi-power"></i> 退出登录</a></li>
                 </ul>
             </div>

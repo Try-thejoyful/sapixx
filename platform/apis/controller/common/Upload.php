@@ -16,7 +16,8 @@ class Upload extends ApiController
      */
     public function index(){
         if(IS_POST){
-            return json($this->app->upload->start(false,'tenant'));
+            $local = $this->request->param('local/d',0);
+            return json($local?$this->app->upload->local():$this->app->upload->start(false));
         }else{
             return enjson(404);
         }

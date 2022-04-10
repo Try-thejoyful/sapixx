@@ -83,7 +83,7 @@ class Message extends ApiController{
                 Event::trigger('VerifyTicket',$message); 
             });
             $response = $server->serve();
-            return $response->send();
+            return $response->getBody();
         } catch (\Exception $e) {
             return abort(404,'请求方式不正确:'.$e->getMessage());
         }

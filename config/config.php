@@ -8,7 +8,7 @@ return [
         'subtitle' => '简约的SaaS应用管理引擎', //站点副标题
         'logo'     => '/common/img/logo.png', //站点Logo,基于public目录
         'url'      => 'https://www.sapixx.com', //网址
-        'safe_ip'  => '127.0.0.1',  ///安全IP,设置后只有指定IP可以进入后台
+        'safe_ip'  => '127.0.0.1',  ///安全IP,设置后只有指定IP可以进入后台（无授权的不提示默认跳转的首页）
         'icp'      => '豫ICP备00000000号', //站点ICP备案号
     ],
     
@@ -35,31 +35,33 @@ return [
 
     /**
      * 微信服务商
+     * 证书根路径 app()->getRuntimePath()
      */
     'wechat_sp' => [
         'appid'          => '',  //发起微信支付的APPID
         'mchid'          => '',  //收款商户号
         'secret'         => '',  //API密钥
-        'cert'           => '',  //支付证书 根路径 app()->getRuntimePath()
-        'certkey'        => '',  //证书密钥
+        'cert'           => app()->getRuntimePath().'',  //支付证书,根路径 app()->getRuntimePath()
+        'certkey'        => app()->getRuntimePath().'',  //证书密钥
         'secretv3'       => '',  //APIv3密钥
         'serial_no'      => '',  //APIv3证书序列号
-        'platform_certs' => '',  //APIv3平台证书
+        'platform_certs' => app()->getRuntimePath().'',  //APIv3平台证书
     ],
 
     /**
      * 
      * 微信支付商户号
+     * 证书根路径 app()->getRuntimePath()
      */
     'wechat_pay' => [
         'appid'          => '',  //发起微信支付的APPID
         'mchid'          => '',  //收款商户号
         'secret'         => '',  //API密钥
-        'cert'           => '',  //支付证书 根路径 app()->getRuntimePath()
-        'certkey'        => '',  //证书密钥
+        'cert'           => app()->getRuntimePath().'',  //支付证书,根路径 app()->getRuntimePath()
+        'certkey'        => app()->getRuntimePath().'',  //证书密钥
         'secretv3'       => '',  //APIv3密钥
         'serial_no'      => '',  //APIv3证书序列号
-        'platform_certs' => '',  //APIv3平台证书
+        'platform_certs' => app()->getRuntimePath().'',  //APIv3平台证书
     ],
 
     /**
@@ -68,7 +70,7 @@ return [
      * 消息与事件接收 https://*.com/apis/service/message/$APPID$
      */
     'wechat_account' => [
-        'account' => true,//是否开启扫码关注登录
+        'account' => false,//是否开启扫码关注登录
         'text'    => '欢迎使用『SAPI++』SaaS引擎', //扫码登录/绑定后默认回复文本
         'appid'   => '', //APPID
         'secret'  => '',

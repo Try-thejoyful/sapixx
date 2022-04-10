@@ -1,12 +1,12 @@
 (function ($) {
     $.fn.multUpload = function (options,callback) {
-        var that  = this,param = {multiple: true,defaultUi:true};
+        var that  = this,param = {multiple: true,local:false,defaultUi:true};
         "function"!=typeof options&&(param=$.extend(param,options));
         if (param.defaultUi) {
             var input_name = $(that).attr('data-name');
             $('.'+input_name).bindEvent();
-            $('.' + input_name).delImg()
-            $('.' + input_name).activityImg(input_name)
+            $('.'+ input_name).delImg()
+            $('.'+input_name).activityImg(input_name)
         }
         $(that).upload(param, (rel) => {
             "function" == typeof options ? options(rel) : "function" == typeof callback && callback(rel);
@@ -18,7 +18,8 @@
             server: location.origin +'/tenant/upload',
             multiple: false,
             duplicate: true,
-            defaultUi:false,
+            defaultUi: false,
+            local:false,
             resize: true,
             auto: true,
             fileNumLimit: 10,
@@ -35,7 +36,7 @@
             var that = this;
             param.pick     = {'id':this,multiple:param.multiple};
             param.server   = param.hasOwnProperty('uri')?param.uri:param.server;
-            param.formData = {private:param.private?1:0};
+            param.formData = {private:param.private?1:0,local:param.local?1:0};
             var uploader = new WebUploader.Uploader(param);
             uploader.on('beforeFileQueued', function (file) {
                 if (param.defaultUi) {
@@ -52,7 +53,15 @@
                 $(that).addClass('loading');
             });
             uploader.on('uploadSuccess',function (file, data) {
-                parent.layer.toast(data.message, {'skin': 'success'});
+                parent.layer.toast(data.message, { 'skin': 'success' });
+                if (param.defaultUi) {
+                    var input_name = $(that).attr('data-name');
+                    var upload_num = $('.'+input_name).find('.ui-img-num').val();
+                    var imgs_num   = $('.' + input_name).find('.ui-img-input').length;
+                    if (imgs_num+1 >= upload_num) {
+                        $('.'+input_name).find('.ui-img-botton').hide();
+                    }
+                } 
                 "function" == typeof options ? options(data) : "function" == typeof callback && callback(data);
             });
             uploader.on('uploadComplete', function (file) {
@@ -67,7 +76,7 @@
     $.fn.appendImg = function (src) {
         var that = this;
         var input_name = $(this).attr('data-name');
-        var $file = '<div class="col col-auto ui-img"><div class="card card-hover card-sm w160">'
+        var $file = '<div class="col col-auto ui-img mb-8 mt-8"><div class="card card-hover card-sm w160">'
         +'<div class="card-image">'
         +'  <input class="ui-img-input" type="hidden" name="'+input_name+'[]" value="' + src + '" />'
         +'  <img class="ui-img-set img-responsive img-width h100 img-fit-cover" src="' + src + '"/>'
@@ -112,6 +121,11 @@
         var that = this;
         $(that).find('.ui-img-del').click(function () {
             $(this).closest('.ui-img').remove();
+            var upload_num = $(that).find('.ui-img-num').val();
+            var imgs_num = $(that).find('.ui-img-input').length;
+            if (upload_num-imgs_num == 1) {
+                $(that).find('.ui-img-botton').show();
+            }
         })
     }
 })(jQuery);

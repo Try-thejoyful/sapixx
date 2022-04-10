@@ -69,6 +69,41 @@ class Upload {
         }
     }
 
+    /**
+     * 本地资源
+     * @param boolean $private
+     * @param string $bucket
+     * @param string $file
+     * @return void
+     */
+    public function local(){
+        $hashids = new Hashids(config('api.jwt_salt'),6,config('api.safeid_meta'));
+        $appname = ($this->request->app?$this->request->app->appname:'storage');
+        $apps_id = $this->request->apps?'/'.$hashids->encode($this->request->apps->id):'';
+        $bucket  = $appname.$apps_id;
+        $uploadConfig = $this->config['disks']['public'];
+        if(empty($uploadConfig )){
+            return exitjson(403,'未找到配置参数');
+        }
+        try {
+            $files = $this->request->file('file');
+            if(empty($files)){
+                return exitjson(403,'未找到上传资源');
+            }
+            validate(['file' => ['fileSize' => $this->config['filesize']*1024*1024,'fileExt'  => $this->config['fileext'],'fileMime' => $this->config['filemime']]])->check(['file' => $files]);
+            $result  = Filesystem::disk('public')->putFile($bucket,$files);
+            $httpurl = ($uploadConfig['url']??'').'/'.str_replace('\\','/',$result);
+            return exitjson(200,['url' => $httpurl]);
+        }catch (ValidateException $e) {
+            return exitjson(403,$e->getError());
+        } catch (\Exception $e) {
+            return exitjson(403,$e->getMessage());
+        }
+    }
+
+    /**
+     * 读取应用的独立上传配置
+     **/
     public function getAppsConfig(){
         //读取判断是否用户自主配置
         try {
@@ -109,10 +144,10 @@ class Upload {
                         return $this->config['default'];
                         break;
                 }
-                Config::set(['disks' => [ $config['driver'] => $appconfig ]],'filesystem');
+                Config::set(['disks' => [$config['driver'] => $appconfig]],'filesystem');
                 return $config['driver'];
             }
-            return $this->config['default'];;
+            return $this->config['default'];
         } catch (\Exception $e) {
             return exitjson(403,'自助储存配置出错');
         }

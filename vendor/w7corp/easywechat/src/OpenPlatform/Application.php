@@ -170,6 +170,7 @@ class Application implements ApplicationInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\DecodingExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface
+     * @throws \EasyWeChat\Kernel\Exceptions\BadResponseException
      */
     public function getAuthorization(string $authorizationCode): Authorization
     {
@@ -192,13 +193,13 @@ class Application implements ApplicationInterface
     }
 
     /**
-     * @return array<string, mixed>
      * @throws \Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface
      * @throws \EasyWeChat\Kernel\Exceptions\HttpException
      * @throws \Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\DecodingExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface
+     * @throws \EasyWeChat\Kernel\Exceptions\BadResponseException
      */
     public function refreshAuthorizerToken(string $authorizerAppId, string $authorizerRefreshToken): array
     {
@@ -228,6 +229,7 @@ class Application implements ApplicationInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\DecodingExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface
+     * @throws \EasyWeChat\Kernel\Exceptions\BadResponseException
      */
     public function createPreAuthorizationCode(): array
     {
@@ -301,6 +303,7 @@ class Application implements ApplicationInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface
      * @throws \EasyWeChat\Kernel\Exceptions\InvalidArgumentException
+     * @throws \EasyWeChat\Kernel\Exceptions\BadResponseException
      */
     public function getOfficialAccountWithRefreshToken(string $appId, string $refreshToken, array $config = []): OfficialAccountApplication
     {
@@ -351,6 +354,7 @@ class Application implements ApplicationInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface
      * @throws \EasyWeChat\Kernel\Exceptions\InvalidArgumentException
+     * @throws \EasyWeChat\Kernel\Exceptions\BadResponseException
      */
     public function getMiniAppWithRefreshToken(string $appId, string $refreshToken, array $config = []): MiniAppApplication
     {
@@ -407,12 +411,12 @@ class Application implements ApplicationInterface
 
     public function createClient(): AccessTokenAwareClient
     {
-        return new AccessTokenAwareClient(
+        return (new AccessTokenAwareClient(
             client: $this->getHttpClient(),
             accessToken: $this->getComponentAccessToken(),
             failureJudge: fn (Response $response) => !!($response->toArray()['errcode'] ?? 0),
             throw: !!$this->config->get('http.throw', true),
-        );
+        ))->setPresets($this->config->all());
     }
 
     /**
@@ -423,17 +427,18 @@ class Application implements ApplicationInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface
      * @throws \EasyWeChat\Kernel\Exceptions\HttpException
      * @throws \Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface
+     * @throws \EasyWeChat\Kernel\Exceptions\BadResponseException
      */
     public function getAuthorizerAccessToken(string $appId, string $refreshToken): string
     {
-        $cacheKey = "open-platform.authorizer_access_token.{$appId}.{$refreshToken}";
+        $cacheKey = \sprintf('open-platform.authorizer_access_token.%s.%s', $appId, \md5($refreshToken));
 
         /** @phpstan-ignore-next-line */
         $authorizerAccessToken = (string) $this->getCache()->get($cacheKey);
 
         if (!$authorizerAccessToken) {
             $response = $this->refreshAuthorizerToken($appId, $refreshToken);
-            $authorizerAccessToken = (string) $response['authorizer_access_token']; // @phpstan-ignore-line
+            $authorizerAccessToken = (string) $response['authorizer_access_token'];
             $this->getCache()->set($cacheKey, $authorizerAccessToken, intval($response['expires_in'] ?? 7200) - 500);
         }
 

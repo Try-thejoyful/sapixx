@@ -134,7 +134,7 @@ class Util {
      * @param string $scale 精度
      * @return void
      */
-    public static function priceCalculate( $n1, $symbol,  $n2, $scale = '2') {
+    public static function calculate($n1, $symbol,  $n2, $scale = '2') {
         switch ($symbol) {
             case "+"://加法
                 $res = bcadd($n1, $n2, $scale);
@@ -156,5 +156,16 @@ class Util {
                 break;
         }
         return $res;
+    }
+
+    
+    /**
+     * 隐藏字符串中一部分
+     * @param string $phone
+     * @return 从第三个字符隐藏4个字符
+     */
+    public static function hideStr(string $str, $start = 3, $length = 4)
+    {
+        return substr_replace($str,'****',$start,$length);
     }
 }

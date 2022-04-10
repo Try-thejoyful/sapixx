@@ -60,8 +60,8 @@
                 </div>
             </div>
             <div class="form-group">
-                <label class="form-label">应用展示 <span class="text-tiny text-gray">最多上传10章素材，单张图片需限制在1M以内。</span></label>
-                {tag:imgs id="theme" name="$info.theme" num="3" /}
+                <label class="form-label">应用展示 <span class="text-tiny text-gray">最多上传6张素材，单张图片需限制在1M以内。</span></label>
+                {tag:imgs id="theme" name="$info.theme" num="6" /}
             </div>
             <div class="form-group mt-16">
                 <button type="submit" class="btn" primary>确认</button>
@@ -83,7 +83,7 @@ Do('form','upload',function () {
         $("input[name='logo']").val(rel.url)
         $(".logo").attr("src",rel.url);
     });
-    $('#theme').multUpload({uri:upload,defaultUi:true});
+    $('#theme').multUpload({uri:upload});
 });
 </script> 
 {/block}

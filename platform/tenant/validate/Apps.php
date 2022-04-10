@@ -50,8 +50,7 @@ class Apps extends Validate{
     
     protected $scene = [
         'edit'       => ['title','about'],
-        'config'     => ['appid','secret','token','aes_key'], //普通应用接入配置
-        'configOpen' => ['appid','token','aes_key'], //开发平台应用的计入配置
+        'config'     => ['appid','secret','token','aes_key'], //接入配置
         'wechatpay'  => ['appid','mchid','secret'],
         'alipay'     => ['appid','cert','certkey'],
         'onbuy'      => ['app_id','title','about','safepassword','agree'],

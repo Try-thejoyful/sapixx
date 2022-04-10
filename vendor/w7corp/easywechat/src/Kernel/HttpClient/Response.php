@@ -45,14 +45,26 @@ class Response implements Jsonable, Arrayable, ArrayAccess, ResponseInterface
         return $this;
     }
 
+    /**
+     * @throws \Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface
+     * @throws \Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface
+     * @throws \Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface
+     * @throws \Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface
+     */
     public function isSuccessful(): bool
     {
         return !$this->isFailed();
     }
 
+    /**
+     * @throws \Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface
+     * @throws \Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface
+     * @throws \Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface
+     * @throws \Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface
+     */
     public function isFailed(): bool
     {
-        if ($this->failureJudge) {
+        if ($this->is('text') && $this->failureJudge) {
             return (bool) ($this->failureJudge)($this);
         }
 
@@ -213,6 +225,7 @@ class Response implements Jsonable, Arrayable, ArrayAccess, ResponseInterface
      */
     public function getHeader(string $name, ?bool $throw = null): array
     {
+        $name = \strtolower($name);
         $throw ??= $this->throw;
 
         return $this->hasHeader($name, $throw) ? $this->getHeaders($throw)[$name] : [];
@@ -226,6 +239,7 @@ class Response implements Jsonable, Arrayable, ArrayAccess, ResponseInterface
      */
     public function getHeaderLine(string $name, ?bool $throw = null): string
     {
+        $name = \strtolower($name);
         $throw ??= $this->throw;
 
         return $this->hasHeader($name, $throw) ? implode(',', $this->getHeader($name, $throw)) : '';
@@ -257,6 +271,30 @@ class Response implements Jsonable, Arrayable, ArrayAccess, ResponseInterface
      */
     public function toDataUrl(): string
     {
-        return 'data:'.$this->getHeaderLine('Content-Type').';base64,'.\base64_encode($this->getContent());
+        return 'data:'.$this->getHeaderLine('content-type').';base64,'.\base64_encode($this->getContent());
+    }
+
+    /**
+     * @throws \Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface
+     * @throws \Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface
+     * @throws \Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface
+     * @throws \Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface
+     */
+    public function is(string $type): bool
+    {
+        $contentType = $this->getHeaderLine('content-type');
+
+        return match (\strtolower($type)) {
+            'json' => \str_contains($contentType, '/json'),
+            'xml' => \str_contains($contentType, '/xml'),
+            'html' => \str_contains($contentType, '/html'),
+            'image' => \str_contains($contentType, 'image/'),
+            'audio' => \str_contains($contentType, 'audio/'),
+            'video' => \str_contains($contentType, 'video/'),
+            'text' => \str_contains($contentType, 'text/')
+                      || \str_contains($contentType, '/json')
+                      || \str_contains($contentType, '/xml'),
+            default => false,
+        };
     }
 }

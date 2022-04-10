@@ -31,6 +31,7 @@ class Account extends Common{
         $view['consumes']   = SystemTenantBill::where([['state','=',1],['money','<',0],['tenant_id','=',$this->request->tenant->id]])->sum('money');
         //账单
         $condition[] = ['tenant_id','=',$this->request->tenant->id];
+        $condition[] = ['state','=',1];
         if($money){
             $condition[] = ['money',$money == 1?'>':'<',0];
         }

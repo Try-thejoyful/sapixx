@@ -30,10 +30,10 @@ class Index extends Common
     public function console(int $money = 0)
     {
         $month = Time::month();
-        $view['money']  = SystemTenantBill::where([['create_time','>=',$month[0]],['state','=',1],['money','>',0]])->sum('money');
-        $view['consume']= SystemTenantBill::where([['create_time','>=',$month[0]],['state','=',1],['money','<',0]])->sum('money');
-        $view['tenant'] = SystemTenant::where([['create_time','>=',$month[0]]])->count();
-        $view['apps']   = SystemApps::where([['create_time','>=',$month[0]]])->count();
+        $view['money']    = SystemTenantBill::where([['create_time','>=',$month[0]],['state','=',1],['money','>',0]])->sum('money');
+        $view['consume']  = SystemTenantBill::where([['create_time','>=',$month[0]],['state','=',1],['money','<',0]])->sum('money');
+        $view['tenant']   = SystemTenant::where([['create_time','>=',$month[0]]])->count();
+        $view['apps']     = SystemApps::where([['create_time','>=',$month[0]]])->count();
         $view['moneys']   = SystemTenant::sum('money');
         $view['consumes'] = SystemTenantBill::where([['state','=',1],['money','<',0]])->sum('money');
         $condition = [];

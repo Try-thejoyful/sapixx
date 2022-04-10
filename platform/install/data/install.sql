@@ -30,7 +30,7 @@ CREATE TABLE `ai_system_user_ruid` (
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `UID` (`uid`),
-  KEY `APPSID` (`apps_id`),
+  KEY `APPSID` (`apps_id`)
   KEY `LOGIN` (`uid`,`client_id`,`login_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='用户认证';
 
@@ -123,10 +123,10 @@ CREATE TABLE `ai_system_apps_release` (
   `apps_id` int(11) DEFAULT NULL,
   `client_id` int(11) DEFAULT NULL,
   `tpl_id` int(11) DEFAULT '0' COMMENT '模板ID',
-  `is_commit` tinyint(1) DEFAULT '0' COMMENT '1设置2上传3提审4发布',
-  `state` tinyint(1) DEFAULT '0' COMMENT '0已发布 1审核中',
-  `trial_qrcode` varchar(255) DEFAULT NULL COMMENT '体验二维码',
+  `is_commit` tinyint(1) DEFAULT '0' COMMENT '0待上传1已上传2已提审3已发布',
+  `state` tinyint(1) DEFAULT '0' COMMENT '0已通过 1审核中',
   `auditid` varchar(50) DEFAULT NULL COMMENT '审核ID(服务商返回）',
+  `reason` varchar(255) DEFAULT NULL COMMENT '审核失败原因',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='租户应用-发布状态';
 
@@ -160,10 +160,13 @@ CREATE TABLE `ai_system_apps_client` (
   `token` varchar(255) DEFAULT NULL,
   `aes_key` varchar(255) DEFAULT NULL,
   `config` text,
+  `domain` varchar(255) DEFAULT NULL COMMENT '独立域名',
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `APIID` (`api_id`)
+  KEY `APIID` (`api_id`),
+  KEY `DOMAIN` (`domain`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='租户应用-API接入';
+
 
 -- ----------------------------
 -- Table structure for ai_system_apps

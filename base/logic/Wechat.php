@@ -74,50 +74,6 @@ class Wechat extends Service
         }
     }
 
-    /**
-     * 拼接授权地址
-     * @param boolean $url
-     * @param integer $auth_type
-     * @return string
-     */
-    public function getAuthorizationUrl($url = false,$auth_type = 3){
-        $app      = $this->openPlatform();
-        $account  = $app->getAccount();
-        $response = $app->getClient()->post('cgi-bin/component/api_create_preauthcode',['json' => [
-            'component_access_token' => $app->getComponentAccessToken()->getToken(), //第三方平台component_access_token
-            'component_appid'        => $account->getAppId()
-        ]]);
-        if ($response->isFailed()) {
-            return abort(10001,$response['errmsg']);
-        }
-        $queries = [
-            'component_appid' => $account->getAppId(),
-            'pre_auth_code'   => $response['pre_auth_code'],
-            'redirect_uri'    => $url,
-            'auth_type'       => $auth_type,
-        ];
-        return 'https://mp.weixin.qq.com/cgi-bin/componentloginpage?'.http_build_query($queries);
-    }
-
-    /**
-     * 开放平台授权应用信息
-     * @param boolean $url
-     * @param integer $auth_type
-     * @return string
-     */
-    public function getAuthorizerInfo($appid){
-        $app     = $this->openPlatform();
-        $response = $app->getClient()->post('cgi-bin/component/api_get_authorizer_info',['json' => [
-            'component_access_token' => $app->getComponentAccessToken()->getToken(),
-            'component_appid'        => $app->getAccount()->getAppId(),
-            'authorizer_appid'       => $appid
-        ]]);
-        if ($response->isFailed()) {
-            return abort(10001,$response['errmsg']);
-        }
-        return $response;
-    }
-
      /**
      * 读取配置
      * @return void
@@ -147,16 +103,16 @@ class Wechat extends Service
                 if(empty($this->client->config)){
                     exitjson(11001,'应用未授权,请先授权');
                 }
-                $expires_in = time()-$this->client->update_time;
-                if($expires_in > 7200){
+                //判断是否更新authorizer_access_token
+                if(time()-$this->client->update_time >= $this->client->config['expires_in']){
                     $response = $this->openPlatform()->refreshAuthorizerToken($this->client->appid,$this->client->config['authorizer_refresh_token']);
                     $authorizer = $this->client->config;
-                    $authorizer['expires_in']               = $response['expires_in'];
+                    $authorizer['expires_in']               = intval($response['expires_in'] ?? 7200)-500;
                     $authorizer['authorizer_access_token']  = $response['authorizer_access_token'];
                     $authorizer['authorizer_refresh_token'] = $response['authorizer_refresh_token'];
                     $this->client->update_time  = time();
+                    $this->client->config       = $authorizer;
                     $this->client->save();
-                    $this->client->config = $authorizer;
                 }
             }else{
                 if(empty($this->client->secret)){
@@ -177,11 +133,10 @@ class Wechat extends Service
         try {
             if($this->openPlatform){
                 $app = $this->openPlatform();
-                $authorizerAccessToken = new AuthorizerAccessToken($this->client->appid,$app->getComponentAccessToken()->getToken());
                 if($this->client->title == 'wechatapp'){
-                    $this->api = $app->getMiniAppWithAccessToken($this->client->appid, $authorizerAccessToken);
+                    $this->api = $app->getMiniAppWithAccessToken($this->client->appid,$this->client->config['authorizer_access_token']);
                 }else{
-                    $this->api = $app->getOfficialAccountWithAccessToken($this->client->appid, $authorizerAccessToken);
+                    $this->api = $app->getOfficialAccountWithAccessToken($this->client->appid,$this->client->config['authorizer_access_token']);
                 }
             }else{
                 $config = [
@@ -296,7 +251,7 @@ class Wechat extends Service
     {
         try {
             $this->setConfig();
-            $response = $this->api->getClient()->get($uri,$this->data);
+            $response = $this->api->getClient()->get($uri,['query'=>$this->data]);
             if ($response->isFailed()) {
                 return exitjson(10001,$response['errmsg']);
             }

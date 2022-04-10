@@ -11,9 +11,15 @@ use base\BaseModel;
 
 class SystemTenantBill extends BaseModel{
 
-    //应用类型
-    public function getStateAttr($value,$data)
+    //成功失败
+    public function getStateTextAttr($value,$data)
     {
-        return $data['money'] > 0 ? '充值':'消费';
+        return $data['state']==1?'成功':'失败';
+    }
+
+    //
+    public function getTypesAttr($value,$data)
+    {
+        return $data['money']>0?'充值':'消费';
     }
 }
