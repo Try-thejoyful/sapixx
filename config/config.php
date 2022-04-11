@@ -14,8 +14,8 @@ return [
     
     /**
      * 微信开发平台
-     * 授权事件接收   https://www.*.com/apis/service/wechat/ticket
-     * 消息与事件接收 https://www.*.com/apis/service/wechat/$APPID$
+     * 授权事件接收   https://www.*.com/apis/service/message/ticket
+     * 消息与事件接收 https://www.*.com/apis/service/message/$APPID$
      */
     'wechat_open' => [
         'app_id'  => '', //开发平台APPID
