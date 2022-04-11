@@ -3,21 +3,18 @@ branches: {
   }
 fileChange:
   /platform:
-    newFile: !uuid '59a695afd7748632acabd61777816797220e3960'
-    oldFile: !uuid '649610783ffda40ea2fc1b14e4e535fd97c4ac66'
-  /platform/tenant:
-    newFile: !uuid '749d80cffd04d628ae58cde3807a750987dd3ce5'
-    oldFile: !uuid '5463038fd56aabc291d3e0e540cb1b37796dc48b'
-  /platform/tenant/view:
-    newFile: !uuid '87f9756be264793bea2b1b24d8e6f6897954763e'
-    oldFile: !uuid 'f53b7636f0e2db56278ed09b64e0ff1e131f3b88'
-  /platform/tenant/view/wechat:
-    newFile: !uuid 'a7d48931607c7bbd97bc087de2ca56a62e974d24'
-    oldFile: !uuid 'ea46dd9b738e95173189255c090354e89475faea'
-  /platform/tenant/view/wechat/submit_wechat.html:
-    newFile: !uuid '2d03f191fc4ad518aa00ceae2f9de75e1628910d'
-    oldFile: null
-gitCommitId: !uuid 'de89bc3b397dd885405727c5fa637013bb84b657'
+    newFile: !uuid '1eb42a5eaf1c107733bd617cde36366a79b7712f'
+    oldFile: !uuid '59a695afd7748632acabd61777816797220e3960'
+  /platform/install:
+    newFile: !uuid 'd93168099d94f9bc3a2c3d849c5900b09388948a'
+    oldFile: !uuid '80547e3fd03246fc98ee090142204d407729b4d2'
+  /platform/install/data:
+    newFile: !uuid 'a3da19d1ac4b04c7660192d27b09b90b47ad3ffa'
+    oldFile: !uuid 'bb32e3c8ca173949ccec2648752cd469382cbe0f'
+  /platform/install/data/install.sql:
+    newFile: !uuid 'de6611942068fbee56315b74252bc71ff703a3a0'
+    oldFile: !uuid '74a8a13bf8c4ebdf5ad0960ef777bbc506aaab63'
+gitCommitId: !uuid '1011d719cf310b177d0883ee5e914c78c9871eeb'
 renames: {
   }
-revisionId: 232
+revisionId: 233
