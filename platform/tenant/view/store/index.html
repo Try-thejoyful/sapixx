@@ -38,7 +38,7 @@
         <div class="card-footer btn-group btn-block">
             <a href="{:url('store/onbuy',['id' => $vo.id])}" class="btn" outline primary>{if $tenant->agent}<span class="text-error">{$tenant->agent->discount}折</span>{/if} 开通应用</a>
             {if $vo.expire_day > 0}
-            <a href="{:url('store/tryout',['id' => $vo.id])}" class="btn text-normal" outline primary>体验 {if $tenant->agent}<span class="text-error">{$vo.expire_day} 天</span>{/if} </a>
+            <a href="{:url('store/tryout',['id' => $vo.id])}" class="btn text-normal" outline primary>体验 <span class="text-error">{$vo.expire_day} 天</span></a>
             {/if}
         </div>
     </div> 
