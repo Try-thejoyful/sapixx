@@ -163,6 +163,7 @@ CREATE TABLE `ai_system_apps` (
   `title` varchar(100) DEFAULT NULL,
   `about` varchar(255) DEFAULT NULL,
   `logo` varchar(255) DEFAULT NULL,
+  `qrcode_url` varchar(255) DEFAULT NULL COMMENT '应用二维码',
   `is_default` tinyint(1) DEFAULT '0' COMMENT '默认应用',
   `is_lock` tinyint(1) DEFAULT '0' COMMENT '0正常 1锁定',
   `end_time` bigint(20) DEFAULT NULL,
