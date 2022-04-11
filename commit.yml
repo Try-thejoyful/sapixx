@@ -2,25 +2,10 @@
 branches: {
   }
 fileChange:
-  /config:
-    newFile: !uuid 'a07e5cc09336666f514c2d83b6e296ab8d451535'
-    oldFile: !uuid '45551708e69d15ddf6f335de055bb897e1928aab'
-  /config/filesystem.php:
-    newFile: !uuid '60830b3862039bb195f7c9978198f3dbccba8e9e'
-    oldFile: !uuid '9aca2d8bce18e69d653b391f0beba16e4cdd9a39'
-  /platform:
-    newFile: !uuid '021b7aeacfdc786c2bb1bcf0cef11923261cb73d'
-    oldFile: !uuid '0ebd1f19e2f4935d5eb73f2b91a7d3a8c7c68f90'
-  /platform/install:
-    newFile: !uuid '63a9f8463c02f21612f947a0cc00889b05a1a3d7'
-    oldFile: !uuid 'fe94d01d1e73cd6cb34d644d904cfe86b8456113'
-  /platform/install/data:
-    newFile: !uuid '91ea773c1e59d77203f0229ec2a3685ed19c77f9'
-    oldFile: !uuid '7be04537e63cb67d6e4668bd3aecbf7d705ffcf3'
-  /platform/install/data/install.sql:
-    newFile: !uuid '649962c9503642cba9f1df3fe4bb0b0f5982f02f'
-    oldFile: !uuid '33bcea19a0563fb47107831993befb7231f39fe7'
-gitCommitId: !uuid '3b4c120bab2ae1773982ec56eae211c9cf2e3825'
+  /README.md:
+    newFile: !uuid 'dcfa06585eaa7d834a5ad60d0c78a88776894b0f'
+    oldFile: !uuid '38cb55bb116efe2b60ca68118fff68f00b10232d'
+gitCommitId: !uuid 'c593937160d6f343299c1e1f2e3f5ad4925741ee'
 renames: {
   }
-revisionId: 222
+revisionId: 223
