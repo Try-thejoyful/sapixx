@@ -33,14 +33,17 @@ class Login extends ApiController{
             ];
             $is_open_wechat = $this->request->app->config['is_open_wechat']??false;
             if($is_open_wechat){
-                $data['component_appid']        = 'component_appid';
-                $data['component_access_token'] = 'component_access_token';
-                $apiurl = 'sns/component/jscode2session';
+                $app = app('wechat')->openPlatform();
+                $data['component_appid']        = $app->getAccount()->getAppId();
+                $data['component_access_token'] = $app->getComponentAccessToken()->getToken();
+                $response = $app->getClient()->get('sns/component/jscode2session',$data);
+                if ($response->isFailed()) {
+                    return enjson(10001,$response['errmsg']);
+                }
             }else{
                 $data['secret'] = $this->request->client->secret;
-                $apiurl = 'sns/jscode2session';
+                $response = app('wechat')->data($data)->get('sns/jscode2session');
             }
-            $response = app('wechat')->data($data)->get($apiurl);
             if(empty($response['unionid'])){
                 $response['unionid'] = $response['openid'];
             }
@@ -79,10 +82,9 @@ class Login extends ApiController{
             'invite' => $this->request->param('invite/s',''),
         ];
         $this->validate($param,'Login.wemp');
-        try {
-            $response = app('wechat')->new()->getOauth()->userFromCode($param['code']);
-        }catch (\Exception $e) {
-            $this->jump('获取微信认证失败');
+        $response = app('wechat')->new()->getOauth()->userFromCode($param['code']);
+        if ($response->isFailed()) {
+            return enjson(10001,$response['errmsg']);
         }
         if(empty($response['unionid'])){
             $response['unionid'] = $response->getId();

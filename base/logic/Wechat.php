@@ -127,7 +127,7 @@ class Wechat extends Service
 
     /**
      * 实例化对象并写入配置
-     * @return void
+     * @return voidf
      */
     private function setConfig(){
         try {

@@ -57,7 +57,7 @@
            <thead><tr><th class="w140">接入终端</th><th class="w80">client_id</th><th class="w200">api_id</th><th>api_secret</th><th class="w160">AppID</th><th>AppSecret</th><th class="w140">配置</th></tr></thead>
            <tbody>
             {empty name="lists"}
-            <tr><td colspan="{$Think.const.IS_DEBUG?'7':'6'}"><div class="empty"><div class="empty-icon text-primary"><i class="icon bi-shuffle"></i></div><p class="empty-title text-bold">请创建/编辑接口</p><p class="empty-subtitle">你还没有创建任何第三方平台接入秘钥信息</p></div></td></tr>
+            <tr><td colspan="7"><div class="empty"><div class="empty-icon text-primary"><i class="icon bi-shuffle"></i></div><p class="empty-title text-bold">请创建/编辑接口</p><p class="empty-subtitle">你还没有创建任何第三方平台接入秘钥信息</p></div></td></tr>
             {else /}
             {foreach $lists as $vo}<tr>
                <td>
