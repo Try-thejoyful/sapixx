@@ -2,70 +2,22 @@
 branches: {
   }
 fileChange:
-  /base:
-    newFile: !uuid '3fe3b11d52db243eeeffe76881c1d752dd1b88c3'
-    oldFile: !uuid 'df84f52ee3eda295b5e2005f7c6c02d29b14c96a'
-  /base/command:
-    newFile: !uuid '9ac1f7b8607b4ab5d67dfeee03b4cfc1ec6d3b78'
-    oldFile: !uuid '6743343c24294e272518c8b99a7809b81c97ad55'
-  /base/command/WepayCertDownload.php:
-    newFile: !uuid 'ed484eb9b05587be836a20bd75607ffa4a0e87ee'
-    oldFile: !uuid '2a7a141a63886f0a9f631bd49d786dedb429c3b4'
-  /base/constant:
-    newFile: !uuid '5de5fe225718cf21b5e8f488aadf16d31a3f1ade'
-    oldFile: !uuid '6bb6e9066f751fbfcc3142f7ef48ca60d4eebcd4'
-  /base/constant/InitApp.php:
-    newFile: !uuid '6f69547c280a47534b6c16c29f94ad0c5f2bd4f2'
-    oldFile: !uuid '393cf57e808003c8e1f44818d2f4a0a19bed9afa'
   /platform:
-    newFile: !uuid '66b921c6e652c86aba8e8021547a2592588fe221'
-    oldFile: !uuid '6af7608c151420a6401210496b090bc0c9a031d6'
-  /platform/admin:
-    newFile: !uuid 'c41dec4a26fa5ba3745c1c0d5885c949de11e585'
-    oldFile: !uuid '33637502b08ec46f6885868041d1561b455d61da'
-  /platform/admin/controller:
-    newFile: !uuid 'cd711a0a4c639bd69870800f6fb09e78da4e703c'
-    oldFile: !uuid 'e51c5b4ba586c7f632aac75eb873dbd6e799c363'
-  /platform/admin/controller/Tenant.php:
-    newFile: !uuid 'a91e53fec1423d572fbbb89f77a2d2ac6c60f205'
-    oldFile: !uuid 'cc7cf15efccad1a2efacc57bdfcb5f617e0ba08d'
-  /platform/admin/view:
-    newFile: !uuid 'b89a9fd95c0cca3a0198310b24b6a0cdbba2ab67'
-    oldFile: !uuid '5ac6d753ef4d817ef70d3a8f17e63a514cd287b6'
-  /platform/admin/view/tenant:
-    newFile: !uuid '113c6a387a30aa235972d1f770d64dfb85c6a972'
-    oldFile: !uuid '39d3ffba81c9294a39f0581b41123101dc5a817d'
-  /platform/admin/view/tenant/details.html:
-    newFile: !uuid '201d521d82e5f96628b4d53aab424aa6b56b71d7'
-    oldFile: !uuid '2e679484b43bf51fd8b36af300a86e40995fa241'
+    newFile: !uuid '649610783ffda40ea2fc1b14e4e535fd97c4ac66'
+    oldFile: !uuid '66b921c6e652c86aba8e8021547a2592588fe221'
   /platform/tenant:
-    newFile: !uuid 'f9b547f1767cac3f8ea69134bb2d95a28e36d3b5'
-    oldFile: !uuid 'b8c6af251d2c3c5e16e74cdc52bd9ff57e9d2421'
-  /platform/tenant/controller:
-    newFile: !uuid '8d362f75620e32e67cebf8d013dde66d99616dfa'
-    oldFile: !uuid '7fd16c07e9c1708e3d51154d52e7c1ebd69dae8f'
-  /platform/tenant/controller/Apps.php:
-    newFile: !uuid '1d5f46270ef1b1b1f8eb5399d0bc0d426ba1dcf1'
-    oldFile: !uuid 'fc5a036904ad265030bfdb5ef80a3dc6daf049f1'
-  /platform/tenant/controller/Wechat.php:
-    newFile: !uuid '9175048d354a009cf2846701d32fe36bc722b2e0'
-    oldFile: !uuid '0edf98c892a784b175769f25b45170400a9ede81'
+    newFile: !uuid '5463038fd56aabc291d3e0e540cb1b37796dc48b'
+    oldFile: !uuid 'f9b547f1767cac3f8ea69134bb2d95a28e36d3b5'
   /platform/tenant/view:
-    newFile: !uuid 'd53b2acbb2619c31d5aff1325c162b8b6c3b04c6'
-    oldFile: !uuid 'e64b88f1f19e0420471200cc1622d313c29d5c68'
+    newFile: !uuid 'f53b7636f0e2db56278ed09b64e0ff1e131f3b88'
+    oldFile: !uuid 'd53b2acbb2619c31d5aff1325c162b8b6c3b04c6'
   /platform/tenant/view/apps:
-    newFile: !uuid '504e506d180877f215947404771882da5dc8325c'
-    oldFile: !uuid '6f53c755cf3d588442a85d7c60b71cf2e45a8d53'
+    newFile: !uuid '6759276aa4230a67b38dacb585a40b7ed37121d5'
+    oldFile: !uuid '504e506d180877f215947404771882da5dc8325c'
   /platform/tenant/view/apps/index.html:
-    newFile: !uuid 'bdf76358081d5d7c61a3650ce25270cd2500375e'
-    oldFile: !uuid 'e11c96c7fc01f2bb186551e9bb6de9971d9612c6'
-  /platform/tenant/view/wechat:
-    newFile: !uuid 'ea46dd9b738e95173189255c090354e89475faea'
-    oldFile: !uuid 'cd286662c93d20fa8152c40cf306674fb9a33cd3'
-  /platform/tenant/view/wechat/wechatapp.html:
-    newFile: !uuid '53a42b6926a83adb6149666c6499748c94ba56e4'
-    oldFile: !uuid 'e6cf464c26138fb314641fbe83e229b8f60c09ca'
-gitCommitId: !uuid 'c492f2f981c8382812949d7acd97b7ddc8cf7274'
+    newFile: !uuid '32fd691856a65ec242f9dbf27aa41730dc1c6df1'
+    oldFile: !uuid 'bdf76358081d5d7c61a3650ce25270cd2500375e'
+gitCommitId: !uuid '27231b6d5dc6b9918aa40213da2c1886707250c0'
 renames: {
   }
-revisionId: 230
+revisionId: 231
