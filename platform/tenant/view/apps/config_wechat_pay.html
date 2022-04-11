@@ -23,48 +23,44 @@
             </div>
             <div class="form-group">
                 <label class="form-label">APPID</label>
-                <input data-rule="required;letters_num" class="form-input" type="text" name="appid" value="{$info.appid??''}"/>
+                <div class="input-group"><input data-rule="required;letters_num" class="form-input" type="text" name="appid" value="{$info.appid??''}"/></div>
             </div>
             <div class="form-group">
                 <label class="form-label">商户号</label>
-                <input data-rule="required;letters_num" class="form-input" type="text" name="mchid" value="{$info.mchid??''}"/>
-            </div>
-            <div class="toast toast-warning">
-                <p>1、启用服务模式后以下信息无需配置,以服务商配置为准</p>
-                <p>2、支付不涉及退款、付款到零钱等业务的为了支付安全不建议上传证书。</p>
+                <div class="input-group"><input data-rule="required;letters_num" class="form-input" type="text" name="mchid" value="{$info.mchid??''}"/></div>
             </div>
             <div class="form-group">
                 <label class="form-label">API密钥</label>
-                <input autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="secret" value="{$info.secret??''}"/>
+                <div class="input-group"><input data-rule="required" autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="secret" value="{$info.secret??''}"/></div>
             </div>
             <div class="form-group">
                 <label class="form-label">证书Cert</label>
                 <div class="input-group">
-                    <input readonly autocomplete="off" class="form-input" type="text" name="cert" value="{$info.cert??''}"/>
+                    <input data-rule="required"  readonly autocomplete="off" class="form-input" type="text" name="cert" value="{$info.cert??''}"/>
                     <button type="button" class="btn" id="cert" gray><i class="icon bi-upload"></i> 上传</button>
                 </div>
             </div>
             <div class="form-group">
                 <label class="form-label">证书Key</label>
                 <div class="input-group">
-                    <input readonly autocomplete="off" class="form-input" type="text" name="certkey" value="{$info.certkey??''}"/>
+                    <input data-rule="required"  readonly autocomplete="off" class="form-input" type="text" name="certkey" value="{$info.certkey??''}"/>
                     <button type="button" class="btn" id="certkey" gray><i class="icon bi-upload"></i> 上传</button>
                 </div>
             </div>
             <div class="toast toast-warning">微信支付APIV3接口配置</div>
             <div class="form-group">
-                <label class="form-label">APIv3证书序列号</label>
+                <label class="form-label">APIv3密钥</label>
+                <input data-rule="required" autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="secretv3" value="{$info.secretv3??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">APIv3证书序列号 <span class="text-tiny text-gray">不知道免填写</span></label>
                 <input autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="serial_no" value="{$info.serial_no??''}"/>
             </div>
             <div class="form-group">
-                <label class="form-label">APIv3密钥</label>
-                <input autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="secretv3" value="{$info.secretv3??''}"/>
-            </div>
-            <div class="form-group">
-                <label class="form-label">APIv3平台证书</label>
+                <label class="form-label">APIv3平台证书 <span class="text-tiny text-gray">以上信息配置完成后,点击保存可一键绑定平台证书</span></label>
                 <div class="input-group">
                     <input readonly autocomplete="off" class="form-input" type="text" name="platform_certs" value="{$info.platform_certs??''}"/>
-                    <button type="button" class="btn" id="platform_certs" gray><i class="icon bi-upload"></i> 上传</button>
+                    <button {:isset($info.secretv3)?'':'disabled'} url="{:url('apps/getCart',['type'=>$type])}" type="button" class="btn" id="platform_certs" gray><i class="icon bi-arrow-clockwise"></i> 一键同步</button>
                 </div>
             </div>
             <div class="form-group mt-24">
@@ -76,7 +72,7 @@
 {/block}
 {block name='js'}
 <script type="text/javascript">
-Do('form','upload',function () {
+Do('base','form','upload',function () {
     $('#form').isForm();
     $('#cert').upload({multiple:false,private:true},(rel)=>{
         $("input[name='cert']").val(rel.url)
@@ -84,9 +80,7 @@ Do('form','upload',function () {
     $('#certkey').upload({multiple:false,private:true},(rel)=>{
         $("input[name='certkey']").val(rel.url)
     });
-    $('#platform_certs').upload({multiple:false,private:true},(rel)=>{
-        $("input[name='platform_certs']").val(rel.url)
-    });
+    $('#platform_certs').actUrl({content:'读取证书',text:'一键绑定平台证书前,请先保存前面的配置信息'});
 });
 </script>
 {/block}

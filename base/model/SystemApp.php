@@ -72,6 +72,9 @@ class SystemApp extends BaseModel{
         if($config['is_alipay']){
             $config['payment'][]= '支付宝';
         }
+        if(empty($config['payment'])){
+            $config['payment'][]= '无支付服务';
+        }
         //接入方式
         $wechat_text = [0 => '自助配置',1 => '一键授权'];
         $config['open_wechat_text'] = $wechat_text[$config['is_open_wechat']];

@@ -26,7 +26,6 @@ class SystemAppsConfig extends BaseModel{
    /**
      * 获取配置参数
      * @param  array 数据
-     * @return bool
      */
     public static function configs(string $title,$is_config = false){
         $rel = self::apps()->where(['title' => $title])->find();

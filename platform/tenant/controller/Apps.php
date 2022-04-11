@@ -10,6 +10,10 @@ namespace platform\tenant\controller;
 use base\model\SystemApps;
 use base\model\SystemAppsClient;
 use base\model\SystemAppsConfig;
+use EasyWeChat\Pay\Application;
+use util\Dir;
+use util\Sign;
+use Hashids\Hashids;
 
 class Apps extends Common{
 
@@ -138,6 +142,7 @@ class Apps extends Common{
             }
             return enjson(200);
         }else{
+            $view['type'] = 'wechatpay';
             $view['info'] = SystemAppsConfig::configs('wechatpay',true);
             $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'微信支付']]);
             return view()->assign($view);
@@ -174,6 +179,7 @@ class Apps extends Common{
             return enjson(200);
         }else{
             $view['info'] = SystemAppsConfig::configs('wechatsp',true);
+            $view['type'] = 'wechatsp';
             $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'微信服务商']]);
             return view()->assign($view);
         }
@@ -243,5 +249,60 @@ class Apps extends Common{
             $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'对象储存']]);
             return view()->assign($view);
         }
+    }
+
+    /**
+     * 一键同步证书
+     */
+    public function getCart(){
+        $title = $this->request->param('type/s');
+        if($title !='wechatsp' && $title != 'wechatpay'){
+            return enjson(0,'仅支持微信支付同步证书');
+        }
+        $rel = SystemAppsConfig::configs($title);
+        if(empty($rel)|| empty($rel->config)){
+            return enjson(0,'未保存配置禁止同步证书');
+        }
+        $config = $rel->config;
+        if (strlen($config['secretv3']??null) != 32) {
+            return enjson(0,'无效的APIv3密钥,长度应为32个字节');
+        }
+        if(!is_file($config['certkey']??null)){
+            return enjson(0,'支付证书必须上传');
+        }
+        if(!is_file($config['cert']??null)){
+            return enjson(0,'支付证书秘钥必须上传');
+        }
+        //保存目录
+        $hashids = new Hashids(config('api.jwt_salt'),6,config('api.safeid_meta'));
+        $storage = PATH_STORAGE.DS.$this->request->app->appname.DS.$hashids->encode($this->request->apps->id).DS;
+        if(!Dir::isDirs($storage)){
+            return enjson(0,'目录Runtime无写权限,请联系你的服务商');
+        }
+        //支付配置
+        $setting['mch_id']        = $config['mchid'];
+        $setting['secret_key']    = $config['secretv3'];
+        $setting['private_key']   = $config['certkey'];
+        $setting['certificate']   = $config['cert'];
+        $setting['http']['throw'] = false;
+        $app = new Application($setting);
+        $response = $app->getClient()->get('v3/certificates');
+        if ($response->isFailed()) {
+            return enjson(0,$response['message']);
+        }
+        if(empty($response['data'][0])){
+            return enjson(0,'平台证书下载失败');
+        }
+        $data = $response['data'][0];
+        $ciphertext = Sign::decryptCiphertext($data,$setting['secret_key']);
+        $cert = $storage.$data['serial_no'].'.pem';
+        if(!Dir::fileBody($cert,$ciphertext)){
+            return enjson(0,'平台正式保存失败,请查看runtime是否有写权限');
+        }
+        $config['platform_certs'] = str_replace('\\','/',substr($cert,strlen(PATH_STORAGE)));
+        $config['serial_no']      = $data['serial_no'];
+        $rel->config = $config;
+        $rel->save();
+        return enjson(200,'微信支付3.0平台证书同步成功');
     }
 }

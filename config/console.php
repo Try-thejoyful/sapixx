@@ -5,6 +5,6 @@
 return [
     // 指令定义
     'commands' => [
-        'WepayCertDownload' => 'base\command\WepayCertDownload',
+        'cert:wechat' => 'base\command\WepayCertDownload',
     ],
 ];
