@@ -2,10 +2,28 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '1052ad23f549d96732b6ea3c6a5a1a0b5eb9c3fb'
-    oldFile: !uuid 'dcfa06585eaa7d834a5ad60d0c78a88776894b0f'
-gitCommitId: !uuid '55394a9fbf4af27cb52406f20476d36451f627e0'
+  /vendor:
+    newFile: !uuid 'b877d2aad1795f2bc646251e480e43c7ca7af3f7'
+    oldFile: !uuid 'c818da0ba9004e6d2d46338ec34a6663f813dbc6'
+  /vendor/w7corp:
+    newFile: !uuid 'fd9824a9d87c66f0f7dfc1050f664e42826232c3'
+    oldFile: !uuid 'd8e26ff4246a15ea9f714222a638159f0a63b0fd'
+  /vendor/w7corp/easywechat:
+    newFile: !uuid 'bd145f00137baa47dfc98d3ff109427ba18ce209'
+    oldFile: !uuid '9a1adeca56966e5744b7dfa061f8393496a8c5b7'
+  /vendor/w7corp/easywechat/src:
+    newFile: !uuid '5ceb0273275358552712950b92afdfd2aac09551'
+    oldFile: !uuid '262cb612621966d2d801bad5fd56933b7ff874af'
+  /vendor/w7corp/easywechat/src/Kernel:
+    newFile: !uuid 'b8904206bd71c5402edfb724a82a79db24f534b5'
+    oldFile: !uuid 'd42c41c4adc9c77b7d7063f1b0a3601734defaea'
+  /vendor/w7corp/easywechat/src/Kernel/HttpClient:
+    newFile: !uuid 'dd336441ec13c3e9f7cdaeca9af0781574daa3e2'
+    oldFile: !uuid '340410a2d50bf13df89769b2ec20ee0fb402fa87'
+  /vendor/w7corp/easywechat/src/Kernel/HttpClient/RequestWithPresets.php:
+    newFile: !uuid '4136c59dcd721219bd64d860251833f55bebcab7'
+    oldFile: null
+gitCommitId: !uuid '0c43ceb6a19291756fd298da2e1fdc8b8f5a5415'
 renames: {
   }
-revisionId: 225
+revisionId: 226
