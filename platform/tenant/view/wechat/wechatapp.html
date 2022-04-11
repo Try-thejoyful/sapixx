@@ -34,11 +34,12 @@
                 {if empty($info.config)}
                 <a class="btn" href="{:url('tenant/wechat/createApp')}" outline primary>申请小程序</a> 
                 {else}
-                <button outline type="button" class="btn updateSetting" url="{:url('tenant/wechat/updateSetting')}"><i class="icon bi-arrow-repeat"></i> 同步小程序信息</button>
+                {if $app.config.open_wechat_tpl_id >= 0}<button outline type="button" class="btn updateSetting" url="{:url('tenant/wechat/updateSetting')}"><i class="icon bi-arrow-repeat"></i> 同步小程序信息</button>{/if}
                 {/if}
             </div>
         </div>
     </div>
+    {if $app.config.open_wechat_tpl_id >= 0}
     <div class="card-body" x-data="actionApp()">
         {if !empty($send.reason)}<div class="toast toast-error"><i class="icon icon-2x bi-question-square"></i> {$send.reason}</div>{/if}
         <div class="cols">
@@ -112,6 +113,7 @@
             </div>
         </div>
     </div>
+    {/if}
 </div>
 {/block}
 {block name="js"}

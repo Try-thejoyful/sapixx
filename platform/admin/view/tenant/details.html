@@ -109,9 +109,9 @@
             {foreach $bill as $vo}
             <tr>
                 <td class="text-center">{$vo.id}</td>
-                <td><span class="tag tag-{$vo.money>0?'primary':'warning'}">{$vo.state}</span></td>
+                <td class="text-center"><span class="tag tag-{$vo.money>0?'primary':'warning'}">{$vo.types}</span></td>
                 <td class="widget-price">{$vo.money}</td>
-                <td><span class="lock status status-{$vo.state?'success':''}">{$vo.state?'成功':'失败'}</span></td>
+                <td><span class="lock status status-{$vo.state?'success':''}">{$vo.state_text}</span></td>
                 <td>{$vo.message}</td>
                 <td>{$vo.update_time|date='Y-m-d H:i:s'}</td>
             </tr>

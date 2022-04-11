@@ -127,10 +127,10 @@ class Tenant extends Common{
             $info->lock_money = ['inc',$data['lock_money']];
             $info->save();
             if($data['money'] > 0){
-                SystemTenantBill::create(['money' => $data['money'],'tenant_id'=>$info->id,'message' =>'平台充值到账户余额']);
+                SystemTenantBill::create(['state' => 1,'money' => $data['money'],'tenant_id'=>$info->id,'message' =>'平台充值到账户余额']);
             }
             if($data['lock_money'] > 0){
-                SystemTenantBill::create(['money' => $data['lock_money'],'tenant_id'=>$info->id,'message' =>'平台赠送到赠送账户']);
+                SystemTenantBill::create(['state' => 1,'money' => $data['lock_money'],'tenant_id'=>$info->id,'message' =>'平台赠送到赠送账户']);
             }
             return enjson(200);
         }else{

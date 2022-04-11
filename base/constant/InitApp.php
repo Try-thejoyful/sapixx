@@ -6,9 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 初始化应用,并设置常用常量
  */
-
+declare(strict_types=1);
 namespace base\constant;
-
 use think\facade\Env;
 use think\facade\Config;
 use think\facade\Request;
@@ -20,7 +19,7 @@ class InitApp
      * 系统版本
      * @var string
      */
-    protected $version = 'v2.0.1';
+    protected $version = 'v2.0.2';
     
     /**
      * 应用名称

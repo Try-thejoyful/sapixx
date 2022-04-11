@@ -37,9 +37,12 @@ class WepayCertDownload extends Command
             if(!is_file($config['cert'])){
                 $output->writeln("支付证书秘钥必须配置");die; 
             }
+            if(!Dir::isDirs(PATH_RUNTIME)){
+                $output->writeln("目录Runtime无写权限");die; 
+            }
             $storage = PATH_STORAGE.DS.'sapixx'.DS;
             if(!Dir::isDirs($storage)){
-                $output->writeln("目录Runtime无写权限");die; 
+                Dir::mkDirs($storage);
             }
             $setting['mch_id']        = $config['mchid'];
             $setting['secret_key']    = $config['secretv3'];
@@ -49,7 +52,7 @@ class WepayCertDownload extends Command
             $app = new Application($setting);
             $response = $app->getClient()->get('v3/certificates');
             if ($response->isFailed()) {
-                $output->writeln($response);die; 
+                $output->writeln($response['message']);die; 
             }
             if(empty($response['data'][0])){
                 $output->writeln('平台证书下载失败');die; 
@@ -63,7 +66,6 @@ class WepayCertDownload extends Command
             $output->writeln('证书名称：'.$data['serial_no'].'.pem');
             $output->writeln('开始日期：'.$data['effective_time']);
             $output->writeln('结束日期：'.$data['expire_time']);
-            $output->writeln("——————————————————————");
             $output->writeln("微信支付3.0平台证书 -- 同步成功");
         } catch (\Exception $e) {
             $output->writeln($e->getMessage());

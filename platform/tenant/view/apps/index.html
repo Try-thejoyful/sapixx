@@ -75,7 +75,13 @@
                     <div class="btn-group">
                     <a gray class="btn" href="{:url('apps/clientConfig',['type' => $vo.title])}">配置</a>
                     {if $app.config.is_open_wechat}
-                        {if $vo.title == 'wechatapp'}<a gray class="btn {$vo.config?'text-success':'text-error'}" href="{:url('wechat/wechatapp',['type' => $vo.title])}">{$vo.config?($vo.send?($app.config.open_wechat_tpl_id>$vo.send.tpl_id?'升级':'管理'):'发布'):'授权'}</a>{/if}
+                        {if $vo.title == 'wechatapp'}
+                            {if $app.config.open_wechat_tpl_id >= 0}
+                                <a gray class="btn {$vo.config?'text-success':'text-error'}" href="{:url('wechat/wechatapp',['type' => $vo.title])}">{$vo.config?($vo.send?($app.config.open_wechat_tpl_id>$vo.send.tpl_id?'升级':'管理'):'发布'):'授权'}
+                            {else}
+                                <a gray class="btn {$vo.config?'text-success':'text-error'}" href="{:url('wechat/wechatapp',['type' => $vo.title])}">授权</a>
+                            {/if}
+                        {/if}
                         {if $vo.title == 'wechatmp'}<a gray class="btn {$vo.config?'text-success':'text-error'}" href="{:url('wechat/wechatmp',['type' => $vo.title])}">{:$vo.config?'管理':'授权'}</a>{/if}
                     {else}
                         <span disabled class="btn">授权</span>

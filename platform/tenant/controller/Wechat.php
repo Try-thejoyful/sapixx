@@ -86,8 +86,8 @@ class Wechat extends Common{
                 'authorizer_appid'       => $this->client['wechatapp']['appid']
             ];
             $response = $app->getClient()->post('cgi-bin/component/api_get_authorizer_info',$data);
-            if ($response->isFailed()) {
-                return enjson(10001,$response['errmsg']);
+            if(($response['errcode']??0) != 0){
+                return enjson(0,$response['errmsg']);
             }
             SystemApps::where(['id' => $this->request->apps->id])->update([
                 'title'      => $response['authorizer_info']['nick_name'],
@@ -110,7 +110,10 @@ class Wechat extends Common{
             }
             $app = app('wechat')->client('wechatapp');
             $app->data(array_merge(['action' => 'set'],config('config.wechat_open.domain')))->postJson('wxa/modify_domain');
-            $app->data(['action' => 'set','webviewdomain' => config('config.wechat_open.webview')])->postJson('wxa/setwebviewdomain');
+            $response = $app->data(['action' => 'set','webviewdomain' => config('config.wechat_open.webview')])->postJson('wxa/setwebviewdomain');
+            if(($response['errcode']??0) != 0){
+                return enjson(0,$response['errmsg']);
+            }
             $rel = SystemAppsRelease::where(['client_id' => $this->client['wechatapp']['id']])->apps()->find();
             if(empty($rel)){
                 $data['apps_id']   = $this->request->apps->id;
@@ -134,7 +137,7 @@ class Wechat extends Common{
             }
             $rel = SystemAppsRelease::where(['client_id' => $this->client['wechatapp']['id']])->apps()->find();
             if(empty($rel)){
-                return enjson(403,'请先点击[服务器域名]');
+                return enjson(403,'请先[设置域名]');
             }
             $data['template_id']  = $this->request->app['config']['open_wechat_tpl_id'];
             $data['user_version'] = $this->request->app['config']['var'];
@@ -151,7 +154,10 @@ class Wechat extends Common{
                 ]
             ],JSON_UNESCAPED_UNICODE);
             //提交审核
-            app('wechat')->client('wechatapp')->data($data)->postJson('wxa/commit');
+            $response = app('wechat')->client('wechatapp')->data($data)->postJson('wxa/commit');
+            if(($response['errcode']??0) != 0){
+                return enjson(0,$response['errmsg']);
+            }
             //有审核中的小程序,不修正状态
             if($rel->is_commit < 2){
                 $rel->is_commit = 1;
@@ -171,12 +177,11 @@ class Wechat extends Common{
         }
         $rel = SystemAppsRelease::where(['client_id' => $this->client['wechatapp']['id']])->apps()->find();
         if(empty($rel)){
-            return enjson(403,'请先点击[服务器域名]');
+            return enjson(403,'请先[设置域名]');
         }
         $response = app('wechat')->client('wechatapp')->data()->get('wxa/get_qrcode');
         return response($response->getContent())->contentType('image/jpg');
     }
-
 
      /**
      * 提交小程序微信审核
@@ -186,6 +191,9 @@ class Wechat extends Common{
             $this->error('未授权,禁止设置小程序安全域名信息');
         }
         $release  = SystemAppsRelease::where(['client_id' => $this->client['wechatapp']['id']])->apps()->find();
+        if(empty($release)){
+            $this->error('请先[设置域名]');
+        }
         if($release->is_commit >= 2 && $release->state == 1){
             $this->error('禁止重复提交审核');
         }
@@ -232,8 +240,8 @@ class Wechat extends Common{
                     }
                     $file = str_replace(DS,'/',PATH_PUBLIC.$value);
                     if(is_file($file)){
-                        $response = $app->data(Form::create(['media' => File::fromPath($file)])->toArray())->post('cgi-bin/media/upload?type=image');
-                        $feedback_stuff[] = $response['media_id'];
+                        $upload = $app->data(Form::create(['media' => File::fromPath($file)])->toArray())->post('cgi-bin/media/upload?type=image');
+                        $feedback_stuff[] = $upload['media_id'];
                     }
                 }
                 if(!empty($feedback_stuff)){
@@ -242,6 +250,9 @@ class Wechat extends Common{
             }
             //提交成功
             $response = app('wechat')->client('wechatapp')->data($data)->postJson('wxa/submit_audit');
+            if(($response['errcode']??null) != 0){
+                return enjson(0,$response['errmsg']);
+            }
             $release->auditid   = $response['auditid'];
             $release->is_commit = 2;
             $release->state     = 1;
@@ -270,8 +281,8 @@ class Wechat extends Common{
                 return enjson(403,'未授权,禁止设置小程序安全域名信息');
             }
             $response = app('wechat')->client('wechatapp')->data()->get('wxa/undocodeaudit');
-            if ($response->isFailed()) {
-                return exitjson(10001,$response['errmsg']);
+            if(($response['errcode']??null) != 0){
+                return enjson(0,$response['errmsg']);
             }
             $rel = SystemAppsRelease::where(['client_id' => $this->client['wechatapp']['id']])->apps()->find();
             $rel->is_commit = 0;
@@ -294,7 +305,10 @@ class Wechat extends Common{
                 return enjson(403,'请先点击[服务器域名]');
             }
             if($rel->is_commit == 2 && $rel->state == 0){
-                app('wechat')->client('wechatapp')->data()->postJson('wxa/release');
+                $response = app('wechat')->client('wechatapp')->data()->postJson('wxa/release');
+                if(($response['errcode']??null) != 0){
+                    return enjson(0,$response['errmsg']);
+                }
                 $rel->is_commit = 3;
                 $rel->state     = 0;
                 $rel->save();

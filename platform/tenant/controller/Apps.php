@@ -273,11 +273,14 @@ class Apps extends Common{
         if(!is_file($config['cert']??null)){
             return enjson(0,'支付证书秘钥必须上传');
         }
-        //保存目录
+        if(!Dir::isDirs(PATH_RUNTIME)){
+            return enjson(0,'目录Runtime无写权限,请联系你的服务商');
+        }
+        //保存目录(如果没有权限自动创建)
         $hashids = new Hashids(config('api.jwt_salt'),6,config('api.safeid_meta'));
         $storage = PATH_STORAGE.DS.$this->request->app->appname.DS.$hashids->encode($this->request->apps->id).DS;
         if(!Dir::isDirs($storage)){
-            return enjson(0,'目录Runtime无写权限,请联系你的服务商');
+            Dir::mkDirs($storage);
         }
         //支付配置
         $setting['mch_id']        = $config['mchid'];
