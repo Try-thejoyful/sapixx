@@ -4,7 +4,7 @@
 // +----------------------------------------------------------------------
 return [
     // 默认磁盘
-    'default'  => env('filesystem.driver','public'),
+    'default'  => env('filesystem.driver','public'), //public默认储存方式
     'filesize' => '10', //MB
     'fileext'  => 'jpeg,jpg,gif,bmp,png,pem,doc,docx,xls,xlsx,ppt,pptx,pdf,mp4,m4a,mp3,aac', //文件类型
     'filemime' => 'image/jpg,image/jpeg,image/png,image/gif,audio/mpeg,image/webp,text/plain,application/octet-stream,
@@ -24,6 +24,7 @@ return [
             'root' => app()->getRuntimePath() . 'storage',
         ],
 
+        //本地路径(不建议修正)
         'public' => [
             'type'       => 'local',
             'root'       => app()->getRootPath() . 'public/res',
