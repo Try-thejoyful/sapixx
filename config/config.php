@@ -41,8 +41,8 @@ return [
         'appid'          => '',  //发起微信支付的APPID
         'mchid'          => '',  //收款商户号
         'secret'         => '',  //API密钥
-        'cert'           => app()->getRuntimePath().'',  //支付证书,根路径 app()->getRuntimePath()
-        'certkey'        => app()->getRuntimePath().'',  //证书密钥
+        'cert'           => app()->getRuntimePath().'storage/sapixx/apiclient_cert.pem',  //支付证书,根路径 app()->getRuntimePath()
+        'certkey'        => app()->getRuntimePath().'storage/sapixx/apiclient_key.pem',  //证书密钥
         'secretv3'       => '',  //APIv3密钥
         'serial_no'      => '',  //APIv3证书序列号
         'platform_certs' => app()->getRuntimePath().'',  //APIv3平台证书
@@ -57,15 +57,15 @@ return [
         'appid'          => '',  //发起微信支付的APPID
         'mchid'          => '',  //收款商户号
         'secret'         => '',  //API密钥
-        'cert'           => app()->getRuntimePath().'',  //支付证书,根路径 app()->getRuntimePath()
-        'certkey'        => app()->getRuntimePath().'',  //证书密钥
+        'cert'           => app()->getRuntimePath().'storage/sapixx/apiclient_cert.pem',  //支付证书,根路径 app()->getRuntimePath()
+        'certkey'        => app()->getRuntimePath().'storage/sapixx/apiclient_key.pem',  //证书密钥
         'secretv3'       => '',  //APIv3密钥
         'serial_no'      => '',  //APIv3证书序列号
         'platform_certs' => app()->getRuntimePath().'',  //APIv3平台证书
     ],
 
     /**
-     * 管理端认证服务号
+     * 管理端认证服务号（需要在安全模式下）
      * 用户扫码关注并登录租户端(限服务号)
      * 消息与事件接收 https://*.com/apis/service/message/$APPID$
      */

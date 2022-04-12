@@ -34,7 +34,7 @@ class Tag extends TagLib{
         $parseStr .='<?php foreach(' . $value . ' as $item): ?>';
         $parseStr .= '<li class="breadcrumb-item">';
         $parseStr .='<?php if(!empty($item["icon"])): ?>';
-        $parseStr .=' <i class="icon bi-<?php echo $item["icon"];?>"></i>';
+        $parseStr .=' <i class="icon mr-4 bi-<?php echo $item["icon"];?>"></i>';
         $parseStr .= '<?php endif;?>';
         $parseStr .='<?php if(empty($item["url"])): ?>';
         $parseStr .=' <span class="c-not-allowed"><?php echo $item["name"];?></span>';

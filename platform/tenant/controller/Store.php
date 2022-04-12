@@ -106,7 +106,7 @@ class Store extends Common{
             if($buyapp->expire_day <= 0){
                 return enjson(403,'当前应用,没有开通体验权限');
             }
-            $rel = SystemApps::where(['app_id' => $buyapp->id])->find();
+            $rel = SystemApps::where(['app_id' => $buyapp->id,'tenant_id' => $this->request->tenant->id])->find();
             if ($rel) {
                 return enjson(403,'这个应用你已体验过一次');
             }

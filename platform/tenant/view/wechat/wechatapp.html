@@ -41,7 +41,7 @@
     </div>
     {if $app.config.open_wechat_tpl_id >= 0}
     <div class="card-body" x-data="actionApp()">
-        {if !empty($send.reason)}<div class="toast toast-error"><i class="icon icon-2x bi-question-square"></i> {$send.reason}</div>{/if}
+        {if !empty($send.reason)}<div class="toast toast-error"><i class="icon icon-2x bi-question-square mr-8"></i> {$send.reason}</div>{/if}
         <div class="cols">
             <div class="col col-3 col-xl-6">
                 <div class="bg-primary-light rounded p-16 mb-8 mt-8">

@@ -139,17 +139,17 @@ class Wechat extends Common{
             if(empty($rel)){
                 return enjson(403,'请先[设置域名]');
             }
-            $data['template_id']  = $this->request->app['config']['open_wechat_tpl_id'];
-            $data['user_version'] = $this->request->app['config']['var'];
+            $data['template_id']  = (string)$this->request->app['config']['open_wechat_tpl_id'];
+            $data['user_version'] = (string)$this->request->app['config']['var'];
             $data['user_desc']    = '应用发布或升级';
             $data['ext_json']     = json_encode([
-                'extAppid' => $this->client['wechatapp']['appid'],
+                'extAppid' => (string)$this->client['wechatapp']['appid'],
                 'ext' => [
-                    "name" => $this->request->apps->title,
+                    "name" => (string)$this->request->apps->title,
                     "attr" => [
-                        'host'       => config('api.api_sub_domain')?:'https://'.$this->request->host(),
-                        'api_id'     => $this->client['wechatapp']['api_id'],
-                        'api_secret' => $this->client['wechatapp']['api_secret'],
+                        'host'       => (string)(config('api.api_sub_domain')?:'https://'.$this->request->host()),
+                        'api_id'     => (string)$this->client['wechatapp']['api_id'],
+                        'api_secret' => (string)$this->client['wechatapp']['api_secret'],
                     ]
                 ]
             ],JSON_UNESCAPED_UNICODE);
