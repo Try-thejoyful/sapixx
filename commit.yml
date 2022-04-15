@@ -2,64 +2,28 @@
 branches: {
   }
 fileChange:
-  /base:
-    newFile: !uuid '0f38c9dd995af8b285f1434efcb8bee10b1074c8'
-    oldFile: !uuid 'a6fcc0fa2a5dd5419ce072023a0dcd09ce475860'
-  /base/constant:
-    newFile: !uuid '51e4cceabdc88fdfdc1e32ad19dcb3d450d87ce0'
-    oldFile: !uuid '5de5fe225718cf21b5e8f488aadf16d31a3f1ade'
-  /base/constant/InitApp.php:
-    newFile: !uuid 'bcd1ad8bbade480f6ccb902a9e5862e2a97a2b94'
-    oldFile: !uuid '6f69547c280a47534b6c16c29f94ad0c5f2bd4f2'
-  /base/taglib:
-    newFile: !uuid '23a3c4439ed6f388a7171c3158f09407201afa15'
-    oldFile: !uuid '1eb0b16dea343de79d3c2aa3bcf8d169c14ac295'
-  /base/taglib/Tag.php:
-    newFile: !uuid 'cf1bd395979bae6767001b79949ff59a5822d225'
-    oldFile: !uuid 'decc7903a8825e9a3aa6b90d3f01a1f18378524f'
-  /config:
-    newFile: !uuid '114c6167045b4c8585fc9328e88a0678027da930'
-    oldFile: !uuid 'e461e42f92150f702205933229f493b8b824bb19'
-  /config/config.php:
-    newFile: !uuid '2be501d2a09c676b8fe721823bc08cc00a7f820f'
-    oldFile: !uuid 'edd93b7f8ce8de157be5ac5de4f1741bb0a1830a'
   /platform:
-    newFile: !uuid '82cd9e036c3f5c2459095b05595cc096fea76b2c'
-    oldFile: !uuid '8bdc1107fd28551ad913ce8ff4e78b67b13caf58'
-  /platform/tenant:
-    newFile: !uuid '788c4fa66926dd5da38292429287474f59d427d4'
-    oldFile: !uuid '033a0afc6abad44451c6b9fcc947b35c8dcd72ef'
-  /platform/tenant/controller:
-    newFile: !uuid 'bff35fe9fb0178573c54e5b540b667ac6570eb47'
-    oldFile: !uuid '8d362f75620e32e67cebf8d013dde66d99616dfa'
-  /platform/tenant/controller/Store.php:
-    newFile: !uuid '70f6363a84e0eeb7d70780e34ca6007e48c15354'
-    oldFile: !uuid 'e8897271411cf31fd98d2f681b8a32c38c9c2c1c'
-  /platform/tenant/controller/Wechat.php:
-    newFile: !uuid '81bb425c9417e0ce7cf2a693fb226fabdc2ba0ad'
-    oldFile: !uuid '9175048d354a009cf2846701d32fe36bc722b2e0'
-  /platform/tenant/view:
-    newFile: !uuid '121c0948edc680922e1c2eb1a552c2ca1d605166'
-    oldFile: !uuid '8d986c324b4bdf7cce3a9802a980e4142a3733d7'
-  /platform/tenant/view/account:
-    newFile: !uuid '1d75037019ebeaee530838d79850b666dc57fc80'
-    oldFile: !uuid 'e01cd89f154bc54050e177a4366a10f9b7dc8b5f'
-  /platform/tenant/view/account/index.html:
-    newFile: !uuid '2881e9b2153f9734c5a6bcbd5ff2040a421af0e2'
-    oldFile: !uuid '3f9d139fd1127acf947512a45d5e841d5b3bbafb'
-  /platform/tenant/view/index:
-    newFile: !uuid '2efefb125dfcd50f1fa8ea080ba41649192e17f3'
-    oldFile: !uuid 'dbddae4546982de3f44e948f0eab09a32303fb40'
-  /platform/tenant/view/index/index.html:
-    newFile: !uuid 'e750c5ad056efff348c57c5b86662e01299f9727'
-    oldFile: !uuid '8894f4179fe19ba7efd9e13224c3177b3e248fdb'
-  /platform/tenant/view/wechat:
-    newFile: !uuid 'bdf985c1a2dcd287dc1c9b790ac9ee5737bfb373'
-    oldFile: !uuid 'a7d48931607c7bbd97bc087de2ca56a62e974d24'
-  /platform/tenant/view/wechat/wechatapp.html:
-    newFile: !uuid '61afc2c5e5f930eb39c60e6e8365493bec057560'
-    oldFile: !uuid '53a42b6926a83adb6149666c6499748c94ba56e4'
-gitCommitId: !uuid 'bd4154a38b73ddab07ac839ad4409e0dc0014644'
+    newFile: !uuid '0559f047dc95d64a902a6d2930b23251f77451ae'
+    oldFile: !uuid '82cd9e036c3f5c2459095b05595cc096fea76b2c'
+  /platform/admin:
+    newFile: !uuid '2f5a8f0febb6794880df577f96d6585f2b941005'
+    oldFile: !uuid 'c41dec4a26fa5ba3745c1c0d5885c949de11e585'
+  /platform/admin/controller:
+    newFile: !uuid '7e5b7b7c66c76869a5a70e198210e602d37dbaef'
+    oldFile: !uuid 'cd711a0a4c639bd69870800f6fb09e78da4e703c'
+  /platform/admin/controller/Apps.php:
+    newFile: !uuid '228c88514e3e778ee08a900e45d228fa9fe00039'
+    oldFile: !uuid '97824bf089253890c17f0d45f2b23ed5d2ce8ff5'
+  /platform/install:
+    newFile: !uuid 'c01044328e83eb526ea54a63e349c03c2b0797c8'
+    oldFile: !uuid 'd93168099d94f9bc3a2c3d849c5900b09388948a'
+  /platform/install/view:
+    newFile: !uuid '20d26818030d0e4f8f5a9cc07a32ff608b2c218d'
+    oldFile: !uuid 'fe9c61ded9adef07d3bac993b15e3f3e1f201707'
+  /platform/install/view/db.html:
+    newFile: !uuid '03ff7b5ecb34a3840780eff9b85d73e4a0459f2a'
+    oldFile: !uuid '1a4e43b62eb0736786d229b55a36c076224771ef'
+gitCommitId: !uuid '9fd0cd8a957ff899568337d2db0f0c1fa9135062'
 renames: {
   }
-revisionId: 235
+revisionId: 236
