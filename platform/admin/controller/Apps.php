@@ -59,7 +59,6 @@ class Apps extends Common{
                 'end_time'  => $this->request->param('end_time/s'),
             ];
             $this->validate($param,'Apps.add');
-            //新增购买列表
             $app  = SystemApp::where(['id' => $param['app_id']])->field('id')->find();
             if(!$app){
                 return enjson(0,'未找到应用');
@@ -69,10 +68,7 @@ class Apps extends Common{
             $data['title']     = $param['title'];
             $data['about']     = $param['about'];
             $data['end_time']  = strtotime($param['end_time']);
-            $rel = SystemApps::create($data);
-            if($rel){
-                SystemAppsClient::create(['app_id' => $rel->id,'apps_id'=>$app->id,'api_secretid'=>uuid(4,false,$rel->id),'api_secretkey' => uuid(2)]);
-            }
+            SystemApps::create($data);
             return enjson(200,['url' => (string)url('apps/index')]);
         }else{
             $view['breadcrumb'] = [['name' =>'租户管理'],['name' =>'租户应用','url' => (string)url('apps/index')]];
