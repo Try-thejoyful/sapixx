@@ -1,15 +1,8 @@
-/*********************************
- * Themes, rules, and i18n support
- * Locale: Chinese; 中文
- *********************************/
 (function(factory) {
     typeof module === "object" && module.exports ? module.exports = factory( require( "jquery" ) ) :
     typeof define === 'function' && define.amd ? define(['jquery'], factory) :
     factory(jQuery);
 }(function($) {
-
-    /* Global configuration
-     */
     $.validator.config({
         rules: {
             digits: [/^\d+$/, "请填写数字"],
@@ -88,7 +81,6 @@
                        this.renderMsg("只接受{1}后缀的文件", ext.replace(/\|/g,','));
             }
         },
-
         // Default error messages
         messages: {
             0: "此处",
@@ -139,7 +131,6 @@
             }
         }
     });
-
     /* Themes
      */
     var TPL_ARROW = '<span class="n-arrow"></span>';

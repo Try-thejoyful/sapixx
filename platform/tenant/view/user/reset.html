@@ -30,26 +30,7 @@
 <script type="text/javascript">
 Do('form','select',() => {
     $('#form').isForm();
-    function format(data) {
-        if (!data.id) return data.text;
-        return '<div class="tile tile-centered">'+
-            '<div class="tile-icon"><img class="w40 rounded img-responsive" src="'+data.face+'"></div>'+
-            '<div class="tile-content">'+
-            '<div class="tile-title">'+data.nickname+' <span class="text-tiny"><i class="icon bi-phone"></i> '+data.phone+'</span></div>'+
-            '</div>'
-    }
-    $('#invite').select2({
-        language:'zh-CN',
-        templateResult: format,
-        templateSelection: format,
-        escapeMarkup:(markup)=>{ return markup; }, 
-        ajax:{
-            delay:500,
-            url: "{:url('user/selectUser')}",
-            data:(params)=>{return{keyword:params.term}},
-            processResults:(rel)=> {return {results: rel.data}}
-        }
-    })
+    $('#invite').selectUser();
 });
 </script>
 {/block}
