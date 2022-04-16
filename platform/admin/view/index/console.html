@@ -68,18 +68,16 @@
     </div>
 </div>
 <div class="card">
-    <div class="card-header">
-        <div class="cols">
-            <div class="col space space-align-center text-bold"><i class="icon bi-list-task icon-2x mr-8"></i>用户账单</div>
-            <div class="col col-auto btn-group btn-group-block">
-                <a pjax href="{:url('index/console',['money'=>0])}" class="btn" {$Request.param.money == 0?'primary':'outline'}>全部</a>
-                <a pjax href="{:url('index/console',['money'=>1])}" class="btn" {$Request.param.money == 1?'primary':'outline'}>充值</a>
-                <a pjax href="{:url('index/console',['money'=>2])}" class="btn" {$Request.param.money == 2?'primary':'outline'}>消费</a>
-            </div>
+    <div class="card-header cols">
+        <div class="col space space-align-center text-bold"><i class="icon bi-list-task icon-2x mr-8"></i>用户账单</div>
+        <div class="col col-auto btn-group btn-group-block">
+            <a pjax href="{:url('index/console',['money'=>0])}" class="btn" {$Request.param.money == 0?'primary':'outline'}>全部</a>
+            <a pjax href="{:url('index/console',['money'=>1])}" class="btn" {$Request.param.money == 1?'primary':'outline'}>充值</a>
+            <a pjax href="{:url('index/console',['money'=>2])}" class="btn" {$Request.param.money == 2?'primary':'outline'}>消费</a>
         </div>
     </div>
-    <div class="card-table">
-        <table class="table table-onborder table-hover">
+    <div class="card-body">
+        <table class="table table-hover">
             <thead>
                 <tr><th class="w80 text-center">类型</th><th class="w100">金额</th><th class="w60">状态</th><th>说明</th><th class="w140">时间</th></tr>
             </thead>
@@ -96,6 +94,6 @@
             </tbody>
         </table>
     </div>
-    <div class="{$bill->hasPages()?'card-footer':'d-hide'}">{$bill|raw}</div>
+    <div class="card-footer">{$bill|raw}</div>
 </div>
 {/block}

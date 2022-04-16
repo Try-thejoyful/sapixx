@@ -85,8 +85,8 @@
             </div>
         </div>
     </div>
-    <div class="card-table">
-        <table class="table table-onborder table-xl table-hover table-space">
+    <div class="card-body">
+        <table class="table table-xl table-hover table-space">
             <thead><tr><th>应用名称</th><th class="w70">默认</th><th class="w70">状态</th><th class="w100">到期时间</th><th class="w120">创建时间</th><th class="w100">更新时间</th></tr></thead>
             <tbody>
                 {empty name="apps"}
@@ -141,11 +141,9 @@
         </div>
     </div>
     {notempty name="bill"}
-    <div class="card-table">
-        <table class="table table-onborder table-hover">
-            <thead>
-                <tr><th class="w80 text-center">类型</th><th class="w100">金额</th><th class="w80">类型</th><th>说明</th><th class="w140">时间</th></tr>
-            </thead>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead><tr><th class="w80 text-center">类型</th><th class="w100">金额</th><th class="w80">类型</th><th>说明</th><th class="w140">时间</th></tr></thead>
             <tbody>
             {foreach $bill as $vo}
             <tr>
