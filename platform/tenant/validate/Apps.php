@@ -16,7 +16,7 @@ class Apps extends Validate{
         'apps_id'       => 'require|integer',
         'title'         => 'require',
         'about'         => 'require',
-        'safepassword'  => 'require|integer|length:6',
+        'safepassword'  => 'require|number|length:6',
         'agree'         => 'require|=:1',
         'appid'         => 'require|alphaNum',
         'token'         => 'require|alphaDash',

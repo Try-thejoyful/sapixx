@@ -26,7 +26,7 @@
             cache: true,
             data:(params)=>{ return{keyword:params.term}},
             processResults: (rel) => {return {results: rel.data }},
-          },
+          }
       })
     })
   };
