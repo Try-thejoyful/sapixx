@@ -1,7 +1,8 @@
 (function ($) {
   $.fn.selectUser = function (options) {
     var options = $.extend({
-      url:location.origin +'/tenant/common/selectUser',
+      url:location.origin + '/tenant/common/selectUser',
+      val:'',
       format: function (data) {
         if (!data.id) return data.text;
         return '<div class="tile tile-centered">'+
@@ -17,13 +18,15 @@
           language:'zh-CN',
           templateResult: options.format,
           templateSelection: options.format,
+          placeholder: options.val,
           escapeMarkup:(markup) => {return markup;}, 
-          ajax:{
-              delay: 500,
-              url: options.url,
-              data:(params)=>{ return{keyword:params.term}},
-              processResults:(rel)=> {return {results: rel.data}}
-          }
+          ajax: {
+            delay: 500,
+            url: options.url,
+            cache: true,
+            data:(params)=>{ return{keyword:params.term}},
+            processResults: (rel) => {return {results: rel.data }},
+          },
       })
     })
   };

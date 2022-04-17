@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 namespace base\service;
 use think\Request;
+use base\model\SystemAppsConfig;
+use base\model\SystemAppsClient;
 
 class AppConfig
 {
@@ -31,12 +33,24 @@ class AppConfig
     }
 
     /**
+     * 应用配置
+     * @param string $app
+     * @return void
+     */
+    protected static function config(string $app, string $files): array
+    {
+        $path = isset(array_flip(SYSAPP)[$app])?PATH_SAPIXX:PATH_APP;
+        $module_config = $path . $app . DS . 'config' . DS . $files;
+        return is_file($module_config) ? include $module_config : [];
+    }
+
+    /**
      * 后台管理菜单
      * @return json
      */
     public function admin(string $app = '')
     {
-        return self::getConfig($app?:$this->appname,'admin.php');
+        return self::config($app?:$this->appname,'admin.php');
     }
 
     /**
@@ -45,7 +59,7 @@ class AppConfig
      */
     public function tenant(string $app = '')
     {
-        return self::getConfig($app?:$this->appname,'tenant.php');
+        return self::config($app?:$this->appname,'tenant.php');
     }
 
     /**
@@ -54,18 +68,42 @@ class AppConfig
      */
     public function version(string $app = '')
     {
-        return self::getConfig($app?:$this->appname,'version.php');
+        return self::config($app?:$this->appname,'version.php');
     }
 
-    /**
-     * 应用配置
+   /**
+     * 读取租户的应用配置
      * @param string $app
      * @return void
      */
-    protected static function getConfig(string $app, string $files): array
+    public function getCfg(string $title)
     {
-        $path = isset(array_flip(SYSAPP)[$app])?PATH_SAPIXX:PATH_APP;
-        $module_config = $path . $app . DS . 'config' . DS . $files;
-        return is_file($module_config) ? include $module_config : [];
+        $config = ['storage','wechatsp','wechatpay','alipay'];
+        if(!in_array($title,$config)){
+            abort(11001,'应用配置仅支持storage|wechatsp|wechatpay|alipay');
+        }
+        $wechatsp = SystemAppsConfig::where(['title' => $title])->field('config')->apps()->find();
+        if(empty($wechatsp->config)){
+            abort(11001,'未找到配置信息');
+        }
+        return (object)$wechatsp->config;
+    }
+
+   /**
+     * 读取租户的应用配置
+     * @param string $app
+     * @return void
+     */
+    public function client(string $title)
+    {
+        $client = ['web','app','wechatmp','wechatapp','alipayapp','douyinapp'];
+        if(!in_array($title,$client)){
+            abort(11001,'接入终端仅支持web|app|wechatmp|wechatapp|alipayapp|douyinapp');
+        }
+        $wechatsp = SystemAppsClient::where(['title' => 'wechatsp'])->apps()->find();
+        if(empty($wechatsp)){
+            abort(11001,'微信支付服务商配置错误');
+        }
+        return $wechatsp;
     }
 }

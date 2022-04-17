@@ -94,7 +94,7 @@ abstract class BaseController
     }
 
     //设置分页信息
-    public function setPage(int $num = 10, array $query = []): array
+    public function setPage(int $num = 20, array $query = []): array
     {
         return ['list_rows' => $num, 'query' => $query ?: $this->param]; //默认翻页参数
     }
