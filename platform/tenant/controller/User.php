@@ -68,7 +68,7 @@ class User extends Common
             return enjson(200);
         }else{
             $id = $this->request->param('id/d');
-            $view['info'] = SystemUser::where(['id' => $id])->apps()->find();
+            $view['info'] = SystemUser::where(['id' => $id])->apps()->append(['as_phone'])->find();
             return view()->assign($view);
         }
     }

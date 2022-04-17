@@ -39,7 +39,7 @@ return [
         403 =>  app()->getRootPath() . 'base/view/jump.html',
     ],
     // 显示错误信息
-    'show_error_msg'   => false,
+    'show_error_msg'   => true,
     // 错误显示信息,非调试模式有效
     'error_message'    => '未找到请求的URL地址',
 ];

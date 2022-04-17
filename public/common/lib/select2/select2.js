@@ -9,7 +9,7 @@
             '<div class="tile-icon"><img class="w40 rounded img-responsive" src="'+data.face+'"></div>'+
             '<div class="tile-content">'+
             '<div class="tile-title">' + data.nickname + ' </div>' +
-            '<div class="tile-subtitle"><span class="text-tiny"><i class="icon bi-phone"></i> ' + data.phone + '</span></div>' +
+            '<div class="tile-subtitle"><span class="text-tiny"><i class="icon bi-phone"></i> ' + data.as_phone + '</span></div>' +
         '</div>'
       }
     },options);

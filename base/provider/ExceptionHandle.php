@@ -76,7 +76,7 @@ class ExceptionHandle extends Handle
         }
 
         //请求异常
-        if ($e instanceof HttpException && $request->isAjax()) {
+        if ($e instanceof HttpException && ($request->isAjax() || $request->isJson())) {
             return enjson(403, $e->getMessage());
         }
         

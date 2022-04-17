@@ -80,11 +80,11 @@ class AppConfig
     {
         $config = ['storage','wechatsp','wechatpay','alipay'];
         if(!in_array($title,$config)){
-            abort(11001,'应用配置仅支持storage|wechatsp|wechatpay|alipay');
+            abort(403,'应用配置仅支持storage|wechatsp|wechatpay|alipay');
         }
         $wechatsp = SystemAppsConfig::where(['title' => $title])->field('config')->apps()->find();
         if(empty($wechatsp->config)){
-            abort(11001,'未找到配置信息');
+            abort(403,'未找到配置信息');
         }
         return (object)$wechatsp->config;
     }
@@ -98,11 +98,11 @@ class AppConfig
     {
         $client = ['web','app','wechatmp','wechatapp','alipayapp','douyinapp'];
         if(!in_array($title,$client)){
-            abort(11001,'接入终端仅支持web|app|wechatmp|wechatapp|alipayapp|douyinapp');
+            abort(403,'接入终端仅支持web|app|wechatmp|wechatapp|alipayapp|douyinapp');
         }
         $wechatsp = SystemAppsClient::where(['title' => 'wechatsp'])->apps()->find();
         if(empty($wechatsp)){
-            abort(11001,'微信支付服务商配置错误');
+            abort(403,'微信支付服务商配置错误');
         }
         return $wechatsp;
     }

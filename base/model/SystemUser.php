@@ -39,7 +39,6 @@ class SystemUser extends BaseModel{
         }
     }
 
-
     //用户头像
     public function getFaceAttr($value)
     {
@@ -50,6 +49,12 @@ class SystemUser extends BaseModel{
     public function getNicknameAttr($value)
     {
         return $value?:'匿名用户';
+    }
+
+    //绑定手机号别名
+    public function getAsPhoneAttr($value,$data)
+    {
+        return $data['phone']?:'未绑定';
     }
 
     /**
