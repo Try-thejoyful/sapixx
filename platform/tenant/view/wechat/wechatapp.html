@@ -31,11 +31,7 @@
             </div>
             <div class="btn-group">
                 <a class="btn" href="{:url('tenant/wechat/authorize',['type' => 2])}" primary>{$info.config?'更新小程序授权':'小程序授权'}</a>
-                {if empty($info.config)}
-                <a class="btn" href="{:url('tenant/wechat/createApp')}" outline primary>申请小程序</a> 
-                {else}
                 {if $app.config.open_wechat_tpl_id >= 0}<button outline type="button" class="btn updateSetting" url="{:url('tenant/wechat/updateSetting')}"><i class="icon bi-arrow-repeat"></i> 同步小程序信息</button>{/if}
-                {/if}
             </div>
         </div>
     </div>

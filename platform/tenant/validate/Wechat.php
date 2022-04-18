@@ -15,7 +15,7 @@ class Wechat extends Validate{
         'category'         => 'require|integer|in:0,1,2,3,4,5',
         'scene'            => 'require|array',
         'method'           => 'require|array',
-        'has_audit_team'   => 'require|integer|in:0,1',
+        'has_audit_team'   => 'require|integer|in:0,1'
     ];
     
     protected $message = [

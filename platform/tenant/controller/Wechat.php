@@ -48,19 +48,6 @@ class Wechat extends Common{
     }
 
     /**
-     * 申请小程序
-     */
-    public function createApp(){
-        if (IS_POST) {
-            return enjson(0,'暂未开通,请等待升级版');
-        }else{
-            $view['info'] = $this->client['wechatmp']??[];
-            $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'小程序','url'=>(string)url('wechat/wechatapp')],['name' =>'快速申请']]);
-            return view();
-        }
-    }
-    
-    /**
      * 微信公众号
      */
     public function wechatmp(){
@@ -68,7 +55,6 @@ class Wechat extends Common{
         $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'公众号']]);
         return view()->assign($view);
     }
-
     
     /**
      * 同步小程序信息
