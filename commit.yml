@@ -2,61 +2,31 @@
 branches: {
   }
 fileChange:
-  /base:
-    newFile: !uuid 'e668cf71c0cc98132ed2ded2b494a704ac82d8ce'
-    oldFile: !uuid 'cb17d3d00e3f26d8b7fa1330d72f60ea2c4f19de'
-  /base/constant:
-    newFile: !uuid '20aa033111d8225f2ae0e3f96de263982e3ff087'
-    oldFile: !uuid '51e4cceabdc88fdfdc1e32ad19dcb3d450d87ce0'
-  /base/constant/InitApp.php:
-    newFile: !uuid 'b7defb461f7ae9038777247eacac124ec8f18d7e'
-    oldFile: !uuid 'bcd1ad8bbade480f6ccb902a9e5862e2a97a2b94'
   /platform:
-    newFile: !uuid 'd870ffc94f15fe79c12ad87f17f5081cd7b27634'
-    oldFile: !uuid '5206df76154e5a472cbcc03064d986ffba279add'
+    newFile: !uuid 'a750f859bca892a794f0ed7bbeea9afceb912459'
+    oldFile: !uuid 'd870ffc94f15fe79c12ad87f17f5081cd7b27634'
   /platform/tenant:
-    newFile: !uuid '35059aeba5cda530afd9a7b9da668e3606decae5'
-    oldFile: !uuid '1746cccb32cd2a6462b12610175ad944d474e6d3'
+    newFile: !uuid 'be8efcc7a9ab1ae768b3b3e1f900cce587fe7ff0'
+    oldFile: !uuid '35059aeba5cda530afd9a7b9da668e3606decae5'
   /platform/tenant/controller:
-    newFile: !uuid 'aa3dd701be76e541a2a74927e2c2569c38a5663b'
-    oldFile: !uuid '55cfbf3e8f00616f2163960770f9fec092acb08c'
-  /platform/tenant/controller/Wechat.php:
-    newFile: !uuid '2c3510d2516919bfd6b1077167272c82fac6c51e'
-    oldFile: !uuid '81bb425c9417e0ce7cf2a693fb226fabdc2ba0ad'
-  /platform/tenant/validate:
-    newFile: !uuid 'ad17887380796657f3341e8bd8f469dfc7f9f9ea'
-    oldFile: !uuid 'd447456e459e30586250d924606ec9997e61476f'
-  /platform/tenant/validate/Wechat.php:
-    newFile: !uuid 'e9cee6d379e83819bbe7647be269df831ed3be0c'
-    oldFile: !uuid '83ba0c19cd40a11efa79f82c5475d9fcc7aaedcf'
+    newFile: !uuid '38e898352a14843fe6d3d90beeb88e588ccace65'
+    oldFile: !uuid 'aa3dd701be76e541a2a74927e2c2569c38a5663b'
+  /platform/tenant/controller/Apps.php:
+    newFile: !uuid '593fdb6705549d118ed86171c486daf5fa986171'
+    oldFile: !uuid '1d5f46270ef1b1b1f8eb5399d0bc0d426ba1dcf1'
   /platform/tenant/view:
-    newFile: !uuid 'b5e3c4ee221f4da75e39af77ec00a6ce41863cf0'
-    oldFile: !uuid 'a951dc4397386943c48dd41bc22d2b902a843a44'
-  /platform/tenant/view/wechat:
-    newFile: !uuid '3873f7f005b206ac91ec8f15040a44a0b2794dd1'
-    oldFile: !uuid 'bdf985c1a2dcd287dc1c9b790ac9ee5737bfb373'
-  /platform/tenant/view/wechat/create_app.html:
-    newFile: null
-    oldFile: !uuid '463bc606a5a32e394a7099ec747b19a485b65eae'
-  /platform/tenant/view/wechat/wechatapp.html:
-    newFile: !uuid 'd126c56c805b8696d0f057c616550b6a721ba442'
-    oldFile: !uuid '61afc2c5e5f930eb39c60e6e8365493bec057560'
-  /public:
-    newFile: !uuid '9952998e025057a05b679416670b8a4033d4cd8f'
-    oldFile: !uuid '791556248c043a4245c497d0af5b9e0b59bf646e'
-  /public/common:
-    newFile: !uuid 'fb3e75137209b913f0c94ab3284dc438c662287b'
-    oldFile: !uuid '27a11bb0963494e1b6d8a15d3b61e41bf0425ef6'
-  /public/common/lib:
-    newFile: !uuid '781700fa3047a5f040da80f146716bcd12c16967'
-    oldFile: !uuid 'b2648070c4ed4691e9197a7540cfc9eeb3d8bde6'
-  /public/common/lib/http:
-    newFile: !uuid '28d945cc00f5504cb4a64c355254ac52ca22ba74'
-    oldFile: !uuid '03b0dbe8aa97a8ea709d413311f9d2af25dd94da'
-  /public/common/lib/http/request.js:
-    newFile: !uuid '08691ff2ff2137a8eb449a39b1dc2dfcef80e607'
-    oldFile: !uuid '8b1c1836732fc5827de4a910769ff0d6f7d90374'
-gitCommitId: !uuid 'bff1df9cdbfd35180bcfcb1a2657ce38cd914127'
+    newFile: !uuid '9988c5ed5cb728357a9c12d9b292ed70e5c51a5d'
+    oldFile: !uuid 'b5e3c4ee221f4da75e39af77ec00a6ce41863cf0'
+  /platform/tenant/view/apps:
+    newFile: !uuid '05b19a4f89d3e2d669495f195ceba1ad95db1dcc'
+    oldFile: !uuid '622e99ccb5927c8aa575948d1fb6e2f1a6abcb04'
+  /platform/tenant/view/apps/config_wechat_pay.html:
+    newFile: !uuid '416323e7ce9433fb8af7a2ec829f633a4892977a'
+    oldFile: !uuid 'ab629ee3cc4ae003f1d6778c6f5b53e69b568551'
+  /platform/tenant/view/apps/index.html:
+    newFile: !uuid '48b9c8c3a67dc3e79aca7cae3605a0fc2c68b83a'
+    oldFile: !uuid '972c8b0ed1f7d1c1411e9e13a5feaabd8f8909ba'
+gitCommitId: !uuid '6a7547dc39ec46b2ee08d329faf564f250fb262d'
 renames: {
   }
-revisionId: 242
+revisionId: 243
