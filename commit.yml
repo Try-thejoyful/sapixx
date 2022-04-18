@@ -3,30 +3,24 @@ branches: {
   }
 fileChange:
   /platform:
-    newFile: !uuid 'a750f859bca892a794f0ed7bbeea9afceb912459'
-    oldFile: !uuid 'd870ffc94f15fe79c12ad87f17f5081cd7b27634'
+    newFile: !uuid 'fb4b92806c822e7e9b06a7487b0b4db4eb47f87e'
+    oldFile: !uuid 'a750f859bca892a794f0ed7bbeea9afceb912459'
   /platform/tenant:
-    newFile: !uuid 'be8efcc7a9ab1ae768b3b3e1f900cce587fe7ff0'
-    oldFile: !uuid '35059aeba5cda530afd9a7b9da668e3606decae5'
-  /platform/tenant/controller:
-    newFile: !uuid '38e898352a14843fe6d3d90beeb88e588ccace65'
-    oldFile: !uuid 'aa3dd701be76e541a2a74927e2c2569c38a5663b'
-  /platform/tenant/controller/Apps.php:
-    newFile: !uuid '593fdb6705549d118ed86171c486daf5fa986171'
-    oldFile: !uuid '1d5f46270ef1b1b1f8eb5399d0bc0d426ba1dcf1'
+    newFile: !uuid '5ee3605381e25c75b6d152282fc84ab3e80d09df'
+    oldFile: !uuid 'be8efcc7a9ab1ae768b3b3e1f900cce587fe7ff0'
   /platform/tenant/view:
-    newFile: !uuid '9988c5ed5cb728357a9c12d9b292ed70e5c51a5d'
-    oldFile: !uuid 'b5e3c4ee221f4da75e39af77ec00a6ce41863cf0'
+    newFile: !uuid '786d3d217494fa7e2a410184388b4bab4a6271af'
+    oldFile: !uuid '9988c5ed5cb728357a9c12d9b292ed70e5c51a5d'
   /platform/tenant/view/apps:
-    newFile: !uuid '05b19a4f89d3e2d669495f195ceba1ad95db1dcc'
-    oldFile: !uuid '622e99ccb5927c8aa575948d1fb6e2f1a6abcb04'
+    newFile: !uuid '7e71b4b6374ec7bb5fc84224589dd7da6ca031a3'
+    oldFile: !uuid '05b19a4f89d3e2d669495f195ceba1ad95db1dcc'
   /platform/tenant/view/apps/config_wechat_pay.html:
-    newFile: !uuid '416323e7ce9433fb8af7a2ec829f633a4892977a'
-    oldFile: !uuid 'ab629ee3cc4ae003f1d6778c6f5b53e69b568551'
-  /platform/tenant/view/apps/index.html:
-    newFile: !uuid '48b9c8c3a67dc3e79aca7cae3605a0fc2c68b83a'
-    oldFile: !uuid '972c8b0ed1f7d1c1411e9e13a5feaabd8f8909ba'
-gitCommitId: !uuid '6a7547dc39ec46b2ee08d329faf564f250fb262d'
+    newFile: !uuid '31cdc26f2af4ba4a0218fe7dcec415a11a503b02'
+    oldFile: !uuid '416323e7ce9433fb8af7a2ec829f633a4892977a'
+  /platform/tenant/view/apps/config_wechat_sp.html:
+    newFile: !uuid 'bc6ebaa9b7a9e8c01c4d44af248c3e1e4946bdfd'
+    oldFile: !uuid 'ed7727c0d80811c5a030f40df0691e6038e34777'
+gitCommitId: !uuid '3873d9608759be40c7c5a356ebd05412fcc4e4ab'
 renames: {
   }
-revisionId: 243
+revisionId: 244
