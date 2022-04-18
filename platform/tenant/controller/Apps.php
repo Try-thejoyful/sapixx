@@ -34,9 +34,10 @@ class Apps extends Common{
      */
     public function index()
     {
-        $view['lists']   = SystemAppsClient::order('id desc')->apps()->select();
-        $view['configs'] = $this->app->configs->version();
         $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')]]);
+        $view['lists']     = SystemAppsClient::order('id desc')->apps()->select();
+        $view['configs']   = $this->app->configs->version();
+        $view['wechatpay'] = SystemAppsConfig::configs('wechatpay',true);
         return view()->assign($view);
     }
 

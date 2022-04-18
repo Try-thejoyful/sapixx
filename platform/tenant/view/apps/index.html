@@ -111,6 +111,7 @@
                     </td>
                     <td><a class="btn" href="{:url('apps/configWechatPay')}">配置</a></td>
                 </tr>
+                {if isset($wechatpay) && $wechatpay.is_psp}
                 <tr>
                     <td>
                         <div class="tile tile-centered">
@@ -123,6 +124,7 @@
                     </td>
                     <td><a class="btn" href="{:url('apps/configWechatSp')}">配置</a></td>
                 </tr>
+                {/if}
                 {/if}
                 {if $configs.is_alipay}
                 <tr>

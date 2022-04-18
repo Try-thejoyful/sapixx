@@ -13,13 +13,21 @@
     <div class="card-body">
     <form id="form" action="{:url('apps/configWechatPay')}">
             <div class="toast toast-warning">平台服务商/自助服务商两种模式只能使用其中一种</div>
-            <div class="form-group">
-                <label class="form-label">平台服务商模式</label>
-                <label class="form-switch"><input type="checkbox" name="is_platform_psp" value="1" {if isset($info.is_platform_psp) && $info.is_platform_psp == 1}checked{/if}><i class="form-icon"></i> </label>
-            </div>
-            <div class="form-group">
-                <label class="form-label">自助服务商模式</label>
-                <label class="form-switch"><input type="checkbox" name="is_psp" value="1" {if isset($info.is_psp) && $info.is_psp == 1}checked{/if}><i class="form-icon"></i> </label>
+            <div class="cols">
+                {if !empty(config('config.wechat_sp.mchid')) && !empty(config('config.wechat_sp.secret'))}
+                <div class="col col-auto">
+                    <div class="form-group">
+                        <label class="form-label">平台服务商</label>
+                        <label class="form-switch"><input type="checkbox" name="is_platform_psp" value="1" {if isset($info.is_platform_psp) && $info.is_platform_psp == 1}checked{/if}><i class="form-icon"></i> </label>
+                    </div>
+                </div>
+                {/if}
+                <div class="col col-auto">
+                    <div class="form-group">
+                        <label class="form-label">自助服务商</label>
+                        <label class="form-switch"><input type="checkbox" name="is_psp" value="1" {if isset($info.is_psp) && $info.is_psp == 1}checked{/if}><i class="form-icon"></i> </label>
+                    </div>
+                </div>
             </div>
             <div class="form-group">
                 <label class="form-label">APPID</label>
