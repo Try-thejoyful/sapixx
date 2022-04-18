@@ -39,6 +39,7 @@
     </div>
 </div>
 <div class="card mt-16">
+    {if !isset($app.config.types['none'])}
     <div class="card-header">
         <div class="cols">
             <div class="col space space-align-center text-bold"><i class="icon bi-shuffle icon-2x mr-8"></i>接入终端</div>
@@ -59,7 +60,8 @@
             {empty name="lists"}
             <tr><td colspan="7"><div class="empty"><div class="empty-icon text-primary"><i class="icon bi-shuffle"></i></div><p class="empty-title text-bold">请创建/编辑接口</p><p class="empty-subtitle">你还没有创建任何第三方平台接入秘钥信息</p></div></td></tr>
             {else /}
-            {foreach $lists as $vo}<tr>
+            {foreach $lists as $vo}
+            <tr>
                <td>
                     <div class="tile tile-centered">
                         <div class="tile-icon"><img class="w40 rounded img-responsive" src="{$vo.logo}"></div>
@@ -89,9 +91,12 @@
                     </div>
                 </td>
            </tr>
-           {/foreach}{/empty}</tbody>
+           {/foreach}
+           {/empty}
+            </tbody>
        </table>
    </div>
+   {/if}
 <!-- 判断是否显示支付配置 -->
     <div class="card-header"><div class="space space-align-center text-bold"><i class="icon bi-credit-card icon-2x mr-8"></i>应用配置</div></div>
     <div class="card-body">
@@ -111,7 +116,7 @@
                     </td>
                     <td><a class="btn" href="{:url('apps/configWechatPay')}">配置</a></td>
                 </tr>
-                {if isset($wechatpay) && $wechatpay.is_psp}
+                {if !empty($wechatpay) && $wechatpay.is_psp}
                 <tr>
                     <td>
                         <div class="tile tile-centered">

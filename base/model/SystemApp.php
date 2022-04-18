@@ -61,7 +61,7 @@ class SystemApp extends BaseModel{
         //应用类型
         $types = [];
         foreach (explode('|',$config['types']) as $value) {
-            $types[$value] = self::$title[$value]??'异常应用';
+            $types[$value?:'none'] = self::$title[$value]??'无终端';
         }
         $config['types']   = $types;
         //支付方式
