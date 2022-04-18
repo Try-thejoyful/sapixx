@@ -2,25 +2,16 @@
 branches: {
   }
 fileChange:
-  /platform:
-    newFile: !uuid 'fb4b92806c822e7e9b06a7487b0b4db4eb47f87e'
-    oldFile: !uuid 'a750f859bca892a794f0ed7bbeea9afceb912459'
-  /platform/tenant:
-    newFile: !uuid '5ee3605381e25c75b6d152282fc84ab3e80d09df'
-    oldFile: !uuid 'be8efcc7a9ab1ae768b3b3e1f900cce587fe7ff0'
-  /platform/tenant/view:
-    newFile: !uuid '786d3d217494fa7e2a410184388b4bab4a6271af'
-    oldFile: !uuid '9988c5ed5cb728357a9c12d9b292ed70e5c51a5d'
-  /platform/tenant/view/apps:
-    newFile: !uuid '7e71b4b6374ec7bb5fc84224589dd7da6ca031a3'
-    oldFile: !uuid '05b19a4f89d3e2d669495f195ceba1ad95db1dcc'
-  /platform/tenant/view/apps/config_wechat_pay.html:
-    newFile: !uuid '31cdc26f2af4ba4a0218fe7dcec415a11a503b02'
-    oldFile: !uuid '416323e7ce9433fb8af7a2ec829f633a4892977a'
-  /platform/tenant/view/apps/config_wechat_sp.html:
-    newFile: !uuid 'bc6ebaa9b7a9e8c01c4d44af248c3e1e4946bdfd'
-    oldFile: !uuid 'ed7727c0d80811c5a030f40df0691e6038e34777'
-gitCommitId: !uuid '3873d9608759be40c7c5a356ebd05412fcc4e4ab'
+  /base:
+    newFile: !uuid 'cb17d3d00e3f26d8b7fa1330d72f60ea2c4f19de'
+    oldFile: !uuid 'e668cf71c0cc98132ed2ded2b494a704ac82d8ce'
+  /base/constant:
+    newFile: !uuid '51e4cceabdc88fdfdc1e32ad19dcb3d450d87ce0'
+    oldFile: !uuid '20aa033111d8225f2ae0e3f96de263982e3ff087'
+  /base/constant/InitApp.php:
+    newFile: !uuid 'bcd1ad8bbade480f6ccb902a9e5862e2a97a2b94'
+    oldFile: !uuid 'b7defb461f7ae9038777247eacac124ec8f18d7e'
+gitCommitId: !uuid 'a9d29cd8cc0a60f3a102783ef7445deef387c556'
 renames: {
   }
-revisionId: 244
+revisionId: 245
