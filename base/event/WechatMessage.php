@@ -10,7 +10,7 @@ namespace base\event;
 use base\model\SystemTenant;
 use think\facade\Log;
 
-class WePlatform
+class WechatMessage
 {
 
    /**

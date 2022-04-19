@@ -33,8 +33,16 @@ class Message extends ApiController{
                     }
                 });
             }else{
+                //动态注册订阅事件
+                if($this->request->app){
+                    $namespace = "app\\{$this->request->app->appname}\\event\WechatMessage";
+                    $namespace = class_exists($namespace)?$namespace:'base\event\WechatMessage';
+                }else{
+                    $namespace = 'base\event\WechatMessage';
+                }
+                Event::subscribe($namespace);
+                //消息答复
                 $client = $this->request->client;
-                Event::subscribe($client?'base\event\WeApp':'base\event\WePlatform');
                 $app = app('wechat')->client($client?'tenant':'admin')->data(['appid' => $appid])->new();
                 $server = $app->getServer();
                 $server->addEventListener('subscribe',function($message) use ($client){
@@ -64,7 +72,7 @@ class Message extends ApiController{
      */
     public function ticket(){
         try {
-            Event::subscribe('base\event\WeTicket');
+            Event::subscribe('base\event\WechatTicket');  //动态注册订阅事件
             $server = app('wechat')->openPlatform()->getServer();
             //处理授权成功事件
             $server->handleAuthorized(function ($message) {
@@ -81,6 +89,10 @@ class Message extends ApiController{
             //处理 VerifyTicket 推送事件（已默认处理）
             $server->handleVerifyTicketRefreshed(function ($message) {
                 Event::trigger('VerifyTicket',$message); 
+            });
+            //其它事件类型
+            $server->with(function($message) {
+                Event::trigger('WithMessage',$message); 
             });
             $response = $server->serve();
             return $response->getBody();

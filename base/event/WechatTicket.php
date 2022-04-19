@@ -7,9 +7,8 @@
  */
 declare (strict_types = 1);
 namespace base\event;
-use think\facade\Log;
 
-class WeTicket
+class WechatTicket
 {
 
     /**
@@ -37,6 +36,13 @@ class WeTicket
      *处理 VerifyTicket 推送事件
     */
     public function onVerifyTicket($message){
+        
+    }
+
+    /**
+     *其它事件类型
+    */
+    public function onWithMessage($message){
         
     }
 }
