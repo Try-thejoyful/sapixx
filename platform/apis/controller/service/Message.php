@@ -7,6 +7,7 @@
  */
 namespace platform\apis\controller\service;
 use base\ApiController;
+use base\model\SystemAppsClient;
 use think\facade\Event;
 class Message extends ApiController{
 
@@ -33,15 +34,26 @@ class Message extends ApiController{
                     }
                 });
             }else{
-                //动态注册订阅事件
+                //判断注册订阅事件
                 if($this->request->app){
                     $namespace = "app\\{$this->request->app->appname}\\event\WechatMessage";
-                    $namespace = class_exists($namespace)?$namespace:'base\event\WechatMessage';
                 }else{
-                    $namespace = 'base\event\WechatPlatform';
+                    if($appid == config('config.wechat_account.appid')){
+                        $namespace = 'base\\event\\WechatPlatform';
+                    }else{
+                        $client_rel = SystemAppsClient::with(['app'	=> function($query) {
+                            $query->field('id,appname');
+                        }])->where(['appid' => $appid])->cache(true)->find();
+                        if(empty($client_rel)){
+                            $namespace = 'base\\event\\WechatMessage';
+                        }else{
+                            $namespace = "app\\{$client_rel->app->appname}\\event\\WechatMessage";
+                        }
+                        $namespace = class_exists($namespace)?$namespace:'base\event\WechatMessage';
+                    }
                 }
                 Event::subscribe($namespace);
-                //消息答复
+                //微信消息答复
                 $client = $this->request->client;
                 $app = app('wechat')->client($client?'tenant':'admin')->data(['appid' => $appid])->new();
                 $server = $app->getServer();

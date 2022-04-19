@@ -11,9 +11,10 @@ namespace base\event;
 class WechatMessage
 {
 
-   /**
-     *默认消息处理 
-    */
+    /**
+     * 默认消息处理
+     * @param array $param ['message' => '服务消息,'client' ='客户端对象']
+     */
     public function onMessage($param)
     {
         return '信息';
@@ -21,7 +22,8 @@ class WechatMessage
 
     /**
      *扫码 
-    */
+     * @param array $param ['message' => '服务消息,'client' ='客户端对象']
+     */
     public function onScan($param)
     {
         return '扫码';
@@ -29,7 +31,8 @@ class WechatMessage
 
     /**
      *关注 
-    */
+     * @param array $param ['message' => '服务消息,'client' ='客户端对象']
+     */
     public function onSubscribe($param)
     {
         return '关注';
@@ -37,7 +40,8 @@ class WechatMessage
 
     /**
      *取关 
-    */
+     * @param array $param ['message' => '服务消息,'client' ='客户端对象']
+     */
     public function onUnsubscriben($param)
     {
         return '取关';
