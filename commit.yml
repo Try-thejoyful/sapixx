@@ -3,43 +3,33 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid 'c02fafe609a0613a62d01aebe1bb9364bf3eec3f'
-    oldFile: !uuid 'c36ab8ae3ac94959eddf7ff3674a00770c53e076'
+    newFile: !uuid '611ee4ebef4f619244af608620892357e235ac3b'
+    oldFile: !uuid 'c02fafe609a0613a62d01aebe1bb9364bf3eec3f'
   /base/event:
-    newFile: !uuid '3dfb7ebd79b366c517aeedbfc454d87c389624af'
-    oldFile: !uuid '7a7fa7fb487dee0ab4007dae73b4e421ac9be7f7'
-  /base/event/WeApp.php:
-    newFile: null
-    oldFile: !uuid 'ed6655b24c473c01ae00f594468c9dfc757418e5'
-  /base/event/WePlatform.php:
-    newFile: null
-    oldFile: !uuid '7e3cbdbf54c4b1987a1c764fe8f7b550707f043e'
-  /base/event/WeTicket.php:
-    newFile: null
-    oldFile: !uuid 'bf5ec29a9bf6fcb99f7275f90348649506ddecca'
+    newFile: !uuid 'c877d73495d4054623708b0f59cbc00e5840c13d'
+    oldFile: !uuid '3dfb7ebd79b366c517aeedbfc454d87c389624af'
   /base/event/WechatMessage.php:
-    newFile: !uuid '7e22f49cd6df06392fa601e5b9c206bf8b2556cc'
-    oldFile: null
-  /base/event/WechatTicket.php:
-    newFile: !uuid '94c3636b5a507ec894a3738b18139098dba5cc1e'
+    newFile: !uuid '0cc3cc234c8974cd344eccf2b11de9d8024fe16d'
+    oldFile: !uuid '7e22f49cd6df06392fa601e5b9c206bf8b2556cc'
+  /base/event/WechatPlatform.php:
+    newFile: !uuid '351f0b073364cc917770b8b681394a0498104758'
     oldFile: null
   /platform:
-    newFile: !uuid 'a8e50267e31268e0f9a1ea51fd4ed5392b0885e3'
-    oldFile: !uuid 'f1460089a0f86354b1e90d6c64d84a79ddcd183f'
+    newFile: !uuid '9929893fd6671f955d774bde81a6431009119868'
+    oldFile: !uuid 'a8e50267e31268e0f9a1ea51fd4ed5392b0885e3'
   /platform/apis:
-    newFile: !uuid '240796099602747555a3de1b99693157b869b02d'
-    oldFile: !uuid '3653ace7035fbfae5eeaf82c70cf8d3cdda6aec7'
+    newFile: !uuid '8196898ce580d3f6b2c2d557043dc58161500526'
+    oldFile: !uuid '240796099602747555a3de1b99693157b869b02d'
   /platform/apis/controller:
-    newFile: !uuid 'a8d8271b3d067525d32c594799e499429bdd6f33'
-    oldFile: !uuid '3f71ba82781160f8d91357fc06ff6d2b489414ce'
+    newFile: !uuid '5a46e00c94093459146dd949497d9516e249c0e5'
+    oldFile: !uuid 'a8d8271b3d067525d32c594799e499429bdd6f33'
   /platform/apis/controller/service:
-    newFile: !uuid 'fb367fed337d78953e308cea31e31baa306b41d1'
-    oldFile: !uuid '2d00c9ea2924a1da125b262ebd6298b416572a94'
+    newFile: !uuid 'e0af87455e7d1a19825e7f880994648573ee6eda'
+    oldFile: !uuid 'fb367fed337d78953e308cea31e31baa306b41d1'
   /platform/apis/controller/service/Message.php:
-    newFile: !uuid 'c5d2539b2b969142754687291ba4bc9efdb995fc'
-    oldFile: !uuid '0b9a82390d17927281f56429ca16feba9306d7ff'
-gitCommitId: !uuid '87147e6d5c105896a09ceaf18381ce2d84f5068e'
-renames:
-  /base/event/WechatMessage.php: /base/event/WePlatform.php
-  /base/event/WechatTicket.php: /base/event/WeTicket.php
-revisionId: 247
+    newFile: !uuid '57e86a88bdf3e52ec1e07dfd038b7d45ca671a05'
+    oldFile: !uuid 'c5d2539b2b969142754687291ba4bc9efdb995fc'
+gitCommitId: !uuid '1403cf7f9634acdfe05be9ec6a92887b73619b00'
+renames: {
+  }
+revisionId: 248
