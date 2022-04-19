@@ -38,7 +38,7 @@ class Message extends ApiController{
                     $namespace = "app\\{$this->request->app->appname}\\event\WechatMessage";
                     $namespace = class_exists($namespace)?$namespace:'base\event\WechatMessage';
                 }else{
-                    $namespace = 'base\event\WechatMessage';
+                    $namespace = 'base\event\WechatPlatform';
                 }
                 Event::subscribe($namespace);
                 //消息答复
