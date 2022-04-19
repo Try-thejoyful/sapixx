@@ -3,33 +3,30 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid '611ee4ebef4f619244af608620892357e235ac3b'
-    oldFile: !uuid 'c02fafe609a0613a62d01aebe1bb9364bf3eec3f'
+    newFile: !uuid 'a535b88fd1a66f79ec75d7f89afc26edf7f44999'
+    oldFile: !uuid '611ee4ebef4f619244af608620892357e235ac3b'
   /base/event:
-    newFile: !uuid 'c877d73495d4054623708b0f59cbc00e5840c13d'
-    oldFile: !uuid '3dfb7ebd79b366c517aeedbfc454d87c389624af'
+    newFile: !uuid '687b8df0bde7cb97cecb2260d05ec2da419c52b0'
+    oldFile: !uuid 'c877d73495d4054623708b0f59cbc00e5840c13d'
   /base/event/WechatMessage.php:
-    newFile: !uuid '0cc3cc234c8974cd344eccf2b11de9d8024fe16d'
-    oldFile: !uuid '7e22f49cd6df06392fa601e5b9c206bf8b2556cc'
-  /base/event/WechatPlatform.php:
-    newFile: !uuid '351f0b073364cc917770b8b681394a0498104758'
-    oldFile: null
+    newFile: !uuid 'f03444568c0cab70894122f5c23cada91a22a51b'
+    oldFile: !uuid '0cc3cc234c8974cd344eccf2b11de9d8024fe16d'
   /platform:
-    newFile: !uuid '9929893fd6671f955d774bde81a6431009119868'
-    oldFile: !uuid 'a8e50267e31268e0f9a1ea51fd4ed5392b0885e3'
+    newFile: !uuid 'b339641e7cd47a9c4772666fa0302779e2acf2bf'
+    oldFile: !uuid '9929893fd6671f955d774bde81a6431009119868'
   /platform/apis:
-    newFile: !uuid '8196898ce580d3f6b2c2d557043dc58161500526'
-    oldFile: !uuid '240796099602747555a3de1b99693157b869b02d'
+    newFile: !uuid 'bd5a683a5b2b5f952ac75fd48121a0fb6095688e'
+    oldFile: !uuid '8196898ce580d3f6b2c2d557043dc58161500526'
   /platform/apis/controller:
-    newFile: !uuid '5a46e00c94093459146dd949497d9516e249c0e5'
-    oldFile: !uuid 'a8d8271b3d067525d32c594799e499429bdd6f33'
+    newFile: !uuid '7aa9c437b949e8865d88b62ddc47ea42bb24e846'
+    oldFile: !uuid '5a46e00c94093459146dd949497d9516e249c0e5'
   /platform/apis/controller/service:
-    newFile: !uuid 'e0af87455e7d1a19825e7f880994648573ee6eda'
-    oldFile: !uuid 'fb367fed337d78953e308cea31e31baa306b41d1'
+    newFile: !uuid '0732d9659966c4f284c841ef291a6453ee50a37f'
+    oldFile: !uuid 'e0af87455e7d1a19825e7f880994648573ee6eda'
   /platform/apis/controller/service/Message.php:
-    newFile: !uuid '57e86a88bdf3e52ec1e07dfd038b7d45ca671a05'
-    oldFile: !uuid 'c5d2539b2b969142754687291ba4bc9efdb995fc'
-gitCommitId: !uuid '1403cf7f9634acdfe05be9ec6a92887b73619b00'
+    newFile: !uuid '2763e2040a5691b3712d47efb93e435359425b6f'
+    oldFile: !uuid '57e86a88bdf3e52ec1e07dfd038b7d45ca671a05'
+gitCommitId: !uuid 'b22855d276bc04d8fb8f091c2fbee1ea1cbac807'
 renames: {
   }
-revisionId: 248
+revisionId: 249
