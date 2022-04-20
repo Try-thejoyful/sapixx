@@ -168,6 +168,7 @@ class InitRoute
             Config::set(['controller_layer' => 'web\\'.$client->title],'route');
             Config::set(['view_path' => PATH_APP.$client->app->appname.DS.'web' . DS.'view'.DS.$client->title.DS], 'view'); 
             $this->app->request->setPathinfo(ltrim(substr($this->path,strlen($this->is_api.'/'.$this->version)),'/'));
+            $this->composer = $client->app->appname.DS;
         }
     }
 
