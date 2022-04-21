@@ -3,15 +3,12 @@ branches: {
   }
 fileChange:
   /upgrade:
-    newFile: !uuid 'f21b234930d873751bdbb417026f7da3dc7bf213'
-    oldFile: null
-  /upgrade/2.0.3to2.0.4.zip:
-    newFile: !uuid '9e690ecc2c90d48b7e24f95c9efc90699a57ed57'
-    oldFile: null
+    newFile: !uuid 'c0491c348bdf44601130a4aad28661e262d4a008'
+    oldFile: !uuid 'f21b234930d873751bdbb417026f7da3dc7bf213'
   /upgrade/README.md:
-    newFile: !uuid '8ec406c13779de6f80607613e4826fd4df37902b'
-    oldFile: null
-gitCommitId: !uuid '93cd36ba13860f92905cfbda70764faf81e119e3'
+    newFile: !uuid '6b532ecf054ead29ce195afb99b7fef63631bae6'
+    oldFile: !uuid '8ec406c13779de6f80607613e4826fd4df37902b'
+gitCommitId: !uuid '02465fb2e9eadf259720d2d8902adb1d22482089'
 renames: {
   }
-revisionId: 252
+revisionId: 253
