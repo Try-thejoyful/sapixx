@@ -3,15 +3,48 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid 'f05033a7fef8b34990bf84429deaf2babd7b20cd'
-    oldFile: !uuid 'a535b88fd1a66f79ec75d7f89afc26edf7f44999'
+    newFile: !uuid 'f666c585d07380ce60df201599163cc37da0ce6f'
+    oldFile: !uuid 'f05033a7fef8b34990bf84429deaf2babd7b20cd'
   /base/constant:
-    newFile: !uuid 'b15a84957cbae1390a29cc137a13ef16f2352e2b'
-    oldFile: !uuid '51e4cceabdc88fdfdc1e32ad19dcb3d450d87ce0'
+    newFile: !uuid '64734471838f3cfc67a51dd075789182bf85fe68'
+    oldFile: !uuid 'b15a84957cbae1390a29cc137a13ef16f2352e2b'
+  /base/constant/InitApp.php:
+    newFile: !uuid '370b33db3d731e07eab0840917dfed3d8ba49183'
+    oldFile: !uuid 'bcd1ad8bbade480f6ccb902a9e5862e2a97a2b94'
   /base/constant/InitRoute.php:
-    newFile: !uuid '73017463c18bdc5576ced8d3cf3e58c3b623c42c'
-    oldFile: !uuid 'e35bdc602d1b712b06586d4728b364126cf9697c'
-gitCommitId: !uuid '0d47f25d04c4e3ce2fa091e1e0a183dedb3221fd'
+    newFile: !uuid '59bb63a3c5b18a30cfa85be1363174c0bd6913f1'
+    oldFile: !uuid '73017463c18bdc5576ced8d3cf3e58c3b623c42c'
+  /base/event:
+    newFile: !uuid '7c75985fbaa01a841b65458c75263bdf3feff89c'
+    oldFile: !uuid '687b8df0bde7cb97cecb2260d05ec2da419c52b0'
+  /base/event/WechatTicket.php:
+    newFile: !uuid '5df7da21652d927797d483762e9c1a4cf5951478'
+    oldFile: !uuid '94c3636b5a507ec894a3738b18139098dba5cc1e'
+  /platform:
+    newFile: !uuid '1f7343abb3d40ffdcebcf23cd1c8175d84598a7a'
+    oldFile: !uuid 'b339641e7cd47a9c4772666fa0302779e2acf2bf'
+  /platform/apis:
+    newFile: !uuid '08f22717d98e532072ded202f73025e3523a4bc9'
+    oldFile: !uuid 'bd5a683a5b2b5f952ac75fd48121a0fb6095688e'
+  /platform/apis/controller:
+    newFile: !uuid '4888229df9ea821de7d9793a280f1fa3b02e2e02'
+    oldFile: !uuid '7aa9c437b949e8865d88b62ddc47ea42bb24e846'
+  /platform/apis/controller/service:
+    newFile: !uuid '5d8f4bd87e8902c6866e043114216145c4d11f2c'
+    oldFile: !uuid '0732d9659966c4f284c841ef291a6453ee50a37f'
+  /platform/apis/controller/service/Message.php:
+    newFile: !uuid '51059818202f5ced9db8b1dfb3b0fa3b992de0df'
+    oldFile: !uuid '2763e2040a5691b3712d47efb93e435359425b6f'
+  /platform/install:
+    newFile: !uuid '5f3516d31091262beee9e814daed35b429870af1'
+    oldFile: !uuid 'c01044328e83eb526ea54a63e349c03c2b0797c8'
+  /platform/install/data:
+    newFile: !uuid '82931bb86ac12feadfaaba66f164a27fab547ad6'
+    oldFile: !uuid 'a3da19d1ac4b04c7660192d27b09b90b47ad3ffa'
+  /platform/install/data/install.sql:
+    newFile: !uuid 'f222f1d12cb4ce9394803b4344e397057d5aa26a'
+    oldFile: !uuid 'de6611942068fbee56315b74252bc71ff703a3a0'
+gitCommitId: !uuid 'fbf5e05b4652360147eb0fb23f76a7a2a8b9ae1c'
 renames: {
   }
-revisionId: 250
+revisionId: 251
