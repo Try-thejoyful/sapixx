@@ -163,6 +163,10 @@ class InitRoute
             if(empty($client)){
                 abort(404,'你访问的URL不存在');
             }
+            $path = PATH_APP.$client->app->appname.DS;
+            if (!is_dir($path)) {
+                abort(404,'未找到访问的应用');
+            }
             $this->app->request->client = $client;
             $this->app->http->name($client->app->appname);
             Config::set(['controller_layer' => 'web\\'.$client->title],'route');
@@ -178,6 +182,21 @@ class InitRoute
     private function setDomain()
     {
         $this->app->request->is_domain = false;
+        if($this->is_api != 'install'){
+            $subDomain = Filter::filter_str($this->app->request->host(true));
+            $client = SystemAppsClient::where(['domain' => $subDomain])->cache(true)->find();
+            if(empty($client)){
+                return;
+            }
+            if($this->is_api == 'web'){
+                redirect('//'.$client->domain)->send() or die;
+            }
+            $this->app->request->client    = $client;
+            $this->app->request->is_domain = true;
+            Config::set(['domain_bind' => [$client->domain => $client->app->appname]], 'app');
+            Config::set(['controller_layer' => 'web\\'.$client->title],'route');
+            Config::set(['view_path' => PATH_APP.$client->app->appname.DS.'web'. DS.'view'.DS.$client->title.DS], 'view'); 
+        }
     }
 
     /**

@@ -145,9 +145,11 @@ CREATE TABLE `ai_system_apps_client` (
   `token` varchar(255) DEFAULT NULL,
   `aes_key` varchar(255) DEFAULT NULL,
   `config` text,
+  `domain` varchar(255) DEFAULT NULL COMMENT '独立域名',
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `APIID` (`api_id`)
+  KEY `APIID` (`api_id`),
+  KEY `DOMAIN` (`domain`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='租户应用-API接入';
 
 

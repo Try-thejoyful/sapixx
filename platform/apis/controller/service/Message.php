@@ -49,7 +49,7 @@ class Message extends ApiController{
                         }else{
                             $namespace = "app\\{$client_rel->app->appname}\\event\\WechatMessage";
                         }
-                        $namespace = class_exists($namespace)?$namespace:'base\event\WechatMessage';
+                        $namespace = class_exists($namespace)?$namespace:'base\\event\\WechatMessage';
                     }
                 }
                 Event::subscribe($namespace);
