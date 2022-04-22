@@ -48,7 +48,7 @@ http://www.sapixx.com
  
 <div align="center">
 
-![联系我](upgrade/res/contact_us.png)
+![联系我]![输入图片说明](upgrade/res/contact_us.png)
 
 </div>
 
