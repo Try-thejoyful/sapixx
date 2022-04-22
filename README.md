@@ -45,12 +45,12 @@ http://www.sapixx.com
 当你在使用过程中遇到问题，请查阅手册 常见问题 或者在这里提问 [Gitee](https://gitee.com/goodline/sapixx/issues "Gitee"). 如果还是不能解决你的问题，请加入讨论(微信群或QQ群)联系我们。
 
 ####  联系我
+ 
+<div align="center">
 
-![联系我](https://www.sapixx.com/images/pillar.png "联系我")
+![联系我](upgrade/res/contact_us.png)
 
-####  微信群
-
-![微信群](https://www.sapixx.com/images/group.png "微信群")
+</div>
 
 
 #### 使用须知
