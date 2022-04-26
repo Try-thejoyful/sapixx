@@ -21,7 +21,7 @@ use Godruoyi\Snowflake\Snowflake;
  * @param integer $code 状态码 200
  * @return \think\response\Json
  */
-function exitjson($code = 200, $msg = '', $data = [])
+function exitjson(int $code = 200, $msg = '', $data = [])
 {
     header('Content-type:application/json;charset=utf-8');
     exit(json_encode(apidata($code, $msg, $data),JSON_UNESCAPED_UNICODE));
@@ -34,7 +34,7 @@ function exitjson($code = 200, $msg = '', $data = [])
  * @param integer $code 状态码 200
  * @return \think\response\Json
  */
-function enjson($code = 200, $msg = '', $data = [])
+function enjson(int $code = 200, $msg = '', $data = [])
 {
     return Response::create(apidata($code, $msg, $data),'json',200);
 }
@@ -127,7 +127,7 @@ function money($amount)
  * @param bool $number 是否返回数字
  * @return void
  */
-function uuid($type = 0,$number = false,$data = '',)
+function uuid(int $type = 0,$number = false,$data = '',)
 {
     switch ($type) {
         case 1: //基于时间
@@ -160,7 +160,7 @@ function uuid($type = 0,$number = false,$data = '',)
  * @param integer $code 状态码 200
  * @return \think\response\Json
  */
-function apidata($code = 200, $msg = '',$var = [])
+function apidata(int $code = 200, $msg = '',$var = [])
 {
     $message  = Config::get('code');
     $error = $message[(int)$code] ?? $message[10001];
@@ -180,4 +180,24 @@ function apidata($code = 200, $msg = '',$var = [])
     $data['code'] = $code;
     $data['data'] = $var;
     return $data;
+}
+
+/**
+ * 模板过滤函数
+ * @param string $content
+ * @return string
+ */
+function htmlentities_view($content)
+{
+    return htmlentities((string)$content);
+}
+
+/**
+ * 请求默认过滤
+ * @param string $content
+ * @return string
+ */
+function htmlentities_request($content)
+{
+    return strip_tags(htmlspecialchars(trim((string)$content)));
 }

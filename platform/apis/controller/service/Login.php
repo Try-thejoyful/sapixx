@@ -44,11 +44,12 @@ class Login extends ApiController{
                 $data['secret'] = $this->request->client->secret;
                 $response = app('wechat')->data($data)->get('sns/jscode2session');
             }
-            if(empty($response['unionid'])){
-                $response['unionid'] = $response['openid'];
-            }
+            $data  = [];
+            $data['openid']      = $response['openid'];
+            $data['session_key'] = $response['session_key'];
+            $data['unionid']     = $response['unionid']??$response['openid'];
             //判断是登录还是注册
-            $rel = SystemUser::addWechatUser(['unionid' => $response['unionid'],'apps_id' => $this->request->apps->id,'invite' => $param['invite']]);
+            $rel = SystemUser::addWechatUser(['unionid' => $data['unionid'],'apps_id' => $this->request->apps->id,'invite' => $param['invite']]);
             if(empty($rel)){
                 return enjson(11106);
             }
@@ -56,8 +57,8 @@ class Login extends ApiController{
             $ruid['uid']       = $rel->id;
             $ruid['client_id'] = $this->request->client->id;
             $ruid['apps_id']   = $this->request->apps->id;
-            $ruid['login_id']  = $response['openid'];
-            $ruid['secret']    = $response['session_key'];
+            $ruid['login_id']  = $data['openid'];
+            $ruid['secret']    = $data['session_key'];
             $result = SystemUserRuid::addWechatUserRuid($ruid);
             if(empty($result)){
                 return enjson(403,'用户认证失败');

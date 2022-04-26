@@ -641,12 +641,12 @@
             'dev_requirement' => false,
         ),
         'topthink/think-captcha' => array(
-            'pretty_version' => 'v3.0.4',
-            'version' => '3.0.4.0',
+            'pretty_version' => 'v3.0.6',
+            'version' => '3.0.6.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../topthink/think-captcha',
             'aliases' => array(),
-            'reference' => 'db5be361d3cd664d236fb95d5dffe93a117283ad',
+            'reference' => '3b60feb4d484381ff7ddda4af7582a6b9be5dacf',
             'dev_requirement' => false,
         ),
         'topthink/think-helper' => array(

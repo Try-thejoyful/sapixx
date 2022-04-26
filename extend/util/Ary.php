@@ -40,7 +40,7 @@ class Ary
             if (is_array($value)) {
                 self::array_remove_empty($arr[$key]);
             } else {
-                $value = ($trim == true) ? trim($value) : $value;
+                $value = ($trim == true) ? trim((string)$value) : $value;
                 if ($value == "") {
                     unset($arr[$key]);
                 } else {
@@ -106,7 +106,7 @@ class Ary
         if (is_array($ids)) {
             $ids_ary = $ids;
         } else {
-            $ids_ary = explode(',', trim($ids,','));
+            $ids_ary = explode(',', trim((string)$ids,','));
         }
         $id_array = [];
         foreach ($ids_ary as $key => $value) {

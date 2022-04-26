@@ -7,7 +7,7 @@ return [
         'name' => '租户实例',
         'icon' => 'code-square',
         'menu' => [
-            ['name' => '管理开发', 'url' => (string)url('demo/tenant/index')],
+            ['name' => '租户首页', 'url' => (string)url('demo/tenant/index')],
         ]
     ]
 ];

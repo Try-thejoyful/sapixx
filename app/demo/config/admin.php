@@ -7,7 +7,7 @@ return [
         'name' => '管理实例',
         'icon' => 'code-square',
         'menu' => [
-            ['name' => '管理开发', 'url' => (string)url('demo/admin/index')],
+            ['name' => '管理首页', 'url' => (string)url('demo/admin/index')],
         ]
     ]
 ];

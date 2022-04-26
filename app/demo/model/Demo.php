@@ -4,7 +4,7 @@
  * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
  * @link https://www.sapixx.com
  * @author: pillar <ltmn@qq.com>
- * 代理管理
+ * 默认模型
  */
 namespace app\demo\model;
 use base\BaseModel;

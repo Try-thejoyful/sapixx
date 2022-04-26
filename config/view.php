@@ -28,6 +28,8 @@ return [
     'tpl_cache'     => true,
     //模板缓存有效期 0 为永久
     'cache_time'    => 0,
+    //模板标签过滤函数
+    'default_filter' => 'htmlentities_view',
     //扩展模板标签库
     'taglib_pre_load' =>  'base\taglib\Tag', 
     // 静态资源

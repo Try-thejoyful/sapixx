@@ -4601,29 +4601,23 @@
         },
         {
             "name": "topthink/think-captcha",
-            "version": "v3.0.4",
-            "version_normalized": "3.0.4.0",
+            "version": "v3.0.6",
+            "version_normalized": "3.0.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/top-think/think-captcha.git",
-                "reference": "db5be361d3cd664d236fb95d5dffe93a117283ad"
+                "reference": "3b60feb4d484381ff7ddda4af7582a6b9be5dacf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/top-think/think-captcha/zipball/db5be361d3cd664d236fb95d5dffe93a117283ad",
-                "reference": "db5be361d3cd664d236fb95d5dffe93a117283ad",
-                "shasum": "",
-                "mirrors": [
-                    {
-                        "url": "https://mirrors.aliyun.com/composer/dists/%package%/%reference%.%type%",
-                        "preferred": true
-                    }
-                ]
+                "url": "https://api.github.com/repos/top-think/think-captcha/zipball/3b60feb4d484381ff7ddda4af7582a6b9be5dacf",
+                "reference": "3b60feb4d484381ff7ddda4af7582a6b9be5dacf",
+                "shasum": ""
             },
             "require": {
                 "topthink/framework": "^6.0.0"
             },
-            "time": "2022-01-07T06:34:19+00:00",
+            "time": "2022-03-18T09:11:51+00:00",
             "type": "library",
             "extra": {
                 "think": {
@@ -4637,12 +4631,12 @@
             },
             "installation-source": "dist",
             "autoload": {
-                "psr-4": {
-                    "think\\captcha\\": "src/"
-                },
                 "files": [
                     "src/helper.php"
-                ]
+                ],
+                "psr-4": {
+                    "think\\captcha\\": "src/"
+                }
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
@@ -4657,7 +4651,7 @@
             "description": "captcha package for thinkphp",
             "support": {
                 "issues": "https://github.com/top-think/think-captcha/issues",
-                "source": "https://github.com/top-think/think-captcha/tree/v3.0.4"
+                "source": "https://github.com/top-think/think-captcha/tree/v3.0.6"
             },
             "install-path": "../topthink/think-captcha"
         },

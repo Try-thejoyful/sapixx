@@ -34,7 +34,7 @@ body{background-color:var(--gray-2);color: var(--gray-8);}
 /* UI样式重定义 */
 .card-footer .pagination{float:right;}
 /* 登录首页 */
-.login-header{flex: 0 0 auto;background-color:var(--color-white);border-bottom: 1px solid var(--gray-3);height: 60px;padding: 0 32px;}
+.login-header{flex: 0 0 auto;height:80px;padding: 0 32px;padding-top:20px;}
 .login-content{flex: 1 1;min-height: auto;padding-top: 120px;}
 .login-footer{position:absolute;bottom: 0;left: 0px;right: 0;padding:20px;}
 /* 切换应用 */

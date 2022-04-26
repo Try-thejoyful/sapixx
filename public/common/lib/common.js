@@ -90,7 +90,7 @@
     };
     $.fn.requestUrl = function (options, callback) {
         var options = $.extend({confirm:true,post:false,param:{},content:'确认操作',text:'此修改将不可逆',callback:(rel) => {}}, options);
-            options.uri = options.hasOwnProperty('uri')?options.uri:(!!$(this).attr("href")?$(this).attr("href"):$(this).attr("url"))
+            options.uri = options.hasOwnProperty('uri')?options.uri:(!!$(this).attr("url")?$(this).attr("url"):$(this).attr("href"))
         if (!options.hasOwnProperty('uri')) {
             parent.layer.notice('找不到请求的url',{skin:'error'})
         }
@@ -126,7 +126,7 @@
     $.fn.win = function (options) {
         var options = $.extend({area:'680px',title: '快捷窗口', reload: false,maxmin:false}, options);
         $(this).click(function () {
-            options.uri = $(this).attr("url") == undefined ? $(this).attr("href") : $(this).attr("url");
+            options.uri = options.hasOwnProperty('uri') ? options.uri : (!!$(this).attr("url") ? $(this).attr("url") : $(this).attr("href"))
             parent.layer.open({
                 type: 2,maxHeight:'60%',offset: '5em',title: options.title, area: options.area,maxmin:options.maxmin,content: options.uri,
                 success:function (layero,index) {

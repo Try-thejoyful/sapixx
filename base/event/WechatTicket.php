@@ -19,14 +19,15 @@ class WechatTicket
     public function onWithMessage($message){
         $appPath = Dir::getDir(PATH_APP,FORBIDEN);
         foreach ($appPath as $value) {
-            $namespace = "app\\{$value}\\event\\WechatTicket";
-            if(class_exists($namespace) && method_exists($namespace,'handle')){
-                try {
+            try {
+                $wechat_ticket = PATH_APP.$value.DS.'event'.DS.'WechatTicket.php';
+                $namespace = "app\\{$value}\\event\\WechatTicket";
+                if(is_file($wechat_ticket) && class_exists($namespace) && method_exists($namespace,'handle')){
                     Event::listen($value,$namespace);
                     Event::trigger($value,$message);
-                } catch (\Exception $e) {
-                    //错误跳过
                 }
+            } catch (\Exception $e) {
+                //错误跳过
             }
         }
     }
