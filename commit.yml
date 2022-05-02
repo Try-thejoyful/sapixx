@@ -2,16 +2,13 @@
 branches: {
   }
 fileChange:
-  /base:
-    newFile: !uuid 'b506fb1eeb2077070a3a1e99005dd13bacc01763'
-    oldFile: !uuid 'aa61ccdb16df7b20d6109b8b9593d76a66e62433'
-  /base/constant:
-    newFile: !uuid '6eeb9c884f47dfbaa54f4026c9b756e390be3a17'
-    oldFile: !uuid '68f70492f89f316f3cd0cc82aedde64fe44b098a'
-  /base/constant/InitApp.php:
-    newFile: !uuid '14c0597b7bceee49cba07bd544e9e6d74d6c91c4'
-    oldFile: !uuid '81ca326e63d1fd2283a17eb893a49e42479261c0'
-gitCommitId: !uuid '03fbc4b78bbe0b875c439d329a4d4f054d215fe7'
+  /upgrade:
+    newFile: !uuid 'f60b1c6261599fa68186819a973468214da0c7cd'
+    oldFile: !uuid 'be88750e2e87cc02c651c2f437aa37cb67ab5e1c'
+  /upgrade/2.0.5to2.1.0beta.zip:
+    newFile: !uuid '1d5c27054b918aadef87ef813566aab8c9ff6e18'
+    oldFile: !uuid '81bed6810168ad2ba57321dc5413907ecb02c801'
+gitCommitId: !uuid '2d5bc6c572b2199001020641ad6f31425aff8f14'
 renames: {
   }
-revisionId: 262
+revisionId: 263
