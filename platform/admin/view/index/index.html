@@ -25,7 +25,7 @@
 </div>
 {/block}
 {block name="js"}{literal}
-<script id="menu-tpl" type="text/html">
+<script id="menutpl" type="text/html">
 {{each data value}}
 <div class="accordion">
     <input hidden type="checkbox" id="accordion-{{$index}}" name="accordion-checkbox" checked>
@@ -53,7 +53,7 @@ function showapp(shwo) {
 }
 function getMenu(app) {
     http.get("{:url('index/menu')}",{app:app},(rel) => {
-        $("#menu").html(template('menu-tpl',{data: rel.data}));
+        $("#menu").html(template('menutpl',{data: rel.data}));
     })
 }
 </script>

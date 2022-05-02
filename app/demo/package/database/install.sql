@@ -8,7 +8,7 @@ CREATE TABLE `ai_demo` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `apps_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Records of ai_demo

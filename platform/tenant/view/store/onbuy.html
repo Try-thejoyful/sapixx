@@ -49,8 +49,7 @@ Do('base','form', function () {
         if(204 == rel.code){
             parent.layer.toast(rel.message,{skin: 'success'});
             $(this).requestUrl({confirm:false,uri:"{:url('account/manage')}?id="+rel.data.id},(data)=>{
-                parent.getMenu(1);
-                window.location.href= "{:url('tenant/apps/index')}"
+                204==rel.code&&parent.window.location.reload();
             })
         }
     });

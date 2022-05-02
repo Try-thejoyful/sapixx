@@ -57,11 +57,21 @@ class AppConfig
      * 租户管理菜单
      * @return json
      */
-    public function tenant(string $app = '')
+    public function tenant(string $app = '',string $menu = 'tenant')
     {
-        return self::config($app?:$this->appname,'tenant.php');
+        return self::config($app?:$this->appname,$menu.'.php');
     }
 
+    /**
+     * 租户侧边栏
+     * @return json
+     */
+    public function siderbar(string $app = '')
+    {
+        return self::config($app?:$this->appname,'tenant_sider.php');
+    }
+    
+    
     /**
      * 应用配置信息
      * @return json

@@ -15,6 +15,7 @@ use base\service\CheckAdmin;
 use base\service\CheckTenant;
 use base\service\CheckUser;
 use base\service\CheckJwt;
+use base\service\Acl;
 use util\Dir;
 
 /**
@@ -29,7 +30,7 @@ class InitService extends Service
         'tenant'  => CheckTenant::class,
         'user'    => CheckUser::class,
         'jwt'     => CheckJwt::class,
-        'configs' => AppConfig::class,
+        'configs' => AppConfig::class
     ];
 
     /**

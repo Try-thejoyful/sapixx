@@ -21,11 +21,11 @@
                 <input data-rule="required;mobile;remote({:url('tenant/isphone',['id'=> $info.id??0])})" class="form-input" type="text" name="phone" value="{$info.phone_id??''}" />
             </div>
             <div class="form-group">
-                <label class="form-label">登录密码 <span class="text-gray text-tiny">不填,初始话密码为123456</span></label>
+                <label class="form-label">登录密码<span class="text-gray text-tiny pl-8">不填,初始话密码为123456</span></label>
                 <input class="form-input" data-rule="length(6~16)" type="password" name="password"  />
             </div>
             <div class="form-group">
-                <label class="form-label">安全密码 <span class="text-gray text-tiny">不填,初始安全密码为手机号后6位</span</label>
+                <label class="form-label">安全密码<span class="text-gray text-tiny pl-8">不填,初始安全密码为手机号后6位</span</label>
                 <input class="form-input" data-rule="integer;length(6)" type="password" name="safe_password" />
             </div>
             <div class="form-group">

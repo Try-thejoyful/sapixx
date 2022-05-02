@@ -6,11 +6,76 @@
  * @author pillar<ltmn@qq.com>
  * 常用数组工具
  */
-
 namespace util;
 
 class Ary
 {
+
+    /**
+     * 多维数组中修改某个值
+     * @param  array $arr 要处理的数组
+     * @param callable $function($value,$key)
+     * @return array
+     */
+    public static function array_values_set(array $arr,callable $function)
+    {
+        if (!is_array($arr)) {
+            return false;
+        }
+        foreach ($arr as $key => $value) {
+            if(is_array($value)){
+                $arr[$key] = self::array_values_set($value,$function);
+            }else{
+                $arr[$key] = call_user_func($function,$value,$key);
+            }
+        }
+        return $arr;
+    }
+
+    /**
+     * 根据条件追加值
+     * @param array $arr 要处理的数组
+     * @param array|string $appendkey
+     * @param callable $function($value,$key)
+     * @return array
+     */
+    /** */
+    public static function array_values_append(array $arr,string|array $appendkey,callable $function)
+    {
+        if (!is_array($arr)) {
+            return false;
+        }
+        foreach ($arr as $key => $value) {
+            if(is_array($value)){
+                $arr[$key] = self::array_values_append($value,$appendkey,$function);
+            }else{
+                $arr[$key] = $value;
+                if(is_array($appendkey)){
+                    foreach ($appendkey as $name) {
+                        $arr[$name]  = call_user_func($function,$value,$key);
+                    }
+                }else{
+                    $arr[$appendkey] = call_user_func($function,$value,$key);
+                }
+            }
+        }
+        return $arr;
+    }
+    
+    /**
+     * 重建多维数组的索引
+     */
+    public static function reform_keys($array){
+        if(!is_array($array)){
+            return $array;
+        }
+        $keys = implode('', array_keys($array));
+        if(is_numeric($keys)){
+            $array = array_values($array);
+        }
+        $array = array_map('self::reform_keys', $array);
+        return $array;
+    }
 
     /**
      * 删除数组中指定键值
@@ -69,13 +134,13 @@ class Ary
     }
 
     /**
-     * 判断书中是否存在某个Key的值,
+     * 判断数组是否存在某个Key的值,
      * @param  array  $array  
      * @param  string $key  取值或使用”.“号从嵌套数组中获取值
      * @param  string $default 如果指定键不存在的话则返回该默认值
      * @return string|array
      */
-    function array_get($array, $key, $default = null){
+    public static function array_get($array, $key, $default = null){
         if (is_null($key)) {
             return $array; 
         }
@@ -98,7 +163,7 @@ class Ary
      * @param  bool         $is_ary 返回是字符串1,2,3还是数组[1,2,3]
      * @return string|array
      */
-    function array_int($ids, $is_ary = false)
+    public static function array_int($ids, $is_ary = false)
     {
         if (empty($ids)) {
             return $is_ary ? [] : '';

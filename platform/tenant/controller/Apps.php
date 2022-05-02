@@ -20,11 +20,16 @@ class Apps extends Common{
     //初始化
     protected function initialize()
     {
+        $tenant = app('tenant')->getLogin();
+        if(empty($tenant)){
+            $this->jump('没有登录,禁止访问',(string)url('tenant/index/logout'));
+        }
+        if($tenant->lock_config){
+            $this->jump('没有权限访问应用配置功能');
+        }
         $apps = app('tenant')->getApps();
         if(empty($apps)){
-            $tenant = app('tenant')->getLogin();
-            $apps_num = empty($tenant)?0:SystemApps::where(['is_lock' => 0,'tenant_id' =>$tenant->id])->count();
-            header('Location:'.($apps_num?(string)url('tenant/account/index'):(string)url('tenant/store/index')));
+            header('Location:'.(string)url('tenant/store/index'));
             exit();
         }
     }

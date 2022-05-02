@@ -75,6 +75,24 @@ CREATE TABLE `ai_system_tenant_bill` (
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='租户-财务记录';
 
 -- ----------------------------
+-- Table structure for ai_system_tenant_group
+-- ----------------------------
+DROP TABLE IF EXISTS `ai_system_tenant_group`;
+CREATE TABLE `ai_system_tenant_group`  (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `apps_id` int(11) NULL DEFAULT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `remark` varchar(255) DEFAULT NULL,
+  `rank` int(11) NULL DEFAULT 0,
+  `rank_text` varchar(255) DEFAULT NULL,
+  `rules` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL COMMENT '[]',
+  `menu` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL,
+  `update_time` int(11) NULL DEFAULT NULL,
+  `create_time` int(11) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET=utf8 COMMENT = '租户角色';
+
+-- ----------------------------
 -- Table structure for ai_system_tenant
 -- ----------------------------
 DROP TABLE IF EXISTS `ai_system_tenant`;
@@ -85,6 +103,8 @@ CREATE TABLE `ai_system_tenant` (
   `parent_id` bigint(20) DEFAULT '0',
   `phone_id` bigint(15) DEFAULT NULL,
   `wechat_id` varchar(250) DEFAULT NULL,
+  `parent_apps_id` int(11) DEFAULT 0 COMMENT '子代父管理的APPS_ID',
+  `group_id` int(11) DEFAULT 0 COMMENT '角色组',
   `money` decimal(10,2) DEFAULT '0.00' COMMENT '帐号余额',
   `lock_money` decimal(10,2) DEFAULT '0.00' COMMENT '锁定金额',
   `password` varchar(255) DEFAULT NULL,

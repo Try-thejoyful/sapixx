@@ -11,6 +11,7 @@ use base\model\SystemTenant;
 use base\model\SystemApps;
 use base\model\SystemTenantBill;
 use think\facade\Cookie;
+use think\exception\ValidateException;
 use time\Time;
 
 class Account extends Common{
@@ -251,7 +252,11 @@ class Account extends Common{
      */
     public function isphone(){
         $phone_id  = $this->request->param('phone_id');
-        $this->validate(['phone_id' => $phone_id],'Account.getsms');
+        try {
+            validate(['phone_id' => 'require|mobile'])->check(['phone_id'  => $phone_id]);
+        } catch (ValidateException $e) {
+            return json(['error'=>'手机号不正确']);
+        }
         $result = SystemTenant::where(['phone_id' => $phone_id])->find();
         if($result){
             return json(['error'=>'手机号已绑定其它帐号']);
@@ -285,13 +290,17 @@ class Account extends Common{
      * @param integer $id 用户ID
      */
     public function manage(int $id = 0){
-        $rel = SystemApps::where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0,'id' => $id])->find();
+        if($this->request->tenant->parent_id && $id == $this->request->tenant->parent_apps_id){
+            $rel = SystemApps::where(['is_lock' => 0,'id' => $id])->find();
+        }else{
+            $rel = SystemApps::where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0,'id' => $id])->find();
+        }
         if(empty($rel)){
-            return enjson(0,'此应用已被禁用');
+            return enjson(403,'此应用已被禁用');
         }
         $this->app->tenant->clearApps();
         $this->app->tenant->setApps($rel->id);
-        return enjson(204);
+        return enjson(200);
     }
 
     /**
@@ -361,9 +370,16 @@ class Account extends Common{
      * @param integer $title 用户ID
      */
     public function apps(){
-        $apps = SystemApps::with(['app'	=> function($query) {
-            $query->field('logo,id,appname');
-        }])->where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0])->field('id,app_id,title,logo')->order('is_default desc,id desc')->select();
+        if($this->request->tenant->parent_id){
+            $sql = SystemApps::with(['app'	=> function($query) {
+                $query->field('logo,id,appname');
+            }])->whereRaw('(id = '.$this->request->tenant->parent_apps_id.' and is_lock = 0) or (tenant_id = '.$this->request->tenant->id.' and is_lock = 0)');
+        }else{
+            $sql = SystemApps::with(['app'	=> function($query) {
+                $query->field('logo,id,appname');
+            }])->where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0]);
+        }
+        $apps = $sql->field('id,app_id,title,logo')->order('is_default desc,id desc')->select();
         $apps->filter(function($value){
             $value->logo = $value->logo ?: $value->app->logo;
             return $value;

@@ -9,8 +9,10 @@
 namespace platform\tenant\controller;
 use base\model\SystemTenant;
 use base\model\SystemApps;
+use base\model\SystemTenantGroup;
 use think\facade\Config;
 use think\facade\Cookie;
+use util\Ary;
 
 class Index extends Common
 {
@@ -20,7 +22,8 @@ class Index extends Common
      */
     public function index()
     {
-        return view();
+        $view['is_siderbar'] = $this->request->apps?(empty(app('configs')->siderbar($this->request->app->appname))?false:true):false;
+        return view()->assign($view);
     }
 
     /**
@@ -41,11 +44,81 @@ class Index extends Common
      */
     public function menu()
     {
-        $menu = config('tenant');
-        if($this->request->apps){
-            $menu = array_merge($this->app->configs->tenant($this->request->apps->app->appname),$menu);
-        }
+        $menu = [];
+        try {
+            if($this->request->apps){
+                $tenant = $this->request->param('menu/s','tenant');
+                if($tenant == 'tenant'){
+                    $menu   = $this->request->tenant->lock_config?[]:config('tenant');
+                }else{
+                    $tenant = 'tenant_'.$tenant;
+                }
+                //判断是否自己的应用
+                if($this->request->tenant->parent_apps_id == $this->request->apps->id){
+                    $menu = $this->app->configs->tenant($this->request->app->appname,$tenant); //读取全部菜单
+                    $info = SystemTenantGroup::where(['id' => $this->request->tenant->id])->apps()->find();
+                    $access_menu = $info?array_flip($info->menu):[];
+                    $data = [];
+                    //根据权限判断显示那些菜单
+                    foreach ($menu as $key => $value) {
+                        $data[$key]['name'] = $value['name'];
+                        if(!empty($value['menu'])){
+                            foreach ($value['menu'] as $k => $val) {
+                                if(isset($val['url']) && isset($access_menu[md5($val['url'])])){
+                                    $data[$key]['menu'][$k]['name'] = $val['name'];
+                                    $data[$key]['menu'][$k]['url']  = $val['url'];
+                                }
+                            }
+                        }
+                        if(empty($data[$key]['menu'])){
+                            unset($data[$key]);
+                        }
+                    }
+                    $menu = Ary::reform_keys($data);
+                }else{
+                    $menu = array_merge($this->app->configs->tenant($this->request->app->appname,$tenant),$menu);
+                }
+            }else{
+                $menu = config('other');
+            }
+        } catch (\Exception $e){}
         return enjson(204,$menu);
+    }
+
+   /**
+     * siderBar
+     * @return json
+     */
+    public function siderbar()
+    {
+        try {
+            $siderbar = [];
+            if($this->request->apps){
+                $siderbar = $this->app->configs->siderbar($this->request->app->appname);
+                $info = SystemTenantGroup::where(['id' => $this->request->tenant->id])->apps()->find();
+                $access_menu = $info?array_flip($info->menu):[];
+                if($this->request->tenant->parent_apps_id == $this->request->apps->id){
+                    foreach ($siderbar as $key => $var) {
+                        $siderbar[$key]['menu'] = 0;
+                        $menu = app('configs')->tenant($this->request->app->appname,$var['anchor']=='tenant'?'tenant':'tenant_'.$var['anchor']);
+                        foreach ($menu as $value) {
+                            if(isset($value['menu'])){
+                                foreach ($value['menu'] as $val) {
+                                    if(isset($val['url']) && isset($access_menu[md5($val['url'])])){
+                                        ++$siderbar[$key]['menu'];
+                                    }
+                                }
+                            }
+                        }
+                        if($siderbar[$key]['menu'] == 0){
+                            unset($siderbar[$key]);
+                        }
+                    }
+                    $siderbar = Ary::reform_keys($siderbar);
+                }
+            }
+        } catch (\Exception $e){}
+        return enjson(204,$siderbar);
     }
     
     /**
@@ -65,20 +138,33 @@ class Index extends Common
             if (!$rel || !password_verify(md5($param['login_password']),$rel->password)) {
                 return enjson(403,'登录失败或密码错误');
             }
+            if($rel->is_lock){
+                return enjson(403,'帐号已被锁定,请联系管理员解锁');
+            }
             $rel->login_time = time();
             $rel->login_ip   = request()->ip();
             $rel->save();
             if ($rel) {
                 $this->app->tenant->clearLogin();
-                //批量处理锁定应用
+                //锁定过期应用
                 $apps_ids = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->whereTime('end_time','<=',time())->column('id');
                 if(!empty($apps_ids)){
                     SystemApps::where(['id' => $apps_ids])->update(['is_lock' => 1]);
                 }
-                //读取默认应用
-                $weapp = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->limit(2)->select();
-                if(!$weapp->isEmpty()){
-                    $this->app->tenant->setApps($weapp->toArray()[0]['id']);
+                //父应用
+                $getApps = true;
+                if($rel->parent_id){
+                    if(SystemApps::where(['id' => $rel->parent_apps_id,'is_lock' => 0])->find()){
+                        $this->app->tenant->setApps($rel->parent_apps_id);
+                        $getApps = false;
+                    }
+                }
+                //我的应用
+                if($getApps){
+                    $weapp = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->find();
+                    if($weapp){
+                        $this->app->tenant->setApps($weapp->id);
+                    }
                 }
                 $this->app->tenant->setLogin($rel->id);
                 if($param['settemp'] == 1){

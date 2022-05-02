@@ -13,10 +13,10 @@ class Admin extends AdminController
 {
 
     /**
-     * 后台主框架
+     * 首页
      */
     public function index()
     {
-        return view();
+       $this->error('效果展示');
     }
 }

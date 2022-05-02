@@ -4,10 +4,10 @@
  */
 return [
     [
-        'name' => '租户实例',
+        'name' => '开发实例',
         'icon' => 'code-square',
         'menu' => [
-            ['name' => '租户首页', 'url' => (string)url('demo/tenant/index')],
+            ['name' => '欢迎首页', 'url' => (string)url('demo/tenant/index')],
         ]
     ]
 ];

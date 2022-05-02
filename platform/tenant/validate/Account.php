@@ -19,6 +19,7 @@ class Account extends Validate
         'phone_id'              => 'require|mobile',
         'username'              => 'require',
         'login_password'        => 'require|alphaDash|length:6,18',
+        'edit_password'         => 'alphaDash|length:6,18',
         'password'              => 'require|alphaDash|length:6,18|confirm:repassword',
         'repassword'            => 'require',
         'safe_password'         => 'require|integer|length: 6',
@@ -35,6 +36,8 @@ class Account extends Validate
         'phone_id.require'              => '手机号不能空',
         'phone_id.mobile'               => '手机号不正确',
         'login_password'                => '请输入登录密码',
+        'edit_password.length'          => '密码不能小于6位',
+        'edit_password.alphaDash'       => '密码仅支持字母和数字，下划线_及破折号-',
         'username'                      => '用户名必须填写',
         'password.require'              => '密码必须填写或输入密码不一致',
         'password.length'               => '密码不能小于6位',
@@ -61,5 +64,6 @@ class Account extends Validate
         'edit'         => ['username'], //修改昵称     
         'register'     => ['phone_id','sms_code','password','repassword'], //修改昵称
         'login'        => ['phone_id', 'login_password','captcha'], //登录
+        'subset'       => ['username','phone_id','edit_password'], //设置子帐号
     ];
 }
