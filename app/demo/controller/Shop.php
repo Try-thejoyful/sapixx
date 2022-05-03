@@ -17,6 +17,32 @@ class Shop extends TenantController
      */
     public function index()
     {
-       $this->error('效果展示');
+       $this->error('产品列表');
     }
+
+
+    /**
+     * 增加
+     */
+    public function add()
+    {
+       $this->error('增加');
+    }
+
+    /**
+     * 修改
+     */
+    public function edit()
+    {
+       $this->error('修改');
+    }
+
+    /**
+     * 上下架
+     */
+    public function onsale()
+    {
+       $this->error('上下架');
+    }
+
 }

@@ -12,11 +12,17 @@ class Bank extends TenantController
 {
 
     /**
+     * 需要访问控制的方法
+     * @var array
+     */
+    protected $aclOff = ['account'];
+
+    /**
      * 首页
      */
     public function index()
     {
-       $this->error('效果展示');
+       $this->error('ACL访问Index控制效果展示');
     }
 
     /**
@@ -24,6 +30,6 @@ class Bank extends TenantController
      */
     public function account()
     {
-       $this->error('ACL访问控制效果展示,');
+      $this->error('ACL访问Account控制效果展示');
     } 
 }

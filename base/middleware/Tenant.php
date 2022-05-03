@@ -42,14 +42,19 @@ class Tenant
                 return $next($request);
             }
         }
+        $script = '<script type="text/javascript">if(top.location.href!=self.location.href){top.location="'.(string)url('tenant/index/logout').'"}else{window.location.href="'.(string)url('tenant/index/logout').'"}</script>';
         if (empty($this->app->tenant->getLogin())) {
             $this->app->tenant->clearLogin();
-            $script = '<script type="text/javascript">if(top.location.href!=self.location.href){top.location="'.(string)url('tenant/index/logout').'"}else{window.location.href="'.(string)url('tenant/index/logout').'"}</script>';
             return response($script);
         }
         $request->tenant = $this->app->tenant->getLogin();
         $request->apps   = $this->app->tenant->getApps();
         $request->app    = $request->apps?$request->apps->app:false;
+        //子帐号锁定后退出
+        if($request->tenant->parent_id && !$request->apps){
+            $this->app->tenant->clearLogin();
+            return response($script);
+        }
         //空应用访问
         if(!$request->apps && !isset(array_flip(SYSAPP)[$module])){
             abort(404,'没有找到你访问应用');

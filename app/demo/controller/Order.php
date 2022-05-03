@@ -11,7 +11,12 @@ use base\TenantController;
 class Order extends TenantController
 {
 
-    
+   /**
+    * 需要访问控制的方法
+    * @var array
+    */
+    protected $aclOff = ['service'];
+
     /**
      * 首页
      */

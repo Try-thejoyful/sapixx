@@ -13,9 +13,33 @@ class Cate extends TenantController
 
     
     /**
-     * 首页
+     * 栏目列表
      */
     public function index()
+    {
+       $this->error('效果展示');
+    }
+
+    /**
+     * 增加
+     */
+    public function add()
+    {
+       $this->error('效果展示');
+    }
+
+    /**
+     * 修改
+     */
+    public function edit()
+    {
+       $this->error('效果展示');
+    }
+
+    /**
+     * 首页
+     */
+    public function delete()
     {
        $this->error('效果展示');
     }

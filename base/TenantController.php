@@ -14,7 +14,38 @@ use think\facade\View;
 class TenantController extends BaseController
 {
 
+    //定义默认租户中间件
     protected $middleware = ['tenant'];
+
+    //强制访问控制
+    protected $acl    = [];
+
+    //免于访问控制
+    protected $aclOff = [];
+
+    /**
+     * 
+     * 初始化
+     * @return void
+     */
+    protected function initialize(){
+        /**
+         * 方法1
+         * Acl 可以是config/middleware.php定义的别名,也可以是类 Acl::class
+         * 可以向中间件传参数,是否需要可以根据中间件方法handle中第三个参数决定
+         * $this->middleware('acl','参数1','参数2','参数3') 
+         * 正确使用方法 only('生效控制器方法1','生效控制器方法2');except('不生效制器方法1','不生效制器方法2'); 
+         * $this->middleware('acl')->only('fn1','fn2');except('fn3','fn4'); 
+         */
+        //方法2
+        if(!empty($this->acl) || !empty($this->aclOff)){
+            if(empty($this->acl)){
+                $this->middleware['acl'] = ['except' => $this->aclOff];
+            }else{
+                $this->middleware['acl'] = ['only' => $this->acl];
+            }
+        }
+    }
 
    /**
      * 面包屑导航

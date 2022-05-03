@@ -21,7 +21,11 @@ class Account extends Common{
      * @return \think\response\View
      */
     public function index(int $types = 0,int $money = 0){
-        $apps = SystemApps::where(['tenant_id'=>$this->request->tenant->id,'is_lock'=>$types])->order('is_default desc,id desc')->select();
+        if($this->request->tenant->parent_id){
+            $apps = SystemApps::where(['id'=>$this->request->tenant->parent_apps_id,'is_lock'=> $types])->order('id desc')->select();
+        }else{
+            $apps = SystemApps::where(['tenant_id'=>$this->request->tenant->id,'is_lock'=> $types])->order('is_default desc,id desc')->select();
+        }
         $apps->filter(function($value){
             $value->logo = $value->logo ?: $value->app->logo;
             return $value;
@@ -224,8 +228,12 @@ class Account extends Common{
             $apps->save();
             return enjson(200,'成功续期一年',['url' => (string)url('account/index')]);
         }else{
-            $id = $this->request->param('id/d');
-            $apps = SystemApps::where(['tenant_id'=>$this->request->tenant->id,'id' => $id])->find();
+            if($this->request->tenant->parent_id){
+                $apps = SystemApps::where(['id'=>$this->request->tenant->parent_apps_id])->find();
+            }else{
+                $id = $this->request->param('id/d');
+                $apps = SystemApps::where(['tenant_id'=>$this->request->tenant->id,'id' => $id])->find();
+            }
             if(empty($apps)){
                 $this->error('未找到续期应用');
             }
@@ -370,16 +378,9 @@ class Account extends Common{
      * @param integer $title 用户ID
      */
     public function apps(){
-        if($this->request->tenant->parent_id){
-            $sql = SystemApps::with(['app'	=> function($query) {
-                $query->field('logo,id,appname');
-            }])->whereRaw('(id = '.$this->request->tenant->parent_apps_id.' and is_lock = 0) or (tenant_id = '.$this->request->tenant->id.' and is_lock = 0)');
-        }else{
-            $sql = SystemApps::with(['app'	=> function($query) {
-                $query->field('logo,id,appname');
-            }])->where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0]);
-        }
-        $apps = $sql->field('id,app_id,title,logo')->order('is_default desc,id desc')->select();
+        $apps = SystemApps::with(['app'	=> function($query) {
+            $query->field('logo,id,appname');
+        }])->where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0])->field('id,app_id,title,logo')->order('is_default desc,id desc')->select();
         $apps->filter(function($value){
             $value->logo = $value->logo ?: $value->app->logo;
             return $value;

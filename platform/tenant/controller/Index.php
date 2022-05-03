@@ -146,21 +146,19 @@ class Index extends Common
             $rel->save();
             if ($rel) {
                 $this->app->tenant->clearLogin();
-                //锁定过期应用
-                $apps_ids = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->whereTime('end_time','<=',time())->column('id');
-                if(!empty($apps_ids)){
-                    SystemApps::where(['id' => $apps_ids])->update(['is_lock' => 1]);
-                }
-                //父应用
-                $getApps = true;
+                //判断是否子帐号
                 if($rel->parent_id){
-                    if(SystemApps::where(['id' => $rel->parent_apps_id,'is_lock' => 0])->find()){
-                        $this->app->tenant->setApps($rel->parent_apps_id);
-                        $getApps = false;
+                    $parent_apps = SystemApps::where(['id' => $rel->parent_apps_id,'is_lock' => 0])->find();
+                    if(empty($parent_apps)){
+                        return enjson(403,'管理应用已到期或锁定,请联系主管理续费');
                     }
-                }
-                //我的应用
-                if($getApps){
+                    $this->app->tenant->setApps($rel->parent_apps_id);
+                }else{
+                    //锁定过期应用
+                    $apps_ids = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->whereTime('end_time','<=',time())->column('id');
+                    if(!empty($apps_ids)){
+                        SystemApps::where(['id' => $apps_ids])->update(['is_lock' => 1]);
+                    }
                     $weapp = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->find();
                     if($weapp){
                         $this->app->tenant->setApps($weapp->id);

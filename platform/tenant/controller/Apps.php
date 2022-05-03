@@ -24,7 +24,7 @@ class Apps extends Common{
         if(empty($tenant)){
             $this->jump('没有登录,禁止访问',(string)url('tenant/index/logout'));
         }
-        if($tenant->lock_config){
+        if($tenant->lock_config || $tenant->parent_id){
             $this->jump('没有权限访问应用配置功能');
         }
         $apps = app('tenant')->getApps();

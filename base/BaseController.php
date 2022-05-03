@@ -58,7 +58,7 @@ abstract class BaseController
     /**
      * 构造方法
      * @access public
-     * @param  App  $app  应用对象
+     * @param  App
      */
     public function __construct(App $app)
     {
@@ -69,13 +69,47 @@ abstract class BaseController
         $this->initialize();
     }
 
-    // 初始化
-    protected function initialize()
-    {
-
+    /**
+     * 初始化
+     * @return void
+     */
+    protected function initialize(){
+        //...控制器初始化方法
     }
     
-    //设置控制器常用参数
+    /**
+     * 控制器中添加中间件
+     * @param string|object $middleware
+     * @param ...$params
+     * @return objcet
+     */
+    protected function middleware($middleware, ...$params)
+    {
+        $options = [];
+        $this->middleware[] = [
+            'middleware' => [$middleware, $params],
+            'options'    => &$options,
+        ];
+        return new class($options) {
+            protected $options;
+            public function __construct(array &$options){
+                $this->options = &$options;
+            }
+            public function only($methods){
+                $this->options['only'] = is_array($methods) ? $methods : func_get_args();
+                return $this;
+            }
+            public function except($methods){
+                $this->options['except'] = is_array($methods) ? $methods : func_get_args();
+                return $this;
+            }
+        };
+    }
+
+    /**
+     * 设置控制器常用参数
+     * @return void
+     */
     public function initControllerParam()
     {
         $this->param = $this->request->param();
@@ -93,7 +127,12 @@ abstract class BaseController
         abort(404,'未找到你请求的URL "'.$method.'" 页面资源');
     }
 
-    //设置分页信息
+    /**
+     * 设置分页信息
+     * @param integer $num
+     * @param array $query
+     * @return array
+     */
     public function setPage(int $num = 20, array $query = []): array
     {
         return ['list_rows' => $num, 'query' => $query ?: $this->param]; //默认翻页参数
@@ -253,14 +292,11 @@ abstract class BaseController
                 $v->scene($scene);
             }
         }
-
         $v->message($message);
-
         // 是否批量验证
         if ($batch || $this->batchValidate) {
             $v->batch(true);
         }
-
         return $v->failException(true)->check($data);
     }
 }
