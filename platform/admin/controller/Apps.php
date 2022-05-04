@@ -125,15 +125,16 @@ class Apps extends Common{
         if(IS_AJAX){
             $phone = $this->request->param('phone/s');
             if(empty($phone)){
-                $condition  = [];
+                $sql = SystemTenant::where(['parent_id'=>0]);
             }else{
                 $is_mobile = Validate::rule('phone','mobile')->check(['phone' => $phone]);
-                if(!$is_mobile){
-                    return enjson(0);
+                if($is_mobile){
+                    $sql = SystemTenant::where(['phone_id' => $phone,'parent_id' => 0]);
+                }else{
+                    $sql = SystemTenant::where('phone_id|username', 'like','%'.$phone.'%','OR')->where(['parent_id' => 0]);
                 }
-                $condition  = ['phone_id'=>$phone];
             }
-            $list = SystemTenant::where($condition)->field('id,username,phone_id')->limit(10)->select();
+            $list = $sql->field('id,username,phone_id')->limit(10)->select();
             $list->filter(function($value){
                 $value->text = $value->username.'【'.$value->phone_id.'】';
                 return $value;

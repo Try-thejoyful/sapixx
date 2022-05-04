@@ -36,10 +36,9 @@
 Do('form','select','date',() => {
     $('#form').isForm();
     $('#selectTenant').select2({
-        language:{noResults:()=>{return"未找到结果,请输入租户手机号"}},
+        language:'zh-CN',
         ajax:{
-            url: "{:url('apps/tenant')}",
-            dataType: 'json',
+            url: "{:url('apps/tenant')}",delay:3    00,cache: true,
             data:(params)=>{return{phone:params.term}},
             processResults:(rel)=> {return {results: rel.data}}
         }
@@ -49,13 +48,12 @@ Do('form','select','date',() => {
         return '<div class="tile tile-centered"><div class="tile-icon"><img class="w20 rounded img-responsive" src="'+data.logo+'"></div><div class="tile-content"><div class="tile-title">'+data.title+' <span class="text-tiny">v'+data.var+'</span></div></div>'
     }
     $('#selectApp').select2({
-        language:{noResults:()=>{return"未找到结果"},inputTooShort:()=>{return"请输入应用名称"}},
+        language:'zh-CN',
         templateResult: format,
         templateSelection: format,
         escapeMarkup:(markup)=>{ return markup; }, 
         ajax:{
-            url: "{:url('apps/app')}",
-            dataType: 'json',
+            url: "{:url('apps/app')}",delay:300,cache: true,
             data:(params)=>{return{title:params.term}},
             processResults:(rel)=> {return {results: rel.data}}
         }

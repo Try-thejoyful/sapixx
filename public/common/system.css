@@ -52,3 +52,5 @@ body{background-color:var(--gray-2);color: var(--gray-8);}
 .login-footer{position:absolute;bottom: 0;left: 0px;right: 0;padding:20px;}
 /* UI样式重定义 */
 .card-footer .pagination{float:right;}
+.ui-img .card.card-sm .card-image,
+.ui-img-botton .card.card-sm .card-image{height: 110px;padding:0px;}

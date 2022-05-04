@@ -47,15 +47,15 @@ class App extends Common{
     public function edit(){
         if(IS_AJAX){
             $data = [
-                'id'            => $this->request->param('id/d',0),
-                'appname'       => strtolower($this->request->param('appname/s')),
-                'title'         => $this->request->param('title/s'),
-                'logo'          => $this->request->param('logo',''),
-                'about'         => $this->request->param('about'),
-                'expire_day'    => $this->request->param('expire_day/d'),
-                'price'         => $this->request->param('price/f',0),
-                'qrcode'        => $this->request->param('qrcode/s'),
-                'theme'         => $this->request->param('theme/a',[]),
+                'id'         => $this->request->param('id/d',0),
+                'appname'    => $this->request->param('appname/s'),
+                'title'      => $this->request->param('title/s'),
+                'logo'       => $this->request->param('logo',''),
+                'about'      => $this->request->param('about'),
+                'expire_day' => $this->request->param('expire_day/d'),
+                'price'      => $this->request->param('price/f',0),
+                'qrcode'     => $this->request->param('qrcode/s'),
+                'theme'      => $this->request->param('theme/a',[]),
             ];
             $this->validate($data,$data['id']?'App.edit':'App.install');
             if(isset(array_flip(FORBIDEN)[$data['appname']])){

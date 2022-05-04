@@ -76,15 +76,15 @@
     $.fn.appendImg = function (src) {
         var that = this;
         var input_name = $(this).attr('data-name');
-        var $file = '<div class="col col-auto ui-img mb-8 mt-8"><div class="card card-hover card-sm w160">'
-        +'<div class="card-image">'
+        var $file = '<div class="col col-auto ui-img mb-4 mt-4"><div class="card card-hover card-sm w120">'
+        +'<div class="card-image space space-align-center h80">'
         +'  <input class="ui-img-input" type="hidden" name="'+input_name+'[]" value="' + src + '" />'
-        +'  <img class="ui-img-set img-responsive img-width h100 img-fit-cover" src="' + src + '"/>'
+        +'  <img class="ui-img-set img-responsive img-width h80 img-fit-cover" src="' + src + '"/>'
         +'</div>'
         +'<div class="card-footer btn-group btn-group-block">'
-        +'  <button outline gray icon type="button" class="btn ui-img-left"><i class="icon bi-arrow-left"></i></button>'
-        +'  <button outline gray icon type="button" class="btn ui-img-right"><i class="icon bi-arrow-right"></i></button>'
-        +'  <button outline gray icon type="button" class="btn ui-img-del"><i class="icon bi-x-lg"></i></button>'
+        +'  <button outline gray icon type="button" class="btn btn-sm ui-img-left"><i class="icon bi-arrow-left"></i></button>'
+        +'  <button outline gray icon type="button" class="btn btn-sm ui-img-right"><i class="icon bi-arrow-right"></i></button>'
+        +'  <button outline gray icon type="button" class="btn btn-sm ui-img-del"><i class="icon bi-x-lg"></i></button>'
         +'</div>'
         +'</div></div>';
         $(that).prepend($file);

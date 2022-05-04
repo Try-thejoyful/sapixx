@@ -119,7 +119,7 @@ class SystemApp extends BaseModel{
             $data['id'] = $param['id'];
             return self::update($data);
         }else{
-            $data['appname']     = $param['appname'];
+            $data['appname']     = strtolower($param['appname']);
             $data['create_time'] = time();
             return self::create($data);
         }
