@@ -2,13 +2,22 @@
 branches: {
   }
 fileChange:
-  /runtime:
-    newFile: !uuid 'a22df5a55d5e2478b34f95b2991aa1a67536ca7d'
-    oldFile: !uuid '6d9901e25b382dd86c7c80b42b7e81ac9bc91ea0'
-  /runtime/README.md:
-    newFile: !uuid '56e319a16ae2e96a8a053ea46186b2dfef067747'
-    oldFile: !uuid '289150616914976771e6ecb8ea9e468a95c606fe'
-gitCommitId: !uuid 'ad4ded11df3970e490e258c93f9a8308c5212675'
+  /platform:
+    newFile: !uuid '451a4555719c82ceced7ca061c5dcd46a9c281bc'
+    oldFile: !uuid 'cd7a35fe81997493457112e895348e78fd87a6ad'
+  /platform/admin:
+    newFile: !uuid '13ae69a425d85b11c1eed5c367762ed131167e69'
+    oldFile: !uuid '244df14157346b5220c31c30000c750e0e850c10'
+  /platform/admin/view:
+    newFile: !uuid 'd30cbfef9e1fb7c29fff0f62924b992e7ba7ccb5'
+    oldFile: !uuid '4012df8a976152e849cfbabab7f4cc249ee119e4'
+  /platform/admin/view/apps:
+    newFile: !uuid '307cc33627b4ed665b271761c2d6d1c0661e2df7'
+    oldFile: !uuid '1ca52056cdc1c7e75de45bcfa53c0b77ed779656'
+  /platform/admin/view/apps/add.html:
+    newFile: !uuid 'b42ae73862ddfc63b7ec786d9e7dfe4a52401d35'
+    oldFile: !uuid '18e1f7b54bdb07b81b79c2e60b15ee4acc41da7c'
+gitCommitId: !uuid '5f054216222bdbc2db2fd03214f2a31f7a6a1aa0'
 renames: {
   }
-revisionId: 266
+revisionId: 267
