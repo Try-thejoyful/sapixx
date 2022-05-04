@@ -38,7 +38,7 @@ Do('form','select','date',() => {
     $('#selectTenant').select2({
         language:'zh-CN',
         ajax:{
-            url: "{:url('apps/tenant')}",delay:3    00,cache: true,
+            url: "{:url('apps/tenant')}",delay:300,cache: true,
             data:(params)=>{return{phone:params.term}},
             processResults:(rel)=> {return {results: rel.data}}
         }
