@@ -23,7 +23,7 @@
     <tbody>
         {foreach $list as $vo}
         <tr>
-            <td><i class="bi bi-phone text-large"></i> <a href="{:url('tenant/details',['id' => $vo.id])}">{$vo.phone_id}</a></td>
+            <td><i class="bi bi-phone text-large"></i><a href="{:url('tenant/details',['id' => $vo.id])}">{$vo.phone_id}</a></td>
             <td><a href="{:url('tenant/details',['id' => $vo.id])}">{$vo.username}</a></td>
             <td><span class="label {$vo.agent_id?'label-warning':''}">{$vo.agent?$vo.agent.title:'普通租户'}</span></td>
             <td><a class="act status status-{$vo.is_lock?'':'success'}" href="{:url('tenant/islock',['id'=>$vo.id])}" title="锁定/正常">{$vo.is_lock?'锁定':'正常'}</a></td>

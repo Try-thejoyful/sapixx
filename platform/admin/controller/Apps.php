@@ -154,7 +154,7 @@ class Apps extends Common{
             if(!empty($title)){
                 $condition[] = ['title','like','%'.$title.'%'];
             }
-            $list = SystemApp::where($condition)->field('id,title,appname')->limit(10)->select();
+            $list = SystemApp::where($condition)->field('id,title,appname,about')->limit(10)->select();
             $list->filter(function($value){
                 $value->text = $value->title;
                 $value->logo = $value->logo;

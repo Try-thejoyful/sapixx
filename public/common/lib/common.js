@@ -6,49 +6,31 @@
         $(this).on('pjax:start',NProgress.start).on('pjax:end',NProgress.done);
     };
     //列表全选
-    $.fn.checkAll = function (options,callback) {
+    $.fn.checkAll = function (options, callback) {
         var options = $.extend({checkboxAll:'thead input[type="checkbox"]',checkbox: 'tbody input[type="checkbox"]'},options);
-        this.each(function () {
-            var that = $(this);
-            var checkboxAll = that.find(options.checkboxAll);
-            var checkbox = that.find(options.checkbox);
-            checkboxAll.on("click", function () {
-                var isChecked = checkboxAll.prop("checked");
-                checkbox.prop("checked", isChecked);
-                var _num = 0, checkedArr = [];
-                checkbox.each(function () {
-                    if ($(this).prop("checked")) {
-                        checkedArr.push($(this).val());
-                        _num++;
-                    }
-                });
-                "function" == typeof callback && callback({number: _num,checkedArr: checkedArr});
+        $(this).click(function () {
+            var that = this;
+            $(options.checkbox).each(function () {
+                if ($(that).prop("checked")) {
+                    $(this).prop("checked",true)
+                } else {
+                    $(this).prop("checked",false)
+                }
             });
-            checkbox.on("click", function () {
-                var allLength = checkbox.length;
-                var checkedLength = checkbox.prop("checked").length;
-                    allLength == checkedLength ? checkboxAll.prop("checked", true) : checkboxAll.prop("checked", false);
-                var _num = 0, checkedArr = [];
-                checkbox.each(function () {
-                    if ($(this).prop("checked")) {
-                        checkedArr.push($(this).val());
-                        _num++;
-                    }
-                });
-                "function" == typeof callback && callback({number:_num,checkedArr:checkedArr});
-            });
-        });
+        })
     };
     //批量操作选择的表单
-    $.fn.multiAction = function (options) {
-        var options = $.extend({content:'确认执行操作?'}, options);
+    $.fn.multiAction = function (options,callback) {
+        var options = $.extend({post:true},options);
         $(this).click(function () {
             var ids = "";
             $("input:checkbox[name='ids[]']:checked").each(function() {
                ids += $(this).val() + ",";
             });
-            options.param = {ids:ids}
-            $(this).actUrl(options);
+            options.param = {ids:ids.slice(0,-1)}
+            options.follow = this;
+            $(this).requestUrl(options,callback);
+            return false;
         })
     };
     //随机字符串
@@ -72,7 +54,7 @@
         var options = $.extend({post:true,confirm:false},options);
         $(this).change(function () {
             if (!options.hasOwnProperty('param')) {
-                options.param = {id:$(this).attr('data-id'),sort:$(this).val()}
+                options.param = {id:!!$(this).attr('data-id')?$(this).attr('data-id'):$(this).attr('id'),sort:$(this).val()}
             }
             options.follow = this;
             $(this).requestUrl(options, callback);
@@ -81,15 +63,15 @@
     };
     //点击URL请求
     $.fn.actUrl = function (options,callback) {
-        var options = $.extend({confirm:true,post:false,param:{},content:'确认操作',text:'此修改将不可逆',callback:(rel) => {}}, options);
+        var options = $.extend({confirm:true},options);
         $(this).click(function () {
             options.follow = this;
             $(this).requestUrl(options,callback);
             return false;
         })
     };
-    $.fn.requestUrl = function (options, callback) {
-        var options = $.extend({confirm:true,post:false,param:{},content:'确认操作',text:'此修改将不可逆',callback:(rel) => {}}, options);
+    $.fn.requestUrl = function (options,callback) {
+        var options = $.extend({confirm:true,post:false,param:{},content:'确认操作',text:'此修改将不可逆'}, options);
             options.uri = options.hasOwnProperty('uri')?options.uri:(!!$(this).attr("url")?$(this).attr("url"):$(this).attr("href"))
         if (!options.hasOwnProperty('uri')) {
             parent.layer.notice('找不到请求的url',{skin:'error'})
@@ -142,7 +124,6 @@
                 }
             });
             return false;
-        
         })
     };
 })(jQuery);

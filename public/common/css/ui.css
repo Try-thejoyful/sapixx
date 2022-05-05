@@ -228,7 +228,7 @@ textarea.form-input,textarea.form-input.input-lg,textarea.form-input.input-sm{he
 .form-switch input:active+.form-icon::before{background:#f7f8f9}
 /* 表单组 */
 .input-group{display:-ms-flexbox;display:flex}
-.input-group .input-addon{background:var(--gray-2);color:var(--gray-10);padding: 4px 8px;font-size: 14px;line-height: 1.5715;border:1px solid transparent;display: table-cell;white-space:nowrap;vertical-align: middle;}
+.input-group .input-addon{background:var(--gray-3);color:var(--gray-9);padding: 4px 8px;font-size: 14px;line-height: 1.5715;border:1px solid transparent;display: table-cell;white-space:nowrap;vertical-align: middle;}
 .input-group .form-input,.input-group .form-select{-ms-flex:1 1 auto;flex:1 1 auto;width:1%}
 .input-group .form-input:first-child:not(:last-child),.input-group .form-select:first-child:not(:last-child),.input-group .input-addon:first-child:not(:last-child),.input-group .btn:first-child:not(:last-child){border-bottom-right-radius:0;border-top-right-radius:0;}
 .input-group .form-input:not(:first-child):not(:last-child),.input-group .form-select:not(:first-child):not(:last-child),.input-group .input-addon:not(:first-child):not(:last-child),.input-group .btn:not(:first-child):not(:last-child){border-radius:0;}
@@ -264,17 +264,17 @@ input.disabled+.form-icon,input:disabled+.form-icon{background:var(--gray-2);col
 .form-input.form-error:hover,.form-select.form-errorr:hover{background:var(--red-2);}
 .form-input.form-error:focus,.form-select.form-errorr:focus{border-color:var(--red-6);background:var(--color-white);}
 .form-switch.form-error input:checked+.form-icon{background:var(--red-6);border-color:var(--red-6)}
-.input-addon.form-error{background: var(--red-1);}
+.input-addon.form-error{background: var(--red-2);}
 .form-input.form-warning,.form-select.form-warning{background: var(--orange-1);color: var(--orange-9);}
 .form-input.form-warning:hover,.form-select.form-warning:hover{background:var(--orange-2);}
 .form-input.form-warning:focus,.form-select.form-warning:focus{border-color:var(--orange-6);background:var(--color-white);}
 .form-switch.form-warning input:checked+.form-icon{background:var(--orange-6);border-color:var(--orange-6)}
-.input-addon.form-warning{background: var(--orange-1);}
+.input-addon.form-warning{background: var(--orange-2);}
 .form-input.form-success,.form-select.form-success{background: var(--green-1);color: var(--green-9);}
 .form-input.form-success:hover,.form-select.form-success:hover{background:var(--green-2);}
 .form-input.form-success:focus,.form-select.form-success:focus{border-color:var(--green-6);background:var(--color-white);}
 .form-switch.form-success input:checked+.form-icon{background:var(--green-6);border-color:var(--green-6)}
-.input-addon.form-success{background: var(--green-1);}
+.input-addon.form-success{background: var(--green-2);}
 /* 表单大小 */
 .form-sm .icon{font-size: 12px;}
 .form-sm .btn{height: 28px;padding: 0 16px;font-size: 14px;}

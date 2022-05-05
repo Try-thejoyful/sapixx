@@ -45,7 +45,7 @@ Do('form','select','date',() => {
     })
     function format(data) {
         if (!data.id) return data.text;
-        return '<div class="tile tile-centered"><div class="tile-icon"><img class="w20 rounded img-responsive" src="'+data.logo+'"></div><div class="tile-content"><div class="tile-title">'+data.title+' <span class="text-tiny">v'+data.var+'</span></div></div>'
+        return '<div class="tile tile-centered"><div class="tile-icon"><img class="w40 rounded img-responsive" src="'+data.logo+'"></div><div class="tile-content"><div class="tile-title">'+data.title+' <span class="text-tiny">v'+data.var+'</span><div class="text-gray">'+data.about+'</div></div></div>'
     }
     $('#selectApp').select2({
         language:'zh-CN',
