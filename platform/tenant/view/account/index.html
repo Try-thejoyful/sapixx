@@ -164,7 +164,7 @@
 Do('base',function(){
     $('.act').actUrl({text:'确定设置为默认应用?'})
     $('.manage').actUrl({text:'你确定要管理这个应用?'},(rel) =>{
-        204==rel.code&&parent.window.location.reload();
+        parent.window.location.reload();
     })
 })
 </script>

@@ -35,8 +35,8 @@ body{background-color:var(--gray-2);color: var(--gray-8);}
 .layoutBar.show{display: block!important;}
 .layoutBar .layoutConsole{position: relative;height:70px;padding:10px;}
 .layoutBar .layoutNav ul{width: 100%;}
-.layoutBar .layoutNav li{border-radius:2px;cursor:pointer;text-align: center;padding:4px 0px;margin:1px 0px;color:var(--color-white);line-height:1.5;}
-.layoutBar .layoutNav li .icon{font-size:22px}
+.layoutBar .layoutNav li{border-radius:2px;cursor:pointer;text-align: center;padding:4px 0px;margin-bottom:8px;color:var(--color-white);line-height:1.5;}
+.layoutBar .layoutNav li .icon{font-size:20px}
 .layoutBar .layoutNav li:hover,.layoutBar .layoutNav li.focus{background:var(--gray-7);}
 /* 切换应用 */
 .change-app{position:absolute;top:34px;z-index:99999;background-color: var(--color-white);border:1px var(--gray-2) solid;padding:16px;width:35rem;}

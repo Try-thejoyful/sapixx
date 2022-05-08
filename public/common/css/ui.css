@@ -611,10 +611,10 @@ progress[danger]:indeterminate{background:#eef0f3 linear-gradient(to right,var(-
 .space-vertical.space-lg  > div{margin-bottom: 16px!important;}
 .space-vertical.space-sm  > div{margin-bottom: 4px!important;}
 /* 图片展示方式 */
-.img-responsive{display:block;height:auto;max-width:100%}
+.img-responsive{display:block;height:auto;max-width:100%}   /*图像将随父大小一起缩放*/
 .img-width{width:100%;}
-.img-fit-cover{object-fit:cover}
-.img-fit-contain{object-fit:contain}
+.img-fit-cover{object-fit:cover}  /*保持原有尺寸比例。但部分内容可能被剪切*/
+.img-fit-contain{object-fit:contain} /*保持原有尺寸比例。内容被缩放*/
 /* 内距 */
 .p-0{padding:0px!important}.pb-0{padding-bottom:0px!important}.pl-0{padding-left:0px!important}.pr-0{padding-right:0px!important}.pt-0{padding-top:0px!important}.px-0{padding-left:0px!important;padding-right:0px!important}.py-0{padding-bottom:0px!important;padding-top:0px!important}
 .p-4{padding:4px!important}.pb-4{padding-bottom:4px!important}.pl-4{padding-left:4px!important}.pr-4{padding-right:4px!important}.pt-4{padding-top:4px!important}.px-4{padding-left:4px!important;padding-right:4px!important}.py-4{padding-bottom:4px!important;padding-top:4px!important}
@@ -703,7 +703,7 @@ a.text-error:visited{color:var(--red-6)}
 .d-inline-block{display:inline-block!important}
 .d-flex{display:-ms-flexbox;display:flex}
 .d-inline-flex{display:-ms-inline-flexbox;display:inline-flex}
-.d-hide,.d-none{display:none!important}
+.d-hide{display:none}.d-none{display:none!important}
 .d-visible{visibility:visible!important}
 .d-invisible{visibility:hidden!important}
 .text-hide{background:0;border:0;color:transparent;font-size:0;line-height:0;text-shadow:none}

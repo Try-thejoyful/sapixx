@@ -32,8 +32,8 @@ html #layuicss-layer{display:none;position:absolute;width:1989px}
 @keyframes layer-shake{0%,100%{-webkit-transform:translateX(0);-ms-transform:translateX(0);transform:translateX(0)}10%,30%,50%,70%,90%{-webkit-transform:translateX(-10px);-ms-transform:translateX(-10px);transform:translateX(-10px)}20%,40%,60%,80%{-webkit-transform:translateX(10px);-ms-transform:translateX(10px);transform:translateX(10px)}}
 .layer-anim-06{-webkit-animation-name:layer-shake;animation-name:layer-shake}
 /* 标题栏 */
-.layui-layer-title{min-height: 20px;padding:10px 50px 10px 10px;border-bottom:1px solid #eeeeee;font-size:14px;color:#323130;overflow:hidden;border-radius:6px 6px 0 0}
-.layui-layer-setwin{position:absolute;right:15px;top:10px;font-size:0;line-height:initial}
+.layui-layer-title{min-height: 20px;padding:16px 50px 16px 16px;border-bottom:1px solid #eeeeee;font-size:14px;color:#323130;overflow:hidden;border-radius:6px 6px 0 0}
+.layui-layer-setwin{position:absolute;right:15px;top:20px;font-size:0;line-height:initial}
 .layui-layer-setwin a{position:relative;width:16px;height:16px;margin-left:10px;font-size:12px;_overflow:hidden}
 .layui-layer-setwin .layui-layer-min cite{position:absolute;width:14px;height:2px;left:0;top:50%;margin-top:-1px;background-color:#2e2d3c;cursor:pointer;_overflow:hidden}
 .layui-layer-setwin .layui-layer-min:hover cite{background-color:#2d93ca}
@@ -47,7 +47,7 @@ html #layuicss-layer{display:none;position:absolute;width:1989px}
 .layui-layer-setwin .layui-layer-close2:hover{opacity:.7}
 /* 按钮栏 */
 .layui-layer-btn{text-align:right;pointer-events:auto;user-select:none; padding: 0 15px 12px; }
-.layui-layer-btn a{font-size: 14px;height:32px;line-height:32px;margin-left:8px;padding:0 16px;border:none;background-color:#f2f3f5;color:#4e5969;border-radius:6px;font-weight:400;cursor:pointer;text-decoration:none}
+.layui-layer-btn a{font-size: 14px;height:32px;line-height:32px;margin-left:8px;padding:0 16px;border:none;background-color:#f2f3f5;color:#4e5969;border-radius:2px;font-weight:400;cursor:pointer;text-decoration:none}
 .layui-layer-btn a:hover{opacity:.8;}
 .layui-layer-btn a:active{opacity:.8}
 .layui-layer-btn .layui-layer-btn0{border-color:#4080ff;background-color:#4080ff;color:#fff}

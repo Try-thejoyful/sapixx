@@ -41,7 +41,7 @@
 {{each data value}}
 <div class="accordion">
     <input hidden type="checkbox" id="accordion-{{$index}}" name="accordion-checkbox" {{$index == 0? 'checked':''}}>
-    <label class="accordion-header c-hand text-bold" for="accordion-{{$index}}"><i class="icon bi-{{value.icon}} icon-2x"></i><span>{{value.name}}</span></label>
+    <label class="accordion-header c-hand text-bold" for="accordion-{{$index}}"><i class="icon bi-{{value.icon}}"></i><span>{{value.name}}</span></label>
     <div class="accordion-body">
         <ul class="menu">{{each value.menu rs}}<li class="menu-item"><a target="iframe" href="{{rs.url}}">{{rs.name}}</a></li>{{/each}}</ul>
     </div>
@@ -51,7 +51,7 @@
 <script id="siderbar" type="text/html">
 <ul class="space space-vertical space-justify-center">
     {{each data rs}}
-    <li @click="sider('{{rs.anchor}}')" :class="menu=='{{rs.anchor}}'?'focus':'hidden'"><i class="icon icon-2x bi-{{rs.icon}} mr-4"></i><p>{{rs.name}}</p></li>
+    <li @click="sider('{{rs.anchor}}')" :class="menu=='{{rs.anchor}}'?'focus':'hidden'"><i class="icon icon-1x bi-{{rs.icon}}"></i><p>{{rs.name}}</p></li>
     {{/each}}
 </ul>
 </script>
