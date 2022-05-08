@@ -34,6 +34,7 @@ class Tenant extends Common{
             $condition[] = ['phone_id','=',$keyword];
         }
         $view['list'] = SystemTenant::withCount('apps')->where($condition)->order('id desc')->paginate($this->pages);
+        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'租户管理','url' => (string)url('tenant/index')]];
         return view()->assign($view);   
     }
 
@@ -65,7 +66,7 @@ class Tenant extends Common{
         }else{
             $view['info']  = SystemTenant::where(['id'=>$this->request->param('id/d',0)])->find();
             $view['agent'] = SystemAgent::order('id desc')->field('id,title')->select();
-            $view['breadcrumb'] = [['name' =>'租户管理'],['name' =>'租户列表','url' => (string)url('tenant/index')]];
+            $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'租户管理','url' => (string)url('tenant/index')],['name' =>'添加/编辑']];
             return view()->assign($view);
         }
     }
@@ -102,7 +103,7 @@ class Tenant extends Common{
             $condition[] = ['money',$money == 1?'>':'<',0];
         }
         $view['bill']       = SystemTenantBill::where($condition)->order('id desc')->paginate($this->pages);
-        $view['breadcrumb'] = [['name' =>'租户管理'],['name' =>'租户列表','url' => (string)url('tenant/index')],['name' =>'租户账单']];
+        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'租户管理','url' => (string)url('tenant/index')],['name' =>'租户详情']];
         return view()->assign($view);
     }
 

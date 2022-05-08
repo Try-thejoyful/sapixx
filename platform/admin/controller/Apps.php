@@ -41,6 +41,7 @@ class Apps extends Common{
             return $value;
         });
         $view['list'] = $list;
+        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'租户应用']];
         return view()->assign($view);
     }   
 
@@ -71,7 +72,7 @@ class Apps extends Common{
             SystemApps::create($data);
             return enjson(200,['url' => (string)url('apps/index')]);
         }else{
-            $view['breadcrumb'] = [['name' =>'租户管理'],['name' =>'租户应用','url' => (string)url('apps/index')]];
+            $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'租户应用','url' => (string)url('apps/index')],['name' =>'创建应用']];
             return view()->assign($view);
         }
     }   

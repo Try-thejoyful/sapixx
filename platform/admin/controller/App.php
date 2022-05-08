@@ -23,6 +23,7 @@ class App extends Common{
     public function index(int $lock = 0){
         $view['list']   = SystemApp::where(['is_lock' => $lock])->order('sort desc,id desc')->paginate($this->pages);
         $view['offapp'] = SystemApp::offApp(); //未安装的APP
+        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用中心','url'=> (string)url('app/index')]];
         return view()->assign($view);
     }
 
@@ -37,7 +38,7 @@ class App extends Common{
             return $value;
         });
         $view['apps'] = $apps;
-        $view['breadcrumb'] = [['name' =>'控制面板'],['name' =>'应用中心','url'=> (string)url('app/index')],['name' =>'应用租户']];
+        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用中心','url'=> (string)url('app/index')],['name' =>'租户应用']];
         return view()->assign($view);
     }
     
@@ -64,7 +65,7 @@ class App extends Common{
             SystemApp::edit($data);
             return enjson(200,['url' => (string)url('app/index')]);
         }else{
-            $view['breadcrumb'] = [['name' =>'控制面板'],['name' =>'应用中心','url' => (string)url('app/index')]];
+            $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用中心','url' => (string)url('app/index')],['name' =>'创建设置']];
             $view['info'] = SystemApp::where(['id' => $this->request->param('id/d')])->find();
             return view()->assign($view);
         }

@@ -17,6 +17,7 @@ class Admin extends Common{
      */
     public function index(){
         $view['list']  = SystemAdmin::order('id desc')->select();
+        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'帐号管理','url' => (string)url('admin/index')]];
         return view()->assign($view);
     }
 
@@ -42,7 +43,7 @@ class Admin extends Common{
             return enjson(0);
         }else{
             $view['info']       = SystemAdmin::where(['id' => $this->request->param('id/d',0)])->find();
-            $view['breadcrumb'] = [['name' =>'控制面板'],['name' =>'帐号管理','url' => (string)url('admin/index')]];
+            $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'帐号管理','url' => (string)url('admin/index')],['name' =>'创建编辑']];
             return view()->assign($view);
         }
     }

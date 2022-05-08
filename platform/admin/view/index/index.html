@@ -4,9 +4,9 @@
     <div id="header" class="shadow-sm space space-align-center col">
         <div class="col-auto"><div class="layoutLogo"></div></div>
         <div class="col" x-data="showapp({$app?'false':'true'})" int>
-            <button @click="open" id="sidebar" class="btn tips tips-right" x-bind:data-tips="text" icon>
-                <template x-if="show"><i class="icon bi-house icon-2x"></i></template>
-                <template x-if="!show"><i class="icon bi-app-indicator icon-2x"></i></template>
+            <button @click="open" id="sidebar" class="btn tips tips-right" icon>
+                <template x-if="show"><i class="icon bi-house icon-3x"></i></template>
+                <template x-if="!show"><i class="icon bi-layout-sidebar icon-2x"></i></template>
             </button>
         </div>
         <div class="col-auto">
@@ -40,13 +40,12 @@
 Do('http',() => {
     getMenu(0);
 })
-function showapp(shwo) {
-    return {show:shwo,text:'应用管理',open() {
-        if(shwo){
+function showapp(show) {
+    return {show:show,open() {
+        if(show){
             window.location.reload()
         }else{
             this.show = !this.show;
-            this.text = this.show?'平台管理':'应用管理';
             this.show === true? getMenu(1): getMenu(0);
         }
     }}

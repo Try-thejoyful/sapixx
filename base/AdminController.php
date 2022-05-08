@@ -7,6 +7,7 @@
  * 后台管理基础控制器
  */
 namespace base;
+use think\facade\View;
 
 class AdminController extends BaseController{
 
@@ -22,5 +23,16 @@ class AdminController extends BaseController{
         }else{
             $this->error('Not Found',404);
         }
+    }
+
+   /**
+     * 面包屑导航
+     * 在控制器方法使用 $this->bread([['name'=>'名称',url=>'连接']]);
+     */
+    protected function bread(array $bread = []){ 
+        if($this->app->admin->getApp()){
+            array_unshift($bread,['name'=> $this->app->admin->getApp('title'),'icon' =>'house']);
+        }
+        View::assign(['breadcrumb' => $bread]);
     }
 }

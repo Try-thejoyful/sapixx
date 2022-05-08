@@ -53,7 +53,7 @@ class TenantController extends BaseController
      */
     protected function bread(array $bread = []){ 
         if($this->app->tenant->getApps()){
-            array_unshift($bread,['name'=> $this->app->tenant->getApps('title'),'icon' =>'house','url'=>(string)url('tenant/apps/index')]);
+            array_unshift($bread,['name'=> $this->app->tenant->getApps('title'),'icon' =>'house','url'=>(string)url('tenant/index/welcome')]);
         }
         View::assign(['breadcrumb' => $bread]);
     }

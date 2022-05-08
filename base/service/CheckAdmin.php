@@ -94,13 +94,17 @@ class CheckAdmin
      * 获取管理应用信息
      * @return void
      */
-    public function getApp()
+    public function getApp($param = '')
     {
         if (Session::has($this->app_session)) {
             $app = Code::de(Session::get($this->app_session),$this->app_session_key);
             if ($app) {
-                $app = json_decode($app);
-                return SystemApp::where(['id' => $app->appid])->find();
+                $app  = json_decode($app);
+                $rel = SystemApp::where(['id' => $app->appid])->find();
+                if($rel && $param){
+                    return $rel->getAttr($param);
+                }
+                return $rel;
             }
             return false;
         }

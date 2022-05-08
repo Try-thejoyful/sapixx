@@ -19,6 +19,7 @@ class Agent extends Common{
      */
     public function index(){
         $view['list'] = SystemAgent::withCount('tenant')->order('id desc')->paginate($this->pages);
+        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'代理管理','url' => (string)url('agent/index')]];
         return view()->assign($view);
     }
 
@@ -41,7 +42,7 @@ class Agent extends Common{
             return enjson(200,['url' => (string)url('agent/index')]);
         }else{
             $view['info'] = SystemAgent::where(['id' => $id])->find();
-            $view['breadcrumb'] = [['name' =>'控制面板'],['name' =>'代理管理','url' => (string)url('agent/index')]];
+            $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'代理管理','url' => (string)url('agent/index')],['name' =>'创建编辑']];
             return view()->assign($view);
         }
     }
