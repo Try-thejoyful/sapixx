@@ -62,6 +62,6 @@ class BaseModel extends \think\Model
      * @return void
      */
     public function user(){
-        return $this->hasOne('base\model\SystemUser','id','uid')->field(['id','apps_id','invite_code','phone','nickname','face']);
+        return $this->hasOne('base\model\SystemUser','id','uid')->field(['id','apps_id','invite_code','phone','nickname','face'])->append(['as_phone']);
     }
 }

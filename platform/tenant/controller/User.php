@@ -41,6 +41,27 @@ class User extends Common
     }
 
     /**
+     * 弹窗选择用户
+     * @return void
+     */
+    public function selectWin(){
+        if(IS_POST){
+            $ids = $this->request->param('ids/s');
+            if(empty($ids)){
+                return enjson(403,'没有选择任何用户');
+            }else{
+                return enjson(204,['uid' => $ids]);
+            }
+        }else{
+            $keyword = $this->request->param('keyword/s');
+            $page    = $this->request->param('page/d',1);
+            $view['list']    = SystemUser::apps()->withSearch(['keyword'],['keyword' => $keyword])->where(['is_delete' => 0,'is_lock'=> 0])->append(['as_phone'])->page($page,6)->select();
+            $view['keyword'] = $keyword;
+            return view()->assign($view);
+        }
+    }
+
+    /**
      * 编辑用户
      * @access public
      */

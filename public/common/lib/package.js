@@ -23,7 +23,7 @@ Do.add('form',{path : package + 'form/form.js',type:'js',requires:['layer','jque
 //菜单
 Do.add('menucss',{path : package + 'select-menu/selectmenu.css',type : 'css'});
 Do.add('menu', { path: package + 'select-menu/selectmenu.min.js', type: 'js', requires: ['menucss'] });
-
+//selec2
 Do.add('selectcss', { path: package + 'select2/select2.css', type: 'css' });
 Do.add('select2', { path: package + 'select2/select2.min.js', type: 'js' });
 Do.add('select-zh-CN', { path: package + 'select2/select2.js', type: 'js'});
@@ -38,4 +38,6 @@ Do.add('ztree',{path : package + 'ztree/jquery.ztree.min.js',requires:['ztree_cs
 //二维码
 Do.add('qrcode', { path: package + 'qrcode/qrcode.min.js', type: 'js' });
 //DatePicker
-Do.add('date',{path : package + 'date/laydate.js'});
+Do.add('date', { path: package + 'date/laydate.js' });
+//多级联动
+Do.add('linkage', { path: package + 'linkage/jquery.select.js' });
