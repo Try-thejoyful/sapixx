@@ -10,7 +10,7 @@
 > 官方文档：<https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter3_1_1.shtml>
 
 ```php
-$response = $app->getClient()->post("v3/pay/transactions/jsapi", [
+$response = $app->getClient()->postJson("v3/pay/transactions/jsapi", [
    "mchid" => "1518700000", // <---- 请修改为您的商户号
    "out_trade_no" => "native12177525012012070352333'.rand(1,1000).'",
    "appid" => "wx6222e9f48a0xxxxx", // <---- 请修改为服务号的 appid
@@ -35,7 +35,7 @@ $response = $app->getClient()->post("v3/pay/transactions/jsapi", [
     <summary>Native 下单</summary>
 
 ```php
-$response = $app->getClient()->post('pay/transactions/native', [
+$response = $app->getClient()->postJson('v3/pay/transactions/native', [
     'mchid' => (string)$app->getMerchant()->getMerchantId(),
     'out_trade_no' => 'native20210720xxx',
     'appid' => 'wxe2fb06xxxxxxxxxx6',
@@ -47,7 +47,7 @@ $response = $app->getClient()->post('pay/transactions/native', [
     ]
 ]);
 
-print_r($response->toArray());
+print_r($response->toArray(false));
 ```
 </details>
 
@@ -58,7 +58,7 @@ print_r($response->toArray());
 ```php
 
 $outTradeNo = 'native20210720xxx';
-$response = $app->getClient()->get("pay/transactions/out-trade-no/{$outTradeNo}", [
+$response = $app->getClient()->get("v3/pay/transactions/out-trade-no/{$outTradeNo}", [
     'query'=>[
         'mchid' =>  $app->getMerchant()->getMerchantId()
     ]

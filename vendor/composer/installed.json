@@ -4905,17 +4905,17 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.4.0",
-            "version_normalized": "6.4.0.0",
+            "version": "6.5.0",
+            "version_normalized": "6.5.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/w7corp/easywechat.git",
-                "reference": "d20f6ae1881069cd82b63b053e4daec69a392e91"
+                "reference": "d8364bdcfea8a10bfe8f784b56b8327e11d16da9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/d20f6ae1881069cd82b63b053e4daec69a392e91",
-                "reference": "d20f6ae1881069cd82b63b053e4daec69a392e91",
+                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/d8364bdcfea8a10bfe8f784b56b8327e11d16da9",
+                "reference": "d8364bdcfea8a10bfe8f784b56b8327e11d16da9",
                 "shasum": ""
             },
             "require": {
@@ -4949,7 +4949,7 @@
                 "phpunit/phpunit": "^9.5",
                 "symfony/var-dumper": "^5.2"
             },
-            "time": "2022-04-10T13:48:04+00:00",
+            "time": "2022-05-10T13:48:19+00:00",
             "type": "library",
             "extra": {
                 "hooks": {
@@ -4995,7 +4995,7 @@
             ],
             "support": {
                 "issues": "https://github.com/w7corp/easywechat/issues",
-                "source": "https://github.com/w7corp/easywechat/tree/6.4.0"
+                "source": "https://github.com/w7corp/easywechat/tree/6.5.0"
             },
             "funding": [
                 {

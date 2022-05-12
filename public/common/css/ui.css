@@ -706,6 +706,7 @@ a.text-error:visited{color:var(--red-6)}
 .d-hide{display:none}.d-none{display:none!important}
 .d-visible{visibility:visible!important}
 .d-invisible{visibility:hidden!important}
+.box-visible{overflow:visible!important}
 .text-hide{background:0;border:0;color:transparent;font-size:0;line-height:0;text-shadow:none}
 .text-assistive{border:0;clip:rect(0,0,0,0);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}
 /* 位置定义 */
