@@ -5,9 +5,9 @@
             param = $.extend(param,options); 
         }
         return this.each(function () {
-            //查找表单中的对象
             $(".ui-date").length > 0 && $(this).find('.ui-date').inputDate()   //时间选择器
             $(".ui-datetime").length > 0 && $(this).find('.ui-datetime').inputDateTime()  //时间选择器
+            $(".ui-editor").length > 0 && $(this).find('.ui-editor').editor()  //kindeditor编辑器
             $(this).validator({focusCleanup:true,valid:function (form) {
                 var that = this, index = window.hasOwnProperty('name') ? parent.layer.getFrameIndex(window.name) : 0;
                 that.holdSubmit();
@@ -79,6 +79,18 @@
     $.fn.inputDateTime = function () {
         return this.each(function () {
             laydate.render({elem:this,'type':'datetime'});
+        });
+    };
+    //编辑器
+    $.fn.editor = function (uploads){
+        return this.each(function () {
+            var uploadJson = !!$(this).attr("url") ? $(this).attr("url") : location.origin + '/tenant/upload'
+            var editorConfig = {minWidth:750,minHeight:200,uploadJson: uploadJson,urlType: "domain",width:'100%',height: '250px',themeType: 'simple',filePostName:'file',
+                items:['fontname', 'fontsize','formatblock','|','forecolor','hilitecolor','bold','italic','underline','removeformat','|','justifyleft','justifycenter','justifyright','insertorderedlist',
+                'insertunorderedlist', '|','image','|','link','unlink','|','clearhtml','quickformat','|','source','fullscreen'],
+                afterBlur: function () { this.sync() }
+            };
+            KindEditor.create(this, editorConfig);
         });
     };
 })(jQuery);

@@ -14,8 +14,7 @@ Do.add('template', {path : package+'art-template/template-web.js',type:'js'});
 Do.add('request', {path : package+'http/http.min.js',type:'js',});
 Do.add('http', {path : package+'http/request.js',type:'js',requires:['request','template','layer']});
 //请求
-Do.add('pjax', { path: package+'jquery.pjax.js', type: 'js'});
-Do.add('base',{path : package+'common.js',type:'js',requires: ['pjax','http']});
+Do.add('base',{path : package+'common.js',type:'js',requires: ['http']});
 //表单
 Do.add('validator',{path : package + 'form/validator.js?local=zh-CN',type:'js'});
 Do.add('jquery.form', {path: package + 'form/jquery.form.js',type: 'js'});
@@ -41,3 +40,7 @@ Do.add('qrcode', { path: package + 'qrcode/qrcode.min.js', type: 'js' });
 Do.add('date', { path: package + 'date/laydate.js' });
 //多级联动
 Do.add('linkage', { path: package + 'linkage/jquery.select.js' });
+//编辑器
+Do.add('editor', { path: package + 'editor/kindeditor.js' });
+// Do.add('editorcss',{path : package + 'editor/style.css',type : 'css'});
+// Do.add('editor', { path: package + 'editor/wangeditor.js', type: 'js',requires: ['editorcss']});
