@@ -85,9 +85,9 @@
     $.fn.editor = function (uploads){
         return this.each(function () {
             var uploadJson = !!$(this).attr("url") ? $(this).attr("url") : location.origin + '/tenant/upload'
-            var editorConfig = {minWidth:750,minHeight:200,uploadJson: uploadJson,urlType: "domain",width:'100%',height: '250px',themeType: 'simple',filePostName:'file',
-                items:['fontname', 'fontsize','formatblock','|','forecolor','hilitecolor','bold','italic','underline','removeformat','|','justifyleft','justifycenter','justifyright','insertorderedlist',
-                'insertunorderedlist', '|','image','|','link','unlink','|','clearhtml','quickformat','|','source','fullscreen'],
+            var editorConfig = { langType:'zh_CN',minWidth:750,minHeight:350,uploadJson: uploadJson,urlType: "domain",width:'100%',height: '250px',themeType: 'simple',filePostName:'file',
+                items:['formatblock', 'fontsize','|','forecolor','hilitecolor','bold','italic','underline','|','justifyleft','justifycenter','justifyright','insertorderedlist',
+                'insertunorderedlist', '|','link','insertimages','|','removeformat','clearhtml','source','|','fullscreen'],
                 afterBlur: function () { this.sync() }
             };
             KindEditor.create(this, editorConfig);
