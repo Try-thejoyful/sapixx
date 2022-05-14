@@ -3,87 +3,96 @@ branches: {
   }
 fileChange:
   /public:
-    newFile: !uuid '25f8095a89d42a0911c92c7203c170196a407123'
-    oldFile: !uuid 'd8125e11fcff511a45c4a1242a0229c9a99c4a99'
+    newFile: !uuid '04e7cb5754b010f51b0a1c68e02a4aa1ae96765e'
+    oldFile: !uuid '25f8095a89d42a0911c92c7203c170196a407123'
   /public/common:
-    newFile: !uuid '62a6c4255374f5ea48388160c81425cfbe26dcbb'
-    oldFile: !uuid '03f605a79a326c6c3b928134dc321ad718482361'
+    newFile: !uuid '4211cdb6866461d1b3c2e1b4b542a7856ba0e1c2'
+    oldFile: !uuid '62a6c4255374f5ea48388160c81425cfbe26dcbb'
   /public/common/lib:
-    newFile: !uuid '7e68b87e185ea38ce15b664c592abdddaf6bfedd'
-    oldFile: !uuid 'fe5394439159ceb0f999bd7b151928e7378cc3b5'
+    newFile: !uuid 'fb3a5dba463550e4ba7d03a4bc5adf21b60e943f'
+    oldFile: !uuid '7e68b87e185ea38ce15b664c592abdddaf6bfedd'
   /public/common/lib/editor:
-    newFile: !uuid '7b5d50a2156bfd5e5783d4f7294a53b6cb793fe8'
-    oldFile: null
-  /public/common/lib/editor/kindeditor-all.js:
-    newFile: !uuid '72f3b99da85c8e1924aed47fa6d7c9ebb50567b9'
-    oldFile: null
+    newFile: !uuid '5b88efe89094387e106fdc83471474db75e05ad7'
+    oldFile: !uuid '7b5d50a2156bfd5e5783d4f7294a53b6cb793fe8'
   /public/common/lib/editor/kindeditor.js:
-    newFile: !uuid 'fb6da4154eb824278df34e49e53e19929c5c45b4'
-    oldFile: null
+    newFile: !uuid 'ae7d94e42e6770ca9ffbe7777f6c0fdafefb8887'
+    oldFile: !uuid 'fb6da4154eb824278df34e49e53e19929c5c45b4'
   /public/common/lib/editor/lang:
-    newFile: !uuid '24ae7fd07316da5c3f7b95ec5b6c0141bdf8ec50'
-    oldFile: null
+    newFile: !uuid '28188103c423a816731667431f37cea5c0723dac'
+    oldFile: !uuid '24ae7fd07316da5c3f7b95ec5b6c0141bdf8ec50'
   /public/common/lib/editor/lang/zh_CN.js:
-    newFile: !uuid '8875d01744b95b55a5c2e71614e2d0c8e75b91d2'
-    oldFile: null
+    newFile: !uuid '5537b2a3ee3495144c3362a5e85ccaa75e865f1c'
+    oldFile: !uuid '8875d01744b95b55a5c2e71614e2d0c8e75b91d2'
   /public/common/lib/editor/plugins:
-    newFile: !uuid '38d7af44c6b3e890e189397a4dee839f70a38865'
+    newFile: !uuid '0f910d80059a9e907962bd5fd85bd5e4d5f3fad4'
+    oldFile: !uuid '38d7af44c6b3e890e189397a4dee839f70a38865'
+  /public/common/lib/editor/plugins/insertimages:
+    newFile: !uuid '8e2ad3e29b467bda267e92e08a5082848c780c23'
     oldFile: null
-  /public/common/lib/editor/plugins/image:
-    newFile: !uuid '3eed664df021f62c384bd9f64db2acc163799fe8'
+  /public/common/lib/editor/plugins/insertimages/images:
+    newFile: !uuid '85fc0fa0695d990c095117ce6e5f0f613a49f836'
     oldFile: null
-  /public/common/lib/editor/plugins/image/image.js:
-    newFile: !uuid 'd8f72bc22dbee6d289e48334e61cbbbb131f6458'
+  /public/common/lib/editor/plugins/insertimages/images/Moxie.swf:
+    newFile: !uuid '4e82d8ea4f6f23f32e3dd058d2ffdb48b21e920a'
     oldFile: null
-  /public/common/lib/editor/plugins/image/images:
-    newFile: !uuid 'd6e9ef9b5d44f4f64b11ee47ae5e90c591084f1a'
+  /public/common/lib/editor/plugins/insertimages/images/Moxie.xap:
+    newFile: !uuid '70ef069dad67effad3032a5537a3746fa09ebb4b'
     oldFile: null
-  /public/common/lib/editor/plugins/image/images/align_left.gif:
-    newFile: !uuid 'ab17f56797aa3d6e54901251faa46a1d6a82ecc2'
+  /public/common/lib/editor/plugins/insertimages/images/image.png:
+    newFile: !uuid 'fe79cf0ad566d774635ae23fcd10722361d4b56d'
     oldFile: null
-  /public/common/lib/editor/plugins/image/images/align_right.gif:
-    newFile: !uuid 'e8ebe6a6367b8f2abe19eab1e888f62b31ebcafa'
+  /public/common/lib/editor/plugins/insertimages/images/select-files-en.png:
+    newFile: !uuid 'a926a6e3a335ca8794ccadfd633f2e835998010d'
     oldFile: null
-  /public/common/lib/editor/plugins/image/images/align_top.gif:
-    newFile: !uuid 'd8826a5bce1462216379abff027077225394620d'
+  /public/common/lib/editor/plugins/insertimages/images/select-files-zh_CN.png:
+    newFile: !uuid '5a31d364bfdfb327b8762f247ca5c50cdfdfb6b4'
     oldFile: null
-  /public/common/lib/editor/plugins/image/images/refresh.png:
-    newFile: !uuid '77e12d1c6acb7ad8defd5410e695d603097fba04'
+  /public/common/lib/editor/plugins/insertimages/insertimages.js:
+    newFile: !uuid 'b6082e7a2a31ebb395095fafbc9f1927b3635f96'
+    oldFile: null
+  /public/common/lib/editor/plugins/upload:
+    newFile: !uuid '58ffdab97f9ef6cd703238084693b14db27c04c1'
+    oldFile: null
+  /public/common/lib/editor/plugins/upload/upload.js:
+    newFile: !uuid '2de38d8f2e4114dc586fa32f2007faaab9c8d956'
     oldFile: null
   /public/common/lib/editor/themes:
-    newFile: !uuid 'bbc0daf514201f8f61ccf05b1e836eccd9f780a1'
+    newFile: !uuid '008354660506fe27a58a5e8969fa46bb5b46d2ae'
+    oldFile: !uuid 'bbc0daf514201f8f61ccf05b1e836eccd9f780a1'
+  /public/common/lib/editor/themes/common:
+    newFile: !uuid 'bfa6487933b36252908ae3b87af831dd83c1c801'
     oldFile: null
-  /public/common/lib/editor/themes/default:
-    newFile: !uuid '63cf3bea197f7465460f208f8439aba8e7036d82'
+  /public/common/lib/editor/themes/common/anchor.gif:
+    newFile: !uuid '61145ea78138f12df43b666409bcc4b8e3231a60'
     oldFile: null
-  /public/common/lib/editor/themes/default/background.png:
-    newFile: !uuid 'e59bd6890d1633243d5de27c09f06ede17392a56'
+  /public/common/lib/editor/themes/common/blank.gif:
+    newFile: !uuid '5bfd67a2d6f72ac3a55cbfcea5866e841d22f5d9'
     oldFile: null
-  /public/common/lib/editor/themes/default/default.css:
-    newFile: !uuid '37a1ee7c5660cdcd79cdf1c84040d1d5ca765912'
+  /public/common/lib/editor/themes/common/flash.gif:
+    newFile: !uuid '2cb12b28429f8c2e5294a177e14dfda6f533e6fc'
     oldFile: null
-  /public/common/lib/editor/themes/default/default.png:
-    newFile: !uuid 'cc9e72d2bdf9a67ae587dba81b94bfc2d1edc827'
+  /public/common/lib/editor/themes/common/loading.gif:
+    newFile: !uuid 'c69e937232b24ea30f01c68bbd2ebc798dcecfcb'
+    oldFile: null
+  /public/common/lib/editor/themes/common/media.gif:
+    newFile: !uuid 'e1c0e30afb2587f6d4ed4f8bd90bd4f865a98aa6'
+    oldFile: null
+  /public/common/lib/editor/themes/common/rm.gif:
+    newFile: !uuid 'd013d551de909a5588a7d81be96aba60089a846b'
     oldFile: null
   /public/common/lib/editor/themes/simple:
-    newFile: !uuid 'd0fb34aa71f0d11f9531b752f67009d5ecd220fb'
-    oldFile: null
+    newFile: !uuid 'ec6b9e967c6f6fc5a39d2df3455a066eaf40b714'
+    oldFile: !uuid 'd0fb34aa71f0d11f9531b752f67009d5ecd220fb'
   /public/common/lib/editor/themes/simple/simple.css:
-    newFile: !uuid '8afd1de29907ef9d9bae763a2e9e2d000031854b'
-    oldFile: null
+    newFile: !uuid 'cfc04179cf3eb477505b5e993e4954497c0848b2'
+    oldFile: !uuid '8afd1de29907ef9d9bae763a2e9e2d000031854b'
   /public/common/lib/form:
-    newFile: !uuid '81f283cb25a871c58df3d47987634e62a485b490'
-    oldFile: !uuid 'b5b4725f400ce3fa52843ec28fe08ef87ad93901'
+    newFile: !uuid 'dbf7f83d34f9ffd7b084ff9d9d23cc9d5b455fe3'
+    oldFile: !uuid '81f283cb25a871c58df3d47987634e62a485b490'
   /public/common/lib/form/form.js:
-    newFile: !uuid '2ef99367f34f59ba635a49457c5f02bc81d27529'
-    oldFile: !uuid 'b1d39ff6fbd1d4bc181e444f1f44c5a45e6b9326'
-  /public/common/lib/jquery.pjax.js:
-    newFile: null
-    oldFile: !uuid 'd57269d4fd5b3de150755a3437669bdf92cc26df'
-  /public/common/lib/package.js:
-    newFile: !uuid '20ca2fdbcd8dc3e8c3aa5c5f1392b5aa3bcf7e9d'
-    oldFile: !uuid 'b0fe348b1e69380cde898a74e9d204c29f5f6884'
-gitCommitId: !uuid '15071fc8970f5c73f814fee39fce72a348f0c78b'
+    newFile: !uuid '7c7012e9f8c0d09ea8af70b6a110ba09081ed6e6'
+    oldFile: !uuid '2ef99367f34f59ba635a49457c5f02bc81d27529'
+gitCommitId: !uuid 'caabd02620e68eca31ccde17cbf393ee7f65ea66'
 renames: {
   }
-revisionId: 273
+revisionId: 274
