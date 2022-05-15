@@ -11,8 +11,8 @@
             <div class="card-body">
                 <form id="form" action="{:url('acl/groupEdit')}">
                     <input type="hidden" name="id" value="{$info.id??0}" />
-                    <textarea class="d-hide" name="menu">{$info.menu_text??''}</textarea>
-                    {if $rules}<textarea class="d-hide" name="rules">{$info.rules_text??''}</textarea>{/if}
+                    <textarea class="d-none" name="menu">{$info.menu_text??''}</textarea>
+                    {if $rules}<textarea class="d-none" name="rules">{$info.rules_text??''}</textarea>{/if}
                     <div class="form-group">
                         <label class="form-label">角色名称</label>
                         <div class="input-group"><input data-rule="required" class="form-input" type="text" name="title" value="{$info.title??''}" /></div>

@@ -1,12 +1,6 @@
 (function ($) {
-    //pjax无刷新加载
-    $.fn.isPjax = function (options) {
-        var options = $.extend({dom:"#app"},options);
-        $(this).pjax('a[pjax]',options.dom,{push:true,fragment:options.dom})
-        $(this).on('pjax:start',NProgress.start).on('pjax:end',NProgress.done);
-    };
     //列表全选
-    $.fn.checkAll = function (options, callback) {
+    $.fn.checkAll = function (options) {
         var options = $.extend({checkboxAll:'thead input[type="checkbox"]',checkbox: 'tbody input[type="checkbox"]'},options);
         $(this).click(function () {
             var that = this;
