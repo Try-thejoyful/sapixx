@@ -23,7 +23,8 @@
             });
             options.param = {ids:ids.slice(0,-1)}
             options.follow = this;
-            $(this).requestUrl(options,callback);
+            $(this).requestUrl(options, callback);
+            delete options.param
             return false;
         })
     };
@@ -52,6 +53,7 @@
             }
             options.follow = this;
             $(this).requestUrl(options, callback);
+            delete options.param
             return false;
         })
     };
@@ -65,10 +67,11 @@
         })
     };
     $.fn.requestUrl = function (options,callback) {
-        var options = $.extend({confirm:true,post:false,param:{},content:'确认操作',text:'此修改将不可逆'}, options);
-            options.uri = options.hasOwnProperty('uri')?options.uri:(!!$(this).attr("url")?$(this).attr("url"):$(this).attr("href"))
-        if (!options.hasOwnProperty('uri')) {
-            parent.layer.notice('找不到请求的url',{skin:'error'})
+        var options = $.extend({ confirm: true, post: false, param: {}, content: '确认操作', text: '此修改将不可逆' },options);
+        var uri = options.hasOwnProperty('uri')?options.uri:(!!$(this).attr("url")?$(this).attr("url"):$(this).attr("href"))
+        if (uri == 'undefined'){
+            parent.layer.notice('找不到请求的url', { skin: 'error' })
+            return false;
         }
         //返回结果处理
         var returnfun = (rel) => {
@@ -83,17 +86,17 @@
             options.yes = function(index) {
                 layer.close(index);
                 if (options.post) {
-                    http.post(options.uri,options.param,returnfun)
+                    http.post(uri,options.param,returnfun)
                 } else {
-                    http.get(options.uri,options.param,returnfun)
+                    http.get(uri,options.param,returnfun)
                 }
             }
             layer.popconfirm(options.content,options.follow,options)
         } else {
             if (options.post) {
-                http.post(options.uri,options.param,returnfun)
+                http.post(uri,options.param,returnfun)
             } else {
-                http.get(options.uri,options.param,returnfun)
+                http.get(uri,options.param,returnfun)
             }
         }
         return false;
@@ -102,9 +105,13 @@
     $.fn.win = function (options) {
         var options = $.extend({area:'680px',title: '快捷窗口', reload: false,maxmin:false}, options);
         $(this).click(function () {
-            options.uri = options.hasOwnProperty('uri') ? options.uri : (!!$(this).attr("url") ? $(this).attr("url") : $(this).attr("href"))
+            var uri = options.hasOwnProperty('uri') ? options.uri : (!!$(this).attr("url") ? $(this).attr("url") : $(this).attr("href"))
+            if (uri == 'undefined'){
+                parent.layer.notice('找不到请求的url', { skin: 'error' })
+                return false;
+            }
             parent.layer.open({
-                type: 2,maxHeight:'60%',offset: '5em',title: options.title, area: options.area,maxmin:options.maxmin,content: options.uri,
+                type: 2,maxHeight:'60%',offset: '5em',title: options.title, area: options.area,maxmin:options.maxmin,content:uri,
                 success:function (layero,index) {
                     parent.layer.iframeAuto(index)
                     parent.layer.getChildFrame('body',index).addClass(window.name);

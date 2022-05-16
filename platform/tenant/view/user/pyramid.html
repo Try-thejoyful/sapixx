@@ -1,9 +1,4 @@
 {extend name="./layout" /}
-{block name='style'}
-<style>
-    .scrollbar{max-height:350px;min-height:300px;overflow-y: auto;}
-</style>
-{/block}
 {block name='main'}
 <div class="card mb-8">
     <div class="card-body">
@@ -19,7 +14,7 @@
 {if $people_num}
 <div class="card">
     <div class="toast toast-warning">伞下共 <span class="fn-fb text-error">{$people_num}</span> 个用户</div>
-    <div class="card-body scrollbar"><ul id="ztree" class="ztree"></ul></div>
+    <div class="card-body h350 scrollbar"><ul id="ztree" class="ztree"></ul></div>
 </div>
 {else /}
 <div class="empty">
