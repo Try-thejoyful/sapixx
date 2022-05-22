@@ -1,7 +1,7 @@
 (function ($) {
   $.fn.selectUser = function (options) {
     var options = $.extend({
-      url:location.origin + '/tenant/common/selectUser',
+      uri:location.origin + '/tenant/common/selectUser',
       val:'',
       format: function (data) {
         if (!data.id) return data.text;
@@ -22,7 +22,7 @@
           escapeMarkup:(markup) => {return markup;}, 
           ajax: {
             delay: 500,
-            url: options.url,
+            url: options.uri,
             cache: true,
             data:(params)=>{ return{keyword:params.term}},
             processResults: (rel) => {return {results: rel.data }},

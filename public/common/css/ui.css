@@ -190,14 +190,14 @@ a.active,a:focus,a:hover{color:var(--blue-5);}
 /* 表单组 */
 textarea.form-input,textarea.form-input.input-lg,textarea.form-input.input-sm{height:auto}
 .form-label{display:block;line-height: 1.5715;padding: 4px 0px;font-size: 14px;border:1px solid transparent;color:var(--gray-8);}
-.form-input{background:var(--gray-2);border:1px solid transparent;border-radius:2px;color:var(--gray-10);padding: 4px 8px;font-size: 14px;line-height: 1.5715;width:100%;max-width:100%;background-image:none;display:block;outline:0;position:relative;-webkit-appearance:none;-moz-appearance:none;appearance:none}
+.form-input{background:var(--gray-2);border:1px solid transparent;border-radius:2px;color:var(--gray-10);padding: 4px 8px;height: 32px;font-size: 14px;line-height: 1.5715;width:100%;max-width:100%;background-image:none;display:block;outline:0;position:relative;-webkit-appearance:none;-moz-appearance:none;appearance:none}
 .form-input:hover{background:var(--gray-3);}
 .form-input:focus{border-color:var(--blue-6);background:var(--color-white);}
 .form-input::placeholder{color:var(--gray-6)}
 .form-input.input-inline{display:inline-block;vertical-align:middle;width:auto}  /*宽度自动*/
 .form-input[type=file]{height:auto}
 /* 选择 */
-.form-select{-webkit-appearance:none;-moz-appearance:none;appearance:none;border:1px solid transparent;border-radius:2px;color:var(--gray-10);padding: 4px 8px;font-size: 14px;line-height: 1.5715;outline:0;vertical-align:middle;width:100%}
+.form-select{-webkit-appearance:none;-moz-appearance:none;appearance:none;border:1px solid transparent;border-radius:2px;color:var(--gray-10);padding: 4px 8px;height: 32px;font-size: 14px;line-height: 1.5715;outline:0;vertical-align:middle;width:100%}
 .form-select:hover{background:var(--gray-3);}
 .form-select:focus{border-color:var(--blue-6);;}
 .form-select::-ms-expand{display:none}
@@ -228,7 +228,7 @@ textarea.form-input,textarea.form-input.input-lg,textarea.form-input.input-sm{he
 .form-switch input:active+.form-icon::before{background:#f7f8f9}
 /* 表单组 */
 .input-group{display:-ms-flexbox;display:flex}
-.input-group .input-addon{background:var(--gray-3);color:var(--gray-9);padding: 4px 8px;font-size: 14px;line-height: 1.5715;border:1px solid transparent;display: table-cell;white-space:nowrap;vertical-align: middle;}
+.input-group .input-addon{background:var(--gray-3);color:var(--gray-9);padding: 4px 8px;height:22px;font-size: 14px;line-height: 1.5715;border:1px solid transparent;display: inline-table;white-space:nowrap;vertical-align: middle;}
 .input-group .form-input,.input-group .form-select{-ms-flex:1 1 auto;flex:1 1 auto;width:1%}
 .input-group .form-input:first-child:not(:last-child),.input-group .form-select:first-child:not(:last-child),.input-group .input-addon:first-child:not(:last-child),.input-group .btn:first-child:not(:last-child){border-bottom-right-radius:0;border-top-right-radius:0;}
 .input-group .form-input:not(:first-child):not(:last-child),.input-group .form-select:not(:first-child):not(:last-child),.input-group .input-addon:not(:first-child):not(:last-child),.input-group .btn:not(:first-child):not(:last-child){border-radius:0;}
@@ -282,10 +282,12 @@ input.disabled+.form-icon,input:disabled+.form-icon{background:var(--gray-2);col
 .form-lg .btn{height: 36px;padding: 0 20px;font-size: 14px;}
 .form-lg .btn[icon]{width:36px;padding: 0px;}
 .form-sm.form-horizontal .form-group:not(:last-child){margin-bottom:12px}
-.form-sm .form-label,.form-sm .form-input,.form-sm .form-select,.form-sm .input-group .input-addon{padding-top: 2px;padding-bottom: 2px;}
-.form-lg .form-input,.form-lg .form-label,.form-lg .form-select,.form-lg .input-group .input-addon{padding-top: 6px;padding-bottom: 6px;}
-.form-sm .form-checkbox,.form-sm .form-radio,.form-sm .form-switch{font-size:12px;margin:0}
-.form-lg .form-checkbox,.form-lg .form-radio,.form-lg .form-switch{font-size:14px;margin:6px 0}
+.form-sm .form-label,.form-sm .form-input,.form-sm .form-select{padding-top: 2px;padding-bottom: 2px;height: 28px;}
+.form-sm .input-group .input-addon{padding-top: 2px;padding-bottom: 2px;}
+.form-lg .form-input,.form-lg .form-label,.form-lg .form-select{padding-top: 6px;padding-bottom: 6px;height: 36px;}
+.form-lg .input-group .input-addon{padding-top: 6px;padding-bottom: 6px;}
+.form-sm .form-checkbox,.form-sm .form-radio,.form-sm .form-switch{font-size:12px;margin:0;height: 28px;}
+.form-lg .form-checkbox,.form-lg .form-radio,.form-lg .form-switch{font-size:14px;margin:6px 0;height: 36px;}
 .form-sm .form-checkbox .form-icon,.form-sm .form-radio .form-icon{top:4px;}
 /* 头部组（tile） */
 .tile{align-content:space-between;align-items:flex-start;display:-ms-flexbox;display:flex;-ms-flex-align:start;-ms-flex-line-pack:justify}
@@ -563,7 +565,7 @@ progress[danger]:indeterminate{background:#eef0f3 linear-gradient(to right,var(-
 .progress .progress-text{margin-left:0px;}
 /* tips */
 .tips{position:relative}
-.tips::after{background:var(--gray-2);border-radius:6px;bottom:100%;color:var(--orange-6);content:attr(data-tips);display:block;font-size:14px;left:50%;opacity:0;overflow:hidden;padding:0px 16px;pointer-events:none;position:absolute;text-overflow:ellipsis;transform:translate(-50%,8px);transition:opacity .2s,transform .2s;white-space:pre;z-index:300}
+.tips::after{background:var(--gray-2);border-radius:2px;bottom:100%;color:var(--blue-6);content:attr(data-tips);display:block;font-size:14px;left:50%;opacity:0;overflow:hidden;padding:8px 16px;pointer-events:none;position:absolute;text-overflow:ellipsis;transform:translate(-50%,8px);transition:opacity .2s,transform .2s;white-space:pre;z-index:300}
 .tips:focus::after,.tips:hover::after{opacity:1;transform:translate(-50%,-4px)}
 .tips.disabled,.tips[disabled]{pointer-events:auto}
 .tips.tips-right::after{bottom:50%;left:98%;transform:translate(-4px,50%)}
