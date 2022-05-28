@@ -3,18 +3,18 @@ branches: {
   }
 fileChange:
   /extend:
-    newFile: !uuid '297660d28618a0eaf28a3b9a407b4ed0a28d26ff'
-    oldFile: !uuid '243109724b65c155dc146d9f96bdb81ce5888398'
-  /extend/Invite:
-    newFile: null
-    oldFile: !uuid 'ef694843770b256c6a303f0220fc726cab94f826'
-  /extend/Invite/Invite.php:
-    newFile: null
-    oldFile: !uuid '839f5949ba7410d977911762eedf2a52389f8c69'
-  /extend/Invite/InviteCodeService.php:
-    newFile: null
-    oldFile: !uuid 'bab83e72171097059ab47efcbbb92558351be373'
-gitCommitId: !uuid 'af2dd176d60e4dba12274f465c9e7e802638d246'
+    newFile: !uuid '1b9676041e36a6e4cbf667e787a1fff4ba44bbf8'
+    oldFile: !uuid '297660d28618a0eaf28a3b9a407b4ed0a28d26ff'
+  /extend/invite:
+    newFile: !uuid 'ef694843770b256c6a303f0220fc726cab94f826'
+    oldFile: null
+  /extend/invite/Invite.php:
+    newFile: !uuid '839f5949ba7410d977911762eedf2a52389f8c69'
+    oldFile: null
+  /extend/invite/InviteCodeService.php:
+    newFile: !uuid 'bab83e72171097059ab47efcbbb92558351be373'
+    oldFile: null
+gitCommitId: !uuid 'b9e689eef892ec4c02a026ad603e93405eef4172'
 renames: {
   }
-revisionId: 278
+revisionId: 279
