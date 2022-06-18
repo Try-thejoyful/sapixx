@@ -4905,17 +4905,17 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.5.0",
-            "version_normalized": "6.5.0.0",
+            "version": "6.6.1",
+            "version_normalized": "6.6.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/w7corp/easywechat.git",
-                "reference": "d8364bdcfea8a10bfe8f784b56b8327e11d16da9"
+                "reference": "8feb208a4d8714b7e9073d3f57ac6173da4c9d8c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/d8364bdcfea8a10bfe8f784b56b8327e11d16da9",
-                "reference": "d8364bdcfea8a10bfe8f784b56b8327e11d16da9",
+                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/8feb208a4d8714b7e9073d3f57ac6173da4c9d8c",
+                "reference": "8feb208a4d8714b7e9073d3f57ac6173da4c9d8c",
                 "shasum": ""
             },
             "require": {
@@ -4926,7 +4926,7 @@
                 "ext-simplexml": "*",
                 "ext-sodium": "*",
                 "monolog/monolog": "^2.2",
-                "nyholm/psr7": "^1.4",
+                "nyholm/psr7": "^1.5",
                 "nyholm/psr7-server": "^1.0",
                 "overtrue/socialite": "^3.5|^4.0.1",
                 "php": ">=8.0.2",
@@ -4949,7 +4949,7 @@
                 "phpunit/phpunit": "^9.5",
                 "symfony/var-dumper": "^5.2"
             },
-            "time": "2022-05-10T13:48:19+00:00",
+            "time": "2022-06-09T04:00:21+00:00",
             "type": "library",
             "extra": {
                 "hooks": {
@@ -4995,7 +4995,7 @@
             ],
             "support": {
                 "issues": "https://github.com/w7corp/easywechat/issues",
-                "source": "https://github.com/w7corp/easywechat/tree/6.5.0"
+                "source": "https://github.com/w7corp/easywechat/tree/6.6.1"
             },
             "funding": [
                 {
