@@ -2,19 +2,22 @@
 branches: {
   }
 fileChange:
-  /extend:
-    newFile: !uuid '1b9676041e36a6e4cbf667e787a1fff4ba44bbf8'
-    oldFile: !uuid '297660d28618a0eaf28a3b9a407b4ed0a28d26ff'
-  /extend/invite:
-    newFile: !uuid 'ef694843770b256c6a303f0220fc726cab94f826'
-    oldFile: null
-  /extend/invite/Invite.php:
-    newFile: !uuid '839f5949ba7410d977911762eedf2a52389f8c69'
-    oldFile: null
-  /extend/invite/InviteCodeService.php:
-    newFile: !uuid 'bab83e72171097059ab47efcbbb92558351be373'
-    oldFile: null
-gitCommitId: !uuid 'b9e689eef892ec4c02a026ad603e93405eef4172'
+  /public:
+    newFile: !uuid 'c6e757c80dbce80281468faa7e7f736fc8f4e2e5'
+    oldFile: !uuid 'dbdf8627ea9cf0bae18e52d59134395247c2cdca'
+  /public/common:
+    newFile: !uuid '692e307294964f0c7cd618a583c54c08a96cdae4'
+    oldFile: !uuid '49b15758b01c850c2cca3d270504d530f6a67821'
+  /public/common/browser.css:
+    newFile: !uuid '5016f5f8dcdf915b049b0938ea4b6dc13b883782'
+    oldFile: !uuid 'b3b707944d4bdf22a23037a8bf680b22768297e7'
+  /public/common/css:
+    newFile: !uuid '3bb29eb78055628d99b680194590ee8963d1fa24'
+    oldFile: !uuid '2a49a73265bb9671ec195b64df178fd4f9976f94'
+  /public/common/css/ui.css:
+    newFile: !uuid '899f283e8ef195495b96c2fcd2f576af2b4f773d'
+    oldFile: !uuid 'c8b0f3d59c08c2ae3d7b2c23294ed629a21c2209'
+gitCommitId: !uuid '54b5737d08560fe41636f02fc9a1c1e4b66d4034'
 renames: {
   }
-revisionId: 279
+revisionId: 280
