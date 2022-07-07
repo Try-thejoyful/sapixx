@@ -110,7 +110,7 @@ class AppConfig
         if(!in_array($title,$client)){
             abort(403,'接入终端仅支持web|app|wechatmp|wechatapp|alipayapp|douyinapp');
         }
-        $wechatsp = SystemAppsClient::where(['title' => 'wechatsp'])->apps()->find();
+        $wechatsp = SystemAppsClient::where(['title' => $client])->apps()->find();
         if(empty($wechatsp)){
             abort(403,'微信支付服务商配置错误');
         }

@@ -63,7 +63,13 @@ class Login extends ApiController{
             if(empty($result)){
                 return enjson(403,'用户认证失败');
             }
-            return enjson(200,['token' => app('jwt')->enJwt($rel->id),'uid' => $rel->id,'ucode' => $rel->invite_code,'session_id' => app('session')->getId()]);
+            return enjson(200,[
+                'uid'               => $rel->id,
+                'token'             => app('jwt')->enJwt($rel->id),
+                'is_getUserProfile' => ($rel->nickname && $rel->face)?true:false, //兼容微信新接口,判断是否设置了用户头像或昵称,用于客户端判断
+                'ucode'             => $rel->invite_code,
+                'session_id'        => app('session')->getId()
+            ]);
         }
         return enjson(403);
     }
