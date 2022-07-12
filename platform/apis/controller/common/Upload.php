@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 小程序公共接口
+ * 全端公共接口
  */
 namespace platform\apis\controller\common;
 use base\ApiController;
@@ -19,7 +19,7 @@ class Upload extends ApiController
             $local = $this->request->param('local/d',0);
             return json($local?$this->app->upload->local():$this->app->upload->start(false));
         }else{
-            return enjson(404);
+            return enjson(403);
         }
     }
 }

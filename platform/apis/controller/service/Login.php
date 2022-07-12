@@ -54,19 +54,20 @@ class Login extends ApiController{
                 return enjson(11106);
             }
             //获取(注册/登录)数据
-            $ruid['uid']       = $rel->id;
-            $ruid['client_id'] = $this->request->client->id;
-            $ruid['apps_id']   = $this->request->apps->id;
-            $ruid['login_id']  = $data['openid'];
-            $ruid['secret']    = $data['session_key'];
-            $result = SystemUserRuid::addWechatUserRuid($ruid);
+            $result = SystemUserRuid::addWechatUserRuid([
+                'uid'       => $rel->id,
+                'client_id' => $this->request->client->id,
+                'apps_id'   => $this->request->apps->id,
+                'login_id'  => $data['openid'],
+                'secret'    => $data['session_key']
+            ]);
             if(empty($result)){
                 return enjson(403,'用户认证失败');
             }
             return enjson(200,[
                 'uid'               => $rel->id,
                 'token'             => app('jwt')->enJwt($rel->id),
-                'is_getUserProfile' => ($rel->nickname && $rel->face)?true:false, //兼容微信新接口,判断是否设置了用户头像或昵称,用于客户端判断
+                'is_getUserProfile' => ($rel->getData('nickname') && $rel->getData('face'))?true:false, //兼容微信新接口,判断是否设置了用户头像或昵称,用于客户端判断
                 'ucode'             => $rel->invite_code,
                 'session_id'        => app('session')->getId()
             ]);

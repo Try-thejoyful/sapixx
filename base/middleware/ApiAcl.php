@@ -23,7 +23,7 @@ class ApiAcl
     public function handle($request, \Closure $next)
     {
         if(!$request->user){
-            return enjson(401,'未登陆,无权限访问.');
+            return enjson(401,'帐号未登录,禁止访问');
         }
         return $next($request);
     }

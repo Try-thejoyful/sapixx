@@ -19,7 +19,7 @@ class InviteCodeService{
     }
 
     /**
-     * 更具用户ID创建邀请码
+     * 根据用户ID创建邀请码
      * @param integer $uid
      * @return void
      */
@@ -35,7 +35,7 @@ class InviteCodeService{
     }
 
     /**
-     * 更加邀请码解密ID
+     * 根据邀请码解密ID
      * @param string $code
      * @return void
      */

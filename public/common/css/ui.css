@@ -705,7 +705,8 @@ a.text-error:visited{color:var(--red-6)}
 .d-inline-block{display:inline-block}
 .d-flex{display:-ms-flexbox;display:flex}
 .d-inline-flex{display:-ms-inline-flexbox;display:inline-flex}
-.d-hide,.d-none{display:none}
+.d-hide{display:none}
+.d-none{display: none!important;}
 .d-visible{visibility:visible}
 .d-invisible{visibility:hidden}
 .box-visible{overflow:visible}
