@@ -2,13 +2,61 @@
 branches: {
   }
 fileChange:
-  /upgrade:
-    newFile: !uuid 'b6f080d0c86044981d0d246a6a6968b841ad9a16'
-    oldFile: !uuid '01af94c1ea5a7fc6c75a95b0e379c7a73ee6aa2c'
-  /upgrade/2.0.5to2.1.1.zip:
-    newFile: !uuid '3771ab855523e89ce68f72898d8f94632ada3a58'
-    oldFile: null
-gitCommitId: !uuid '5739ffe641bf4443466d40586e83d96030930fbf'
+  /base:
+    newFile: !uuid '14c9b6700554480de6a78263649f74b5b59a7165'
+    oldFile: !uuid '1d35dc33b984d02321d7b67ed31f8e907dce3a34'
+  /base/logic:
+    newFile: !uuid '7264a775ec747480806178e318989c1b31f1c397'
+    oldFile: !uuid 'ab4f228e72a9e9ff82f3120b102381fe6933e6ed'
+  /base/logic/Wepay.php:
+    newFile: !uuid '1598b032463dc9023e24fd699360249d58d4c3bd'
+    oldFile: !uuid '222db4951c21c5954e36fdd999c18d7673034d9e'
+  /base/model:
+    newFile: !uuid 'aeb9c485ed095dc312fc67992472debdeb2b9e7a'
+    oldFile: !uuid 'd6ff35178b9bf50d468aa929fda1cb8e43eb5781'
+  /base/model/SystemUser.php:
+    newFile: !uuid 'f4ba7c5bc1f9c4ca3022309ea863a53512a52051'
+    oldFile: !uuid '2f39007cee30e8101a62feae6d123ea6d4e6eba0'
+  /config:
+    newFile: !uuid 'c46f64b005d331957d7b652231555ed6cbf344e9'
+    oldFile: !uuid '34b4a31a229b743679e9ea90363997bdb2bd39a5'
+  /config/config.php:
+    newFile: !uuid '674908952463234767001c3c34a61b5786a603a9'
+    oldFile: !uuid '2be501d2a09c676b8fe721823bc08cc00a7f820f'
+  /platform:
+    newFile: !uuid 'b14355004b3d18fbbee2835430718babe344585f'
+    oldFile: !uuid '78c7b32ddeed023f82e883dee09e11c121391566'
+  /platform/apis:
+    newFile: !uuid '590486fd6737332a1c1303ee916512f802a511ec'
+    oldFile: !uuid 'f222d125b96eaf90c1db8e488dfff40e50bab4bf'
+  /platform/apis/controller:
+    newFile: !uuid 'c716f793b20c4942c16195eaafb1e1e88bf1ff02'
+    oldFile: !uuid '1f396f7ca57314000adbf70773db9637ab2c1ab4'
+  /platform/apis/controller/service:
+    newFile: !uuid '78f1b35908b813c75d0f3dfea9774a50b99a9c8b'
+    oldFile: !uuid '8248f5c77dde5379890de0d4b6ef44069a393e5c'
+  /platform/apis/controller/service/Message.php:
+    newFile: !uuid 'a9f6c31ce52ef4fe264dc3c116724d10bdd58a94'
+    oldFile: !uuid 'af5a2b753eda69ac32460a5526cd5f8c7fc886d3'
+  /platform/tenant:
+    newFile: !uuid '34377006215b9748a7baf036faa742e1df90882c'
+    oldFile: !uuid '257d0bb3f91ae0f58e43f8fd11bba6db1cf93bf2'
+  /platform/tenant/view:
+    newFile: !uuid '6b15887ebddc3a3eda951ed55d4b7f2aa37a4de0'
+    oldFile: !uuid '07b3ce387875c123b35cf247dc791cf7d27a053b'
+  /platform/tenant/view/apps:
+    newFile: !uuid '194f5a601d9ca6e0fb2b961f2e8a7a9e5aee02e2'
+    oldFile: !uuid 'fb15e335b664afa0198abb61bff129c4ed9c919f'
+  /platform/tenant/view/apps/config_wechat_pay.html:
+    newFile: !uuid '8726c9bd4a5a68a50f3c90084f35f8ec85af3264'
+    oldFile: !uuid '31cdc26f2af4ba4a0218fe7dcec415a11a503b02'
+  /platform/tenant/view/apps/config_wechat_sp.html:
+    newFile: !uuid 'e19453c7523f3fe1e66fb085ecef93fd23b1e951'
+    oldFile: !uuid 'bc6ebaa9b7a9e8c01c4d44af248c3e1e4946bdfd'
+  /platform/tenant/view/apps/index.html:
+    newFile: !uuid '032a5a3b6997a7b10e7b24b724c549d1c1b6c46b'
+    oldFile: !uuid '5d7a408174c52c80d03da4aac8c2fe353bcb46b8'
+gitCommitId: !uuid '8b63bc2c485bcc0ed24fa203ac44bd2fd607a937'
 renames: {
   }
-revisionId: 285
+revisionId: 286
