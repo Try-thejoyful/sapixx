@@ -41,24 +41,24 @@
                 <label class="form-label">API密钥</label>
                 <div class="input-group"><input data-rule="required" autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="secret" value="{$info.secret??''}"/></div>
             </div>
+            <div class="toast toast-warning">如果启用服务商模式后,以下信息可免填写</div>
             <div class="form-group">
                 <label class="form-label">证书Cert</label>
                 <div class="input-group">
-                    <input data-rule="required"  readonly autocomplete="off" class="form-input" type="text" name="cert" value="{$info.cert??''}"/>
+                    <input readonly autocomplete="off" class="form-input" type="text" name="cert" value="{$info.cert??''}"/>
                     <button type="button" class="btn" id="cert" gray><i class="icon bi-upload"></i> 上传</button>
                 </div>
             </div>
             <div class="form-group">
                 <label class="form-label">证书Key</label>
                 <div class="input-group">
-                    <input data-rule="required"  readonly autocomplete="off" class="form-input" type="text" name="certkey" value="{$info.certkey??''}"/>
+                    <input readonly autocomplete="off" class="form-input" type="text" name="certkey" value="{$info.certkey??''}"/>
                     <button type="button" class="btn" id="certkey" gray><i class="icon bi-upload"></i> 上传</button>
                 </div>
             </div>
-            <div class="toast toast-warning">微信支付APIV3接口配置</div>
             <div class="form-group">
                 <label class="form-label">APIv3密钥</label>
-                <input data-rule="required" autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="secretv3" value="{$info.secretv3??''}"/>
+                <input autocomplete="off" data-rule="letters_num" class="form-input" type="text" name="secretv3" value="{$info.secretv3??''}"/>
             </div>
             <div class="form-group">
                 <label class="form-label">APIv3证书序列号 <span class="text-tiny text-gray">不知道免填写</span></label>

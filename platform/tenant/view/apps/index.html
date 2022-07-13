@@ -72,7 +72,7 @@
                 <td>{$vo.api_id}</td>
                 <td>{$vo.api_secret}</td>
                 <td>{$vo.appid}</td>
-                <td>{:app('util')->msubstr($vo.secret)}</td>
+                <td>{:app('util')->msubstr($vo.secret?:'')}</td>
                 <td>
                     <div class="btn-group">
                     <a gray class="btn" href="{:url('apps/clientConfig',['type' => $vo.title])}">配置</a>

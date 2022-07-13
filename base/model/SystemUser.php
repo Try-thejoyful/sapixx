@@ -103,7 +103,7 @@ class SystemUser extends BaseModel{
                     SystemUserRelation::addLayer($result->id,$invite);
                 }
             }
-            return $result;
+            return self::where(['id' => $result->id])->find();
         }
     }
 }

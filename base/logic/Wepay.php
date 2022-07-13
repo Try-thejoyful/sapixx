@@ -48,30 +48,32 @@ class Wepay extends Service{
                 $this->config->is_platform_psp = 0;
                 $this->config->is_psp = 0;
             }else{
-                //读取支付用户的OPENID
-                if($this->request->user){
-                    abort(11001,'未找到支付用户');
-                }
-                $this->data['openid'] = $this->request->user->login_id;
                 //读取支付配置
-                $this->config  = SystemAppsConfig::where(['title' => 'wechatpay'])->field('config,title')->apps()->find();
-                if(empty($this->config)){
+                $result  = SystemAppsConfig::where(['title' => 'wechatpay'])->field('config,title')->apps()->find();
+                if(empty($result)){
                     abort(11001,'API微信接入配置有误');
                 }
-                //读取服务商支付配置
-                if($this->config->is_platform_psp == 1){  //平台服务商
+                $this->config = (object)$result->config;
+                //确认支付方式
+                if($this->config->is_psp == 0 && $this->config->is_platform_psp == 0 && $this->request->user){
+                    $this->data['openid'] = $this->request->user->unionid;
+                    $this->data['payer']['openid'] = $this->request->user->unionid;
+                }
+                //平台服务商
+                if($this->config->is_platform_psp == 1 && $this->request->user){
                     $this->wechat_sp = (object)Config::get('config.wechat_sp');
-                }else{
-                    if($this->config->is_psp == 1){ //自助服务商
-                        $wechatsp = SystemAppsConfig::where(['title' => 'wechatsp'])->field('config')->apps()->find();
-                        if(empty($wechatsp)){
-                            abort(11001,'微信支付服务商配置错误');
-                        }
-                        $this->wechat_sp = (object)$wechatsp->config;
+                    $this->data['payer']['sub_openid'] = $this->request->user->unionid;
+                }
+                //自助服务商
+                if($this->config->is_psp == 1 && $this->request->user){ 
+                    $this->data['payer']['sub_openid'] = $this->request->user->unionid;
+                    $wechatsp = SystemAppsConfig::where(['title' => 'wechatsp'])->field('config')->apps()->find();
+                    if(empty($wechatsp)){
+                        abort(11001,'微信支付服务商配置错误');
                     }
+                    $this->wechat_sp = (object)$wechatsp->config;
                 }
             }
-            $this->data['appid'] = $this->config->appid;
             return $this;
         } catch (\Exception $e) {
             exitjson(10001,$e->getMessage());
@@ -83,18 +85,28 @@ class Wepay extends Service{
      * @return void
      */
     private function setConfig(){
+        //判断是否服务商
+        if($this->wechat_sp){
+            $wechatpay = $this->wechat_sp;
+        }else{
+            $wechatpay = $this->config;
+        }
         $config = [
-            'mch_id'         => $this->config->mchid,
-            'v2_secret_key'  => $this->config->secret,  //V2
-            'secret_key'     => $this->config->secretv3 //V3
+            'mch_id'         => $wechatpay->mchid,
+            'v2_secret_key'  => $wechatpay->secret,  //V2
+            'secret_key'     => $wechatpay->secretv3 //V3
         ];
-        if(is_file($this->config->certkey)){
+        //在非系统下
+        $this->config->certkey        = $wechatpay->certkey?PATH_STORAGE.$wechatpay->certkey:'';
+        $this->config->cert           = $wechatpay->cert?PATH_STORAGE.$wechatpay->cert:'';
+        $this->config->platform_certs = $wechatpay->platform_certs?PATH_STORAGE.$wechatpay->platform_certs:'';
+        if(file_exists($this->config->certkey)){
             $config['private_key'] = $this->config->certkey;
         }
-        if(is_file($this->config->cert)){
+        if(file_exists($this->config->cert)){
             $config['certificate'] = $this->config->cert;
         }
-        if(is_file($this->config->platform_certs)){
+        if(file_exists($this->config->platform_certs)){
             $config['platform_certs'][] = $this->config->platform_certs;
         }
         $config['http']['throw'] = false;
@@ -267,5 +279,19 @@ class Wepay extends Service{
             }
         }
         return false;
+    }
+
+    /**
+     * 编译JSSDK
+     * @param boolean $prepayId
+     * @param boolean $signType  默认RSA，v2要传MD5
+     * @return void
+     */
+    public function jssdk(string $prepayId, string $signType = 'RSA')
+    {
+        $this->getClient();
+        $this->setConfig();
+        $utils = $this->api->getUtils();
+        return $utils->buildMiniAppConfig($prepayId,(string)$this->config->appid,$signType);
     }
 }

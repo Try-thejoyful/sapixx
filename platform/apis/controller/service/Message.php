@@ -68,7 +68,7 @@ class Message extends ApiController{
                     return Event::trigger('Scan',['message' =>$message,'client' => $client])[0]; 
                 });
                 $server->with(function($message) use ($client) {
-                    return Event::trigger('Message',['message' =>$message,'client' => $client]); 
+                    return Event::trigger('Message',['message' =>$message,'client' => $client])[0]; 
                 });
             }
             $response = $server->serve();
