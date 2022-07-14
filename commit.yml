@@ -3,15 +3,15 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid 'fb83f8ecf3111c52b1d59bf2307422f09d54a4f8'
-    oldFile: !uuid '14c9b6700554480de6a78263649f74b5b59a7165'
-  /base/logic:
-    newFile: !uuid 'b9f4c415f99dae8bf4840a406d2931142ebdca12'
-    oldFile: !uuid '7264a775ec747480806178e318989c1b31f1c397'
-  /base/logic/Wepay.php:
-    newFile: !uuid '7047b82f47e3689ea79b447299e8396371c6932b'
-    oldFile: !uuid '1598b032463dc9023e24fd699360249d58d4c3bd'
-gitCommitId: !uuid '920ead176cabf9a255f78677a61b98647d7a3c8e'
+    newFile: !uuid '5fba87c6a96d5eac01ca52e697c369881b1fcc03'
+    oldFile: !uuid 'fb83f8ecf3111c52b1d59bf2307422f09d54a4f8'
+  /base/middleware:
+    newFile: !uuid 'f6f96d0aca283a42123a214eb77777fc17e3c96f'
+    oldFile: !uuid '5c210a037286a6091ae642b89fe9ac5a7d3f9dc4'
+  /base/middleware/Api.php:
+    newFile: !uuid '5c92cbc84dec0401e66f4a6dae38cbe057074dcf'
+    oldFile: !uuid '9ad75f9a0142807215af732b3e0d5c8276fe7b01'
+gitCommitId: !uuid '7eb787148c818affb9c2f25c8eea8ef1abb6f253'
 renames: {
   }
-revisionId: 287
+revisionId: 288
