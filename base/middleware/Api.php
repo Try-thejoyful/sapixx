@@ -50,7 +50,7 @@ class Api
         }
         $request->config  = (object)$this->app->config->get('config');
         $request->configs = (object)$this->app->config->get('version');
-        $request->user    = $this->app->user->getLogin($request->param('token/s'));
+        $request->user    = $this->app->user->getLogin($request->param('token/s',''));
         return $next($request);
     }
 
