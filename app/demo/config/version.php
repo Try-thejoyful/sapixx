@@ -17,5 +17,5 @@ return [
     //支付宝
     'is_alipay'          => false,
     //应用类型(web|app|wechatmp|wechatapp|alipayapp|douyinapp)
-    'types'              => 'wechatmp|wechatapp'
+    'types'              => 'web|wechatmp|wechatapp'
 ];

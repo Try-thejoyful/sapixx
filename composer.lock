@@ -4233,11 +4233,16 @@
         },
         {
             "name": "topthink/framework",
-            "version": "v6.0.12",
+            "version": "v6.0.13",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/top-think/framework.git",
+                "reference": "126d5b2cbacb73d6e2a85cbc7a2c6ee59d0b3fa6"
+            },
             "dist": {
                 "type": "zip",
-                "url": "https://mirrors.tencent.com/repository/composer/topthink/framework/v6.0.12/topthink-framework-v6.0.12.zip",
-                "reference": "e478316ac843c1a884a3b3a7a94db17c4001ff5c",
+                "url": "https://api.github.com/repos/top-think/framework/zipball/126d5b2cbacb73d6e2a85cbc7a2c6ee59d0b3fa6",
+                "reference": "126d5b2cbacb73d6e2a85cbc7a2c6ee59d0b3fa6",
                 "shasum": ""
             },
             "require": {
@@ -4266,6 +4271,7 @@
                     "think\\": "src/think/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "Apache-2.0"
             ],
@@ -4286,27 +4292,25 @@
                 "orm",
                 "thinkphp"
             ],
-            "time": "2022-01-21T06:31:07+00:00"
+            "support": {
+                "issues": "https://github.com/top-think/framework/issues",
+                "source": "https://github.com/top-think/framework/tree/v6.0.13"
+            },
+            "time": "2022-07-15T02:52:08+00:00"
         },
         {
             "name": "topthink/think-api",
-            "version": "v1.0.23",
+            "version": "v1.0.24",
             "source": {
                 "type": "git",
                 "url": "https://github.com/top-think/think-api.git",
-                "reference": "23be015239d68c4f7a70948326de5c13a9ced2ff"
+                "reference": "0ee4adbb6fa42e02919774dee2824dd963aa7c28"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/top-think/think-api/zipball/23be015239d68c4f7a70948326de5c13a9ced2ff",
-                "reference": "23be015239d68c4f7a70948326de5c13a9ced2ff",
-                "shasum": "",
-                "mirrors": [
-                    {
-                        "url": "https://mirrors.aliyun.com/composer/dists/%package%/%reference%.%type%",
-                        "preferred": true
-                    }
-                ]
+                "url": "https://api.github.com/repos/top-think/think-api/zipball/0ee4adbb6fa42e02919774dee2824dd963aa7c28",
+                "reference": "0ee4adbb6fa42e02919774dee2824dd963aa7c28",
+                "shasum": ""
             },
             "require": {
                 "guzzlehttp/guzzle": "^6.5 || ^7.0",
@@ -4333,9 +4337,9 @@
             ],
             "support": {
                 "issues": "https://github.com/top-think/think-api/issues",
-                "source": "https://github.com/top-think/think-api/tree/v1.0.23"
+                "source": "https://github.com/top-think/think-api/tree/v1.0.24"
             },
-            "time": "2022-02-13T15:50:15+00:00"
+            "time": "2022-07-19T14:55:08+00:00"
         },
         {
             "name": "topthink/think-captcha",
@@ -4454,13 +4458,7 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/top-think/think-multi-app/zipball/ccaad7c2d33f42cb1cc2a78d6610aaec02cea4c3",
                 "reference": "ccaad7c2d33f42cb1cc2a78d6610aaec02cea4c3",
-                "shasum": "",
-                "mirrors": [
-                    {
-                        "url": "https://mirrors.aliyun.com/composer/dists/%package%/%reference%.%type%",
-                        "preferred": true
-                    }
-                ]
+                "shasum": ""
             },
             "require": {
                 "php": ">=7.1.0",
@@ -4498,19 +4496,24 @@
         },
         {
             "name": "topthink/think-orm",
-            "version": "v2.0.53",
+            "version": "v2.0.54",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/top-think/think-orm.git",
+                "reference": "97b061b47616301ff29fbd4c35ed9184e1162e4e"
+            },
             "dist": {
                 "type": "zip",
-                "url": "https://mirrors.tencent.com/repository/composer/topthink/think-orm/v2.0.53/topthink-think-orm-v2.0.53.zip",
-                "reference": "06783eda65547a70ea686360a897759e1f873fff",
+                "url": "https://api.github.com/repos/top-think/think-orm/zipball/97b061b47616301ff29fbd4c35ed9184e1162e4e",
+                "reference": "97b061b47616301ff29fbd4c35ed9184e1162e4e",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "ext-pdo": "*",
                 "php": ">=7.1.0",
-                "psr/log": "~1.0",
-                "psr/simple-cache": "^1.0",
+                "psr/log": "^1.0|^2.0",
+                "psr/simple-cache": "^1.0|^2.0",
                 "topthink/think-helper": "^3.1"
             },
             "require-dev": {
@@ -4525,6 +4528,7 @@
                     "think\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "Apache-2.0"
             ],
@@ -4539,7 +4543,11 @@
                 "database",
                 "orm"
             ],
-            "time": "2022-02-28T14:54:22+00:00"
+            "support": {
+                "issues": "https://github.com/top-think/think-orm/issues",
+                "source": "https://github.com/top-think/think-orm/tree/v2.0.54"
+            },
+            "time": "2022-07-05T05:25:51+00:00"
         },
         {
             "name": "topthink/think-template",
@@ -4637,16 +4645,16 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.7.1",
+            "version": "6.7.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/w7corp/easywechat.git",
-                "reference": "57ac0112235e32eacc759a941d03b86573680f39"
+                "reference": "5aeb35bab843c58729907c1d1cda1d8864d15cfb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/57ac0112235e32eacc759a941d03b86573680f39",
-                "reference": "57ac0112235e32eacc759a941d03b86573680f39",
+                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/5aeb35bab843c58729907c1d1cda1d8864d15cfb",
+                "reference": "5aeb35bab843c58729907c1d1cda1d8864d15cfb",
                 "shasum": ""
             },
             "require": {
@@ -4724,7 +4732,7 @@
             ],
             "support": {
                 "issues": "https://github.com/w7corp/easywechat/issues",
-                "source": "https://github.com/w7corp/easywechat/tree/6.7.1"
+                "source": "https://github.com/w7corp/easywechat/tree/6.7.2"
             },
             "funding": [
                 {
@@ -4732,7 +4740,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2022-07-01T06:35:58+00:00"
+            "time": "2022-07-18T13:54:09+00:00"
         },
         {
             "name": "xxtime/flysystem-aliyun-oss",
@@ -4794,11 +4802,16 @@
         },
         {
             "name": "yansongda/pay",
-            "version": "v3.1.2",
+            "version": "v3.1.9",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/yansongda/pay.git",
+                "reference": "bd56ba3054aa9b13cfe20e406a8fd5db030031f8"
+            },
             "dist": {
                 "type": "zip",
-                "url": "https://mirrors.tencent.com/repository/composer/yansongda/pay/v3.1.2/yansongda-pay-v3.1.2.zip",
-                "reference": "bf5af92bc560410d8fd099c34f604766f8e2101a",
+                "url": "https://api.github.com/repos/yansongda/pay/zipball/bd56ba3054aa9b13cfe20e406a8fd5db030031f8",
+                "reference": "bd56ba3054aa9b13cfe20e406a8fd5db030031f8",
                 "shasum": ""
             },
             "require": {
@@ -4841,6 +4854,7 @@
                     "Yansongda\\Pay\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4856,7 +4870,12 @@
                 "pay",
                 "wechat"
             ],
-            "time": "2022-03-29T06:44:46+00:00"
+            "support": {
+                "homepage": "https://pay.yansongda.cn",
+                "issues": "https://github.com/yansongda/pay/issues",
+                "source": "https://github.com/yansongda/pay"
+            },
+            "time": "2022-07-24T02:23:58+00:00"
         },
         {
             "name": "yansongda/supports",
