@@ -6,9 +6,9 @@
  * 公众号
  */
 namespace app\demo\web\wechatmp;
-use base\WebController;
+use base\WechatController;
 
-class Index extends WebController
+class Index extends WechatController
 {
     /**
      * 首页

@@ -90,9 +90,10 @@ class Login extends ApiController{
             'invite' => $this->request->param('invite/s',''),
         ];
         $this->validate($param,'Login.wemp');
-        $response = app('wechat')->new()->getOauth()->userFromCode($param['code']);
-        if ($response->isFailed()) {
-            return enjson(10001,$response['errmsg']);
+        try {
+            $response = app('wechat')->new()->getOauth()->userFromCode($param['code']);
+        } catch (\Exception $e) {
+            return enjson(10001,$e->getMessage());
         }
         if(empty($response['unionid'])){
             $response['unionid'] = $response->getId();
