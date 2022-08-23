@@ -40,7 +40,7 @@ class CheckUser
      * 判断是否登录
      * @access public
      */
-    public function getLogin(string $token = '')
+    public function getLogin(string $token = null)
     {
         if (Session::has($this->user_session)) {
             $uid = Code::de(Session::get($this->user_session),$this->user_key);
@@ -89,7 +89,7 @@ class CheckUser
      * 通过token判断登录
      * @return void
      */
-    protected function getToken(string $token = '')
+    protected function getToken(string $token = null)
     {
         if(empty($token)){
             $header = Request::header();

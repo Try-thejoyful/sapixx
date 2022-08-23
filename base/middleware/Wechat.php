@@ -41,7 +41,7 @@ class Wechat
             $url = $app->getOauth()->scopes(['snsapi_base'])->redirect(apis('service/login/official',['get' =>$client->idcode,'invite' => $request->param('invite/s')],true));
             return redirect($url);
         }
-        $request->user    = $this->app->user->getLogin($request->param('token'));
+        $request->user    = $this->app->user->getLogin($request->param('token',''));
         $request->config  = (object)$this->app->config->get('config');
         $request->configs = (object)$this->app->config->get('version');
         $request->web     = $request->config->site;
