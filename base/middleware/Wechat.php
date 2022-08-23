@@ -35,13 +35,14 @@ class Wechat
         $request->apps    = $client->apps;
         $request->app     = $client->app;
         //判断是否登录,没有登录直接退出
-        if (empty($this->app->user->getLogin($request->param('token','')))) {
+        $getUserLogin = $this->app->user->getLogin($request->param('token/s',''));
+        if (empty($getUserLogin)) {
             $this->app->user->clearLogin();
             $app = app('wechat')->new();
             $url = $app->getOauth()->scopes(['snsapi_base'])->redirect(apis('service/login/official',['get' =>$client->idcode,'invite' => $request->param('invite/s')],true));
             return redirect($url);
         }
-        $request->user    = $this->app->user->getLogin($request->param('token',''));
+        $request->user    = $getUserLogin;
         $request->config  = (object)$this->app->config->get('config');
         $request->configs = (object)$this->app->config->get('version');
         $request->web     = $request->config->site;
