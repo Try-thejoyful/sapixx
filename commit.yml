@@ -2,37 +2,28 @@
 branches: {
   }
 fileChange:
-  /app:
-    newFile: !uuid '494ae6b682221fdce295d892005ca7d96f23fc20'
-    oldFile: !uuid '410c32924e2ea6c57d7ab836a37e13487252f612'
-  /app/demo:
-    newFile: !uuid 'f0fa696ee089f99cc6e872de9192ae5362dd7217'
-    oldFile: !uuid '6092b2a619f36bde83ce405dd2b631716a75ff07'
-  /app/demo/web:
-    newFile: !uuid '25027d0996f8191674d08a2a151c9b4c6f136dde'
-    oldFile: !uuid '943130faf41af3ce2196a46b7d5b8fdcae2bd73b'
-  /app/demo/web/wechatmp:
-    newFile: !uuid 'c1839f5be36e38745e887d190e03955b190dbe11'
-    oldFile: !uuid '6668038b0439b4ca9333402c5737cf6804e59153'
-  /app/demo/web/wechatmp/Index.php:
-    newFile: !uuid '3b2ab576abb111efad3bde739d801af847045333'
-    oldFile: !uuid '1e14dd1b678bbd29ad6c645a12b9779a6dd8b0e1'
-  /platform:
-    newFile: !uuid 'bc78ab17a40b2df3a0d39906ecea407a071a6f12'
-    oldFile: !uuid 'b14355004b3d18fbbee2835430718babe344585f'
-  /platform/apis:
-    newFile: !uuid 'ba4de9f09b222a3105c574770db44e375c9d8410'
-    oldFile: !uuid '590486fd6737332a1c1303ee916512f802a511ec'
-  /platform/apis/controller:
-    newFile: !uuid '09641e9a8dda2fd2e92bf75ab43ed1977c4bfc65'
-    oldFile: !uuid 'c716f793b20c4942c16195eaafb1e1e88bf1ff02'
-  /platform/apis/controller/service:
-    newFile: !uuid '3fa218af15b49466795f217bd37b35e4b825fde4'
-    oldFile: !uuid '78f1b35908b813c75d0f3dfea9774a50b99a9c8b'
-  /platform/apis/controller/service/Login.php:
-    newFile: !uuid '9eb81cd1081ddafa5bf78da2ce349c0b53b156b1'
-    oldFile: !uuid '3679d894bc8b27bba7baf08a642a0179cc145144'
-gitCommitId: !uuid '6b6e89acaef8ce0570999912a8c34422b5aed9be'
+  /base:
+    newFile: !uuid '297b7b45eab0e53b5029f5216d1adbc33af0de78'
+    oldFile: !uuid '41d7550b24b400f7adebc7f33587c427959c1f98'
+  /base/middleware:
+    newFile: !uuid '1af9bce683322fe8229c6edb0d17798acb9b726d'
+    oldFile: !uuid 'b3651565d3721d41d6cbf4a941ef42b298086149'
+  /base/middleware/Wechat.php:
+    newFile: !uuid '7e9f15304a8692487bc122ae1ed2a040c842bf72'
+    oldFile: !uuid '0d812b5715f81c452130c5dea1d3fe61a362e662'
+  /base/service:
+    newFile: !uuid '692556ab86179c95db3a4ce0015c50f8f4636ad8'
+    oldFile: !uuid 'c950158e6a157145bb51e1cc5d891a06811eaf6a'
+  /base/service/CheckUser.php:
+    newFile: !uuid '4f61ee5c1871d7eeff67c9abbe882e4353a24870'
+    oldFile: !uuid '48176d4cd8b37ddc929ac88abd2ed62ccf810bb2'
+  /config:
+    newFile: !uuid 'f17856746a56cdc8c3bc8bf7c3f4125440f67a50'
+    oldFile: !uuid 'c46f64b005d331957d7b652231555ed6cbf344e9'
+  /config/filesystem.php:
+    newFile: !uuid '980cfdb96cbb103636f6a5e308fbf6b4397a62bd'
+    oldFile: !uuid '60830b3862039bb195f7c9978198f3dbccba8e9e'
+gitCommitId: !uuid 'c145a21551fd08c4a780935395b57b692c8756d3'
 renames: {
   }
-revisionId: 291
+revisionId: 292
