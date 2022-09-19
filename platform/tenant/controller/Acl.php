@@ -152,7 +152,7 @@ class Acl extends Common{
     public function groupDel(int $id){
         $tenant = SystemTenant::where(['parent_id' => $this->request->tenant->id,'group_id' => $id])->count();
         if($tenant){
-            return enjson(403,'角色使用中,禁止删除');
+            return enjson(403,'角色使用中,禁止删除.');
         }
         SystemTenantGroup::where(['id' => $id])->apps()->delete();
         return enjson(204);
@@ -167,7 +167,6 @@ class Acl extends Common{
             $info = SystemTenantGroup::where(['id' => $id])->apps()->find();
             $rules = $info?array_flip($info->rules):[];
         }
-        $data = [];
         $acl  = app('configs')->tenant($this->request->app->appname,'rules');
         if(empty($acl)){
             return enjson(204);
@@ -181,8 +180,23 @@ class Acl extends Common{
             return $value;
         });
         $acl = Ary::array_values_append($acl,'checked',function($value,$key) use ($rules){
-            if($key == 'rule' && isset($rules[$value])){
-                return true;
+            if($key == 'rule'){
+                $rule = explode('|',$value);
+                if(count($rule) == 1 ){
+                    if(isset($rules[$value])){
+                        return true;
+                    }
+                }else{
+                    $i = 0;
+                    foreach ($rule as $k => $v) {
+                        if(isset($rules[$v])){
+                            $i++; 
+                        }
+                    }
+                    if($i == count($rule)){
+                        return true;
+                    }
+                }
             }
             return false;
         });

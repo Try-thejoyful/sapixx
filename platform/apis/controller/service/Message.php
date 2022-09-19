@@ -39,23 +39,22 @@ class Message extends ApiController{
                     $wechat_message = PATH_APP.$this->request->app->appname.DS.'event'.DS.'WechatMessage.php';
                     $namespace = is_file($wechat_message)?"app\\{$this->request->app->appname}\\event\WechatMessage":'base\\event\\WechatMessage';
                 }else{
-                    if($appid == config('config.wechat_account.appid')){
+                    //判断是否系统服务号
+                    if($appid == config('config.wechat_account.appid')??''){
                         $namespace = 'base\\event\\WechatPlatform';
                     }else{
-                        $client_rel = SystemAppsClient::with(['app'	=> function($query) {
-                            $query->field('id,appname');
-                        }])->where(['appid' => $appid])->cache(true)->find();
-                        if(empty($client_rel)){
+                        $client = SystemAppsClient::where(['appid' => $appid])->cache(true)->find();
+                        if(empty($client)){
                             $namespace = 'base\\event\\WechatMessage';
                         }else{
-                            $wechat_message = PATH_APP.$client_rel->app->appname.DS.'event'.DS.'WechatMessage.php';
-                            $namespace = is_file($wechat_message)?"app\\{$client_rel->app->appname}\\event\\WechatMessage":'base\\event\\WechatMessage';
+                            $wechat_message = PATH_APP.$client->app->appname.DS.'event'.DS.'WechatMessage.php';
+                            $namespace = is_file($wechat_message)?"app\\{$client->app->appname}\\event\\WechatMessage":'base\\event\\WechatMessage';
                         }
                     }
                 }
-                Event::subscribe($namespace);
-                //微信消息答复
-                $client = $this->request->client;
+                $client = $client??$this->request->client;
+                $this->request->client = $client; 
+                Event::subscribe($namespace);   //微信消息答复
                 $app = app('wechat')->client($client?'tenant':'admin')->data(['appid' => $appid])->new();
                 $server = $app->getServer();
                 $server->addEventListener('subscribe',function($message) use ($client){
