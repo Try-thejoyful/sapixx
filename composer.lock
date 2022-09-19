@@ -4645,16 +4645,16 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.7.2",
+            "version": "6.7.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/w7corp/easywechat.git",
-                "reference": "5aeb35bab843c58729907c1d1cda1d8864d15cfb"
+                "reference": "9cc301d21584a63b13ae21b85a0ea878fa6e4a4f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/5aeb35bab843c58729907c1d1cda1d8864d15cfb",
-                "reference": "5aeb35bab843c58729907c1d1cda1d8864d15cfb",
+                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/9cc301d21584a63b13ae21b85a0ea878fa6e4a4f",
+                "reference": "9cc301d21584a63b13ae21b85a0ea878fa6e4a4f",
                 "shasum": ""
             },
             "require": {
@@ -4732,7 +4732,7 @@
             ],
             "support": {
                 "issues": "https://github.com/w7corp/easywechat/issues",
-                "source": "https://github.com/w7corp/easywechat/tree/6.7.2"
+                "source": "https://github.com/w7corp/easywechat/tree/6.7.4"
             },
             "funding": [
                 {
@@ -4740,7 +4740,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2022-07-18T13:54:09+00:00"
+            "time": "2022-08-29T09:32:29+00:00"
         },
         {
             "name": "xxtime/flysystem-aliyun-oss",

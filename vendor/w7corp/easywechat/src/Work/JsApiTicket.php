@@ -17,6 +17,7 @@ use Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+
 use function intval;
 use function is_string;
 use function sprintf;
@@ -173,6 +174,6 @@ class JsApiTicket
 
     public function getAgentKey(int $agentId): string
     {
-        return $this->key ?? $this->key = sprintf('work.jsapi_ticket.%s.%s', $this->corpId, $agentId);
+        return sprintf('%s.%s', $this->getKey(), $agentId);
     }
 }
