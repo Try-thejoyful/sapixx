@@ -227,7 +227,8 @@ class Acl extends Common{
                             if(empty($val['url'])){
                                 $data[$key]['children'][$k]['nocheck']  = true;
                             }else{
-                                $data[$key]['children'][$k]['rule'] = md5($val['url']);
+                                $data[$key]['children'][$k]['rule']    = md5($val['url']);
+                                $data[$key]['children'][$k]['checked'] = isset($menu[md5($val['url'])]);
                             }
                         }
                     }
