@@ -3,18 +3,18 @@ branches: {
   }
 fileChange:
   /platform:
-    newFile: !uuid '9b722750cf9c48b7941c4058b2bfb45fd2dd7cb1'
-    oldFile: !uuid 'c17e296e5bab0abc4779d7bc93e3023c63a6d95b'
+    newFile: !uuid 'd520c7f54b290158a3e7fb00eb74a1737b8a0b54'
+    oldFile: !uuid '9b722750cf9c48b7941c4058b2bfb45fd2dd7cb1'
   /platform/tenant:
-    newFile: !uuid '0c42e9c71c009c380f2a489d3d669b72098ce9a3'
-    oldFile: !uuid '121f293f6b33b3af133f0920c1e40433deb51902'
+    newFile: !uuid '51c58bdd5a5a550d8acb6dbc79177c5d91cbbb73'
+    oldFile: !uuid '0c42e9c71c009c380f2a489d3d669b72098ce9a3'
   /platform/tenant/controller:
-    newFile: !uuid 'b1f582cdbe88e684d86de5ab6056d93b9df6e143'
-    oldFile: !uuid '0f194ea187e71ecb5857d07a65ba9233965998f9'
-  /platform/tenant/controller/Acl.php:
-    newFile: !uuid '79fa258d825de49f04235002de39b949c1abe52c'
-    oldFile: !uuid 'ba03ffafcf93d6a613f374f8ce3ed4aa51c91d8a'
-gitCommitId: !uuid '4bdf489ed74d74479a4b30734f335fb258809cf9'
+    newFile: !uuid 'c41b5ef6b1978fd69e1dbeaae72f77f472be9f56'
+    oldFile: !uuid 'b1f582cdbe88e684d86de5ab6056d93b9df6e143'
+  /platform/tenant/controller/Index.php:
+    newFile: !uuid 'db453d006feec353f0f04114945965a5bacfa3a9'
+    oldFile: !uuid '088375c31bce5dbf9704e447d10a8b70f2036b69'
+gitCommitId: !uuid '7bd6f70592c83bf00b636cc2fc739478052fa25d'
 renames: {
   }
-revisionId: 296
+revisionId: 297
