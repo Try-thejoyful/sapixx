@@ -42,25 +42,20 @@ class Index extends Common
      * 管理菜单
      * @return json
      */
-    public function menu()
+    public function menu($menu = 'tenant')
     {
-        $menu = [];
         try {
+            $menus = [];
             if($this->request->apps){
-                $tenant = $this->request->param('menu/s','tenant');
-                if($tenant == 'tenant'){
-                    $menu   = $this->request->tenant->lock_config?[]:config('tenant');
-                }else{
-                    $tenant = 'tenant_'.$tenant;
-                }
+                $menu = (empty($menu) || $menu == 'tenant')?'tenant':'tenant_'.$menu;
                 //判断是否自己的应用
                 if($this->request->tenant->parent_apps_id == $this->request->apps->id){
-                    $menu = $this->app->configs->tenant($this->request->app->appname,$tenant); //读取全部菜单
+                    $menus = $this->app->configs->tenant($this->request->app->appname,$menu); //读取全部菜单
                     $info = SystemTenantGroup::where(['id' => $this->request->tenant->id])->apps()->find();
                     $access_menu = $info?array_flip($info->menu):[];
                     $data = [];
                     //根据权限判断显示那些菜单
-                    foreach ($menu as $key => $value) {
+                    foreach ($menus as $key => $value) {
                         $data[$key]['name'] = $value['name'];
                         if(!empty($value['menu'])){
                             foreach ($value['menu'] as $k => $val) {
@@ -74,15 +69,17 @@ class Index extends Common
                             unset($data[$key]);
                         }
                     }
-                    $menu = Ary::reform_keys($data);
+                    $menus = Ary::reform_keys($data);
                 }else{
-                    $menu = array_merge($this->app->configs->tenant($this->request->app->appname,$tenant),$menu);
+                    $menus = array_merge($this->app->configs->tenant($this->request->app->appname,$menu),($this->request->tenant->lock_config?[]:config('tenant')));
                 }
             }else{
-                $menu = config('other');
+                $menus = config('other');
             }
-        } catch (\Exception $e){}
-        return enjson(204,$menu);
+            return enjson(204,$menus);
+        } catch (\Exception $e){
+            return enjson(204);
+        }
     }
 
    /**
