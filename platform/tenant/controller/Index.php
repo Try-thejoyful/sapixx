@@ -51,7 +51,7 @@ class Index extends Common
                 //判断是否自己的应用
                 if($this->request->tenant->parent_apps_id == $this->request->apps->id){
                     $menus = $this->app->configs->tenant($this->request->app->appname,$menu); //读取全部菜单
-                    $info = SystemTenantGroup::where(['id' => $this->request->tenant->id])->apps()->find();
+                    $info = SystemTenantGroup::where(['id' => $this->request->tenant->group_id])->apps()->find();
                     $access_menu = $info?array_flip($info->menu):[];
                     $data = [];
                     //根据权限判断显示那些菜单
@@ -92,7 +92,7 @@ class Index extends Common
             $siderbar = [];
             if($this->request->apps){
                 $siderbar = $this->app->configs->siderbar($this->request->app->appname);
-                $info = SystemTenantGroup::where(['id' => $this->request->tenant->id])->apps()->find();
+                $info = SystemTenantGroup::where(['id' => $this->request->tenant->group_id])->apps()->find();
                 $access_menu = $info?array_flip($info->menu):[];
                 if($this->request->tenant->parent_apps_id == $this->request->apps->id){
                     foreach ($siderbar as $key => $var) {
@@ -114,8 +114,10 @@ class Index extends Common
                     $siderbar = Ary::reform_keys($siderbar);
                 }
             }
-        } catch (\Exception $e){}
-        return enjson(204,$siderbar);
+            return enjson(204,$siderbar);
+        } catch (\Exception $e){
+            return enjson(204);
+        }
     }
     
     /**
