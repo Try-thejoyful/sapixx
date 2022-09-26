@@ -45,16 +45,15 @@ class Index extends Common
     public function menu($menu = 'tenant')
     {
         try {
-            $menus = [];
             if($this->request->apps){
-                $menu = (empty($menu) || $menu == 'tenant')?'tenant':'tenant_'.$menu;
+                $menu = (empty($menu) || $menu == 'tenant')?'tenant':'tenant_'.$menu;  //判断siderbar的menus;
                 //判断是否自己的应用
                 if($this->request->tenant->parent_apps_id == $this->request->apps->id){
-                    $menus = $this->app->configs->tenant($this->request->app->appname,$menu); //读取全部菜单
-                    $info = SystemTenantGroup::where(['id' => $this->request->tenant->group_id])->apps()->find();
-                    $access_menu = $info?array_flip($info->menu):[];
+                    $menus = $this->app->configs->tenant($this->request->app->appname,$menu);   //全部菜单
+                    $info = SystemTenantGroup::where(['id' => $this->request->tenant->group_id])->field('menu')->apps()->find(); //读取数据库中权限组权限
+                    $access_menu = empty($info)?[]:array_flip($info->menu);
+                    //仅显示有选择的菜单
                     $data = [];
-                    //根据权限判断显示那些菜单
                     foreach ($menus as $key => $value) {
                         $data[$key]['name'] = $value['name'];
                         if(!empty($value['menu'])){
@@ -71,7 +70,8 @@ class Index extends Common
                     }
                     $menus = Ary::reform_keys($data);
                 }else{
-                    $menus = array_merge($this->app->configs->tenant($this->request->app->appname,$menu),($this->request->tenant->lock_config?[]:config('tenant')));
+                    $about_menus = ($menu=='tenant'?($this->request->tenant->lock_config?[]:config('tenant')):[]);
+                    $menus = array_merge($this->app->configs->tenant($this->request->app->appname,$menu),$about_menus);
                 }
             }else{
                 $menus = config('other');
