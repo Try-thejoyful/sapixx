@@ -144,7 +144,10 @@ class Upload {
                         return $this->config['default'];
                         break;
                 }
+                //设置应用独立配置
                 Config::set(['disks' => [$config['driver'] => $appconfig]],'filesystem');
+                //获取应用独立配置,并重写函数
+                $this->config  = Filesystem::getConfig();
                 return $config['driver'];
             }
             return $this->config['default'];
