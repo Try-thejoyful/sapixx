@@ -380,12 +380,12 @@
             'dev_requirement' => false,
         ),
         'qiniu/php-sdk' => array(
-            'pretty_version' => 'v7.4.2',
-            'version' => '7.4.2.0',
+            'pretty_version' => 'v7.7.0',
+            'version' => '7.7.0.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../qiniu/php-sdk',
             'aliases' => array(),
-            'reference' => '8414ee6b0027acc682469c7a2e7144f3ed2b7676',
+            'reference' => 'dde03fc55de64815412f8ccfe24e1bd21564a6f1',
             'dev_requirement' => false,
         ),
         'ralouphie/getallheaders' => array(
@@ -613,6 +613,15 @@
             'reference' => 'b8d6d61a8b28df12ae9b1b19249b90e8a645ffa2',
             'dev_requirement' => false,
         ),
+        'thenorthmemory/xml' => array(
+            'pretty_version' => '1.0.0',
+            'version' => '1.0.0.0',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../thenorthmemory/xml',
+            'aliases' => array(),
+            'reference' => '60afcbaab8e295a62d34e068d0ae692f65971982',
+            'dev_requirement' => false,
+        ),
         'topthink/framework' => array(
             'pretty_version' => 'v6.0.13',
             'version' => '6.0.13.0',
@@ -695,12 +704,12 @@
             'dev_requirement' => false,
         ),
         'w7corp/easywechat' => array(
-            'pretty_version' => '6.7.4',
-            'version' => '6.7.4.0',
+            'pretty_version' => '6.8.0',
+            'version' => '6.8.0.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../w7corp/easywechat',
             'aliases' => array(),
-            'reference' => '9cc301d21584a63b13ae21b85a0ea878fa6e4a4f',
+            'reference' => '60f0b4ba2ac3144df1a2291193daa34beb949d26',
             'dev_requirement' => false,
         ),
         'xxtime/flysystem-aliyun-oss' => array(

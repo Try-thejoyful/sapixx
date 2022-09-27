@@ -18,6 +18,7 @@ return array(
     'Yansongda\\Supports\\' => array($vendorDir . '/yansongda/supports/src'),
     'Yansongda\\Pay\\' => array($vendorDir . '/yansongda/pay/src'),
     'Xxtime\\Flysystem\\Aliyun\\' => array($vendorDir . '/xxtime/flysystem-aliyun-oss/src'),
+    'TheNorthMemory\\Xml\\' => array($vendorDir . '/thenorthmemory/xml/src'),
     'Symfony\\Polyfill\\Php81\\' => array($vendorDir . '/symfony/polyfill-php81'),
     'Symfony\\Polyfill\\Php80\\' => array($vendorDir . '/symfony/polyfill-php80'),
     'Symfony\\Polyfill\\Php73\\' => array($vendorDir . '/symfony/polyfill-php73'),

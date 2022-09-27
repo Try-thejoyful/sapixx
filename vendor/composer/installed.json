@@ -2418,12 +2418,17 @@
         },
         {
             "name": "qiniu/php-sdk",
-            "version": "v7.4.2",
-            "version_normalized": "7.4.2.0",
+            "version": "v7.7.0",
+            "version_normalized": "7.7.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/qiniu/php-sdk.git",
+                "reference": "dde03fc55de64815412f8ccfe24e1bd21564a6f1"
+            },
             "dist": {
                 "type": "zip",
-                "url": "https://mirrors.tencent.com/repository/composer/qiniu/php-sdk/v7.4.2/qiniu-php-sdk-v7.4.2.zip",
-                "reference": "8414ee6b0027acc682469c7a2e7144f3ed2b7676",
+                "url": "https://api.github.com/repos/qiniu/php-sdk/zipball/dde03fc55de64815412f8ccfe24e1bd21564a6f1",
+                "reference": "dde03fc55de64815412f8ccfe24e1bd21564a6f1",
                 "shasum": ""
             },
             "require": {
@@ -2435,7 +2440,7 @@
                 "phpunit/phpunit": "~4.0",
                 "squizlabs/php_codesniffer": "~3.6"
             },
-            "time": "2022-03-02T04:10:03+00:00",
+            "time": "2022-09-02T10:53:05+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -2446,6 +2451,7 @@
                     "Qiniu\\": "src/Qiniu"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2464,6 +2470,10 @@
                 "sdk",
                 "storage"
             ],
+            "support": {
+                "issues": "https://github.com/qiniu/php-sdk/issues",
+                "source": "https://github.com/qiniu/php-sdk/tree/v7.7.0"
+            },
             "install-path": "../qiniu/php-sdk"
         },
         {
@@ -4488,6 +4498,60 @@
             "install-path": "../thans/thinkphp-filesystem-cloud"
         },
         {
+            "name": "thenorthmemory/xml",
+            "version": "1.0.0",
+            "version_normalized": "1.0.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/TheNorthMemory/xml.git",
+                "reference": "60afcbaab8e295a62d34e068d0ae692f65971982"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/TheNorthMemory/xml/zipball/60afcbaab8e295a62d34e068d0ae692f65971982",
+                "reference": "60afcbaab8e295a62d34e068d0ae692f65971982",
+                "shasum": ""
+            },
+            "require": {
+                "ext-libxml": "*",
+                "ext-simplexml": "*",
+                "php": ">=7.1.2"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^0.12.89 || ^1.0",
+                "phpunit/phpunit": "^7.5 || ^8.5.16 || ^9.3.5"
+            },
+            "time": "2022-09-25T08:09:36+00:00",
+            "type": "library",
+            "installation-source": "dist",
+            "autoload": {
+                "psr-4": {
+                    "TheNorthMemory\\Xml\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "Apache-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "James ZHANG",
+                    "homepage": "https://github.com/TheNorthMemory"
+                }
+            ],
+            "description": "A wrapper of the XML parser and builder",
+            "homepage": "https://github.com/TheNorthMemory/xml",
+            "keywords": [
+                "xml-builder",
+                "xml-parser"
+            ],
+            "support": {
+                "issues": "https://github.com/TheNorthMemory/xml/issues",
+                "source": "https://github.com/TheNorthMemory/xml/tree/1.0.0"
+            },
+            "install-path": "../thenorthmemory/xml"
+        },
+        {
             "name": "topthink/framework",
             "version": "v6.0.13",
             "version_normalized": "6.0.13.0",
@@ -4919,17 +4983,17 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.7.4",
-            "version_normalized": "6.7.4.0",
+            "version": "6.8.0",
+            "version_normalized": "6.8.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/w7corp/easywechat.git",
-                "reference": "9cc301d21584a63b13ae21b85a0ea878fa6e4a4f"
+                "reference": "60f0b4ba2ac3144df1a2291193daa34beb949d26"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/9cc301d21584a63b13ae21b85a0ea878fa6e4a4f",
-                "reference": "9cc301d21584a63b13ae21b85a0ea878fa6e4a4f",
+                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/60f0b4ba2ac3144df1a2291193daa34beb949d26",
+                "reference": "60f0b4ba2ac3144df1a2291193daa34beb949d26",
                 "shasum": ""
             },
             "require": {
@@ -4951,19 +5015,20 @@
                 "symfony/http-foundation": "^5.4|^6.0",
                 "symfony/mime": "^5.4|^6.0",
                 "symfony/polyfill-php81": "^1.25",
-                "symfony/psr-http-message-bridge": "^2.1.2"
+                "symfony/psr-http-message-bridge": "^2.1.2",
+                "thenorthmemory/xml": "^1.0"
             },
             "require-dev": {
                 "brainmaestro/composer-git-hooks": "^2.8",
-                "friendsofphp/php-cs-fixer": "^3.5.0",
                 "jetbrains/phpstorm-attributes": "^1.0",
+                "laravel/pint": "^1.2",
                 "mikey179/vfsstream": "^1.6",
                 "mockery/mockery": "^1.4.4",
                 "phpstan/phpstan": "^1.0",
                 "phpunit/phpunit": "^9.5",
                 "symfony/var-dumper": "^5.2"
             },
-            "time": "2022-08-29T09:32:29+00:00",
+            "time": "2022-09-25T13:05:18+00:00",
             "type": "library",
             "extra": {
                 "hooks": {
@@ -5009,7 +5074,7 @@
             ],
             "support": {
                 "issues": "https://github.com/w7corp/easywechat/issues",
-                "source": "https://github.com/w7corp/easywechat/tree/6.7.4"
+                "source": "https://github.com/w7corp/easywechat/tree/6.8.0"
             },
             "funding": [
                 {

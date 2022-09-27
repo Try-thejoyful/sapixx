@@ -63,6 +63,10 @@ class ComposerStaticInit1ff3e7be9e00827c6e6d60832efeede2
         array (
             'Xxtime\\Flysystem\\Aliyun\\' => 24,
         ),
+        'T' => 
+        array (
+            'TheNorthMemory\\Xml\\' => 19,
+        ),
         'S' => 
         array (
             'Symfony\\Polyfill\\Php81\\' => 23,
@@ -217,6 +221,10 @@ class ComposerStaticInit1ff3e7be9e00827c6e6d60832efeede2
         'Xxtime\\Flysystem\\Aliyun\\' => 
         array (
             0 => __DIR__ . '/..' . '/xxtime/flysystem-aliyun-oss/src',
+        ),
+        'TheNorthMemory\\Xml\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/thenorthmemory/xml/src',
         ),
         'Symfony\\Polyfill\\Php81\\' => 
         array (
