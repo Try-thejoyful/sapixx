@@ -2,14 +2,15 @@
 
 SAPI++ 是多应用、多租户、多终端的SaaS平台开发框架。基于ThinkPHP6.x的多应用模式开发,开发者不需要二次学习,就可以开发自己的多应用多租户SaaS服务平台，简单好用是SAPI++的特点。
 
-####  对你有帮助.感谢动下鼠标点下 star :+1:
-
 #### 官网与手册
 
 http://www.sapixx.com
 
 ![SAPI](upgrade/res/banner.png)
 
+####  对你有帮助.感谢动下鼠标点下 star :+1:
+
+![输入图片说明](https://www.sapixx.com/res/banner.png)
 #### SAPI++ v2.0 特点
 
  -  **开箱即用**  分钟快速安装，安装后即可进入开发无需复杂配置。
