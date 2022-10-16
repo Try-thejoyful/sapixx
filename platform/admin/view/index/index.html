@@ -4,7 +4,7 @@
     <div id="header" class="shadow-sm space space-align-center col">
         <div class="col-auto"><div class="layoutLogo"></div></div>
         <div class="col" x-data="showapp({$app?'false':'true'})" int>
-            <button @click="open" id="sidebar" class="btn tips tips-right" icon>
+            <button @click="open" id="sidebar" class="btn" icon>
                 <template x-if="show"><i class="icon bi-house icon-3x"></i></template>
                 <template x-if="!show"><i class="icon bi-layout-sidebar icon-2x"></i></template>
             </button>

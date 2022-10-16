@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace base\service;
 use think\facade\Session;
-use think\facade\Request;
+use think\Request;
 use base\model\SystemUser;
 use code\Code;
 
@@ -29,10 +29,13 @@ class CheckUser
      * @access public
      * @param  App  $app  应用对象
      */
-    public function __construct()
+    public function __construct(Request $request)
     {
-        $this->user_session = uuid(4,false,Request::host(true)."sapixx_user");
-        $this->user_key     = uuid(4,false,Request::host(true)."sapixx_user_key");
+        $this->request  = $request;
+        if(isset($this->request->apps)){
+            $this->user_session = uuid(4,false,$request->host(true)."user_apps_id_".$request->apps->id);
+            $this->user_key     = uuid(4,false,$request->host(true)."user_key_apps_id_".$request->apps->id);
+        }
     }
 
     /**
@@ -92,7 +95,7 @@ class CheckUser
     protected function getToken(string $token = null)
     {
         if(empty($token)){
-            $header = Request::header();
+            $header = $this->request->header();
             if (empty($header['sapixx-token'])) {
                 return false;
             }
