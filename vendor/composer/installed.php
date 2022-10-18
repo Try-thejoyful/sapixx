@@ -704,12 +704,12 @@
             'dev_requirement' => false,
         ),
         'w7corp/easywechat' => array(
-            'pretty_version' => '6.8.0',
-            'version' => '6.8.0.0',
+            'pretty_version' => '6.9.1',
+            'version' => '6.9.1.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../w7corp/easywechat',
             'aliases' => array(),
-            'reference' => '60f0b4ba2ac3144df1a2291193daa34beb949d26',
+            'reference' => '46d01b3650c2139815b76bf8ac58f3e08426c0f1',
             'dev_requirement' => false,
         ),
         'xxtime/flysystem-aliyun-oss' => array(
@@ -722,12 +722,12 @@
             'dev_requirement' => false,
         ),
         'yansongda/pay' => array(
-            'pretty_version' => 'v3.1.9',
-            'version' => '3.1.9.0',
+            'pretty_version' => 'v3.1.12',
+            'version' => '3.1.12.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../yansongda/pay',
             'aliases' => array(),
-            'reference' => 'bd56ba3054aa9b13cfe20e406a8fd5db030031f8',
+            'reference' => '7ff004f05f9d6e288ff9b4deef585d30395f37f2',
             'dev_requirement' => false,
         ),
         'yansongda/supports' => array(

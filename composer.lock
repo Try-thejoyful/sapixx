@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "20b20ce39e2725d2d7ded836a73b8c80",
+    "content-hash": "5e40eef14807ec700992ecb9ed3da28b",
     "packages": [
         {
             "name": "aliyuncs/oss-sdk-php",
@@ -4706,16 +4706,16 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.8.0",
+            "version": "6.9.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/w7corp/easywechat.git",
-                "reference": "60f0b4ba2ac3144df1a2291193daa34beb949d26"
+                "reference": "46d01b3650c2139815b76bf8ac58f3e08426c0f1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/60f0b4ba2ac3144df1a2291193daa34beb949d26",
-                "reference": "60f0b4ba2ac3144df1a2291193daa34beb949d26",
+                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/46d01b3650c2139815b76bf8ac58f3e08426c0f1",
+                "reference": "46d01b3650c2139815b76bf8ac58f3e08426c0f1",
                 "shasum": ""
             },
             "require": {
@@ -4794,7 +4794,7 @@
             ],
             "support": {
                 "issues": "https://github.com/w7corp/easywechat/issues",
-                "source": "https://github.com/w7corp/easywechat/tree/6.8.0"
+                "source": "https://github.com/w7corp/easywechat/tree/6.9.1"
             },
             "funding": [
                 {
@@ -4802,7 +4802,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2022-09-25T13:05:18+00:00"
+            "time": "2022-10-14T08:23:35+00:00"
         },
         {
             "name": "xxtime/flysystem-aliyun-oss",
@@ -4864,16 +4864,16 @@
         },
         {
             "name": "yansongda/pay",
-            "version": "v3.1.9",
+            "version": "v3.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yansongda/pay.git",
-                "reference": "bd56ba3054aa9b13cfe20e406a8fd5db030031f8"
+                "reference": "7ff004f05f9d6e288ff9b4deef585d30395f37f2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yansongda/pay/zipball/bd56ba3054aa9b13cfe20e406a8fd5db030031f8",
-                "reference": "bd56ba3054aa9b13cfe20e406a8fd5db030031f8",
+                "url": "https://api.github.com/repos/yansongda/pay/zipball/7ff004f05f9d6e288ff9b4deef585d30395f37f2",
+                "reference": "7ff004f05f9d6e288ff9b4deef585d30395f37f2",
                 "shasum": ""
             },
             "require": {
@@ -4937,7 +4937,7 @@
                 "issues": "https://github.com/yansongda/pay/issues",
                 "source": "https://github.com/yansongda/pay"
             },
-            "time": "2022-07-24T02:23:58+00:00"
+            "time": "2022-09-03T05:39:21+00:00"
         },
         {
             "name": "yansongda/supports",
