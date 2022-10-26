@@ -623,12 +623,12 @@
             'dev_requirement' => false,
         ),
         'topthink/framework' => array(
-            'pretty_version' => 'v6.0.13',
-            'version' => '6.0.13.0',
+            'pretty_version' => 'v6.1.0',
+            'version' => '6.1.0.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../topthink/framework',
             'aliases' => array(),
-            'reference' => '126d5b2cbacb73d6e2a85cbc7a2c6ee59d0b3fa6',
+            'reference' => 'e563b6c9c17913c7487c73992cf6a225cd41b35a',
             'dev_requirement' => false,
         ),
         'topthink/think' => array(
@@ -656,6 +656,15 @@
             'install_path' => __DIR__ . '/../topthink/think-captcha',
             'aliases' => array(),
             'reference' => '3b60feb4d484381ff7ddda4af7582a6b9be5dacf',
+            'dev_requirement' => false,
+        ),
+        'topthink/think-filesystem' => array(
+            'pretty_version' => 'v1.0.0',
+            'version' => '1.0.0.0',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../topthink/think-filesystem',
+            'aliases' => array(),
+            'reference' => 'c3b4ce11790e5e1b366baf47f19d735bab4208b7',
             'dev_requirement' => false,
         ),
         'topthink/think-helper' => array(

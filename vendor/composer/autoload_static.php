@@ -193,6 +193,7 @@ class ComposerStaticInit1ff3e7be9e00827c6e6d60832efeede2
             1 => __DIR__ . '/..' . '/topthink/think-helper/src',
             2 => __DIR__ . '/..' . '/topthink/think-orm/src',
             3 => __DIR__ . '/..' . '/topthink/think-template/src',
+            4 => __DIR__ . '/..' . '/topthink/think-filesystem/src',
         ),
         'thans\\filesystem\\' => 
         array (
