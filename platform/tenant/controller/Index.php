@@ -158,7 +158,7 @@ class Index extends Common
                     if(!empty($apps_ids)){
                         SystemApps::where(['id' => $apps_ids])->update(['is_lock' => 1]);
                     }
-                    $weapp = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->find();
+                    $weapp =  SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->find();
                     if($weapp){
                         $this->app->tenant->setApps($weapp->id);
                     }

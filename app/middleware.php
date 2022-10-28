@@ -11,7 +11,7 @@ return [
     // Session初始化
     \think\middleware\SessionInit::class,
     //跨域请求支持
-    \think\middleware\AllowCrossDomain::class,
+    \base\constant\InitCross::class,
     // 全局请求缓存
     // \think\middleware\CheckRequestCache::class,
     //表单令牌
