@@ -11,7 +11,7 @@ return [
     ],
     //优先级设置
     'priority' => [
-        base\constant\InitCross::class,
-        think\middleware\SessionInit::class
+        think\middleware\SessionInit::class,
+        base\constant\InitCross::class
     ]
 ];

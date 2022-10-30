@@ -10,8 +10,10 @@ declare (strict_types = 1);
 
 namespace base\constant;
 use Closure;
+use think\Config;
 use think\Request;
 use think\Response;
+use think\facade\Session;
 
 /**
  * 跨域请求支持
@@ -23,8 +25,13 @@ class InitCross
         'Access-Control-Allow-Credentials' => 'true',
         'Access-Control-Max-Age'           => 1800,
         'Access-Control-Allow-Methods'     => 'GET, POST, PATCH, PUT, DELETE, OPTIONS',
-        'Access-Control-Allow-Headers'     => 'Authorization,Content-Type,If-Match, If-Modified-Since, If-None-Match, If-Unmodified-Since, X-CSRF-TOKEN, X-Requested-With, sapixx-apiid, sapixx-token',
+        'Access-Control-Allow-Headers'     => 'Authorization,Content-Type,If-Match, If-Modified-Since, If-None-Match, If-Unmodified-Since, X-CSRF-TOKEN, X-Requested-With,Cookie,sapixx-apiid, sapixx-token, sapixx-cookie',
     ];
+
+    public function __construct(Config $config)
+    {
+        $this->cookieDomain = $config->get('cookie.domain', '');
+    }
 
     /**
      * 允许跨域请求
@@ -34,10 +41,26 @@ class InitCross
      * @param array   $header
      * @return Response
      */
-    public function handle($request, Closure $next)
+    public function handle($request, Closure $next, ? array $header = [])
     {
-        if (strtoupper($request->method()) == "OPTIONS") {
-            return $next($request);
+        $header = !empty($header) ? array_merge($this->header, $header) : $this->header;
+        //跨域问题
+        if (!isset($header['Access-Control-Allow-Origin'])) {
+            $origin = $request->header('origin');
+            if ($origin && ('' == $this->cookieDomain || strpos($origin, $this->cookieDomain))) {
+                $header['Access-Control-Allow-Origin'] = $origin;
+            } else {
+                $header['Access-Control-Allow-Origin'] = '*';
+            }
+        }
+        //跨域SESSION共享问题
+        $cookie_id = $request->header('sapixx-cookie');
+        if (isset($cookie_id)) {
+            if(preg_match('/^([a-zA-Z0-9]){18,32}$/',$cookie_id)){
+                Session::setId(md5($cookie_id));
+            }else{
+                return exitjson(403,'Header参数sapixx-cookie仅支持18-32位字符串');
+            }
         }
         return $next($request)->header($this->header);
     }

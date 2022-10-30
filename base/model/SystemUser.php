@@ -12,6 +12,14 @@ use invite\Invite;
 
 class SystemUser extends BaseModel{
    
+   /**
+     * 关联多端帐号
+     */
+    public function client()
+    {
+        return $this->hasOne('SystemUserRuid','uid');
+    }
+
     /**
      * 新增更新服务ID邀请码
      * @param object $data

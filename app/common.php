@@ -11,6 +11,7 @@ use think\facade\Config;
 use think\facade\Route;
 use think\facade\Request;
 use think\route\Url as UrlBuild;
+use think\exception\HttpResponseException;
 use Ramsey\Uuid\Uuid;
 use Godruoyi\Snowflake\Snowflake;
 
@@ -24,7 +25,8 @@ use Godruoyi\Snowflake\Snowflake;
 function exitjson(int $code = 200, $msg = '', $data = [])
 {
     header('Content-type:application/json;charset=utf-8');
-    exit(json_encode(apidata($code, $msg, $data),JSON_UNESCAPED_UNICODE));
+    $response = Response::create(apidata($code, $msg, $data),'json');
+    throw new HttpResponseException($response);
 }
 
 /**

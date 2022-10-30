@@ -52,13 +52,15 @@ class Wepay extends Service{
                     abort(11001,'API微信接入配置有误');
                 }
                 $this->config = (object)$result->config;
-                //(openid参数)
+                //微信支付OPENID读取
                 if($this->request->user){
-                    $this->data['openid'] = $this->request->user->unionid;  //默认赋值,V3不需要后面用unset删除
+                    //默认赋值,V3不需要后面用unset删除
+                    $this->data['openid'] = $this->request->user->client->login_id;  
+                    //判断直连还是服务商
                     if($this->config->is_psp == 0 && $this->config->is_platform_psp == 0){
-                        $this->data['payer']['openid'] = $this->request->user->unionid;  //直链
+                        $this->data['payer']['openid'] = $this->data['openid'];  //直链
                     }else{
-                        $this->data['payer']['sub_openid'] = $this->request->user->unionid;   //服务商
+                        $this->data['payer']['sub_openid'] = $this->data['openid'];   //服务商
                     }
                 }
                 //平台服务商

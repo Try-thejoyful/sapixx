@@ -48,7 +48,7 @@ class CheckUser
         if (Session::has($this->user_session)) {
             $uid = Code::de(Session::get($this->user_session),$this->user_key);
             if ($uid) {
-                return SystemUser::where(['id' => $uid, 'is_lock' => 0,'is_delete' => 0])->hidden(['password','safe_password'])->find();
+                return SystemUser::with(['client' => fn($query) => $query->where(['client_id'=> $this->request->client->id])])->where(['id' => $uid, 'is_lock' => 0,'is_delete' => 0])->hidden(['password','safe_password'])->cache(120)->find();
             }
         }else{
             return $this->getToken($token);
@@ -105,6 +105,6 @@ class CheckUser
         if(!$uid){
             return false;
         }
-        return SystemUser::where(['id' => $uid, 'is_lock' => 0,'is_delete' => 0])->hidden(['password','safe_password'])->find();
+        return SystemUser::with(['client' => fn($query) => $query->where(['client_id'=> $this->request->client->id])])->where(['id' => $uid, 'is_lock' => 0,'is_delete' => 0])->hidden(['password','safe_password'])->cache(120)->find();
     }
 }
