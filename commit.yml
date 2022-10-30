@@ -2,46 +2,16 @@
 branches: {
   }
 fileChange:
-  /app:
-    newFile: !uuid '2dc5c5fd7977e034a59ce9b685736d0c5540d73a'
-    oldFile: !uuid 'd5889dbb1fe7c3983fc9d1d6016b6b52ad55a99a'
-  /app/common.php:
-    newFile: !uuid '2df5138e7080cbcd5aecfb58284b1aac774726af'
-    oldFile: !uuid '47dafd5146a9d8b227d4a94db81f2cf86d89e177'
   /base:
-    newFile: !uuid '4dd111f92a21c00f0977555096e8b6256e39e137'
-    oldFile: !uuid '987c550d7d4709f11e66ff06f34d93da732c6db8'
+    newFile: !uuid '672dd416905bc1fbafbdfb446a13745b1770b8ec'
+    oldFile: !uuid '4dd111f92a21c00f0977555096e8b6256e39e137'
   /base/constant:
-    newFile: !uuid 'f12154c03024a80bbce70af1deeb3a0209e6ca97'
-    oldFile: !uuid 'ec43b3ca53eb53fd132eb90d711b854617f8e5c7'
+    newFile: !uuid '5dc558a11eeaf4d31a99763ddff3cc8e61bd2806'
+    oldFile: !uuid 'f12154c03024a80bbce70af1deeb3a0209e6ca97'
   /base/constant/InitCross.php:
-    newFile: !uuid '8e0a66d6b25a735b0b0525f338330f671e48760e'
-    oldFile: !uuid '6baa6da16f8149f495cbb50078f87fea81ae8766'
-  /base/logic:
-    newFile: !uuid '82b8b1a14bebd7e3ff2cf5fcc3da7a09e4c29c62'
-    oldFile: !uuid 'fc8697bb4f4265f78ea39c7168a98cf9a1bcc9c3'
-  /base/logic/Wepay.php:
-    newFile: !uuid '68b7bc6c618558ec7b6fcb7ca5daad7bbce3b80e'
-    oldFile: !uuid '7047b82f47e3689ea79b447299e8396371c6932b'
-  /base/model:
-    newFile: !uuid '39f9344337d0f33a52671a93a99d899c966a9022'
-    oldFile: !uuid 'aeb9c485ed095dc312fc67992472debdeb2b9e7a'
-  /base/model/SystemUser.php:
-    newFile: !uuid 'fc54309d139b5d278172eca8d51a59095696add5'
-    oldFile: !uuid 'f4ba7c5bc1f9c4ca3022309ea863a53512a52051'
-  /base/service:
-    newFile: !uuid 'e80ba50621ba7e02cd7625a77a1bb87c6f9379d2'
-    oldFile: !uuid '85235d5a0e9f514fea6afa89ced151725c964478'
-  /base/service/CheckUser.php:
-    newFile: !uuid 'e9daccccdfccf16daf30acf9c508929a5465ee2b'
-    oldFile: !uuid '4d7d05f9ed80fb283c686c3f3a7bfd7c3c5b513e'
-  /config:
-    newFile: !uuid 'f967022be311d00b388d1be3cc62c48364559744'
-    oldFile: !uuid 'cd01362379de67e42779ba24b003254d0a4dac6f'
-  /config/middleware.php:
-    newFile: !uuid 'c57e70828a9374b9af03a85727b6bc51e1b7dc9b'
-    oldFile: !uuid 'd640100c0ab66f4a0ceaee2ed1c0e99b830c26fd'
-gitCommitId: !uuid '640fab45d4498a462ad51afadc833f920db9857e'
+    newFile: !uuid 'dae4eb1781b806572ef5f83434da11265983e54f'
+    oldFile: !uuid '8e0a66d6b25a735b0b0525f338330f671e48760e'
+gitCommitId: !uuid '0b4ef1ce4f53e028f8da4f099c39975c8070312a'
 renames: {
   }
-revisionId: 309
+revisionId: 310
