@@ -50,7 +50,7 @@ class Wechat extends Service
             $config['http']['throw']   = false;
             return new OpenPlatform($config);
         } catch (\Exception $e) {
-            return abort(11003,$e->getMessage());
+            abort(11003,$e->getMessage());
         }
     }
     
@@ -70,7 +70,7 @@ class Wechat extends Service
                 return $app->getMiniAppWithAccessToken($appid, $authorizerAccessToken)->getServer();
             }
         } catch (\Exception $e) {
-            exitjson(11003,$e->getMessage());
+            abort(11003,$e->getMessage());
         }
     }
 
@@ -96,12 +96,12 @@ class Wechat extends Service
                     break;
             }
             if(empty($this->client) || empty($this->client->appid)){
-                exitjson(11001,'API微信接入配置有误');
+                abort(11001,'API微信接入配置有误');
             }
             $this->openPlatform = $this->client->app->config['is_open_wechat']??false;
             if($this->openPlatform){
                 if(empty($this->client->config)){
-                    exitjson(11001,'应用未授权,请先授权');
+                    abort(11001,'应用未授权,请先授权');
                 }
                 //判断是否更新authorizer_access_token
                 if(time()-$this->client->update_time >= $this->client->config['expires_in']){
@@ -116,7 +116,7 @@ class Wechat extends Service
                 }
             }else{
                 if(empty($this->client->secret)){
-                    exitjson(11001,'app_secret未配置');
+                    abort(11001,'app_secret未配置');
                 }
             }
             return $this;
@@ -235,7 +235,7 @@ class Wechat extends Service
             $this->setConfig();
             $response = $this->api->getClient()->post($uri,$this->data);
             if ($response->isFailed()) {
-                return exitjson(10001,$response['errmsg']);
+                abort(10001,$response['errmsg']);
             }
             return $response;
         } catch (\Exception $e) {
@@ -253,7 +253,7 @@ class Wechat extends Service
             $this->setConfig();
             $response = $this->api->getClient()->get($uri,['query'=>$this->data]);
             if ($response->isFailed()) {
-                return exitjson(10001,$response['errmsg']);
+                abort(10001,$response['errmsg']);
             }
             return $response;
         } catch (\Exception $e) {

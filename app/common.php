@@ -24,8 +24,7 @@ use Godruoyi\Snowflake\Snowflake;
  */
 function exitjson(int $code = 200, $msg = '', $data = [])
 {
-    header('Content-type:application/json;charset=utf-8');
-    $response = Response::create(apidata($code, $msg, $data),'json');
+    $response = Response::create(apidata($code, $msg, $data),'json',200);
     throw new HttpResponseException($response);
 }
 

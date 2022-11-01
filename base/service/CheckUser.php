@@ -68,6 +68,7 @@ class CheckUser
         }
         return $user;
     }
+    
     /**
      * 登录后台管理Session
      * @access public

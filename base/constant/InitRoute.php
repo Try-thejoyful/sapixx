@@ -89,7 +89,7 @@ class InitRoute
         //是否为应用API配置独立的访问域名
         $api_sub_domain = Config::get('api.api_sub_domain');
         if (!empty($api_sub_domain) && $api_sub_domain != $this->app->request->domain()) {
-            abort(403,'当前访问非API有效域名');
+            exitjson(403,'当前访问非API有效域名');
         }
         //检测API规则
         if (empty($this->version) || !preg_match('/((^([a-zA-Z]*)$)|(^[v]\d{1}?(\.(0|[1-9]\d?)){1,2})$)/',$this->version)) {

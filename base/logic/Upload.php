@@ -51,21 +51,20 @@ class Upload {
         }
         $uploadConfig = $this->config['disks'][$uploadDriver];
         if(empty($uploadConfig )){
-            return exitjson(403,'未找到配置参数');
+            exitjson(403,'未找到配置参数');
         }
         try {
             $files = $this->request->file($file);
             if(empty($files)){
-                return exitjson(403,'未找到上传资源');
+                abort(403,'未找到上传资源');
             }
             validate(['file' => ['fileSize' => $this->config['filesize']*1024*1024,'fileExt'  => $this->config['fileext'],'fileMime' => $this->config['filemime']]])->check(['file' => $files]);
             $result  = Filesystem::disk($uploadDriver)->putFile($bucket,$files);
-            $httpurl = ($uploadConfig['url']??'').'/'.str_replace('\\','/',$result);
-            return exitjson(200,['url' => $httpurl]);
+            return ['url' => ($uploadConfig['url']??'').'/'.str_replace('\\','/',$result)];
         }catch (ValidateException $e) {
-            return exitjson(403,$e->getError());
+            exitjson(403,$e->getError());
         } catch (\Exception $e) {
-            return exitjson(403,$e->getMessage());
+            exitjson(403,$e->getMessage());
         }
     }
 
@@ -83,21 +82,20 @@ class Upload {
         $bucket  = $appname.$apps_id;
         $uploadConfig = $this->config['disks']['public'];
         if(empty($uploadConfig )){
-            return exitjson(403,'未找到配置参数');
+            exitjson(403,'未找到配置参数');
         }
         try {
             $files = $this->request->file('file');
             if(empty($files)){
-                return exitjson(403,'未找到上传资源');
+                abort(403,'未找到上传资源');
             }
             validate(['file' => ['fileSize' => $this->config['filesize']*1024*1024,'fileExt'  => $this->config['fileext'],'fileMime' => $this->config['filemime']]])->check(['file' => $files]);
             $result  = Filesystem::disk('public')->putFile($bucket,$files);
-            $httpurl = ($uploadConfig['url']??'').'/'.str_replace('\\','/',$result);
-            return exitjson(200,['url' => $httpurl]);
+            return ['url' => ($uploadConfig['url']??'').'/'.str_replace('\\','/',$result)];
         }catch (ValidateException $e) {
-            return exitjson(403,$e->getError());
+            exitjson(403,$e->getError());
         } catch (\Exception $e) {
-            return exitjson(403,$e->getMessage());
+            exitjson(403,$e->getMessage());
         }
     }
 
@@ -152,7 +150,7 @@ class Upload {
             }
             return $this->config['default'];
         } catch (\Exception $e) {
-            return exitjson(403,'自助储存配置出错');
+            exitjson(403,'自助储存配置出错');
         }
     }
 }

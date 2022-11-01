@@ -59,7 +59,7 @@ class InitCross
             if(preg_match('/^([a-zA-Z0-9]){18,32}$/',$cookie_id)){
                 Session::setId(md5($cookie_id));
             }else{
-                return exitjson(403,'Header参数sapixx-cookie仅支持18-32位字符串');
+                exitjson(403,'自定义Header参数sapixx-cookie仅支持18-32位字符串');
             }
         }
         return $next($request)->header($this->header);

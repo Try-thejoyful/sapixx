@@ -35,14 +35,15 @@ class Sms
      */
     public function getCode(int $phone_id, int $is_buy = 0)
     {
+
         $data['phone_id'] = $phone_id;
         $data['code']     = getcode(4);
-        if (!IS_DEBUG) { 
+        if (IS_DEBUG) { 
             try {
                 $config = config('config.topthink_api');
                 if ($is_buy && $this->request->tenant) {
                     if (money($this->request->tenant->money+$this->request->tenant->lock_money) < money($config['price'])) {
-                        exitjson(403, '帐号余额不足,请联系应用服务商');
+                        abort(403, '帐号余额不足,请联系应用服务商');
                     }
                     SystemTenantBill::create(['money' =>-$config['price'],'state' => 1,'tenant_id' => $this->request->tenant->id,'order_sn'=>uuid(),'message' => '发送短信']);
                     SystemTenant::moneyDec($this->request->tenant->id,$config['price']);
@@ -51,10 +52,10 @@ class Sms
                 $client = new Client($config['appcode']);
                 $result = $client->smsSend()->withSignId($config['signId'])->withTemplateId($config['templateId'])->withPhone($phone_id)->withParams(json_encode(['code'=>$data['code']]))->request();
                 if (isset($result) && $result['code'] != 0) {
-                    exitjson(403,$result['message']);
+                    abort(403,$result['message']);
                 }
             }catch (\Exception $e) {
-                exitjson(403,'系统错误');
+                exitjson(403,$e->getMessage());
             } 
         }
         self::setCode($data);

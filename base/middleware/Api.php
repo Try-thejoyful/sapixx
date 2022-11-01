@@ -67,10 +67,10 @@ class Api
         $timestamp = Request::param('timestamp/d');
         $nonce_str = Request::param('nonce_str/s');
         if (empty($sign) || empty($timestamp) || empty($nonce_str)) {
-            return exitjson(11003);
+            exitjson(11003);
         }
         if (time()-$timestamp > Config::get('api.api_sige_time')) {
-            return exitjson(11004);
+            exitjson(11004);
         }
         $param['api_id']    = $client->api_id;
         $param['timestamp'] = $timestamp;
@@ -78,7 +78,7 @@ class Api
         if (strcmp(app('jwt')->makeSign($param,$client->api_secret,'md5'),$sign) === 0) {
             return true;
         }
-        return exitjson(11004);
+        exitjson(11004);
     }
 
     /**

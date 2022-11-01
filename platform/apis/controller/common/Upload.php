@@ -16,8 +16,10 @@ class Upload extends ApiController
      */
     public function index(){
         if(IS_POST){
-            $local = $this->request->param('local/d',0);
-            return json($local?$this->app->upload->local():$this->app->upload->start(false));
+            $local  = $this->request->param('local/d',0);  //true强制本地
+            $upload = $this->app->upload;
+            $result = $local?$upload->local():$upload->start();
+            return enjson(200,$result);
         }else{
             return enjson(403);
         }

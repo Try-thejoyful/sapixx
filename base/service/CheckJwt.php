@@ -40,7 +40,7 @@ class CheckJwt
         $secretKey = Config::get('api.jwt_secret_key');
         $algorithm = Config::get('api.jwt_algorithm');
         if (!$secretKey || !$algorithm) {
-            return exitjson(10003);
+            exitjson(10003);
         }
         //使用JWT解码并返回
         return self::enToken(Jwt::encode($jwt,$secretKey,$algorithm));
@@ -56,7 +56,7 @@ class CheckJwt
         $secretKey = Config::get('api.jwt_secret_key');
         $algorithm = Config::get('api.jwt_algorithm');
         if (!$secretKey || !$algorithm) {
-            return exitjson(10003);
+            exitjson(10003);
         }
         try {
             $decode = Jwt::decode(self::deToken($jwt),$secretKey,[$algorithm]);
