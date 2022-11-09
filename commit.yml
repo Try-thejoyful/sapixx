@@ -3,24 +3,21 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid 'b76cc13f389bbb2749ed5bf7646101bbf0be7364'
-    oldFile: !uuid '7c6d54a24163bc1a7bfdeb70139b7af925485d06'
+    newFile: !uuid '4fd8fe60d5dbfb45fb9d6e0a8da2007f6c5ebc72'
+    oldFile: !uuid 'b76cc13f389bbb2749ed5bf7646101bbf0be7364'
   /base/constant:
-    newFile: !uuid '01baf67ff898d6f8d1d08e7efc0953dcf5839386'
-    oldFile: !uuid 'da7718bbd9b6febd5a0e5a71c7b98c717826bc75'
-  /base/constant/InitService.php:
-    newFile: !uuid '4399aae82840b605d4a0e7975f600cbd8e832be7'
-    oldFile: !uuid '6fce93336e4126a03f68d11ce0636f670b8b49de'
-  /base/service:
-    newFile: !uuid '6783dc6a80aa2f211509038f342e9f020463708a'
-    oldFile: !uuid '478e0d31ec335801349709a89dabf38d74a3ea64'
-  /base/service/AppConfig.php:
-    newFile: null
-    oldFile: !uuid 'be8ee0093c897676d4be9adfdb5cb16e7eb02497'
-  /base/service/Configs.php:
-    newFile: !uuid '94fb3c1b3ce72462b08a28517f1ac0207f4dc168'
-    oldFile: null
-gitCommitId: !uuid '09a4db4638088f73ef0f24ddabae1f90704a3910'
-renames:
-  /base/service/Configs.php: /base/service/AppConfig.php
-revisionId: 315
+    newFile: !uuid '458d001c9b478dd6a36a4c930b064191db9acbae'
+    oldFile: !uuid '01baf67ff898d6f8d1d08e7efc0953dcf5839386'
+  /base/constant/InitApp.php:
+    newFile: !uuid '7f17c8c321b5294d35d3c35f05c226adf55758b6'
+    oldFile: !uuid '23ce073e6cda067e3185f4445b88108f6ee6b972'
+  /base/constant/InitLogic.php:
+    newFile: !uuid '5c52c24c177ba36468cfaa7741d91f41ee4e7f2e'
+    oldFile: !uuid 'e6f4387c89894b9c2254de9bf3d47428191cf557'
+  /base/constant/InitRoute.php:
+    newFile: !uuid '2a7102cbbe085ff6776c87079a021632106bb754'
+    oldFile: !uuid '2f2483d25b4707a27dc1e18ba3730b1968047188'
+gitCommitId: !uuid 'a824010460c129baf85a4639107734b8b8a9c000'
+renames: {
+  }
+revisionId: 316
