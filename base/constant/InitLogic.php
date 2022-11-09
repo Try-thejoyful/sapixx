@@ -7,9 +7,7 @@
  * 用户服务引入
  */
 declare(strict_types=1);
-
 namespace base\constant;
-
 use think\Service;
 use base\logic\Wechat;
 use base\logic\Wepay;

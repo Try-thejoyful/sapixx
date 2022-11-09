@@ -19,7 +19,7 @@ class InitApp
      * 系统版本
      * @var string
      */
-    protected $version = 'v2.1.3';
+    protected $version = 'v2.2.0-dev';
     
     /**
      * 应用名称
@@ -27,17 +27,24 @@ class InitApp
      */
     protected $sysname = 'SAPI++';
 
+
+    /**
+     * SAPI++服务中心与应用互联(改变后将没办法检查版本、升级和跨平台应用互联服务)
+     * @var string
+     */
+    protected $baseuri = 'https://sc.sapixx.com';
+
     /**
      * 系统应用
      * @var array
      */
-    protected $sysapp    = ['admin','tenant','apis','index','install'];
+    protected $sysapp    = ['admin','tenant','apis','install','index','cloud'];
 
     /**
      * 禁止应用名称
      * @var array
      */
-    protected $forbidden = ['admin','tenant','apis','index','install','web','api'];
+    protected $forbidden = ['admin','tenant','apis','install','index','cloud','web','api','plugin'];
 
     /**
      * 初始化行为入口
@@ -72,6 +79,7 @@ class InitApp
         defined('SYSNAME') or define('SYSNAME',$this->sysname);
         defined('SYSAPP') or define('SYSAPP',$this->sysapp);
         defined('FORBIDEN') or define('FORBIDEN',$this->forbidden);
+        defined('BASEURI') or define('BASEURI',$this->baseuri);
     }
 
     /**
