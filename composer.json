@@ -35,7 +35,7 @@
         "w7corp/easywechat": "^6.7",
         "hashids/hashids": "^4.1",
         "yansongda/pay": "~3.1.0",
-        "php-di/php-di": "^6.3",
+        "php-di/php-di": "^6.3"
     },
     "require-dev": {
         "symfony/var-dumper": "^4.2"
@@ -44,7 +44,8 @@
         "psr-4": {
             "app\\": "app",
             "base\\": "base",
-            "platform\\": "platform"
+            "platform\\": "platform",
+            "plugin\\": "plugin"
         },
         "psr-0": {
             "": "extend/"
