@@ -3,21 +3,15 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid '4fd8fe60d5dbfb45fb9d6e0a8da2007f6c5ebc72'
-    oldFile: !uuid 'b76cc13f389bbb2749ed5bf7646101bbf0be7364'
+    newFile: !uuid '71b15115e184b2bb653387ffc3b3186b27279e0f'
+    oldFile: !uuid '4fd8fe60d5dbfb45fb9d6e0a8da2007f6c5ebc72'
   /base/constant:
-    newFile: !uuid '458d001c9b478dd6a36a4c930b064191db9acbae'
-    oldFile: !uuid '01baf67ff898d6f8d1d08e7efc0953dcf5839386'
-  /base/constant/InitApp.php:
-    newFile: !uuid '7f17c8c321b5294d35d3c35f05c226adf55758b6'
-    oldFile: !uuid '23ce073e6cda067e3185f4445b88108f6ee6b972'
-  /base/constant/InitLogic.php:
-    newFile: !uuid '5c52c24c177ba36468cfaa7741d91f41ee4e7f2e'
-    oldFile: !uuid 'e6f4387c89894b9c2254de9bf3d47428191cf557'
+    newFile: !uuid '56c76b8c7bf4ba701e3c8725218e4278d3bf26ac'
+    oldFile: !uuid '458d001c9b478dd6a36a4c930b064191db9acbae'
   /base/constant/InitRoute.php:
-    newFile: !uuid '2a7102cbbe085ff6776c87079a021632106bb754'
-    oldFile: !uuid '2f2483d25b4707a27dc1e18ba3730b1968047188'
-gitCommitId: !uuid 'a824010460c129baf85a4639107734b8b8a9c000'
+    newFile: !uuid '03f0c5f191873a835ca05a2c8d6d4bb20ae5f067'
+    oldFile: !uuid '2a7102cbbe085ff6776c87079a021632106bb754'
+gitCommitId: !uuid '3227c08623b3c1f92252190a49c77a5c19e2d270'
 renames: {
   }
-revisionId: 316
+revisionId: 317
