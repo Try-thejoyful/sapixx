@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace base\constant;
 use think\Service;
 use think\Request;
-use base\service\AppConfig;
+use base\service\Configs;
 use base\service\CheckAdmin;
 use base\service\CheckTenant;
 use base\service\CheckUser;
@@ -29,7 +29,7 @@ class InitService extends Service
         'tenant'  => CheckTenant::class,
         'user'    => CheckUser::class,
         'jwt'     => CheckJwt::class,
-        'configs' => AppConfig::class
+        'configs' => Configs::class
     ];
 
     /**

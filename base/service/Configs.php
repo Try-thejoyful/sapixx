@@ -13,7 +13,7 @@ use think\Request;
 use base\model\SystemAppsConfig;
 use base\model\SystemAppsClient;
 
-class AppConfig
+class Configs
 {
 
     /** 
