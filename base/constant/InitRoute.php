@@ -201,6 +201,7 @@ class InitRoute
             Config::set(['view_path' => $appPath . 'view' . DS], 'view'); 
             if ($appname == 'apis') {
                 $this->checkApi();
+                $this->app->http->name($appname);
                 Config::set(['controller_layer' => 'controller\\'.str_replace('.', '_', $this->version)],'route');
                 $this->app->request->setPathinfo(ltrim(substr($this->path, strlen($appname . '/' . $this->version)), '/'));
             }
