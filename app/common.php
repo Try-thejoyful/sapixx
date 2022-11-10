@@ -67,6 +67,19 @@ function apis(string $url = '', array $vars = [], $domain = true): string
 }
 
 /**
+ * 扩展Url生成
+ * @param string      $url    路由地址
+ * @param array       $vars   变量
+ * @param bool|string $domain 域名
+ * @return UrlBuild
+ */
+function plugurl(string $url = '', array $vars = [], $domain = true): string
+{
+    $domain = config('api.api_sub_domain')?:$domain;
+    return (string)Route::buildUrl($url, $vars)->domain($domain)->root('/plugin');
+}
+
+/**
  * Url生成
  * @param string      $url    路由地址
  * @param array       $vars   变量
