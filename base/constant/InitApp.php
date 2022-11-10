@@ -66,9 +66,10 @@ class InitApp
         defined('PATH_TOOT') or define('PATH_TOOT', root_path());
         defined('PATH_APP') or define('PATH_APP', app_path());
         defined('PATH_SAPIXX') or define('PATH_SAPIXX', PATH_TOOT . "platform" . DS);
-        defined('PATH_PUBLIC') or define('PATH_PUBLIC', public_path());
+        defined('PATH_PLUGIN') or define('PATH_PLUGIN', PATH_TOOT . "plugin" . DS);
         defined('PATH_RUNTIME') or define('PATH_RUNTIME', PATH_TOOT . "runtime" . DS);
         defined('PATH_STORAGE') or define('PATH_STORAGE', PATH_RUNTIME ."storage");
+        defined('PATH_PUBLIC') or define('PATH_PUBLIC', public_path());
         defined('PATH_COMMON') or define('PATH_COMMON', PATH_PUBLIC . 'common' . DS);
         defined('PATH_RES') or define('PATH_RES', PATH_PUBLIC . 'res' . DS);
         defined('PATH_STATIC') or define('PATH_STATIC', PATH_PUBLIC . 'static' . DS);

@@ -61,6 +61,7 @@ class InitRoute
         $this->import  = trim(strtolower(current($pathinfo)));
         $this->version = trim(strtolower(next($pathinfo) ?: ''));
         $this->name    = trim(strtolower(next($pathinfo) ?: ''));
+        $this->app->request->import = $this->import;
     }
 
     /**
@@ -73,9 +74,6 @@ class InitRoute
         switch ($this->import) {
             case 'api':
                 $this->setApi();
-                break;
-            case 'plugin':
-                $this->setPlugin();
                 break;
             case 'web':
                 $this->setTenantWeb();
@@ -97,7 +95,7 @@ class InitRoute
             return;
         }
         $subDomain = Filter::filter_str($this->app->request->host(true));
-        $client = SystemAppsClient::where(['domain' => $subDomain])->cache(true)->find();
+        $client = SystemAppsClient::where(['domain' => $subDomain])->cache(180)->find();
         if(empty($client)){
             return;
         }
@@ -143,11 +141,12 @@ class InitRoute
         if(empty($client_id[0])){
             abort(404,'应用ID解码失败');
         }
-        $client = SystemAppsClient::where(['id' => $client_id[0]])->cache(true)->find();
+        $client = SystemAppsClient::where(['id' => $client_id[0]])->cache(180)->find();
         if(empty($client)){
             abort(404,'你访问的URL不存在');
         }
-        if(empty($client->domain)){
+        //是否独立租户域名
+        if(!empty($client->domain)){
             redirect('//'.$client->domain)->send() or die;
         }
         $path = PATH_APP.$client->app->appname.DS;
@@ -211,36 +210,6 @@ class InitRoute
         return true;
     }
 
-   /**
-     * 解析插件路径
-     * @return bool
-     */
-    protected function setPlugin(): bool
-    {
-        $plugName = $this->version;
-        if (empty($plugName) || !preg_match('/^[a-z]+$/',$plugName)) {
-            abort(404,'扩展应用访问路径不正确');
-        }
-        $plugPath = PATH_TOOT.'plugin'.DS.$plugName.DS;
-        if (!is_dir($plugPath)) {
-            abort(404,'未安装扩展应用');
-        }
-        $this->app->http->path($plugPath); 
-        $this->app->setAppPath($plugPath);
-        $this->app->setNamespace('plugin\\'.$plugName);
-        $this->app->setRuntimePath($this->app->getRuntimePath().'plugin'.DIRECTORY_SEPARATOR.$plugName.DIRECTORY_SEPARATOR);
-        $this->app->request->setRoot('/' . $plugName);
-        $this->app->request->setPathinfo(ltrim(substr($this->path,strlen('plugin')),'/'));
-        //加载扩展的全局函数
-        if (is_file($plugPath . 'common.php')) {
-            include_once $appPath . 'common.php';
-        }
-        Config::set(['app_namespace' => 'plugin\\'.$plugName], 'app'); 
-        Config::set(['view_path' => $plugName . 'view' . DS], 'view'); 
-        return true;
-    }
-
- 
    /**
      * 检查API版本规则
      * @return bool
