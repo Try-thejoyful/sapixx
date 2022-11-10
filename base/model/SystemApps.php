@@ -4,14 +4,11 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 会员应用管理
+ * 租户应用
  */
-
 namespace base\model;
-
 use base\model\SystemTenant;
 use base\BaseModel;
-use util\Ary;
 
 class SystemApps extends BaseModel
 {

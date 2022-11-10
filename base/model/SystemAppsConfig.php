@@ -6,7 +6,6 @@
  * @author pillar<ltmn@qq.com>
  * 用户支付配置表
  */
-
 namespace base\model;
 use base\BaseModel;
 

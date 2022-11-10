@@ -81,6 +81,16 @@ class Configs
         return self::config($app?:$this->appname,'version.php');
     }
 
+    /**
+     * 读取扩展配置
+     * @return json
+     */
+    public function plugin(string $app = '')
+    {
+        $module_config = PATH_PLUGIN . $app . DS . 'config' . DS .'version.php';
+        return is_file($module_config) ? include $module_config : [];
+    }
+
    /**
      * 读取租户的应用配置
      * @param string $app

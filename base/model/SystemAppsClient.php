@@ -4,7 +4,6 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 
  * 租户应用ID管理
  */
 namespace base\model;

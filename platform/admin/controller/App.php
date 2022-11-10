@@ -23,7 +23,7 @@ class App extends Common{
     public function index(int $lock = 0){
         $view['list']   = SystemApp::where(['is_lock' => $lock])->order('sort desc,id desc')->paginate($this->pages);
         $view['offapp'] = SystemApp::offApp(); //未安装的APP
-        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用中心','url'=> (string)url('app/index')]];
+        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用商店','url'=> (string)url('app/index')]];
         return view()->assign($view);
     }
 
@@ -32,13 +32,19 @@ class App extends Common{
      * @return void
      */
     public function details(int $types = 0){
-        $apps = SystemApps::where(['is_lock'=>$types])->order('id desc')->select();
+        $id = $this->request->param('id/d',0);
+        $info = SystemApp::where(['id' => $id])->find();
+        if(empty($info)){
+            $this->error('系统中未找到安装的此应用','友情提示');
+        }
+        $apps = SystemApps::where(['is_lock'=>$types,'app_id' => $id])->order('id desc')->select();
         $apps->filter(function($value){
             $value->logo = $value->logo ?: DAMAIN."static/{$value->app->appname}/logo.png";
             return $value;
         });
+        $view['info'] = $info;
         $view['apps'] = $apps;
-        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用中心','url'=> (string)url('app/index')],['name' =>'租户应用']];
+        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用商店','url'=> (string)url('app/index')],['name' =>'租户应用']];
         return view()->assign($view);
     }
     
@@ -60,12 +66,12 @@ class App extends Common{
             ];
             $this->validate($data,$data['id']?'App.edit':'App.install');
             if(isset(array_flip(FORBIDEN)[$data['appname']])){
-                return enjson(403,$data['appname'].'为系统目录禁止创建应用');
+                return enjson(403,$data['appname'].'应用名禁止用');
             }
             SystemApp::edit($data);
             return enjson(200,['url' => (string)url('app/index')]);
         }else{
-            $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用中心','url' => (string)url('app/index')],['name' =>'创建设置']];
+            $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用商店','url' => (string)url('app/index')],['name' =>'应用编辑']];
             $view['info'] = SystemApp::where(['id' => $this->request->param('id/d')])->find();
             return view()->assign($view);
         }
@@ -157,7 +163,7 @@ class App extends Common{
                 return enjson(0,'安装应用未找到');
             }
             if(isset(array_flip(FORBIDEN)[$appname])){
-                return enjson(403,$appname.'为系统目录禁止安装应用');
+                return enjson(403,$appname.'为禁止创建目录名称');
             }
             $app_path = (isset(array_flip(SYSAPP)[$appname])?PATH_SAPIXX:PATH_APP).$appname.DS; //应用路径
             if(!is_dir($app_path)){
