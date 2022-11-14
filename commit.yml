@@ -3,27 +3,21 @@ branches: {
   }
 fileChange:
   /platform:
-    newFile: !uuid '03c8e36bf187fdf93c757e0b1488b2b73599089d'
-    oldFile: !uuid 'c6c55bb0fb63de6aa0be9d67ce166c8191b574bf'
-  /platform/admin:
-    newFile: !uuid 'b0e17c77909eb7dd22526e9c799333de039516cb'
-    oldFile: !uuid 'b0ebc66ae217233932aba2f1376a35a3c5ad6fb2'
-  /platform/admin/config:
-    newFile: !uuid 'ca18354140bbb3cff1bc0f8555ddd55da88325b4'
-    oldFile: !uuid 'a8e9a12e488133b4cec923852e909cd339bdba74'
-  /platform/admin/config/version.php:
-    newFile: !uuid 'dc2be2d91fd5859c3bcf62e61f448a867bdb7eb5'
-    oldFile: !uuid '7a0c2cb3938ec4003e1256ed5aa7a7d87aea15ab'
+    newFile: !uuid 'c4604acd6df6c4588aff74929a37bfd5ef9071e8'
+    oldFile: !uuid '03c8e36bf187fdf93c757e0b1488b2b73599089d'
   /platform/tenant:
-    newFile: !uuid 'c9c5df9f270b1448c7891192b3a3aa9769cbf7e3'
-    oldFile: !uuid '43bdc70f47b39b41685d7ab018d89b3e9cae7c4b'
-  /platform/tenant/config:
-    newFile: !uuid '19ee9292705161e47d2cdf58b87929c82ce4d7db'
-    oldFile: !uuid '1f72e673bb6793dac06eb6a19def8127cf973bf0'
-  /platform/tenant/config/version.php:
-    newFile: !uuid 'b422b03603ce80e76819d59261827e13053e490a'
-    oldFile: !uuid '3ff1e3e234ab4ffb9b93edc271eaab85c83a64e5'
-gitCommitId: !uuid '2115c90fe523ab217aab678ee5516de9dd321093'
+    newFile: !uuid '68c89a9a6bb628418209e3bb380c8e523850c741'
+    oldFile: !uuid 'c9c5df9f270b1448c7891192b3a3aa9769cbf7e3'
+  /platform/tenant/view:
+    newFile: !uuid '8e862994259e9c86956c357d5418422edd82590b'
+    oldFile: !uuid '6b15887ebddc3a3eda951ed55d4b7f2aa37a4de0'
+  /platform/tenant/view/index:
+    newFile: !uuid '8460ae918e65d97d90809ae651d13ba830dfd9a0'
+    oldFile: !uuid '050f1a065c5687dc7670cb4e73a80bbdb386b24b'
+  /platform/tenant/view/index/layoutlogin.html:
+    newFile: !uuid 'f81007240908bee5b32794c5131aa6c58e5b5080'
+    oldFile: !uuid 'ed39cf6f84415801fa025017f1098db347c5dfef'
+gitCommitId: !uuid '19e06d2707bcba370ff764dd191f6738b590bd3e'
 renames: {
   }
-revisionId: 322
+revisionId: 323
