@@ -3,57 +3,42 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid '215d609c278107cfa5c745f3cc669c9e9e29f91c'
-    oldFile: !uuid 'b52d5246a6ba1b5a24463cb3f9b65ce64be1c705'
+    newFile: !uuid '3b4999135878b7921dca82e22133f31a3755e2ce'
+    oldFile: !uuid '215d609c278107cfa5c745f3cc669c9e9e29f91c'
+  /base/constant:
+    newFile: !uuid '54e45ef3c122ff7258bbd84b8f9dd878268ee96c'
+    oldFile: !uuid '937a53d98a2a621c4502a07682fa1adbcaa6fe6f'
+  /base/constant/InitApp.php:
+    newFile: !uuid '6e0def5157130e3383ba83e06b5568a470964daa'
+    oldFile: !uuid '58027661a775ea2ffb74ebfa424702cd3f72e138'
+  /base/middleware:
+    newFile: !uuid '0b36f287a82fbfcf64b19124c06d35487e22ac7c'
+    oldFile: !uuid '842edd5e7b8332e0f58911a7cbff85d8ba6f8783'
+  /base/middleware/Admin.php:
+    newFile: !uuid '0841140e42fe4e7910340a9b6a8e703cb757db9a'
+    oldFile: !uuid 'f601b25493e2ea9955aa44c2691151264ae08bf0'
+  /base/middleware/Tenant.php:
+    newFile: !uuid '043f3b8aa51dd7cb1ec146d89364dd110e1ab811'
+    oldFile: !uuid 'af90c68e3b01bf7e9cd49b4a30161a200c0043e7'
   /base/model:
-    newFile: !uuid '3640aad741e450a8116ba0d493d31d5f9fe8df59'
-    oldFile: !uuid '39f9344337d0f33a52671a93a99d899c966a9022'
-  /base/model/SystemAdmin.php:
-    newFile: !uuid 'e744b1410b3baf0646c215016b369d3b582cf8f0'
-    oldFile: !uuid '830182cc6065ee5b32fc15680783d59c6a3f37b5'
-  /base/model/SystemApp.php:
-    newFile: !uuid '18f706aaafbb15bfa75af00f8f36890f885881bb'
-    oldFile: !uuid 'eb25409d190b68274ffa575f092c09ab43b8d979'
-  /base/model/SystemApps.php:
-    newFile: !uuid 'a6bd0f972f81d0c1bad0c48c5ea4c6fbc6122d3a'
-    oldFile: !uuid '00088f2e005685d4f36c29d40226908c21ef79e6'
-  /base/model/SystemAppsClient.php:
-    newFile: !uuid '7b0f1f1c482de035335445c41076e75009d47998'
-    oldFile: !uuid '0600d50d0c2e78fda60b9ee442cb9c8ec2c89e11'
+    newFile: !uuid 'fa1afa8f038f373fa432ab7627dc0868d937754c'
+    oldFile: !uuid '3640aad741e450a8116ba0d493d31d5f9fe8df59'
   /base/model/SystemAppsConfig.php:
-    newFile: !uuid '1edc151ac928481d914c84b71836af2f1ef000cd'
-    oldFile: !uuid '073f754e3dcb45db6b80cdd99ad24a149265f738'
-  /base/model/SystemTenant.php:
-    newFile: !uuid '8c5df0794e3168c1dde6f18f223b2510a46a9590'
-    oldFile: !uuid '60bffd992c6e58e52eef207afa7d73e8591763bd'
-  /base/model/SystemUserRelation.php:
-    newFile: !uuid '754b6c2b7f59022323ca5cd4b4da36b04c4f8a76'
-    oldFile: !uuid 'a59c4e634b9c30a6155067214e8fa5a9ecd9ce95'
+    newFile: !uuid 'e34ddc1fab062e02c249f6bcf41f5a1bd6dfff95'
+    oldFile: !uuid '1edc151ac928481d914c84b71836af2f1ef000cd'
   /base/service:
-    newFile: !uuid '92cf242e551a87d135ee8e2ea1cc285e1cc7e071'
-    oldFile: !uuid '6783dc6a80aa2f211509038f342e9f020463708a'
-  /base/service/Configs.php:
-    newFile: !uuid '6ae783ded7907f1c4057e07f0bc33086df218c7c'
-    oldFile: !uuid '94fb3c1b3ce72462b08a28517f1ac0207f4dc168'
-  /platform:
-    newFile: !uuid 'c6c55bb0fb63de6aa0be9d67ce166c8191b574bf'
-    oldFile: !uuid '7ddd388af2e76d311e88780fbf27eb79cc22bdb3'
-  /platform/admin:
-    newFile: !uuid 'b0ebc66ae217233932aba2f1376a35a3c5ad6fb2'
-    oldFile: !uuid 'c689f68bca6fe172c31b6ba2ea952c6fc131c9f1'
-  /platform/admin/controller:
-    newFile: !uuid '0fa745262ea895f8f780f50c876fe21e5993754f'
-    oldFile: !uuid '7aeca2cfb70c89f54b59d1b7897c38b2d5da8cd9'
-  /platform/admin/controller/App.php:
-    newFile: !uuid '32a67f1171c7e5b63fc962b91cc2e98bc5966693'
-    oldFile: !uuid '09e6269cf91c19f22bd1f55b85cb43204bd953eb'
-  /platform/admin/validate:
-    newFile: !uuid 'cdb51db16219ee6e5ea784fa983dc99d09f9cc68'
-    oldFile: !uuid '84409de477934a4aeca3e916094035e23d94b5ab'
-  /platform/admin/validate/App.php:
-    newFile: !uuid '40e365e8cd1f997fca83e55c03b073cf30aded04'
-    oldFile: !uuid '086f202493112f40d7db3009df807968f42ad9d3'
-gitCommitId: !uuid '21c97435eddd09c9314f8215a83a8d19136a766a'
+    newFile: !uuid '61403274b607010fead97030b6cecd60bd922887'
+    oldFile: !uuid '92cf242e551a87d135ee8e2ea1cc285e1cc7e071'
+  /base/service/CheckTenant.php:
+    newFile: !uuid '3d108bf91d7e58028fc7293a95bdd57678716349'
+    oldFile: !uuid '4da35ed78d266ec26887ec80cfcc7c7552e6bb2b'
+  /config:
+    newFile: !uuid '8e0f8ad7db1707e4aa53ce39b1ef47f2a598f245'
+    oldFile: !uuid 'f967022be311d00b388d1be3cc62c48364559744'
+  /config/config.php:
+    newFile: !uuid '84356b1a924abff6376787dc11150301bb8feec3'
+    oldFile: !uuid '674908952463234767001c3c34a61b5786a603a9'
+gitCommitId: !uuid 'bb9fa23bd95fc43c5799cca8d6ccd51d5b57d02e'
 renames: {
   }
-revisionId: 320
+revisionId: 321
