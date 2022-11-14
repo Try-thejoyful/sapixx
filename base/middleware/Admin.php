@@ -6,7 +6,9 @@
  * @author pillar<ltmn@qq.com>
  * 后台中间件
  */
+
 namespace base\middleware;
+
 use think\App;
 use think\facade\Request;
 use think\facade\View;
@@ -46,29 +48,30 @@ class Admin
                 return $next($request);
             }
         }
+        //登录用户信息
+        $request->admin = $this->app->admin->getLogin() ?: false;
         //判断是否登录,没有登录直接退出
-        if (empty($this->app->admin->getLogin())) {
+        if (empty($request->admin)) {
             $this->app->admin->clearLogin();
-            $script = '<script type="text/javascript">if(top.location.href!=self.location.href){top.location="'.(string)url('admin/index/logout').'"}else{window.location.href="'.(string)url('admin/index/logout').'"}</script>';
-            return response($script);
+            return response('<script type="text/javascript">if(top.location.href!=self.location.href){top.location="'.(string)url('admin/index/logout').'"}else{window.location.href="'.(string)url('admin/index/logout').'"}</script>');
         }
-        $request->admin = $this->app->admin->getLogin() ?: false; //登录用户信息
-        $request->app   = $this->app->admin->getApp() ?: false; //管理应用信息
+        $request->app = $this->app->admin->getApp() ?: false; //管理应用信息
         //未进入应用管理.禁止进入任何应用管理界面
         if($request->import != 'plugin'){
             if(!$request->app && !isset(array_flip(SYSAPP)[$module])){
                 abort(403,'请先进入应用管理中心');
             }
             if($request->app && $request->app->config['is_admin'] == 0){
-                abort(403,'当前应用没有独立管理中心');
+                abort(403,'应用未开启管理中台');
             }
             //进入应用管理界面的,禁止跨应用管理
             if($request->app && !isset(array_flip(SYSAPP)[$module]) && $module != $request->app->appname){
-                abort(403,'禁止直接跨应用管理,请先切换应用。');
+                abort(403,'禁止直接跨应用管理,请先切换应用.');
             }
         }
         View::assign([
             'admin'      => $request->admin,
+            'plugin'     => $request->plugin,
             'app'        => $request->app,
             'web'        => $request->web,
             'configs'    => (array)$request->configs,

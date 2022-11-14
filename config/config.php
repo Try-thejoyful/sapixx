@@ -8,6 +8,7 @@ return [
         'subtitle' => '简约的SaaS应用管理引擎', //站点副标题
         'logo'     => '/common/img/logo.png', //站点Logo,基于public目录
         'url'      => 'https://www.sapixx.com', //网址
+        'copyright'=> '© 2017-2022 布朗斯通', //版权声明
         'safe_ip'  => '127.0.0.1',  ///安全IP,设置后只有指定IP可以进入后台（无授权的不提示默认跳转的首页）
         'icp'      => '豫ICP备00000000号', //站点ICP备案号
     ],

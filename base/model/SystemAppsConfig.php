@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 用户支付配置表
+ * 租户配置表
  */
 namespace base\model;
 use base\BaseModel;

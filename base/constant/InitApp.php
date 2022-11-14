@@ -19,7 +19,7 @@ class InitApp
      * 系统版本
      * @var string
      */
-    protected $version = 'v2.2.0-dev';
+    protected $version = 'v2.2.0';
     
     /**
      * 应用名称
@@ -32,7 +32,7 @@ class InitApp
      * SAPI++服务中心与应用互联(改变后将没办法检查版本、升级和跨平台应用互联服务)
      * @var string
      */
-    protected $baseuri = 'https://sc.sapixx.com';
+    protected $baseuri = 'http://www.apixx.cn';
 
     /**
      * 系统应用

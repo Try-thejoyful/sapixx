@@ -43,33 +43,42 @@ class Tenant
             }
         }
         $script = '<script type="text/javascript">if(top.location.href!=self.location.href){top.location="'.(string)url('tenant/index/logout').'"}else{window.location.href="'.(string)url('tenant/index/logout').'"}</script>';
-        if (empty($this->app->tenant->getLogin())) {
+        //登录租户
+        $request->tenant = $this->app->tenant->getLogin(); 
+        if (empty($request->tenant)) {
             $this->app->tenant->clearLogin();
             return response($script);
         }
-        $request->tenant = $this->app->tenant->getLogin();
-        $request->apps   = $this->app->tenant->getApps();
-        $request->app    = $request->apps?$request->apps->app:false;
+        //租户应用
+        $request->apps  = $this->app->tenant->getApps();
+        //空应用访问
+        if(!$request->apps && !isset(array_flip(SYSAPP)[$module])){
+            abort(404,'没有找到你访问应用');
+        }
         //子帐号锁定后退出
         if($request->tenant->parent_id && !$request->apps){
             $this->app->tenant->clearLogin();
             return response($script);
         }
-        //空应用访问
-        if(!$request->apps && !isset(array_flip(SYSAPP)[$module])){
-            abort(404,'没有找到你访问应用');
-        }
-        //禁止跨应用
+        //租户使用的系统应用
+        $request->app = $request->apps?$request->apps->app:false;
         if($request->app && !isset(array_flip(SYSAPP)[$module]) && $module != $request->app->appname){
-            abort(403,'请先开通应用,已开通的需要先切换管理。');
+            abort(403,'请先开通应用,已开通的需要先切换管理.');
         }
         //判断应用过期
         if($request->apps && $request->apps->getData('end_time') <= time()){
             $this->app->tenant->clearApps();
             SystemApps::where(['id' =>$request->apps->id])->update(['is_lock' => 1]);
-            abort(403,'你的应用已于 '.$request->apps->end_time.' 过期,请先续费');
+            abort(403,'你的应用已于 '.$request->apps->end_time.' 过期,请先续费.');
         }
-        View::assign(['tenant' => $request->tenant,'apps' => $request->apps,'app' => $request->app,'web' => $request->web,'configs' => (array)$request->configs,'breadcrumb' => $this->breadcrumb()]);
+        View::assign([
+            'tenant'     => $request->tenant,
+            'apps'       => $request->apps,
+            'app'        => $request->app,
+            'web'        => $request->web,
+            'configs'    => (array)$request->configs,
+            'breadcrumb' => $this->breadcrumb()
+        ]);
         return $next($request);
     }
 
