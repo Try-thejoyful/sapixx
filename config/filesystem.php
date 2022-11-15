@@ -17,7 +17,7 @@ return [
             'root' => app()->getRuntimePath() . 'storage',
         ],
 
-        //本地路径(不建议修正)
+        //本地储存,不建议修改
         'public' => [
             'type'       => 'local',
             'root'       => app()->getRootPath() . 'public/res',
@@ -46,17 +46,14 @@ return [
 
         //腾讯云
         'qcloud' => [
-            'type'            => 'qcloud',
-            'region'          => 'ap-beijing', //bucket 所属区域 英文
-            'appId'           => '', //域名中数字部分
-            'secretId'        => '',
-            'secretKey'       => '',
-            'bucket'          => '',
-            'timeout'         => 60,
-            'connect_timeout' => 60,
-            'url'             => '',
-            'scheme'          => 'https',
-            'read_from_cdn'   => false,
+            'type'      => 'qcloud',
+            'region'    => '', //bucket 所属区域 英文
+            'appId'     => '', //域名中数字部分
+            'secretId'  => '',
+            'secretKey' => '',
+            'bucket'    => '',
+            'domain'    => '', //域名,不要增加http协议
+            'url'       => '',  //CDN加速域名
         ]
     ],
 ];
