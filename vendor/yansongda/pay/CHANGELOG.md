@@ -1,3 +1,80 @@
+## v3.2.9
+
+- fix: 当配置文件出错微信解密失败后报错的问题(#698)
+
+## v3.2.8
+
+### fixed
+
+- fix: 商家批次单号查询批次单时 query 参数不正确(#690)
+
+## v3.2.7
+
+### fixed
+
+- fix: 微信批次单号查询批次单时 query 参数不正确(#688)
+
+## v3.2.6
+
+### fixed
+
+- fix: json 中有 `&` 时解析错误(#687)
+
+## v3.2.5
+
+### fixed
+
+- fix: 修复支付宝 subject 中存在 + 号回调验签不通过(#684)
+
+## v3.2.4
+
+### added
+
+- feat: 银联支付(#662)
+
+## v3.2.3
+
+### added
+
+- feat: 微信 Native 支付支持关联其它类型 appid(#680)
+
+## v3.2.2
+
+### refactor
+
+- refactor: 优化支付宝 launch 插件代码(#678)
+
+### deprecated
+
+- deprecated: 支付宝 `RadarPlugin`, `SignPlugin` 已废弃，使用 `RadarSignPlugin` 代替(#678)
+- deprecated: 微信 `SignPlugin` 已废弃，使用 `RadarSignPlugin` 代替(#678)
+
+## v3.2.1
+
+### fixed
+
+- fix: `wechat_public_cert_path` 未配置时报错的问题(#674)
+
+### refactor
+
+- refactor: 优化 `wechat_public_cert_path` 配置(#674)
+
+## v3.2.0
+
+### changed
+
+- change: Function 增加命名空间(#665)
+- change: `get_alipay_config`，`get_wechat_config` 返回类型由 `Config` 改为 `array`(#667)
+- change: 支付宝转账查询接口由老版本改为为新版本(#666)
+
+### deleted
+
+- delete: Function 中将 `get_wechat_authorization` 方法移除(#664)
+
+### performance
+
+- perf: 支付宝中支付宝根证书、应用证书序列号在常驻进程中缓存(#668)
+
 ## v3.1.12
 
 ### fixed

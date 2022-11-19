@@ -14,6 +14,7 @@ use Yansongda\Pay\Exception\ContainerException;
 use Yansongda\Pay\Exception\ContainerNotFoundException;
 use Yansongda\Pay\Exception\ServiceNotFoundException;
 use Yansongda\Pay\Provider\Alipay;
+use Yansongda\Pay\Provider\Unipay;
 use Yansongda\Pay\Provider\Wechat;
 use Yansongda\Pay\Service\AlipayServiceProvider;
 use Yansongda\Pay\Service\ConfigServiceProvider;
@@ -21,11 +22,13 @@ use Yansongda\Pay\Service\ContainerServiceProvider;
 use Yansongda\Pay\Service\EventServiceProvider;
 use Yansongda\Pay\Service\HttpServiceProvider;
 use Yansongda\Pay\Service\LoggerServiceProvider;
+use Yansongda\Pay\Service\UnipayServiceProvider;
 use Yansongda\Pay\Service\WechatServiceProvider;
 
 /**
  * @method static Alipay alipay(array $config = [], $container = null)
  * @method static Wechat wechat(array $config = [], $container = null)
+ * @method static Unipay unipay(array $config = [], $container = null)
  */
 class Pay
 {
@@ -50,6 +53,7 @@ class Pay
     protected array $service = [
         AlipayServiceProvider::class,
         WechatServiceProvider::class,
+        UnipayServiceProvider::class,
     ];
 
     /**
@@ -110,6 +114,8 @@ class Pay
     }
 
     /**
+     * @codeCoverageIgnore
+     *
      * @param mixed $value
      *
      * @throws \Yansongda\Pay\Exception\ContainerException
@@ -119,10 +125,7 @@ class Pay
         try {
             $container = Pay::getContainer();
 
-            // laravel
-            // @phpstan-ignore-next-line
             if ($container instanceof LaravelContainer) {
-                // @phpstan-ignore-next-line
                 $container->singleton($name, $value instanceof Closure ? $value : static fn () => $value);
 
                 return;
@@ -143,6 +146,8 @@ class Pay
     }
 
     /**
+     * @codeCoverageIgnore
+     *
      * @return mixed
      *
      * @throws \Yansongda\Pay\Exception\ContainerException
