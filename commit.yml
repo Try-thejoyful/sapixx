@@ -2,13 +2,22 @@
 branches: {
   }
 fileChange:
-  /app:
-    newFile: !uuid 'c8d88aaedb4e47cd9422edde6a0fc9866a5b40ad'
-    oldFile: !uuid '3b9e0c9cc65cd112e3ab100887fc7cc4f543259e'
-  /app/provider.php:
-    newFile: !uuid '53905a37b5fc22f183213c4cad58a4a465e04276'
-    oldFile: !uuid 'fa9bcf0b2ab35d0a819f864a5d0c584ae130ec1c'
-gitCommitId: !uuid 'df018fe8120452de8b2167d7a23fd60c7dd7ae28'
+  /base:
+    newFile: !uuid 'fad19155ab5a8cb8c3bda965922e8f330316bb07'
+    oldFile: !uuid '97706ea6ca5e82ee0202ff2e61cd0bf73c025fce'
+  /base/constant:
+    newFile: !uuid 'dc55ef26602817aa82e325a92bf77d73092b39eb'
+    oldFile: !uuid 'c50dfea5f178ef165377112ef638de5da7508e94'
+  /base/constant/InitRoute.php:
+    newFile: !uuid '5f78b85b0262cfc2a7d759f8d345adea45cf3494'
+    oldFile: !uuid '754b55f4d6bfe98d08a9a1b0372d75553dfa4171'
+  /base/logic:
+    newFile: !uuid 'd7e3894d2434447111ce1a53a64d12f20c60ba42'
+    oldFile: !uuid 'c54e5c5671d781cbb68980b7e1d9444df5f02864'
+  /base/logic/Sms.php:
+    newFile: !uuid 'f5199899cc203ba7d5f845e7cad3b2948d0ce16e'
+    oldFile: !uuid '7903e45fcad81f74954dd31f857d68f6172fb75b'
+gitCommitId: !uuid '5a36b5b085f6fd2bb07fdba682487e59134bc587'
 renames: {
   }
-revisionId: 333
+revisionId: 334
