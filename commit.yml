@@ -2,13 +2,106 @@
 branches: {
   }
 fileChange:
+  /platform:
+    newFile: !uuid '4b5d779b0ffb8346bb4bcca1dfc7270ce8fcbdc1'
+    oldFile: !uuid '1b7baced2f6818dfc7733e05ff4ddefbc4e72d7c'
+  /platform/index:
+    newFile: null
+    oldFile: !uuid '8d5825da816085a3c84ce4bc8d9077112a42bc42'
+  /platform/index/config:
+    newFile: null
+    oldFile: !uuid '2e44c996d8d837b8225dbcf06a4480c4e3a6305a'
+  /platform/index/config/admin.php:
+    newFile: null
+    oldFile: !uuid '675550d8165465231ffe79a46e48d610cf5eac03'
+  /platform/index/config/tenant.php:
+    newFile: null
+    oldFile: !uuid 'd537cd3661d95fb2c55f1a4794329befed8e889a'
+  /platform/index/config/version.php:
+    newFile: null
+    oldFile: !uuid 'e247301a7100ead50fe8f6cc01d8e17646051aed'
+  /platform/index/controller:
+    newFile: null
+    oldFile: !uuid '53fb4611ad9fe384603de1e269e4b535c5a5e9fe'
+  /platform/index/controller/Admin.php:
+    newFile: null
+    oldFile: !uuid '650a6fe81a7fa17558893818bbbf9986b39a016b'
+  /platform/index/controller/Index.php:
+    newFile: null
+    oldFile: !uuid '122397e4671fa0b80b7f0850d05d91d0e24efd68'
+  /platform/index/model:
+    newFile: null
+    oldFile: !uuid 'efba20ae4c92ea881d703b1aa9d32dc764cd8dc7'
+  /platform/index/model/IndexApp.php:
+    newFile: null
+    oldFile: !uuid '9c7070283c3e294c6fcc690d51bbd9ac747dbb8a'
+  /platform/index/model/IndexCategory.php:
+    newFile: null
+    oldFile: !uuid '291c79eb2658f8926ebc4b37a8a6ea483331e24b'
+  /platform/index/package:
+    newFile: null
+    oldFile: !uuid '76ed2c458aa19117a94509cd561216badba40ac7'
+  /platform/index/package/database:
+    newFile: null
+    oldFile: !uuid 'f3b9f3c0e669294c7082c13e7e9f8c507f603c1a'
+  /platform/index/package/database/install.sql:
+    newFile: null
+    oldFile: !uuid '7bdef1536d1f42fe8cdb95af12bcb97db1e577a9'
+  /platform/index/package/database/uninstall.sql:
+    newFile: null
+    oldFile: !uuid 'c3062d2089847adff7a91bfce41173a4a1d67e06'
+  /platform/index/package/static:
+    newFile: null
+    oldFile: !uuid '2ada7ef7cc81d67673cd548f0519de14cc1aed44'
+  /platform/index/package/static/logo.png:
+    newFile: null
+    oldFile: !uuid 'd81c498f482d79ba98cb9b0852b946beaa8425f6'
+  /platform/index/package/static/style.css:
+    newFile: null
+    oldFile: !uuid '13db952e1a9a35a4f6e210374636b96ce4a41066'
+  /platform/index/route:
+    newFile: null
+    oldFile: !uuid '501809e20207832fa7b79d56e2eb40a5aaa686d3'
+  /platform/index/route/route.php:
+    newFile: null
+    oldFile: !uuid '98fd0c1a2dd6eb13730b5d776776c96890a8e797'
+  /platform/index/validate:
+    newFile: null
+    oldFile: !uuid '6e4d8648947da81a9cd7aeca7ac631a1800f32cd'
+  /platform/index/validate/Category.php:
+    newFile: null
+    oldFile: !uuid '810fb6b3a3f954a212928c82f6c6625b5b04077c'
+  /platform/index/view:
+    newFile: null
+    oldFile: !uuid 'bb428328de11e290c176f3c7535db4ffabafe6e9'
+  /platform/index/view/admin:
+    newFile: null
+    oldFile: !uuid '09162c2163d76618505d2607b18a09e6fbffccfe'
+  /platform/index/view/admin/edit.html:
+    newFile: null
+    oldFile: !uuid 'ae432351087a391a2e4d0faee1a57a2435cb215f'
+  /platform/index/view/admin/index.html:
+    newFile: null
+    oldFile: !uuid '58a1158a0963c285ec02d4618ccb6f3f71248b83'
+  /platform/index/view/index:
+    newFile: null
+    oldFile: !uuid '7a9f48cc80ba784f02f60bb45c4a1edb6ab7ad0a'
+  /platform/index/view/index/index.html:
+    newFile: null
+    oldFile: !uuid '1ee48203ad12c35e218541d6e5d96e5c0b00b076'
+  /platform/index/view/index/layout.html:
+    newFile: null
+    oldFile: !uuid '618b5b8fcf2c8dbc8c19d9b6cd891f78e65954fe'
+  /platform/index/view/layout.html:
+    newFile: null
+    oldFile: !uuid '9902467bbc62ef76ec42a2d49519a597148997a1'
   /upgrade:
-    newFile: !uuid 'd6f11f1103c8b95ed6e110ba0ccf34f78187c6df'
-    oldFile: !uuid '82dcdf5d4d7b636aeb9cf7e96b695e82c98fcb2f'
+    newFile: !uuid '33b92f90a222404bb6f06716ee37ec3fa32f13ab'
+    oldFile: !uuid 'd6f11f1103c8b95ed6e110ba0ccf34f78187c6df'
   /upgrade/2.xto2.3.0.zip:
-    newFile: !uuid '03b17b3633e8db89cdd52be872e55f1423518f59'
-    oldFile: null
-gitCommitId: !uuid 'a84de871de4969c13fc894665b3c6eb19f744f0e'
+    newFile: !uuid '18e6dd833bfa3986909f2030858eaf66afc39682'
+    oldFile: !uuid '03b17b3633e8db89cdd52be872e55f1423518f59'
+gitCommitId: !uuid 'd5dbab201f0dcfbac98092fc9453027e70bcaf8c'
 renames: {
   }
-revisionId: 328
+revisionId: 329
