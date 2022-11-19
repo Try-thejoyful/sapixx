@@ -14,7 +14,6 @@ return [
     'think\Request'          => Request::class,
     'think\exception\Handle' => ExceptionHandle::class,
     'think\Paginator'        => Paginator::class,
-    'think\Paginator'        => Paginator::class,
     'time'                   => Time::class, 
     'tree'                   => Tree::class,
     'filter'                 => Filter::class,
