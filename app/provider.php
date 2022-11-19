@@ -11,14 +11,15 @@ use base\provider\Request;
 use base\provider\Paginator;
 use time\Time,tree\Tree,filter\Filter,code\Code,util\Ary,util\Dir,util\Util;
 return [
-    'think\Request' => Request::class,
+    'think\Request'          => Request::class,
     'think\exception\Handle' => ExceptionHandle::class,
-    'think\Paginator' => Paginator::class,
-    'time' => Time::class, 
-    'tree' => Tree::class,
-    'filter' => Filter::class,
-    'code' => Code::class,
-    'ary' => Ary::class,
-    'dir' => Dir::class,
-    'util' => Util::class
+    'think\Paginator'        => Paginator::class,
+    'think\Paginator'        => Paginator::class,
+    'time'                   => Time::class, 
+    'tree'                   => Tree::class,
+    'filter'                 => Filter::class,
+    'code'                   => Code::class,
+    'ary'                    => Ary::class,
+    'dir'                    => Dir::class,
+    'util'                   => Util::class
 ];

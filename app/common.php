@@ -14,6 +14,7 @@ use think\route\Url as UrlBuild;
 use think\exception\HttpResponseException;
 use Ramsey\Uuid\Uuid;
 use Godruoyi\Snowflake\Snowflake;
+use Hashids\Hashids;
 
 /**
  * 接口参数返回
@@ -49,6 +50,9 @@ function enjson(int $code = 200, $msg = '', $data = [])
  */
 function api(string $version = 'v1.0',string $url = '', array $vars = [], $domain = true): string
 {
+    if($version != 'service' && !preg_match('/(^[v]\d{1}?(\.(0|[1-9]\d?)){1,2}$)/',$version)){
+        abort(403, $version.' APIVersion Rules Error');
+    }
     $domain = config('api.api_sub_domain')?:$domain;
     return (string)Route::buildUrl($url, $vars)->domain($domain)->root('/api/'.$version);
 }
@@ -75,7 +79,6 @@ function apis(string $url = '', array $vars = [], $domain = true): string
  */
 function plugurl(string $url = '', array $vars = [], $domain = true): string
 {
-    $domain = config('api.api_sub_domain')?:$domain;
     return (string)Route::buildUrl($url, $vars)->domain($domain)->root('/plugin');
 }
 
@@ -159,12 +162,30 @@ function uuid(int $type = 0,$number = false,$data = '',)
         case 5: //基于SHA1(不建议加密敏感数据)
             $uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $data);
             break;
-        default: //基于时间
+        default: //基于时间(订单号)
             $snowflake = new Snowflake;
             return $data.$snowflake->id();
             break;
     }
     return $number ? $uuid->getInteger()->toString() : $uuid->toString();
+}
+
+
+/**
+ *  唯一ID正逆向改变
+ * @param int|string $id 改变的ID
+ * @param bool $operation 是否解ID
+ * @param int $length 是否返回数字
+ * @return void
+ */
+function idcode($id,bool $operation = true ,int $length = 6)
+{
+    try {
+        $hashids = new Hashids(config('api.jwt_salt'),$length,config('api.safeid_meta'));
+        return $operation?(int)$hashids->decode($id)[0]:$hashids->encode($id);
+    } catch (\Exception $e) {
+        abort(500,'AppID is Wrong');
+    }
 }
 
 /**
