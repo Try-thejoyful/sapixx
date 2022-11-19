@@ -231,7 +231,7 @@ class InitRoute
         $this->app->request->setPathinfo(ltrim(substr($this->path,strlen('plugin')),'/'));
         //加载扩展的全局函数
         if (is_file($plugPath . 'common.php')) {
-            include_once $appPath . 'common.php';
+            include_once $plugPath . 'common.php';
         }
         Config::set(['app_namespace' => 'plugin\\'.$plugName], 'app'); 
         Config::set(['view_path' => $plugPath.'view' . DS], 'view'); 

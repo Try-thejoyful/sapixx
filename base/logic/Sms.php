@@ -35,10 +35,9 @@ class Sms
      */
     public function getCode(int $phone_id, int $is_buy = 0)
     {
-
         $data['phone_id'] = $phone_id;
         $data['code']     = getcode(4);
-        if (IS_DEBUG) { 
+        if (!IS_DEBUG) { 
             try {
                 $config = config('config.topthink_api');
                 if ($is_buy && $this->request->tenant) {
