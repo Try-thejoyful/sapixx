@@ -144,7 +144,7 @@ function money($amount)
  * @param bool $number 是否返回数字
  * @return void
  */
-function uuid(int $type = 0,$number = false,$data = '',)
+function uuid(int $type = 0,$number = false,$data = '')
 {
     switch ($type) {
         case 1: //基于时间
