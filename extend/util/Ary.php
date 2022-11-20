@@ -39,7 +39,6 @@ class Ary
      * @param callable $function($value,$key)
      * @return array
      */
-    /** */
     public static function array_values_append(array $arr,string|array $appendkey,callable $function)
     {
         if (!is_array($arr)) {
