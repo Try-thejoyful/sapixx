@@ -3,21 +3,21 @@ branches: {
   }
 fileChange:
   /platform:
-    newFile: !uuid 'dd4bcf0ebddc7a73fa34dec73b928944c7ec9a7f'
-    oldFile: !uuid '6ed3a64cf638793f5a3f8122e62095eace5b740a'
+    newFile: !uuid '527d669b3a83ae2f40328ac786fb2cf739fbf2ce'
+    oldFile: !uuid 'dd4bcf0ebddc7a73fa34dec73b928944c7ec9a7f'
   /platform/tenant:
-    newFile: !uuid '8ade4fc52ad6ac7a8a2a175352503cbac92da49b'
-    oldFile: !uuid 'c5334922ae58f5dcab32547827df1a7570904dc1'
+    newFile: !uuid '3b03822c1ab7f1502a02fffead7b7edea7517969'
+    oldFile: !uuid '8ade4fc52ad6ac7a8a2a175352503cbac92da49b'
   /platform/tenant/view:
-    newFile: !uuid 'd3b8bb06fd39309e4c0ecb70eaaafd67593bc298'
-    oldFile: !uuid '11c03125f4dd77e45f65570a90aca155e19d4475'
+    newFile: !uuid '72e751ffa9011a36e185319d23ca2eda1885e980'
+    oldFile: !uuid 'd3b8bb06fd39309e4c0ecb70eaaafd67593bc298'
   /platform/tenant/view/plugin:
-    newFile: !uuid 'c25b57ea55126d2f03227c5a9fc458a46dcfedb8'
-    oldFile: !uuid 'c5d36e9b891de4324755a3314bb92dbb92ad16a8'
-  /platform/tenant/view/plugin/Index.html:
-    newFile: null
-    oldFile: !uuid '000cf9022e7abf69374a174f6208498c5c7b205e'
-gitCommitId: !uuid 'b755f51e1a340f5795c8b735a9844d48fa1faa11'
+    newFile: !uuid 'b7ada9992ce91c52c7b7eed263719fc78d481075'
+    oldFile: !uuid 'c25b57ea55126d2f03227c5a9fc458a46dcfedb8'
+  /platform/tenant/view/plugin/index.html:
+    newFile: !uuid '000cf9022e7abf69374a174f6208498c5c7b205e'
+    oldFile: null
+gitCommitId: !uuid 'cf2190af20276081089cb4344cee1876bcdb2a46'
 renames: {
   }
-revisionId: 338
+revisionId: 339
