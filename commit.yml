@@ -2,55 +2,25 @@
 branches: {
   }
 fileChange:
-  /extend:
-    newFile: !uuid 'b2c9504a983e8a3a5d428e46faa90a1686b8fda5'
-    oldFile: !uuid 'c51a03a3c9698877b092de52672572a20026002a'
-  /extend/util:
-    newFile: !uuid '563812035b04a1e74e856857f39d836af59160c6'
-    oldFile: !uuid '20c14937f754804d3ba771ed206236ef4aac3791'
-  /extend/util/Ary.php:
-    newFile: !uuid 'f58324ca5d6442afc44f7ea7a6bc0ca0d4dbb6b6'
-    oldFile: !uuid '68092dbd6cc45be183c53d15f1831e03318e2b29'
-  /platform:
-    newFile: !uuid '6ed3a64cf638793f5a3f8122e62095eace5b740a'
-    oldFile: !uuid '4b5d779b0ffb8346bb4bcca1dfc7270ce8fcbdc1'
-  /platform/tenant:
-    newFile: !uuid 'c5334922ae58f5dcab32547827df1a7570904dc1'
-    oldFile: !uuid 'f719905646eb02a676561a0b8cb81083045a3dd1'
-  /platform/tenant/view:
-    newFile: !uuid '11c03125f4dd77e45f65570a90aca155e19d4475'
-    oldFile: !uuid '263e92ca801b08a22ebb1e8b121397febd980792'
-  /platform/tenant/view/index:
-    newFile: !uuid '5d69da3e9f82a3b81ecc795c982738e5dc53a2df'
-    oldFile: !uuid 'a336d40522c7384c043ff57ca69659a03aef6809'
-  /platform/tenant/view/index/login.html:
-    newFile: !uuid '572b6557fd19e5fe727566015dea86081338cc61'
-    oldFile: !uuid '31346ec019488de95d6ca211799cb31db6e28f48'
-  /public:
-    newFile: !uuid 'd7fc081b94d33e281991c91bd9d804e5bcf34598'
-    oldFile: !uuid '82a64bd21b0b06e0106b4ce67637a49a0fae8853'
-  /public/common:
-    newFile: !uuid '30c3fd0b51bf74fb4c57c60054e412b58c694d6d'
-    oldFile: !uuid 'f4116f19c672b5ec024f4e7fb0165c2d09a42061'
-  /public/common/css:
-    newFile: !uuid '49b668ff6588732dfad5125988604255aab650c2'
-    oldFile: !uuid '489e828b9898a089ac833e908c5e0ded7b0a51ae'
-  /public/common/css/fonts:
-    newFile: !uuid 'fda9ee78906970b83a4d67c72e5e67874b03892e'
-    oldFile: !uuid 'a3b9827148a6549d2720c8e72dd37598a8f4e084'
-  /public/common/css/fonts/bootstrap-icons.woff:
-    newFile: !uuid 'bfb8665462021325359a1f0edb98621830fdff68'
-    oldFile: !uuid 'b26ccd1ac9f9f1fbc980e93531398364f6f03cd2'
-  /public/common/css/fonts/bootstrap-icons.woff2:
-    newFile: !uuid '4df0df20cf9641e55aefa452d69c019f91f7fae1'
-    oldFile: !uuid 'f865a4b260cc67a268231d221d3c4ddc10d156f6'
-  /public/common/css/icons.css:
-    newFile: !uuid '0177594249eb19429363fbdfd072b8aaf6c62938'
-    oldFile: !uuid 'bda476951499cb6d3e5679030014fef1cea0d20f'
-  /public/common/css/index.html:
-    newFile: null
-    oldFile: !uuid '332d6b35e82f448ed047f36041cf8f49b928ae2f'
-gitCommitId: !uuid '6db89d1808509d177476849e7c701f5efb569053'
+  /plugin:
+    newFile: !uuid 'd1ffaaaff315f2ceea4581e9e5afa5830ba0832f'
+    oldFile: !uuid '19a4c36026fef2896a41648a12b3d53325e6b96d'
+  /plugin/test:
+    newFile: !uuid 'dfea38e262d065242a866ff1acd2df3992070165'
+    oldFile: !uuid '834299a6e04f87059e30c0b2e27d7330418d63bf'
+  /plugin/test/package:
+    newFile: !uuid '59b8676677dec443250950fc66bdb64f097167cb'
+    oldFile: !uuid '3b074f12b49e618152e91dabddb414510eb3a6de'
+  /plugin/test/package/database:
+    newFile: !uuid '674e87f084967f5cf941714e02552ce12b437146'
+    oldFile: !uuid 'a66aefcf97942c69e09788600c6e4651c71af27f'
+  /plugin/test/package/database/install.sql:
+    newFile: !uuid '1ae4eb610d89990c58c8dd9587b3c24c2660c672'
+    oldFile: !uuid '575d996cf0bc41ab8e4dcef33e8828576919c059'
+  /plugin/test/package/database/uninstall.sql:
+    newFile: !uuid '2771c3905f49a71c83005627757114e0a74fdcee'
+    oldFile: !uuid '13382eea8aa4a064451cf7af7f13586a6e90cf1b'
+gitCommitId: !uuid '877f5c3cf16306f4da56555cb13010720302522b'
 renames: {
   }
-revisionId: 336
+revisionId: 337
