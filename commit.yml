@@ -2,25 +2,22 @@
 branches: {
   }
 fileChange:
-  /plugin:
-    newFile: !uuid 'd1ffaaaff315f2ceea4581e9e5afa5830ba0832f'
-    oldFile: !uuid '19a4c36026fef2896a41648a12b3d53325e6b96d'
-  /plugin/test:
-    newFile: !uuid 'dfea38e262d065242a866ff1acd2df3992070165'
-    oldFile: !uuid '834299a6e04f87059e30c0b2e27d7330418d63bf'
-  /plugin/test/package:
-    newFile: !uuid '59b8676677dec443250950fc66bdb64f097167cb'
-    oldFile: !uuid '3b074f12b49e618152e91dabddb414510eb3a6de'
-  /plugin/test/package/database:
-    newFile: !uuid '674e87f084967f5cf941714e02552ce12b437146'
-    oldFile: !uuid 'a66aefcf97942c69e09788600c6e4651c71af27f'
-  /plugin/test/package/database/install.sql:
-    newFile: !uuid '1ae4eb610d89990c58c8dd9587b3c24c2660c672'
-    oldFile: !uuid '575d996cf0bc41ab8e4dcef33e8828576919c059'
-  /plugin/test/package/database/uninstall.sql:
-    newFile: !uuid '2771c3905f49a71c83005627757114e0a74fdcee'
-    oldFile: !uuid '13382eea8aa4a064451cf7af7f13586a6e90cf1b'
-gitCommitId: !uuid '877f5c3cf16306f4da56555cb13010720302522b'
+  /platform:
+    newFile: !uuid 'dd4bcf0ebddc7a73fa34dec73b928944c7ec9a7f'
+    oldFile: !uuid '6ed3a64cf638793f5a3f8122e62095eace5b740a'
+  /platform/tenant:
+    newFile: !uuid '8ade4fc52ad6ac7a8a2a175352503cbac92da49b'
+    oldFile: !uuid 'c5334922ae58f5dcab32547827df1a7570904dc1'
+  /platform/tenant/view:
+    newFile: !uuid 'd3b8bb06fd39309e4c0ecb70eaaafd67593bc298'
+    oldFile: !uuid '11c03125f4dd77e45f65570a90aca155e19d4475'
+  /platform/tenant/view/plugin:
+    newFile: !uuid 'c25b57ea55126d2f03227c5a9fc458a46dcfedb8'
+    oldFile: !uuid 'c5d36e9b891de4324755a3314bb92dbb92ad16a8'
+  /platform/tenant/view/plugin/Index.html:
+    newFile: null
+    oldFile: !uuid '000cf9022e7abf69374a174f6208498c5c7b205e'
+gitCommitId: !uuid 'b755f51e1a340f5795c8b735a9844d48fa1faa11'
 renames: {
   }
-revisionId: 337
+revisionId: 338
