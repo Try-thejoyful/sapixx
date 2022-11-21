@@ -3,7 +3,7 @@ SET FOREIGN_KEY_CHECKS=0;
 -- ----------------------------
 -- Table structure for ai_text_abc
 -- ----------------------------
-DROP TABLE IF EXISTS `ai_plugin`;
+DROP TABLE IF EXISTS `ai_test_plugin`;
 --------------------------
 -- Records of ai_text_abc
 -- ----------------------------
