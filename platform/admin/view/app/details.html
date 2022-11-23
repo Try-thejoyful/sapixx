@@ -7,7 +7,7 @@
                 <div class="tile tile-centered">
                     <div class="tile-icon"><img src="{$info.logo}" class="w70 w70 rounded img-responsive"></div>
                     <div class="tile-content">
-                        <div class="text-dark">{$info.title} <span class="text-tiny">v</span></div>
+                        <div class="text-dark">{$info.title} <span class="text-tiny">v{$info.config.var}</span></div>
                         <div class="text-gray">{$info.about}</div>
                     </div>
                     {if isset($info.config.is_admin) && $info.config.is_admin == 1}
@@ -32,7 +32,7 @@
                 <div class="col">
                     <ul class="list">
                         <li class="list-item">当前版本
-                            <span class="ml-16 text-gray">{$Think.const.SYSNAME} {$Think.const.BASEVER}</span>
+                            <span class="ml-16 text-gray">v{$info.config.var}</span>
                             {notempty name="$info.config.check_var"}
                             <sapn class="ml-8 c-hand tag tag-error checkVar">检查</sapn>
                             {/notempty}

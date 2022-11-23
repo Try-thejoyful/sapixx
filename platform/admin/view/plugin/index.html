@@ -23,7 +23,7 @@
                 <div class="tile tile-centered">
                     <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$rs.logo}"></div>
                     <div class="tile-content">
-                        <div class="text-dark">{$rs.name} <span class="text-tiny">v{$rs.var}</span></div>
+                        <div class="text-dark">{$rs.name}<span class="text-tiny pl-4">v{$rs.var}</span></div>
                         <div class="text-gray">{$rs.about}</div>
                     </div>
                 </div>   
@@ -40,7 +40,7 @@
                 <div class="tile tile-centered">
                     <a class="tile-icon" href="{:url('plugin/details',['id' => $rs->id])}"><img class="w60 rounded img-responsive" src="{$rs.logo}"></a>
                     <a class="tile-content" href="{:url('plugin/details',['id' => $rs->id])}">
-                        <div class="text-dark">{$rs.title} <span class="text-tiny">v{$rs.config.var??'1.0.0'}</span></div>
+                        <div class="text-dark">{$rs.title}<span class="text-tiny pl-4">v{$rs.config.var??'1.0.0'}</span></div>
                         <div class="text-gray">{$rs.about}</div>
                     </a>
                     <div class="tile-action btn-group">
