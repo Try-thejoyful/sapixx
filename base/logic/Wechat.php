@@ -121,7 +121,7 @@ class Wechat extends Service
             }
             return $this;
         } catch (\Exception $e) {
-            exitjson(10001,$e->getMessage());
+            abort(10001,$e->getMessage());
         }
     }
 
@@ -156,7 +156,7 @@ class Wechat extends Service
             }
             return $this;
         } catch (\Exception $e) {
-            exitjson(10001,$e->getMessage());
+            abort(10001,$e->getMessage());
         } 
     }
     

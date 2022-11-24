@@ -25,7 +25,6 @@ class Apps extends Common{
         $this->middleware('platform\tenant\middleware\AppsManage');
     }
 
-
     /**
      * 关于应用
      */

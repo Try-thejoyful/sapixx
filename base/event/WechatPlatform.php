@@ -33,7 +33,7 @@ class WechatPlatform
         try {
             $text = config('config.wechat_account.text');
             $message = $param['message'];
-            if(empty($param['message']['EventKey'])){
+            if(empty($message['EventKey'])){
                 return $text;
             }
             $tencent_id = app('code')->de($message['EventKey']);

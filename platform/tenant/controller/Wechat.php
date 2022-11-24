@@ -23,7 +23,6 @@ class Wechat extends Common{
         $this->middleware('platform\tenant\middleware\AppsManage');
     }
 
- 
     /**
      * 微信小程序
      */
@@ -85,7 +84,7 @@ class Wechat extends Common{
     public function setDomain(){
         if(IS_POST){
             if(empty($this->request->client['wechatapp'])){
-                return enjson(0,'未授权,禁止设置小程序安全域名信息');
+                return enjson(0,'未找到小程序客户端信息');
             }
             $app = app('wechat')->client('wechatapp');
             $app->data(array_merge(['action' => 'set'],config('config.wechat_open.domain')))->postJson('wxa/modify_domain');
@@ -112,7 +111,7 @@ class Wechat extends Common{
     public function updataCode(){
         if(IS_POST){
             if(empty($this->request->client['wechatapp'])){
-                return enjson(0,'未授权,禁止设置小程序安全域名信息');
+                return enjson(0,'未找到小程序客户端信息');
             }
             $rel = SystemAppsRelease::where(['client_id' => $this->request->client['wechatapp']['id']])->apps()->find();
             if(empty($rel)){
@@ -152,7 +151,7 @@ class Wechat extends Common{
      */  
     public function getQrcode(){
         if(empty($this->request->client['wechatapp'])){
-            return enjson(403,'未授权,禁止设置小程序安全域名信息');
+            return enjson(403,'未找到小程序客户端信息');
         }
         $rel = SystemAppsRelease::where(['client_id' => $this->request->client['wechatapp']['id']])->apps()->find();
         if(empty($rel)){
@@ -167,7 +166,7 @@ class Wechat extends Common{
      */  
     public function submitWechat(){
         if(empty($this->request->client['wechatapp'])){
-            $this->error('未授权,禁止设置小程序安全域名信息');
+            $this->error('未找到小程序客户端信息');
         }
         $release  = SystemAppsRelease::where(['client_id' => $this->request->client['wechatapp']['id']])->apps()->find();
         if(empty($release)){
@@ -257,7 +256,7 @@ class Wechat extends Common{
     public function undocodeaudit(){
         if(IS_POST){
             if(empty($this->request->client['wechatapp'])){
-                return enjson(403,'未授权,禁止设置小程序安全域名信息');
+                return enjson(403,'未找到小程序客户端信息');
             }
             $response = app('wechat')->client('wechatapp')->data()->get('wxa/undocodeaudit');
             if(($response['errcode']??null) != 0){
@@ -272,12 +271,54 @@ class Wechat extends Common{
     }
 
     /**
+     * 查询审核状态
+     * @return void
+     */
+    public function auditstatus(){
+        if(IS_POST){
+            if(empty($this->request->client['wechatapp'])){
+                return enjson(403,'未找到小程序客户端信息');
+            }
+            $release = SystemAppsRelease::where(['client_id' => $this->request->client['wechatapp']['id']])->apps()->find();
+            if(empty($release)){
+                return enjson(403,'未找到小程序审核信息');
+            }
+            if($release->is_commit == 2){
+                if(empty($release->auditid)){
+                    return enjson(403,'未找到提交审核时获得的审核Auditid');
+                }
+                $response = app('wechat')->client('wechatapp')->data(['auditid' => $release->auditid])->post('wxa/get_auditstatus');
+                if(($response['errcode']??null) != 0){
+                    return enjson(0,$response['errmsg']);
+                }
+                switch ($response['status']) {
+                    case 0:
+                        $release->state     = 0;
+                        $release->is_commit = 3;
+                        break;
+                    case 1:
+                        $release->is_commit = 0;
+                        $release->state     = 0;
+                        $release->reason    = $response['reason'];
+                        break;
+                    case 4:
+                        $release->reason    = $response['reason'];
+                        break;  
+                }
+                $release->save();
+                return enjson(200,$response['status']?'审核中':'审核通过');
+            }
+            return enjson(200,'请先提交审核再查询');
+        }
+    }
+
+    /**
      * 发布审核通过的小程序
      */
     public function release(){
         if(IS_POST){
             if(empty($this->request->client['wechatapp'])){
-                return enjson(403,'未授权,禁止设置小程序安全域名信息');
+                return enjson(403,'未找到小程序客户端信息');
             }
             $rel = SystemAppsRelease::where(['client_id' => $this->request->client['wechatapp']['id']])->apps()->find();
             if(empty($rel)){

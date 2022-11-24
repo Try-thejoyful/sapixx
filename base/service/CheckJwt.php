@@ -48,11 +48,11 @@ class CheckJwt
             return Jwt::encode([
                 'data' => self::enToken($jwt),
                 'iat'  => time(),
-                'exp'  => time() + self::$config['api_sige_time']??300,
-                'nbf'  => time() - self::$config['api_sige_time']??300
+                'exp'  => time() + self::$config['jwt_logout_time']??604800,  //604800 = 7天
+                'nbf'  => time() - self::$config['jwt_logout_time']??604800
             ],self::$config['jwt_secret_key'],self::$config['jwt_algorithm']);
         } catch (\Exception $e) {
-            exitjson(11003);
+            return false;
         }
     }
 
@@ -67,7 +67,7 @@ class CheckJwt
             $jwt = (array)Jwt::decode($jwt, new Key(self::$config['jwt_secret_key'],self::$config['jwt_algorithm']));
             return self::deToken($jwt['data']);
         } catch (\Exception $e) {
-            exitjson(11004);
+            return false;
         }
     }
 
@@ -92,7 +92,7 @@ class CheckJwt
         try {
             return Code::de($string,self::$config['jwt_salt']);
         } catch (\Exception $e) {
-            exitjson(11004);
+            return false;
         }
     }
 

@@ -53,22 +53,30 @@ class Message extends ApiController{
                         }
                     }
                 }
-                $client = $client??$this->request->client;
+                //微信消息事件监听
+                Event::subscribe($namespace);   
+                //获取对应客户端
+                $client = $client ?? $this->request->client;
                 $this->request->client = $client; 
-                Event::subscribe($namespace);   //微信消息答复
                 $app = app('wechat')->client($client?'tenant':'admin')->data(['appid' => $appid])->new();
                 $server = $app->getServer();
                 $server->addEventListener('subscribe',function($message) use ($client){
-                    return Event::trigger('Subscribe',['message' =>$message,'client' => $client])[0]; 
+                    return Event::trigger('Subscribe',['message' =>$message,'client' => $client])[0]??'订阅'; 
                 });
                 $server->addEventListener('unsubscribe',function($message) use ($client){
-                    return Event::trigger('Unsubscribe',['message' =>$message,'client' => $client])[0]; 
+                    return Event::trigger('Unsubscribe',['message' =>$message,'client' => $client])[0]??'退订'; 
                 });
                 $server->addEventListener('SCAN',function($message) use ($client){
-                    return Event::trigger('Scan',['message' =>$message,'client' => $client])[0]; 
+                    return Event::trigger('Scan',['message' =>$message,'client' => $client])[0]??'扫码'; 
                 });
                 $server->with(function($message) use ($client) {
-                    return Event::trigger('Message',['message' =>$message,'client' => $client])[0]; 
+                    $event = ['weapp_audit_success','weapp_audit_fail','weapp_audit_delay'];
+                    if (isset($message['Event']) && in_array($message['Event'],$event)){
+                        Event::subscribe('base\event\WechatMessage');
+                        return Event::trigger('Weapp',['message' => $message,'client' => $client])[0]??'fail'; 
+                    }else{
+                        return Event::trigger('Message',['message' =>$message,'client' => $client])[0]??'事件'; 
+                    }
                 });
             }
             $response = $server->serve();
