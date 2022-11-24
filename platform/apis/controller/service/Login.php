@@ -51,7 +51,7 @@ class Login extends ApiController{
             //判断是登录还是注册
             $rel = SystemUser::addWechatUser(['unionid' => $data['unionid'],'apps_id' => $this->request->apps->id,'invite' => $param['invite']]);
             if(empty($rel)){
-                return enjson(11106);
+                return enjson(11104);
             }
             //获取(注册/登录)数据
             $result = SystemUserRuid::addWechatUserRuid([
@@ -107,7 +107,7 @@ class Login extends ApiController{
             'invite'   => $param['invite']
         ]);
         if(empty($rel)){
-            return enjson(11106);
+            return enjson(11104);
         }
         //获取(注册/登录)数据
         $result = SystemUserRuid::addWechatUserRuid([
