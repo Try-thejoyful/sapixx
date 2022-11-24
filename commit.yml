@@ -3,30 +3,78 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid '5567713fec397467dccbdb0c520721f165894b16'
-    oldFile: !uuid 'fad19155ab5a8cb8c3bda965922e8f330316bb07'
+    newFile: !uuid '110734c8c0d4b6b94873cc532b26c9e8edfbc09a'
+    oldFile: !uuid '5567713fec397467dccbdb0c520721f165894b16'
   /base/constant:
-    newFile: !uuid 'f805c5375eb9c6afb7c07b3d7535fa5a847dba87'
-    oldFile: !uuid 'dc55ef26602817aa82e325a92bf77d73092b39eb'
+    newFile: !uuid '04ef92385eb396ee16a1579d1179cd3c9440e6aa'
+    oldFile: !uuid 'f805c5375eb9c6afb7c07b3d7535fa5a847dba87'
   /base/constant/InitApp.php:
-    newFile: !uuid 'acd2911981a743b53a7298728a6e2d560e9d0a68'
-    oldFile: !uuid 'aabdf219bab71fd63815d3a2ae83c92a07fd7155'
+    newFile: !uuid '143b9f9c17b051c68408779988f00abe558084b0'
+    oldFile: !uuid 'acd2911981a743b53a7298728a6e2d560e9d0a68'
+  /base/event:
+    newFile: !uuid '6335ad65ef84103fc7c1e1ea27abededf37957e1'
+    oldFile: !uuid '5a8da11e458bbfaab5c06f84647e52009e1e743e'
+  /base/event/WechatMessage.php:
+    newFile: !uuid '375a0e95fa230161e6bac4518ab3f30cd351fda1'
+    oldFile: !uuid 'f03444568c0cab70894122f5c23cada91a22a51b'
+  /base/event/WechatPlatform.php:
+    newFile: !uuid '32fe5637e6e58ec953076042847cda88506dee3f'
+    oldFile: !uuid '351f0b073364cc917770b8b681394a0498104758'
+  /base/logic:
+    newFile: !uuid '811347f5925954b50d0c018a44dc1efccd69d3b1'
+    oldFile: !uuid 'd7e3894d2434447111ce1a53a64d12f20c60ba42'
+  /base/logic/Wechat.php:
+    newFile: !uuid 'e1bedb6cded8c76f9a80a97ad2ec5ff238384189'
+    oldFile: !uuid 'c9a5a7b6584d435a1149483177a3d387b668583e'
+  /base/service:
+    newFile: !uuid '90ae6873a79b8f3eb94e0e3a34a600859c59c613'
+    oldFile: !uuid 'ed9d79c570b280c2bbd0112eba0a0487d9a39998'
+  /base/service/CheckJwt.php:
+    newFile: !uuid '460f9bc87839fe3857bee5bc57dd429cc817d4fe'
+    oldFile: !uuid 'f5694793b6ce5ab456950b81cfe793f1a870f02e'
   /platform:
-    newFile: !uuid '05b11e5284cf25a351b5e71ecf7d30869fee36c7'
-    oldFile: !uuid 'fc133b95399637da2558b87e6b7eebf42294088d'
+    newFile: !uuid 'b188c3fc382bb98ae8ea9527edec4941c4eb8c04'
+    oldFile: !uuid '05b11e5284cf25a351b5e71ecf7d30869fee36c7'
+  /platform/apis:
+    newFile: !uuid 'd86c1a1e8e2730ae977f3992acf164c66e66c30a'
+    oldFile: !uuid '55f1428a837e132550cfef73143e424326b5373d'
+  /platform/apis/controller:
+    newFile: !uuid '20f93d14c3bc1b6537c3faf347d037f491834dc3'
+    oldFile: !uuid '0636ce99a1d3120d5d642e98ddc585a78b35ce80'
+  /platform/apis/controller/service:
+    newFile: !uuid '2c49ac1bbdc288469b6912857bc34c1252feebab'
+    oldFile: !uuid 'b04b296b074049aea24063baadd08e606cc060e9'
+  /platform/apis/controller/service/Message.php:
+    newFile: !uuid '62b03283c72f22a0b61fcff0d65b032dee8836bf'
+    oldFile: !uuid '6bb10b8cc64e0ef71fd374ea305d5e6bd5351413'
   /platform/tenant:
-    newFile: !uuid 'f1f7f4d7ac048138c76f12cf67365c23413e39b3'
-    oldFile: !uuid '3b03822c1ab7f1502a02fffead7b7edea7517969'
+    newFile: !uuid '7ae474dd416e75de45c8bb16afe31fc92daf3ceb'
+    oldFile: !uuid 'f1f7f4d7ac048138c76f12cf67365c23413e39b3'
+  /platform/tenant/controller:
+    newFile: !uuid 'b4915ad5d957513e966ccbeb5d1236e5db0fbacc'
+    oldFile: !uuid '7d372b34ba06f56b1ce7cf23cd25fb909178a829'
+  /platform/tenant/controller/Apps.php:
+    newFile: !uuid '2582ce3c7455cb481d8aab1885b7365da9729f6f'
+    oldFile: !uuid '863a7ebf36a94ba3dace64c2013791ee706d1ed0'
+  /platform/tenant/controller/Wechat.php:
+    newFile: !uuid 'b19ea2c8dd6d0a652c380fcac6bc0bfea9a174e5'
+    oldFile: !uuid '3be9ad5d73b1c996575d4f1d2c33c8a9b7ca0f0c'
   /platform/tenant/view:
-    newFile: !uuid 'b874d6225e0abce400e2b7f4288c5dc4f549d6f4'
-    oldFile: !uuid '72e751ffa9011a36e185319d23ca2eda1885e980'
-  /platform/tenant/view/apps:
-    newFile: !uuid 'fdf2ece5ae6059e81adfe4b6bcf126faa7eb7cd8'
-    oldFile: !uuid '194f5a601d9ca6e0fb2b961f2e8a7a9e5aee02e2'
-  /platform/tenant/view/apps/index.html:
-    newFile: !uuid 'c390bac4cc3bb3e178da8121be4fadbf7e59f22c'
-    oldFile: !uuid '032a5a3b6997a7b10e7b24b724c549d1c1b6c46b'
-gitCommitId: !uuid 'f32df8da8e48677f4d9a24d1bd575135d8b60a8c'
+    newFile: !uuid '511497449797db72c4b2432f468a20a8c745e159'
+    oldFile: !uuid 'b874d6225e0abce400e2b7f4288c5dc4f549d6f4'
+  /platform/tenant/view/wechat:
+    newFile: !uuid 'd8cf1ca8ec204cddd248a32099a8957a8c955c3c'
+    oldFile: !uuid 'e65a70f5903f4557e9fd797936acee6983d6f37c'
+  /platform/tenant/view/wechat/wechatapp.html:
+    newFile: !uuid '455a991cf2a5536e6f0da2f5cc52bfdd6e5573cb'
+    oldFile: !uuid 'd968711bc65732d2f2b242412afeb01744ac0ba8'
+  /upgrade:
+    newFile: !uuid '4deaccde94078a3be57a2a9db08441a0b597cab5'
+    oldFile: !uuid '5a748160a51870cdd6f297ca3b26521f2bf20130'
+  /upgrade/2.3.0to2.3.2.zip:
+    newFile: !uuid '523369c4e09a0b38ca4456c6cc35e1dde4f8021d'
+    oldFile: null
+gitCommitId: !uuid '9976d90a0379437db4c9dba587d74d44e8252746'
 renames: {
   }
-revisionId: 341
+revisionId: 342
