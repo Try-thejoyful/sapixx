@@ -2,28 +2,22 @@
 branches: {
   }
 fileChange:
-  /upgrade:
-    newFile: !uuid '8fdfb3dd9e9fdaa06a7d9ffb8ff152f6ef43ff03'
-    oldFile: !uuid '4deaccde94078a3be57a2a9db08441a0b597cab5'
-  /upgrade/2.0.3to2.0.4.zip:
-    newFile: null
-    oldFile: !uuid '9e690ecc2c90d48b7e24f95c9efc90699a57ed57'
-  /upgrade/2.0.4to2.0.5.zip:
-    newFile: null
-    oldFile: !uuid '82711ec9e456b35a129291d4f46c78452b178bad'
-  /upgrade/2.0.5to2.1.0.zip:
-    newFile: null
-    oldFile: !uuid '4cc322bb117f35514e2874bb4ff44e8e0837db64'
-  /upgrade/2.0.5to2.1.1.zip:
-    newFile: null
-    oldFile: !uuid '3771ab855523e89ce68f72898d8f94632ada3a58'
-  /upgrade/2.1.1to2.1.2.zip:
-    newFile: null
-    oldFile: !uuid 'd69b50ff8b8bd113dde03a4df1fd3b6bba4391b5'
-  /upgrade/2.1.2to2.1.3.zip:
-    newFile: null
-    oldFile: !uuid '443a400335cbb5df68256ceaac5fb16b70d3f292'
-gitCommitId: !uuid 'b1fbcac90135cef8f93ebc0d501368acb79df8f8'
+  /platform:
+    newFile: !uuid 'f6b4796e4c44e338cb84727d262ab807a6a0fc7b'
+    oldFile: !uuid 'b188c3fc382bb98ae8ea9527edec4941c4eb8c04'
+  /platform/apis:
+    newFile: !uuid 'e9548f6da14986001e9b916331f3f19cf8a010db'
+    oldFile: !uuid 'd86c1a1e8e2730ae977f3992acf164c66e66c30a'
+  /platform/apis/controller:
+    newFile: !uuid '2eca6bd8ef0d93a48eb704f8918e86e174001e38'
+    oldFile: !uuid '20f93d14c3bc1b6537c3faf347d037f491834dc3'
+  /platform/apis/controller/service:
+    newFile: !uuid 'b0f869e8066b138d41878cc9635f2453497afa62'
+    oldFile: !uuid '2c49ac1bbdc288469b6912857bc34c1252feebab'
+  /platform/apis/controller/service/Login.php:
+    newFile: !uuid '75f2427d987bf59c8953b9bc9e19430ad3db58f4'
+    oldFile: !uuid '9eb81cd1081ddafa5bf78da2ce349c0b53b156b1'
+gitCommitId: !uuid '440747581f01059a4385f7f158b2dff62e6246b3'
 renames: {
   }
-revisionId: 343
+revisionId: 344
