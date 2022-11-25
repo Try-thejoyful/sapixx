@@ -287,7 +287,7 @@ class Wechat extends Common{
                 if(empty($release->auditid)){
                     return enjson(403,'未找到提交审核时获得的审核Auditid');
                 }
-                $response = app('wechat')->client('wechatapp')->data(['auditid' => $release->auditid])->post('wxa/get_auditstatus');
+                $response = app('wechat')->client('wechatapp')->data(['auditid' => $release->auditid])->postJson('wxa/get_auditstatus');
                 if(($response['errcode']??null) != 0){
                     return enjson(0,$response['errmsg']);
                 }
