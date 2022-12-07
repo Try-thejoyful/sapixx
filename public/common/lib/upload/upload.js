@@ -77,9 +77,9 @@
         var that = this;
         var input_name = $(this).attr('data-name');
         var $file = '<div class="col col-auto ui-img mb-4 mt-4"><div class="card card-hover card-sm w120">'
-        +'<div class="card-image space space-align-center h80">'
+        +'<div class="space space-align-center h80">'
         +'  <input class="ui-img-input" type="hidden" name="'+input_name+'[]" value="' + src + '" />'
-        +'  <img class="ui-img-set img-responsive img-width h80 img-fit-cover" src="' + src + '"/>'
+        +'  <img class="ui-img-set img-fit-cover img-width h80" style="border-radius:6px 6px 0px 0px" src="' + src + '"/>'
         +'</div>'
         +'<div class="card-footer btn-group btn-group-block">'
         +'  <button outline gray icon type="button" class="btn btn-sm ui-img-left"><i class="icon bi-arrow-left"></i></button>'

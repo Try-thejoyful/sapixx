@@ -64,10 +64,10 @@ class Tag extends TagLib{
         $parseStr .='<?php if(!empty(' . $name . ')  && is_array(' . $name . ')): ?>';
         $parseStr .='<?php foreach(' . $name . ' as $item): ?>';
         $parseStr .='<div class="col col-auto ui-img mb-4 mt-4">';
-        $parseStr .='  <div class="<?php if(isset('.$index.') && $item == '.$index.'):echo "card-activate shadow"; endif;?> card card-hover card-sm w120">';
-        $parseStr .='    <div class="card-image space space-align-center h80">';
+        $parseStr .='  <div class="<?php if(isset('.$index.') && $item == '.$index.'):echo "card-activate"; endif;?> card card-hover card-sm w120">';
+        $parseStr .='    <div class="space space-align-center h80">';
         $parseStr .='      <input class="ui-img-input" type="hidden" name="'.$dom.'[]" value="<?php echo $item;?>" />';
-        $parseStr .='      <img class="ui-img-set img-responsive img-width h80 img-fit-cover" src="<?php echo $item;?>"/>';
+        $parseStr .='      <img class="ui-img-set img-fit-cover img-width h80" style="border-radius:6px 6px 0px 0px" src="<?php echo $item;?>"/>';
         $parseStr .='    </div>';
         $parseStr .='<div class="card-footer btn-group btn-group-block">';
         $parseStr .='   <button outline gray icon type="button" class="btn btn-sm ui-img-left"><i class="icon bi-arrow-left"></i></button>';
@@ -79,10 +79,10 @@ class Tag extends TagLib{
         $parseStr .='<?php endforeach;?>';
         $parseStr .='<?php elseif(empty(' . $name . ') && !empty(' . $index . ')): ?>';
         $parseStr .='<div class="col col-auto ui-img mb-4 mt-4">';
-        $parseStr .='  <div class="card card-hover card-activate shadow card-sm w120">';
-        $parseStr .='    <div class="card-image space space-align-center h80">';
+        $parseStr .='  <div class="card card-hover card-activate card-sm w120">';
+        $parseStr .='    <div class="space space-align-center h80">';
         $parseStr .='      <input class="ui-img-input" type="hidden" name="'.$dom.'[]" value="<?php  echo ' . $index . '??"";?>" />';
-        $parseStr .='      <img class="ui-img-set img-responsive img-width h80 img-fit-cover" src="<?php  echo ' . $index . '??"";?>"/>';
+        $parseStr .='      <img class="ui-img-set img-fit-cover img-width h80" style="border-radius:6px 6px 0px 0px" src="<?php  echo ' . $index . '??"";?>"/>';
         $parseStr .='    </div>';
         $parseStr .='    <div class="card-footer btn-group btn-group-block">';
         $parseStr .='      <button outline gray icon type="button" class="btn btn-sm ui-img-left"><i class="icon bi-arrow-left"></i></button>';
@@ -94,7 +94,7 @@ class Tag extends TagLib{
         $parseStr .= '<?php endif;?>';
         $parseStr .='<div class="col col-auto ui-img-botton mb-4 mt-4">';
         $parseStr .='<div class="card card-hover card-sm w120" id="'.$dom.'" data-name="'.$dom.'">';
-        $parseStr .='<div class="card-image space space-align-center h80"><img class="img-responsive img-width h50" src="__PUBLIC__/img/upload.svg" /></div>';
+        $parseStr .='<div class="space space-align-center h80"><img class="img-responsive h50" src="__PUBLIC__/img/upload.svg" /></div>';
         $parseStr .='<div class="card-footer btn-group btn-group-block"><button outline gray type="button" class="btn btn-sm text-primary"><i class="icon icon-1x bi-cloud-arrow-up"></i> 选择文件</button></div>';
         $parseStr .='</div>';
         $parseStr .='</div>';
