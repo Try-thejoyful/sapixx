@@ -3,42 +3,30 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid 'e0a0af54e66ad8a2a72366ea5451354ad941b0a3'
-    oldFile: !uuid '110734c8c0d4b6b94873cc532b26c9e8edfbc09a'
-  /base/model:
-    newFile: !uuid 'ed329e826598ecda265282b61ba825e86b730779'
-    oldFile: !uuid '337f10d447c25792e1c88534b2418770f0485572'
-  /base/model/SystemAppsRelease.php:
-    newFile: !uuid '7f24fc468ffb07b8c146ee7480e0f6e37b1f2f0e'
-    oldFile: !uuid 'fb7831add43bca3c8fd45904b60b333e2348a8e7'
-  /platform:
-    newFile: !uuid 'bf7a9098dba8e4e7fc076f01fac2b56da20c5ab9'
-    oldFile: !uuid 'f6b4796e4c44e338cb84727d262ab807a6a0fc7b'
-  /platform/tenant:
-    newFile: !uuid '97ccce154c7c47c45832e7d976362e795824546f'
-    oldFile: !uuid '7ae474dd416e75de45c8bb16afe31fc92daf3ceb'
-  /platform/tenant/controller:
-    newFile: !uuid '901e3a62f56f764d1fc84b5d5540aafba5a014b8'
-    oldFile: !uuid 'b4915ad5d957513e966ccbeb5d1236e5db0fbacc'
-  /platform/tenant/controller/Wechat.php:
-    newFile: !uuid '0658ddffbd68f3952a581a97d74f154416dd8c3c'
-    oldFile: !uuid 'b19ea2c8dd6d0a652c380fcac6bc0bfea9a174e5'
-  /platform/tenant/view:
-    newFile: !uuid '9828050aba4012889ba2bb30a4839e4e7f7f80d7'
-    oldFile: !uuid '511497449797db72c4b2432f468a20a8c745e159'
-  /platform/tenant/view/wechat:
-    newFile: !uuid '324ea84eb02c62cc54b84fef331f284ba2786259'
-    oldFile: !uuid 'd8cf1ca8ec204cddd248a32099a8957a8c955c3c'
-  /platform/tenant/view/wechat/wechatapp.html:
-    newFile: !uuid '8f0d0f713dc2d63503ac8fa032eab922bf34f458'
-    oldFile: !uuid '455a991cf2a5536e6f0da2f5cc52bfdd6e5573cb'
-  /upgrade:
-    newFile: !uuid '56be2f98ba4d95233b9f579aaa87e6ad5779bbee'
-    oldFile: !uuid '8fdfb3dd9e9fdaa06a7d9ffb8ff152f6ef43ff03'
-  /upgrade/2.3.0to2.3.2.zip:
-    newFile: !uuid '2e7c3071d95e4dd3267964d77ace7e7f65e9c8cd'
-    oldFile: !uuid '523369c4e09a0b38ca4456c6cc35e1dde4f8021d'
-gitCommitId: !uuid '9c4c444f583cd40271fa859ef4e256df682270ad'
+    newFile: !uuid '811128837e362604564e19c472d420f4e4ed1dce'
+    oldFile: !uuid 'e0a0af54e66ad8a2a72366ea5451354ad941b0a3'
+  /base/taglib:
+    newFile: !uuid 'd69aaa24c610a2b555db5292442f7e2396607c02'
+    oldFile: !uuid '8cee6421ede829fd6a7c873ea91a13caf10e3996'
+  /base/taglib/Tag.php:
+    newFile: !uuid 'c280961344c3e189e811a013dee40740c876edc9'
+    oldFile: !uuid 'f04bc60adc7af32fb023083ae0616d3b4c12a031'
+  /public:
+    newFile: !uuid '24d12f75ee5f2c8ebe1a7edc83c5f671bd5fbe46'
+    oldFile: !uuid 'a416d59cfc88a3ff33192d35a8072a57cc286975'
+  /public/common:
+    newFile: !uuid '1a07d9ea8d6db22b0ce73e407d76d56daf1f8d37'
+    oldFile: !uuid '9bd6b5fa080585474c56777bfa40d46b6608622e'
+  /public/common/lib:
+    newFile: !uuid '3f11bbcf0ffd0700a9711c7d56992de35154c9c2'
+    oldFile: !uuid '1d8959b156c608c4b8535686bd5b9004f0a14985'
+  /public/common/lib/upload:
+    newFile: !uuid 'd20362f299b9fe979515574d99254dfde4651086'
+    oldFile: !uuid '921cdd938ca53124c27b590ddd28960a5d1f2e52'
+  /public/common/lib/upload/upload.js:
+    newFile: !uuid '5e740cdef423f898c19f999d4e136902e667011a'
+    oldFile: !uuid 'b310603d5d131a5fa8ef11b767404d9b929e3241'
+gitCommitId: !uuid 'e4598dba2e729014bccb32fbbb3e1bd97933b4e5'
 renames: {
   }
-revisionId: 345
+revisionId: 346
