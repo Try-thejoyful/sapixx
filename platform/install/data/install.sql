@@ -103,8 +103,6 @@ CREATE TABLE `ai_system_tenant` (
   `parent_id` bigint(20) DEFAULT '0',
   `phone_id` bigint(15) DEFAULT NULL,
   `wechat_id` varchar(250) DEFAULT NULL,
-  `parent_apps_id` int(11) DEFAULT 0 COMMENT '子代父管理的APPS_ID',
-  `group_id` int(11) DEFAULT 0 COMMENT '角色组',
   `money` decimal(10,2) DEFAULT '0.00' COMMENT '帐号余额',
   `lock_money` decimal(10,2) DEFAULT '0.00' COMMENT '锁定金额',
   `password` varchar(255) DEFAULT NULL,
@@ -118,6 +116,22 @@ CREATE TABLE `ai_system_tenant` (
   `ticket` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='租户';
+
+-- ----------------------------
+-- Table structure for ai_system_tenant_apps
+-- ----------------------------
+DROP TABLE IF EXISTS `ai_system_tenant_apps`;
+CREATE TABLE `ai_system_tenant_apps`  (
+  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `apps_id` int(11) NULL DEFAULT 0,
+  `tenant_id` int(11) NULL DEFAULT NULL,
+  `group_id` int(11) NULL DEFAULT 0 COMMENT '允许访问的权限组',
+  `is_lock` tinyint(1) NULL DEFAULT 0 COMMENT '0正常 1锁定',
+  `is_default` tinyint(1) NULL DEFAULT 0,
+  `update_time` bigint(20) NULL DEFAULT NULL,
+  `create_time` bigint(20) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8 COMMENT='管理的子应用';
 
 -- ----------------------------
 -- Table structure for ai_system_apps_release
@@ -246,7 +260,7 @@ CREATE TABLE `ai_system_config`  (
   `config` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `update_time` int(11) NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COMMENT='系统配置';
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='系统配置';
 
 -- ----------------------------
 -- Table structure for ai_system_plugin

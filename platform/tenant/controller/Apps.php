@@ -16,15 +16,8 @@ use util\Sign;
 
 class Apps extends Common{
 
-
-    /**
-     * 高级权限控制
-     * @return void
-     */
-    protected function initialize(){
-        $this->middleware('platform\tenant\middleware\AppsManage');
-    }
-
+    protected $middlewares = ['platform\tenant\middleware\Manage'];
+    
     /**
      * 关于应用
      */

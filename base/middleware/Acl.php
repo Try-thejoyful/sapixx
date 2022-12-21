@@ -33,21 +33,30 @@ class Acl
          */
         $request->acl  = false;
         $request->rank = 0;
-        if($request->tenant->parent_id && $request->tenant->group_id && $request->tenant->parent_apps_id == $request->apps->id){
+        if(!$request->tenant->is_manage && $request->tenant->group_id){
             $info = SystemTenantGroup::where(['id' => $request->tenant->group_id])->apps()->field('title,apps_id,rank,rules')->find();
             if(empty($info->rules)){
-                abort(403,'无权访问任何路径,请联系管理增加');
+                $this->errorInfo(403,'你没有任何权限,请联系管理增加');
             }
             $info->rules = $info?array_flip($info->rules):[];
             $acl_path = md5($controller.'.'.$action); //当前访问的路由值
             if(!isset($info->rules[$acl_path])){
-                abort(403,'你无权访问当前路径');
+                $this->errorInfo(403,'你无权访问当前路径');
             }
             $request->acl  = $info;
             $request->rank = $info->rank;
         }
         View::assign(['acl' => $request->acl,'rank' => $request->rank]);
         return $next($request);
+    }
+
+    /**
+     * 打印错误(兼容性代码)
+     * @return void
+     */
+    public function errorInfo(int $code,$message)
+    {
+        return (IS_AJAX || IS_JSON)?exitjson($code,$message):abort($code,$message);
     }
 
     public function end(\think\Response $response)

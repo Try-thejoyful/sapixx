@@ -71,7 +71,6 @@ class Configs
         return self::config($app?:$this->appname,'tenant_sider.php');
     }
     
-    
     /**
      * 应用配置信息
      * @return json

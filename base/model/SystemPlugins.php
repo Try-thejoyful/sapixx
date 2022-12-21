@@ -8,6 +8,7 @@
  */
 namespace base\model;
 use base\BaseModel;
+use think\Request;
 
 class SystemPlugins extends BaseModel
 {
@@ -45,4 +46,34 @@ class SystemPlugins extends BaseModel
     {
         return empty($value) ? [] : explode(',',$value);
     }
+
+     /**
+     * 判断是否开通了插件和你是否有权限
+     * @return array
+     */
+    public static function is_plugin($plugin,$only_reg = false)
+    {
+        return invoke(function(Request $request) use ($plugin,$only_reg) {
+            $plugin = SystemPlugin::where(['appname' => $plugin])->cache()->field('id')->find();
+            if(!$plugin){
+                return false;
+            }
+            $plugins = SystemPlugins::where(['apps_id' => $request->apps->id,'plugin_id' => $plugin->id])->cache(120)->field('id,is_lock,group_ids')->find();
+            if(empty($plugins)){
+                return false;
+            }
+            if($only_reg) return true;
+            if($plugins->is_lock) return false;
+            //子帐号权限
+            if(!$request->tenant->is_manage){
+                if(empty($plugins->group_ids)){
+                    return false;
+                }
+                if(!in_array($request->tenant->group_id,$plugins->group_ids)){
+                    return false;
+                }
+            }
+            return true;
+        });
+    }   
 }

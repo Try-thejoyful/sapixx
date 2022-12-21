@@ -86,7 +86,7 @@
             options.yes = function(index) {
                 layer.close(index);
                 if (options.post) {
-                    http.post(uri,options.param,returnfun)
+                http.post(uri,options.param,returnfun)
                 } else {
                     http.get(uri,options.param,returnfun)
                 }

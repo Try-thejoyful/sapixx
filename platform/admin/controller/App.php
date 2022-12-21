@@ -37,13 +37,8 @@ class App extends Common{
         if(empty($info)){
             $this->error('系统中未找到安装的此应用','友情提示');
         }
-        $apps = SystemApps::where(['is_lock'=>$types,'app_id' => $id])->order('id desc')->select();
-        $apps->filter(function($value){
-            $value->logo = $value->logo ?: DAMAIN."static/{$value->app->appname}/logo.png";
-            return $value;
-        });
+        $view['apps'] = SystemApps::where(['is_lock'=>$types,'app_id' => $id])->order('id desc')->select();
         $view['info'] = $info;
-        $view['apps'] = $apps;
         $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用商店','url'=> (string)url('app/index')],['name' =>'租户应用']];
         return view()->assign($view);
     }

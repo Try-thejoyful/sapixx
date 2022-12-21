@@ -37,13 +37,6 @@ class SystemTenant extends BaseModel
     {
         return $this->hasOne(SystemAgent::class,'id', 'agent_id');
     }
-    /**
-     * 权限组
-     */
-    public function group()
-    {
-        return $this->hasOne(SystemTenantGroup::class,'id','group_id');
-    }
 
     /**
      * 一对多关联租户开通的所有应用
@@ -51,6 +44,14 @@ class SystemTenant extends BaseModel
     public function apps()
     {
         return $this->hasMany(SystemApps::class,'tenant_id');
+    }
+
+    /**
+     * 子帐号数
+     */
+    public function subTenant()
+    {
+        return $this->hasMany(SystemTenant::class,'parent_id');
     }
 
     /**
@@ -62,7 +63,6 @@ class SystemTenant extends BaseModel
         $data['phone_id']  = $param['phone_id'];
         $data['username']  = $param['username'];
         $data['agent_id']  = $param['agent_id']??0;
-        $data['group_id']  = $param['group_id']??0;
         if (isset($param['id']) && $param['id'] > 0) {
             if (!empty($param['password'])) {
                 $data['password'] = password_hash(md5($param['password']), PASSWORD_DEFAULT);
@@ -70,11 +70,10 @@ class SystemTenant extends BaseModel
             if (!empty($param['safe_password'])) {
                 $data['safe_password'] = password_hash(md5($param['safe_password']),PASSWORD_DEFAULT);
             }
-            $data['id'] = $param['id'];
-            return self::update($data);
+            self::where(['id' => $param['id']])->update($data);
+            return self::find($param['id']);
         } else {
             $data['parent_id']      = $param['parent_id']??0;
-            $data['parent_apps_id'] = $param['parent_apps_id']??0;
             $data['lock_config']    = $param['lock_config']??0;
             $data['password']       = empty($param['password'])?password_hash(md5(123456),PASSWORD_DEFAULT):password_hash(md5($param['password']),PASSWORD_DEFAULT);
             $data['safe_password']  = empty($param['safe_password'])?password_hash(md5(substr($param['phone_id'],-6)), PASSWORD_DEFAULT):password_hash(md5($param['safe_password']),PASSWORD_DEFAULT);

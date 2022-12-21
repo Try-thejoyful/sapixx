@@ -71,18 +71,6 @@ function apis(string $url = '', array $vars = [], $domain = true): string
 }
 
 /**
- * 扩展Url生成
- * @param string      $url    路由地址
- * @param array       $vars   变量
- * @param bool|string $domain 域名
- * @return UrlBuild
- */
-function plugurl(string $url = '', array $vars = [], $domain = true): string
-{
-    return (string)Route::buildUrl($url, $vars)->domain($domain)->root('/plugin');
-}
-
-/**
  * Url生成
  * @param string      $url    路由地址
  * @param array       $vars   变量
@@ -101,6 +89,29 @@ function web(string $url = '', array $vars = [], $domain = false): string
     }
     return (string)Route::buildUrl($url, $vars)->domain($domain)->root($root??'');
 }
+
+/**
+ * 扩展Url生成
+ * @param string      $url    路由地址
+ * @param array       $vars   变量
+ * @param bool|string $domain 域名
+ * @return UrlBuild
+ */
+function plugurl(string $url = '', array $vars = [], $domain = true): string
+{
+    return (string)Route::buildUrl($url, $vars)->domain($domain)->root('/plugin');
+}
+
+/**
+ * 扩展Url生成
+ * @param string  $plugin     插件名称
+ * @param bool    $only_reg   仅判断是否开通(子帐号也忽略权限)
+ */
+function is_plugin(string $plugin = '',$only_reg = false)
+{
+    return \base\model\SystemPlugins::is_plugin($plugin,$only_reg);
+}
+
 
 /**
  * 友好的调试打印方法

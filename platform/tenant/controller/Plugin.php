@@ -16,13 +16,7 @@ use util\Ary;
 
 class Plugin extends Common{
 
-    /**
-     * 高级权限控制
-     * @return void
-     */
-    protected function initialize(){
-        $this->middleware('platform\tenant\middleware\AppsManage');
-    }
+    protected $middlewares = ['platform\tenant\middleware\Manage'];
 
     /**
      * 扩展商店
@@ -74,7 +68,7 @@ class Plugin extends Common{
      * @param integer $id
      * @return void
      */
-    public function onbuy(){
+    public function onbuy(int $win = 0){
         if (request()->isPost()) {
             $data = [
                 'plugin_id'    => $this->request->param('plugin_id/d'),
@@ -91,6 +85,21 @@ class Plugin extends Common{
             if (empty($plugin)) {
                 return enjson(403,'未找到要开通的扩展');
             }
+            //判断关联扩展是否开通
+            $together = $plugin->config['together']??[];
+            if(!empty($together)){
+                $plugins = SystemPlugin::where(['is_lock' => 0,'appname' => $together])->order('sort desc,id desc')->select();
+                $appname = array_column($plugins->toArray(),'appname');
+                if(count($together) != count($appname)){
+                    return enjson(403,'关联的扩展未找到');
+                }
+                foreach ($appname as $value) {
+                    if(!is_plugin($value,true)){
+                        return enjson(403,'请先安装关联扩展,再启用此扩展');
+                    };
+                }
+            }
+            //判断关联插件是否开通
             if(SystemPlugins::where(['apps_id' => $this->request->apps->id,'plugin_id' => $plugin->id,'tenant_id' => $this->request->tenant->id])->count()){
                 return enjson(403,$this->request->apps->title.'应用下此扩展已启用过');
             }
@@ -113,12 +122,31 @@ class Plugin extends Common{
                 'apps_id'   => $this->request->apps->id,
                 'tenant_id' => $this->request->tenant->id
             ]);
-            return enjson(202,'扩展已启用成功');
+            return $win?enjson(202):enjson(200,['url' => (string)url('tenant/plugin/index')]);
         } else {
-            $view['info'] = SystemPlugin::where(['id' => $this->request->param('id/d')])->find();
-            if(!$view['info']){
+            $id   =  $this->request->param('id/d',0);
+            $info = SystemPlugin::where(['id' => $id])->find();
+            if(!$info){
                 $this->error('未找到扩展');
             }
+            $plugins = SystemPlugins::where(['apps_id' => $this->request->apps->id,'plugin_id' => $id])->find();
+            if($plugins){
+                $this->error('此扩展不需要重复开启');
+            }
+            //读取关联插件
+            $view['plugin'] = [];
+            $together = $info->config['together']??[];
+            if(!empty($together)){
+                $plugin = SystemPlugin::where(['is_lock' => 0,'appname' => $together])->order('sort desc,id desc')->select();
+                $appname = array_column($plugin->toArray(),'appname');
+                if(count($together) != count($appname)){
+                    $this->error('关联的扩展功能未找到,已禁止启用.');
+                }
+                $view['plugin'] = $plugin;
+            }
+            $view['info'] = $info;
+            $view['win']  = $win;
+            if(!$win) $this->bread([['name' =>'扩展中心'],['name' =>'扩展启用']]);
             return view()->assign($view);
         }
     }

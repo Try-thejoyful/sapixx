@@ -21,6 +21,8 @@ use think\facade\Session;
 class InitCross
 {
 
+    protected $cookieDomain;
+    
     protected $header = [
         'Access-Control-Allow-Credentials' => 'true',
         'Access-Control-Max-Age'           => 1800,

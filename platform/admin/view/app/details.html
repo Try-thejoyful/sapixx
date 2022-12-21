@@ -52,8 +52,8 @@
         <div class="cols">
             <div class="col space space-align-center text-bold"><i class="icon bi-menu-app icon-2x mr-8"></i>租户应用</div>
             <div class="col col-auto btn-group btn-group-block">
-                <a pjax href="{:url('app/details',['id' => $Request.param.id,'types'=>0])}" class="btn" {$Request.param.types == 0?'primary':'outline'}>正常</a>
-                <a pjax href="{:url('app/details',['id' => $Request.param.id,'types'=>1])}" class="btn" {$Request.param.types == 1?'primary':'outline'}>过期</a>
+                <a href="{:url('app/details',['id' => $Request.param.id,'types'=>0])}" class="btn" {$Request.param.types == 0?'primary':'outline'}>正常</a>
+                <a href="{:url('app/details',['id' => $Request.param.id,'types'=>1])}" class="btn" {$Request.param.types == 1?'primary':'outline'}>过期</a>
             </div>
         </div>
     </div>
@@ -71,7 +71,7 @@
                                 <div class="text-gray">{$rs.about??''}</div>
                             </div>
                             <div class="tile-action">
-                                <a href="{:url('apps/toTanent',['id' => $rs->id])}" target="_blank" class="btn tips tips-left" data-tips="管理租户应用"  outline primary icon><i class="icon bi-arrows-angle-expand"></i></a>
+                                <a href="{:url('apps/toTanent',['id' => $rs->id])}" target="_blank" class="btn" outline primary icon><i class="icon bi-arrows-angle-expand"></i></a>
                             </div>
                         </div>
                     </td>

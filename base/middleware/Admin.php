@@ -59,14 +59,14 @@ class Admin
         //未进入应用管理.禁止进入任何应用管理界面
         if($request->import != 'plugin'){
             if(!$request->app && !isset(array_flip(SYSAPP)[$module])){
-                abort(403,'请先进入应用管理中心');
+                $this->errorInfo(403,'请先进入应用管理中心');
             }
             if($request->app && $request->app->config['is_admin'] == 0){
-                abort(403,'应用未开启管理中台');
+                $this->errorInfo(403,'应用未开启管理中台');
             }
             //进入应用管理界面的,禁止跨应用管理
             if($request->app && !isset(array_flip(SYSAPP)[$module]) && $module != $request->app->appname){
-                abort(403,'禁止直接跨应用管理,请先切换应用.');
+                $this->errorInfo(403,'禁止直接跨应用管理,请先切换应用.');
             }
         }
         View::assign([
@@ -78,6 +78,15 @@ class Admin
             'breadcrumb' => $this->breadcrumb()
         ]);
         return $next($request);
+    }
+
+    /**
+     * 打印错误(兼容性代码)
+     * @return void
+     */
+    public function errorInfo(int $code,$message)
+    {
+        return (IS_AJAX || IS_JSON)?exitjson($code,$message):abort($code,$message);
     }
 
     /**

@@ -48,7 +48,13 @@ abstract class BaseController
      * @var array
      */
     protected $pages = [];
-    protected $page  = 0;  //第几页
+
+    /**
+     * 当前页面
+     * @var integer
+     */
+    protected $page  = 0;
+    
     /**
      * 请求的参数
      * @var array
@@ -93,12 +99,15 @@ abstract class BaseController
      */
     protected function initRequestConfig()
     {
+        $json = false!==stripos($this->request->header('content-type'),'application/json');
         // 定义是否GET请求
         defined('IS_GET') or define('IS_GET', $this->request->isGet());
         // 定义是否POST请求
         defined('IS_POST') or define('IS_POST', $this->request->isPost());
         // 定义是否AJAX请求
-        defined('IS_AJAX') or define('IS_AJAX', $this->request->isAjax());
+        defined('IS_AJAX') or define('IS_AJAX', $this->request->isAjax()?:$json);
+        // 定义是否JSON请求
+        defined('IS_JSON') or define('IS_JSON', $this->request->isJson()?:$json);
         // 定义是否PAJAX请求
         defined('IS_PJAX') or define('IS_PJAX', $this->request->isPjax());
         // 定义是否PUT请求
@@ -161,7 +170,7 @@ abstract class BaseController
      */
     protected function getResponseType()
     {
-        return IS_AJAX ? Config::get('app.default_ajax_return') : Config::get('app.default_return_type');
+        return (IS_AJAX || IS_JSON) ? Config::get('app.default_ajax_return') : Config::get('app.default_return_type');
     }
 
     /**

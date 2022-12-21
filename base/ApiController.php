@@ -10,17 +10,22 @@ namespace base;
 
 class ApiController extends BaseController
 {
-
+    //定义默认API中间件
     protected $middleware = ['api'];
 
+    //在子控制器中定义中间件
+    protected $middlewares = [];
+
     //强制登录验证
-    protected $acl    = [];
+    protected $acl        = [];
 
     //免于登录控制
-    protected $aclOff = [];
+    protected $aclOff     = [];
+
+    //设置方法的请求类型
+    protected $method     = [];
 
     /**
-     * 
      * 初始化
      * @return void
      */
@@ -40,13 +45,45 @@ class ApiController extends BaseController
                 $this->middleware['base\middleware\ApiAcl::class'] = ['only' => $this->acl];
             }
         }
+
+        //在子控制器中定义中间件
+        if(!empty($this->middlewares)){
+            $this->middleware = array_merge($this->middleware,$this->middlewares);
+        }
+
+        //强制验证当前访问的方法method
+        $this->checkMethodRules();
     }
 
     /**
-     * SaaS引擎版本检查
+     * SAPI++引擎版本检查
      */
     public function checkVar()
     {
         return enjson(200,SYSNAME.BASEVER);
+    }
+
+    /**
+     * 强制验证当前访问的控制器方法method
+     * @throws BaseException
+     */
+    private function checkMethodRules(): void
+    {
+        if(empty($this->method) && !is_array($this->method)){
+            return;
+        }
+        $action = strtolower($this->request->action());
+        if (!isset($this->method[$action])) {
+            return;
+        }
+        $method = strtoupper($this->method[$action]);
+        if (empty($method)) {
+            return;
+        }
+        $currentMethod = strtoupper($this->request->method());
+        if ($method === $currentMethod) {
+            return;
+        }
+        $this->error('illegal request method');
     }
 }

@@ -13,9 +13,9 @@
             </div>
             <div class="col col-auto">
                 <div class="btn-group btn-group-block">
-                    <a pjax href="{:url('user/index',['types'=>0])}" class="btn"{$Request.param.types == 0?'primary':'outline'}>正常</a>
-                    <a pjax href="{:url('user/index',['types'=>1])}" class="btn"{$Request.param.types == 1?'primary':'outline'}>锁定</a>
-                    <a pjax href="{:url('user/index',['types'=>2])}" class="btn"{$Request.param.types == 2?'primary':'outline'}>回收站</a>
+                    <a href="{:url('user/index',['types'=>0])}" class="btn"{$Request.param.types == 0?'primary':'outline'}>正常</a>
+                    <a href="{:url('user/index',['types'=>1])}" class="btn"{$Request.param.types == 1?'primary':'outline'}>锁定</a>
+                    <a href="{:url('user/index',['types'=>2])}" class="btn"{$Request.param.types == 2?'primary':'outline'}>回收站</a>
                 </div>
             </div>
         </div>

@@ -8,18 +8,14 @@
  */
 namespace platform\tenant\middleware;
 
-class AppsManage
+class Manage
 {
 
     public function handle($request, \Closure $next)
     {
-        //判断当前应用是否主管理员(不是禁止访问)
-        if($request->tenant->lock_config || $request->tenant->parent_id){
-            abort(403,'没有权限访问');
-        }
-        //未开通应用访问应用商店
-        if(empty($request->apps)){
-            return redirect((string)url('tenant/store/index'))->send() or die;
+        //判断是否有高级权限
+        if($request->tenant->lock_config || !$request->tenant->is_manage){
+            abort(403,'帐号没有管理权限');
         }
         //控制器SaaS是微信一键授权页面(关闭配置的阻止进入)
         $controller = strtolower(trim($request->controller()));
@@ -31,7 +27,6 @@ class AppsManage
             $client = $request->apps->client->toArray();
             $request->client = array_combine(array_column($client,'title'),$client);
         }
-        
         return $next($request);
     }
 

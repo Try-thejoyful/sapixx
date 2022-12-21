@@ -10,6 +10,7 @@ namespace platform\admin\controller;
 use base\model\SystemTenant;
 use base\model\SystemApps;
 use base\model\SystemTenantBill;
+use base\model\SystemTenantApps;
 use base\model\SystemAgent;
 use util\Ary;
 
@@ -34,7 +35,7 @@ class Tenant extends Common{
         if(!empty($keyword)){
             $condition[] = ['phone_id','=',$keyword];
         }
-        $view['list'] = SystemTenant::withCount('apps')->where($condition)->order('id desc')->paginate($this->pages);
+        $view['list'] = SystemTenant::withCount(['apps','subTenant'])->where($condition)->order('id desc')->paginate($this->pages);
         $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'租户管理','url' => (string)url('tenant/index')]];
         return view()->assign($view);   
     }
@@ -67,22 +68,22 @@ class Tenant extends Common{
         }else{
             $view['info']  = SystemTenant::where(['id'=>$this->request->param('id/d',0)])->find();
             $view['agent'] = SystemAgent::order('id desc')->field('id,title')->select();
-            $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'租户管理','url' => (string)url('tenant/index')],['name' =>'添加/编辑']];
             return view()->assign($view);
         }
     }
 
     /**
-     * [删除]
+     * 删除
      * @access public
      * @return bool
      */
     public function delete(int $id){
         $apps = SystemApps::where(['tenant_id' => $id])->find();
         $bill = SystemTenantBill::where(['tenant_id' => $id])->find();
-        if($apps or $bill){
-            return enjson(403,'租户已产生数据,禁止删除');
+        if(!empty($apps) || !empty($bill)){
+            return enjson(403,'租户已产生数据,禁止删除.');
         }
+        SystemTenantApps::where(['tenant_id' => $id])->delete();
         SystemTenant::destroy($id);
         return enjson(204);
     }
@@ -92,19 +93,40 @@ class Tenant extends Common{
      * @return void
      */
     public function details(int $id = 0,int $types = 0,int $money = 0){
-        $view['tenant'] = SystemTenant::where(['id' => $id])->find();
-        $apps = SystemApps::where(['tenant_id'=>$id,'is_lock'=>$types])->order('id desc')->select();
-        $apps->filter(function($value){
-            $value->logo = $value->logo ?: DAMAIN."static/{$value->app->appname}/logo.png";
-            return $value;
-        });
-        $view['apps'] = $apps;
+        $view['tenant'] = SystemTenant::withCount(['apps','subTenant'])->where(['id' => $id])->find();
+        $view['apps']   = SystemApps::where(['tenant_id'=>$id,'is_lock'=>$types])->order('id desc')->select();
         $condition[] = ['tenant_id','=',$id];
         if($money){
             $condition[] = ['money',$money == 1?'>':'<',0];
         }
-        $view['bill']       = SystemTenantBill::where($condition)->order('id desc')->paginate($this->pages);
+        $view['bill'] = SystemTenantBill::where($condition)->order('id desc')->paginate($this->pages);
         $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'租户管理','url' => (string)url('tenant/index')],['name' =>'租户详情']];
+        return view()->assign($view);
+    }
+
+    /**
+     * 开通的应用
+     * @return void
+     */
+    public function apps(int $id = 0,int $types = 2){
+        $condition[] = ['tenant_id','=',$id];
+        if($types != 2){
+            $condition[] = ['is_lock','=',$types?1:0];
+        }
+        $view['apps'] = SystemApps::where($condition)->order('id desc')->select();
+        return view()->assign($view);
+    }
+
+    /**
+     * 包含子帐号
+     * @return void
+     */
+    public function children(int $id = 0,int $types = 2){
+        $condition[] = ['parent_id','=',$id];
+        if($types != 2){
+            $condition[] = ['is_lock','=',$types?1:0];
+        }
+        $view['list'] = SystemTenant::withCount(['apps','subTenant'])->where($condition)->order('id desc')->select();
         return view()->assign($view);
     }
 

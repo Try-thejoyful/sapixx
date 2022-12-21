@@ -23,7 +23,7 @@
                     </td>
                     <td><sapn class="widget-price text-error text-bold">{$rs.price}</sapn></td>
                     <td>
-                        <button url="{:url('plugin/onbuy',['id' => $rs.id])}" class="btn win" outline primary>启用</button>
+                        <a href="{:url('plugin/onbuy',['id' => $rs.id])}" class="btn" outline primary>启用</a>
                     </td> 
                 </tr>
                 {/foreach}
@@ -32,11 +32,4 @@
     </div>
     <div class="card-footer">{$list|raw}</div>
 </div>
-{/block}
-{block name="js"}
-<script type="text/javascript">
-Do('base',function(){
-    $('.win').win({reload:true})
-})
-</script>
 {/block}

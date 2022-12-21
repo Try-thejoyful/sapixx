@@ -5,8 +5,8 @@
     <div class="cols">
         <div class="col"><a href="{:url('app/edit')}" class="btn" primary>创建应用</a></div>
         <div class="col col-auto btn-group btn-group-block">
-            <a pjax href="{:url('app/index',['lock'=>0])}" class="btn" {$Request.param.lock == 0?'primary':'outline'}>上架</a>
-            <a pjax href="{:url('app/index',['lock'=>1])}" class="btn" {$Request.param.lock == 1?'primary':'outline'}>下架</a>
+            <a href="{:url('app/index',['lock'=>0])}" class="btn" {$Request.param.lock == 0?'primary':'outline'}>上架</a>
+            <a href="{:url('app/index',['lock'=>1])}" class="btn" {$Request.param.lock == 1?'primary':'outline'}>下架</a>
         </div>
     </div>
 </div>
@@ -48,11 +48,11 @@
             <td class="w60 text-center"><input name="sort" class="form-input text-center" type="text" value="{$rs.sort}" data-id="{$rs.id}" /></td>
             <td>
                 <div class="tile tile-centered">
-                    <a class="tile-icon" href="{:url('app/details',['id' => $rs->id])}"><img class="w60 rounded img-responsive" src="{$rs.logo}"></a>
-                    <a class="tile-content" href="{:url('app/details',['id' => $rs->id])}">
+                    <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$rs.logo}"></div>
+                    <div class="tile-content">
                         <div class="text-dark">{$rs.title}<span class="text-tiny pl-4">v{$rs.config.var??'1.0.0'}</span></div>
                         <div class="text-gray">{$rs.about}</div>
-                    </a>
+                    </div>
                     <div class="tile-action btn-group">
                     {if isset($rs.config.is_admin) && $rs.config.is_admin == 1}
                         <button class="btn tips tips-left is_admin" data-tips="管理应用" href="{:url('app/manage',['id' => $rs->id])}" outline><i class="icon bi-layout-text-window-reverse"></i> 管理</button>

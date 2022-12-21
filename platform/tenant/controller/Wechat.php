@@ -15,13 +15,7 @@ use EasyWeChat\Kernel\Form\Form;
 
 class Wechat extends Common{
 
-    /**
-     * 高级权限控制
-     * @return void
-     */
-    protected function initialize(){
-        $this->middleware('platform\tenant\middleware\AppsManage');
-    }
+    protected $middlewares = ['platform\tenant\middleware\Manage'];
 
     /**
      * 微信小程序

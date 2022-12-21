@@ -8,6 +8,7 @@
  */
 namespace platform\tenant\controller;
 use base\model\SystemTenant;
+use base\model\SystemTenantApps;
 use base\model\SystemApps;
 use base\model\SystemTenantGroup;
 use base\model\SystemPlugin;
@@ -27,7 +28,7 @@ class Index extends Common
         $view['is_siderbar'] = false;
         if($this->request->apps){
             if(empty(app('configs')->siderbar($this->request->app->appname))){
-                if($this->request->tenant->parent_apps_id == $this->request->apps->id && $this->request->tenant->group_id){
+                if(!$this->request->tenant->is_manage && $this->request->tenant->group_id){
                     $plugin = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->whereFindInSet('group_ids',$this->request->tenant->group_id)->count();
                 }else{
                     $plugin = SystemPlugin::whereFindInSet('app_ids',$this->request->app->id)->count(); //检查插件
@@ -62,12 +63,33 @@ class Index extends Common
     {
         try {
             if($this->request->apps){
-                //判断来自哪个SiderBar的菜单;
-                $menu = (empty($menu) || $menu == 'tenant')?'tenant':'tenant_'.$menu; 
-                //是否子帐号
-                if($this->request->tenant->parent_apps_id == $this->request->apps->id){
+                $plugin_name = '';
+                $is_siderbar = strpos($menu,'plugin_') === 0?true:false;
+                if($is_siderbar){
+                    $plugin_name = substr($menu,7)??''; 
+                    $menu        = 'tenant_plugin';
+                }else{
+                    $menu = (empty($menu) || $menu == 'tenant')?'tenant':'tenant_'.$menu; 
+                }
+                if($this->request->tenant->is_manage){
                     if($menu == 'tenant_plugin'){ //扩展
-                        $menus = $this->pluginMneu();
+                        $menus = array_merge($this->pluginMneu($plugin_name),$plugin_name?[]:config('tenant_plugin'));
+                    }else{
+                        $menus = $this->app->configs->tenant($this->request->app->appname,$menu);
+                        if($menu == 'tenant' && !$this->request->tenant->lock_config){ //关于应用
+                            $isPlugin = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->count();
+                            if($isPlugin){
+                                $about = config('tenant');
+                                array_unshift($about[0]['menu'],['name' =>'我的扩展','url'=> (string)url('plugin/index')]);
+                                $menus = array_merge($menus,$about);
+                            }else{
+                                $menus = array_merge($menus,config('tenant'));
+                            }
+                        }
+                    }
+                }else{
+                    if($menu == 'tenant_plugin'){ //扩展
+                        $menus = $this->pluginMneu($plugin_name);
                     }else{
                         $menus = $this->app->configs->tenant($this->request->app->appname,$menu);   //全部菜单
                         if($this->request->tenant->group_id){
@@ -92,15 +114,6 @@ class Index extends Common
                             $menus = Ary::reform_keys($data);
                         }
                     }
-                }else{
-                    if($menu == 'tenant_plugin'){ //扩展
-                        $menus = array_merge($this->pluginMneu(),config('tenant_plugin'));
-                    }else{
-                        $menus = $this->app->configs->tenant($this->request->app->appname,$menu);
-                        if($menu == 'tenant'){ //关于应用
-                            $menus = array_merge($menus,$this->request->tenant->lock_config?[]:config('tenant'));
-                        }
-                    }
                 }
             }else{
                 $menus = config('other');
@@ -113,21 +126,38 @@ class Index extends Common
 
     /**
      * 读取插件菜单
+     * @param boolean $plugin 插件名称
+     * @return void
      */
-    protected function pluginMneu(){
+    protected function pluginMneu($plugin = ''){
         $plugin_menu = [];
-        if($this->request->tenant->parent_apps_id == $this->request->apps->id && $this->request->tenant->group_id){
-            $plugin_id = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->whereFindInSet('group_ids',$this->request->tenant->group_id)->column('plugin_id');
-        }else{
-            $plugin_id = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->column('plugin_id');
-        }
-        if(!empty($plugin_id)){
-            $plugin = SystemPlugin::whereIn('id',$plugin_id)->column('appname');
-            if(!empty($plugin)){
+        if(empty($plugin)){
+            if(!$this->request->tenant->is_manage && $this->request->tenant->group_id){
+                $plugin_id = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->whereFindInSet('group_ids',$this->request->tenant->group_id)->column('plugin_id');
+            }else{
+                $plugin_id = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->column('plugin_id');
+            }
+            if(!empty($plugin_id)){
+                $plugin = SystemPlugin::whereIn('id',$plugin_id)->field('id,title,appname')->append(['config'])->select()->toArray();
                 foreach ($plugin as $value) {
-                    $plugin_menu[] =  $this->app->configs->plugin($value,'tenant');
+                    if(empty($value['config']['siderbar'])){
+                        $plugin_menu[] =  $this->app->configs->plugin($value['appname'],'tenant');
+                    }
                 }
             }
+        }else{
+            $plugin = SystemPlugin::where(['appname' => $plugin])->field('id,title,appname')->append(['config'])->find();
+            if(!$plugin){
+                return $plugin_menu;
+            }
+            $plugins = SystemPlugins::where(['plugin_id' => $plugin->id,'apps_id' => $this->request->apps->id,'is_lock' => 0])->field('group_ids')->find();
+            if(!$plugins){
+                return $plugin_menu;
+            }
+            if(!$this->request->tenant->is_manage && $this->request->tenant->group_id && !in_array($this->request->tenant->group_id,$plugins->group_ids)){
+                return $plugin_menu;
+            }
+            $plugin_menu = $this->app->configs->plugin($plugin->appname,'tenant');
         }
         return $plugin_menu;
     }
@@ -140,50 +170,64 @@ class Index extends Common
     {
         try {
             $siderbar = [];
-            if($this->request->apps){
-                $siderbar = $this->app->configs->siderbar($this->request->app->appname);
-                if($this->request->tenant->parent_apps_id == $this->request->apps->id && $this->request->tenant->group_id){
-                    $info = SystemTenantGroup::where(['id' => $this->request->tenant->group_id])->apps()->find();
-                    $access_menu = $info?array_flip($info->menu):[];
-                    foreach ($siderbar as $key => $var) {
-                        $siderbar[$key]['menu'] = 0;
-                        $menu = app('configs')->tenant($this->request->app->appname,$var['anchor']=='tenant'?'tenant':'tenant_'.$var['anchor']);
-                        foreach ($menu as $value) {
-                            if(isset($value['menu'])){
-                                foreach ($value['menu'] as $val) {
-                                    if(isset($val['url']) && isset($access_menu[md5($val['url'])])){
-                                        ++$siderbar[$key]['menu'];
-                                    }
+            if(!$this->request->apps){
+                return enjson(204);
+            }
+            $siderbar = $this->app->configs->siderbar($this->request->app->appname);
+            if(!$this->request->tenant->is_manage && $this->request->tenant->group_id){
+                $info = SystemTenantGroup::where(['id' => $this->request->tenant->group_id])->apps()->find();
+                $access_menu = $info?array_flip($info->menu):[];
+                foreach ($siderbar as $key => $var) {
+                    $siderbar[$key]['menu'] = 0;
+                    $menu = app('configs')->tenant($this->request->app->appname,$var['anchor']=='tenant'?'tenant':'tenant_'.$var['anchor']);
+                    foreach ($menu as $value) {
+                        if(isset($value['menu'])){
+                            foreach ($value['menu'] as $val) {
+                                if(isset($val['url']) && isset($access_menu[md5($val['url'])])){
+                                    ++$siderbar[$key]['menu'];
                                 }
                             }
                         }
-                        if($siderbar[$key]['menu'] == 0){
-                            unset($siderbar[$key]);
-                        }
                     }
-                    $siderbar = Ary::reform_keys($siderbar);
-                }
-                //插件
-                $plugin = SystemPlugin::whereFindInSet('app_ids',$this->request->app->id)->count(); //检查插件
-                if($plugin){
-                    $isPlugin = true;
-                    //子帐号权限判断
-                    if($this->request->tenant->parent_apps_id == $this->request->apps->id){
-                        if($this->request->tenant->group_id){
-                            $plugins = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->whereFindInSet('group_ids',$this->request->tenant->group_id)->count();
-                        }else{
-                            $plugins = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->count();
-                        }
-                        $isPlugin = $plugins?true:false;
-                    }
-                    if($isPlugin){
-                        if(empty($siderbar)){
-                            $siderbar = array_merge($siderbar,[['name' =>'首页','icon' =>'house','anchor' =>'tenant'],['name' =>'扩展','icon' =>'x-diamond','anchor' =>'plugin']]);
-                        }else{
-                            $siderbar = array_merge($siderbar,[['name' =>'扩展','icon' =>'x-diamond','anchor' =>'plugin']]);
-                        }
+                    if($siderbar[$key]['menu'] == 0){
+                        unset($siderbar[$key]);
                     }
                 }
+                $siderbar = Ary::reform_keys($siderbar);
+            }
+            //插件
+            $plugin = SystemPlugin::whereFindInSet('app_ids',$this->request->app->id)->field('id,title,appname')->append(['config'])->select()->toArray();
+            if(empty($plugin)){
+                return enjson(204,$siderbar);
+            }
+            $plugin   = array_combine(array_column($plugin,'id'),$plugin); 
+            if(!$this->request->tenant->is_manage && $this->request->tenant->group_id){
+                $plugin_ida = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->whereFindInSet('group_ids',$this->request->tenant->group_id)->column('plugin_id');
+            }else{
+                $plugin_ida = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->column('plugin_id');
+            }
+            //判断插件菜单是不是显示在SiderBar
+            $min_plugin   = 0;
+            $plugin_sider = [];
+            foreach ($plugin_ida as $value) {
+                if(isset($plugin[$value])){
+                    if(empty($plugin[$value]['config']['siderbar'])){
+                        $min_plugin++;
+                    }else{
+                        $plugin_sider[] = [
+                            'name'   => $plugin[$value]['config']['siderbar']['name']??$value['title'],
+                            'icon'   => $plugin[$value]['config']['siderbar']['icon']??'terminal-plus',
+                            'anchor' => 'plugin_'.$plugin[$value]['appname']
+                        ];
+                    }
+                }
+            }
+            $plugin_home = [['name' =>'首页','icon' =>'house','anchor' =>'tenant']];
+            $plugin_base = [['name' =>'扩展','icon' =>'x-diamond','anchor' =>'plugin']];
+            if($min_plugin){
+                $siderbar = empty($siderbar)?array_merge($plugin_home,$plugin_sider,$plugin_base):array_merge($siderbar,$plugin_sider,$plugin_base);
+            }else{
+                $siderbar = empty($siderbar)?array_merge($plugin_home,$plugin_sider):array_merge($siderbar,$plugin_sider);
             }
             return enjson(204,$siderbar);
         } catch (\Exception $e){
@@ -216,22 +260,29 @@ class Index extends Common
             $rel->save();
             if ($rel) {
                 $this->app->tenant->clearLogin();
-                //判断是否子帐号
+                $apps_ids = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->whereTime('end_time','<=',time())->column('id');
+                if(!empty($apps_ids)){
+                    SystemApps::where(['id' => $apps_ids])->update(['is_lock' => 1]);
+                }
                 if($rel->parent_id){
-                    $parent_apps = SystemApps::where(['id' => $rel->parent_apps_id,'is_lock' => 0])->find();
-                    if(empty($parent_apps)){
-                        return enjson(403,'管理应用已到期或锁定,请联系主管理续费');
+                    $result = SystemTenantApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->field('apps_id')->order('is_default desc,id desc')->find();
+                    if($result && !empty($result->apps) && !$result->apps->is_lock){
+                        $this->app->tenant->setApps($result->apps_id);
+                    }else{
+                        $weapp =  SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->find();
+                        if($weapp){
+                            $this->app->tenant->setApps($weapp->id);
+                        }
                     }
-                    $this->app->tenant->setApps($rel->parent_apps_id);
                 }else{
-                    //锁定过期应用
-                    $apps_ids = SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->whereTime('end_time','<=',time())->column('id');
-                    if(!empty($apps_ids)){
-                        SystemApps::where(['id' => $apps_ids])->update(['is_lock' => 1]);
-                    }
                     $weapp =  SystemApps::where(['tenant_id' => $rel->id,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->find();
                     if($weapp){
                         $this->app->tenant->setApps($weapp->id);
+                    }else{
+                        $result = SystemTenantApps::where(['tenant_id' => $rel->id])->field('apps_id')->order('is_default desc,id desc')->find();
+                        if($result && !empty($result->apps) && !$result->apps->is_lock){
+                            $this->app->tenant->setApps($result->apps_id);
+                        }
                     }
                 }
                 $this->app->tenant->setLogin($rel->id);

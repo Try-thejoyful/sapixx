@@ -125,8 +125,7 @@ class CheckTenant
             if ($weapp_id) {
                 $apps = SystemApps::where(['id' => $weapp_id, 'is_lock' => 0])->find();
                 if($apps){
-                    $apps->logo = $apps->logo ?: DAMAIN."static/{$apps->app->appname}/logo.png";
-                    if($param){
+                    if(!empty($param) && is_string($param)){
                         return $apps[$param];
                     }
                     return $apps;

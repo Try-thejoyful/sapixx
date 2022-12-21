@@ -1,8 +1,8 @@
 {extend name="./layout" /}
 {block name='main'}
 <div class="cols mb-16">
-    <div class="col col-4">
-        <div class="card">
+    <div class="col col-5">
+        <div class="card h160">
             <div class="card-body">
                 <div class="tile tile-centered">
                     <div class="tile-icon"><div class="avatar avatar-xl none w50 h50"><img src="{$tenant.avatar}" class="w50 h50"></div></div>
@@ -25,12 +25,26 @@
                             <small class="tile-subtitle text-gray">赠送余额</small></div>
                         </div>
                     </div>
+                    <div class="col-auto w140">
+                        <div class="tile tile-centered c-hand win" url="{:url('tenant/apps',['id' => $tenant.id])}">
+                            <div class="tile-icon"><span class="w40 h40 bg-error-light rounded space space-align-center space-justify-center"><i class="icon icon-4x bi-app-indicator"></i></span></div>
+                            <div class="tile-content"><div class="tile-title text-bold text-large">{$tenant.apps_count}</div>
+                            <small class="tile-subtitle text-gray">应用数量</small></div>
+                        </div>
+                    </div>
+                    <div class="col ml-16">
+                        <div class="tile tile-centered c-hand win" url="{:url('tenant/children',['id' => $tenant.id])}">
+                            <div class="tile-icon"><span class="w40 h40 bg-primary-light rounded space space-align-center space-justify-center" icon><i class="icon icon-4x bi-person"></i></span></div>
+                            <div class="tile-content"><div class="tile-title text-bold text-large">{$tenant.sub_tenant_count}</div>
+                            <small class="tile-subtitle text-gray">子管理员</small></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="col col-8">
-        <div class="card">
+    <div class="col col-7">
+        <div class="card h160">
             <div class="card-body cols">
                 <div class="col">
                     <ul class="list">
@@ -57,8 +71,8 @@
         <div class="cols">
             <div class="col space space-align-center text-bold"><i class="icon bi-menu-app icon-2x mr-8"></i>开通应用</div>
             <div class="col col-auto btn-group btn-group-block">
-                <a pjax href="{:url('tenant/details',['types'=>0,'id'=>$tenant.id])}" class="btn" {$Request.param.types == 0?'primary':'outline'}>正常</a>
-                <a pjax href="{:url('tenant/details',['types'=>1,'id'=>$tenant.id])}" class="btn" {$Request.param.types == 1?'primary':'outline'}>锁定</a>
+                <a href="{:url('tenant/details',['types'=>0,'id'=>$tenant.id])}" class="btn" {$Request.param.types == 0?'primary':'outline'}>正常</a>
+                <a href="{:url('tenant/details',['types'=>1,'id'=>$tenant.id])}" class="btn" {$Request.param.types == 1?'primary':'outline'}>锁定</a>
             </div>
         </div>
     </div>
@@ -69,14 +83,18 @@
                 {foreach $apps as $rs}
                 <tr>
                     <td>
-                        <a class="tile tile-centered" href="{:url('apps/toTanent',['id' => $rs->id])}" target="_blank">
+                        <div class="tile tile-centered">
                             <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$rs.logo}"></div>
                             <div class="tile-content">
                                 <div class="text-dark">{$rs.title}</div>
                                 <div class="text-gray">{$rs.about??''}</div>
                             </div>
-                            <div class="tile-action"><button class="btn tips tips-left is_admin" data-tips="管理租户应用"  outline primary icon><i class="icon bi-arrows-angle-expand"></i></button></div>
-                        </a>
+                            <div class="tile-action">
+                                <a class="btn tips tips-left" data-tips="租户中心" href="{:url('apps/toTanent',['id' => $rs->id])}" target="_blank" outline primary icon>
+                                    <i class="icon bi-arrows-angle-expand"></i>
+                                </a>
+                            </div>
+                        </div>
                     </td>
                     <td><a class="act status status-{$rs.is_lock?'':'success'}" href="{:url('apps/islock',['id'=>$rs.id])}" title="锁定/解锁">{$rs.is_lock?'锁定':'正常'}</a></td>
                     <td>{$rs.end_time}</td>
@@ -94,9 +112,9 @@
         <div class="cols">
             <div class="col space space-align-center text-bold"><i class="icon bi-list-task icon-2x mr-8"></i>用户账单</div>
             <div class="col col-auto btn-group btn-group-block">
-                <a pjax href="{:url('tenant/details',['money'=>0,'id'=>$tenant.id])}" class="btn" {$Request.param.money == 0?'primary':'outline'}>全部</a>
-                <a pjax href="{:url('tenant/details',['money'=>1,'id'=>$tenant.id])}" class="btn" {$Request.param.money == 1?'primary':'outline'}>充值</a>
-                <a pjax href="{:url('tenant/details',['money'=>2,'id'=>$tenant.id])}" class="btn" {$Request.param.money == 2?'primary':'outline'}>消费</a>
+                <a href="{:url('tenant/details',['money'=>0,'id'=>$tenant.id])}" class="btn" {$Request.param.money == 0?'primary':'outline'}>全部</a>
+                <a href="{:url('tenant/details',['money'=>1,'id'=>$tenant.id])}" class="btn" {$Request.param.money == 1?'primary':'outline'}>充值</a>
+                <a href="{:url('tenant/details',['money'=>2,'id'=>$tenant.id])}" class="btn" {$Request.param.money == 2?'primary':'outline'}>消费</a>
             </div>
         </div>
     </div>

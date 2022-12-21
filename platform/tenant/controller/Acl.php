@@ -9,31 +9,33 @@
 namespace platform\tenant\controller;
 use base\model\SystemTenantGroup;
 use base\model\SystemTenant;
+use base\model\SystemTenantApps;
+use base\model\SystemApps;
+use base\model\SystemTenantBill;
 use think\exception\ValidateException;
 use util\Ary;
 
 class Acl extends Common{
 
-     /**
-     * 高级权限控制
-     * @return void
-     */
-    protected function initialize(){
-        $this->middleware('platform\tenant\middleware\AppsManage');
-    }
- 
+    protected $middlewares = ['platform\tenant\middleware\Manage'];
+    
+    //设置控制器请求方式
+    protected $method      = ['getsms' => 'post'];
+
     /**
      * 帐号管理
      */
     public function index()
     {
-        $list = SystemTenant::where(['parent_id' => $this->request->tenant->id,'parent_apps_id' => $this->request->apps->id])->order('id desc')->paginate($this->pages);
+        $list = SystemTenantApps::where(['apps_id' => $this->request->apps->id])->order('id desc')->paginate($this->pages);
         $view['list'] = $list;
         return view()->assign($view);
     }
 
     /**
      * 编辑用户
+     * @param integer $tenant_id
+     * @return void
      */
     public function edit(int $id = 0){
         if(IS_POST){
@@ -45,23 +47,92 @@ class Acl extends Common{
                 'edit_password'  => $this->request->post('password/s'),
             ];
             $this->validate($data,'Account.subset');
-            //判断手机号是否重复
+            if($id){
+                $result = SystemTenant::where(['parent_id' =>  $this->request->tenant->id,'id' => $id])->find();
+                if(empty($result)){
+                    return enjson(403,'你无权修改非所属帐号信息');
+                }
+                $condition[] = ['id','<>',$id];
+            }
             $condition[] = ['phone_id','=',$data['phone_id']];
-            if($data['id']){
-                $condition[] = ['id','<>',$data['id']];
-            }
             if(SystemTenant::where($condition)->count()){
-                return enjson(0,'手机账号已存在');
+                return enjson(403,'绑定手机账号ID已存在');
             }
-            $data['parent_id']      = $this->request->tenant->id;
-            $data['parent_apps_id'] = $this->request->apps->id;
-            $data['password']       = $data['edit_password'];
-            SystemTenant::edit($data);
+            $data['parent_id'] = $this->request->tenant->id;
+            $data['password']  = $data['edit_password'];
+            $rel = SystemTenant::edit($data);
+            if($id){
+                SystemTenantApps::where(['apps_id' => $this->request->apps->id,'tenant_id' => $rel->id])->update(['group_id' => $data['group_id']]);
+            }else{
+                SystemTenantApps::create(['apps_id' => $this->request->apps->id,'tenant_id' => $rel->id,'group_id' => $data['group_id']]);
+            }
             return enjson(200,['url' =>(string)url('acl/index')]);
         }else{
-            $view['info']  = SystemTenant::where(['parent_id' => $this->request->tenant->id,'id'=> $id])->find();
+            if($id){
+                $result = SystemTenant::where(['parent_id' =>  $this->request->tenant->id,'id' => $id])->find();
+                if(empty($result)){
+                    abort(403,'非所属子帐号,你无权限修改');
+                }
+            }
+            $view['info']  = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'tenant_id'=> $id])->find();
             $view['group'] = SystemTenantGroup::apps()->order('id desc')->select();
-            $this->bread([['name'=>'关于应用'],['name'=>'帐号管理','url' => (string)url('acl/index')]]);
+            $this->bread([['name'=>'关于应用'],['name'=>'帐号管理','url' => (string)url('acl/index')],['name'=>'子帐号设置']]);
+            return view()->assign($view);
+        }
+    }
+
+    /**
+     * 编辑用户
+     */
+    public function bind(){
+        if(IS_POST){
+            $data = [
+                'group_id' => $this->request->post('group_id/d',0),
+                'phone_id' => $this->request->post('phone_id/d'),
+                'sms_code' => $this->request->post('sms_code/d'),
+            ];
+            $this->validate($data,'Account.phone');
+            if (!app('sms')->isCode($data['phone_id'],$data['sms_code'])) {
+                return enjson(403,'验证码错误');
+            }
+            $tenant = SystemTenant::where([['phone_id','=',$data['phone_id']],['id','<>',$this->request->tenant->id]])->find();
+            if (!$tenant) {
+                return enjson(403,'未找到当前手机帐号');
+            }
+            $result = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'tenant_id'=> $tenant->id])->find();
+            if ($result) {
+                return enjson(403,'禁止重复绑定同一帐号');
+            }
+            SystemTenantApps::create(['apps_id' => $this->request->apps->id,'tenant_id' => $tenant->id,'group_id' => $data['group_id']]);
+            return enjson(200,['url' =>(string)url('acl/index')]);
+        }else{
+            $view['group'] = SystemTenantGroup::apps()->order('id desc')->select();
+            $this->bread([['name'=>'关于应用'],['name'=>'帐号管理','url' => (string)url('acl/index')],['name'=>'绑定管理员']]);
+            return view()->assign($view);
+        }
+    }
+
+    /**
+     * 编辑绑定管理员
+     */
+    public function bindEdit(int $id = 0){
+        if(IS_POST){
+            $group_id = $this->request->post('group_id/d',0);
+            SystemTenantApps::where(['apps_id' => $this->request->apps->id,'tenant_id' => $id])->update(['group_id' => $group_id]);
+            return enjson(200,['url' =>(string)url('acl/index')]);
+        }else{
+            if($id){
+                $result = SystemTenant::where(['parent_id' =>  $this->request->tenant->id,'id' => $id])->find();
+                if(!empty($result)){
+                    return redirect((string)url('tenant/acl/edit',['id' => $id]));
+                }
+            }
+            $view['info']  = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'tenant_id'=> $id])->find();
+            if(!$view['info']){
+                $this->error('未找到绑定帐号');
+            }
+            $view['group'] = SystemTenantGroup::apps()->order('id desc')->select();
+            $this->bread([['name'=>'关于应用'],['name'=>'帐号管理','url' => (string)url('acl/index')],['name'=>'绑定管理员']]);
             return view()->assign($view);
         }
     }
@@ -72,8 +143,24 @@ class Acl extends Common{
      * @return bool
      */
     public function delete(int $id){
-        SystemTenant::where(['parent_id' => $this->request->tenant->id,'id' => $id])->delete();
+        SystemTenantApps::where(['apps_id' => $this->request->apps->id,'id' => $id])->delete();
+        $apps = SystemApps::where(['tenant_id' => $id])->count();
+        $bill = SystemTenantBill::where(['tenant_id' => $id])->count();
+        if(empty($apps) || empty($bill)){
+            SystemTenant::where(['parent_id' => $this->request->tenant->id,'id' => $id])->delete();
+        }
         return enjson(204);
+    }
+
+    /**
+     * 锁定
+     * @param integer $id 用户ID
+     */
+    public function islock(int $id){
+        $result = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'id' => $id])->find();
+        $result->is_lock = $result->is_lock ? 0 : 1;
+        $result->save();
+        return enjson(200);
     }
 
     /**
@@ -97,17 +184,6 @@ class Acl extends Common{
         }else{
             return json(['ok'=>'手机号可用']);
         }
-    }
-    
-    /**
-     * 锁定
-     * @param integer $id 用户ID
-     */
-    public function islock(int $id){
-        $result = SystemTenant::where(['parent_id' => $this->request->tenant->id,'id' => $id])->find();
-        $result->is_lock = $result->is_lock ? 0 : 1;
-        $result->save();
-        return enjson(200);
     }
 
     /**
@@ -266,5 +342,29 @@ class Acl extends Common{
             }
         }
         return enjson(204,$data);
+    }
+
+    /**
+     * 获取指定手机短信
+     * @return void
+     */
+    public function getsms(){
+        $phone_id = $this->request->param('phone_id/s');
+        $this->validate([
+            'phone_id' => $phone_id
+        ],'Account.getsms');
+        $tenant = SystemTenant::where([['phone_id','=',$phone_id],['id','<>',$this->request->tenant->id]])->find();
+        if (!$tenant) {
+            return enjson(403,'未找到当前手机帐号');
+        }
+        $result = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'tenant_id'=> $tenant->id])->find();
+        if ($result) {
+            return enjson(403,'禁止重复绑定同一帐号');
+        }
+        $rel = app('sms')->getCode($phone_id);
+        if(IS_DEBUG){
+            return enjson(202,'Debug验证码:'.$rel['code']);
+        }
+        return enjson(204);
     }
 }

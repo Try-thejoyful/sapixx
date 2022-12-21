@@ -21,7 +21,7 @@ class Plugin extends Common{
      * @access public
      */
     public function index(int $lock = 0){
-        $view['list']   = SystemPlugin::where(['is_lock' => $lock])->order('sort desc,id desc')->paginate($this->pages);
+        $view['list']   = SystemPlugin::withCount(['plugins'])->where(['is_lock' => $lock])->append(['bind_count'])->order('sort desc,id desc')->paginate($this->pages);
         $view['offapp'] = SystemPlugin::offPlugin();
         $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用扩展','url'=> (string)url('plugin/index')]];
         return view()->assign($view);

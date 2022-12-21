@@ -8,6 +8,7 @@
  */
 namespace platform\tenant\controller;
 use base\model\SystemTenant;
+use base\model\SystemTenantApps;
 use base\model\SystemApps;
 use base\model\SystemTenantBill;
 use think\facade\Cookie;
@@ -16,20 +17,24 @@ use time\Time;
 
 class Account extends Common{
 
+    //设置控制器请求方式
+    protected $method  = [
+        'checkWechatQrcode' => 'post',
+        'checkRecharge'     => 'post',
+        'checkWechatQrcode' => 'post'
+    ];
+
     /**
      * 个人信息
      * @return \think\response\View
      */
     public function index(int $types = 0,int $money = 0){
-        if($this->request->tenant->parent_id){
-            $apps = SystemApps::where(['id'=>$this->request->tenant->parent_apps_id,'is_lock'=> $types])->order('id desc')->select();
+        $whoapp = $this->request->param('whoapp/d',$this->request->tenant->parent_id);
+        if($whoapp){
+            $apps = SystemTenantApps::where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0])->order('is_default desc,id desc')->select();
         }else{
             $apps = SystemApps::where(['tenant_id'=>$this->request->tenant->id,'is_lock'=> $types])->order('is_default desc,id desc')->select();
         }
-        $apps->filter(function($value){
-            $value->logo = $value->logo ?: $value->app->logo;
-            return $value;
-        });
         $view['apps'] = $apps;
         //统计
         $view['apps_count'] = SystemApps::where(['tenant_id' => $this->request->tenant->id])->count();
@@ -41,6 +46,7 @@ class Account extends Common{
             $condition[] = ['money',$money == 1?'>':'<',0];
         }
         $view['bill']       = SystemTenantBill::where($condition)->order('id desc')->paginate($this->pages);
+        $view['whoapp']     = $whoapp;
         $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')]];
         return view()->assign($view);
     }
@@ -119,7 +125,6 @@ class Account extends Common{
         }
     }
 
-
     /**
      * 修改密码
      */
@@ -195,7 +200,7 @@ class Account extends Common{
      * 应用续期
      * @return \think\response\View
      */
-    public function appsRenewal(){
+    public function appsRenewal(int $id = 0){
         if(IS_POST){
             $data = [
                 'apps_id'      => $this->request->param('apps_id/d'),
@@ -228,17 +233,10 @@ class Account extends Common{
             $apps->save();
             return enjson(200,'成功续期一年',['url' => (string)url('account/index')]);
         }else{
-            if($this->request->tenant->parent_id){
-                $apps = SystemApps::where(['id'=>$this->request->tenant->parent_apps_id])->find();
-            }else{
-                $id = $this->request->param('id/d');
-                $apps = SystemApps::where(['tenant_id'=>$this->request->tenant->id,'id' => $id])->find();
-            }
-            if(empty($apps)){
+            $view['info'] = SystemApps::where(['tenant_id' => $this->request->tenant->id,'id' => $id])->find();
+            if(empty($view['info'])){
                 $this->error('未找到续期应用');
             }
-            $apps->logo   = $apps->logo ?: DAMAIN."static/{$apps->app->appname}/logo.png";
-            $view['info'] = $apps;
             $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'应用续期']];
             return view()->assign($view);
         }
@@ -252,6 +250,17 @@ class Account extends Common{
     public function setDefault(int $id){
         SystemApps::where(['tenant_id' =>$this->request->tenant->id])->update(['is_default' => 0]);
         SystemApps::where(['id' => $id,'tenant_id' =>$this->request->tenant->id])->update(['is_default' => 1]);
+        return enjson(200);
+    }
+
+    /**
+     * 设置协管默认应用
+     * @param integer $id
+     * @return void
+     */
+    public function setOtherDefault(int $id){
+        SystemTenantApps::where(['tenant_id' =>$this->request->tenant->id])->update(['is_default' => 0]);
+        SystemTenantApps::where(['tenant_id' =>$this->request->tenant->id,'id' => $id])->update(['is_default' => 1]);
         return enjson(200);
     }
 
@@ -298,17 +307,49 @@ class Account extends Common{
      * @param integer $id 用户ID
      */
     public function manage(int $id = 0){
-        if($this->request->tenant->parent_id && $id == $this->request->tenant->parent_apps_id){
-            $rel = SystemApps::where(['is_lock' => 0,'id' => $id])->find();
+        $weapp = SystemApps::where(['tenant_id' => $this->request->tenant->id,'id' => $id])->find();
+        if($weapp){
+            if($weapp->is_lock){
+                return enjson(403,'管理应用已到期或锁定,请先续费.');
+            }
+            $apps_id = $weapp->id;
         }else{
-            $rel = SystemApps::where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0,'id' => $id])->find();
-        }
-        if(empty($rel)){
-            return enjson(403,'此应用已被禁用');
+            $weapp = SystemTenantApps::where(['tenant_id' => $this->request->tenant->id,'apps_id' => $id,'is_lock' => 0])->find();
+            if(!$weapp){
+                return enjson(403,'协管权限已被关闭,请联系管理员开启.');
+            }
+            if(empty($weapp->apps)){
+                return enjson(403,'未找到协管应用');
+            }
+            if($weapp->apps->is_lock){
+                return enjson(403,'协管应用已到期或锁定,请先续费.');
+            }
+            $apps_id = $weapp->apps_id;
         }
         $this->app->tenant->clearApps();
-        $this->app->tenant->setApps($rel->id);
+        $this->app->tenant->setApps($apps_id);
         return enjson(200);
+    }
+
+    /**
+     * 读取租户应用并返回JSON
+     * @param integer $title 用户ID
+     */
+    public function apps(){
+        //主应用
+        $apps = SystemApps::where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0])
+        ->field('id,app_id,title,logo')
+        ->order('is_default desc,id desc')
+        ->select()->toArray();
+        //子应用
+        $otherApps = SystemTenantApps::with(['apps' => fn($query) => $query->field('id,app_id,title,logo')])
+        ->where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0])
+        ->order('is_default desc,id desc')
+        ->select()->toArray();
+        $otherApps = array_column($otherApps,'apps');
+        //合并
+        $rel = array_merge($apps,$otherApps);
+        return enjson(204,$rel);
     }
 
     /**
@@ -371,20 +412,5 @@ class Account extends Common{
             }
         }
         return enjson(204);
-    }
-
-    /**
-     * 读取租户并返回JSON
-     * @param integer $title 用户ID
-     */
-    public function apps(){
-        $apps = SystemApps::with(['app'	=> function($query) {
-            $query->field('logo,id,appname');
-        }])->where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0])->field('id,app_id,title,logo')->order('is_default desc,id desc')->select();
-        $apps->filter(function($value){
-            $value->logo = $value->logo ?: $value->app->logo;
-            return $value;
-        });
-        return enjson(204,$apps);
     }
 }

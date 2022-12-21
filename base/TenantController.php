@@ -15,16 +15,22 @@ class TenantController extends BaseController
 {
 
     //定义默认租户中间件
-    protected $middleware = ['tenant'];
+    protected $middleware  = ['tenant'];
+
+    //在子控制器中定义中间件
+    protected $middlewares = [];
 
     //强制访问控制
-    protected $acl    = [];
+    protected $acl         = [];
 
     //免于访问控制
-    protected $aclOff = [];
+    protected $aclOff      = [];
+
+    //设置方法的请求类型
+    protected $method      = [];
+
 
     /**
-     * 
      * 初始化
      * @return void
      */
@@ -45,6 +51,13 @@ class TenantController extends BaseController
                 $this->middleware['acl'] = ['only' => $this->acl];
             }
         }
+        //在子控制器中定义中间件
+        if(!empty($this->middlewares)){
+            $this->middleware = array_merge($this->middleware,$this->middlewares);
+        }
+
+        //强制验证当前访问的方法method
+        $this->checkMethodRules();
     }
 
    /**
@@ -83,5 +96,29 @@ class TenantController extends BaseController
         }else{
             $this->error('Not Found',404);
         }
+    }
+
+    /**
+     * 强制验证当前访问的控制器方法method
+     * @throws BaseException
+     */
+    private function checkMethodRules(): void
+    {
+        if(empty($this->method) && !is_array($this->method)){
+            return;
+        }
+        $action = strtolower($this->request->action());
+        if (!isset($this->method[$action])) {
+            return;
+        }
+        $method = strtoupper($this->method[$action]);
+        if (empty($method)) {
+            return;
+        }
+        $currentMethod = strtoupper($this->request->method());
+        if ($method === $currentMethod) {
+            return;
+        }
+        $this->error('illegal request method');
     }
 }

@@ -17,7 +17,15 @@ class Index extends TenantController
      */
     public function index()
     {
+        $this->bread([['name' =>'xx']]);
         return view();
     }
     
+    /**
+     * 首页
+     */
+    public function act()
+    {
+       return (IS_AJAX || IS_JSON)?exitjson(200,'通过应用操作实例(JSON模板)'):view();
+    }
 }

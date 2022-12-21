@@ -67,6 +67,7 @@ class Apps extends Common{
             $data['app_id']    = $param['app_id'];
             $data['title']     = $param['title'];
             $data['about']     = $param['about'];
+            $data['logo']      = $app->logo;
             $data['end_time']  = strtotime($param['end_time']);
             SystemApps::create($data);
             return enjson(200,['url' => (string)url('apps/index')]);

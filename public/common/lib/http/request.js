@@ -3,7 +3,8 @@ fly.config.timeout = 5000;
 fly.config.headers = {
     "X-SOFT-NAME": "SAPI++ SaaS Framework",
     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-    'content-type':"application/json;charset=utf-8"
+    'content-type': "application/json;charset=utf-8",
+    'accept': "application/json"
 }
 fly.config.mode    = "no-cors"
 fly.config.baseURL = ""

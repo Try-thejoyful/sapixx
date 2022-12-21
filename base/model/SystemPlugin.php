@@ -13,6 +13,15 @@ use util\Dir;
 
 class SystemPlugin extends BaseModel{
     
+
+    /**
+     * 开通的扩展
+     */
+    public function plugins()
+    {
+        return $this->hasMany(SystemPlugins::class,'plugin_id');
+    }
+
     //获取配置
     public function getConfigAttr($value,$data)
     {
@@ -40,6 +49,11 @@ class SystemPlugin extends BaseModel{
         }
     }
 
+    //应用数量
+    public function getBindCountAttr($value,$data)
+    {
+        return count(explode(',',$data['app_ids']??''));
+    }
 
     /**
      * 待安装APP列表

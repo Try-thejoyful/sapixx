@@ -10,4 +10,11 @@ return [
     'var'                => '1.0.0',
     //是否有管理端
     'is_admin'           => true,
+    //入口是否在siderBar,开启后tenant.php菜单(按二维数组设置)
+    'siderbar'          => [
+        'name' => '演示',
+        'icon' => 'terminal-plus', 
+    ],
+    //开启词应用,必须先开通当前应用
+    'together'         => [],   //['plugin1','plugin2']
 ];
