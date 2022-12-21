@@ -2,16 +2,22 @@
 branches: {
   }
 fileChange:
-  /base:
-    newFile: !uuid '8ea43d3af4b1c446d3dd10b1ba851bbe6eb39b53'
-    oldFile: !uuid 'bc79cfe6b5b06758e68e5465852bd8bbac5f5092'
-  /base/constant:
-    newFile: !uuid 'bc6399f4c7621ea5d337bebb5532b76d0243c2db'
-    oldFile: !uuid '54020440abdad6563c4c1a724ded7b6fc4ff105c'
-  /base/constant/InitApp.php:
-    newFile: !uuid 'ac3ffdd187b61f564aa8de048d7b66aad113f77a'
-    oldFile: !uuid '143b9f9c17b051c68408779988f00abe558084b0'
-gitCommitId: !uuid '7a23f82d1b58fd7877170e4b3c4ded36de314b6e'
+  /plugin:
+    newFile: !uuid '2ef5f778b79693d53157b012e20177f81d5c07ab'
+    oldFile: !uuid '1bce48faa2930111a79f0b64150202fb1cd31103'
+  /plugin/test:
+    newFile: !uuid 'dd9ab1c019dc066bfb2b0821236a8fafd4c177e0'
+    oldFile: !uuid 'a6efa15bb1b5d0a6191eb4e0ce79ecc2e9552fa9'
+  /plugin/test/view:
+    newFile: !uuid 'a9880d129e98f9fa2eb80e0b12ce448f1472d740'
+    oldFile: !uuid '55369d8ccc9c3e47515c9279ec284fae88f34c56'
+  /plugin/test/view/index:
+    newFile: !uuid '5e03a310f6a82fb9737ce2ca5a5758baa4283dbf'
+    oldFile: !uuid 'f4150d6da5ab3d1f7e3392aad8c26c197fe50236'
+  /plugin/test/view/index/act.html:
+    newFile: !uuid 'c1e1b6d90e121569282b9061abcfc2b70a65d8ec'
+    oldFile: null
+gitCommitId: !uuid 'c3c4d181d3dcae7ed06653c9a856c8d9dd75398b'
 renames: {
   }
-revisionId: 351
+revisionId: 352
