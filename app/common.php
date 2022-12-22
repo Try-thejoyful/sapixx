@@ -107,7 +107,7 @@ function plugurl(string $url = '', array $vars = [], $domain = true): string
  * @param string  $plugin     插件名称
  * @param bool    $only_reg   仅判断是否开通(子帐号也忽略权限)
  */
-function is_plugin(string $plugin = '',$only_reg = false)
+function is_plugin(string $plugin,$only_reg = false)
 {
     return \base\model\SystemPlugins::is_plugin($plugin,$only_reg);
 }

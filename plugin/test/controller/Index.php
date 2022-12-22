@@ -7,7 +7,6 @@
  */
 namespace plugin\test\controller;
 use base\TenantController;
-use plugin\test\model\Test;
 
 class Index extends TenantController
 {
@@ -17,7 +16,7 @@ class Index extends TenantController
      */
     public function index()
     {
-        $this->bread([['name' =>'xx']]);
+        $this->bread([['name' =>'扩展首页']]);
         return view();
     }
     
@@ -26,6 +25,6 @@ class Index extends TenantController
      */
     public function act()
     {
-       return (IS_AJAX || IS_JSON)?exitjson(200,'通过应用操作实例(JSON模板)'):view();
+       return IS_JSON?exitjson(200,'通过应用操作实例(JSON模板)'):view();
     }
 }
