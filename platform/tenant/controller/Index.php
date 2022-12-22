@@ -28,13 +28,23 @@ class Index extends Common
         $view['is_siderbar'] = false;
         if($this->request->apps){
             if(empty(app('configs')->siderbar($this->request->app->appname))){
-                if(!$this->request->tenant->is_manage && $this->request->tenant->group_id){
-                    $plugin = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->whereFindInSet('group_ids',$this->request->tenant->group_id)->count();
-                }else{
-                    $plugin = SystemPlugin::whereFindInSet('app_ids',$this->request->app->id)->count(); //检查插件
-                }
-                if($plugin){
-                    $view['is_siderbar'] = true;
+                $plugin = SystemPlugin::whereFindInSet('app_ids',$this->request->app->id)->field('id,title,appname')->append(['config'])->select()->toArray();
+                if(!empty($plugin)){
+                    $plugin = array_combine(array_column($plugin,'id'),$plugin); 
+                    if(!$this->request->tenant->is_manage && $this->request->tenant->group_id){
+                        $plugin_ida = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->whereFindInSet('group_ids',$this->request->tenant->group_id)->column('plugin_id');
+                    }else{
+                        $plugin_ida = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->column('plugin_id');
+                    }
+                    $min_plugin = 0;
+                    foreach ($plugin_ida as $value) {
+                        if(isset($plugin[$value]) && !empty($plugin[$value]['config']['siderbar'])){
+                            $min_plugin++;
+                        }
+                    }
+                    if($min_plugin){
+                        $view['is_siderbar'] = true;
+                    }
                 }
             }else{
                 $view['is_siderbar'] = true;
@@ -77,7 +87,7 @@ class Index extends Common
                     }else{
                         $menus = $this->app->configs->tenant($this->request->app->appname,$menu);
                         if($menu == 'tenant' && !$this->request->tenant->lock_config){ //关于应用
-                            $isPlugin = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->count();
+                            $isPlugin = SystemPlugin::whereFindInSet('app_ids',$this->request->app->id)->count();
                             if($isPlugin){
                                 $about = config('tenant');
                                 array_unshift($about[0]['menu'],['name' =>'我的扩展','url'=> (string)url('plugin/index')]);
