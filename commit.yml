@@ -2,16 +2,37 @@
 branches: {
   }
 fileChange:
+  /platform:
+    newFile: !uuid '92e4899eaffe1ae962c94dd0de16169cf22e7dad'
+    oldFile: !uuid 'c66d204e8abefce9415b53923bf0662027adda80'
+  /platform/admin:
+    newFile: !uuid '34ff6fd337dcee4e363604de2980dc6f25f33255'
+    oldFile: !uuid '212972658409ea999891759759cd0431f9218b7c'
+  /platform/admin/view:
+    newFile: !uuid 'eedfd50b6e0a41a205ff0861c4929a712eac8fcd'
+    oldFile: !uuid '45483a8cd7ceb27227adac1a675558910d2d19fb'
+  /platform/admin/view/tenant:
+    newFile: !uuid 'f8804587a7ce49efda7e17acdbf14b8353c5066e'
+    oldFile: !uuid '3710ab944c959a305f00aeeba53f0f2261c6052b'
+  /platform/admin/view/tenant/index.html:
+    newFile: !uuid 'd674803048a26b63517f799208d02e42e753b3ff'
+    oldFile: !uuid '00f35767b704a1fb39751f91fa082640564196b2'
+  /platform/tenant:
+    newFile: !uuid '81a16837b24c9aedc3b9b724665cb3ebbf94e1ad'
+    oldFile: !uuid '640ff520645689a62ed2c76fd50c16a4ec02f4ca'
+  /platform/tenant/controller:
+    newFile: !uuid 'a8c7ea334d74d5f04981bbb92d42539e264c0e60'
+    oldFile: !uuid '61d3639945f9aa1c607fccf65ac0caa0b9bab515'
+  /platform/tenant/controller/Index.php:
+    newFile: !uuid 'bbd2e6e58a47cdb34dc89daaf69ee3145ef3e2a0'
+    oldFile: !uuid '405d2ac08a418afbb0b8431dd12dd59e68d40f8e'
   /upgrade:
-    newFile: !uuid '56ade018648468c57e0493da533cfe77b53e60dd'
-    oldFile: !uuid '543551adce16040fd582ee0dcde1a8eb4d97f815'
+    newFile: !uuid 'e83e0240affde8c53090d02da2fe51a04eec4b15'
+    oldFile: !uuid '56ade018648468c57e0493da533cfe77b53e60dd'
   /upgrade/2.3.2to2.3.3..zip:
-    newFile: !uuid '2a547db912fd4bf9702addcb4460564c269fb086'
-    oldFile: null
-  /upgrade/2.3.2to2.3.3.Beta.zip:
-    newFile: null
-    oldFile: !uuid '1741c5c3df69ff943926a54103efd7f71e98a4ba'
-gitCommitId: !uuid '0304b9d2777560fcdf752b08b30c21d77b3ea8fc'
-renames:
-  /upgrade/2.3.2to2.3.3..zip: /upgrade/2.3.2to2.3.3.Beta.zip
-revisionId: 355
+    newFile: !uuid 'f40331c6fc338df210f2a9df178cad7e1c6cb54c'
+    oldFile: !uuid '2a547db912fd4bf9702addcb4460564c269fb086'
+gitCommitId: !uuid 'aa9a4506880101388ca242d6b30bf7ea7b1c2709'
+renames: {
+  }
+revisionId: 356
