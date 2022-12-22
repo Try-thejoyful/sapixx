@@ -2,13 +2,34 @@
 branches: {
   }
 fileChange:
-  /upgrade:
-    newFile: !uuid '543551adce16040fd582ee0dcde1a8eb4d97f815'
-    oldFile: !uuid 'c14a6de548b9d4c59a92f08637f9d5aa86563f5f'
-  /upgrade/2.3.2to2.3.3.Beta.zip:
-    newFile: !uuid '1741c5c3df69ff943926a54103efd7f71e98a4ba'
-    oldFile: !uuid '2df617c8af292fc899f89785dcdfd25013c2cf9f'
-gitCommitId: !uuid '419d27552217f9df382ea2bc46d5d8f20b0d21ca'
+  /app:
+    newFile: !uuid 'e52af2773d366df5453f7ffd207d2dddbd2d6303'
+    oldFile: !uuid '9ab473003327143e5df9c46197559855508f5c4c'
+  /app/common.php:
+    newFile: !uuid '35afefdaa2860fa960d1963012d8a2738b502859'
+    oldFile: !uuid '0aed669b8ecaec301e6ce37322083fa31f3466ee'
+  /base:
+    newFile: !uuid '62c374b4c3827205e57b52c43ba92cc77c24d815'
+    oldFile: !uuid '8ea43d3af4b1c446d3dd10b1ba851bbe6eb39b53'
+  /base/constant:
+    newFile: !uuid '57de6eae5fb0a7515a38550d4dd6cdc3a4a544df'
+    oldFile: !uuid 'bc6399f4c7621ea5d337bebb5532b76d0243c2db'
+  /base/constant/InitApp.php:
+    newFile: !uuid '7d3ecbaf824e90bdb37ee23200f80668b34cfaf9'
+    oldFile: !uuid 'ac3ffdd187b61f564aa8de048d7b66aad113f77a'
+  /plugin:
+    newFile: !uuid '4ad557cfd4e359cad2906cefbd4acd57b6e8dbff'
+    oldFile: !uuid '2ef5f778b79693d53157b012e20177f81d5c07ab'
+  /plugin/test:
+    newFile: !uuid '59d16f1ff328449d87ff418b920e56eab84f1030'
+    oldFile: !uuid 'dd9ab1c019dc066bfb2b0821236a8fafd4c177e0'
+  /plugin/test/controller:
+    newFile: !uuid '83102a3bf40f4a3a8062afc7d4eea530a28e8aa8'
+    oldFile: !uuid '1bc3d7576f79dbf76cf75fb79f739f7d3953fe2c'
+  /plugin/test/controller/Index.php:
+    newFile: !uuid '69ff1c881bae55304582298021f780a82871517f'
+    oldFile: !uuid 'bb68a709e3fdbce50b8bcdae73d981aa1fd35bb5'
+gitCommitId: !uuid 'fc4d62be2a4567135fdcacf61177f6c1a7fd8867'
 renames: {
   }
-revisionId: 353
+revisionId: 354
