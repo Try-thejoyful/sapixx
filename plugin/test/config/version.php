@@ -15,6 +15,6 @@ return [
         'name' => '演示',
         'icon' => 'terminal-plus', 
     ],
-    //开启词应用,必须先开通当前应用
+    //开启关联扩展,开启后必须先开通关联扩展才能开通当前扩展
     'together'         => [],   //['plugin1','plugin2']
 ];

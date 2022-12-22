@@ -99,7 +99,7 @@ abstract class BaseController
      */
     protected function initRequestConfig()
     {
-        $json = false!==stripos($this->request->header('content-type'),'application/json');
+        $json = false!==stripos($this->request->header('content-type',''),'application/json');
         // 定义是否GET请求
         defined('IS_GET') or define('IS_GET', $this->request->isGet());
         // 定义是否POST请求

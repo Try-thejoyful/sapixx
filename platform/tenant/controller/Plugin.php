@@ -23,7 +23,8 @@ class Plugin extends Common{
      * @access public
      */
     public function index(){
-        $view['list'] = SystemPlugins::where(['apps_id' => $this->request->apps->id,'tenant_id' => $this->request->tenant->id])->order('id desc')->paginate($this->pages);
+        $view['list']     = SystemPlugins::where(['apps_id' => $this->request->apps->id,'tenant_id' => $this->request->tenant->id])->order('id desc')->paginate($this->pages);
+        $view['is_group'] = SystemTenantGroup::apps()->count();
         $this->bread([['name' =>'扩展中心'],['name' =>'我的扩展']]);
         return view()->assign($view);
     }

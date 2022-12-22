@@ -28,21 +28,16 @@ class Index extends Common
         $view['is_siderbar'] = false;
         if($this->request->apps){
             if(empty(app('configs')->siderbar($this->request->app->appname))){
-                $plugin = SystemPlugin::whereFindInSet('app_ids',$this->request->app->id)->field('id,title,appname')->append(['config'])->select()->toArray();
-                if(!empty($plugin)){
-                    $plugin = array_combine(array_column($plugin,'id'),$plugin); 
+                $plugin = SystemPlugin::whereFindInSet('app_ids',$this->request->app->id)->field('id,title,appname')->select();
+                if(!$plugin->isEmpty()){
+                    $condition['apps_id'] = $this->request->apps->id;
+                    $condition['is_lock'] = 0;
                     if(!$this->request->tenant->is_manage && $this->request->tenant->group_id){
-                        $plugin_ida = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->whereFindInSet('group_ids',$this->request->tenant->group_id)->column('plugin_id');
+                        $plugin_ida = SystemPlugins::where($condition)->whereFindInSet('group_ids',$this->request->tenant->group_id)->count();
                     }else{
-                        $plugin_ida = SystemPlugins::where(['apps_id' => $this->request->apps->id,'is_lock' => 0])->column('plugin_id');
+                        $plugin_ida = SystemPlugins::where($condition)->count();
                     }
-                    $min_plugin = 0;
-                    foreach ($plugin_ida as $value) {
-                        if(isset($plugin[$value]) && !empty($plugin[$value]['config']['siderbar'])){
-                            $min_plugin++;
-                        }
-                    }
-                    if($min_plugin){
+                    if($plugin_ida){
                         $view['is_siderbar'] = true;
                     }
                 }

@@ -47,6 +47,13 @@ class SystemPlugins extends BaseModel
         return empty($value) ? [] : explode(',',$value);
     }
 
+    //我的扩展状态
+    public function getLockTextAttr($value,$data)
+    {
+        $status = [0 => '正常',1 => '锁定'];
+        return $status[$data['is_lock']];
+    }
+
      /**
      * 判断是否开通了插件和你是否有权限
      * @return array
