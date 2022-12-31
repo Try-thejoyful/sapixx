@@ -9,15 +9,11 @@
         <div class="col-auto"><div class="layoutLogo"></div></div>
         <div class="col">
             <div class="btn-group change-app-btn">
-                {if !$tenant->parent_id}
                 <a href="javascript:;" class="btn" @click="open"><i class="icon icon-2x bi-ui-checks-grid"></i></a>
-                {/if}
                 <a href="{:url('tenant/index/index')}" target="_top" class="btn hide-xs"><i class="icon icon-2x bi-house mr-4"></i><span class="hide-sm">控制台</span></a>
-                {if !$tenant->parent_id}
                 <a href="{:url('tenant/store/index')}" target="iframe" class="btn hide-xs"><i class="icon icon-2x bi-bag-plus mr-4"></i><span class="hide-sm">应用商店</span></a>
                 <div class="change-app round shadow" x-show="show" @click="show = false" x-transition.duration.300ms></div>
                 <div class="change-app-shade" x-show="show" @click="show = false" ></div>
-                {/if}
             </div>
         </div>
         <div class="col-auto">

@@ -36,7 +36,7 @@ class User extends Common
                 $condition['is_delete'] = 0;
                 break;
         }
-        $view['list']    = SystemUser::withSearch(['Keyword'], ['keyword' => $keyword])->where($condition)->apps()->order('id desc')->paginate($this->pages);
+        $view['list']    = SystemUser::withSearch(['keyword'], ['keyword' => $keyword])->where($condition)->apps()->order('id desc')->paginate($this->pages);
         $view['types']   = $types;
         $view['keyword'] = $keyword;
         return view()->assign($view);

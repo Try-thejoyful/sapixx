@@ -19,9 +19,6 @@ class Store extends Common{
      * 应用商店
      */
     public function index(){
-        if($this->request->tenant->parent_id){
-            $this->jump('子帐号无访问,应用商店的权限');
-        }
         $view['breadcrumb'] = [['name'=>'应用商店','url' => (string)url('store/index')],['name' => '应用列表']];
         $view['list'] = SystemApp::where(['is_lock' => 0])->order('sort asc,id desc')->paginate($this->setPage(12));
         return view()->assign($view);

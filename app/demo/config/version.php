@@ -22,9 +22,4 @@ return [
     'is_alipay'          => false,
     //应用类型(web|app|wechatmp|wechatapp|alipayapp|douyinapp)
     'types'              => 'web|wechatmp|wechatapp',
-    //依赖同步开通的插件(价格在应用价格的基础上+所有插件的价格)
-    'plugin'             => [
-        ['name' => '套餐名称1','plugin' => ['test1','test2']],
-        ['name' => '套餐名称2','plugin' => ['test1','test3']]
-    ]
 ];
