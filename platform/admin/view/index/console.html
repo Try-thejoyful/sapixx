@@ -1,31 +1,39 @@
 {extend name="./layout" /}
 {block name="main"}
-<div class="cols mb-16">
-    <div class="col col-6 col-lg-12">
+<div class="card mb-16">
+    <div class="card-header tile tile-centered">
+        <div class="tile-icon"><div class="avatar avatar-xl none w50 h50 shadow-lg"><img src="__PUBLIC__/img/avatar-1.png" class="w50 h50"></div></div>
+        <div class="tile-content">
+            <div class="tile-title text-large">{$admin->username}</div>
+            <small class="tile-subtitle text-gray">管理员欢迎回来({$admin->last_login_time|date='Y-m-d H:i'})</small>
+        </div>
+        <div class="tile-action">
+            <a href="{:url('admin/index/password')}" class="btn" icon primary outline><i class="icon bi-pencil-square"></i></a>
+        </div>
+    </div>
+</div>
+<div class="cols">
+    <div class="col col-6 col-lg-12 mb-16">
         <div class="card">
-            <div class="card-body ">
-                <div class="tile tile-centered">
-                    <div class="tile-icon"><div class="avatar avatar-xl none w50 h50 shadow-lg"><img src="__PUBLIC__/img/avatar-1.png" class="w50 h50"></div></div>
-                    <div class="tile-content"><div class="tile-title text-large">{$admin->username}</div>
-                    <small class="tile-subtitle text-gray">管理员欢迎回来({$admin->last_login_time|date='Y-m-d H:i'})</small></div>
-                </div>
-                <div class="col cols col-12 mt-16">
-                    <div class="col-3 tile tile-centered">
+            <div class="card-header h4 text-bold text-gray">全部数据</div>
+            <div class="card-body">
+                <div class="col cols col-12">
+                    <div class="col-3 col-sm-6 tile tile-centered">
                         <div class="tile-icon"><span class="w40 h40 bg-warning-light rounded space space-align-center space-justify-center"><i class="icon icon-4x bi-currency-yen"></i></span></div>
                         <div class="tile-content"><div class="tile-title text-bold h3 widget-price">{$money_count}</div>
                         <small class="tile-subtitle text-gray">帐号余额</small></div>
                     </div>
-                    <div class="col-3 tile tile-centered">
+                    <div class="col-3 col-sm-6 tile tile-centered">
                         <div class="tile-icon"><span class="w40 h40 bg-success-light rounded space space-align-center space-justify-center"><i class="icon icon-4x bi-credit-card"></i></span></div>
                         <div class="tile-content"><div class="tile-title text-bold h3 widget-price">{$consume_count}</div>
                         <small class="tile-subtitle text-gray">消费金额</small></div>
                     </div>
-                    <div class="col-3 tile tile-centered">
+                    <div class="col-3 col-sm-6 tile tile-centered">
                         <div class="tile-icon"><span class="w40 h40 bg-error-light rounded space space-align-center space-justify-center"><i class="icon icon-4x bi-app-indicator"></i></span></div>
                         <div class="tile-content"><div class="tile-title text-bold text-large">{$apps_count}</div>
                         <small class="tile-subtitle text-gray">应用数量</small></div>
                     </div>
-                    <div class="col-3 tile tile-centered">
+                    <div class="col-3 col-sm-6 tile tile-centered">
                         <div class="tile-icon"><span class="w40 h40 bg-primary-light rounded space space-align-center space-justify-center" icon><i class="icon icon-4x bi-person"></i></span></div>
                         <div class="tile-content"><div class="tile-title text-bold text-large">{$tenant_count}</div>
                         <small class="tile-subtitle text-gray">租户数量</small></div>
@@ -34,30 +42,27 @@
             </div>
         </div>
     </div>
-    <div class="col col-6 col-lg-12">
+    <div class="col col-6 col-lg-12 mb-16">
         <div class="card">
-            <div class="card-header cols">
-                <div class="col h4 text-bold text-gray">数据统计</div>
-                <div class="col col-auto text-gray">近一个月数据</div>
-            </div>
+            <div class="card-header"><div class="h4 text-bold text-gray">近一个月数据</div></div>
             <div class="card-body cols">
-                <div class="col-3 tile tile-centered">
-                    <div class="tile-icon"><span class="w50 h50 bg-primary-light circle space space-align-center space-justify-center"><i class="icon icon-4x bi-currency-yen"></i></span></div>
+                <div class="col-3 col-sm-6 tile tile-centered">
+                    <div class="tile-icon"><span class="w40 h40 bg-primary-light rounded space space-align-center space-justify-center"><i class="icon icon-4x bi-currency-yen"></i></span></div>
                     <div class="tile-content"><div class="tile-title text-bold h3 widget-price">{$money}</div>
                     <small class="tile-subtitle text-gray">充值金额</small></div>
                 </div>
-                <div class="col-3 tile tile-centered">
-                    <div class="tile-icon"><span class="w50 h50 bg-success-light circle space space-align-center space-justify-center"><i class="icon icon-4x bi-credit-card"></i></span></div>
+                <div class="col-3 col-sm-6 tile tile-centered">
+                    <div class="tile-icon"><span class="w40 h40 bg-success-light rounded space space-align-center space-justify-center"><i class="icon icon-4x bi-credit-card"></i></span></div>
                     <div class="tile-content"><div class="tile-title text-bold h3 widget-price">{$consume}</div>
                     <small class="tile-subtitle text-gray">消费金额</small></div>
                 </div>
-                <div class="col-3 tile tile-centered">
-                    <div class="tile-icon"><span class="w50 h50 bg-error-light circle space space-align-center space-justify-center"><i class="icon icon-4x bi-person-plus"></i></span></div>
+                <div class="col-3 col-sm-6 tile tile-centered">
+                    <div class="tile-icon"><span class="w40 h40 bg-error-light rounded space space-align-center space-justify-center"><i class="icon icon-4x bi-person-plus"></i></span></div>
                     <div class="tile-content"><div class="tile-title text-bold h3">{$tenant}</div>
                     <small class="tile-subtitle text-gray">注册租户</small></div>
                 </div>
-                <div class="col-3 tile tile-centered">
-                    <div class="tile-icon"><span class="w50 h50 bg-warning-light circle space space-align-center space-justify-center"><i class="icon icon-4x bi-app-indicator"></i></span></div>
+                <div class="col-3 col-sm-6 tile tile-centered">
+                    <div class="tile-icon"><span class="w40 h40 bg-warning-light rounded space space-align-center space-justify-center"><i class="icon icon-4x bi-app-indicator"></i></span></div>
                     <div class="tile-content"><div class="tile-title text-bold h3">{$apps}</div>
                     <small class="tile-subtitle text-gray">开通应用</small></div>
                 </div>

@@ -43,7 +43,7 @@ class Index extends Common
             $condition[] = ['money',$money == 1?'>':'<',0];
         }
         $view['bill']       = SystemTenantBill::where($condition)->order('id desc')->paginate($this->pages);
-        $view['breadcrumb'] = [['name' =>'控制台','icon' =>'window'],['name' =>'数据统计']];
+        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'数据统计']];
         return view()->assign($view);
     }
 
@@ -99,7 +99,7 @@ class Index extends Common
             return enjson(200,['is_parent' => true,'url' => (string)url('admin/index/logout')]);
         } else {
             $view['info'] = SystemAdmin::where(['id' => $this->request->admin->id])->find();
-            $view['breadcrumb'] = [['name' =>'控制台'],['name' =>'修改密码']];
+            $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'修改密码']];
             return view()->assign($view);
         }
     }
