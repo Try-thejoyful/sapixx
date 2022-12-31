@@ -19,7 +19,7 @@ class Store extends Common{
      * 应用商店
      */
     public function index(){
-        $view['breadcrumb'] = [['name'=>'应用商店','url' => (string)url('store/index')],['name' => '应用列表']];
+        $view['breadcrumb'] = [['name'=>'应用商店','icon' => 'bag-plus','url' => (string)url('store/index')],['name' => '应用列表']];
         $view['list'] = SystemApp::where(['is_lock' => 0])->order('sort asc,id desc')->paginate($this->setPage(12));
         return view()->assign($view);
     }
@@ -74,7 +74,7 @@ class Store extends Common{
             if(!$view['info']){
                 $this->error('未找到应用');
             }
-            $view['breadcrumb'] = [['name'=>'应用商店','url' => (string)url('store/index')],['name' => '应用开通']];
+            $view['breadcrumb'] = [['name'=>'应用商店','icon' => 'bag-plus','url' => (string)url('store/index')],['name' => '应用开通']];
             return view()->assign($view);
         }
     }
@@ -124,7 +124,7 @@ class Store extends Common{
             if(!$view['info']){
                 $this->error('未找到应用');
             }
-            $view['breadcrumb'] = [['name'=>'应用商店','url' => (string)url('store/index')],['name' => '体验应用']];
+            $view['breadcrumb'] = [['name'=>'应用商店','icon' => 'bag-plus','url' => (string)url('store/index')],['name' => '体验应用']];
             return view()->assign($view);
         }
     }
