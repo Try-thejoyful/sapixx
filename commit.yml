@@ -3,18 +3,30 @@ branches: {
   }
 fileChange:
   /platform:
-    newFile: !uuid '782e449a87eb36b5854fdeb4eea048b082dec38b'
-    oldFile: !uuid '79ec7335d961aeffde75e93fcaca938a88c06e68'
-  /platform/tenant:
-    newFile: !uuid '24299eeffe0c54f4ae6011d14d255e0781daf863'
-    oldFile: !uuid '5630502f8cbbfbb13dcec052638f6b7c703abdba'
-  /platform/tenant/controller:
-    newFile: !uuid '2f2626d8268a2e1a6d9f818511a3cfc4395f36dc'
-    oldFile: !uuid 'd6ab5735bcddaca9b14e3e5a5c786fb38d577ac4'
-  /platform/tenant/controller/Store.php:
-    newFile: !uuid 'b60174b64b39e2da45be25ad0077dcc732d78174'
-    oldFile: !uuid '490d29fb0edf17c7953996dbd1d82a80e3ba0674'
-gitCommitId: !uuid 'a5c503c91d61f8f59b81edbd82b9dce0e1fc0cfe'
+    newFile: !uuid '915c9430a75771c940e4f640ced63db701dd83f2'
+    oldFile: !uuid '782e449a87eb36b5854fdeb4eea048b082dec38b'
+  /platform/admin:
+    newFile: !uuid '63f72fbbca8692b150d8efbb321b8757ef395125'
+    oldFile: !uuid '34ff6fd337dcee4e363604de2980dc6f25f33255'
+  /platform/admin/controller:
+    newFile: !uuid 'e49fcfa3b7f65fad4dfdb17d43a97a18d6144084'
+    oldFile: !uuid 'fd53f9c8b9e436510608017f81ea3eb3b36709de'
+  /platform/admin/controller/Index.php:
+    newFile: !uuid 'ed2a079b31f3a694c62a64ed596a8a9c975aa7d1'
+    oldFile: !uuid '38210605c34c15b67a1df771aab5b7f4e585cb2e'
+  /platform/admin/view:
+    newFile: !uuid '28a5d304e706dff7c04c4dc2d2218456e533df90'
+    oldFile: !uuid 'eedfd50b6e0a41a205ff0861c4929a712eac8fcd'
+  /platform/admin/view/index:
+    newFile: !uuid 'b57c2d9d8eb40150491542c612851db7fd2f6bc9'
+    oldFile: !uuid '4cda1041be638fe2e77ae6b18416c5715f7f8af2'
+  /platform/admin/view/index/console.html:
+    newFile: !uuid 'fd03b1889a1d6fbfa1d7ba5662027e5502625a90'
+    oldFile: !uuid '57cf4ff6f9cb96b65dad1b8224bcae9d49b6ea1d'
+  /platform/admin/view/index/index.html:
+    newFile: !uuid '68fd5dcc7d39aaeb60a23ef02c154a5a7b4a35d8'
+    oldFile: !uuid '87337971571bcb2d138fc9690d93a37707b7cb61'
+gitCommitId: !uuid '031501c681467353bfba0bb056ffe4ad910e364c'
 renames: {
   }
-revisionId: 359
+revisionId: 360
