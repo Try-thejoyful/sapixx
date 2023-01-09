@@ -147,6 +147,26 @@ class Wepay extends Service{
     }
 
     /**
+     * 终止并查看请求数据
+     * @return void
+     */
+    public function debug()
+    {
+        $this->data['is_debug'] = true;
+        return $this;
+    }
+
+    /**
+     * 删除分装中某列数组
+     * @return void
+     */
+    public function remove(array $array = [])
+    {
+        $this->data['remove'] = $array;
+        return $this;
+    }
+
+    /**
      *  H5支付
      * @return void
      */
@@ -249,7 +269,7 @@ class Wepay extends Service{
      * @param string $uri
      * @return void
      */
-    public function postJson(string $uri){
+    public function postJson(string $uri,$is_post = true){
         $this->getClient();
         $this->setConfig();
         if($this->wechat_sp){
@@ -275,8 +295,21 @@ class Wepay extends Service{
                 unset($this->data['payer']);
             }
         }
-        $this->data = ['json' => $this->data];
-        return $this->post($uri);
+        //删除某列
+        if(!empty($this->data['remove'])){
+            foreach ($this->data['remove'] as $value) {
+                if(!empty($this->data[$value])){
+                    unset($this->data[$value]);
+                }
+            }
+            unset($this->data['remove']);
+        }
+        $this->data = $is_post?['json' => $this->data]:$this->data;
+        if(!empty($this->data['is_debug'])){
+            unset($this->data['is_debug']);
+            code($this->data);
+        }
+        return $this->post($uri,$is_post);
     }
 
     /**
@@ -284,8 +317,9 @@ class Wepay extends Service{
      * @param string $uri
      * @return void
      */
-    public function post(string $uri){
-        $response = $this->api->getClient()->post($uri,$this->data);
+    public function post(string $uri,$is_post = true){
+        $client = $this->api->getClient();
+        $response = $is_post?$client->post($uri,$this->data):$client->get($uri,$this->data);
         if($this->isV3Request($uri)){
             if ($response->isFailed() || isset($response['code'])) {
                 exitjson(10002,$response['message']);
