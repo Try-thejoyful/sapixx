@@ -2,22 +2,31 @@
 branches: {
   }
 fileChange:
+  /app:
+    newFile: !uuid '438c253eaa42b6c5c0f0ec53ce3a528b47c7a116'
+    oldFile: !uuid 'db7e6c753b543a3b64fad4b26e96392d9a546b75'
+  /app/common.php:
+    newFile: !uuid 'e7cb31e72a56e2787ae3ba90dea5b2537d497ae9'
+    oldFile: !uuid '35afefdaa2860fa960d1963012d8a2738b502859'
   /base:
-    newFile: !uuid '5505e4629ac456f30a42dabd5dbd9d4f9a50ec47'
-    oldFile: !uuid 'bc7961f8cac1f7192e6fa4dc9310f501ef391450'
-  /base/logic:
-    newFile: !uuid '711f8da49c9ec9af29f57ecf0487e926914b2102'
-    oldFile: !uuid '811347f5925954b50d0c018a44dc1efccd69d3b1'
-  /base/logic/Wepay.php:
-    newFile: !uuid 'd67f8757c50a674897e128f578ef07265895a4fa'
-    oldFile: !uuid 'a9b2be1f0457a264f564a5fad43f3d5a5b5813dd'
-  /base/service:
-    newFile: !uuid '20af49ac47b1e357174be966a7df86f9f5ce350b'
-    oldFile: !uuid '2f5578edc746f104b49f8aa1d7e977acc6a43594'
-  /base/service/Configs.php:
-    newFile: !uuid '02141adafd23042ba2ed4a1aea1f5cfa3f062916'
-    oldFile: !uuid '09a568decaf5c07abb06486513944b97509cca7c'
-gitCommitId: !uuid '362937fb7551cbe0bebe413d9a6d5f42e8ee079e'
+    newFile: !uuid 'c6a70ba939cd8e8a362d896bb983ec86c2004504'
+    oldFile: !uuid '5505e4629ac456f30a42dabd5dbd9d4f9a50ec47'
+  /base/BaseController.php:
+    newFile: !uuid '197af4455db5acc638ac5e44e9ed3a6d0bd59bfa'
+    oldFile: !uuid '808b23de4d042c3a961afd64856c547a3329ff86'
+  /platform:
+    newFile: !uuid 'fa3ab57633a7301e22e736839896deef74a63714'
+    oldFile: !uuid '915c9430a75771c940e4f640ced63db701dd83f2'
+  /platform/admin:
+    newFile: !uuid 'd1e4ad78deae552cfb3a7d74a4474a8821c5e207'
+    oldFile: !uuid '63f72fbbca8692b150d8efbb321b8757ef395125'
+  /platform/admin/controller:
+    newFile: !uuid '3fff24fb069d92c68c06eb93c6024e8bd2cfdb6a'
+    oldFile: !uuid 'e49fcfa3b7f65fad4dfdb17d43a97a18d6144084'
+  /platform/admin/controller/Apps.php:
+    newFile: !uuid '3bdfe42480b845a966cd899112f90bca71ae81ef'
+    oldFile: !uuid '7927efa2c6844fdb248d1a2aea144668d6d50cf9'
+gitCommitId: !uuid 'd9245a251398ce6b7d75e97bf7cbbb9a02056b73'
 renames: {
   }
-revisionId: 361
+revisionId: 362
