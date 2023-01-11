@@ -59,7 +59,7 @@ class Apps extends Common{
                 'end_time'  => $this->request->param('end_time/s'),
             ];
             $this->validate($param,'Apps.add');
-            $app  = SystemApp::where(['id' => $param['app_id']])->field('id')->find();
+            $app  = SystemApp::where(['id' => $param['app_id']])->field('id,logo')->find();
             if(!$app){
                 return enjson(0,'未找到应用');
             }

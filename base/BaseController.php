@@ -61,6 +61,12 @@ abstract class BaseController
      */
     protected $param;
 
+     /**
+     * 中间件定义
+     * @var array
+     */
+    protected $middleware = [];
+
     /**
      * 构造方法
      * @access public

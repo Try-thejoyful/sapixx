@@ -195,7 +195,7 @@ function idcode($id,bool $operation = true ,int $length = 6)
         $hashids = new Hashids(config('api.jwt_salt'),$length,config('api.safeid_meta'));
         return $operation?(int)$hashids->decode($id)[0]:$hashids->encode($id);
     } catch (\Exception $e) {
-        abort(500,'AppID is Wrong');
+        abort(500,$e->getMessage());
     }
 }
 
