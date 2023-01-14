@@ -27,6 +27,7 @@ class CheckJwt
     protected $request;
 
     /** 
+     * JWT的配置信息
      * @var array 
      */
     protected static $config;

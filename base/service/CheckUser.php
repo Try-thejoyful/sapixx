@@ -16,9 +16,13 @@ use code\Code;
 
 class CheckUser
 {
+    /** 
+     * @var Request 
+     */
+    protected $request;
 
-    /**
-     * Session名称
+     /**
+     * 用户登录应用
      * @var string
      */
     protected $user_session = 'sapixx_user';

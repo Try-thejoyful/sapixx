@@ -32,7 +32,7 @@ class Admin
         $request->web     = $request->config->site;
         //IP访问后台的安全权限
         if (!IS_DEBUG && !empty($request->web['safe_ip'])) {
-            if ($request->ip() != '127.0.0.1' && !strpos($request->web['safe_ip'], $request->ip())) {
+            if ($request->ip() != '127.0.0.1' && !str_contains($request->web['safe_ip'], $request->ip())) {
                 return redirect($request->domain());
             }
         }

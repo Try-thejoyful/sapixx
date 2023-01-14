@@ -192,10 +192,10 @@ abstract class BaseController
      */
     protected function success(string $msg = '操作成功',string $title ='操作成功', string $url = null)
     {
-        if (is_null($url) && !is_null(Request::server('HTTP_REFERER'))) {
-            $url = Request::server('HTTP_REFERER');
-        } elseif ('' !== $url && !strpos($url, '://') && 0 !== strpos($url, '/')) {
-            $url = url($url);
+        if (empty($url)) {
+            $url = Request::isAjax()?'':'javascript:history.back(-1);';
+        } elseif (!str_contains($url,'://') && !str_starts_with($url,'/')) {
+            $url = (string)url($url);
         }
         $type = $this->getResponseType();
         $result = ['code' => 200, 'message'  => $msg, 'msg'  => $msg,'title'  => $title,'url'  => $url];
@@ -219,10 +219,10 @@ abstract class BaseController
      */
     protected function error($msg = '操作失败',string $title ='操作失败', string $url = null)
     {
-        if (is_null($url)) {
-            $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
-        } elseif ('' !== $url && !strpos($url, '://') && 0 !== strpos($url, '/')) {
-            $url = url($url);
+        if (empty($url)) {
+            $url = Request::isAjax()?'':'javascript:history.back(-1);';
+        } elseif (!str_contains($url,'://') && !str_starts_with($url,'/')) {
+            $url = (string)url($url);
         }
         $type = $this->getResponseType();
         $result = ['code' => 404, 'message'  => $msg, 'msg'  => $msg,'title'  => $title,'url'  => $url];
@@ -246,17 +246,17 @@ abstract class BaseController
      */
     protected function jump($msg = '操作失败', string $url = null, $data = [], $wait = 3)
     {
-        if (is_null($url)) {
-            $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
-        } elseif ('' !== $url && !strpos($url, '://') && 0 !== strpos($url, '/')) {
-            $url = url($url);
+        if (empty($url)) {
+            $url = Request::isAjax()?'':'javascript:history.back(-1);';
+        } elseif (!str_contains($url,'://') && !str_starts_with($url,'/')) {
+            $url = (string)url($url);
         }
-        $type = $this->getResponseType();
-        $result = ['code' => 302, 'message'  => $msg, 'msg'  => $msg, 'data' => $data, 'url'  => $url, 'wait' => $wait];
+        $type   = $this->getResponseType();
+        $result = ['code' => 302,'message' => $msg,'msg'  => $msg,'data' => $data,'url'  => $url,'wait' => $wait];
         if ('html' == strtolower($type)) {
             $result = View::layout(false)->fetch(Config::get('app.jump_tmpl'),$result);
         }
-        $response = Response::create($result, $type);
+        $response = Response::create($result,$type);
         throw new HttpResponseException($response);
     }
 
@@ -273,25 +273,23 @@ abstract class BaseController
     protected function validate(array $data, $validate, array $message = [], bool $batch = false)
     {
         if (is_array($validate)) {
-            $v = new Validate();
-            $v->rule($validate);
+            $validates = new Validate();
+            $validates->rule($validate);
         } else {
-            if (strpos($validate, '.')) {
-                // 支持场景
-                [$validate, $scene] = explode('.', $validate);
+            if (str_contains($validate, '.')) {
+                [$validate,$scene] = explode('.', $validate);
             }
-            $class = false !== strpos($validate, '\\') ? $validate : $this->app->parseClass('validate', $validate);
-            $v     = new $class();
+            $class = str_contains($validate, '\\') ? $validate : $this->app->parseClass('validate', $validate);
+            $validates = new $class();
             if (!empty($scene)) {
-                $v->scene($scene);
+                $validates->scene($scene);
             }
         }
-        $v->message($message);
-        // 是否批量验证
+        $validates->message($message);
         if ($batch || $this->batchValidate) {
-            $v->batch(true);
+            $validates->batch(true);
         }
-        return $v->failException(true)->check($data);
+        return $validates->failException(true)->check($data);
     }
 
     /**

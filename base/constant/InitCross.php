@@ -49,7 +49,7 @@ class InitCross
         //跨域问题
         if (!isset($header['Access-Control-Allow-Origin'])) {
             $origin = $request->header('origin');
-            if ($origin && ('' == $this->cookieDomain || strpos($origin, $this->cookieDomain))) {
+            if ($origin && ('' == $this->cookieDomain || str_contains($origin, $this->cookieDomain))) {
                 $header['Access-Control-Allow-Origin'] = $origin;
             } else {
                 $header['Access-Control-Allow-Origin'] = '*';

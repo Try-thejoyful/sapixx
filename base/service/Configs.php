@@ -20,6 +20,11 @@ class Configs
      * @var Request 
      */
     protected $request;
+
+     /** 
+      * 当前应用名称
+      * @var string 
+      */
     protected $appname;
 
     public function __construct(Request $request)
