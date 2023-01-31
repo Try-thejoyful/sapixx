@@ -89,9 +89,9 @@ body::-webkit-scrollbar-thumb:hover{background-color:var(--gray-5)}
 .table.table-border td:first-child,.table-border th:first-child{border-left-width:0;}
 .table.table-onborder{border: 1px solid transparent;}
 .table.table-onborder td,.table.table-onborder th {border-bottom:1px solid transparent;text-align: left;}
-.table.table-xl td,.table.table-xl  th{padding:12px 16px;}
-.table.table-lg td,.table.table-lg  th{padding:8px 12px;}
-.table.table-sm td,.table.table-sm  th{padding:2px 4px;}
+.table.table-xl td,.table.table-xl  th{padding:10px 12px;}
+.table.table-lg td,.table.table-lg  th{padding:6px 8px;}
+.table.table-sm td,.table.table-sm  th{padding:4px 6px;;}
 /* 按钮 */
 .btn{position: relative;display:inline-block;cursor:pointer;transition:all .1s cubic-bezier(0,0,1,1);text-align:center;border: 1px solid transparent;font-weight:600;line-height:1.5715;outline:0;box-sizing:border-box;text-decoration:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;vertical-align:middle;white-space:nowrap;}
 .btn.disabled,.btn[disabled]{opacity:.4;pointer-events:none;}
@@ -319,7 +319,7 @@ input.disabled+.form-icon,input:disabled+.form-icon{background:var(--gray-2);col
 .card{background:var(--color-white);border:1px solid var(--gray-2);border-radius:6px;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;}
 .card.card-hover:hover,.card.card-activate{border:1px var(--blue-6) solid}
 .card .card-body,.card .card-footer,.card .card-header{padding:16px;}
-.card .card-table{padding-bottom:16px;}
+.card .card-table .table{border:none;}
 .card .card-header:last-child,.card .card-body:last-child,.card .card-footer:last-child{padding-bottom:16px}
 .card .card-header{border-bottom: 1px solid var(--gray-2);}
 .card .card-footer{padding-top: 0px;}
@@ -337,7 +337,6 @@ input.disabled+.form-icon,input:disabled+.form-icon{background:var(--gray-2);col
 .card.card-sm .card-header{padding:8px;}
 .card.card-sm .card-header:last-child,
 .card.card-sm .card-body:last-child,
-.card.card-sm .card-table,
 .card.card-sm .card-footer:last-child{padding-bottom:8px}
 .card.card-sm .card-image{padding-top:8px}
 .card .card-header.tab{padding:0px 16px;}

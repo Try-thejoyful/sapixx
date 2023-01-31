@@ -29,7 +29,6 @@ class TenantController extends BaseController
     //设置方法的请求类型
     protected $method      = [];
 
-
     /**
      * 初始化
      * @return void

@@ -19,7 +19,7 @@ class InitApp
      * 系统版本
      * @var string
      */
-    protected $version = 'v2.3.3';
+    protected $version = 'v2.3.4';
     
     /**
      * 应用名称
@@ -90,8 +90,6 @@ class InitApp
     {
         if (IS_DEBUG) {
             ini_set('display_errors','On');
-            // 如果是调试模式将version置为当前的时间戳可避免缓存
-            Config::set(['version' => time()], 'site');
             //如果是调试模式将关闭视图缓存
             Config::set(['tpl_cache' => false,'strip_space' => false,'cache_time' => 3600], 'view');
             // 如果是开发模式那么将异常模板修改成官方的
