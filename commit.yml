@@ -3,36 +3,78 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid 'd0b22ebf530e8677d4fd1e8cc5fef5a159039558'
-    oldFile: !uuid 'c6a70ba939cd8e8a362d896bb983ec86c2004504'
-  /base/BaseController.php:
-    newFile: !uuid '8f44f109d8d5237ec28e1cc2bd6663a4a34a558d'
-    oldFile: !uuid '197af4455db5acc638ac5e44e9ed3a6d0bd59bfa'
+    newFile: !uuid '7977abbdad046475371b1e23f31f056edb7b2bf2'
+    oldFile: !uuid 'd0b22ebf530e8677d4fd1e8cc5fef5a159039558'
+  /base/TenantController.php:
+    newFile: !uuid '6bb37e1b0a0ee46accb607a8add55a2f4e1e7c99'
+    oldFile: !uuid '5f3ff3b2167b9da210b75bcacd27ea7a6b5cbbe2'
   /base/constant:
-    newFile: !uuid '6478324860b3d8184ace2801ba671950a5228ef3'
-    oldFile: !uuid '57de6eae5fb0a7515a38550d4dd6cdc3a4a544df'
-  /base/constant/InitCross.php:
-    newFile: !uuid 'bafd931dba35025f6aa971fa4f40b9f231f311c8'
-    oldFile: !uuid 'cd215370b64a604647f8466790db3cb7e5f789c2'
-  /base/middleware:
-    newFile: !uuid 'e7bcb24df8b318ed9cf55403d37a340ee537297c'
-    oldFile: !uuid '32079068adfab8db0aeda110b7545d4439261778'
-  /base/middleware/Admin.php:
-    newFile: !uuid '2dd83760d1dd803e064859d60cbf8373a8a398ca'
-    oldFile: !uuid 'c9cfedbaceea5d301f89c97a7a45027c8470dfa0'
-  /base/service:
-    newFile: !uuid '961f40b4b6ffc30aa44697865c7ba8b4c1410d73'
-    oldFile: !uuid '20af49ac47b1e357174be966a7df86f9f5ce350b'
-  /base/service/CheckJwt.php:
-    newFile: !uuid '85d07a149446fd3a34c483bb066840b4e46bcd17'
-    oldFile: !uuid '460f9bc87839fe3857bee5bc57dd429cc817d4fe'
-  /base/service/CheckUser.php:
-    newFile: !uuid '9291db1492eecdb908af9c850dd626a9794af545'
-    oldFile: !uuid '3ae3e629408ca84dfcf3eefc10d482b18fdd2664'
-  /base/service/Configs.php:
-    newFile: !uuid 'f7165126142d1c1873e6f997a0c7304803880240'
-    oldFile: !uuid '02141adafd23042ba2ed4a1aea1f5cfa3f062916'
-gitCommitId: !uuid 'c41695831e1e3a7ed88e214ecf454a9428fddf95'
+    newFile: !uuid '2628257f49f5fcbbf816faf54238cc9cb1662a3e'
+    oldFile: !uuid '6478324860b3d8184ace2801ba671950a5228ef3'
+  /base/constant/InitApp.php:
+    newFile: !uuid 'e0718811c49e759cab6fbc2fbdf02faa3fcb3729'
+    oldFile: !uuid '7d3ecbaf824e90bdb37ee23200f80668b34cfaf9'
+  /platform:
+    newFile: !uuid 'e999f5923f3a65678de84a5e37a0554cb2bfeccd'
+    oldFile: !uuid 'fa3ab57633a7301e22e736839896deef74a63714'
+  /platform/admin:
+    newFile: !uuid '06c9b4e209792cadcb7580091c8d4ed5dd7c2e6e'
+    oldFile: !uuid 'd1e4ad78deae552cfb3a7d74a4474a8821c5e207'
+  /platform/admin/controller:
+    newFile: !uuid '22a06fb71ab9f50d3fac28cfd94551a3013b8e88'
+    oldFile: !uuid '3fff24fb069d92c68c06eb93c6024e8bd2cfdb6a'
+  /platform/admin/controller/Apps.php:
+    newFile: !uuid '971c004bd5932224b0b1f82b25a50d7859e0854f'
+    oldFile: !uuid '3bdfe42480b845a966cd899112f90bca71ae81ef'
+  /platform/tenant:
+    newFile: !uuid '6643ded06d811a48c7ab27db398ddf3e2845e76d'
+    oldFile: !uuid '24299eeffe0c54f4ae6011d14d255e0781daf863'
+  /platform/tenant/view:
+    newFile: !uuid '7e30dc52bed4e6ee69eec9e91ca6e8bacfdfba93'
+    oldFile: !uuid 'a23d58297bb950e8f94f30f4c1db6eb870872672'
+  /platform/tenant/view/user:
+    newFile: !uuid '1a5949d7b408d1fb4e2c073bc6caa29b8cff99e9'
+    oldFile: !uuid 'ede96541db81c2e2c8cb645f0b01330f395ab274'
+  /platform/tenant/view/user/client.html:
+    newFile: !uuid 'a91fa6fa8792dc96713be2c8219e7067781eb691'
+    oldFile: !uuid '823bde319b3cd2545cae639d9531b88c89b63a74'
+  /public:
+    newFile: !uuid '3dc1b390dc3cb2d9b24682d0cbf3ad32f34ee172'
+    oldFile: !uuid 'd8e916985a33552b70f8efd0bd9ff7b61f204219'
+  /public/common:
+    newFile: !uuid '88098483c13100a2a95e4e68911880562acf2d6e'
+    oldFile: !uuid '1b681a5d108f32943a1dbdbbc22391b23cd13060'
+  /public/common/css:
+    newFile: !uuid 'aedd6c3690165c78d979ba5960e736f4c3dec855'
+    oldFile: !uuid 'bddd2fd63ef5c209a9bbe10a029f620c379aa4ef'
+  /public/common/css/ui.css:
+    newFile: !uuid 'a1db26953b1c57b52d00a046ea74c1f18f361424'
+    oldFile: !uuid '0bd5652fcfae4b793ed4c8573bf2e570f175fa06'
+  /public/common/lib:
+    newFile: !uuid '2cea0011821cff98cae2bb52f9f99de0eff221c4'
+    oldFile: !uuid '167f82a04b71db60e61d698ef4131bb2e9202d75'
+  /public/common/lib/layer:
+    newFile: !uuid 'fdb5a361c2ab6da11acac6c74d283103f0f96260'
+    oldFile: !uuid '316532ef78df7991a37fab18264ee252746b2db9'
+  /public/common/lib/layer/theme:
+    newFile: !uuid '936b473e5cc230cdf35e71151daf38f92b46c565'
+    oldFile: !uuid '8312bc1510816488e3c4bf564e97ea4344188e4e'
+  /public/common/lib/layer/theme/default:
+    newFile: !uuid '31d4d832aaba8ee08bef2e7730e128500c250757'
+    oldFile: !uuid '1864bb77a3bfd7496539eedb18c70905229d86fb'
+  /public/common/lib/layer/theme/default/layer.css:
+    newFile: !uuid 'c6093640b962b80d75cf03acfbaf8c072a620cbe'
+    oldFile: !uuid 'a299b327d19c7d5e2a3c43a71ff6b768363ba952'
+  /public/common/lib/select2:
+    newFile: !uuid '49c924c8a47c3d6cf061409337a2a768c9e9995f'
+    oldFile: !uuid 'f28d17933549d5317dc2b18251aefcfb629cd9bc'
+  /public/common/lib/select2/select2.js:
+    newFile: !uuid '54ef48868dc0fd931ca5a42d1b691d860e8ad215'
+    oldFile: !uuid 'bbc6cee67b281106a1dac5c47fb2bf102341661a'
+  /public/common/system.css:
+    newFile: !uuid '2c97588b8a97657cf1be367779279e7af03a9feb'
+    oldFile: !uuid '9871de0e7b8b33a8d446739217855385a549bf2d'
+gitCommitId: !uuid '1b57b2c2c4c6b542287fa0865b8a033b3c9ef37d'
 renames: {
   }
-revisionId: 363
+revisionId: 364
