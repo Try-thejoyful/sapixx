@@ -55,15 +55,15 @@ http.get = (url,params,callback) => {
 }
 http.post = (url,params,callback) => {
     var param = {};"function"!=typeof params&&(param = params);
-    return fly.post(url,params).then((response) => {
-            "function"==typeof params?params(response.data):"function"==typeof callback&&callback(response.data);
+    return fly.post(url,param).then((response) => {
+            "function"== typeof params?params(response.data):"function"==typeof callback&&callback(response.data);
         }).catch((error) => {
             console.log(error)
         })
 }
 http.put = (url,params,callback) => {
     var param = {};"function"!=typeof params&&(param = params);
-    return fly.put(url,params).then((response) => {
+    return fly.put(url,param).then((response) => {
             "function"==typeof params?params(response.data):"function"==typeof callback&&callback(response.data);
         }).catch((error) => {
             console.log(error)
