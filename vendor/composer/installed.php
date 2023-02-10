@@ -596,12 +596,12 @@
             'dev_requirement' => false,
         ),
         'topthink/framework' => array(
-            'pretty_version' => 'v6.1.1',
-            'version' => '6.1.1.0',
+            'pretty_version' => 'v6.1.2',
+            'version' => '6.1.2.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../topthink/framework',
             'aliases' => array(),
-            'reference' => '2cb56f3e6f3c479fe90ea5f28d38d3b5ef6c4210',
+            'reference' => '67235be5b919aaaf1de5aed9839f65d8e766aca3',
             'dev_requirement' => false,
         ),
         'topthink/think' => array(
@@ -650,12 +650,12 @@
             'dev_requirement' => false,
         ),
         'topthink/think-orm' => array(
-            'pretty_version' => 'v2.0.56',
-            'version' => '2.0.56.0',
+            'pretty_version' => 'v3.0.3',
+            'version' => '3.0.3.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../topthink/think-orm',
             'aliases' => array(),
-            'reference' => '75b8512736daaa056d511f42c15bed87c9f3605a',
+            'reference' => '6bf1b41030b7d9ed98aa37323132c9a9563e9ffc',
             'dev_requirement' => false,
         ),
         'topthink/think-template' => array(
