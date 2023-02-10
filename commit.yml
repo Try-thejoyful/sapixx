@@ -2,97 +2,331 @@
 branches: {
   }
 fileChange:
+  /composer.json:
+    newFile: !uuid '5539656c6e0d49995b2aee12a77f41bfb00b36b2'
+    oldFile: !uuid 'ca2af385f6861282a63a7aabc0584c52e5e43ca8'
   /composer.lock:
-    newFile: !uuid 'a97e142ecfab1347d739cf7e501133cf236e2120'
-    oldFile: !uuid '81a6f2b7a5da5fd974f62cb12a22f3018eff915c'
-  /platform:
-    newFile: !uuid '7e130b71fedec63774bdd9b01e9082bfe854dacc'
-    oldFile: !uuid 'e999f5923f3a65678de84a5e37a0554cb2bfeccd'
-  /platform/tenant:
-    newFile: !uuid 'b7995a788a3d42210e6223e01c0224cfad809ab7'
-    oldFile: !uuid '6643ded06d811a48c7ab27db398ddf3e2845e76d'
-  /platform/tenant/view:
-    newFile: !uuid '02adaf8f5276eccf6dc2ad8df08d05d604329f4d'
-    oldFile: !uuid '7e30dc52bed4e6ee69eec9e91ca6e8bacfdfba93'
-  /platform/tenant/view/index:
-    newFile: !uuid 'c60e5f7fd30cd4099dbfd4d2fba219260470375c'
-    oldFile: !uuid '27d521fd737a2dc08f7f70b61dcd3e12700e2a1f'
-  /platform/tenant/view/index/login.html:
-    newFile: !uuid 'b541a10d61a83a31f91877c7e227e87e52903b9a'
-    oldFile: !uuid '572b6557fd19e5fe727566015dea86081338cc61'
-  /public:
-    newFile: !uuid '983f637dc76ced769163761f51e1f08c7640fc1a'
-    oldFile: !uuid '3dc1b390dc3cb2d9b24682d0cbf3ad32f34ee172'
-  /public/common:
-    newFile: !uuid '91bf1f58f70f544490faf92a55ecc4140382d5a2'
-    oldFile: !uuid '88098483c13100a2a95e4e68911880562acf2d6e'
-  /public/common/css:
-    newFile: !uuid 'f7e53ca41a94f9173578e744bf33807ae27b4215'
-    oldFile: !uuid 'aedd6c3690165c78d979ba5960e736f4c3dec855'
-  /public/common/css/ui.css:
-    newFile: !uuid '0338094f478a4cc9bd2479c1857f1bab85ad1921'
-    oldFile: !uuid 'a1db26953b1c57b52d00a046ea74c1f18f361424'
-  /public/common/lib:
-    newFile: !uuid '6c41d6d767fce2c2ef804db1b400c85e1d27a597'
-    oldFile: !uuid '2cea0011821cff98cae2bb52f9f99de0eff221c4'
-  /public/common/lib/common.js:
-    newFile: !uuid '095aabad9c5260406980c3de366033c994f91c84'
-    oldFile: !uuid 'd13966618c222e778f6eed72c01b61709d7d2cfe'
-  /public/common/lib/http:
-    newFile: !uuid '8dcc4d46bfa4bf21dadee6243f73f2305f329074'
-    oldFile: !uuid 'ee3e4c9cc7b60ab9ec212163946a3f123c008b08'
-  /public/common/lib/http/request.js:
-    newFile: !uuid '511d51bba566b19a4f51fbd5fb43e0048037cb28'
-    oldFile: !uuid '10e639b2c31007272afc3d5fb11a7cc61be1670f'
+    newFile: !uuid '7c61658045149bf020dcba115d6861cd1054807c'
+    oldFile: !uuid 'a97e142ecfab1347d739cf7e501133cf236e2120'
   /vendor:
-    newFile: !uuid '9be9c1e591bca4d3ddd45293bfef53438e8eea81'
-    oldFile: !uuid '305b0791056186647bf69079ad994888c891b174'
+    newFile: !uuid '21879b3ce84c800d07ce306090197f3887c3d480'
+    oldFile: !uuid '9be9c1e591bca4d3ddd45293bfef53438e8eea81'
   /vendor/composer:
-    newFile: !uuid '800b2c87b34846c584131bf2906537082e33fac7'
-    oldFile: !uuid 'e44ed8c18fd727ccc7d96647331e8011898d9e36'
+    newFile: !uuid 'c538cac44731fe3a0445dba5e76d9d9f74ff7702'
+    oldFile: !uuid '800b2c87b34846c584131bf2906537082e33fac7'
   /vendor/composer/installed.json:
-    newFile: !uuid '75227b986ba881bcf882c244e3eacc6b6fa0fb6c'
-    oldFile: !uuid '1a2cc72c7c432ca09a06a423243aef600856d52a'
+    newFile: !uuid '3e1a2aac43ff66e4a235dede7679799eeb0366a9'
+    oldFile: !uuid '75227b986ba881bcf882c244e3eacc6b6fa0fb6c'
   /vendor/composer/installed.php:
-    newFile: !uuid '11d67f48e10a4a32067a13775555171156a1cbb8'
-    oldFile: !uuid '79491e0f95bab82b7fb099a443dd6c5313a466f3'
+    newFile: !uuid '37f18a583d148c31b215c4ff7c0873a74858f3b0'
+    oldFile: !uuid '11d67f48e10a4a32067a13775555171156a1cbb8'
   /vendor/services.php:
-    newFile: !uuid '68d72aaf9e7d8cebe8ac582bff201c31bbfd34a9'
-    oldFile: !uuid '2e36150d3ded17a3f3bbb46d0b0912b8c014f65a'
+    newFile: !uuid '0ffa4dff6e11efa3ee64e30a7a82053d74ecfc9a'
+    oldFile: !uuid '68d72aaf9e7d8cebe8ac582bff201c31bbfd34a9'
   /vendor/topthink:
-    newFile: !uuid 'a2c419391f7cbf7d7ce098bd08607144ea1ed910'
-    oldFile: !uuid '90ca6afecb91e3f8ca48c5f98ebafc3f14d97eea'
+    newFile: !uuid '286896f8c3c74039ae80f30fa286370763e256d7'
+    oldFile: !uuid 'a2c419391f7cbf7d7ce098bd08607144ea1ed910'
+  /vendor/topthink/framework:
+    newFile: !uuid 'f6aa5bb6c53eb85bfa33665031225de39fc5c154'
+    oldFile: !uuid '026c65853d72f59f7b0d573dde8f81cd7d21c6bf'
+  /vendor/topthink/framework/README.md:
+    newFile: !uuid 'dd38e34cdb4a39a0fcf20a86521dde9a8e639841'
+    oldFile: !uuid '08893cd4fc0e03e2debb46ba0f95332ca3823551'
+  /vendor/topthink/framework/composer.json:
+    newFile: !uuid '2d9685eeb6dff07d618cd393ddba5cb5c7a99a2b'
+    oldFile: !uuid 'b5cd915b7d15bb74d565b8e0bb2752b8326a5e63'
+  /vendor/topthink/framework/src:
+    newFile: !uuid '1570b5f7a20b9cdf8c0de14425fd4055873bd710'
+    oldFile: !uuid '33e35d08ba23e7a5771f332bfd42ca0a1af40c78'
+  /vendor/topthink/framework/src/think:
+    newFile: !uuid '5066de2e0b747dd8ce35ae8f4541e34e6c44e92f'
+    oldFile: !uuid 'b982678fc51542ee148efe05687323f2c860d137'
+  /vendor/topthink/framework/src/think/App.php:
+    newFile: !uuid '9f309c074deceb1b11a63958c98b7dd27b7e291e'
+    oldFile: !uuid 'c7453b6a3b30344f5873cb7f95dc724b29fa8e4e'
+  /vendor/topthink/framework/src/think/Container.php:
+    newFile: !uuid 'f286c73bf79f72553189320cb61cc835e4bcaa04'
+    oldFile: !uuid '60b4b3542871bf0a17fad5eff382e103bbfe443b'
+  /vendor/topthink/framework/src/think/File.php:
+    newFile: !uuid '59230b5fea01c65f46d22e2cd385f5086ebe5bb3'
+    oldFile: !uuid '087e808ffc20f84db1cae3e37d053f1922c1f465'
+  /vendor/topthink/framework/src/think/console:
+    newFile: !uuid '278d21161e7f240291a30067c6dbdecd8fe0101d'
+    oldFile: !uuid 'f75af8767a11c89b2c267ac5e6275eb06f505d3d'
+  /vendor/topthink/framework/src/think/console/output:
+    newFile: !uuid '14c6d847362776368c06515fbd93114ece5472e5'
+    oldFile: !uuid '26fc755a97da1f646151a243f1b3f8627f35a858'
+  /vendor/topthink/framework/src/think/console/output/Ask.php:
+    newFile: !uuid '0058d052c1d8499fdb74bcfb03706fb95bf901fa'
+    oldFile: !uuid '56821c72da78a60219a98ca25e30f9f3a7d05392'
+  /vendor/topthink/framework/src/think/console/output/Descriptor.php:
+    newFile: !uuid '84d487c3a16070ce718f181a4a666b248d7dda4e'
+    oldFile: !uuid 'e4a9e61b8a3652a03c7da5d310ef51107da342ec'
+  /vendor/topthink/framework/src/think/validate:
+    newFile: !uuid '99f2f18a69cc0864eb36cbf64a761360e228a191'
+    oldFile: !uuid 'e0ce06071bb8f338802ca192fd3370cdb2d03094'
+  /vendor/topthink/framework/src/think/validate/ValidateRule.php:
+    newFile: !uuid '18e5ea33248bd8ead7390b028d58885177073252'
+    oldFile: !uuid 'b741f5301764ce20c4bb156c502d0795be3354f6'
   /vendor/topthink/think-orm:
-    newFile: !uuid 'd8c58a85f0e7f512659d39d21f2c9f8bb591d399'
-    oldFile: !uuid '1cf0d31accea892d7291f4c0cbbe51583344286d'
+    newFile: !uuid 'cb1204e3ec0c33f5ad640206c6a6fbd260b1b7b0'
+    oldFile: !uuid 'd8c58a85f0e7f512659d39d21f2c9f8bb591d399'
+  /vendor/topthink/think-orm/README.md:
+    newFile: !uuid '869de153a5cde17b8f08cb8508d96f0ef77dff3b'
+    oldFile: !uuid 'c65afe9d65c1c18e71d16e29cede003db50bea14'
+  /vendor/topthink/think-orm/composer.json:
+    newFile: !uuid '8b2cef3b8dd4f094ca317cc89ae7017fbe4e6233'
+    oldFile: !uuid '097d9244beef8910e55e82331b4d92ffd5f75ce5'
   /vendor/topthink/think-orm/src:
-    newFile: !uuid '1ad553b84069bf4428f1972deddd3912d7c9b5fa'
-    oldFile: !uuid '57f34e83f8c94a3cf7351433805f408f58a46ea8'
+    newFile: !uuid '3cbfd9aec194f98df7f00f5b1d510dddf1e10bab'
+    oldFile: !uuid '1ad553b84069bf4428f1972deddd3912d7c9b5fa'
   /vendor/topthink/think-orm/src/DbManager.php:
-    newFile: !uuid '1c1314e88b1ee82f3d15fb659225abcc8e536132'
-    oldFile: !uuid 'f223cd2ccdedda2646e8cc3c122e6a6c6c9183e4'
+    newFile: !uuid '416e1c8e226fe6764e82a5dfc57efd5e4ccce3bf'
+    oldFile: !uuid '1c1314e88b1ee82f3d15fb659225abcc8e536132'
+  /vendor/topthink/think-orm/src/Model.php:
+    newFile: !uuid 'bff6d9f78856a08c86125488571c8bbe6a1017d4'
+    oldFile: !uuid 'b3a99ea1037c3e3240f9ada8d8811ee089406602'
   /vendor/topthink/think-orm/src/Paginator.php:
-    newFile: !uuid 'eace6ba8a46634edd0ba27892f29930dff70c373'
-    oldFile: !uuid '2f755ef43ce9426d6ee3bc11f1ce1213816fb834'
+    newFile: !uuid '5fb02ecfdad84bcf5576894554f5e7d0055fcbdf'
+    oldFile: !uuid 'eace6ba8a46634edd0ba27892f29930dff70c373'
+  /vendor/topthink/think-orm/src/db:
+    newFile: !uuid '4239284efd3b2e1f8f9292a2fbe64cbe61653fab'
+    oldFile: !uuid 'ab059dcd00a8ee037d566b7f9968207245b953df'
+  /vendor/topthink/think-orm/src/db/BaseQuery.php:
+    newFile: !uuid 'd20d9d8e03dbba70f090ae9b0485f9aadf1c5f05'
+    oldFile: !uuid '460a730dc9b16fbf31e6be0ceda2168a038b1c49'
+  /vendor/topthink/think-orm/src/db/Builder.php:
+    newFile: !uuid 'bf62b3f1c3f64aa41674528ed12b78e1d016bd88'
+    oldFile: !uuid '938ed4db3b2710881a5edf4e1f0a1f49cafcce93'
+  /vendor/topthink/think-orm/src/db/CacheItem.php:
+    newFile: !uuid '1499e1d0cd38bec76f10519a6db63ecaeaaf2142'
+    oldFile: !uuid '839f38409548f500803272b92129637cd842bebd'
+  /vendor/topthink/think-orm/src/db/Connection.php:
+    newFile: !uuid '5fa0be367560cbe9ec8c2ba9d22142392d9a1663'
+    oldFile: !uuid 'aa86ba8e591d06207d9b9b1f1313338aad60e7c9'
+  /vendor/topthink/think-orm/src/db/ConnectionInterface.php:
+    newFile: !uuid '84bbb03a191151b14ad5654e8ff52fb254be64e5'
+    oldFile: !uuid '18fe1316c6368b6295646f097675ec69d351615c'
+  /vendor/topthink/think-orm/src/db/Fetch.php:
+    newFile: !uuid 'cb18f7c9a4e4859434a92910e397b5a17937f8b1'
+    oldFile: !uuid 'a997a859f72f40f0a028b7128a8b550e0911861a'
+  /vendor/topthink/think-orm/src/db/Mongo.php:
+    newFile: !uuid 'b8022c1354dc24f38ec90a969595a65827f996d1'
+    oldFile: !uuid 'cf6e9c4c45723e2faa91b804a62769ea1a4e3621'
+  /vendor/topthink/think-orm/src/db/PDOConnection.php:
+    newFile: !uuid '11eff8bb0cf0701137be0c37b2257cc1e556a8c8'
+    oldFile: !uuid '1748d2085648dda4e6592b468834324d97954c46'
+  /vendor/topthink/think-orm/src/db/Query.php:
+    newFile: !uuid '4593e3f941e5fb4e587c39057b14dabe27a1bfc2'
+    oldFile: !uuid '80e01cd9b258546d4df3acb96747396b56cae8f9'
+  /vendor/topthink/think-orm/src/db/Raw.php:
+    newFile: !uuid '30c551e55e3b36887346b4c23435ec04ed1fa9c6'
+    oldFile: !uuid 'b956ff6905967e0bb4b1dde17d3bf566f7bbf4a4'
+  /vendor/topthink/think-orm/src/db/Where.php:
+    newFile: !uuid 'bce9f0455697a66d87c9650fc5a41b17f34be0ea'
+    oldFile: !uuid '088046089331abc36d9912f52f188a6b13fce728'
+  /vendor/topthink/think-orm/src/db/builder:
+    newFile: !uuid '1a1ff67656012e3eaa1a40d93c69c0bf0672b18f'
+    oldFile: !uuid '6938862e7225e7f8b1f40d0ed2bbda09ff3f525e'
+  /vendor/topthink/think-orm/src/db/builder/Mongo.php:
+    newFile: !uuid '9aa6279b860bb3f19f63ae10d402486bc56cec89'
+    oldFile: !uuid '823156bc3b6b8b24e746d4eb54917b1b11c4d86c'
+  /vendor/topthink/think-orm/src/db/builder/Mysql.php:
+    newFile: !uuid '7e15f29f6a9ef8950cfb8dbe30a1e6c6dd3e72f9'
+    oldFile: !uuid '136b0dee042a2ea2c47e2ec237f2c05492e1125d'
+  /vendor/topthink/think-orm/src/db/builder/Oracle.php:
+    newFile: !uuid 'd353b87d4e44bba66000aedc2f3f2e8ce3c7ecf8'
+    oldFile: !uuid '38feb5dc1b55787cac4cd0b1c9e9ddc6388efaf1'
+  /vendor/topthink/think-orm/src/db/builder/Pgsql.php:
+    newFile: !uuid '011cc8be1c50888b129be32fa7f5378bf53a96c5'
+    oldFile: !uuid '4eace0ac9de86a183a14fe4a8e3a21205873c78c'
+  /vendor/topthink/think-orm/src/db/builder/Sqlite.php:
+    newFile: !uuid 'b2f2c39244674fb87eff803cb3315b4692c830e3'
+    oldFile: !uuid 'ff17c5d6cd636e55c39557d0a4cd975fee8d1442'
+  /vendor/topthink/think-orm/src/db/builder/Sqlsrv.php:
+    newFile: !uuid '29201fb122bcece6fc8b711970abb1421e4d7235'
+    oldFile: !uuid '779b5e3514f8c04ec47ecd172af0d676cdeb95d9'
+  /vendor/topthink/think-orm/src/db/concern:
+    newFile: !uuid 'f6aa3ebb517423372e29da1f5d1305aa8121a36a'
+    oldFile: !uuid 'f1a525d50ab540910050903b09a2edd13c67a023'
+  /vendor/topthink/think-orm/src/db/concern/AggregateQuery.php:
+    newFile: !uuid 'fdb29a62227c812564d1c868d10425716cc5400a'
+    oldFile: !uuid '0eab36355123bee3846463185112f6f6c6d4d979'
+  /vendor/topthink/think-orm/src/db/concern/JoinAndViewQuery.php:
+    newFile: !uuid '7c286086cc852e37b750deba9fb2960129c8d722'
+    oldFile: !uuid 'c33d1ed2fbe7cbb2cff6965d3a5a584fbb417b5c'
+  /vendor/topthink/think-orm/src/db/concern/ModelRelationQuery.php:
+    newFile: !uuid 'b2054afc45ed1832f344aeb5a3bd35e05d500881'
+    oldFile: !uuid 'cabd65bb7bd86d83adf2f898a3c3bfff43a4a327'
+  /vendor/topthink/think-orm/src/db/concern/ParamsBind.php:
+    newFile: !uuid '74d3e2bfabca817fc7c45a91400a338141339dc8'
+    oldFile: !uuid '296e2212dd1134fd8ea39d2b1e525afb99900771'
+  /vendor/topthink/think-orm/src/db/concern/ResultOperation.php:
+    newFile: !uuid '83f7da10fc3e5cc62d093fe3d25d9b2548155bbb'
+    oldFile: !uuid 'ea2691632019369ee9fd8aef34381e13f7504e52'
+  /vendor/topthink/think-orm/src/db/concern/TableFieldInfo.php:
+    newFile: !uuid '814d1aac8d4bcd018507f447206a9f22bd735aca'
+    oldFile: !uuid '9070befeabb9ca0832f5c0f2f7c93702315417cf'
+  /vendor/topthink/think-orm/src/db/concern/TimeFieldQuery.php:
+    newFile: !uuid 'fafa6f150a80f111a93c63f88a4c78cf12cd293d'
+    oldFile: !uuid '69b7eae4b7267230cb371def9b60d36bd24c8f1c'
+  /vendor/topthink/think-orm/src/db/concern/Transaction.php:
+    newFile: !uuid 'bf588f937bbeb04043e73161f4b884b29cf874e6'
+    oldFile: !uuid 'b586132c43d3f0462d97ddf0ff74799543289bbc'
+  /vendor/topthink/think-orm/src/db/concern/WhereQuery.php:
+    newFile: !uuid 'c5affa9d58d28c0a9456ddd0fe08989ef5a59d4e'
+    oldFile: !uuid '5f2ed47dce99baaa208ea3ded03d5f8fe8613597'
+  /vendor/topthink/think-orm/src/db/connector:
+    newFile: !uuid 'efaa77e0906b8dad1bbe504bef761ba74420ed5a'
+    oldFile: !uuid '94358dd31377006d25a121ca88a5c1d03d5499c1'
+  /vendor/topthink/think-orm/src/db/connector/Mongo.php:
+    newFile: !uuid 'dc527c5a2d2d5e8c44b2c067975c3ebf91706c26'
+    oldFile: !uuid '418dc505236dc787a0b4534ff9ac1436dafa68ab'
+  /vendor/topthink/think-orm/src/db/connector/Mysql.php:
+    newFile: !uuid 'f18da99578a91a7359ba6050961413fd38226d6e'
+    oldFile: !uuid 'fd9e63a4c7dd591779a5b95aea7fde04d9c2d6ec'
+  /vendor/topthink/think-orm/src/db/connector/Oracle.php:
+    newFile: !uuid '3877b97304e5c13bcc060de8a8804b374e73ab57'
+    oldFile: !uuid 'c8e957a01489beba326651eeb266c3c9b5180c02'
+  /vendor/topthink/think-orm/src/db/connector/Pgsql.php:
+    newFile: !uuid '3779c965ae7fc8ab352dfa85ec00676552ebe803'
+    oldFile: !uuid 'fec8f8401314a5520bad38f280eb6100cae0eee4'
+  /vendor/topthink/think-orm/src/db/connector/Sqlite.php:
+    newFile: !uuid 'ae201f00f8c236c22f391d136e0c6446b58cbbc1'
+    oldFile: !uuid '3e42a9092e8f246c1f0477ac260a9eee2d32322e'
+  /vendor/topthink/think-orm/src/db/connector/Sqlsrv.php:
+    newFile: !uuid 'b925891a7b9afebbd03dd2ea9c6a56d0511884bb'
+    oldFile: !uuid 'aee3343c93614db26623f340e4a1fd6bfd032a5f'
+  /vendor/topthink/think-orm/src/db/exception:
+    newFile: !uuid '186f875c4fb2909c4449ff495fca676cfefd1df7'
+    oldFile: !uuid '164f35403cc6a41d70b6ff66cd6878f909ab7200'
+  /vendor/topthink/think-orm/src/db/exception/BindParamException.php:
+    newFile: !uuid 'b5faa67a6faf94982344dbeb479fb67fdea9559d'
+    oldFile: !uuid '08bb38804dfa6f3ee21eebf74a8912c310642ee7'
+  /vendor/topthink/think-orm/src/db/exception/DataNotFoundException.php:
+    newFile: !uuid 'f91cb98b6e60f6158e15686940a943e0e9fdda39'
+    oldFile: !uuid 'd10dd4330ab900c9588c8de33d4280a9b785ff3f'
+  /vendor/topthink/think-orm/src/db/exception/DbEventException.php:
+    newFile: !uuid '414384b47e00704b0fe211f66ea9770d64443492'
+    oldFile: !uuid '394a1e82fb7c5ba6ff3cb748329fabc9b89a72e0'
+  /vendor/topthink/think-orm/src/db/exception/DbException.php:
+    newFile: !uuid '40b8443eacd51707d80e0721566a2339be76b605'
+    oldFile: !uuid 'f68b21c025395531769aadc09c7294194476c3de'
+  /vendor/topthink/think-orm/src/db/exception/InvalidArgumentException.php:
+    newFile: !uuid '226eb0729c215a961438428efd6104d30bca1b69'
+    oldFile: !uuid '047e45e9b89748982776d37ac53b8ed9f465cba1'
+  /vendor/topthink/think-orm/src/db/exception/ModelEventException.php:
+    newFile: !uuid '6692bcdd22b6ed20c8cd3fdeb4d2765ed3488ee7'
+    oldFile: !uuid '767bc1a9f899700853725d7c81e0de85811048b4'
+  /vendor/topthink/think-orm/src/db/exception/ModelNotFoundException.php:
+    newFile: !uuid '514b9081133337a205b412bfabc3bd9796a10a42'
+    oldFile: !uuid '84a152579b7804304090a8753810aa62a2b24453'
+  /vendor/topthink/think-orm/src/db/exception/PDOException.php:
+    newFile: !uuid '048ab7b316dd6dc12660cc84f436f707b176be28'
+    oldFile: !uuid 'efe78b9615be12a7938dcacf992ed6a3e24f36e1'
+  /vendor/topthink/think-orm/src/facade:
+    newFile: !uuid '8f5eeddd6583fe313d4f390022b9d25763d65772'
+    oldFile: !uuid '7cf2dfa9f633ae9e470ece3c7b7e08ea449622c4'
+  /vendor/topthink/think-orm/src/facade/Db.php:
+    newFile: !uuid 'e75bf5355c70c992c33df777c23eaf14baae4136'
+    oldFile: !uuid 'b0296c69bf74b6a14357dd30d2017ebab4200fbd'
   /vendor/topthink/think-orm/src/model:
-    newFile: !uuid 'b5b290e36559223a51391312fb3d83d67a0ebc00'
-    oldFile: !uuid '706bac9bb0b2f708ad976c9b757d8166fa7a51b9'
+    newFile: !uuid 'ba9fea730927c0f72d10d6c401e3682bdeb75b55'
+    oldFile: !uuid 'b5b290e36559223a51391312fb3d83d67a0ebc00'
+  /vendor/topthink/think-orm/src/model/Collection.php:
+    newFile: !uuid '58eee3ecc89cf31beb922475da4df7704bb17946'
+    oldFile: !uuid '079e8565505285aedb4a9617d9775879054df451'
+  /vendor/topthink/think-orm/src/model/Pivot.php:
+    newFile: !uuid '07144e89e4aee0cc907b2b7262c0075cc8ca90f5'
+    oldFile: !uuid 'ac16d9e0bc368e775991006f5a7cc75612b85ec4'
+  /vendor/topthink/think-orm/src/model/Relation.php:
+    newFile: !uuid '6699fd181fb0d1940425109c7cadb00b3b88055f'
+    oldFile: !uuid '3aa22be0a82c37f3d246131c14b1bba2ae986f3f'
   /vendor/topthink/think-orm/src/model/concern:
-    newFile: !uuid '607ac97399c53e3766e74e033e100f457ee08242'
-    oldFile: !uuid '4deba3e3391b5d60c24bba924a2c1aabdce1a4e5'
+    newFile: !uuid '9b8fb45b23d2c81c23f9a3dc0dfd447d18539df6'
+    oldFile: !uuid '607ac97399c53e3766e74e033e100f457ee08242'
+  /vendor/topthink/think-orm/src/model/concern/Attribute.php:
+    newFile: !uuid '58465e431b5eff578fb12838c929f8b06c5d0f2e'
+    oldFile: !uuid 'b14d25a898ec6acd1fa3014224eff977035ce9dd'
+  /vendor/topthink/think-orm/src/model/concern/Conversion.php:
+    newFile: !uuid 'e6e8d5df1a415701f2f0eb2d51e4e716685621b3'
+    oldFile: !uuid 'b584ba91ae3de5574dffad135d415171b9a2b79f'
+  /vendor/topthink/think-orm/src/model/concern/ModelEvent.php:
+    newFile: !uuid '74d33c081df775a9fd3138a7c90d11c3b98fddd2'
+    oldFile: !uuid 'd2388ab4ae584441589ea79892c9cb7dd3da9caa'
+  /vendor/topthink/think-orm/src/model/concern/OptimLock.php:
+    newFile: !uuid 'dcf1ab3bed8a55e059babda4b776eb71f0b114d4'
+    oldFile: !uuid '5e61318337ac1d702e5f84774c129002ef506ecb'
+  /vendor/topthink/think-orm/src/model/concern/RelationShip.php:
+    newFile: !uuid 'eb346d1d6e1f22376859f77c20507816a804aae0'
+    oldFile: !uuid '8faadf4768e9ab81bcb48e1b6af46d248874f800'
+  /vendor/topthink/think-orm/src/model/concern/SoftDelete.php:
+    newFile: !uuid '7fabb415d02900742b72444187e841a46cc3a114'
+    oldFile: !uuid 'b7b10921b2f0b79d4121fa7e8d24c06e14f140c2'
   /vendor/topthink/think-orm/src/model/concern/TimeStamp.php:
-    newFile: !uuid '9440c3e6b6897606f2eed65ce204a1059780be9d'
-    oldFile: !uuid '2492e0661d56bded1ff7db3e9e692cfe68b284ab'
+    newFile: !uuid 'a4679eb20b188edc89a14758cbb769da9409c71f'
+    oldFile: !uuid '9440c3e6b6897606f2eed65ce204a1059780be9d'
+  /vendor/topthink/think-orm/src/model/concern/Virtual.php:
+    newFile: !uuid 'c15eabc6b49a29ce9a2cc72a02e00124b376faa2'
+    oldFile: !uuid '66cdfb7ea3cfa5f968223eb865c9498f1d4902d3'
   /vendor/topthink/think-orm/src/model/relation:
-    newFile: !uuid 'd65e290be1775462a24f8fb09400b8db5d6d8a22'
-    oldFile: !uuid '90d07245e234f347f3ce89dbe045c0439d907431'
+    newFile: !uuid '3baed5fad5661db56e40699756bafefb5f241ad7'
+    oldFile: !uuid 'd65e290be1775462a24f8fb09400b8db5d6d8a22'
+  /vendor/topthink/think-orm/src/model/relation/BelongsTo.php:
+    newFile: !uuid '75771a3b3eaded00b24729eb3f4fff894e64387b'
+    oldFile: !uuid '741a2e8d4874a82c43810713943f698a88f0a91a'
+  /vendor/topthink/think-orm/src/model/relation/BelongsToMany.php:
+    newFile: !uuid '9c045b8c3994776e8fc00388cb5685a615fb0532'
+    oldFile: !uuid '6049f0125c2996104b66beff36a54b13342bef1d'
+  /vendor/topthink/think-orm/src/model/relation/HasMany.php:
+    newFile: !uuid 'd32ea5994de425567b1d38bd8a660a30c8944eb8'
+    oldFile: !uuid '77d9e4d5eb99e565ddaa05ee6257c3a99c499de7'
+  /vendor/topthink/think-orm/src/model/relation/HasManyThrough.php:
+    newFile: !uuid 'f543117b50d7847da40d56c1b7f3bed93a58e8c3'
+    oldFile: !uuid 'fc620264b58a682e0f79e81d0ed32af25ad52e82'
+  /vendor/topthink/think-orm/src/model/relation/HasOne.php:
+    newFile: !uuid '437167ade17076a57daae1fc201de1b967bca73a'
+    oldFile: !uuid '5e5e50112782f45e657c59510978cb665951f6b7'
+  /vendor/topthink/think-orm/src/model/relation/HasOneThrough.php:
+    newFile: !uuid 'bc1986cf396eeaf148f92b01230617905b13d1ac'
+    oldFile: !uuid '0278533eedcffad3eb8778018759fb76f6944d0a'
+  /vendor/topthink/think-orm/src/model/relation/MorphMany.php:
+    newFile: !uuid '6d3e967a9ef3003741b4ade18c2ce12abc493493'
+    oldFile: !uuid '39209ae68adc0fe88d91d3b571fa410a0579eb71'
+  /vendor/topthink/think-orm/src/model/relation/MorphOne.php:
+    newFile: !uuid '3b7d276f74717970ff1926bcae6b3838de1a7259'
+    oldFile: !uuid '788dd295556c8cad1aff0a5460f8cdf5a2ad7fe1'
   /vendor/topthink/think-orm/src/model/relation/MorphTo.php:
-    newFile: !uuid '040f2c42d761a7a8bb944a6f58c95d5a06271b99'
-    oldFile: !uuid '27683b2a11677282a9fb1f975686105430093a13'
+    newFile: !uuid '799441581efa6976ec9d88d9298963be648e48cc'
+    oldFile: !uuid '040f2c42d761a7a8bb944a6f58c95d5a06271b99'
+  /vendor/topthink/think-orm/src/model/relation/MorphToMany.php:
+    newFile: !uuid '8fa597585c1b48fdf47b62fd86082785ff6bfc23'
+    oldFile: !uuid 'c566488749cd18534509d25ee1993c6b2bca9d7e'
   /vendor/topthink/think-orm/src/model/relation/OneToOne.php:
-    newFile: !uuid 'b3eab594adaa2c4b144e4c14f05890e552f1bc7b'
-    oldFile: !uuid 'ba51753d43da9abd5d504ddf74af32d546f09356'
-gitCommitId: !uuid '1f14a30922658c02beb472dc667b02608d46a3db'
+    newFile: !uuid '3b09b10bf69955271ae35454b8e4ec80d5ff588e'
+    oldFile: !uuid 'b3eab594adaa2c4b144e4c14f05890e552f1bc7b'
+  /vendor/topthink/think-orm/src/paginator:
+    newFile: !uuid '7ca32637ebd78c754d13b45949dfc1305467509c'
+    oldFile: !uuid 'adbe6acddd40c74abf2adf9219116ed639af91e7'
+  /vendor/topthink/think-orm/src/paginator/driver:
+    newFile: !uuid '7d49cbce742540506395d2096fe2a516273cd140'
+    oldFile: !uuid '9b37bc39ef4bf6dc6553daa2faba59b78b6c4eb7'
+  /vendor/topthink/think-orm/src/paginator/driver/Bootstrap.php:
+    newFile: !uuid 'dec1275a2533a1e3ff4bc73984f683ccc5cd3d20'
+    oldFile: !uuid '6d55c394440852270c92ec901ce1df9f3943f1b4'
+  /vendor/topthink/think-orm/stubs:
+    newFile: !uuid 'c8a76e481ca6060810ad1f5b1d36f207c00d39e5'
+    oldFile: !uuid 'bd9e370a4ef7a1f4f7f424ecaea54d766059ea16'
+  /vendor/topthink/think-orm/stubs/Exception.php:
+    newFile: !uuid '0597f8b28ed7a6c720caf564e37f151c7db1104a'
+    oldFile: !uuid '0fdba9c554e58b881a09491dea1437e7b1239a8b'
+  /vendor/topthink/think-orm/stubs/Facade.php:
+    newFile: !uuid 'c87ec922d9cffdc45ece500e023814e7a11f0eb8'
+    oldFile: !uuid 'd801d8b0fbc24397250d4f3f44f5048db8f4dc14'
+  /vendor/topthink/think-orm/stubs/load_stubs.php:
+    newFile: !uuid '4de0b3d59caff837ec402ea186c335d27f967ddf'
+    oldFile: !uuid '5854cda569c4356b0c64058a3d331aed7ea08ce5'
+gitCommitId: !uuid '66545857b12164a506973185d49ea2af0faab602'
 renames: {
   }
-revisionId: 365
+revisionId: 366
