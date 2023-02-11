@@ -4623,17 +4623,17 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.9.2",
-            "version_normalized": "6.9.2.0",
+            "version": "6.10.0",
+            "version_normalized": "6.10.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/w7corp/easywechat.git",
-                "reference": "8c6da8cbdcf9d26fb55abf33695b91d4b30cf9c5"
+                "reference": "558a58fd37e961027a5f81164feddc13b60362a3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/8c6da8cbdcf9d26fb55abf33695b91d4b30cf9c5",
-                "reference": "8c6da8cbdcf9d26fb55abf33695b91d4b30cf9c5",
+                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/558a58fd37e961027a5f81164feddc13b60362a3",
+                "reference": "558a58fd37e961027a5f81164feddc13b60362a3",
                 "shasum": ""
             },
             "require": {
@@ -4646,7 +4646,7 @@
                 "monolog/monolog": "^2.2",
                 "nyholm/psr7": "^1.5",
                 "nyholm/psr7-server": "^1.0",
-                "overtrue/socialite": "^3.5|^4.0.1",
+                "overtrue/socialite": "^3.5.4|^4.0.1",
                 "php": ">=8.0.2",
                 "psr/http-client": "^1.0",
                 "psr/simple-cache": "^1.0|^2.0|^3.0",
@@ -4668,7 +4668,7 @@
                 "phpunit/phpunit": "^9.5",
                 "symfony/var-dumper": "^5.2"
             },
-            "time": "2022-11-03T09:11:33+00:00",
+            "time": "2022-11-28T14:35:59+00:00",
             "type": "library",
             "extra": {
                 "hooks": {
@@ -4714,7 +4714,7 @@
             ],
             "support": {
                 "issues": "https://github.com/w7corp/easywechat/issues",
-                "source": "https://github.com/w7corp/easywechat/tree/6.9.2"
+                "source": "https://github.com/w7corp/easywechat/tree/6.10.0"
             },
             "funding": [
                 {

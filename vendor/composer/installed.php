@@ -677,12 +677,12 @@
             'dev_requirement' => false,
         ),
         'w7corp/easywechat' => array(
-            'pretty_version' => '6.9.2',
-            'version' => '6.9.2.0',
+            'pretty_version' => '6.10.0',
+            'version' => '6.10.0.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../w7corp/easywechat',
             'aliases' => array(),
-            'reference' => '8c6da8cbdcf9d26fb55abf33695b91d4b30cf9c5',
+            'reference' => '558a58fd37e961027a5f81164feddc13b60362a3',
             'dev_requirement' => false,
         ),
         'yansongda/pay' => array(
