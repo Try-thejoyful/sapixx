@@ -2,85 +2,28 @@
 branches: {
   }
 fileChange:
-  /composer.lock:
-    newFile: !uuid 'b80616af515c4122816b6c9d134bbddc07c5323c'
-    oldFile: !uuid '7c61658045149bf020dcba115d6861cd1054807c'
-  /vendor:
-    newFile: !uuid 'b8f76cbf35668ecd96185a47e02a794591ecbb52'
-    oldFile: !uuid '21879b3ce84c800d07ce306090197f3887c3d480'
-  /vendor/composer:
-    newFile: !uuid 'a839552773b58b9d845d726d74e7ae67d9932460'
-    oldFile: !uuid 'c538cac44731fe3a0445dba5e76d9d9f74ff7702'
-  /vendor/composer/installed.json:
-    newFile: !uuid '2d309a66566c968e9a23d62a047e8f4583de3aa6'
-    oldFile: !uuid '3e1a2aac43ff66e4a235dede7679799eeb0366a9'
-  /vendor/composer/installed.php:
-    newFile: !uuid '51fb63f13bcdc57bfddb72a8da7d3f769687da0e'
-    oldFile: !uuid '37f18a583d148c31b215c4ff7c0873a74858f3b0'
-  /vendor/services.php:
-    newFile: !uuid 'e7a0dcb82402e530c77dd1b4dc1f40bd2958c588'
-    oldFile: !uuid '0ffa4dff6e11efa3ee64e30a7a82053d74ecfc9a'
-  /vendor/w7corp:
-    newFile: !uuid '85c4fdd031fde447876c09fa6367c4f0cb74c44e'
-    oldFile: !uuid 'e7be65d07224e18fad06576ac2188b28a7899761'
-  /vendor/w7corp/easywechat:
-    newFile: !uuid '5a6e37b05669929d0a73cd8f56f1b50e6ab3c849'
-    oldFile: !uuid '70b3472a811d671ce78e60ed302aec82dd39fa9b'
-  /vendor/w7corp/easywechat/composer.json:
-    newFile: !uuid 'e34ea6930d1ab798a8baa16104709e4a97beb6f8'
-    oldFile: !uuid 'a52d0947a491a3deb877d26c1cefb65347ebf117'
-  /vendor/w7corp/easywechat/docs:
-    newFile: !uuid 'e2c99dda7f0f6dffce001385fa2eb7ada01bd3fd'
-    oldFile: !uuid 'd1209216814943de84b435910715144ca57e223a'
-  /vendor/w7corp/easywechat/docs/src:
-    newFile: !uuid '1833f9238cf33820815c0f5899923e0804242362'
-    oldFile: !uuid '57229fcaf3a24b6aa4e32310783529bd37cae1fe'
-  /vendor/w7corp/easywechat/docs/src/6.x:
-    newFile: !uuid '62a0e9f9c983c7bf2a028b33c65686be53d2361b'
-    oldFile: !uuid 'b029dbc8937d52d7db06f8a0b294ff8c36c6652a'
-  /vendor/w7corp/easywechat/docs/src/6.x/pay:
-    newFile: !uuid '59f05ef71468eeb4942cfa4cc6934a8d2663a157'
-    oldFile: !uuid '1f2f5c7ae48a7f24b8d7a3795a075de8f43e2d57'
-  /vendor/w7corp/easywechat/docs/src/6.x/pay/media.md:
-    newFile: !uuid '6db8d2fde32aef5e3b9a3bbf8599ba916243306e'
-    oldFile: null
-  /vendor/w7corp/easywechat/docs/src/6.x/sidebar.js:
-    newFile: !uuid '45617689e94ccfd5f56dd876c590ad446968b3d2'
-    oldFile: !uuid 'a2f062c2c090895953879726c178e5fd13c6f7a4'
-  /vendor/w7corp/easywechat/src:
-    newFile: !uuid '27a22041ab2d0bb13b2eae41e62e6a702b0cc82a'
-    oldFile: !uuid 'c582f075f9dff5b1620eb90b4a27d90a96c3376a'
-  /vendor/w7corp/easywechat/src/Kernel:
-    newFile: !uuid 'b84221cef0b5820a1191b94425dc54d0626d9bb5'
-    oldFile: !uuid '6a7585f10b623d2a5c2b234a40d4138da6e7babb'
-  /vendor/w7corp/easywechat/src/Kernel/Form:
-    newFile: !uuid 'eed12645261bb79d25d3da300dfe40d8bb2680ea'
-    oldFile: !uuid '7ac8d436a40d8fee238a9f9e2bb1fdab70675576'
-  /vendor/w7corp/easywechat/src/Kernel/Form/File.php:
-    newFile: !uuid '8237a66efeb13cc2c07792dbaf89a3739c22047f'
-    oldFile: !uuid '91ecef83f8622e9541f6492f83262caf8bed76d4'
-  /vendor/w7corp/easywechat/src/Kernel/Traits:
-    newFile: !uuid '864c8890e72ca929a966732291db047cf4060032'
-    oldFile: !uuid '231b201a97ff4e8f55e18090b8a32c9d1c0dde10'
-  /vendor/w7corp/easywechat/src/Kernel/Traits/InteractWithHandlers.php:
-    newFile: !uuid '336592168ccd1116385fde5136e343b3ee02e9e4'
-    oldFile: !uuid '7470a23296eb53cfc3f4966867c834dc765b672c'
-  /vendor/w7corp/easywechat/src/Pay:
-    newFile: !uuid '12437f829b1f799d01e61bd7c34aff67a94dc904'
-    oldFile: !uuid 'd11766686ca22c3b2094a47255bc0ec220be889c'
-  /vendor/w7corp/easywechat/src/Pay/Client.php:
-    newFile: !uuid 'ab549c14c03e0164eea515b7439e6fa8f3581ee2'
-    oldFile: !uuid '171f9ee1b48e79bb9a917c397ef106a11fb0ecc2'
-  /vendor/w7corp/easywechat/src/Pay/Signature.php:
-    newFile: !uuid 'c55043a9d09c7cf2b606645627f7e673bd4e5b0e'
-    oldFile: !uuid '73b4bc128a8dd201440b37518438136dc5b8c182'
-  /vendor/w7corp/easywechat/src/Work:
-    newFile: !uuid 'cbd080d49ae924b09fb64bb6356e058a927fa910'
-    oldFile: !uuid '0f0f60b7f7726f76a82b3065655dabdf56670757'
-  /vendor/w7corp/easywechat/src/Work/Application.php:
-    newFile: !uuid '3362a8d4d427d0a4bbc1283245b205c2498b582a'
-    oldFile: !uuid '982c64f76ee331b6a42cdcfc8cf67aa4a6e62508'
-gitCommitId: !uuid '4325732ae29d664ba9e692a203ade93934cb2350'
+  /base:
+    newFile: !uuid 'c25a218024fa6f694bd014dc1f11ef49f8321c97'
+    oldFile: !uuid '7977abbdad046475371b1e23f31f056edb7b2bf2'
+  /base/logic:
+    newFile: !uuid '984ee456fdf332767dd04eae79ab8c10a5b7be61'
+    oldFile: !uuid '711f8da49c9ec9af29f57ecf0487e926914b2102'
+  /base/logic/Upload.php:
+    newFile: !uuid '763b0df23d393d0f86aba1b54d91be2686236d95'
+    oldFile: !uuid '3a1adf2ccfd3fe8b0bf792b221405ca193ee1d9b'
+  /public:
+    newFile: !uuid '2fb1e080a96114d4d0514fd9afc4d922c4ab18db'
+    oldFile: !uuid '983f637dc76ced769163761f51e1f08c7640fc1a'
+  /public/common:
+    newFile: !uuid '47d0d7caa39b16f1a713da8e317f982ef1f3a36e'
+    oldFile: !uuid '91bf1f58f70f544490faf92a55ecc4140382d5a2'
+  /public/common/css:
+    newFile: !uuid '13678ce551063a779bf6c2f3150baaa693d3d877'
+    oldFile: !uuid 'f7e53ca41a94f9173578e744bf33807ae27b4215'
+  /public/common/css/ui.css:
+    newFile: !uuid '44d477167a6d53ff5d67c75f6fb14185addb6925'
+    oldFile: !uuid '0338094f478a4cc9bd2479c1857f1bab85ad1921'
+gitCommitId: !uuid '9924ab1e6d6494a24647919d0043924f8ebacf2d'
 renames: {
   }
-revisionId: 367
+revisionId: 368
