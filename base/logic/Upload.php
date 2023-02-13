@@ -15,7 +15,16 @@ use base\model\SystemAppsConfig;
 
 class Upload {
 
-    protected $rootpath;
+    /**
+     * 请求对象
+     * @var object
+     */
+    protected $request;
+
+    /**
+     * 读取上传配置
+     * @var array
+     */
     protected $config;
 
     public function __construct(Request $request) {
