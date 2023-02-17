@@ -15,7 +15,7 @@ class Ary
      * 多维数组中修改某个值
      * @param  array $arr 要处理的数组
      * @param callable $function($value,$key)
-     * @return array
+     * @return bool|array
      */
     public static function array_values_set(array $arr,callable $function)
     {
@@ -37,7 +37,7 @@ class Ary
      * @param array $arr 要处理的数组
      * @param array|string $appendkey
      * @param callable $function($value,$key)
-     * @return array
+     * @return bool|array
      */
     public static function array_values_append(array $arr,string|array $appendkey,callable $function)
     {
@@ -72,7 +72,7 @@ class Ary
         if(is_numeric($keys)){
             $array = array_values($array);
         }
-        $array = array_map('self::reform_keys', $array);
+        $array = array_map([self::class,'reform_keys'], $array);
         return $array;
     }
 
@@ -93,7 +93,7 @@ class Ary
     /**
      * 方法库-数组去除空值
      * @param string $arr  数组
-     * @return array
+     * @return bool|array
      */
     public static function array_remove_empty($arr, $trim = true)
     {

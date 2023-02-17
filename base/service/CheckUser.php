@@ -31,7 +31,7 @@ class CheckUser
     /**
      * 构造方法
      * @access public
-     * @param  App  $app  应用对象
+     * @param  App $app  应用对象
      */
     public function __construct(Request $request)
     {
@@ -43,7 +43,6 @@ class CheckUser
     }
 
     /**
-     * ##########################################
      * 判断是否登录
      * @access public
      */

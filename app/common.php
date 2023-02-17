@@ -150,13 +150,17 @@ function money($amount)
 
 /**
  * 获取唯一ID
- * @param int  $type 类型
- * @param int  $data 要计算的KEY数据
+ * @param int $type 类型
+ * @param int|string  $data 要计算的KEY数据
  * @param bool $number 是否返回数字
- * @return void
+ * @return string
  */
 function uuid(int $type = 0,$number = false,$data = '')
 {
+    if($type == 0){
+        $snowflake = new Snowflake;
+        return $data.$snowflake->id();
+    }
     switch ($type) {
         case 1: //基于时间
             $uuid = Uuid::uuid1();
@@ -173,21 +177,16 @@ function uuid(int $type = 0,$number = false,$data = '')
         case 5: //基于SHA1(不建议加密敏感数据)
             $uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $data);
             break;
-        default: //基于时间(订单号)
-            $snowflake = new Snowflake;
-            return $data.$snowflake->id();
-            break;
     }
     return $number ? $uuid->getInteger()->toString() : $uuid->toString();
 }
-
 
 /**
  *  唯一ID正逆向改变
  * @param int|string $id 改变的ID
  * @param bool $operation 是否解ID
  * @param int $length 是否返回数字
- * @return void
+ * @return int|string
  */
 function idcode($id,bool $operation = true ,int $length = 6)
 {
@@ -204,7 +203,7 @@ function idcode($id,bool $operation = true ,int $length = 6)
  * @param mixed   $var  返回的数据
  * @param string  $msg  返回提示语,如果是数组就自动代替未返回的参数
  * @param integer $code 状态码 200
- * @return \think\response\Json
+ * @return array
  */
 function apidata(int $code = 200, $msg = '',$var = [])
 {
