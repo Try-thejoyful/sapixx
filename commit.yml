@@ -2,31 +2,16 @@
 branches: {
   }
 fileChange:
-  /app:
-    newFile: !uuid '42dbd2ef588c6f2b8da7797fbc4a6966c4652aaa'
-    oldFile: !uuid '438c253eaa42b6c5c0f0ec53ce3a528b47c7a116'
-  /app/common.php:
-    newFile: !uuid 'bde1035906a78b1e72c6c188352285b195ff71d8'
-    oldFile: !uuid 'e7cb31e72a56e2787ae3ba90dea5b2537d497ae9'
   /base:
-    newFile: !uuid 'c61f73883fac450dc77d35367c8bfe59db50feba'
-    oldFile: !uuid 'c25a218024fa6f694bd014dc1f11ef49f8321c97'
-  /base/service:
-    newFile: !uuid '0d13bd5d2b32921a212ab57e7f4911f0fbbb1225'
-    oldFile: !uuid '961f40b4b6ffc30aa44697865c7ba8b4c1410d73'
-  /base/service/CheckUser.php:
-    newFile: !uuid '63a6cf7a6b83cdb1893a505e0b4ea8474251fe74'
-    oldFile: !uuid '9291db1492eecdb908af9c850dd626a9794af545'
-  /extend:
-    newFile: !uuid 'ee69b604fd4dfc9fe7e10a9ad9391f36ce4089e3'
-    oldFile: !uuid 'b2c9504a983e8a3a5d428e46faa90a1686b8fda5'
-  /extend/util:
-    newFile: !uuid '85fcd1aa27c02f55e79be7e734139efa82a9bde0'
-    oldFile: !uuid '563812035b04a1e74e856857f39d836af59160c6'
-  /extend/util/Ary.php:
-    newFile: !uuid '344bcb0cb740453fef3d4bc9fc7132a173273ce7'
-    oldFile: !uuid 'f58324ca5d6442afc44f7ea7a6bc0ca0d4dbb6b6'
-gitCommitId: !uuid '6eeb146098fe3a6d14b6a6afc7a4ead746dd1edf'
+    newFile: !uuid '93d0c8df4c5d19dbff999af05c391382b467fb00'
+    oldFile: !uuid 'c61f73883fac450dc77d35367c8bfe59db50feba'
+  /base/logic:
+    newFile: !uuid '069ce14eb14dc51777f78c83b99c5f9b58e8ded8'
+    oldFile: !uuid '984ee456fdf332767dd04eae79ab8c10a5b7be61'
+  /base/logic/Upload.php:
+    newFile: !uuid '1d936f89d583033e12a3b91b573353abf88e52f5'
+    oldFile: !uuid '763b0df23d393d0f86aba1b54d91be2686236d95'
+gitCommitId: !uuid '77471f5eb36b259e38962f162bf3cbc94ca42f82'
 renames: {
   }
-revisionId: 369
+revisionId: 370
