@@ -37,7 +37,7 @@ class Upload {
      * @param boolean $private
      * @param string $bucket
      * @param string $file
-     * @return void
+     * @return array
      */
     public function start($private = false,string $type = 'tenant',string $file = 'file'){
         if($type == 'admin'){
@@ -66,8 +66,18 @@ class Upload {
                 abort(403,'未找到上传资源');
             }
             validate(['file' => ['fileSize' => $this->config['filesize']*1024*1024,'fileExt'  => $this->config['fileext'],'fileMime' => $this->config['filemime']]])->check(['file' => $files]);
-            $result  = Filesystem::disk($uploadDriver)->putFile($bucket,$files);
-            return ['url' => ($uploadConfig['url']??'').'/'.str_replace('\\','/',$result)];
+            $result = Filesystem::disk($uploadDriver)->putFile($bucket,$files);
+            //返回上传信息
+            $fileinfo  = pathinfo($result);
+            $data['full_path'] = str_replace('\\','/',$result);
+            $data['name']      = $_FILES[$file]['name'];
+            $data['type']      = $_FILES[$file]['type'];
+            $data['size']      = $_FILES[$file]['size'];
+            $data['url']       = ($uploadConfig['url']??'').'/'.$data['full_path'];
+            $data['basename']  = $fileinfo['basename'];
+            $data['extension'] = $fileinfo['extension'];
+            $data['driver']    = $type;
+            return $data;
         }catch (ValidateException $e) {
             exitjson(403,$e->getError());
         } catch (\Exception $e) {
@@ -80,24 +90,33 @@ class Upload {
      * @param boolean $private
      * @param string $bucket
      * @param string $file
-     * @return void
+     * @return array
      */
-    public function local(){
+    public function local(string $file = 'file'){
         $appname = ($this->request->app?$this->request->app->appname:'storage');
         $apps_id = $this->request->apps?'/'.idcode($this->request->apps->id,false):'';
         $bucket  = $appname.$apps_id;
         $uploadConfig = $this->config['disks']['public'];
-        if(empty($uploadConfig )){
+        if(empty($uploadConfig)){
             exitjson(403,'未找到配置参数');
         }
         try {
-            $files = $this->request->file('file');
+            $files = $this->request->file($file);
             if(empty($files)){
                 abort(403,'未找到上传资源');
             }
             validate(['file' => ['fileSize' => $this->config['filesize']*1024*1024,'fileExt'  => $this->config['fileext'],'fileMime' => $this->config['filemime']]])->check(['file' => $files]);
             $result  = Filesystem::disk('public')->putFile($bucket,$files);
-            return ['url' => ($uploadConfig['url']??'').'/'.str_replace('\\','/',$result)];
+            $fileinfo  = pathinfo($result);
+            $data['full_path'] = str_replace('\\','/',$result);
+            $data['name']      = $_FILES[$file]['name'];
+            $data['type']      = $_FILES[$file]['type'];
+            $data['size']      = $_FILES[$file]['size'];
+            $data['url']       = ($uploadConfig['url']??'').'/'.$data['full_path'];
+            $data['basename']  = $fileinfo['basename'];
+            $data['extension'] = $fileinfo['extension'];
+            $data['driver']    = 'public';
+            return $data;
         }catch (ValidateException $e) {
             exitjson(403,$e->getError());
         } catch (\Exception $e) {
