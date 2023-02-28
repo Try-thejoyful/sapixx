@@ -177,6 +177,9 @@ function uuid(int $type = 0,$number = false,$data = '')
         case 5: //基于SHA1(不建议加密敏感数据)
             $uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $data);
             break;
+        default:
+            $uuid = Uuid::uuid7();
+            break;
     }
     return $number ? $uuid->getInteger()->toString() : $uuid->toString();
 }

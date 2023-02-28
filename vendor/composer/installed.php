@@ -398,18 +398,18 @@
             'dev_requirement' => false,
         ),
         'ramsey/uuid' => array(
-            'pretty_version' => '4.6.0',
-            'version' => '4.6.0.0',
+            'pretty_version' => '4.7.3',
+            'version' => '4.7.3.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../ramsey/uuid',
             'aliases' => array(),
-            'reference' => 'ad63bc700e7d021039e30ce464eba384c4a1d40f',
+            'reference' => '433b2014e3979047db08a17a205f410ba3869cf2',
             'dev_requirement' => false,
         ),
         'rhumsaa/uuid' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.6.0',
+                0 => '4.7.3',
             ),
         ),
         'symfony/cache' => array(
