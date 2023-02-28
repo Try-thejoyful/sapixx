@@ -277,19 +277,12 @@ abstract class PDOConnection extends Connection
     public function fieldCase(array $info): array
     {
         // 字段大小写转换
-        switch ($this->attrCase) {
-            case PDO::CASE_LOWER:
-                $info = array_change_key_case($info);
-                break;
-            case PDO::CASE_UPPER:
-                $info = array_change_key_case($info, CASE_UPPER);
-                break;
-            case PDO::CASE_NATURAL:
-            default:
-                // 不做转换
-        }
-
-        return $info;
+        return match ($this->attrCase) {
+            PDO::CASE_LOWER =>  array_change_key_case($info),
+            PDO::CASE_UPPER =>  array_change_key_case($info, CASE_UPPER),
+            PDO::CASE_NATURAL =>    $info,
+            default         =>  $info,
+        };
     }
 
     /**
@@ -1315,6 +1308,10 @@ abstract class PDOConnection extends Connection
 
             if (str_contains($column, '.')) {
                 [$alias, $column] = explode('.', $column);
+            }
+
+            if (str_contains($column, '->')) {
+                $column = $this->builder->parseKey($query, $column);
             }
 
             $result = array_column($resultSet, $column, $key);

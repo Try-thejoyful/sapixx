@@ -650,12 +650,12 @@
             'dev_requirement' => false,
         ),
         'topthink/think-orm' => array(
-            'pretty_version' => 'v3.0.3',
-            'version' => '3.0.3.0',
+            'pretty_version' => 'v3.0.6',
+            'version' => '3.0.6.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../topthink/think-orm',
             'aliases' => array(),
-            'reference' => '6bf1b41030b7d9ed98aa37323132c9a9563e9ffc',
+            'reference' => 'c6929166edc93f1692e90981a7e0d01b22a59926',
             'dev_requirement' => false,
         ),
         'topthink/think-template' => array(
@@ -677,12 +677,12 @@
             'dev_requirement' => false,
         ),
         'w7corp/easywechat' => array(
-            'pretty_version' => '6.10.0',
-            'version' => '6.10.0.0',
+            'pretty_version' => '6.11.1',
+            'version' => '6.11.1.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../w7corp/easywechat',
             'aliases' => array(),
-            'reference' => '558a58fd37e961027a5f81164feddc13b60362a3',
+            'reference' => 'a0eead024a96c2158884cf36761941e95a7b1073',
             'dev_requirement' => false,
         ),
         'yansongda/pay' => array(

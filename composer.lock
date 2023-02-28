@@ -4147,16 +4147,16 @@
         },
         {
             "name": "topthink/think-orm",
-            "version": "v3.0.3",
+            "version": "v3.0.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/top-think/think-orm.git",
-                "reference": "6bf1b41030b7d9ed98aa37323132c9a9563e9ffc"
+                "reference": "c6929166edc93f1692e90981a7e0d01b22a59926"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/top-think/think-orm/zipball/6bf1b41030b7d9ed98aa37323132c9a9563e9ffc",
-                "reference": "6bf1b41030b7d9ed98aa37323132c9a9563e9ffc",
+                "url": "https://api.github.com/repos/top-think/think-orm/zipball/c6929166edc93f1692e90981a7e0d01b22a59926",
+                "reference": "c6929166edc93f1692e90981a7e0d01b22a59926",
                 "shasum": ""
             },
             "require": {
@@ -4196,9 +4196,9 @@
             ],
             "support": {
                 "issues": "https://github.com/top-think/think-orm/issues",
-                "source": "https://github.com/top-think/think-orm/tree/v3.0.3"
+                "source": "https://github.com/top-think/think-orm/tree/v3.0.6"
             },
-            "time": "2023-02-07T05:47:35+00:00"
+            "time": "2023-02-24T04:13:06+00:00"
         },
         {
             "name": "topthink/think-template",
@@ -4284,16 +4284,16 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.10.0",
+            "version": "6.11.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/w7corp/easywechat.git",
-                "reference": "558a58fd37e961027a5f81164feddc13b60362a3"
+                "reference": "a0eead024a96c2158884cf36761941e95a7b1073"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/558a58fd37e961027a5f81164feddc13b60362a3",
-                "reference": "558a58fd37e961027a5f81164feddc13b60362a3",
+                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/a0eead024a96c2158884cf36761941e95a7b1073",
+                "reference": "a0eead024a96c2158884cf36761941e95a7b1073",
                 "shasum": ""
             },
             "require": {
@@ -4303,7 +4303,7 @@
                 "ext-openssl": "*",
                 "ext-simplexml": "*",
                 "ext-sodium": "*",
-                "monolog/monolog": "^2.2",
+                "monolog/monolog": "^2.2|^3.0",
                 "nyholm/psr7": "^1.5",
                 "nyholm/psr7-server": "^1.0",
                 "overtrue/socialite": "^3.5.4|^4.0.1",
@@ -4372,7 +4372,7 @@
             ],
             "support": {
                 "issues": "https://github.com/w7corp/easywechat/issues",
-                "source": "https://github.com/w7corp/easywechat/tree/6.10.0"
+                "source": "https://github.com/w7corp/easywechat/tree/6.11.1"
             },
             "funding": [
                 {
@@ -4380,7 +4380,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2022-11-28T14:35:59+00:00"
+            "time": "2023-02-17T10:13:40+00:00"
         },
         {
             "name": "yansongda/pay",
