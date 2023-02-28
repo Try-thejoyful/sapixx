@@ -39,6 +39,8 @@ class Index extends BaseController
         $view['dom']       = extension_loaded('dom')?'check-lg' : 'x-lg';
         $view['fileinfo']  = extension_loaded('fileinfo') ?'check-lg':'x-lg';
         $view['sodium']    = extension_loaded('sodium') ?'check-lg':'x-lg';
+        $view['gmp']       = extension_loaded('gmp') ?'check-lg':'x-lg';
+        $view['bcmath']    = extension_loaded('bcmath') ?'check-lg':'x-lg';
         $view['config']    = is_writable(PATH_TOOT.'config')?'check-lg': 'x-lg';
         $view['runtime']   = is_writable(PATH_RUNTIME)?'check-lg': 'x-lg';
         $view['res']       = is_writable(PATH_RES)?'check-lg' : 'x-lg';
