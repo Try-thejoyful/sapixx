@@ -32,8 +32,6 @@ http://www.sapixx.com
 - 支持完善的会员帐号体系,和无限极会员层级管理；
 - 租户同时购买授权无数个产品应用
 
-![特点](https://www.sapixx.com/res/index.png)
-
 ![后台截图1](https://www.sapixx.com/res/sapixx1.png)
 
 ![后台截图2](https://www.sapixx.com/res/sapixx2.png)
