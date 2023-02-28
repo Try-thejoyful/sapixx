@@ -2,70 +2,25 @@
 branches: {
   }
 fileChange:
-  /app:
-    newFile: !uuid '6807e4bd90ddc0117fa1d2835ca8ae1ecac93451'
-    oldFile: !uuid '42dbd2ef588c6f2b8da7797fbc4a6966c4652aaa'
-  /app/common.php:
-    newFile: !uuid '6b235ce470ecf883d793669190435387d193a43e'
-    oldFile: !uuid 'bde1035906a78b1e72c6c188352285b195ff71d8'
-  /composer.lock:
-    newFile: !uuid 'c73e564ffaa4240f0f6e49915b84c936967d5bd9'
-    oldFile: !uuid 'c4c2e776e0d880f1e8c2d9fc232309c32d428f38'
-  /vendor:
-    newFile: !uuid 'e7aaddfacd443d15907dbedd41979f1848083497'
-    oldFile: !uuid '7c871c7f78847fcc4307aa7cba3cef66f392b617'
-  /vendor/composer:
-    newFile: !uuid '1df491b0d9b6146f06a702225aa8e1353ffa4326'
-    oldFile: !uuid '57cca67dadcc69390da6237389d9ad7a79a8e930'
-  /vendor/composer/autoload_files.php:
-    newFile: !uuid 'b6fb67d62a5b7b2bcaf4767e953d4c60a32b51f2'
-    oldFile: !uuid 'f54afc59e1cdc468e3aabacd66f7ff76169c6a95'
-  /vendor/composer/autoload_static.php:
-    newFile: !uuid '19d78917c4777838caf66c2acde4e351910d1e8a'
-    oldFile: !uuid 'c58e545f4a69a379ae24ddb4b4ea87685db36574'
-  /vendor/composer/installed.json:
-    newFile: !uuid '8bd321e4c71333f21f7b6e3f76ad176a0891533e'
-    oldFile: !uuid '4c51f5e62f91240171ba8c0911ad85f9e54bcc6d'
-  /vendor/composer/installed.php:
-    newFile: !uuid 'af5c6d501ae26c70fc4cbb9fd823becbb5e6ba70'
-    oldFile: !uuid '17c36e67acbac56975bcdb51ff0bdac44c96c6e0'
-  /vendor/ramsey:
-    newFile: !uuid 'f2f7b9464b79094ed11381f6f73412929e6b2f9a'
-    oldFile: !uuid 'b9ce8f163ac6ae008ee66e050ccc752c0326a2e9'
-  /vendor/ramsey/uuid:
-    newFile: !uuid '0d36f85159a10c19eb85e284c96108439bd5b7d9'
-    oldFile: !uuid '3a5ffec7c8d88aa8c4adccc6021efd80ff293b48'
-  /vendor/ramsey/uuid/LICENSE:
-    newFile: !uuid '5b2acc5b783e7df4bd9ae06292a81a30dd689e9f'
-    oldFile: !uuid '2e8ef166d2ea6c57117cfbe9936982a967f7e509'
-  /vendor/ramsey/uuid/README.md:
-    newFile: !uuid '0db8149593bd4ddb45a99e906b1b2f364b167a23'
-    oldFile: !uuid '1862569fd7bccd8a71911faab131abb756ad71c1'
-  /vendor/ramsey/uuid/composer.json:
-    newFile: !uuid '86bccac1dd97f4f1f8a69cdf6af5911642d74be6'
-    oldFile: !uuid '74490af72d1811bf64bb4f984477cb182a528030'
-  /vendor/ramsey/uuid/src:
-    newFile: !uuid 'd8fc1eaf3bca6d65bca2b73427927e8fad892a8c'
-    oldFile: !uuid 'b4f05db9741072adab7dc190d65e66fc21de4603'
-  /vendor/ramsey/uuid/src/Provider:
-    newFile: !uuid '7b804f2dd951c2191da92dcb409147615c904077'
-    oldFile: !uuid 'd6be2ca4f52a9f49eacbeb13f26338792e1e0d8a'
-  /vendor/ramsey/uuid/src/Provider/Node:
-    newFile: !uuid 'd0dd0a726b6052dc650238205733ba83637ef73f'
-    oldFile: !uuid '3d3b9c6f58d5e73c6a753cbfa43f762f24919b12'
-  /vendor/ramsey/uuid/src/Provider/Node/SystemNodeProvider.php:
-    newFile: !uuid 'a03c93b4d0a49a2d43f9a189f389c92ef3e8b07f'
-    oldFile: !uuid 'd0a1e697f9850516c0f01f94c7273aad4a36ff20'
-  /vendor/ramsey/uuid/src/Uuid.php:
-    newFile: !uuid '6fb1e5b75e5d5ae9a453bf0488c961d8a9cf42c4'
-    oldFile: !uuid '144a7a041636b7dd1be9785bbae679a8d6f9ff27'
-  /vendor/ramsey/uuid/src/UuidFactory.php:
-    newFile: !uuid '1b06ea6ed8fb54ed69e89f13bf7eec8451c2f518'
-    oldFile: !uuid 'fae8fbbd7d5ed617b1b75a54c937d7b34e965c45'
-  /vendor/services.php:
-    newFile: !uuid '4d6278df1c438c35023626f7c8d15f3ada2127a2'
-    oldFile: !uuid '08f9f69415ce6e053583162d17767019dfecb240'
-gitCommitId: !uuid '10c4c05cc739c45a35938ebe717f14467afc9480'
+  /platform:
+    newFile: !uuid '07cf667cf98cc04ece8093c5b7bdc89a21338870'
+    oldFile: !uuid '7e130b71fedec63774bdd9b01e9082bfe854dacc'
+  /platform/install:
+    newFile: !uuid '7ea0bed76a9ce57fa26b40ccc98bfa3ce39ea778'
+    oldFile: !uuid '441ef9ac683c687af14778d6c54b48632f99bd05'
+  /platform/install/controller:
+    newFile: !uuid 'f5f647f91102b111f8ef39747598ea88a8511109'
+    oldFile: !uuid '515ada4b55ba3f63b916e25b9c4ba27717ec7afc'
+  /platform/install/controller/Index.php:
+    newFile: !uuid '8f912d7644f576c2f7fd755b1b449d16e5b65809'
+    oldFile: !uuid '10eaaf0c1c208d9bd4d31b2b574df874dd501ded'
+  /platform/install/view:
+    newFile: !uuid '2dd16ad1a83038f72de97897610348426cb425b7'
+    oldFile: !uuid 'fbb12dc12c35e40e34f73eeeb068b9091483d898'
+  /platform/install/view/index.html:
+    newFile: !uuid '316bad6602758f5d1f6ec6ba68b1278b4d92c97c'
+    oldFile: !uuid 'a72acaa152a340fdad4d9b650d8db3f173c67210'
+gitCommitId: !uuid '1cdd909d507c8939fa5a215e2023f73bbc24de94'
 renames: {
   }
-revisionId: 373
+revisionId: 374
