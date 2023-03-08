@@ -15,7 +15,7 @@ class BaseModel extends \think\Model
     /**
      * 小程序查询条件
      * @param integer $apps_id
-     * @return void
+     * @return object
      */
     public function scopeApps($query,int $apps_id = 0)
     {
@@ -25,7 +25,7 @@ class BaseModel extends \think\Model
     /**
      * 租户查询条件
      * @param integer $apps_id
-     * @return void
+     * @return object
      */
     public function scopeTenant($query,int $tenant_id = 0)
     {
@@ -35,7 +35,7 @@ class BaseModel extends \think\Model
     /**
      * 注册用户查询条件(请确保应用表中有UID字段再使用)
      * @param integer $uid
-     * @return void
+     * @return object
      */
     public function scopeUid($query, int $uid = 0)
     {
@@ -45,7 +45,7 @@ class BaseModel extends \think\Model
     /**
      * 插件查询条件(请确保应用表中有plugin_id字段再使用)
      * @param integer $uid
-     * @return void
+     * @return object
      */
     public function scopePlugin($query, int $plugin_id)
     {
@@ -58,7 +58,7 @@ class BaseModel extends \think\Model
      * @param float   $lng 经
      * @param float   $lat 纬 
      * @param integer $km  范围距离
-     * @return void
+     * @return object
      */
     public function scopeLbs($query,$lng = 0,$lat = 0,$km = 2)
     {
@@ -68,7 +68,7 @@ class BaseModel extends \think\Model
     /**
      * 一对一关联
      * 管理查询前台登录用户信息(请确保应用表中有UID字段再使用)
-     * @return void
+     * @return object
      */
     public function user(){
         return $this->hasOne('base\model\SystemUser','id','uid')->field(['id','apps_id','invite_code','phone','nickname','face'])->append(['as_phone']);

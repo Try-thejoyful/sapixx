@@ -10,5 +10,19 @@ namespace base;
 
 class WechatController extends BaseController
 {
+    //定义默认中间件
     protected $middleware = ['wechat'];
+    //在子控制器中定义中间件
+    protected $middlewares = [];
+
+    /**
+     * 初始化
+     * @return void
+     */
+    protected function initialize(){
+        //在子控制器中定义中间件
+        if(!empty($this->middlewares)){
+            $this->middleware = array_merge($this->middleware,$this->middlewares);
+        }
+    }
 }

@@ -65,7 +65,6 @@ class ApiController extends BaseController
 
     /**
      * 强制验证当前访问的控制器方法method
-     * @throws BaseException
      */
     private function checkMethodRules(): void
     {

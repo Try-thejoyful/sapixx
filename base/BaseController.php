@@ -131,7 +131,7 @@ abstract class BaseController
         // 定义是否为cgi
         defined('IS_CGI') or define('IS_CGI', $this->request->isCgi());
         // 控制器名称
-        defined('APP_NAME') or define('APP_NAME', app('http')->getName());
+        defined('APP_NAME') or define('APP_NAME', $this->app->http->getName());
         // 定义控制器名
         defined('CTRL_NAME') or define('CTRL_NAME', $this->request->controller());
         // 定义操作方法名
@@ -144,7 +144,6 @@ abstract class BaseController
      * 控制器中添加中间件
      * @param string|object $middleware
      * @param ...$params
-     * @return objcet
      */
     protected function middleware($middleware, ...$params)
     {

@@ -16,8 +16,8 @@
                         success: (rel) => {
                             switch (rel.code) {
                                 case 200://提示并跳转或静默
-                                    parent.layer.close(index);
                                     parent.layer.toast(rel.message, {'skin': 'success'});
+                                    parent.layer.close(index);
                                     if (rel.hasOwnProperty('is_parent') && rel.is_parent == true) {
                                         true == rel.hasOwnProperty('url') && parent.window.location.replace(rel.url);
                                     } else {
@@ -28,11 +28,11 @@
                                     parent.layer.close(index);
                                     break;
                                 case 302://跳转
-                                    parent.layer.close(index);
                                     if (rel.hasOwnProperty('is_parent') && rel.is_parent == true) {
-                                        rel.hasOwnProperty('url') ? parent.window.location.replace(rel.url):parent.window.location.reload();
+                                        parent.layer.close(index);
+                                        rel.hasOwnProperty('url') ? parent.window.location.replace(rel.url) : parent.window.location.reload();
                                     } else {
-                                        rel.hasOwnProperty('url') ? window.location.replace(rel.url):window.location.reload();
+                                        rel.hasOwnProperty('url') ? window.location.replace(rel.url) : window.location.reload();
                                     }
                                     break;
                                 default://失败
