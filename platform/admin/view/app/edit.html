@@ -6,7 +6,7 @@
 </style>
 {/block}
 {block name='main'}
-<div class="card" x-data="{title:'{$info.title??''}',about:'{$info.about??($info.config.about??'')}'}">
+<div class="card" x-data="editApp()">
     <div class="card-header">
         <div class="tile tile-centered">
             <div class="tile-icon w70 h70">
@@ -14,7 +14,7 @@
                 <button type="button" class="btn btn-sm" id="logo" gray icon><i class="icon bi-pencil"></i></button>
             </div>
             <div class="tile-content">
-                <div class="text-dark"><sapn x-text="title">{$info.title??'应用名称'}</sapn> <span class="text-tiny">v{$info.config.var??'1.0.0'}</span></div>
+                <div class="text-dark"><sapn x-text="title">{$info.title??'应用名称'}</sapn><span class="text-tiny ml-4">v{$info.config.var??'1.0.0'}</span></div>
                 <div class="text-gray" x-text="about">{$info.about??($info.config.about??'应用简介')}</div>
             </div>
         </div>
@@ -23,11 +23,23 @@
         <form id="form" action="{:url('app/edit')}">
             <input type="hidden" name="logo" value="{$info.logo??''}"/>
             <input type="hidden" name="id" value="{$info.id??0}" />
+            {if empty($info.id)}
             <div class="form-group">
-                <label class="form-label">应用目录 <span class="text-gray text-tiny">禁止修改</span></label>
+                <label class="form-label">分布式应用<span class="text-gray text-tiny ml-4">创建后禁止修改</span></label>
+                <div class="form-group"><label class="form-switch"><input name="is_cloud" type="checkbox" value="1" @click="cloud"><i class="form-icon"></i> 非部署在系统内的应用</label></div>
+            </div> 
+            {/if}
+            <div class="form-group" x-show="!is_cloud">
+                <label class="form-label">应用目录<span class="text-gray text-tiny ml-4">禁止修改</span></label>
                 <div class="input-group">
                     <label class="input-addon">{$path} /</label>
-                    <input name="appname" class="form-input" data-rule="required;letters" type="text" value="{$info.appname??''}" {$info.id?'disabled':''}>
+                    <input name="appname" class="form-input" data-rule="required;letters" type="text" value="{$info.appname??''}" {$info.id?'disabled':''} x-model="appname">
+                </div>
+            </div>
+            <div class="form-group" x-show="is_cloud">
+                <label class="form-label">通信地址UR<span class="text-gray text-tiny ml-8">请填写完整的通知URL地址</span></label>
+                <div class="input-group">
+                    <input class="form-input" data-rule="url" type="text" name="cloud_url" value="{$info->cloud_url?:''}" /> 
                 </div>
             </div>
             <div class="form-group">
@@ -85,5 +97,15 @@ Do('form','upload',function () {
     });
     $('#theme').multUpload({uri:upload});
 });
+function editApp(){return {
+    title:'{$info.title??""}',
+    about:'{$info.about??($info.config.about??"")}',
+    appname:'{$info.appname??""}',
+    is_cloud:{$info.is_cloud?1:0},
+    cloud(){
+        this.is_cloud = !this.is_cloud
+        this.appname = this.is_cloud?'cloud':''
+    }
+}}
 </script> 
 {/block}

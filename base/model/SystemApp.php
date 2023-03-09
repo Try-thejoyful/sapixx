@@ -107,21 +107,21 @@ class SystemApp extends BaseModel{
      * @param  array $param 
      */
     public static function edit(array $param){
-        $data['title']         = $param['title'];
-        $data['logo']          = $param['logo']??'';
-        $data['about']         = $param['about']??'';
-        $data['expire_day']    = $param['expire_day']??7;
-        $data['price']         = $param['price']??0;
-        $data['qrcode']        = $param['qrcode']??'';
-        $data['theme']         = $param['theme']??[];
-        $data['update_time']   = time();
+        $data['title']       = $param['title'];
+        $data['logo']        = $param['logo']??'';
+        $data['about']       = $param['about']??'';
+        $data['expire_day']  = $param['expire_day']??7;
+        $data['price']       = $param['price']??0;
+        $data['qrcode']      = $param['qrcode']??'';
+        $data['theme']       = $param['theme']??[];
+        $data['cloud_url']   = $param['cloud_url']??'';
+        $data['update_time'] = time();
         if(isset($param['id']) && $param['id'] > 0){
             $data['id'] = $param['id'];
             return self::update($data);
         }else{
             $data['appname']     = strtolower($param['appname']);
             $data['create_time'] = time();
-            $data['apps_id']     = $param['apps_id']??0;
             $data['is_cloud']    = $param['is_cloud']??0;
             return self::create($data);
         }

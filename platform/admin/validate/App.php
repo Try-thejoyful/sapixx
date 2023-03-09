@@ -15,6 +15,8 @@ class App extends Validate
     protected $rule = [
         'id'         => 'require|number',
         'sort'       => 'require|number',
+        'is_cloud'   => 'require|integer|in:0,1',
+        'cloud_url'  => 'url',
         'appname'    => 'require|alphaNum',
         'title'      => 'require',
         'logo'       => 'require',
@@ -22,10 +24,11 @@ class App extends Validate
         'expire_day' => 'require|number',
         'price'      => 'require|float',
     ];
-
     protected $message = [
         'id'         => 'ID丢失',
         'sort'       => '排序必须填写',
+        'is_cloud'   => '应用类型不正确',
+        'cloud_url'  => '通信地址输入不正确',
         'appname'    => '目录只能填写字母',
         'title'      => '名称必须填写',
         'logo'       => 'Logo必须设置',
@@ -36,7 +39,7 @@ class App extends Validate
 
     protected $scene = [
         'sort'    => ['id','sort'],
-        'edit'    => ['id','title','about','expire_day','price'],
+        'edit'    => ['id','is_cloud','cloud_url','title','about','expire_day','price'],
         'install' => ['logo','appname','title','about','expire_day','price'],
         'plugin'  => ['logo','appname','title','logo','about','price'],
     ];

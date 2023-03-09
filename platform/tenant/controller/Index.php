@@ -26,7 +26,9 @@ class Index extends Common
     public function index()
     {
         $view['is_siderbar'] = false;
+        $view['is_full']     = false;
         if($this->request->apps){
+            $view['is_full'] = empty(app('configs')->tenant($this->request->app->appname))?true:false;
             if(empty(app('configs')->siderbar($this->request->app->appname))){
                 $plugin = SystemPlugin::whereFindInSet('app_ids',$this->request->app->id)->field('id,title,appname')->select();
                 if(!$plugin->isEmpty()){

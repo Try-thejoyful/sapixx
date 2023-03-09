@@ -38,7 +38,7 @@ class InitApp
      * 系统应用
      * @var array
      */
-    protected $sysapp    = ['admin','tenant','apis','install','index','cloud','cloudbox'];
+    protected $sysapp    = ['admin','tenant','apis','install','index','cloud'];
 
     /**
      * 禁止应用名称

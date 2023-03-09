@@ -8,7 +8,7 @@ return [
     'var'                => '2.0.0',
     //是否微信开发平台应用 
     'is_open_wechat'     => false,
-    //is_open_wechat设置为true 必须设置本项未开放平台平台模板ID
+    //is_open_wechat设置为true 必须设置本项为开放平台平台模板ID
     'open_wechat_tpl_id' => 1,
     //是否有管理端
     'is_admin'           => true,

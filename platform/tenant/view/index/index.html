@@ -28,8 +28,8 @@
             </div>
         </div>
     </div>
-    <div id="menu" class="scrollbar"></div>
-    <div id="iframeBody"><iframe title="body" id="iframe" name="iframe" src="{:url('tenant/index/welcome')}"></iframe></div>
+    <div id="menu" class="scrollbar {$is_full?'d-none':''}"></div>
+    <div id="{$is_full?'fulliframe':'iframeBody'}"><iframe title="body" id="iframe" name="iframe" src="{:url('tenant/index/welcome')}"></iframe></div>
 </div>
 {/block}
 {block name="js"}

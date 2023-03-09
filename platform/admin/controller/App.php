@@ -50,6 +50,8 @@ class App extends Common{
         if(IS_AJAX){
             $data = [
                 'id'         => $this->request->param('id/d',0),
+                'is_cloud'   => $this->request->param('is_cloud/d',0),
+                'cloud_url'  => $this->request->param('cloud_url/s'),
                 'appname'    => $this->request->param('appname/s'),
                 'title'      => $this->request->param('title/s'),
                 'logo'       => $this->request->param('logo',''),
@@ -61,7 +63,29 @@ class App extends Common{
             ];
             $this->validate($data,$data['id']?'App.edit':'App.install');
             if(isset(array_flip(FORBIDEN)[$data['appname']])){
-                return enjson(403,$data['appname'].'应用名禁止用');
+                return enjson(403,$data['appname'].'为禁止创建目录名称');
+            }
+            if($data['id']){
+                $is_update_app = SystemApp::where(['id' => $data['id']])->find();
+                if(!$is_update_app){
+                    return enjson(403,'未找到应用');
+                }
+                if($is_update_app->is_cloud && empty($data['cloud_url'])){
+                    return enjson(403,'通信地址URL必须填写');
+                }
+                $data['is_cloud'] = $is_update_app->is_cloud;
+            }else{
+                if($data['is_cloud']){
+                    if(empty($data['cloud_url'])){
+                        return enjson(403,'通信地址URL必须填写');
+                    }
+                    $data['appname'] = 'cloud';
+                }else{
+                    $is_create_app = SystemApp::where(['appname'=>strtolower($data['appname'])])->find();
+                    if($is_create_app){
+                        return enjson(403,'禁止安装相同的应用目录');
+                    }
+                }
             }
             SystemApp::edit($data);
             return enjson(200,['url' => (string)url('app/index')]);
@@ -162,29 +186,33 @@ class App extends Common{
         try {
             $appname  = $this->request->param('appname');
             if(empty($appname)){
-                return enjson(0,'安装应用未找到');
+                return enjson(403,'安装应用未找到');
             }
             if(isset(array_flip(FORBIDEN)[$appname])){
                 return enjson(403,$appname.'为禁止创建目录名称');
             }
+            $is_create_app = SystemApp::where(['appname' => strtolower($appname)])->find();
+            if($is_create_app){
+                return enjson(403,'禁止安装相同的应用目录');
+            }
             $app_path = (isset(array_flip(SYSAPP)[$appname])?PATH_SAPIXX:PATH_APP).$appname.DS; //应用路径
             if(!is_dir($app_path)){
-                return enjson(0,'未找到安装应用路径');
+                return enjson(403,'未找到安装应用路径');
             }
             $param = $this->app->configs->version($appname);
             if(empty($param)){
-                return enjson(0,'未找到应用配置信息');
+                return enjson(403,'未找到应用配置信息');
             }
             if (!Dir::isDirs(PATH_STATIC)) {
-                return enjson(0,'静态资源static目录权限不足');
+                return enjson(403,'静态资源static目录权限不足');
             }
             $static_dir = PATH_STATIC.$appname.DS;
             if (file_exists($static_dir.'install.lock')) {
-                return enjson(0,'请删除[public/static/'.$appname.'/install.lock]锁文件再安装');
+                return enjson(403,'请删除[public/static/'.$appname.'/install.lock]锁文件再安装');
             }
             $app = SystemApp::column('appname');
             if(in_array($appname,$app)){
-                return enjson(0,'应用已安装,禁止重复安装');
+                return enjson(403,'应用已安装,禁止重复安装');
             }
             //插入数据
             $data = [
@@ -200,7 +228,7 @@ class App extends Common{
             if (file_exists($install_sql)) {
                 //创建静态资源
                 if(!Dir::mkdirs($static_dir)){
-                    return enjson(0,'静态资源目录创建失败');
+                    return enjson(403,'静态资源目录创建失败');
                 }
                 //复制资源到静态目录
                 $static = $app_path.'package'.DS.'static';
@@ -217,10 +245,10 @@ class App extends Common{
                 SystemApp::edit($data);
                 return enjson(200,'应用安装成功');
             }else{
-                return enjson(0,'未找到数据库脚本');
+                return enjson(403,'未找到数据库脚本');
             }
         } catch (Exception $e) {
-            return enjson(0,$e->getMessage());
+            return enjson(403,$e->getMessage());
         }
     }
 }
