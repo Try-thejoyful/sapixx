@@ -224,6 +224,8 @@ CREATE TABLE `ai_system_app` (
   `qrcode` varchar(255) DEFAULT NULL,
   `is_lock` tinyint(1) DEFAULT '0',
   `sort` int(11) DEFAULT '0',
+  `apps_id` int(11) DEFAULT '0',
+  `is_cloud` tinyint(1) DEFAULT '0',
   `create_time` int(11) DEFAULT NULL,
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)

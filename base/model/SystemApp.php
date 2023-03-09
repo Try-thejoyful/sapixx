@@ -121,6 +121,8 @@ class SystemApp extends BaseModel{
         }else{
             $data['appname']     = strtolower($param['appname']);
             $data['create_time'] = time();
+            $data['apps_id']     = $param['apps_id']??0;
+            $data['is_cloud']    = $param['is_cloud']??0;
             return self::create($data);
         }
     }

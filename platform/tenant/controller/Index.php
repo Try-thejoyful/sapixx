@@ -67,7 +67,9 @@ class Index extends Common
     public function menu($menu = 'tenant')
     {
         try {
+
             if($this->request->apps){
+
                 $plugin_name = '';
                 $is_siderbar = strpos($menu,'plugin_') === 0?true:false;
                 if($is_siderbar){
@@ -76,7 +78,8 @@ class Index extends Common
                 }else{
                     $menu = (empty($menu) || $menu == 'tenant')?'tenant':'tenant_'.$menu; 
                 }
-                if($this->request->tenant->is_manage){
+                $version = $this->app->configs->version($this->request->app->appname);
+                if(empty($version['is_setting']) && $this->request->tenant->is_manage){
                     if($menu == 'tenant_plugin'){ //扩展
                         $menus = array_merge($this->pluginMneu($plugin_name),$plugin_name?[]:config('tenant_plugin'));
                     }else{

@@ -19,7 +19,7 @@
             <th class="w80 text-center">应用接入</th>
             <th class="w60 text-right">体验</th>
             <th class="w80 text-right">价格/年</th>
-            <th class="w60">状态</th>
+            <th class="w80">状态</th>
             <th class="w80">操作</th>
         </tr>
     </thead>
@@ -40,7 +40,7 @@
             <td class="text-right">0天</td>
             <td class="text-right"><span class="widget-price text-dark">0.00</span></td>
             <td><span class="status status-warning">待安装</span></td>
-            <td><a class="btn install" href="{:url('app/install',['appname' => $rs.appname])}" outline primary><i class="icon bi-check-square"></i>  安装</a></td>
+            <td><a class="btn install" href="{:url('app/install',['appname' => $rs.appname])}" outline primary><i class="icon bi-check-square mr-4"></i>安装</a></td>
         </tr>
     {/foreach}
     {foreach $list as $rs}
@@ -61,7 +61,13 @@
                     </div>
                 </div>
             </td>
-            <td class="text-center"><span class="tag {$rs.config.is_open_wechat?'tag-success':''}">{$rs.config.open_wechat_text??'应用异常'}</span></td>
+            <td class="text-center">
+                {if $rs.is_cloud}
+                    <span class="tag tag-error">盒子授权</span>
+                {else}
+                    <span class="tag {$rs.config.is_open_wechat?'tag-success':''}">{$rs.config.open_wechat_text??'应用异常'}</span>
+                {/if}
+            </td>
             <td class="text-right">{$rs.expire_day}天</td>
             <td class="text-right"><span class="widget-price text-dark">{$rs.price}</span></td>
             <td><a class="act status status-{$rs.is_lock?'':'success'}" href="{:url('app/islock',['id'=>$rs.id])}" title="锁定/解锁">{$rs.locktext}</a></td>

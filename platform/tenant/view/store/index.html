@@ -29,16 +29,22 @@
         </div>
         <div class="card-body">
             <ul class="list">
+                {if $vo.is_cloud}
+                <li class="list-item">应用类型<span class="ml-8 tag">服务商</span></li>
+                <li class="list-item">支付方式<span class="ml-8 tag">服务商应用内设置</span></li>
+                <li class="list-item">应用接入<span class="ml-16 status status-error">自助配置</span></li>
+                {else}
                 <li class="list-item">应用类型{foreach $vo.config.types as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
                 <li class="list-item">支付方式{foreach $vo.config.payment as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
                 <li class="list-item">应用接入<span class="ml-16 status status-{$vo.config.is_open_wechat?'success':'error'}">{$vo.config.open_wechat_text}</span></li>
+                {/if}
                 <li class="list-item">体验天数<span class="ml-16 text-gray">{$vo.expire_day}</span>天</li>
             </ul>
         </div>
         <div class="card-footer btn-group btn-block">
-            <a href="{:url('store/onbuy',['id' => $vo.id])}" class="btn" outline primary>{if $tenant->agent}<span class="text-error">{$tenant->agent->discount}折</span>{/if} 开通应用</a>
+            <a href="{:url('store/onbuy',['id' => $vo.id])}" class="btn" outline>{if $tenant->agent}<span class="text-error">{$tenant->agent->discount}折</span>{/if} 开通应用</a>
             {if $vo.expire_day > 0}
-            <a href="{:url('store/tryout',['id' => $vo.id])}" class="btn text-normal" outline primary>体验 <span class="text-error">{$vo.expire_day} 天</span></a>
+            <a href="{:url('store/tryout',['id' => $vo.id])}" class="btn text-normal" outline>体验 <span class="text-error">{$vo.expire_day} 天</span></a>
             {/if}
         </div>
     </div> 
