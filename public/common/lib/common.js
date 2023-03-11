@@ -1,7 +1,7 @@
 (function ($) {
     //列表全选
     $.fn.checkAll = function (options) {
-        var options = $.extend({checkboxAll:'thead input[type="checkbox"]',checkbox: 'tbody input[type="checkbox"]'},options);
+        var options = $.extend({ checkboxAll: 'thead input[type="checkbox"]', checkbox: 'tbody input[type="checkbox"]' }, options);
         $(this).click(function () {
             var that = this;
             $(options.checkbox).each(function () {
@@ -62,10 +62,15 @@
             return false;
         })
     };
-    $.fn.requestUrl = function (options,callback) {
+    $.fn.requestUrl = function (options, callback) {
+        if ("disabled" === $(this).attr("disabled")) {
+            return false;
+        }
+        $(this).attr("disabled","disabled");
         var options = $.extend({ confirm: true, post: false, param: {}, content: '确认操作', text: '此修改将不可逆' },options);
         let uri = options.hasOwnProperty('uri')?options.uri:(!!$(this).attr("url")?$(this).attr("url"):$(this).attr("href"))
-        if (uri == 'undefined'){
+        if (uri == 'undefined') {
+            $(this).removeAttr("disabled"); 
             parent.layer.notice('找不到请求的url', { skin: 'error' })
             return false;
         }
@@ -78,14 +83,15 @@
             "function" == typeof callback && callback(rel);
         }
         //确认还是直接执行
+        options.end = () => {$(this).removeAttr("disabled")}
         if (options.confirm) {
-            options.yes = (index) =>{
+            options.yes = (index) => {
                 layer.close(index);
                 options.post?http.post(uri,options.param,returnfun):http.get(uri,options.param,returnfun)
             }
             layer.popconfirm(options.content,options.follow,options)
         } else {
-            options.post?http.post(uri,options.param,returnfun):http.get(uri,options.param,returnfun)
+            options.post ? http.post(uri, options.param, returnfun) : http.get(uri, options.param, returnfun)
         }
         return false;
     };
@@ -93,9 +99,9 @@
     $.fn.win = function (options) {
         var options = $.extend({area:'680px',title: '快捷窗口', reload: false,maxmin:false}, options);
         $(this).click(function () {
-            let uri = options.hasOwnProperty('uri') ? options.uri : (!!$(this).attr("url") ? $(this).attr("url") : $(this).attr("href"))
+            let uri = options.hasOwnProperty('uri') ? options.uri:(!!$(this).attr("url") ? $(this).attr("url") : $(this).attr("href"))
             if (uri == 'undefined'){
-                parent.layer.notice('找不到请求的url', { skin: 'error' })
+                parent.layer.notice('找不到请求的url', {skin:'error'})
                 return false;
             }
             parent.layer.open({

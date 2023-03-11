@@ -17,7 +17,7 @@ class ApiAcl
 
     public function __construct(App $app)
     {
-        $this->app  = $app;
+        $this->app = $app;
     }
 
     public function handle($request, \Closure $next)

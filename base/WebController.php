@@ -12,17 +12,23 @@ class WebController extends BaseController
 {
     //定义默认中间件
     protected $middleware  = ['web'];
-    //在子控制器中定义中间件
-    protected $middlewares = [];
 
+    //强制登录验证
+    protected $acl         = [];
+
+    //免于登录控制
+    protected $aclOff      = [];
+    
     /**
      * 初始化
-     * @return void
      */
     protected function initialize(){
-        //在子控制器中定义中间件
-        if(!empty($this->middlewares)){
-            $this->middleware = array_merge($this->middleware,$this->middlewares);
+        if(!empty($this->acl) || !empty($this->aclOff)){
+            if(empty($this->acl)){
+                $this->middleware['base\middleware\ApiAcl::class'] = ['except' => $this->aclOff];
+            }else{
+                $this->middleware['base\middleware\ApiAcl::class'] = ['only' => $this->acl];
+            }
         }
     }
 }

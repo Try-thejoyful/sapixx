@@ -68,6 +68,18 @@ abstract class BaseController
     protected $middleware = [];
 
     /**
+     * 在子控制器中定义中间件
+     * @var array
+     */
+    protected $middlewares = [];
+
+    /**
+     * 设置方法的请求类型
+     * @var array
+     */
+    protected $method     = [];
+
+    /**
      * 构造方法
      * @access public
      * @param  App
@@ -78,6 +90,8 @@ abstract class BaseController
         $this->request = $this->app->request;
         $this->initRequestConfig();
         $this->initControllerParam();
+        $this->checkMethodRules();
+        $this->middlewares();
         $this->initialize();
     }
 
@@ -140,8 +154,15 @@ abstract class BaseController
         defined('URL') or define('URL', APP_NAME . '/' . strtolower($this->request->controller() . '/' . $this->request->action()));
     }
 
+
     /**
      * 控制器中添加中间件
+     * ————————————————————————————
+     * 可以向中间件传参数,是否需要可以根据中间件方法handle中第三个参数决定
+     * $this->middleware('acl','参数1','参数2','参数3') 
+     * $this->middleware('acl')->only('fn1','fn2')或->except('fn3','fn4'); 
+     * only('生效控制器方法1','生效控制器方法2')或->except('不生效制器方法1','不生效制器方法2'); 
+     * ————————————————————————————
      * @param string|object $middleware
      * @param ...$params
      */
@@ -166,6 +187,40 @@ abstract class BaseController
                 return $this;
             }
         };
+    }
+
+    /**
+     * 应用控制器中添加中间件(避免和middleware冲突)
+     * @return void
+     */
+    protected function middlewares(){
+        if(!empty($this->middlewares)){
+            $this->middleware = array_merge($this->middleware,$this->middlewares);
+        }
+    }
+
+   /**
+     * 强制验证当前访问的控制器方法method
+     * @return void
+     */
+    private function checkMethodRules(): void
+    {
+        if(empty($this->method) && !is_array($this->method)){
+            return;
+        }
+        $action = strtolower($this->request->action());
+        if (!isset($this->method[$action])) {
+            return;
+        }
+        $method = strtoupper($this->method[$action]);
+        if (empty($method)) {
+            return;
+        }
+        $currentMethod = strtoupper($this->request->method());
+        if ($method === $currentMethod) {
+            return;
+        }
+        $this->error('illegal request method');
     }
     
     /**
@@ -297,7 +352,7 @@ abstract class BaseController
      * @param array $query
      * @return array
      */
-    public function setPage(int $num = 10, array $query = []): array
+    protected function setPage(int $num = 10, array $query = []): array
     {
         return ['list_rows' => $num, 'query' => $query ?: $this->param]; //默认翻页参数
     }

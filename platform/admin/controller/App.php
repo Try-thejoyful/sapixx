@@ -16,6 +16,8 @@ use Exception;
 
 class App extends Common{
 
+    protected $method = ['sort' => 'post'];
+
     /**
      * 应用列表
      * @access public
@@ -107,9 +109,13 @@ class App extends Common{
      */
     public function islock(int $id){
         $result = SystemApp::where(['id' => $id])->find();
-        $result->is_lock  = $result->is_lock == 1 ? 0 : 1;
-        $result->save();
-        return enjson(204);
+        if(!$result){
+            return enjson(403,'未找到应用');
+        }
+        $data['id']      = $result->id;
+        $data['is_lock'] = $result->is_lock?0:1;
+        $rel = SystemApp::update($data);
+        return enjson($rel?204:403);
     }
 
     /**
@@ -122,11 +128,19 @@ class App extends Common{
         if($tenant){
             return enjson(0,'当前应用已产生数据,禁止删除,请禁用');
         }
-        //卸载应用的SQL文件
         $result = SystemApp::where(['id' => $id])->find();
         if(!$result){
             return enjson(0,'未找到应用');
         }
+        //云应用卸载(如果云应用超过1个以上,仅删除数据)
+        if($result->is_cloud){
+            $cloud = SystemApp::where(['is_cloud' => 1])->count();
+            if($is_cloud > 1){
+                SystemApp::destroy($id);
+                return enjson(200);
+            }
+        }
+        //卸载应用的SQL文件
         $app_path = isset(array_flip(SYSAPP)[$result->appname])?PATH_SAPIXX:PATH_APP; //应用路径
         $file = $app_path.$result->appname.DS.'package'.DS.'database'.DS.'uninstall.sql';
         if (file_exists($file)) {
@@ -146,15 +160,13 @@ class App extends Common{
      * 排序
      */
     public function sort(){
-        if(IS_POST){
-            $data = [
-                'sort' => $this->request->param('sort/d'),
-                'id'   => $this->request->param('id/d'),
-            ];
-            $this->validate($data,'App.sort');
-            SystemApp::update(['sort'=>$data['sort'],'id' => $data['id']]);
-            return enjson(302);
-        }
+        $data = [
+            'sort' => $this->request->param('sort/d'),
+            'id'   => $this->request->param('id/d'),
+        ];
+        $this->validate($data,'App.sort');
+        SystemApp::update(['sort'=>$data['sort'],'id' => $data['id']]);
+        return enjson(302);
     }
 
     /**
@@ -178,7 +190,7 @@ class App extends Common{
     }
 
     /**
-     * @param $dir
+     * @param $appname
      * @return \think\response\Json
      * 安装程序
      */
