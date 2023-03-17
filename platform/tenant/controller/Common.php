@@ -14,7 +14,15 @@ class Common extends TenantController
     /**
      *  通过中台进入租户端的转跳
      */
-    public function tenant(){
+    public function index(){
         return redirect((string)url('tenant/index/index'),302);
+    }
+
+     /**
+     * 文件管理器
+     */
+    public function storage(){
+
+        return view();
     }
 }

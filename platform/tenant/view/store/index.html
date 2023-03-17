@@ -41,11 +41,12 @@
                 <li class="list-item">体验天数<span class="ml-16 text-gray">{$vo.expire_day}</span>天</li>
             </ul>
         </div>
-        <div class="card-footer btn-group btn-block">
-            <a href="{:url('store/onbuy',['id' => $vo.id])}" class="btn" outline>{if $tenant->agent}<span class="text-error">{$tenant->agent->discount}折</span>{/if} 开通应用</a>
-            {if $vo.expire_day > 0}
-            <a href="{:url('store/tryout',['id' => $vo.id])}" class="btn text-normal" outline>体验 <span class="text-error">{$vo.expire_day} 天</span></a>
-            {/if}
+        <div class="card-footer">
+            <div class="btn-group">
+                <a href="{:url('store/onbuy',['id' => $vo.id])}" class="btn" outline primary><i class="icon bi-bag mr-4"></i>{if $tenant->agent}<span class="text-error">{$tenant->agent->discount}折</span>{/if} 开通应用</a>
+                {if $vo.expire_day > 0}
+                <a href="{:url('store/tryout',['id' => $vo.id])}" class="btn text-normal" outline warning><i class="icon bi-eye mr-4"></i>体验<span class="text-error ml-4">{$vo.expire_day} 天</span></a>{/if}
+            </div>
         </div>
     </div> 
 </div>

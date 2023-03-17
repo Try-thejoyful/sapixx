@@ -10,9 +10,8 @@
 use think\facade\Route;
 //控制台
 Route::rule('index', 'admin/index/index');
-Route::rule('manage', 'apps/manage');
 Route::rule('login', 'admin/index/login');
 Route::rule('password','admin/index/password');
 Route::rule('logout', 'admin/index/logout');
-//租户公共服务路径简化
-Route::rule('upload','common/upload');  //文件上传
+Route::rule('totanent_<id>', 'apps/toTanent');
+Route::rule('upload','common/upload');

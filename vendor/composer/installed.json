@@ -4473,17 +4473,17 @@
         },
         {
             "name": "topthink/think-orm",
-            "version": "v3.0.6",
-            "version_normalized": "3.0.6.0",
+            "version": "v3.0.7",
+            "version_normalized": "3.0.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/top-think/think-orm.git",
-                "reference": "c6929166edc93f1692e90981a7e0d01b22a59926"
+                "reference": "2e1a1a5a0d8f82289428df83fde4d0b554b7d59f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/top-think/think-orm/zipball/c6929166edc93f1692e90981a7e0d01b22a59926",
-                "reference": "c6929166edc93f1692e90981a7e0d01b22a59926",
+                "url": "https://api.github.com/repos/top-think/think-orm/zipball/2e1a1a5a0d8f82289428df83fde4d0b554b7d59f",
+                "reference": "2e1a1a5a0d8f82289428df83fde4d0b554b7d59f",
                 "shasum": ""
             },
             "require": {
@@ -4497,7 +4497,7 @@
             "require-dev": {
                 "phpunit/phpunit": "^7|^8|^9.5"
             },
-            "time": "2023-02-24T04:13:06+00:00",
+            "time": "2023-03-06T10:13:48+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -4525,7 +4525,7 @@
             ],
             "support": {
                 "issues": "https://github.com/top-think/think-orm/issues",
-                "source": "https://github.com/top-think/think-orm/tree/v3.0.6"
+                "source": "https://github.com/top-think/think-orm/tree/v3.0.7"
             },
             "install-path": "../topthink/think-orm"
         },

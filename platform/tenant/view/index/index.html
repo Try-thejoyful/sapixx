@@ -5,7 +5,8 @@
     <div class="layoutNav"></div>
 </div>
 <div class="layoutMain {$is_siderbar?'sun show':'moon'}" x-data="changeApp()">
-    <div id="header" class="space space-align-center cols col-gapless">
+    <div class="sider {$is_full?'':'d-none'}" @click="changeHeader" :class="{'sider_hide': header == false}"><i class="icon bi-three-dots"></i></div>
+    <div id="header" class="space space-align-center cols col-gapless" :class="{'sider_header': header == false}">
         <div class="col-auto"><div class="layoutLogo"></div></div>
         <div class="col">
             <div class="btn-group change-app-btn">
@@ -28,8 +29,8 @@
             </div>
         </div>
     </div>
-    <div id="menu" class="scrollbar {$is_full?'d-none':''}"></div>
-    <div id="{$is_full?'fulliframe':'iframeBody'}"><iframe title="body" id="iframe" name="iframe" src="{:url('tenant/index/welcome')}"></iframe></div>
+    <div id="menu" class="scrollbar {$is_full?'d-none':''}" :class="{'sider_frame': header == false}"></div>
+    <div id="{$is_full?'fulliframe':'iframeBody'}" :class="{'sider_frame': header == false}"><iframe title="body" id="iframe" name="iframe" src="{:url('tenant/index/welcome')}"></iframe></div>
 </div>
 {/block}
 {block name="js"}
@@ -90,6 +91,7 @@ function siderbar(menu){
 }
 function changeApp(){return {
     show:false,
+    header:true,
     open(){
         this.show = !this.show
         if(this.show === true){
@@ -99,6 +101,9 @@ function changeApp(){return {
         }
     },manage(id){
         http.get("{:url('account/manage')}?id="+id)
+    },
+    changeHeader(){
+        this.header = !this.header
     }
 }}
 function changeBar(){return {

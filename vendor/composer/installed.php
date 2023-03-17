@@ -650,12 +650,12 @@
             'dev_requirement' => false,
         ),
         'topthink/think-orm' => array(
-            'pretty_version' => 'v3.0.6',
-            'version' => '3.0.6.0',
+            'pretty_version' => 'v3.0.7',
+            'version' => '3.0.7.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../topthink/think-orm',
             'aliases' => array(),
-            'reference' => 'c6929166edc93f1692e90981a7e0d01b22a59926',
+            'reference' => '2e1a1a5a0d8f82289428df83fde4d0b554b7d59f',
             'dev_requirement' => false,
         ),
         'topthink/think-template' => array(

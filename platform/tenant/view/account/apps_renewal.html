@@ -3,11 +3,9 @@
 <div class="card">
     <div class="card-header">
         <div class="tile">
-            <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$info.logo}"></div>
-            <div class="tile-content">
-                <div class="text-dark">{$info.title}</div>
-                <div class="text-gray">{$info.about}</div>
-            </div>
+            <div class="tile-icon"><img class="w80 rounded img-responsive" src="{$info.logo}"></div>
+            <div class="tile-content"><div class="tile-title h5">{$info.title}</div><div class="tile-subtitle mt-8">{$info.about}</div></div>
+            <div class="tile-action text-gray"><span class="widget-price text-error text-big text-bold">{$info.app.price}</span>/年</div>
         </div>
     </div>
     {if $tenant->agent}

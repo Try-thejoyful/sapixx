@@ -14,5 +14,5 @@ Route::rule('forgot', 'tenant/index/forgot');
 Route::rule('logout', 'tenant/index/logout');
 Route::rule('account','tenant/account/index');
 Route::rule('manage','tenant/account/manage');
-//租户公共服务路径简化
-Route::rule('upload','common/upload');  //文件上传
+Route::rule('upload','common/upload');
+Route::rule('storage','common/storage');

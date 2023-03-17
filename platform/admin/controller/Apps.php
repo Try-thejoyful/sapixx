@@ -178,6 +178,6 @@ class Apps extends Common{
         }
         $this->app->tenant->setApps($rel->id);
         $this->app->tenant->setLogin($rel->tenant_id);
-        return redirect((string)url('tenant/common/tenant'),302);
+        return redirect((string)url('tenant/common/index'),302);
     }
 }
