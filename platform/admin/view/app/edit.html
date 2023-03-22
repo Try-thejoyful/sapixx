@@ -23,9 +23,9 @@
         <form id="form" action="{:url('app/edit')}">
             <input type="hidden" name="logo" value="{$info.logo??''}"/>
             <input type="hidden" name="id" value="{$info.id??0}" />
-            {if empty($info.id)}
+            {if empty($info.id) && isset($license.cloudkey)}
             <div class="form-group">
-                <label class="form-label">分布式应用<span class="text-gray text-tiny ml-4">创建后禁止修改</span></label>
+                <label class="form-label">云应用<span class="text-gray text-tiny ml-4">创建后禁止修改</span></label>
                 <div class="form-group"><label class="form-switch"><input name="is_cloud" type="checkbox" value="1" @click="cloud"><i class="form-icon"></i> 非部署在系统内的应用</label></div>
             </div> 
             {/if}
@@ -37,7 +37,7 @@
                 </div>
             </div>
             <div class="form-group" x-show="is_cloud">
-                <label class="form-label">通信地址UR<span class="text-gray text-tiny ml-8">请填写完整的通知URL地址</span></label>
+                <label class="form-label">云应用通知URL<span class="text-gray text-tiny ml-8">请填写完整的通知URL地址</span></label>
                 <div class="input-group">
                     <input class="form-input" data-rule="url" type="text" name="cloud_url" value="{$info->cloud_url?:''}" /> 
                 </div>

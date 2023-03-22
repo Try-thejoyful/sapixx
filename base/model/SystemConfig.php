@@ -20,7 +20,7 @@ class SystemConfig extends BaseModel{
      * @param  array 数据
      */
     public static function configs(string $title){
-        $rel = self::apps()->where(['title' => $title])->find();
+        $rel = self::where(['title' => $title])->find();
         if(empty($rel)){
             return false;
         }

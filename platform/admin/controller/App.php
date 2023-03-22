@@ -9,6 +9,7 @@
 namespace platform\admin\controller;
 use base\model\SystemApp;
 use base\model\SystemApps;
+use base\model\SystemConfig;
 use think\facade\Db;
 use util\Sql;
 use util\Dir;
@@ -81,6 +82,10 @@ class App extends Common{
                     if(empty($data['cloud_url'])){
                         return enjson(403,'通信地址URL必须填写');
                     }
+                    $license = SystemConfig::configs('license');
+                    if(empty($license['key']) || empty($license['cloudkey'])){
+                        return enjson(403,'应用密钥或主机秘钥未设置');
+                    }
                     $data['appname'] = 'cloud';
                 }else{
                     $is_create_app = SystemApp::where(['appname'=>strtolower($data['appname'])])->find();
@@ -97,7 +102,8 @@ class App extends Common{
             if($info && isset(array_flip(SYSAPP)[$info->appname])){
                 $view['path'] = 'platform';
             }
-            $view['info']       = $info;
+            $view['info']    = $info;
+            $view['license'] = SystemConfig::configs('license');
             $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用商店','url' => (string)url('app/index')],['name' =>'应用编辑']];
             return view()->assign($view);
         }
@@ -135,7 +141,7 @@ class App extends Common{
         //云应用卸载(如果云应用超过1个以上,仅删除数据)
         if($result->is_cloud){
             $cloud = SystemApp::where(['is_cloud' => 1])->count();
-            if($is_cloud > 1){
+            if($cloud > 1){
                 SystemApp::destroy($id);
                 return enjson(200);
             }

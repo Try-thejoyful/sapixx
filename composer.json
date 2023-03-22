@@ -33,7 +33,6 @@
         "w7corp/easywechat": "^6.7",
         "hashids/hashids": "^4.1",
         "yansongda/pay": "~3.2.0",
-        "php-di/php-di": "^6.3",
         "apixx/think-filesystem": "^1.0"
     },
     "require-dev": {
