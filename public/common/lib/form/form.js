@@ -9,7 +9,8 @@
             $(".ui-datetime").length > 0 && $(this).find('.ui-datetime').inputDateTime()  //时间选择器
             $(".ui-editor").length > 0 && $(this).find('.ui-editor').editor()  //kindeditor编辑器
             $(this).validator({focusCleanup:true,valid:function (form) {
-                var that = this, index = window.hasOwnProperty('name') ? parent.layer.getFrameIndex(window.name) : 0;
+                if(window.name.length==0 || window.name.length >= 30 ){window.name = ''};
+                var that = this, index = parent.layer.getFrameIndex(window.name);
                 that.holdSubmit();
                 if (param.type.toUpperCase() == 'POST') {
                     $(form).ajaxSubmit({type:param.type,dataType:param.datatype,headers:param.headers,timeout:3000,async:true,

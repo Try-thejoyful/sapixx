@@ -188,7 +188,7 @@ function uuid(int $type = 0,$number = false,$data = '')
  *  唯一ID正逆向改变
  * @param int|string $id 改变的ID
  * @param bool $operation 是否解ID
- * @param int $length 是否返回数字
+ * @param int $length 加密长度
  * @return int|string
  */
 function idcode($id,bool $operation = true ,int $length = 6)
