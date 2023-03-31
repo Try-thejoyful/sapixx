@@ -332,7 +332,7 @@ input.disabled+.form-icon,input:disabled+.form-icon{background:var(--gray-2);col
 .card .card-header:empty,.card .card-footer:empty{display:none;padding:0rem!important;}
 .card .card-title{color:var(--gray-10);font-size: 18px;}
 .card .card-subtitle{color:var(--gray-6);}
-.card .card-body{-ms-flex:1 1 auto;flex:1 1 auto}
+.card .card-body{-ms-flex:1 1 auto;flex:1 1 auto;overflow-x:auto;}
 .card .card-image{padding-top:16px;overflow: hidden}
 .card .card-image:first-child{padding-top:0}
 .card .card-image:first-child img{border-top-left-radius:6px;border-top-right-radius:6px}

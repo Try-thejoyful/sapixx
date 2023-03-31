@@ -1,55 +1,53 @@
 (function ($) {
     $.fn.isForm = function (options, callback) {
-        var param = {type:'POST',datatype:"json",headers: {"X-SOFT-NAME": "SAPI++ SaaS Framework", 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}};
-        if (typeof options !== 'function') {
+        var param = {type:'POST',datatype:"json",headers:{"X-SOFT-NAME": "SAPI++ SaaS Framework", 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}};
+        if (typeof options !== 'function'){
             param = $.extend(param,options); 
         }
-        return this.each(function () {
-            $(".ui-date").length > 0 && $(this).find('.ui-date').inputDate()   //时间选择器
-            $(".ui-datetime").length > 0 && $(this).find('.ui-datetime').inputDateTime()  //时间选择器
-            $(".ui-editor").length > 0 && $(this).find('.ui-editor').editor()  //kindeditor编辑器
-            $(this).validator({focusCleanup:true,valid:function (form) {
-                if(window.name.length==0 || window.name.length >= 30 ){window.name = ''};
-                var that = this, index = parent.layer.getFrameIndex(window.name);
-                that.holdSubmit();
+        return this.each(function(){
+            $(".ui-date").length > 0 && $(this).find('.ui-date').inputDate();//时间选择器
+            $(".ui-datetime").length > 0 && $(this).find('.ui-datetime').inputDateTime();//时间选择器
+            $(".ui-editor").length > 0 && $(this).find('.ui-editor').editor();//kindeditor编辑器
+            $(this).validator({focusCleanup:true,valid:function(form){
+                window.name.length>=30 && (window.name="");
+                var index = parent.layer.getFrameIndex(window.name);
+                this.holdSubmit();
                 if (param.type.toUpperCase() == 'POST') {
-                    $(form).ajaxSubmit({type:param.type,dataType:param.datatype,headers:param.headers,timeout:3000,async:true,
-                        success: (rel) => {
-                            switch (rel.code) {
-                                case 200://提示并跳转或静默
-                                    parent.layer.toast(rel.message, {'skin': 'success'});
+                    $(form).ajaxSubmit({type:param.type,dataType:param.datatype,headers:param.headers,timeout:3000,async:true,success: (rel) => {
+                        switch (rel.code) {
+                            case 200://提示并跳转或静默
+                                parent.layer.toast(rel.message, {'skin': 'success'});
+                                parent.layer.close(index);
+                                if (rel.hasOwnProperty('is_parent') && rel.is_parent == true) {
+                                    true == rel.hasOwnProperty('url') && parent.window.location.replace(rel.url);
+                                } else {
+                                    true == rel.hasOwnProperty('url') && window.location.replace(rel.url);
+                                }
+                                break;
+                            case 204://静默待处理
+                                parent.layer.close(index);
+                                break;
+                            case 302://跳转
+                                if (rel.hasOwnProperty('is_parent') && rel.is_parent == true) {
                                     parent.layer.close(index);
-                                    if (rel.hasOwnProperty('is_parent') && rel.is_parent == true) {
-                                        true == rel.hasOwnProperty('url') && parent.window.location.replace(rel.url);
-                                    } else {
-                                        true == rel.hasOwnProperty('url') && window.location.replace(rel.url);
-                                    }
-                                    break;
-                                case 204://静默待回调处理
-                                    parent.layer.close(index);
-                                    break;
-                                case 302://跳转
-                                    if (rel.hasOwnProperty('is_parent') && rel.is_parent == true) {
-                                        parent.layer.close(index);
-                                        rel.hasOwnProperty('url') ? parent.window.location.replace(rel.url) : parent.window.location.reload();
-                                    } else {
-                                        rel.hasOwnProperty('url') ? window.location.replace(rel.url) : window.location.reload();
-                                    }
-                                    break;
-                                default://失败
-                                    parent.layer.toast(rel.message,{skin:'warning'});
-                                    break;
-                            }
-                            "function" == typeof options ? options(rel) : "function" == typeof callback && callback(rel);
-                            that.holdSubmit(false);
-                            return false;
-                        }, error: function (rel) {
-                            that.holdSubmit(false);
+                                    rel.hasOwnProperty('url') ? parent.window.location.replace(rel.url) : parent.window.location.reload();
+                                } else {
+                                    rel.hasOwnProperty('url') ? window.location.replace(rel.url) : window.location.reload();
+                                }
+                                break;
+                            default://失败
+                                parent.layer.toast(rel.message,{skin:'warning'});
+                                break;
                         }
-                    })
+                        "function" == typeof options ? options(rel) : "function" == typeof callback && callback(rel);
+                        this.holdSubmit(false);
+                        return;
+                    },error:(rel) => {
+                        this.holdSubmit(false);
+                    }})
                 } else {
                     form.submit();
-                    that.holdSubmit(false);
+                    this.holdSubmit(false);
                 }
             }}); 
         });
@@ -70,13 +68,13 @@
             "function" == typeof callback && callback();
         });
     };
-    //时间 2002-12-22
+    //时间2002-12-22
     $.fn.inputDate = function () {
         return this.each(function () {
             laydate.render({ elem: this });
         });
     };
-    //时间 2002-12-22 00:00:00
+    //时间2002-12-22 00:00:00
     $.fn.inputDateTime = function () {
         return this.each(function () {
             laydate.render({elem:this,'type':'datetime'});
