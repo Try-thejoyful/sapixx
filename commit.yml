@@ -3,42 +3,15 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid '86142a7c245c178bdd50f47e51e5fae204870965'
-    oldFile: !uuid '610cba40ff307acd76c91ea6ad5ee9da93e1d998'
-  /base/WeComController.php:
-    newFile: !uuid '8bb88c4b72f2bda23b2dd68df37070910da56b41'
-    oldFile: null
-  /base/WorkWechatController.php:
-    newFile: null
-    oldFile: !uuid '0387bee92f66ed8d499014405c528649074356d9'
+    newFile: !uuid 'a096e98a016bdc8bf9b5c4758784bee13f703cea'
+    oldFile: !uuid '86142a7c245c178bdd50f47e51e5fae204870965'
   /base/constant:
-    newFile: !uuid '1f86c740c546a58c0d845d91d97bc59942abfa11'
-    oldFile: !uuid '2628257f49f5fcbbf816faf54238cc9cb1662a3e'
-  /base/constant/InitCross.php:
-    newFile: !uuid '604e6fc2190db719126f3d35cbd72f8afb2c1f95'
-    oldFile: !uuid 'bafd931dba35025f6aa971fa4f40b9f231f311c8'
-  /public:
-    newFile: !uuid 'a01636c8e2df1a9d0470575f69b1e20f1c16b695'
-    oldFile: !uuid '782c2f36eebfc653e065022b9e070a403048a7e4'
-  /public/common:
-    newFile: !uuid 'ba162e9c576dccbc4d3d924a336373f5f5117b2e'
-    oldFile: !uuid 'daf214bf80ff30c33001c2375a4c66e59aea509d'
-  /public/common/lib:
-    newFile: !uuid 'a647fc0e175a71e97dd73f2924c9564db22be969'
-    oldFile: !uuid '0289cc521c99b5712cc54c9ef62586e117783082'
-  /public/common/lib/form:
-    newFile: !uuid '24d9f3fccba23b9806ac17eea0b71a1ab81daff4'
-    oldFile: !uuid '13a236027c33bc4bf386704728d09dfe47a85823'
-  /public/common/lib/form/form.js:
-    newFile: !uuid 'f0d2048fda749649a49b08937460d85a4f55dde8'
-    oldFile: !uuid '0de1d2886effc91b3f6f6e65819239a20e9de18e'
-  /public/common/lib/http:
-    newFile: !uuid 'ed275961be8b51d41cd5bb60c56ec245e180443b'
-    oldFile: !uuid '8dcc4d46bfa4bf21dadee6243f73f2305f329074'
-  /public/common/lib/http/request.js:
-    newFile: !uuid 'ef98816bf176bfbac93ff8e8c01c3de4e456c580'
-    oldFile: !uuid '511d51bba566b19a4f51fbd5fb43e0048037cb28'
-gitCommitId: !uuid '14d6bbf91ee1da920be6b29fff85b0bc81b6455c'
-renames:
-  /base/WeComController.php: /base/WorkWechatController.php
-revisionId: 384
+    newFile: !uuid 'cbfec8517584940b8f28210105824f0be26beb5f'
+    oldFile: !uuid '1f86c740c546a58c0d845d91d97bc59942abfa11'
+  /base/constant/InitService.php:
+    newFile: !uuid 'bb1ce9e05f5c6dd4fca991cf52de805eb568cb13'
+    oldFile: !uuid '4399aae82840b605d4a0e7975f600cbd8e832be7'
+gitCommitId: !uuid 'f402d6ce4c4efd7343005063137638e39eceb802'
+renames: {
+  }
+revisionId: 385
