@@ -2,28 +2,43 @@
 branches: {
   }
 fileChange:
+  /base:
+    newFile: !uuid '86142a7c245c178bdd50f47e51e5fae204870965'
+    oldFile: !uuid '610cba40ff307acd76c91ea6ad5ee9da93e1d998'
+  /base/WeComController.php:
+    newFile: !uuid '8bb88c4b72f2bda23b2dd68df37070910da56b41'
+    oldFile: null
+  /base/WorkWechatController.php:
+    newFile: null
+    oldFile: !uuid '0387bee92f66ed8d499014405c528649074356d9'
+  /base/constant:
+    newFile: !uuid '1f86c740c546a58c0d845d91d97bc59942abfa11'
+    oldFile: !uuid '2628257f49f5fcbbf816faf54238cc9cb1662a3e'
+  /base/constant/InitCross.php:
+    newFile: !uuid '604e6fc2190db719126f3d35cbd72f8afb2c1f95'
+    oldFile: !uuid 'bafd931dba35025f6aa971fa4f40b9f231f311c8'
   /public:
-    newFile: !uuid '782c2f36eebfc653e065022b9e070a403048a7e4'
-    oldFile: !uuid 'e601aaaf4f0cb517615dee53ff20afd13b8ae566'
+    newFile: !uuid 'a01636c8e2df1a9d0470575f69b1e20f1c16b695'
+    oldFile: !uuid '782c2f36eebfc653e065022b9e070a403048a7e4'
   /public/common:
-    newFile: !uuid 'daf214bf80ff30c33001c2375a4c66e59aea509d'
-    oldFile: !uuid '91922e386537a4779378ec8e55da0e6e7197a65c'
-  /public/common/css:
-    newFile: !uuid '47ac5722b8d6044f8dd17bbdef83951fd9db8e11'
-    oldFile: !uuid '7f08c9c2933ad01ec10b282ce4275ce789e7ee2a'
-  /public/common/css/ui.css:
-    newFile: !uuid '0fa4f1991cc0123e516bf9897be339f04380bb95'
-    oldFile: !uuid 'c25e6c32a3168fd48bf292b460c2dedb096df98f'
+    newFile: !uuid 'ba162e9c576dccbc4d3d924a336373f5f5117b2e'
+    oldFile: !uuid 'daf214bf80ff30c33001c2375a4c66e59aea509d'
   /public/common/lib:
-    newFile: !uuid '0289cc521c99b5712cc54c9ef62586e117783082'
-    oldFile: !uuid '1d27473fec04c25f0b291ae665c71636af23e8cb'
+    newFile: !uuid 'a647fc0e175a71e97dd73f2924c9564db22be969'
+    oldFile: !uuid '0289cc521c99b5712cc54c9ef62586e117783082'
   /public/common/lib/form:
-    newFile: !uuid '13a236027c33bc4bf386704728d09dfe47a85823'
-    oldFile: !uuid 'c0efeffae1d6376003ca8ea3a39ad3ae29a5675d'
+    newFile: !uuid '24d9f3fccba23b9806ac17eea0b71a1ab81daff4'
+    oldFile: !uuid '13a236027c33bc4bf386704728d09dfe47a85823'
   /public/common/lib/form/form.js:
-    newFile: !uuid '0de1d2886effc91b3f6f6e65819239a20e9de18e'
-    oldFile: !uuid '663bfd0859229488787f213c99cfc516d99158d3'
-gitCommitId: !uuid '77f9704f396db80879c85353296ae0cbf4062724'
-renames: {
-  }
-revisionId: 383
+    newFile: !uuid 'f0d2048fda749649a49b08937460d85a4f55dde8'
+    oldFile: !uuid '0de1d2886effc91b3f6f6e65819239a20e9de18e'
+  /public/common/lib/http:
+    newFile: !uuid 'ed275961be8b51d41cd5bb60c56ec245e180443b'
+    oldFile: !uuid '8dcc4d46bfa4bf21dadee6243f73f2305f329074'
+  /public/common/lib/http/request.js:
+    newFile: !uuid 'ef98816bf176bfbac93ff8e8c01c3de4e456c580'
+    oldFile: !uuid '511d51bba566b19a4f51fbd5fb43e0048037cb28'
+gitCommitId: !uuid '14d6bbf91ee1da920be6b29fff85b0bc81b6455c'
+renames:
+  /base/WeComController.php: /base/WorkWechatController.php
+revisionId: 384
