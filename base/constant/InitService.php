@@ -48,10 +48,27 @@ class InitService extends Service
     public function boot(Request $request)
     {
         if ($request->isCli()) {
-            $appPath = Dir::getDir(PATH_APP,FORBIDEN);
             $files = [];
+            //应用
+            $appPath = Dir::getDir(PATH_APP,FORBIDEN);
             foreach ($appPath as $value) {
                 $file = PATH_APP.$value.DS.'console'.$this->app->getConfigExt();
+                if (file_exists($file)) {
+                    $files[] = require_once $file;
+                }
+            }
+            //平台
+            $platformPath = Dir::getDir(PATH_SAPIXX);
+            foreach ($platformPath as $value) {
+                $file = PATH_SAPIXX.$value.DS.'console'.$this->app->getConfigExt();
+                if (file_exists($file)) {
+                    $files[] = require_once $file;
+                }
+            }
+            //扩展
+            $pluginPath = Dir::getDir(PATH_PLUGIN);
+            foreach ($pluginPath as $value) {
+                $file = PATH_PLUGIN.$value.DS.'console'.$this->app->getConfigExt();
                 if (file_exists($file)) {
                     $files[] = require_once $file;
                 }
@@ -62,8 +79,7 @@ class InitService extends Service
                 array_push($class,$value);
                 array_push($title,$key);
             });
-            $console = array_combine($title,$class);
-            $this->commands($console);
+            $this->commands(array_combine($title,$class));
         }
     }
 }
