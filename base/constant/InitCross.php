@@ -64,6 +64,6 @@ class InitCross
                 exitjson(403,'自定义Header参数sapixx-cookie仅支持18-32位字符串');
             }
         }
-        return $next($request)->header($this->header);
+        return $next($request)->header($header);
     }
 }

@@ -4,11 +4,11 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 企业微信基础控制器
+ * 企业微信
  */
 namespace base;
 
-class WorkWechatController extends BaseController
+class WeComController extends BaseController
 {
     //定义默认中间件
     protected $middleware = ['wechat'];
