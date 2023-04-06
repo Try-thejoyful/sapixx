@@ -70,8 +70,7 @@ class SystemPlugins extends BaseModel
                 return false;
             }
             if($only_reg) return true;
-            if($plugins->is_lock) return false;
-            //子帐号权限
+            if($plugins->is_lock || empty($request->tenant)) return false;
             if(!$request->tenant->is_manage){
                 if(empty($plugins->group_ids)){
                     return false;

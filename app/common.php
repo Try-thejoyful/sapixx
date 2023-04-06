@@ -10,15 +10,29 @@ use think\Response;
 use think\facade\Config;
 use think\facade\Route;
 use think\facade\Request;
-use think\route\Url as UrlBuild;
-use think\exception\HttpResponseException;
+use think\facade\Event;
 use Ramsey\Uuid\Uuid;
-use Godruoyi\Snowflake\Snowflake;
-use Hashids\Hashids;
+
+/**
+ * 注册并监听事件
+ * @param string $event 注册事件名称
+ * @param string $appname 要执行的应用事件
+ * @param mixed $param 参数
+ * @return array
+ */
+function eventer(string $event,string $appname,$param = null)
+{
+    $namespace = isset(array_flip(SYSAPP)[$appname])?"platform\\{$appname}\\event\\{$event}":"app\\{$appname}\\event\\{$event}";
+    if(class_exists($namespace)){
+        Event::listen($event,$namespace);
+        return Event::trigger($event,$param);
+    }
+    return [];
+}
 
 /**
  * 接口参数返回
- * @param array   $var  返回的数据
+ * @param array $var  返回的数据
  * @param string|array  $msg  返回提示语,如果是数组就自动代替未返回的参数
  * @param integer $code 状态码 200
  * @return \think\response\Json
@@ -26,7 +40,7 @@ use Hashids\Hashids;
 function exitjson(int $code = 200, $msg = '', $data = [])
 {
     $response = Response::create(apidata($code, $msg, $data),'json',200);
-    throw new HttpResponseException($response);
+    throw new think\exception\HttpResponseException($response);
 }
 
 /**
@@ -109,9 +123,8 @@ function plugurl(string $url = '', array $vars = [], $domain = true): string
  */
 function is_plugin(string $plugin,$only_reg = false)
 {
-    return \base\model\SystemPlugins::is_plugin($plugin,$only_reg);
+    return base\model\SystemPlugins::is_plugin($plugin,$only_reg);
 }
-
 
 /**
  * 友好的调试打印方法
@@ -158,7 +171,7 @@ function money($amount)
 function uuid(int $type = 0,$number = false,$data = '')
 {
     if($type == 0){
-        $snowflake = new Snowflake;
+        $snowflake = new Godruoyi\Snowflake\Snowflake();
         return $data.$snowflake->id();
     }
     switch ($type) {
@@ -194,7 +207,7 @@ function uuid(int $type = 0,$number = false,$data = '')
 function idcode($id,bool $operation = true ,int $length = 6)
 {
     try {
-        $hashids = new Hashids(config('api.jwt_salt'),$length,config('api.safeid_meta'));
+        $hashids = new Hashids\Hashids(config('api.jwt_salt'),$length,config('api.safeid_meta'));
         return $operation?(int)$hashids->decode($id)[0]:$hashids->encode($id);
     } catch (\Exception $e) {
         abort(500,$e->getMessage());

@@ -1,6 +1,6 @@
 (function ($) {
     $.fn.isForm = function (options, callback) {
-        var param = {type:'POST',datatype:"json",headers:{"X-SOFT-NAME": "SAPI++ SaaS Framework", 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}};
+        var param = {type:'POST',timeout:10000,datatype:"json",headers:{"X-SOFT-NAME": "SAPI++ SaaS Framework", 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}};
         if (typeof options !== 'function'){
             param = $.extend(param,options); 
         }
@@ -13,7 +13,7 @@
                 var index = parent.layer.getFrameIndex(window.name);
                 this.holdSubmit();
                 if (param.type.toUpperCase() == 'POST') {
-                    $(form).ajaxSubmit({type:param.type,dataType:param.datatype,headers:param.headers,timeout:3000,async:true,success: (rel) => {
+                    $(form).ajaxSubmit({type:param.type,dataType:param.datatype,headers:param.headers,timeout:param.timeout,async:true,success: (rel) => {
                         switch (rel.code) {
                             case 200://提示并跳转或静默
                                 parent.layer.toast(rel.message, {'skin': 'success'});

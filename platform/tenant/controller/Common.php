@@ -9,20 +9,19 @@
 namespace platform\tenant\controller;
 use base\TenantController;
 
-class Common extends TenantController
-{
+class Common extends TenantController{
+    
     /**
-     *  通过中台进入租户端的转跳
+     * 中台转入租户管理
      */
     public function index(){
         return redirect((string)url('tenant/index/index'),302);
     }
 
-     /**
-     * 文件管理器
+    /**
+     * 文件资源管理器
      */
     public function storage(){
-
         return view();
     }
 }

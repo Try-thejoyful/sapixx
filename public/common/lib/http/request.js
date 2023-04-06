@@ -1,5 +1,5 @@
 //实例级配置
-fly.config.timeout = 20000;
+fly.config.timeout = 10000;
 fly.config.headers = {
     "X-SOFT-NAME": "SAPI++ SaaS Framework",
     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),

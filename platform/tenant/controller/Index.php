@@ -69,9 +69,7 @@ class Index extends Common
     public function menu($menu = 'tenant')
     {
         try {
-
             if($this->request->apps){
-
                 $plugin_name = '';
                 $is_siderbar = strpos($menu,'plugin_') === 0?true:false;
                 if($is_siderbar){
