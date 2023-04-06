@@ -23,7 +23,7 @@
         <form id="form" action="{:url('app/edit')}">
             <input type="hidden" name="logo" value="{$info.logo??''}"/>
             <input type="hidden" name="id" value="{$info.id??0}" />
-            {if empty($info.id) && isset($license.cloudkey)}
+            {if empty($info.id) && isset($license.cloudkey) && isset($license.key)}
             <div class="form-group">
                 <label class="form-label">云应用<span class="text-gray text-tiny ml-4">创建后禁止修改</span></label>
                 <div class="form-group"><label class="form-switch"><input name="is_cloud" type="checkbox" value="1" @click="cloud"><i class="form-icon"></i> 非部署在系统内的应用</label></div>

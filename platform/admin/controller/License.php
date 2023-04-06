@@ -44,7 +44,7 @@ class License extends Common{
         if(IS_POST){
             $info['cloudhost'] = $this->request->param('cloudhost/s');
             $info['cloudkey']  = $this->request->param('cloudkey/s');
-            $validate = Validate::rule(['cloudhost' => 'require|activeUrl','cloudkey'  => 'require|min:32']);
+            $validate = Validate::rule(['cloudhost' => 'require|activeUrl:A','cloudkey'  => 'require|min:32']);
             if (!$validate->check($info)) {
                 return enjson(403,$validate->getError());
             }
