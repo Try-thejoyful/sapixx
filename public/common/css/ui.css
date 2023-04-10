@@ -333,6 +333,9 @@ input.disabled+.form-icon,input:disabled+.form-icon{background:var(--gray-2);col
 .card .card-title{color:var(--gray-10);font-size: 18px;}
 .card .card-subtitle{color:var(--gray-6);}
 .card .card-body{-ms-flex:1 1 auto;flex:1 1 auto;overflow-x:auto;}
+.card .card-body::-webkit-scrollbar{display:block;width:8px;height:8px;background:transparent;}
+.card .card-body::-webkit-scrollbar-thumb{background:var(--gray-4) content-box;border:2px solid transparent;border-radius:6px;}
+.card .card-body::-webkit-scrollbar-thumb:hover{background-color:var(--gray-5)}
 .card .card-image{padding-top:16px;overflow: hidden}
 .card .card-image:first-child{padding-top:0}
 .card .card-image:first-child img{border-top-left-radius:6px;border-top-right-radius:6px}

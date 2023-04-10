@@ -239,7 +239,8 @@ class App extends Common{
                 'logo'       => DAMAIN.'static/'.$appname.'/logo.png',
                 'about'      => $param['about']??'',
                 'expire_day' => 7,
-                'price'      => 0
+                'price'      => 0,
+                'is_cloud'   => $appname == 'cloud' ? 1 : 0
             ];
             $this->validate($data,'App.install');
             $install_sql = $app_path.'package'.DS.'database'.DS.'install.sql';
