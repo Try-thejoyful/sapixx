@@ -107,7 +107,7 @@ class Index extends BaseController
                 @touch(PATH_RUNTIME.'install.lock');
                 return enjson(302,['url' => Request::domain()]);
             }catch (\Exception $e) {
-                return enjson(0,'安装失败,请删除 runtime/install.lock文件');
+                return enjson(0,$e->getMessage());
             }
         }else{
             return enjson(0,'SAPI++安装器执行路径错误');
