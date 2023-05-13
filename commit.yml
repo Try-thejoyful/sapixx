@@ -2,31 +2,28 @@
 branches: {
   }
 fileChange:
+  /base:
+    newFile: !uuid '7e7e011ed91c7b7baf62d731a783f656d5b27450'
+    oldFile: !uuid 'c978a3d30644f250c8dd5ff296a7837513b79e72'
+  /base/service:
+    newFile: !uuid 'd6233d86d70b9567506d42df6a7969fc7046d0da'
+    oldFile: !uuid '0d13bd5d2b32921a212ab57e7f4911f0fbbb1225'
+  /base/service/Configs.php:
+    newFile: !uuid 'f03ebf8bd0f5664f8ec1deecdc093d9f7a67d3be'
+    oldFile: !uuid 'f7165126142d1c1873e6f997a0c7304803880240'
   /platform:
-    newFile: !uuid 'b5911317fc6b2d0e0ce798e47d56e4a7533d184d'
-    oldFile: !uuid '33137f24a5a1d780b562b9373a829e6c75e685c0'
-  /platform/admin:
-    newFile: !uuid '4070d13580390dcd2074b75bf0dea094edfebabe'
-    oldFile: !uuid 'e0e9775b25e0f5f3bea35533f315633e8c311e70'
-  /platform/admin/controller:
-    newFile: !uuid '55d8245a73c3044344d799a4b5959011f181753b'
-    oldFile: !uuid '83054f384a627b9ca42cf3c45faa14531ac36b81'
-  /platform/admin/controller/App.php:
-    newFile: !uuid '0ee7299cabe5fdadc061db77f36f4df7eaf1c5b5'
-    oldFile: !uuid 'ea3d88329b8b3872602c27721fc02b54522dcaac'
-  /public:
-    newFile: !uuid 'bfebe263a401f0062983ac40814c6ce0a22638d3'
-    oldFile: !uuid 'ca9f260cc87bcb108e69263017509b87c6aad99e'
-  /public/common:
-    newFile: !uuid '373e45ecef26166315895ad054b39c52341943aa'
-    oldFile: !uuid 'ef38418762d98ac8643ea8b9cd9f13cf40ebd0a6'
-  /public/common/css:
-    newFile: !uuid 'ffb51cee28e9b1f23fc5e2867aa38307fba8fa1a'
-    oldFile: !uuid '47ac5722b8d6044f8dd17bbdef83951fd9db8e11'
-  /public/common/css/ui.css:
-    newFile: !uuid 'ccb4ff3ce4285e5e4e0fec1d5fefbf9770f4b342'
-    oldFile: !uuid '0fa4f1991cc0123e516bf9897be339f04380bb95'
-gitCommitId: !uuid 'ee00224aa76bf46a3fa3ce4fbad85cf4c70bfc28'
+    newFile: !uuid '42d17b40cac8f414bce168379cf263031dfcb6a0'
+    oldFile: !uuid 'b5911317fc6b2d0e0ce798e47d56e4a7533d184d'
+  /platform/install:
+    newFile: !uuid '4d160cd9353af336ddd491c3f17d2f97382a303d'
+    oldFile: !uuid '869500407ee2347a4f1c216eef4484c976dbe883'
+  /platform/install/controller:
+    newFile: !uuid '93d7999df03d294a7c984fe78a6a43a072f9d443'
+    oldFile: !uuid 'f5f647f91102b111f8ef39747598ea88a8511109'
+  /platform/install/controller/Index.php:
+    newFile: !uuid 'b9be19df136e8a148cc4787f7a2e36a8b79cd667'
+    oldFile: !uuid '8f912d7644f576c2f7fd755b1b449d16e5b65809'
+gitCommitId: !uuid '345a370901c89f79591e3fa6dd9e09b211f559e7'
 renames: {
   }
-revisionId: 389
+revisionId: 390
