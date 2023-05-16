@@ -17,7 +17,7 @@ use think\db\BaseQuery as Query;
 use think\Model;
 
 /**
- * 数据软删除.
+ * 数据软删除
  *
  * @mixin Model
  *
@@ -50,12 +50,12 @@ trait SoftDelete
         return false;
     }
 
-    public function scopeWithTrashed(Query $query)
+    public function scopeWithTrashed(Query $query): void
     {
         $query->removeOption('soft_delete');
     }
 
-    public function scopeOnlyTrashed(Query $query)
+    public function scopeOnlyTrashed(Query $query): void
     {
         $field = $this->getDeleteTimeField(true);
 
@@ -104,8 +104,6 @@ trait SoftDelete
                 ->where($where)
                 ->removeOption('soft_delete')
                 ->delete();
-
-            $this->lazySave(false);
         }
 
         // 关联删除
@@ -149,8 +147,6 @@ trait SoftDelete
         } elseif ($data instanceof \Closure) {
             call_user_func_array($data, [&$query]);
             $data = [];
-        } elseif (is_null($data)) {
-            return false;
         }
 
         $resultSet = $query->select((array) $data);
@@ -170,7 +166,7 @@ trait SoftDelete
      *
      * @return bool
      */
-    public function restore($where = []): bool
+    public function restore(array $where = []): bool
     {
         $name = $this->getDeleteTimeField();
 
@@ -203,7 +199,7 @@ trait SoftDelete
      *
      * @return string|false
      */
-    protected function getDeleteTimeField(bool $read = false)
+    public function getDeleteTimeField(bool $read = false): bool|string
     {
         $field = property_exists($this, 'deleteTime') && isset($this->deleteTime) ? $this->deleteTime : 'delete_time';
 

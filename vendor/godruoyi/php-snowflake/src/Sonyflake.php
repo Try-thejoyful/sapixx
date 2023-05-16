@@ -78,7 +78,7 @@ class Sonyflake extends Snowflake
      */
     public function setStartTimeStamp(int $millisecond)
     {
-        $elapsedTime = floor(($this->getCurrentMicrotime() - $millisecond) / 10) | 0;
+        $elapsedTime = floor(($this->getCurrentMillisecond() - $millisecond) / 10) | 0;
         if ($elapsedTime < 0) {
             throw new Exception('The start time cannot be greater than the current time');
         }
@@ -101,7 +101,7 @@ class Sonyflake extends Snowflake
         $data = [
             'sequence' => substr($id, -1 * self::MAX_SEQUENCE_LENGTH),
             'machineid' => substr($id, -1 * $length, self::MAX_MACHINEID_LENGTH),
-            'timestamp' => substr($id, 0, $length),
+            'timestamp' => substr($id, 0, strlen($id) - $length),
         ];
 
         return $transform ? array_map(function ($value) {
@@ -131,7 +131,7 @@ class Sonyflake extends Snowflake
      */
     private function elapsedTime(): int
     {
-        return floor(($this->getCurrentMicrotime() - $this->getStartTimeStamp()) / 10) | 0;
+        return floor(($this->getCurrentMillisecond() - $this->getStartTimeStamp()) / 10) | 0;
     }
 
     /**

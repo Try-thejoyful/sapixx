@@ -406,34 +406,35 @@
         },
         {
             "name": "firebase/php-jwt",
-            "version": "v6.3.1",
-            "version_normalized": "6.3.1.0",
+            "version": "v6.5.0",
+            "version_normalized": "6.5.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firebase/php-jwt.git",
-                "reference": "ddfaddcb520488b42bca3a75e17e9dd53c3667da"
+                "reference": "e94e7353302b0c11ec3cfff7180cd0b1743975d2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firebase/php-jwt/zipball/ddfaddcb520488b42bca3a75e17e9dd53c3667da",
-                "reference": "ddfaddcb520488b42bca3a75e17e9dd53c3667da",
+                "url": "https://api.github.com/repos/firebase/php-jwt/zipball/e94e7353302b0c11ec3cfff7180cd0b1743975d2",
+                "reference": "e94e7353302b0c11ec3cfff7180cd0b1743975d2",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.1||^8.0"
+                "php": "^7.4||^8.0"
             },
             "require-dev": {
                 "guzzlehttp/guzzle": "^6.5||^7.4",
-                "phpspec/prophecy-phpunit": "^1.1",
-                "phpunit/phpunit": "^7.5||^9.5",
+                "phpspec/prophecy-phpunit": "^2.0",
+                "phpunit/phpunit": "^9.5",
                 "psr/cache": "^1.0||^2.0",
                 "psr/http-client": "^1.0",
                 "psr/http-factory": "^1.0"
             },
             "suggest": {
+                "ext-sodium": "Support EdDSA (Ed25519) signatures",
                 "paragonie/sodium_compat": "Support EdDSA (Ed25519) signatures when libsodium is not present"
             },
-            "time": "2022-11-01T21:20:08+00:00",
+            "time": "2023-05-12T15:47:07+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -465,23 +466,23 @@
             ],
             "support": {
                 "issues": "https://github.com/firebase/php-jwt/issues",
-                "source": "https://github.com/firebase/php-jwt/tree/v6.3.1"
+                "source": "https://github.com/firebase/php-jwt/tree/v6.5.0"
             },
             "install-path": "../firebase/php-jwt"
         },
         {
             "name": "godruoyi/php-snowflake",
-            "version": "2.1.1",
-            "version_normalized": "2.1.1.0",
+            "version": "2.2.3",
+            "version_normalized": "2.2.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/godruoyi/php-snowflake.git",
-                "reference": "6a35e7d6fbd35624c73d7afa92667e9c58d27059"
+                "reference": "dde1e160d0c4634c11f7fa6cc736b9998abe17fb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/godruoyi/php-snowflake/zipball/6a35e7d6fbd35624c73d7afa92667e9c58d27059",
-                "reference": "6a35e7d6fbd35624c73d7afa92667e9c58d27059",
+                "url": "https://api.github.com/repos/godruoyi/php-snowflake/zipball/dde1e160d0c4634c11f7fa6cc736b9998abe17fb",
+                "reference": "dde1e160d0c4634c11f7fa6cc736b9998abe17fb",
                 "shasum": ""
             },
             "require": {
@@ -490,7 +491,7 @@
             "require-dev": {
                 "phpunit/phpunit": "~7|^8|^9"
             },
-            "time": "2022-10-31T09:24:19+00:00",
+            "time": "2023-04-11T04:13:46+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -521,7 +522,7 @@
             ],
             "support": {
                 "issues": "https://github.com/godruoyi/php-snowflake/issues",
-                "source": "https://github.com/godruoyi/php-snowflake/tree/2.1.1"
+                "source": "https://github.com/godruoyi/php-snowflake/tree/2.2.3"
             },
             "funding": [
                 {
@@ -2284,21 +2285,21 @@
         },
         {
             "name": "ramsey/uuid",
-            "version": "4.7.3",
-            "version_normalized": "4.7.3.0",
+            "version": "4.7.4",
+            "version_normalized": "4.7.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ramsey/uuid.git",
-                "reference": "433b2014e3979047db08a17a205f410ba3869cf2"
+                "reference": "60a4c63ab724854332900504274f6150ff26d286"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ramsey/uuid/zipball/433b2014e3979047db08a17a205f410ba3869cf2",
-                "reference": "433b2014e3979047db08a17a205f410ba3869cf2",
+                "url": "https://api.github.com/repos/ramsey/uuid/zipball/60a4c63ab724854332900504274f6150ff26d286",
+                "reference": "60a4c63ab724854332900504274f6150ff26d286",
                 "shasum": ""
             },
             "require": {
-                "brick/math": "^0.8.8 || ^0.9 || ^0.10",
+                "brick/math": "^0.8.8 || ^0.9 || ^0.10 || ^0.11",
                 "ext-json": "*",
                 "php": "^8.0",
                 "ramsey/collection": "^1.2 || ^2.0"
@@ -2335,7 +2336,7 @@
                 "paragonie/random-lib": "Provides RandomLib for use with the RandomLibAdapter",
                 "ramsey/uuid-doctrine": "Allows the use of Ramsey\\Uuid\\Uuid as Doctrine field type."
             },
-            "time": "2023-01-12T18:13:24+00:00",
+            "time": "2023-04-15T23:01:58+00:00",
             "type": "library",
             "extra": {
                 "captainhook": {
@@ -2363,7 +2364,7 @@
             ],
             "support": {
                 "issues": "https://github.com/ramsey/uuid/issues",
-                "source": "https://github.com/ramsey/uuid/tree/4.7.3"
+                "source": "https://github.com/ramsey/uuid/tree/4.7.4"
             },
             "funding": [
                 {
@@ -4020,17 +4021,17 @@
         },
         {
             "name": "topthink/think-api",
-            "version": "v1.0.24",
-            "version_normalized": "1.0.24.0",
+            "version": "v1.0.25",
+            "version_normalized": "1.0.25.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/top-think/think-api.git",
-                "reference": "0ee4adbb6fa42e02919774dee2824dd963aa7c28"
+                "reference": "3b3bc37ec082570421b2da6ff4243fb389cbf9c1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/top-think/think-api/zipball/0ee4adbb6fa42e02919774dee2824dd963aa7c28",
-                "reference": "0ee4adbb6fa42e02919774dee2824dd963aa7c28",
+                "url": "https://api.github.com/repos/top-think/think-api/zipball/3b3bc37ec082570421b2da6ff4243fb389cbf9c1",
+                "reference": "3b3bc37ec082570421b2da6ff4243fb389cbf9c1",
                 "shasum": ""
             },
             "require": {
@@ -4040,7 +4041,7 @@
             "require-dev": {
                 "phpunit/phpunit": "^7.0"
             },
-            "time": "2022-07-19T14:55:08+00:00",
+            "time": "2022-12-31T09:26:50+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -4060,29 +4061,29 @@
             ],
             "support": {
                 "issues": "https://github.com/top-think/think-api/issues",
-                "source": "https://github.com/top-think/think-api/tree/v1.0.24"
+                "source": "https://github.com/top-think/think-api/tree/v1.0.25"
             },
             "install-path": "../topthink/think-api"
         },
         {
             "name": "topthink/think-captcha",
-            "version": "v3.0.8",
-            "version_normalized": "3.0.8.0",
+            "version": "v3.0.9",
+            "version_normalized": "3.0.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/top-think/think-captcha.git",
-                "reference": "52fba122c953995bec3013c635025172491ae299"
+                "reference": "b1ef360670578214edeebcf824aaf6ab7ee0528b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/top-think/think-captcha/zipball/52fba122c953995bec3013c635025172491ae299",
-                "reference": "52fba122c953995bec3013c635025172491ae299",
+                "url": "https://api.github.com/repos/top-think/think-captcha/zipball/b1ef360670578214edeebcf824aaf6ab7ee0528b",
+                "reference": "b1ef360670578214edeebcf824aaf6ab7ee0528b",
                 "shasum": ""
             },
             "require": {
-                "topthink/framework": "^6.0"
+                "topthink/framework": "^6.0|^8.0"
             },
-            "time": "2022-10-26T07:59:42+00:00",
+            "time": "2023-04-27T07:18:40+00:00",
             "type": "library",
             "extra": {
                 "think": {
@@ -4116,7 +4117,7 @@
             "description": "captcha package for thinkphp",
             "support": {
                 "issues": "https://github.com/top-think/think-captcha/issues",
-                "source": "https://github.com/top-think/think-captcha/tree/v3.0.8"
+                "source": "https://github.com/top-think/think-captcha/tree/v3.0.9"
             },
             "install-path": "../topthink/think-captcha"
         },
@@ -4177,24 +4178,24 @@
         },
         {
             "name": "topthink/think-multi-app",
-            "version": "v1.0.15",
-            "version_normalized": "1.0.15.0",
+            "version": "v1.0.16",
+            "version_normalized": "1.0.16.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/top-think/think-multi-app.git",
-                "reference": "387e0dac059c20f92cac5da41a871e10829c1c97"
+                "reference": "07b9183855150455e1f76f8cbe9d77d6d1bc399f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/top-think/think-multi-app/zipball/387e0dac059c20f92cac5da41a871e10829c1c97",
-                "reference": "387e0dac059c20f92cac5da41a871e10829c1c97",
+                "url": "https://api.github.com/repos/top-think/think-multi-app/zipball/07b9183855150455e1f76f8cbe9d77d6d1bc399f",
+                "reference": "07b9183855150455e1f76f8cbe9d77d6d1bc399f",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.1.0",
-                "topthink/framework": "^6.0"
+                "topthink/framework": "^6.0|^8.0"
             },
-            "time": "2022-10-26T08:03:06+00:00",
+            "time": "2023-02-07T08:40:09+00:00",
             "type": "library",
             "extra": {
                 "think": {
@@ -4222,23 +4223,23 @@
             "description": "thinkphp6 multi app support",
             "support": {
                 "issues": "https://github.com/top-think/think-multi-app/issues",
-                "source": "https://github.com/top-think/think-multi-app/tree/v1.0.15"
+                "source": "https://github.com/top-think/think-multi-app/tree/v1.0.16"
             },
             "install-path": "../topthink/think-multi-app"
         },
         {
             "name": "topthink/think-orm",
-            "version": "v3.0.7",
-            "version_normalized": "3.0.7.0",
+            "version": "v3.0.9",
+            "version_normalized": "3.0.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/top-think/think-orm.git",
-                "reference": "2e1a1a5a0d8f82289428df83fde4d0b554b7d59f"
+                "reference": "af55970ee87833cf534d04c7e05284680daffb16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/top-think/think-orm/zipball/2e1a1a5a0d8f82289428df83fde4d0b554b7d59f",
-                "reference": "2e1a1a5a0d8f82289428df83fde4d0b554b7d59f",
+                "url": "https://api.github.com/repos/top-think/think-orm/zipball/af55970ee87833cf534d04c7e05284680daffb16",
+                "reference": "af55970ee87833cf534d04c7e05284680daffb16",
                 "shasum": ""
             },
             "require": {
@@ -4252,7 +4253,7 @@
             "require-dev": {
                 "phpunit/phpunit": "^7|^8|^9.5"
             },
-            "time": "2023-03-06T10:13:48+00:00",
+            "time": "2023-04-20T14:35:04+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -4273,43 +4274,37 @@
                     "email": "liu21st@gmail.com"
                 }
             ],
-            "description": "think orm",
+            "description": "the PHP Database&ORM Framework",
             "keywords": [
                 "database",
                 "orm"
             ],
             "support": {
                 "issues": "https://github.com/top-think/think-orm/issues",
-                "source": "https://github.com/top-think/think-orm/tree/v3.0.7"
+                "source": "https://github.com/top-think/think-orm/tree/v3.0.9"
             },
             "install-path": "../topthink/think-orm"
         },
         {
             "name": "topthink/think-template",
-            "version": "v2.0.8",
-            "version_normalized": "2.0.8.0",
+            "version": "v2.0.9",
+            "version_normalized": "2.0.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/top-think/think-template.git",
-                "reference": "abfc293f74f9ef5127b5c416310a01fe42e59368"
+                "reference": "6d25642ae0e306166742fd7073dc7a159e18073c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/top-think/think-template/zipball/abfc293f74f9ef5127b5c416310a01fe42e59368",
-                "reference": "abfc293f74f9ef5127b5c416310a01fe42e59368",
-                "shasum": "",
-                "mirrors": [
-                    {
-                        "url": "https://mirrors.aliyun.com/composer/dists/%package%/%reference%.%type%",
-                        "preferred": true
-                    }
-                ]
+                "url": "https://api.github.com/repos/top-think/think-template/zipball/6d25642ae0e306166742fd7073dc7a159e18073c",
+                "reference": "6d25642ae0e306166742fd7073dc7a159e18073c",
+                "shasum": ""
             },
             "require": {
                 "php": ">=7.1.0",
                 "psr/simple-cache": "^1.0"
             },
-            "time": "2020-12-10T07:52:03+00:00",
+            "time": "2023-02-14T10:50:39+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -4328,6 +4323,10 @@
                 }
             ],
             "description": "the php template engine",
+            "support": {
+                "issues": "https://github.com/top-think/think-template/issues",
+                "source": "https://github.com/top-think/think-template/tree/v2.0.9"
+            },
             "install-path": "../topthink/think-template"
         },
         {
@@ -4378,17 +4377,17 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.11.1",
-            "version_normalized": "6.11.1.0",
+            "version": "6.11.3",
+            "version_normalized": "6.11.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/w7corp/easywechat.git",
-                "reference": "a0eead024a96c2158884cf36761941e95a7b1073"
+                "reference": "bf84fca683508fbc27c9d57d88674fcddac9fbbe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/a0eead024a96c2158884cf36761941e95a7b1073",
-                "reference": "a0eead024a96c2158884cf36761941e95a7b1073",
+                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/bf84fca683508fbc27c9d57d88674fcddac9fbbe",
+                "reference": "bf84fca683508fbc27c9d57d88674fcddac9fbbe",
                 "shasum": ""
             },
             "require": {
@@ -4423,7 +4422,7 @@
                 "phpunit/phpunit": "^9.5",
                 "symfony/var-dumper": "^5.2"
             },
-            "time": "2023-02-17T10:13:40+00:00",
+            "time": "2023-04-14T11:42:57+00:00",
             "type": "library",
             "extra": {
                 "hooks": {
@@ -4469,7 +4468,7 @@
             ],
             "support": {
                 "issues": "https://github.com/w7corp/easywechat/issues",
-                "source": "https://github.com/w7corp/easywechat/tree/6.11.1"
+                "source": "https://github.com/w7corp/easywechat/tree/6.11.3"
             },
             "funding": [
                 {
@@ -4481,17 +4480,17 @@
         },
         {
             "name": "yansongda/pay",
-            "version": "v3.2.9",
-            "version_normalized": "3.2.9.0",
+            "version": "v3.2.14",
+            "version_normalized": "3.2.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yansongda/pay.git",
-                "reference": "20c3ef48d71ff276a87bc6b38399d6585d1b82ce"
+                "reference": "81df62a8637526c0beabe3a5803513672c9337aa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yansongda/pay/zipball/20c3ef48d71ff276a87bc6b38399d6585d1b82ce",
-                "reference": "20c3ef48d71ff276a87bc6b38399d6585d1b82ce",
+                "url": "https://api.github.com/repos/yansongda/pay/zipball/81df62a8637526c0beabe3a5803513672c9337aa",
+                "reference": "81df62a8637526c0beabe3a5803513672c9337aa",
                 "shasum": ""
             },
             "require": {
@@ -4525,7 +4524,7 @@
                 "illuminate/container": "Laravel 框架下使用 SDK，请安装",
                 "php-di/php-di": "其它/无框架下使用 SDK，请安装"
             },
-            "time": "2022-10-30T06:14:58+00:00",
+            "time": "2023-02-26T11:52:56+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
