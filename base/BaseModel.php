@@ -13,6 +13,50 @@ class BaseModel extends \think\Model
 {
 
     /**
+     * 自定义排序公共字段,默认排序字段sort
+     * @param  integer $id  条件ID
+     * @param  integer $sort  排序字段
+     * @param  string  $field 
+     * @return json
+     */
+    public function sort(int $id,int $sort = 0,$field = 'sort')
+    {
+        try {
+            $result = $this->where(['id' => $id])->apps()->field($field)->find();
+            if(!$result) {
+                return enjson(10005);
+            }
+            $result->$field = $sort;
+            $result->save();
+            return enjson();
+        } catch (\Exception $e) {
+            return enjson(0,$e->getMessage());
+        }
+    }
+
+    /**
+     * 字段状态修改器
+     *
+     * @param  integer $id  条件ID
+     * @param  string  $field  状态字段名
+     * @return json
+     */
+    public function state(int $id,string $field)
+    {
+        try {
+            $result = $this->where(['id' => $id])->apps()->field($field)->find($id);
+            if(!$result) {
+                return enjson(10005);
+            }
+            $result->$field = $result->$field ? 0 : 1;
+            $result->save();
+            return enjson();
+        } catch (\Exception $e) {
+            return enjson(0,$e->getMessage());
+        }
+    }
+
+    /**
      * 小程序查询条件
      * @param integer $apps_id
      * @return object
