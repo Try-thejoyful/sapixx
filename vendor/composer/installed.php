@@ -635,9 +635,9 @@
             'dev_requirement' => false,
         ),
         'w7corp/easywechat' => array(
-            'pretty_version' => '6.11.3',
-            'version' => '6.11.3.0',
-            'reference' => 'bf84fca683508fbc27c9d57d88674fcddac9fbbe',
+            'pretty_version' => '6.11.4',
+            'version' => '6.11.4.0',
+            'reference' => '65f5e1862965d53a4e4483a905f759058583c881',
             'type' => 'library',
             'install_path' => __DIR__ . '/../w7corp/easywechat',
             'aliases' => array(),
