@@ -3,12 +3,111 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid '662c8554643dd4bfec68434b625341510e4e5364'
-    oldFile: !uuid '7e7e011ed91c7b7baf62d731a783f656d5b27450'
+    newFile: !uuid 'c83e654a32c0696305d50a065e2e009f6a9012d6'
+    oldFile: !uuid '662c8554643dd4bfec68434b625341510e4e5364'
   /base/BaseModel.php:
-    newFile: !uuid '52434c449d699d55a974d7fbe1a3dd49740baf47'
-    oldFile: !uuid '2f62fcf5d08e69c06bda47a7ba089181772754d4'
-gitCommitId: !uuid 'fdacb110e365693d841f6813368d7958a0beaf42'
+    newFile: !uuid 'd22a31c340d8a74282d48d53bd4dacb825aad457'
+    oldFile: !uuid '52434c449d699d55a974d7fbe1a3dd49740baf47'
+  /composer.lock:
+    newFile: !uuid '50f3ffdd188b76140508c88941d7ca9553c3db03'
+    oldFile: !uuid 'a10f1ecca012b111abddf0bfcff792970422df53'
+  /vendor:
+    newFile: !uuid 'f65a9969625a3f2bc9d72d5242ebdc3c1d340b51'
+    oldFile: !uuid 'ffe58c2cfa51c3d0bb62bedf75a6c3effe6ada1e'
+  /vendor/composer:
+    newFile: !uuid '2950f12dfb868d5277a5fe138048fe6b1689f9a5'
+    oldFile: !uuid 'c3ac13a448e6ce52a6979984dd7e30117f3ad996'
+  /vendor/composer/autoload_psr4.php:
+    newFile: !uuid 'f82e6f9b4b5a98c35022e16a2ba5e5866fc731c0'
+    oldFile: !uuid '4fc3e3844bf116fae8307fb407571c488f7878d8'
+  /vendor/composer/autoload_static.php:
+    newFile: !uuid 'adbe8abc53bb52428534cf60bf4a60a681b102e2'
+    oldFile: !uuid 'add59699f43a345b7be4c7d519d7ba83427a4caf'
+  /vendor/composer/installed.json:
+    newFile: !uuid '838304e63dcd327fa58825697bb1021866e1f4d2'
+    oldFile: !uuid '96983013df3e9d44a0da313420046f27375110e5'
+  /vendor/composer/installed.php:
+    newFile: !uuid 'd7c3782a2e918aee89e50452dc876c537f824767'
+    oldFile: !uuid '06ceef847cc5e459155d0e12fdd6b4bcb8e1dae6'
+  /vendor/services.php:
+    newFile: !uuid '3bdf7851995cfd4dd4b11c27d34b57ecdea573db'
+    oldFile: !uuid '5075f9e534671385c134f6dc726e96c038e3cef9'
+  /vendor/topthink:
+    newFile: !uuid 'ca21d1d5aa2771bbc051ae911559945ba662f04b'
+    oldFile: !uuid '41878daa2717c0a8a75e6c0c91338e4726e99921'
+  /vendor/topthink/framework:
+    newFile: !uuid '78f8faa8fa6efdca51e4c346187ab19d657ffc6d'
+    oldFile: !uuid 'f6aa5bb6c53eb85bfa33665031225de39fc5c154'
+  /vendor/topthink/framework/src:
+    newFile: !uuid 'dc292bbd438b8b8e5d1cd6130cc64fd9cd34b494'
+    oldFile: !uuid '1570b5f7a20b9cdf8c0de14425fd4055873bd710'
+  /vendor/topthink/framework/src/think:
+    newFile: !uuid '660766c51fcf6b79cad0c2105c8482b1f5010d4c'
+    oldFile: !uuid '5066de2e0b747dd8ce35ae8f4541e34e6c44e92f'
+  /vendor/topthink/framework/src/think/App.php:
+    newFile: !uuid '5aa4a873ea3c2ad28dc0cefbd25737c4cdc1d881'
+    oldFile: !uuid '9f309c074deceb1b11a63958c98b7dd27b7e291e'
+  /vendor/topthink/framework/src/think/Route.php:
+    newFile: !uuid '60eba4af402ba670e0c28549a00754e109f09b80'
+    oldFile: !uuid 'e45cb33bd32b853511bfa2229fdddb5ddca2146b'
+  /vendor/topthink/framework/src/think/console:
+    newFile: !uuid '2057eba9c2c656bd8368cabc2bbe06400390393a'
+    oldFile: !uuid '278d21161e7f240291a30067c6dbdecd8fe0101d'
+  /vendor/topthink/framework/src/think/console/command:
+    newFile: !uuid '2d9b929a79dd13fceb79d532abce231a79d41c72'
+    oldFile: !uuid '51dc6cbe6da2f7a9cea9c58b28aea277b91cfef8'
+  /vendor/topthink/framework/src/think/console/command/RouteList.php:
+    newFile: !uuid 'cfc7293ed0b76c33b54154e9b7790ae53ae0401b'
+    oldFile: !uuid 'e9d4c5d82c4574864ce071a6a1134dfdd89de29a'
+  /vendor/topthink/framework/src/think/facade:
+    newFile: !uuid 'ce8ad2045b929328c54c525ac045a37f089935b3'
+    oldFile: !uuid 'fe60de69426cd7c06ab366187d039645c530ab68'
+  /vendor/topthink/framework/src/think/facade/Route.php:
+    newFile: !uuid '1b9a8726c347024f7bf777a846aaef20e6383df8'
+    oldFile: !uuid '37504cefae69acdf371bb09fb52af64a7b314043'
+  /vendor/topthink/framework/src/think/middleware:
+    newFile: !uuid '61471a1925d03a34df8badf3b2ff9153ec0e8bb3'
+    oldFile: !uuid 'ed93dadf5000ab0adfb3bf3f68c26560ae773c89'
+  /vendor/topthink/framework/src/think/middleware/SessionInit.php:
+    newFile: !uuid '55cea3b6def2d529f0ea30ed5bfba8955cfa4626'
+    oldFile: !uuid '3cb2fad96196b536be47634794e9a62003e4582c'
+  /vendor/topthink/framework/src/think/response:
+    newFile: !uuid 'd68ee6e87dec1ad3f2b88be7776cf03d470c221f'
+    oldFile: !uuid 'c465e425e22f7162b0bac33e123a1e86270b112a'
+  /vendor/topthink/framework/src/think/response/Redirect.php:
+    newFile: !uuid 'c6d71aee75c97c088230866ba992ebab4275e411'
+    oldFile: !uuid 'ee067be00736caabb59ceeaa5927afa7fbe4cd35'
+  /vendor/topthink/framework/src/think/route:
+    newFile: !uuid '540f84e00a6eb7820049032955564a35e89aef4d'
+    oldFile: !uuid 'beadd4d267e964261f2ca60d2de58d2349adccce'
+  /vendor/topthink/framework/src/think/route/Dispatch.php:
+    newFile: !uuid 'e0baad9e9bc338590004e88d4da3ac21f13bcd16'
+    oldFile: !uuid '58666b50c9ae5fea345243ed51b7aafc0f755e9d'
+  /vendor/topthink/framework/src/think/route/Domain.php:
+    newFile: !uuid '4cf03cf4a1d6604d47198c9f99337cf84d9903ba'
+    oldFile: !uuid '84f1d463b42622554ff45d67e56317ffbb00d79a'
+  /vendor/topthink/framework/src/think/route/Resource.php:
+    newFile: !uuid '33cd8241945ea9cdb14892408d301436b69b27b4'
+    oldFile: !uuid '5185cdc35234bae53ebdec42e4e13392bedcf891'
+  /vendor/topthink/framework/src/think/route/ResourceRegister.php:
+    newFile: !uuid '6a347874fe814fe8384e8391b25f83e3cf92eaad'
+    oldFile: null
+  /vendor/topthink/framework/src/think/route/Rule.php:
+    newFile: !uuid 'e909e78651f5743c20876c82fa4efeba6b756567'
+    oldFile: !uuid '2d864cd256d441dbb40a062c0475ad1952214cee'
+  /vendor/topthink/framework/src/think/route/RuleGroup.php:
+    newFile: !uuid 'f689dba55951b29ec8e2527e05391726b6b85753'
+    oldFile: !uuid 'cd9ddbd1b4ac3521e4cad99f43980fc5b2f49d17'
+  /vendor/topthink/framework/src/think/route/RuleItem.php:
+    newFile: !uuid 'cdde273e5b94112466d4b146f86b2aec61c25514'
+    oldFile: !uuid 'e4e32468987a92c2644dc7a276da885239424990'
+  /vendor/topthink/framework/src/think/route/RuleName.php:
+    newFile: !uuid 'dd93a0d67f64231899f3c1a82324f7ef4da7f2aa'
+    oldFile: !uuid '0684367cd9e03723e7859ec2b4d1ba39ce3da855'
+  /vendor/topthink/framework/src/think/route/Url.php:
+    newFile: !uuid '9e60fca3041778c97952b460226219b61dc32fb6'
+    oldFile: !uuid 'b3f8b9f5e38a889f6a6d1c50c2431abd025e5c7f'
+gitCommitId: !uuid '7da8d789dac087edb7d3799718b0bdf7afff0f0c'
 renames: {
   }
-revisionId: 392
+revisionId: 393
