@@ -6,23 +6,24 @@
  * @author pillar<ltmn@qq.com>
  * 基础模型
  */
+
 namespace base;
+
 use think\Request;
 
 class BaseModel extends \think\Model
 {
-
     /**
      * 自定义排序公共字段,默认排序字段sort
      * @param  integer $id  条件ID
      * @param  integer $sort  排序字段
-     * @param  string  $field 
+     * @param  string  $field
      * @return json
      */
-    public function sort(int $id,int $sort = 0,$field = 'sort')
+    public function sort(int $id, int $sort = 0, $field = 'sort')
     {
         try {
-            $result = $this->where(['id' => $id])->apps()->field($field)->find();
+            $result = $this->apps()->field($field)->find($id);
             if(!$result) {
                 return enjson(10005);
             }
@@ -30,21 +31,20 @@ class BaseModel extends \think\Model
             $result->save();
             return enjson();
         } catch (\Exception $e) {
-            return enjson(0,$e->getMessage());
+            return enjson(0, $e->getMessage());
         }
     }
 
     /**
      * 字段状态修改器
-     *
-     * @param  integer $id  条件ID
-     * @param  string  $field  状态字段名
+     * @param  integer $id    条件ID
+     * @param  string  $field 状态字段名
      * @return json
      */
-    public function state(int $id,string $field)
+    public function state(int $id, string $field = 'state')
     {
         try {
-            $result = $this->where(['id' => $id])->apps()->field($field)->find($id);
+            $result = $this->apps()->field($field)->find($id);
             if(!$result) {
                 return enjson(10005);
             }
@@ -52,7 +52,7 @@ class BaseModel extends \think\Model
             $result->save();
             return enjson();
         } catch (\Exception $e) {
-            return enjson(0,$e->getMessage());
+            return enjson(0, $e->getMessage());
         }
     }
 
@@ -61,9 +61,9 @@ class BaseModel extends \think\Model
      * @param integer $apps_id
      * @return object
      */
-    public function scopeApps($query,int $apps_id = 0)
+    public function scopeApps($query, int $apps_id = 0)
     {
-        return $this->invoke(fn(Request $request) => $query->where('apps_id',$apps_id ?: ($request->apps->id ?? 0)));
+        return $this->invoke(fn (Request $request) => $query->where('apps_id', $apps_id ?: ($request->apps->id ?? 0)));
     }
 
     /**
@@ -71,9 +71,9 @@ class BaseModel extends \think\Model
      * @param integer $apps_id
      * @return object
      */
-    public function scopeTenant($query,int $tenant_id = 0)
+    public function scopeTenant($query, int $tenant_id = 0)
     {
-        return $this->invoke(fn(Request $request) => $query->where('tenant_id',$tenant_id ?: ($request->tenant->id ?? 0)));
+        return $this->invoke(fn (Request $request) => $query->where('tenant_id', $tenant_id ?: ($request->tenant->id ?? 0)));
     }
 
     /**
@@ -83,7 +83,7 @@ class BaseModel extends \think\Model
      */
     public function scopeUid($query, int $uid = 0)
     {
-        return $this->invoke(fn(Request $request) => $query->where('uid',$uid ?: ($request->user->id ?? 0)));
+        return $this->invoke(fn (Request $request) => $query->where('uid', $uid ?: ($request->user->id ?? 0)));
     }
 
     /**
@@ -93,18 +93,18 @@ class BaseModel extends \think\Model
      */
     public function scopePlugin($query, int $plugin_id)
     {
-        return $query->where('plugin_id',$plugin_id);
+        return $query->where('plugin_id', $plugin_id);
     }
-    
+
     /**
      * 根据经纬度查询一个圆周内的距离
      * 使用本方法表中必须有经longitude,纬latitude两个字段
      * @param float   $lng 经
-     * @param float   $lat 纬 
+     * @param float   $lat 纬
      * @param integer $km  范围距离
      * @return object
      */
-    public function scopeLbs($query,$lng = 0,$lat = 0,$km = 2)
+    public function scopeLbs($query, $lng = 0, $lat = 0, $km = 2)
     {
         return $query->whereRaw('latitude > '.$lat.'-'.$km.' and latitude < '.$lat.'+'.$km.' and longitude > '.$lng.'-'.$km.' and longitude < '.$lng.'+'.$km)->orderRaw('ACOS(SIN(('.$lat.' * 3.1415) / 180 ) *SIN((latitude * 3.1415) / 180 ) +COS(('.$lat.' * 3.1415) / 180 ) * COS((latitude * 3.1415) / 180 ) *COS(('.$lng.'* 3.1415) / 180 - (longitude * 3.1415) / 180 ) ) * 6380 asc');
     }
@@ -114,7 +114,8 @@ class BaseModel extends \think\Model
      * 管理查询前台登录用户信息(请确保应用表中有UID字段再使用)
      * @return object
      */
-    public function user(){
-        return $this->hasOne('base\model\SystemUser','id','uid')->field(['id','apps_id','invite_code','phone','nickname','face'])->append(['as_phone']);
+    public function user()
+    {
+        return $this->hasOne('base\model\SystemUser', 'id', 'uid')->field(['id','apps_id','invite_code','phone','nickname','face'])->append(['as_phone']);
     }
 }
