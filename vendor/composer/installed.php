@@ -599,9 +599,9 @@
             'dev_requirement' => false,
         ),
         'topthink/think-multi-app' => array(
-            'pretty_version' => 'v1.0.16',
-            'version' => '1.0.16.0',
-            'reference' => '07b9183855150455e1f76f8cbe9d77d6d1bc399f',
+            'pretty_version' => 'v1.0.17',
+            'version' => '1.0.17.0',
+            'reference' => '4055a6187296ac16c0bc7bbab4ed5d92f82f791c',
             'type' => 'library',
             'install_path' => __DIR__ . '/../topthink/think-multi-app',
             'aliases' => array(),
