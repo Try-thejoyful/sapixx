@@ -112,7 +112,6 @@ class Util {
         return htmlspecialchars_decode(html_entity_decode($data, ENT_QUOTES, 'UTF-8'));
     }
 
-
     /**
      * 函数通过千位分组来格式化数字。
      * @param [type] $str

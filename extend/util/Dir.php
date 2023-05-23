@@ -30,10 +30,10 @@ class Dir {
      */
     public static function mkDirs($path, $mode = 0777)
     {
-        if(self::isDirs($path)){
-            return true;
-        }
         try {
+            if(self::isDirs($path)){
+                return true;
+            }
             mkdir($path,$mode,true);
         }catch (\Exception $e) {
             return false;
@@ -58,29 +58,59 @@ class Dir {
         }
     }  
 
+    /**
+     * 删除文件,如果删除后目录为空,则删除当前空目录
+     * @param string $path
+     */
+    public static function rmFiles(string $files)
+    {
+        try {
+            $pathinfo = pathinfo($files);
+            if(file_exists($files)){
+                unlink($files);
+            }
+            if($pathinfo['dirname'] == PATH_STORAGE){
+                return false;
+            }
+            $path_handle = opendir($pathinfo['dirname']);
+            readdir($path_handle);
+            readdir($path_handle); //读取目录两个自带的隐藏目录'.'和'..'
+            if (!(bool)readdir($path_handle)) {
+                closedir($path_handle);
+                rmdir($pathinfo['dirname']);
+                return true;
+            }
+            return false;
+        }catch (\Exception $e) {
+            return false;
+        }
+    }
 
     /**
-     * 删除文件夹
+     * 删除文件夹(含下面所有文件)
      * @param string $dirname 目录
      * @param bool $withself 是否删除自身
      * @return boolean
      */
     public static function rmDirs($dirname, $withself = true)
     {
-        if (!is_dir($dirname)){
+        try {
+            if (!is_dir($dirname)){
+                return false;
+            }
+            $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dirname, \RecursiveDirectoryIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
+            foreach ($files as $fileinfo) {
+                $todo = ($fileinfo->isDir() ? 'rmdir' : 'unlink');
+                $todo($fileinfo->getRealPath());
+            }
+            if ($withself) {
+                @rmdir($dirname);
+            }
+            return true;
+        }catch (\Exception $e) {
             return false;
         }
-        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dirname, \RecursiveDirectoryIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
-        foreach ($files as $fileinfo) {
-            $todo = ($fileinfo->isDir() ? 'rmdir' : 'unlink');
-            $todo($fileinfo->getRealPath());
-        }
-        if ($withself) {
-            @rmdir($dirname);
-        }
-        return true;
     }
-
 
     /**
      * 复制文件夹
@@ -89,18 +119,22 @@ class Dir {
      */
     public static function copyDirs($source, $dest)
     {
-        if (!is_dir($dest)) {
-            mkdir($dest, 0755, true);
-        }
-        foreach ($iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($source, \RecursiveDirectoryIterator::SKIP_DOTS), \RecursiveIteratorIterator::SELF_FIRST) as $item) {
-            if ($item->isDir()) {
-                $sontDir = $dest. DS . $iterator->getSubPathName();
-                if (!is_dir($sontDir)) {
-                    mkdir($sontDir, 0755, true);
-                }
-            } else {
-                copy($item, $dest . DS . $iterator->getSubPathName());
+        try {
+            if (!is_dir($dest)) {
+                mkdir($dest, 0755, true);
             }
+            foreach ($iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($source, \RecursiveDirectoryIterator::SKIP_DOTS), \RecursiveIteratorIterator::SELF_FIRST) as $item) {
+                if ($item->isDir()) {
+                    $sontDir = $dest. DS . $iterator->getSubPathName();
+                    if (!is_dir($sontDir)) {
+                        mkdir($sontDir, 0755, true);
+                    }
+                } else {
+                    copy($item, $dest . DS . $iterator->getSubPathName());
+                }
+            }
+        }catch (\Exception $e) {
+            return false;
         }
     }
 
@@ -116,7 +150,6 @@ class Dir {
         return $file_info['extension'];
     }
 
-
     /**
      * @param $dir 路径
      * @param $except 排除项
@@ -127,11 +160,11 @@ class Dir {
     {
         $dirArray[] = NULL;
         if(false != ($handle = opendir($dir))){
-            $i=0;
+            $i = 0;
             while(false !== ($file = readdir($handle))) {
                 //去掉"“.”、“..”以及带“.xxx”后缀的文件
                 if (array_search($file,$except) === false && $file != ".htaccess" && $file != "." && $file != ".."&&!strpos($file,".")){
-                    $dirArray[$i]=$file;
+                    $dirArray[$i] = $file;
                     $i++;
                 }
             }

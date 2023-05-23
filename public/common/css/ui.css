@@ -67,7 +67,7 @@ a:active,a:hover{outline-width: 0;}
 }
 /* 样式重定义 */
 html{font-size:14px;height: auto;}   /*转换公式 1rem*20px=20px */
-body{filter: none;font-family: Inter,-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Helvetica Neue,Helvetica,Arial,sans-serif;text-rendering:optimizeLegibility;text-size-adjust: 100%;-webkit-text-size-adjust: 100%;-webkit-font-smoothing: antialiased;}
+body{filter: none;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu, 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Source Han Sans CN', sans-serif;text-rendering:optimizeLegibility;text-size-adjust: 100%;-webkit-text-size-adjust: 100%;-webkit-font-smoothing: antialiased;}
 /******************滚动条*************************/
 body::-webkit-scrollbar{display:block;width:10px;background:transparent}
 body::-webkit-scrollbar-thumb{background:var(--gray-4) content-box;border:2px solid transparent;border-radius:6px}
@@ -664,7 +664,20 @@ h1,h2,h3,h4,h5,h6{color:inherit;font-weight:500!important;}
 .opacity-xl{opacity: 0.3;}
 .opacity-full{opacity: 0;}
 /* 插件 */
-.widget-price::before{content:'￥';font-size:12px;color:var(--gray-5)}
+.widget-money::after,.widget-coins::after,.widget-points::after,.widget-dot::after,.widget-star::after,.widget-ren::after,.widget-ci::after,.widget-ge::after,.widget-g::after,.widget-kg::after,.widget-hundred::after,.widget-thousand::after{font-size:12px;color:var(--gray-5);padding-right:2px;}
+.widget-price::before{content:'￥';}
+.widget-money::after{content:'元';}
+.widget-coins::after{content:'币';}
+.widget-points::after{content:'分';}
+.widget-dot::after{content:'点';}
+.widget-star::after{content:'星';}
+.widget-ren::after{content:'人';}
+.widget-ci::after{content:'次';}
+.widget-ge::after{content:'个';}
+.widget-g::after{content:'克';}
+.widget-kg::after{content:'千克';}
+.widget-hundred::after{content:'%';}
+.widget-thousand::after{content:'‰';}
 /* 颜色定义 */
 .text-primary{color:var(--blue-6)!important;}
 a.text-primary:focus,a.text-primary:hover{color:var(--blue-6)!important;}
@@ -720,6 +733,7 @@ a.text-error:visited{color:var(--red-6)!important;}
 .box-visible{overflow:visible!important;}
 .text-hide{background:0;border:0;color:transparent;font-size:0;line-height:0;text-shadow:none}
 .text-assistive{border:0;clip:rect(0,0,0,0);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}
+.b-none{border-color:transparent!important;}
 /* 位置定义 */
 .clearfix::after{clear:both;content:"";display:table}
 .auto{margin: auto;}
@@ -732,6 +746,7 @@ a.text-error:visited{color:var(--red-6)!important;}
 .p-centered{display:block;float:none;margin-left:auto;margin-right:auto}
 .flex-centered{align-items:center;display:-ms-flexbox;display:flex;-ms-flex-align:center;-ms-flex-pack:center;justify-content:center}
 /* 形状 */
+.square{border-radius:0px}
 .round{border-radius:2px}
 .rounded{border-radius:6px}
 .circle{border-radius:50%}

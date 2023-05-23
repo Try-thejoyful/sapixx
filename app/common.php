@@ -250,7 +250,7 @@ function apidata(int $code = 200, $msg = '',$var = [])
  */
 function htmlentities_view($content)
 {
-    return htmlentities((string)$content);
+    return html_entity_decode((string)$content);
 }
 
 /**
