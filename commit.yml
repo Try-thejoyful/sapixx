@@ -2,19 +2,16 @@
 branches: {
   }
 fileChange:
-  /public:
-    newFile: !uuid 'eedef2bfef6435436444a5949d1506ed16d608f2'
-    oldFile: !uuid '2382507242b5c725ba8ca62b5dcf1d16bdf177a0'
-  /public/common:
-    newFile: !uuid '5eb08b1fbf1e5787ff8ec9f2ccafa27e97658330'
-    oldFile: !uuid 'fe579bccd8c4fe648c66da63dde0e726e21ad2ba'
-  /public/common/css:
-    newFile: !uuid 'b70357230c86dd57986f1e64913cb4557d213942'
-    oldFile: !uuid '4246e7731f9feb5951ac2173bb241b4fa3f6a7ed'
-  /public/common/css/ui.css:
-    newFile: !uuid '414dab44a598fd74932fcc1cbb55f06d882d8fd2'
-    oldFile: !uuid 'd102542e670397dbd62d54bcc6abf5182bf22691'
-gitCommitId: !uuid '7b65dd585815ac546cdec74598c2d9f90a0590bc'
+  /base:
+    newFile: !uuid '5e9c3c0999aa9ba224cf2ee717021313e5c97c13'
+    oldFile: !uuid 'c83e654a32c0696305d50a065e2e009f6a9012d6'
+  /base/constant:
+    newFile: !uuid '641c83c7d60c3b79ae5c0c4b8ea997824d9f7811'
+    oldFile: !uuid 'f9adb3c7466e07dd663a7d596b0e1e3212b17e2b'
+  /base/constant/InitApp.php:
+    newFile: !uuid '2f6d3b07c4fdd76ccd0b2cc6ebd7204f2cdce953'
+    oldFile: !uuid 'd7cd4e3d0f7de8f1ac0377bc5db9eeb6708ef051'
+gitCommitId: !uuid 'f66913fbdeb885965e72184532319bb71f8c3bec'
 renames: {
   }
-revisionId: 397
+revisionId: 398
