@@ -35,7 +35,7 @@ class Plugin extends Common{
      */
     public function store(){
         $plugin_id    = SystemPlugins::where(['apps_id' => $this->request->apps->id,'tenant_id' => $this->request->tenant->id])->column('plugin_id');
-        $view['list'] = SystemPlugin::where(['is_lock' => 0])->whereNotIn('id',$plugin_id)->order('sort desc,id desc')->paginate($this->pages);
+        $view['list'] = SystemPlugin::where(['is_lock' => 0])->whereNotIn('id',$plugin_id)->whereFindInSet('app_ids',$this->request->app->id)->order('sort desc,id desc')->paginate($this->pages);
         $this->bread([['name' =>'扩展中心'],['name' =>'扩展商店']]);
         return view()->assign($view);
     }

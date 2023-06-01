@@ -109,7 +109,7 @@ function web(string $url = '', array $vars = [], $domain = false): string
  * @param string      $url    路由地址
  * @param array       $vars   变量
  * @param bool|string $domain 域名
- * @return UrlBuild
+ * @return string
  */
 function plugurl(string $url = '', array $vars = [], $domain = true): string
 {

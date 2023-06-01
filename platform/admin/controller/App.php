@@ -24,7 +24,15 @@ class App extends Common{
      * @access public
      */
     public function index(int $lock = 0){
-        $view['list']   = SystemApp::where(['is_lock' => $lock])->order('sort desc,id desc')->paginate($this->pages);
+        $condition = [];
+        if($lock <= 1){
+            $condition[] = ['is_lock','=',$lock?1:0];
+        }
+        $keyword = $this->request->param('keyword/s');
+        if(!empty($keyword)){
+            $condition[] = ['title','like','%'.$keyword.'%'];
+        }
+        $view['list']   = SystemApp::where($condition)->withCount('apps')->order('sort desc,id desc')->paginate($this->pages);
         $view['offapp'] = SystemApp::offApp(); //未安装的APP
         $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用商店','url'=> (string)url('app/index')]];
         return view()->assign($view);

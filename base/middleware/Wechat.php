@@ -38,7 +38,7 @@ class Wechat
         if (empty($getUserLogin)) {
             $this->app->user->clearLogin();
             $app = app('wechat')->new();
-            $url = $app->getOauth()->scopes(['snsapi_base'])->redirect(apis('service/login/official',['get' =>$client->idcode,'invite' => $request->param('invite/s')],true));
+            $url = $app->getOauth()->scopes(['snsapi_base'])->redirect(apis('service/login/official',['get' =>$client->idcode,'invite' => $request->param('invite/s'),'callback' => urlencode($request->domain().$request->url())],true));
             return redirect($url);
         }
         $request->user    = $getUserLogin;

@@ -121,6 +121,9 @@ class Login extends ApiController{
             return enjson(403,'用户认证失败');
         }
         $this->app->user->setLogin($rel->id);
+        if($param['callback']){
+            return redirect(urldecode($param['callback']));
+        }
         return redirect((string)url('web/'.$param['get'].'/index',['token' => app('jwt')->enJwt($rel->id)]));
     }
 }

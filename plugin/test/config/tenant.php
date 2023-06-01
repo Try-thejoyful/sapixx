@@ -2,7 +2,7 @@
 /**
  * 租户端管理菜单 
  * icon:https://icons.bootcss.com/
- * 在version,开启siderBar,按二维数组,关闭了单组菜单
+ * 在version,开启siderBar,按二维数组,设置菜单
  * ###########################开启siderBar,
  * return [
  *     [

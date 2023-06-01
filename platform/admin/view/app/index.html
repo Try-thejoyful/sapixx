@@ -1,13 +1,19 @@
 {extend name="./layout" /}
 {block name="main"}
 <div class="card">
-<div class="card-header">
-    <div class="cols">
-        <div class="col"><a href="{:url('app/edit')}" class="btn" primary>创建应用</a></div>
-        <div class="col col-auto btn-group btn-group-block">
-            <a href="{:url('app/index',['lock'=>0])}" class="btn" {$Request.param.lock == 0?'primary':'outline'}>上架</a>
-            <a href="{:url('app/index',['lock'=>1])}" class="btn" {$Request.param.lock == 1?'primary':'outline'}>下架</a>
-        </div>
+<div class="card-header cols">
+    <div class="col"><a href="{:url('app/edit')}" class="btn" primary>创建应用</a></div>
+    <div class="col col-auto btn-group btn-group-block">
+        <a href="{:url('app/index',['lock'=>0])}" class="btn" {$Request.param.lock == 0?'primary':'outline'}>上架</a>
+        <a href="{:url('app/index',['lock'=>1])}" class="btn" {$Request.param.lock == 1?'primary':'outline'}>下架</a>
+        <a href="{:url('app/index',['lock'=>2])}" class="btn" {$Request.param.lock == 2?'primary':'outline'}>全部</a>
+    </div>
+    <div class="col col-auto">
+        <form action="{:url('app/index')}" class="input-group">
+            <input name="lock" type="hidden" value="2">
+            <input name="keyword" type="text" class="form-input" value="{$Request.param.keyword}" placeholder="应用名称">
+            <button type="submit" class="btn btn-primary input-group-btn" primary>搜索</button>
+        </form>
     </div>
 </div>
 <div class="card-body">
@@ -16,10 +22,11 @@
         <tr>
             <th class="w60 text-center">排序</th>
             <th>应用名称</th>
+            <th class="w80 text-center">租户数</th>
             <th class="w80 text-center">应用接入</th>
             <th class="w60 text-right">体验</th>
             <th class="w80 text-right">价格/年</th>
-            <th class="w80">状态</th>
+            <th class="w60">状态</th>
             <th class="w80">操作</th>
         </tr>
     </thead>
@@ -36,6 +43,7 @@
                     </div>
                 </div>   
             </td>
+            <td class="text-center"><span class="widget-ge">0</span></td>
             <td class="text-center"><span class="tag {$rs.is_open_wechat?'tag-success':''}">{$rs.open_wechat_text}</span></td>
             <td class="text-right">0天</td>
             <td class="text-right"><span class="widget-price text-dark">0.00</span></td>
@@ -61,6 +69,7 @@
                     </div>
                 </div>
             </td>
+            <td class="text-center"><span class="tag tag-error">{$rs.apps_count}</span></td>
             <td class="text-center">
                 {if $rs.is_cloud}
                     <span class="tag tag-error">盒子授权</span>

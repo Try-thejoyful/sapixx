@@ -24,6 +24,11 @@ class SystemApp extends BaseModel{
         'douyinapp' => '字节跳动'
     ];
 
+    //租户应用
+    public function apps(){
+        return $this->hasMany('SystemApps','app_id');
+    }
+
     //获取器应用类型
     public function getConfigAttr($value,$data)
     {

@@ -242,7 +242,19 @@ class Plugin extends Common{
             $info->save();
             return enjson(200);
         }else{
-            $view['list'] = SystemApp::where(['is_lock' => 0])->order('sort desc,id desc')->paginate($this->pages);
+            $condition[] = ['is_lock','=',0];
+            //关键词搜索
+            $keyword  = $this->request->param('keyword/s');
+            if(!empty($keyword)){
+                $condition[] = ['title','like','%'.$keyword.'%'];
+            }
+            //排除以绑定应用
+            $id  = $this->request->param('id/d');
+            $plugin = SystemPlugin::where(['id' => $id])->field('app_ids')->find();
+            $app_ids = $plugin?Ary::array_int($plugin->app_ids,true):[];
+
+            //应用列表
+            $view['list'] = SystemApp::where($condition)->whereNotIn('id',$app_ids)->order('sort desc,id desc')->paginate($this->pages);
             return view()->assign($view);
         }
     }
