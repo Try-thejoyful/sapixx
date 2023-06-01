@@ -7,7 +7,7 @@
 <div class="layoutMain {$is_siderbar?'sun show':'moon'}" x-data="changeApp()">
     <div class="sider {$is_full?'':'d-none'}" @click="changeHeader" :class="{'sider_hide': header == false}"><i class="icon bi-three-dots"></i></div>
     <div id="header" class="space space-align-center cols col-gapless" :class="{'sider_header': header == false}">
-        <div class="col-auto"><div class="layoutLogo"></div></div>
+        <div class="col-auto {$is_siderbar?'d-none':'show'}"><div class="layoutLogo"></div></div>
         <div class="col">
             <div class="btn-group change-app-btn">
                 <a href="javascript:;" class="btn" @click="open"><i class="icon icon-2x bi-ui-checks-grid"></i></a>
@@ -21,7 +21,7 @@
             <div class="dropdown dropdown-right space btn-group account"> 
                 <a href="{:url('tenant/account/index')}" class="btn hide-xs" target="iframe"><i class="icon icon-2x bi-person-circle mr-4"></i>{$tenant.username}</a>
                 <button type="button" class="btn dropdown-toggle" icon><i class="icon icon-2x bi-caret-down-fill"></i></button>
-                <ul class="menu">
+                <ul class="menu round">
                     <li class="menu-item"><a target="iframe" class="win" href="{:url('account/index')}"><i class="icon bi-person mr-4"></i>帐号中心</a></li>
                     <li class="menu-item"><a target="iframe" class="win" href="{:url('account/password')}"><i class="icon bi-key mr-4"></i>修改密码</a></li>
                     <li class="menu-item"><a target="_top" href="{:url('tenant/index/logout')}"><i class="icon bi-power mr-4"></i>退出登录</a></li>

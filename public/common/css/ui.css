@@ -746,10 +746,10 @@ a.text-error:visited{color:var(--red-6)!important;}
 .p-centered{display:block;float:none;margin-left:auto;margin-right:auto}
 .flex-centered{align-items:center;display:-ms-flexbox;display:flex;-ms-flex-align:center;-ms-flex-pack:center;justify-content:center}
 /* 形状 */
-.square{border-radius:0px}
-.round{border-radius:2px}
-.rounded{border-radius:6px}
-.circle{border-radius:50%}
+.square{border-radius:0px!important;}
+.round{border-radius:2px!important}
+.rounded{border-radius:6px!important}
+.circle{border-radius:50%!important}
 /* 文本对齐、样式和溢出 */
 .text-left{text-align:left!important;}
 .text-right{text-align:right!important;}

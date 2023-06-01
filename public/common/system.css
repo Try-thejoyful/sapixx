@@ -16,8 +16,8 @@ body{background-color:var(--gray-2);color: var(--gray-8);}
 #login #show_qrcode{width: 240px;margin: auto;padding: 20px 20px 0px;}
 #login #show_qrcode img{width: 200px;height: 200px;text-align: center;}
 /*后台框架 */
-.layoutMain{display: flex;flex: 1;flex-direction: column;overflow-y:hidden;position:absolute;top: 0px;right: 0px;bottom:0px;left: 0;}
-.layoutMain #header{z-index:10;position:absolute;top: 0px;right: 0px;left: 0px;height: 60px;padding: 0 16px;}
+.layoutMain{display: flex;flex: 1;flex-direction: column;overflow-y:hidden;position:absolute;top: 0px;right: 0px;bottom:0px;left: 0;z-index:10}
+.layoutMain #header{z-index:10;position:absolute;top: 0px;right: 0px;left: 0px;height: 60px;padding: 0 8px;}
 .layoutMain #header .account .btn:nth-last-child(2){border-right: none;}
 .layoutMain.sun #header{background-color:var(--color-white);border-bottom: 1px solid var(--gray-3);}
 .layoutMain.moon #header{background-color:var(--blue-6);border-bottom: 1px transparent;}
@@ -30,7 +30,7 @@ body{background-color:var(--gray-2);color: var(--gray-8);}
 .layoutLogo{width: 178px;height:51px;margin:4px 0px;}
 .layoutMain.moon .layoutLogo{background: url(img/logolight.png) no-repeat center center}
 .layoutMain.sun .layoutLogo{background: url(img/logo.png) no-repeat center center}
-.layoutMain .sider{z-index:20;position: fixed!important;cursor:pointer;top:55px;left:50%;margin-left:-30px;border-radius: 0px 0px 5px 5px;width:60px;height:15px;text-align:center;line-height:10px;overflow: hidden;}
+.layoutMain .sider{z-index:10;position: fixed!important;cursor:pointer;top:55px;left:50%;margin-left:-30px;border-radius: 0px 0px 5px 5px;width:60px;height:15px;text-align:center;line-height:10px;overflow: hidden;}
 .layoutMain .sider:hover{box-shadow: 0 2px 6px 0 rgb(0 0 0 / 0.08)}
 .layoutMain.moon .sider{background-color:var(--blue-6);color:var(--color-white);}
 .layoutMain.sun  .sider{background-color:var(--color-white);color:var(--blue-6);border:1px solid var(--gray-3);border-width: 0px 1px 1px 1px;top:59px}
@@ -39,13 +39,13 @@ body{background-color:var(--gray-2);color: var(--gray-8);}
 .layoutMain .sider_hide{top:0px!important}
 /* 判断是否显示左侧菜单 */
 .layoutMain.show{left:70px;}
-.layoutBar{display: none;width:70px;background-color: var(--gray-8);position: fixed;height: 100%;top: 0;left:-70px;z-index:6;}
+.layoutBar{display: none;width:70px;background-image: linear-gradient(179deg,var(--color-white),var(--gray-1) 100%);position: fixed;height: 100%;top: 0;left:-70px;z-index:11;border-right: 1px solid var(--gray-3);box-shadow: 0 2px 5px 0 rgb(0 0 0 / 8%);}
 .layoutBar.show{display: block!important;}
-.layoutBar .layoutConsole{position: relative;height:70px;padding:10px;}
+.layoutBar .layoutConsole{position: relative;height:60px;padding:4px;text-align: center;border-bottom: 1px solid var(--gray-3);}
 .layoutBar .layoutNav ul{width: 100%;}
-.layoutBar .layoutNav li{border-radius:2px;cursor:pointer;text-align: center;padding:4px 0px;margin-bottom:8px;color:var(--color-white);line-height:1.5;}
+.layoutBar .layoutNav li{border-radius:2px;cursor:pointer;text-align: center;padding:8px 0px;color:var(--gray-8);line-height:1.5;}
 .layoutBar .layoutNav li .icon{font-size:20px}
-.layoutBar .layoutNav li:hover,.layoutBar .layoutNav li.focus{background:var(--gray-7);}
+.layoutBar .layoutNav li:hover,.layoutBar .layoutNav li.focus{background:var(--gray-2);}
 /* 切换应用 */
 .change-app{position:absolute;top:34px;z-index:99999;background-color: var(--color-white);border:1px var(--gray-2) solid;padding:16px;width:35rem;}
 .change-app-btn{z-index:99999;position: relative;}
