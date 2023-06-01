@@ -41,7 +41,7 @@ body{background-color:var(--gray-2);color: var(--gray-8);}
 .layoutMain.show{left:70px;}
 .layoutBar{display: none;width:70px;background-image: linear-gradient(179deg,var(--color-white),var(--gray-1) 100%);position: fixed;height: 100%;top: 0;left:-70px;z-index:11;border-right: 1px solid var(--gray-3);box-shadow: 0 2px 5px 0 rgb(0 0 0 / 8%);}
 .layoutBar.show{display: block!important;}
-.layoutBar .layoutConsole{position: relative;height:60px;padding:4px;text-align: center;border-bottom: 1px solid var(--gray-3);}
+.layoutBar .layoutConsole{position: relative;height:60px;padding:8px;text-align: center;border-bottom: 1px solid var(--gray-3);}
 .layoutBar .layoutNav ul{width: 100%;}
 .layoutBar .layoutNav li{border-radius:2px;cursor:pointer;text-align: center;padding:8px 0px;color:var(--gray-8);line-height:1.5;}
 .layoutBar .layoutNav li .icon{font-size:20px}

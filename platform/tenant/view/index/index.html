@@ -1,7 +1,7 @@
 {extend name="./layout" /}
 {block name="body"}
-<div class="layoutBar {$is_siderbar?'show':'hide'}" x-data="changeBar()">
-    <div class="layoutConsole"><img src="{$apps.logo??''}" class="w50 h50 rounded img-fit-cover"></div>
+<div class="layoutBar {$is_siderbar?'show':'d-none'}" x-data="changeBar()">
+    <div class="layoutConsole"><img src="{$apps.logo??''}" class="w40 h40 rounded img-fit-cover"></div>
     <div class="layoutNav"></div>
 </div>
 <div class="layoutMain {$is_siderbar?'sun show':'moon'}" x-data="changeApp()">
