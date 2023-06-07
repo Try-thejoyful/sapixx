@@ -234,7 +234,7 @@ class Acl extends Common{
      * @return bool
      */
     public function groupDel(int $id){
-        $tenant = SystemTenant::where(['parent_id' => $this->request->tenant->id,'group_id' => $id])->count();
+        $tenant = SystemTenantApps::where(['group_id' => $id])->apps()->count();
         if($tenant){
             return enjson(403,'角色使用中,禁止删除.');
         }
