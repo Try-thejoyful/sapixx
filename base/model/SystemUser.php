@@ -6,18 +6,21 @@
  * @author pillar<ltmn@qq.com>
  * 用户表
  */
+
 namespace base\model;
+
 use base\BaseModel;
 use invite\Invite;
+use think\Request;
 
-class SystemUser extends BaseModel{
-   
-   /**
-     * 关联多端帐号
-     */
+class SystemUser extends BaseModel
+{
+    /**
+      * 关联多端帐号
+      */
     public function client()
     {
-        return $this->hasOne('SystemUserRuid','uid');
+        return $this->hasOne('SystemUserRuid', 'uid');
     }
 
     /**
@@ -27,8 +30,11 @@ class SystemUser extends BaseModel{
      */
     public static function onAfterInsert($data)
     {
+        //更新邀请码
         $data->invite_code = Invite::enCode($data->id);
-        return $data->save(); 
+        $data->save();
+        //创建后事件
+        invoke(fn (Request $request) => eventer('UserAfter', empty($request->app->appname)?'tenant':$request->app->appname, $data));
     }
 
     /**
@@ -37,12 +43,13 @@ class SystemUser extends BaseModel{
      * @param string $value
      * @return void
      */
-    public function searchKeywordAttr($query, $value){
-        if(!empty($value)){
-            if(validate()->isMobile($value)){
-                $query->where('phone','=', $value);
-            }else{
-                $query->where('nickname','like','%'.$value.'%');
+    public function searchKeywordAttr($query, $value)
+    {
+        if(!empty($value)) {
+            if(validate()->isMobile($value)) {
+                $query->where('phone', '=', $value);
+            } else {
+                $query->where('nickname', 'like', '%'.$value.'%');
             }
         }
     }
@@ -50,31 +57,32 @@ class SystemUser extends BaseModel{
     //用户头像
     public function getFaceAttr($value)
     {
-        return $value?:DAMAIN.'common/img/nickname.png';
+        return $value ?: DAMAIN.'common/img/nickname.png';
     }
 
     //用户昵称
     public function getNicknameAttr($value)
     {
-        return $value?:'匿名用户';
+        return $value ?: '匿名用户';
     }
 
     //绑定手机号别名
-    public function getAsPhoneAttr($value,$data)
+    public function getAsPhoneAttr($value, $data)
     {
-        return $data['phone']?:'未绑定';
+        return $data['phone'] ?: '未绑定';
     }
 
     /**
      * 查找邀请用户
      * @param string  $invite_code  邀请码
      */
-    public static function isInvite($invite_code){
-        if(empty($invite_code)){
+    public static function isInvite($invite_code)
+    {
+        if(empty($invite_code)) {
             return;
         }
         $uid = Invite::deCode($invite_code);
-        if(empty($uid)){
+        if(empty($uid)) {
             return;
         }
         $invite = self::apps()->where(['id' => $uid])->field('id')->find();
@@ -85,33 +93,35 @@ class SystemUser extends BaseModel{
      * 创建微信用户
      * @param string  $invite_code  邀请码
      */
-    public static function addWechatUser($data){
+    public static function addWechatUser($data)
+    {
         $rel = self::apps()->where(['unionid' => $data['unionid'],'is_delete' => 0])->find();
-        if($rel){
-            if($rel->is_lock){ //被锁定
+        if($rel) {
+            if($rel->is_lock) { //被锁定
                 return false;
             }
-            if(isset($data['nickname']) && isset($data['face']) ){
+            if(isset($data['nickname']) && isset($data['face'])) {
                 $rel->nickname = $data['nickname'];
                 $rel->face     = $data['face'];
                 $rel->save();
             }
             return $rel;
-        }else{
-            if(isset($data['nickname']) && isset($data['face']) ){
+        } else {
+            if(isset($data['nickname']) && isset($data['face'])) {
                 $data['nickname'] = $data['nickname'];
                 $data['face']     = $data['face'];
-             }
+            }
             $data['apps_id']  = $data['apps_id'];
             $data['unionid']  = $data['unionid'];
             $result = self::create($data);
-            if($result && !empty($data['invite'])){
+            if($result && !empty($data['invite'])) {
                 $invite = self::isInvite($data['invite']);
-                if($invite){
-                    SystemUserRelation::addLayer($result->id,$invite);
+                if($invite) {
+                    SystemUserRelation::addLayer($result->id, $invite);
                 }
             }
             return self::where(['id' => $result->id])->find();
         }
     }
+
 }

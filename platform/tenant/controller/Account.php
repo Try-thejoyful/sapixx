@@ -231,7 +231,7 @@ class Account extends Common{
             $apps->end_time = Time::daysAfter(365,$apps->getData('end_time'));
             $apps->is_lock  = 0;
             $apps->save();
-            eventer('CloudBox','cloud',$apps);
+            eventer('CloudBox','cloud',$apps); //应用事件
             return enjson(200,'成功续期一年',['url' => (string)url('account/index')]);
         }else{
             $view['info'] = SystemApps::where(['tenant_id' => $this->request->tenant->id,'id' => $id])->find();
@@ -327,7 +327,7 @@ class Account extends Common{
             }
             $apps_id = $weapp->apps_id;
         }
-        eventer('CloudBox','cloud',$weapp);
+        eventer('CloudBox','cloud',$weapp); //应用事件
         $this->app->tenant->clearApps();
         $this->app->tenant->setApps($apps_id);
         return enjson(200);

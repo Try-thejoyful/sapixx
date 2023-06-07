@@ -6,20 +6,22 @@
  * @author pillar<ltmn@qq.com>
  *  会员消费账单
  */
+
 namespace base\model;
+
 use base\BaseModel;
 
-class SystemTenantBill extends BaseModel{
-
+class SystemTenantBill extends BaseModel
+{
     //成功失败
-    public function getStateTextAttr($value,$data)
+    public function getStateTextAttr($value, $data)
     {
-        return $data['state']==1?'成功':'失败';
+        return $data['state'] ? '成功' : '失败';
     }
 
     //
-    public function getTypesAttr($value,$data)
+    public function getTypesAttr($value, $data)
     {
-        return $data['money']>0?'充值':'消费';
+        return $data['money'] ? '充值' : '消费';
     }
 }

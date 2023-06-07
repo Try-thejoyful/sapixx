@@ -22,7 +22,8 @@ use Ramsey\Uuid\Uuid;
  */
 function eventer(string $event,string $appname,$param = null)
 {
-    $namespace = isset(array_flip(SYSAPP)[$appname])?"platform\\{$appname}\\event\\{$event}":"app\\{$appname}\\event\\{$event}";
+    $class = ucfirst($event);
+    $namespace = isset(array_flip(SYSAPP)[$appname])?"platform\\{$class}\\event\\{$event}":"app\\{$appname}\\event\\{$class}";
     if(class_exists($namespace)){
         Event::listen($event,$namespace);
         return Event::trigger($event,$param);

@@ -6,25 +6,40 @@
  * @author pillar<ltmn@qq.com>
  * 用户关系
  */
+
 namespace base\model;
+
 use base\BaseModel;
+use think\Request;
 
-class SystemUserRelation extends BaseModel{
-
-     /**
-     * 用户信息关联
+class SystemUserRelation extends BaseModel
+{
+    /**
+    * 用户信息关联
     * @return void
-     */
-    public function user(){
-        return $this->hasOne('SystemUser','id','uid');
+    */
+    public function user()
+    {
+        return $this->hasOne('SystemUser', 'id', 'uid');
     }
 
      /**
      * 用户信息关联
     * @return void
      */
-    public function parentUser(){
-        return $this->hasOne('SystemUser','id','parent_id');
+    public function parentUser()
+    {
+        return $this->hasOne('SystemUser', 'id', 'parent_id');
+    }
+
+    /**
+     * 新增更新服务ID邀请码
+     * @param object $data
+     * @return void
+     */
+    public static function onAfterInsert($data)
+    {
+        invoke(fn (Request $request) => eventer('UserRelationAfter', empty($request->app->appname)?'tenant':$request->app->appname, $data));
     }
 
     /**
@@ -32,20 +47,20 @@ class SystemUserRelation extends BaseModel{
      * @param integer $uid   当前用户ID
      * @param integer $parent_id 上级用户ID
      */
-    public static function addLayer(int $uid,int $parent_id)
+    public static function addLayer(int $uid, int $parent_id)
     {
         $result  = SystemUserRelation::where(['uid' => $uid])->find();
-        if($result){
+        if($result) {
             return false;
         }
         $layer = SystemUserRelation::where(['uid' => $parent_id])->field(['uid','parent_id','layer'])->order('layer desc')->select();
-        $layer->filter(function($value) use ($uid){
+        $layer->filter(function ($value) use ($uid) {
             $value->layer     = $value->layer+1;
             $value->parent_id = $value->parent_id;
             $value->uid       = $uid;
             return $value;
         });
-        $data = array_merge($layer->toArray(),[['uid' => $uid,'parent_id' => $parent_id,'layer' => 1]]);
+        $data = array_merge($layer->toArray(), [['uid' => $uid,'parent_id' => $parent_id,'layer' => 1]]);
         SystemUserRelation::limit(100)->insertAll($data);
         return true;
     }
@@ -55,23 +70,24 @@ class SystemUserRelation extends BaseModel{
      * @param int $uid 用户ID
      * @return array
      */
-    public static function source(int $uid){
-        $layer = self::uid($uid)->where('parent_id','>',0)->field('parent_id,layer,uid')->order('layer desc')->select()->toArray();
-        if(empty($layer)){
+    public static function source(int $uid)
+    {
+        $layer = self::uid($uid)->where('parent_id', '>', 0)->field('parent_id,layer,uid')->order('layer desc')->select()->toArray();
+        if(empty($layer)) {
             return [];
         }
-        $parent_id = array_column($layer,'parent_id');
+        $parent_id = array_column($layer, 'parent_id');
         $data = [];
-        if(!empty($layer)){
-            $info = SystemUser::field('id,nickname,invite_code,face,phone,create_time')->whereIn('id',$parent_id)->select()->toArray();
-            $key  = array_column($info,'id'); 
-            $arr  = array_combine($key,$info) ;
+        if(!empty($layer)) {
+            $info = SystemUser::field('id,nickname,invite_code,face,phone,create_time')->whereIn('id', $parent_id)->select()->toArray();
+            $key  = array_column($info, 'id');
+            $arr  = array_combine($key, $info) ;
             foreach ($parent_id as $value) {
-                 $data[] = $arr[$value];
+                $data[] = $arr[$value];
             }
         }
         $self = SystemUser::field('id,nickname,invite_code,face,phone,create_time')->where(['id' => $uid])->find()->toArray();
-        array_push($data,$self);
+        array_push($data, $self);
         return $data;
     }
 
@@ -81,7 +97,8 @@ class SystemUserRelation extends BaseModel{
      * @param int $children 用户ID
      * @return array
      */
-    public static function pyramid($uid){
+    public static function pyramid($uid)
+    {
         $layer = self::with(['user'])->where(['parent_id' => $uid,'layer' => 1])->select();
         $data = [];
         $i = 0;

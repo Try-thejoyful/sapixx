@@ -6,37 +6,42 @@
  * @author pillar<ltmn@qq.com>
  * 用户ID
  */
+
 namespace base\model;
+
 use base\BaseModel;
 
-class SystemUserRuid extends BaseModel{
-
-     /**
-     * 用户信息
+class SystemUserRuid extends BaseModel
+{
+    /**
+    * 用户信息
     * @return void
-     */
-    public function user(){
-        return $this->hasOne('SystemUser','uid','id');
+    */
+    public function user()
+    {
+        return $this->hasOne('SystemUser', 'uid', 'id');
     }
 
      /**
      * 客户端ID
     * @return void
      */
-    public function client(){
-        return $this->hasOne('SystemAppsClient','id','client_id');
+    public function client()
+    {
+        return $this->hasOne('SystemAppsClient', 'id', 'client_id');
     }
 
     /**
      * 创建微信用户
      * @param string  $invite_code  邀请码
      */
-    public static function addWechatUserRuid($data){
+    public static function addWechatUserRuid($data)
+    {
         $rel = self::apps()->where(['uid' => $data['uid'],'client_id' => $data['client_id'],'login_id' => $data['login_id']])->find();
-        if($rel){
+        if($rel) {
             $rel->login_ip    = request()->ip();
             $rel->update_time = time();
-            $rel->save(); 
+            $rel->save();
             return $rel;
         }
         $data['uid']         = $data['uid'];
