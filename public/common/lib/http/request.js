@@ -1,10 +1,11 @@
 //实例级配置
 fly.config.timeout = 10000;
 fly.config.headers = {
-    "X-SOFT-NAME": "SAPI++ SaaS Framework",
-    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
     'content-type': "application/json;charset=utf-8",
-    'accept': "application/json"
+    'accept': "application/json",
+    "x-requested-with": "XMLHttpRequest",
+    "X-SOFT-NAME": "SAPI++ SaaS Framework",
+    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
 }
 fly.config.mode    = "no-cors"
 fly.config.baseURL = ""
@@ -48,24 +49,24 @@ var http = new Fly;
 http.get = (url,params,callback) => {
     var param = {};"function"!=typeof params&&(param = params);
     return fly.get(url,param).then((response) => {
-            "function" == typeof params?params(response.data):"function"==typeof callback&&callback(response.data);
-        }).catch((error) => {
-            console.log(error)
-        })
+        "function" == typeof params?params(response.data):"function"==typeof callback&&callback(response.data);
+    }).catch((error) => {
+        console.log(error)
+    })
 }
 http.post = (url,params,callback) => {
-    var param = {};"function"!=typeof params&&(param = params);
-    return fly.post(url,param).then((response) => {
-            "function"== typeof params?params(response.data):"function"==typeof callback&&callback(response.data);
-        }).catch((error) => {
-            console.log(error)
-        })
+     var param = {};"function"!=typeof params&&(param = params);
+     return fly.post(url,param).then((response) => {
+        "function"== typeof params?params(response.data):"function"==typeof callback&&callback(response.data);
+    }).catch((error) => {
+        console.log(error)
+    })
 }
 http.put = (url,params,callback) => {
     var param = {};"function"!=typeof params&&(param = params);
     return fly.put(url,param).then((response) => {
-            "function"==typeof params?params(response.data):"function"==typeof callback&&callback(response.data);
-        }).catch((error) => {
-            console.log(error)
-        })
+        "function"==typeof params?params(response.data):"function"==typeof callback&&callback(response.data);
+    }).catch((error) => {
+        console.log(error)
+    })
 }
