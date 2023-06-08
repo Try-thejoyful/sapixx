@@ -2,43 +2,85 @@
 branches: {
   }
 fileChange:
-  /app:
-    newFile: !uuid '87d33d3a87c079c99bce0bd8cf02b9bc8c7b371a'
-    oldFile: !uuid 'fc1724469200415653e1a5a8182aa00aa61fdbd0'
-  /app/common.php:
-    newFile: !uuid '2379965cab5c97075dbf1dd76bf1446a45848b98'
-    oldFile: !uuid '2557a5993527ae5cbf9449a105c3211a3112a0bb'
-  /base:
-    newFile: !uuid 'b34bb53a826de20b678be4425bf308e82a70d288'
-    oldFile: !uuid '15f0cfe875ec7d6128008593bdf40fc23aea76f9'
-  /base/model:
-    newFile: !uuid '1f6ab64a6812bf2b1e1cfcbc9512acc530522542'
-    oldFile: !uuid '9d5b5ba8734526374d9d2ca99b523acebb07e35b'
-  /base/model/SystemTenantBill.php:
-    newFile: !uuid '5e5380f5fda7ec8a3c9c4ebc7ac60328c12af3d3'
-    oldFile: !uuid '394f9444a1647526756a3778d2d5d22943ded5de'
-  /base/model/SystemUser.php:
-    newFile: !uuid 'eb2d1a3d078740eae5a86b48e4dbb39246314e95'
-    oldFile: !uuid 'fc54309d139b5d278172eca8d51a59095696add5'
-  /base/model/SystemUserRelation.php:
-    newFile: !uuid '12441a44086f31e07e14a01ff4ac4b3f51086d1c'
-    oldFile: !uuid '754b6c2b7f59022323ca5cd4b4da36b04c4f8a76'
-  /base/model/SystemUserRuid.php:
-    newFile: !uuid '25051595ddf19d29dd8571b3093390ecc0307f4d'
-    oldFile: !uuid '9a5f2b20e7fec06cee3aedb234e1050da56bc3f9'
-  /platform:
-    newFile: !uuid 'b162ed9cd96e8ad20e42f0e311d2ddc9b2ea0296'
-    oldFile: !uuid '6eba48df84b0f6f4d321eab16ae4b845c77ec8ca'
-  /platform/tenant:
-    newFile: !uuid 'b42235ba1dbb5fdb0008b9f9b0f35972fb5b8571'
-    oldFile: !uuid '99bb98e6830ee2b033a747dc493d8a168dde74c4'
-  /platform/tenant/controller:
-    newFile: !uuid '16503261148f4fd876683a5619c8703fa0130a52'
-    oldFile: !uuid 'f5470e0574f04c0635260464b04bd730afb111b1'
-  /platform/tenant/controller/Account.php:
-    newFile: !uuid '254b45fdea785797d233a456da50be41a1734f5f'
-    oldFile: !uuid '3a441e589c34b14c07081bbff3ece4d4a73b08c9'
-gitCommitId: !uuid '227a4a2de2790444ad3fc552d205e5446e0efb0d'
+  /public:
+    newFile: !uuid '8e28ed4c6889059c34cded98a21b544d62f91f2e'
+    oldFile: !uuid '912695f6625b7b8e610cee2faa8a693be5d09b6f'
+  /public/common:
+    newFile: !uuid '7ad6b4ee4af18ae4f230fd287db3d35b5f902c8c'
+    oldFile: !uuid '2aeeac3aac5fddae63521be09cbcca62e4eefb02'
+  /public/common/element:
+    newFile: !uuid 'd4e26a70a16fc0736825b577b5696de0c4a3cc81'
+    oldFile: null
+  /public/common/element-plus:
+    newFile: !uuid 'fff205c22c7e4682a5ed34b4faec567e94e0faca'
+    oldFile: null
+  /public/common/element-plus/README.md:
+    newFile: !uuid 'cbb60d0c84f29d49509a117f8bf8d7375f334377'
+    oldFile: null
+  /public/common/element-plus/element.css:
+    newFile: !uuid '5717c17dfb53b55815f38ac1d7eae0dd61f5c399'
+    oldFile: null
+  /public/common/element-plus/element.icons.js:
+    newFile: !uuid '7eb739e1d9695f1a11e4dfd6454c20c8ebfd9dda'
+    oldFile: null
+  /public/common/element-plus/element.js:
+    newFile: !uuid '697154c4920ceee443557eeb2d9429c0e55f41f0'
+    oldFile: null
+  /public/common/element/README.md:
+    newFile: !uuid '5d5bf541ecb8e36af833f027c867604c10f9dc8d'
+    oldFile: null
+  /public/common/element/element.css:
+    newFile: !uuid '619b14062feccc87d23dc4286f8719c3985dc0f0'
+    oldFile: null
+  /public/common/element/element.js:
+    newFile: !uuid '18c1c23d462d1347b264cdc7dcbb76ccf3be878a'
+    oldFile: null
+  /public/common/element/fonts:
+    newFile: !uuid 'f340496161ad88922dba2c1887e5ce0da5bd030a'
+    oldFile: null
+  /public/common/element/fonts/element-icons.woff:
+    newFile: !uuid '02b9a2539e425a7a8c244faba92527602be76212'
+    oldFile: null
+  /public/common/js:
+    newFile: !uuid 'b9e70c652cfae100e95bda5bdffa5d6aeaa891aa'
+    oldFile: !uuid '3aefbd39dc84101e447fe0e7c70be2aee4917cae'
+  /public/common/js/http.js:
+    newFile: !uuid 'd0d2015223b1fe6c2002617a9673f388133a426e'
+    oldFile: null
+  /public/common/js/vue2.js:
+    newFile: !uuid 'efebcc61f587d3fb39c511d0075925f3f71ec32b'
+    oldFile: null
+  /public/common/js/vue3.js:
+    newFile: !uuid '1db98bb19a938a4563e2703ab14419a4081e4532'
+    oldFile: null
+  /public/common/layui-vue:
+    newFile: !uuid '3e7f720bca1b17f784af6144e0ffa307a32d2f45'
+    oldFile: null
+  /public/common/layui-vue/README.md:
+    newFile: !uuid '25d2554177dcd33fae404896913831cfe6d0307b'
+    oldFile: null
+  /public/common/layui-vue/layui.css:
+    newFile: !uuid '212132fc1852c366b10c21dd3bd9561d09417057'
+    oldFile: null
+  /public/common/layui-vue/layui.js:
+    newFile: !uuid '1f0f8ede6a4ed7bd8add9cf2cdae1f5dbea88341'
+    oldFile: null
+  /public/common/lib:
+    newFile: !uuid '4b191b3f9b775b7a6614ebd781f11355435529e4'
+    oldFile: !uuid 'd958e4525d22e44c15be41e72157a1e17da1b73d'
+  /public/common/lib/form:
+    newFile: !uuid '7df88dcff35486caaae579407c3eb60895e5239e'
+    oldFile: !uuid 'dbaa685a27783f31b162efe7e60864232f7cb45e'
+  /public/common/lib/form/form.js:
+    newFile: !uuid '369e3f2ff8b5d2bd1b876c0ae94a7437d7b0865f'
+    oldFile: !uuid '0d8974347d18f1736f464b449f8faa089086e478'
+  /public/common/lib/http:
+    newFile: !uuid '2479c65725421ea6ce25c68782c7592e1c390dd7'
+    oldFile: !uuid '91a50b4a20c516924635a43bab7d27959e1fdd9e'
+  /public/common/lib/http/request.js:
+    newFile: !uuid '125857142cffbe2a9320c0e6a4af8fb0d6263b8a'
+    oldFile: !uuid '8cfcbc1348d3b372096421a6ceaedd70e8520872'
+gitCommitId: !uuid '57e61b3ccf87ebb76bdf5a8d498498d6351c79fd'
 renames: {
   }
-revisionId: 403
+revisionId: 404
