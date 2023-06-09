@@ -6,7 +6,6 @@
             datatype:"json",
             headers:{
                 "X-SOFT-NAME": "SAPI++ SaaS Framework",
-                "x-requested-with": "XMLHttpRequest",
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         };

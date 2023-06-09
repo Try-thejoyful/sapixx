@@ -1,9 +1,9 @@
 {extend name="./layout" /}
 {block name='main'}
-<div class="cols mb-16">
+<div class="cols">
     <div class="col col-sm-12 col-6">
-        <div class="card">
-            <div class="card-body">
+        <div class="card mb-16">
+            <div class="card-body box-visible">
                 <div class="tile tile-centered">
                     <div class="tile-icon">
                         <div class="avatar avatar-xl none w50 h50"><img src="{$tenant.avatar}" class="w50 h50"></div>
@@ -53,7 +53,7 @@
         </div>
     </div>
     <div class="col col-sm-12 col-6">
-        <div class="card">
+        <div class="card mb-16">
             <div class="card-body cols">
                 <div class="col">
                     <ul class="list">
@@ -97,7 +97,7 @@
             <p class="empty-title mt-16"><a class="btn" href="{:url('store/index')}" primary>开通应用</a></p>
         </div>
         {else /}
-        <table class="table table-xl table-hover table-space">
+        <table class="table table-xl table-hover">
             <thead>
                 <tr>
                     <th>应用名称</th>
@@ -144,7 +144,7 @@
                                 <div class="text-gray hide-xl">{$rs.about??''}</div>
                             </div>
                             <div class="tile-action hide-lg">
-                                <div class=" btn-group">
+                                <div class="btn-group">
                                     {if !$rs.is_lock}<button class="btn btn-sm manage" url="{:url('account/manage',['id' => $rs->id])}" outline primary>管理</button>{/if}
                                     <a class="btn btn-sm" href="{:url('account/appsRenewal',['id' => $rs->id])}" outline primary>续期</a>
                                 </div>
