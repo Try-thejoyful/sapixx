@@ -21,7 +21,7 @@
     </div>
     <div class="col col-sm-12 col-6">
         <div class="card h120">
-            <div class="card-body cols">
+            <div class="card-body box-visible cols">
                 <div class="col">
                     <ul class="list">
                         <li class="list-item">应用类型{foreach $info.config.types as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
@@ -58,7 +58,7 @@
         </div>
     </div>
     <div class="card-body">
-        <table class="table table-space">
+        <table class="table">
             <thead><tr><th>应用名称</th><th class="w140">租户</th><th class="w70">状态</th><th class="w100">到期时间</th><th class="w120">创建时间</th><th class="w120">更新时间</th><th class="w40">设置</th></tr></thead>
             <tbody>
                 {foreach $apps as $rs}
