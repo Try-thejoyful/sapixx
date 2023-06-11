@@ -33,16 +33,6 @@ class SystemUserRelation extends BaseModel
     }
 
     /**
-     * 新增更新服务ID邀请码
-     * @param object $data
-     * @return void
-     */
-    public static function onAfterInsert($data)
-    {
-        invoke(fn (Request $request) => eventer('UserRelationAfter', empty($request->app->appname)?'tenant':$request->app->appname, $data));
-    }
-
-    /**
      * 创建用户关系
      * @param integer $uid   当前用户ID
      * @param integer $parent_id 上级用户ID
@@ -60,8 +50,10 @@ class SystemUserRelation extends BaseModel
             $value->uid       = $uid;
             return $value;
         });
-        $data = array_merge($layer->toArray(), [['uid' => $uid,'parent_id' => $parent_id,'layer' => 1]]);
+        $data = array_merge($layer->toArray(),[['uid' => $uid,'parent_id' => $parent_id,'layer' => 1]]);
         SystemUserRelation::limit(100)->insertAll($data);
+        //创建邀请关系后事件
+        invoke(fn (Request $request) => eventer('UserRelationAfter', empty($request->app->appname)?'tenant':$request->app->appname, $data));
         return true;
     }
 
