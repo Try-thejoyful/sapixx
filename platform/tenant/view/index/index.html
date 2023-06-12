@@ -5,7 +5,7 @@
         <div class="layoutConsole"><img src="{$apps.logo??''}" class="w40 h40 rounded img-fit-cover"></div>
         <div class="layoutNav" x-html="siderbar"></div>
     </div>
-    <div class="layoutMain {$is_siderbar?'sun show':'moon'}" :style="!menubar&&{left:'70px'}">
+    <div class="layoutMain {$is_siderbar?'sun show':'moon'}">
         <div class="haderbar" @click="header=!header" :style="!header&&{top:'5px'}"><i class="icon bi-three-dots icon-2x"></i></div>
         <div id="header" class="space space-align-center cols col-gapless shadow-sm" :style="!header&&{top:'-55px'}">
             <div class="col-auto {$is_siderbar?'d-none':'show'}"><div class="layoutLogo"></div></div>
@@ -30,9 +30,8 @@
                 </div>
             </div>
         </div>
-        <div class="menubar {$is_full?'d-none':''}" @click="menubar=!menubar" :style="!menubar&&{left:'0px'}"><i class="icon bi-three-dots-vertical icon-2x"></i></div>
-        <div id="menu" x-html="menu" class="scrollbar shadow-sm {$is_full?'d-none':''}" :style="!header&&{top:'5px'} || !menubar&&{left:'-170px'}"></div>
-        <div id="{$is_full?'fulliframe':'iframeBody'}" :style="!header&&{top:'5px'} || !menubar&&{left:'0px'}"><iframe title="body" id="iframe" name="iframe" src="{:url('tenant/index/welcome')}"></iframe></div>
+        <div id="menu" x-html="menu" class="scrollbar shadow-sm {$is_full?'d-none':''}" :style="!header&&{top:'5px'}"></div>
+        <div id="{$is_full?'fulliframe':'iframeBody'}" :style="!header&&{top:'5px'}"><iframe title="body" id="iframe" name="iframe" src="{:url('tenant/index/welcome')}"></iframe></div>
     </div>
 </div>
 {/block}
@@ -88,51 +87,36 @@ Do('nprogress','layer',()=>{
     NProgress.start();
     NProgress.done() 
 })
-function initSapixx(){
-    return {
-        show:false,
-        header:true,
-        menubar:true,
-        nav:'tenant',
-        siderbar:'',
-        apps:'',
-        menu:'',
-        url:'',
-        init(){
-            http.get("{:url('tenant/index/siderbar')}",(rel) => {
-                this.siderbar = template('siderbar',{data: rel.data})
+function initSapixx(){return {
+    show:false,header:true,nav:'tenant',siderbar:'',apps:'',menu:'',url:'',
+    init(){
+        http.get("{:url('tenant/index/siderbar')}",(rel) => {
+            this.siderbar = template('siderbar',{data: rel.data})
+        })
+        this.getMenu();
+    },open(){
+        this.show = !this.show
+        if(this.show === true){
+            http.get("{:url('account/apps')}",(rel) =>{
+                this.apps = template('apps',{data:rel.data,url:'{:url("tenant/store/index")}'})
             })
-            this.getMenu();
-        },
-        open(){
-            this.show = !this.show
-            if(this.show === true){
-                http.get("{:url('account/apps')}",(rel) =>{
-                    this.apps = template('apps',{data:rel.data,url:'{:url("tenant/store/index")}'})
-                })
-            }
-        },
-        manage(id){
-            http.get("{:url('account/manage')}?id="+id,() => {
-                window.location.reload();
-            })
-        },
-        sider(nav) {
-            this.nav = nav
-            this.show = false
-            this.menubar = true
-            this.getMenu();
-        },
-        getMenu() {
-            http.get("{:url('tenant/index/menu')}",{menu:this.nav}, (rel) => {
-                this.menu = template('menutpl',{data:rel.data})
-            })
-        },
-        iframes(url){
-            this.url = url
-            $('#iframe').attr('src',this.url);
         }
+    },manage(id){
+        http.get("{:url('account/manage')}?id="+id,() => {
+            window.location.reload();
+        })
+    },sider(nav) {
+        this.nav = nav
+        this.show = false
+        this.getMenu();
+    },getMenu() {
+        http.get("{:url('tenant/index/menu')}",{menu:this.nav}, (rel) => {
+            this.menu = template('menutpl',{data:rel.data})
+        })
+    },iframes(url){
+        this.url = url
+        $('#iframe').attr('src',this.url);
     }
-}
+}}
 </script>
 {/block}
