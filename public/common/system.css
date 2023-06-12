@@ -21,22 +21,21 @@ body{background-color:var(--gray-2);color: var(--gray-8);}
 .layoutMain #header .account .btn:nth-last-child(2){border-right: none;}
 .layoutMain.sun #header{background-color:var(--color-white);border-bottom: 1px solid var(--gray-3);}
 .layoutMain.moon #header{background-color:var(--blue-6);border-bottom: 1px transparent;}
-.layoutMain #menu{z-index:9;position:absolute;top:60px;bottom: 0px;left: 0px;width: 180px;background:var(--color-white);flex: none;border-right: 1px solid var(--gray-3);box-shadow: 0 2px 5px 0 rgba(0,0,0,.08);flex-shrink:1;overflow-x:hidden;overflow-y:auto}
+.layoutMain #menu{z-index:9;position:absolute;top:60px;bottom: 0px;left: 0px;width: 160px;background:var(--color-white);flex: none;border-right: 1px solid var(--gray-3);box-shadow: 0 2px 5px 0 rgba(0,0,0,.08);flex-shrink:1;overflow-x:hidden;overflow-y:auto}
 .layoutMain #menu:hover::-webkit-scrollbar{display:block;}
-.layoutMain #iframeBody,.layoutMain #fulliframe{position:absolute;top:60px;right: 0px;bottom:0px;left:180px;}
+.layoutMain #menu .menu{padding: 0px;}
+.layoutMain #iframeBody,.layoutMain #fulliframe{position:absolute;top:60px;right: 0px;bottom:0px;left:160px;}
 .layoutMain #fulliframe{left:0px!important;}
 .layoutMain #iframeBody iframe,.layoutMain #fulliframe iframe{width: 100%;height: 100%;overflow:hidden;}
 /*样式切换*/
 .layoutLogo{width: 178px;height:51px;margin:4px 0px;}
 .layoutMain.moon .layoutLogo{background: url(img/logolight.png) no-repeat center center}
 .layoutMain.sun .layoutLogo{background: url(img/logo.png) no-repeat center center}
-.layoutMain .sider{z-index:10;position: fixed!important;cursor:pointer;top:55px;left:50%;margin-left:-30px;border-radius: 0px 0px 5px 5px;width:60px;height:15px;text-align:center;line-height:10px;overflow: hidden;}
-.layoutMain .sider:hover{box-shadow: 0 2px 6px 0 rgb(0 0 0 / 0.08)}
-.layoutMain.moon .sider{background-color:var(--blue-6);color:var(--color-white);}
-.layoutMain.sun  .sider{background-color:var(--color-white);color:var(--blue-6);border:1px solid var(--gray-3);border-width: 0px 1px 1px 1px;top:59px}
-.layoutMain .sider_header{top:-55px!important;}
-.layoutMain .sider_frame{top:5px!important}
-.layoutMain .sider_hide{top:0px!important}
+.layoutMain .haderbar,
+.layoutMain .menubar{z-index:10;cursor:pointer;line-height:10px;overflow: hidden;background-color:var(--color-white);color:var(--blue-6);border:1px solid var(--gray-3);border-width: 0px 1px 1px 1px;display:inline-flex;align-items:center;justify-content:center}
+.layoutMain .menubar:hover,.layoutMain .haderbar:hover{box-shadow: 0 2px 6px 0 rgb(0 0 0 / 0.08)}
+.layoutMain .haderbar{position: fixed;cursor:pointer;top:60px;left:50%;margin-left:-30px;border-radius: 0px 0px 5px 5px;width:40px;height:10px;border-width: 0px 1px 1px 1px;}
+.layoutMain .menubar{position:absolute;bottom:20px;left:158px;border-radius: 0px 5px 5px 0px;width:10px;height:40px;border-width: 1px 1px 1px 0px;}
 /* 判断是否显示左侧菜单 */
 .layoutMain.show{left:70px;}
 .layoutBar{display: none;width:70px;background-image: linear-gradient(179deg,var(--color-white),var(--gray-1) 100%);position: fixed;height: 100%;top: 0;left:0px;z-index:11;border-right: 1px solid var(--gray-3);box-shadow: 0 2px 5px 0 rgb(0 0 0 / 8%);}
