@@ -167,6 +167,16 @@ class Wepay extends Service{
     }
 
     /**
+     * 修改关键参数数组
+     * @return void
+     */
+    public function rename(array $array = [])
+    {
+        $this->data['rename'] = $array;
+        return $this;
+    }
+
+    /**
      *  H5支付
      * @return void
      */
@@ -252,13 +262,35 @@ class Wepay extends Service{
         $this->getClient();
         $this->setConfig();
         if($this->wechat_sp){
-            $this->data['appid']      = $this->wechat_sp->appid;
-            $this->data['mch_id']     = $this->wechat_sp->mchid;
-            $this->data['sub_appid']  = $this->config->appid;
-            $this->data['sub_mch_id'] = $this->config->mchid;
+            $this->data['appid']      = (string)$this->wechat_sp->appid;
+            $this->data['mch_id']     = (string)$this->wechat_sp->mchid;
+            $this->data['sub_appid']  = (string)$this->config->appid;
+            $this->data['sub_mch_id'] = (string)$this->config->mchid;
         }else{
-            $this->data['appid']  = $this->config->appid;
-            $this->data['mch_id'] = $this->config->mchid;
+            $this->data['appid']  = (string)$this->config->appid;
+            $this->data['mch_id'] = (string)$this->config->mchid;
+        }
+        //删除某列
+        if(isset($this->data['remove'])){
+            foreach ($this->data['remove'] as $value) {
+                if(!empty($this->data[$value])){
+                    unset($this->data[$value]);
+                }
+            }
+            unset($this->data['remove']);
+        }
+        //修改关键参数
+        if(isset($this->data['rename'])){
+            foreach ($this->data['rename'] as $key => $value) {
+               if(isset($this->data[$key])){
+                    $this->data[$value] = $this->data[$key];
+                    unset($this->data[$key]);
+               }
+            }
+            unset($this->data['rename']);
+        }
+        if(isset($this->data['is_debug'])){
+            unset($this->data['is_debug']);
         }
         $this->data = ['xml' => $this->data];
         return $this->post($uri);
@@ -296,7 +328,7 @@ class Wepay extends Service{
             }
         }
         //删除某列
-        if(!empty($this->data['remove'])){
+        if(isset($this->data['remove'])){
             foreach ($this->data['remove'] as $value) {
                 if(!empty($this->data[$value])){
                     unset($this->data[$value]);
@@ -304,11 +336,20 @@ class Wepay extends Service{
             }
             unset($this->data['remove']);
         }
-        $this->data = $is_post?['json' => $this->data]:$this->data;
-        if(!empty($this->data['is_debug'])){
-            unset($this->data['is_debug']);
-            code($this->data);
+        //修改关键参数
+        if(isset($this->data['rename'])){
+            foreach ($this->data['rename'] as $key => $value) {
+               if(isset($this->data[$key])){
+                    $this->data[$value] = $this->data[$key];
+                    unset($this->data[$key]);
+               }
+            }
+            unset($this->data['rename']);
         }
+        if(isset($this->data['is_debug'])){
+            unset($this->data['is_debug']);
+        }
+        $this->data = $is_post?['json' => $this->data]:$this->data;
         return $this->post($uri,$is_post);
     }
 

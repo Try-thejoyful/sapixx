@@ -20,13 +20,13 @@ use Ramsey\Uuid\Uuid;
  * @param mixed $param 参数
  * @return array
  */
-function eventer(string $event,string $appname,$param = null)
+function eventer(string $event, string $appname, $param = null)
 {
     $class = ucfirst($event);
-    $namespace = isset(array_flip(SYSAPP)[$appname])?"platform\\{$class}\\event\\{$event}":"app\\{$appname}\\event\\{$class}";
-    if(class_exists($namespace)){
-        Event::listen($event,$namespace);
-        return Event::trigger($event,$param);
+    $namespace = isset(array_flip(SYSAPP)[$appname]) ? "platform\\{$class}\\event\\{$event}" : "app\\{$appname}\\event\\{$class}";
+    if(class_exists($namespace)) {
+        Event::listen($event, $namespace);
+        return Event::trigger($event, $param);
     }
     return [];
 }
@@ -40,7 +40,7 @@ function eventer(string $event,string $appname,$param = null)
  */
 function exitjson(int $code = 200, $msg = '', $data = [])
 {
-    $response = Response::create(apidata($code, $msg, $data),'json',200);
+    $response = Response::create(apidata($code, $msg, $data), 'json', 200);
     throw new think\exception\HttpResponseException($response);
 }
 
@@ -53,7 +53,7 @@ function exitjson(int $code = 200, $msg = '', $data = [])
  */
 function enjson(int $code = 200, $msg = '', $data = [])
 {
-    return Response::create(apidata($code, $msg, $data),'json',200);
+    return Response::create(apidata($code, $msg, $data), 'json', 200);
 }
 
 /**
@@ -63,12 +63,12 @@ function enjson(int $code = 200, $msg = '', $data = [])
  * @param bool|string $domain 域名
  * @return UrlBuild
  */
-function api(string $version = 'v1.0',string $url = '', array $vars = [], $domain = true): string
+function api(string $version = 'v1.0', string $url = '', array $vars = [], $domain = true): string
 {
-    if($version != 'service' && !preg_match('/(^[v]\d{1}?(\.(0|[1-9]\d?)){1,2}$)/',$version)){
+    if($version != 'service' && !preg_match('/(^[v]\d{1}?(\.(0|[1-9]\d?)){1,2}$)/', $version)) {
         abort(403, $version.' APIVersion Rules Error');
     }
-    $domain = config('api.api_sub_domain')?:$domain;
+    $domain = config('api.api_sub_domain') ?: $domain;
     return (string)Route::buildUrl($url, $vars)->domain($domain)->root('/api/'.$version);
 }
 
@@ -81,7 +81,7 @@ function api(string $version = 'v1.0',string $url = '', array $vars = [], $domai
  */
 function apis(string $url = '', array $vars = [], $domain = true): string
 {
-    $domain = config('api.api_sub_domain')?:$domain;
+    $domain = config('api.api_sub_domain') ?: $domain;
     return (string)Route::buildUrl($url, $vars)->domain($domain)->root('/apis');
 }
 
@@ -90,17 +90,30 @@ function apis(string $url = '', array $vars = [], $domain = true): string
  * @param string      $url    路由地址
  * @param array       $vars   变量
  * @param bool|string $domain 域名
+ * @param string      $client 用于跨端调用支持参数,web|app|wechatmp|wechatapp|alipayapp|douyinapp
  * @return UrlBuild
  */
-function web(string $url = '', array $vars = [], $domain = false): string
+function web(string $url = '', array $vars = [], $domain = false,string $client_name = ''): string
 {
     $appname = app('http')->getName();
-    if ($key = array_search($appname,config('app.domain_bind'))) {
+    if ($key = array_search($appname, config('app.domain_bind'))) {
         isset($bind[$_SERVER['SERVER_NAME']]) && $domain = $_SERVER['SERVER_NAME'];
         $domain = is_bool($domain) ? $key : $domain;
-    }else{
-        $root = '/web';
-        $url  = substr(Request::baseUrl(),5,6).'/'.($url?:Request::controller().'/'.Request::action());
+    } else {
+        $root   = '/web';
+        $client = '';
+        if(empty($client_name)) {
+            $client = substr(Request::baseUrl(),5,6);
+        } else {
+            $config = app('configs')->client($client_name);
+            if(empty($config->domain)){
+                $client = empty($config)?'':$config->id_code;
+            }else{
+                $domain = $config->domain;
+                $root   = '';
+            }
+        }
+        $url = $client.'/'.($url ?: Request::controller().'/'.Request::action());
     }
     return (string)Route::buildUrl($url, $vars)->domain($domain)->root($root??'');
 }
@@ -122,9 +135,9 @@ function plugurl(string $url = '', array $vars = [], $domain = true): string
  * @param string  $plugin     插件名称
  * @param bool    $only_reg   仅判断是否开通(子帐号也忽略权限)
  */
-function is_plugin(string $plugin,$only_reg = false)
+function is_plugin(string $plugin, $only_reg = false)
 {
-    return base\model\SystemPlugins::is_plugin($plugin,$only_reg);
+    return base\model\SystemPlugins::is_plugin($plugin, $only_reg);
 }
 
 /**
@@ -147,7 +160,7 @@ function code($var, $exit = true)
  **/
 function getcode($limit = 4)
 {
-    $rand_array = range(0,9);
+    $rand_array = range(0, 9);
     shuffle($rand_array);   //调用现成的数组随机排列函数
     return implode('', array_slice($rand_array, 0, $limit));
 }
@@ -169,9 +182,9 @@ function money($amount)
  * @param bool $number 是否返回数字
  * @return string
  */
-function uuid(int $type = 0,$number = false,$data = '')
+function uuid(int $type = 0, $number = false, $data = '')
 {
-    if($type == 0){
+    if($type == 0) {
         $snowflake = new Godruoyi\Snowflake\Snowflake();
         return $data.$snowflake->id();
     }
@@ -205,13 +218,13 @@ function uuid(int $type = 0,$number = false,$data = '')
  * @param int $length 加密长度
  * @return int|string
  */
-function idcode($id,bool $operation = true ,int $length = 6)
+function idcode($id, bool $operation = true, int $length = 6)
 {
     try {
-        $hashids = new Hashids\Hashids(config('api.jwt_salt'),$length,config('api.safeid_meta'));
-        return $operation?(int)$hashids->decode($id)[0]:$hashids->encode($id);
+        $hashids = new Hashids\Hashids(config('api.jwt_salt'), $length, config('api.safeid_meta'));
+        return $operation ? (int)$hashids->decode($id)[0] : $hashids->encode($id);
     } catch (\Exception $e) {
-        abort(500,$e->getMessage());
+        abort(500, $e->getMessage());
     }
 }
 
@@ -222,7 +235,7 @@ function idcode($id,bool $operation = true ,int $length = 6)
  * @param integer $code 状态码 200
  * @return array
  */
-function apidata(int $code = 200, $msg = '',$var = [])
+function apidata(int $code = 200, $msg = '', $var = [])
 {
     $message  = Config::get('code');
     $error = $message[(int)$code] ?? $message[10001];

@@ -33,12 +33,13 @@ class SystemUserRuid extends BaseModel
 
     /**
      * 创建微信用户
-     * @param string  $invite_code  邀请码
+     * @param string  $invite_code 邀请码
      */
     public static function addWechatUserRuid($data)
     {
-        $rel = self::apps()->where(['uid' => $data['uid'],'client_id' => $data['client_id'],'login_id' => $data['login_id']])->find();
-        if($rel) {
+        $rel = self::apps()->where(['client_id' => $data['client_id'],'login_id' => $data['login_id']])->find();
+        if($rel){
+            $rel->uid         = $data['uid'];
             $rel->login_ip    = request()->ip();
             $rel->update_time = time();
             $rel->save();

@@ -8,7 +8,7 @@
 {block name="body"}
 {include file="index/layoutlogin" /}
 <div id="layoutLogin" class="space space-align-center space-justify-center">
-    <div class="card w500" id="login" x-data="scanShow()">
+    <div class="card shadow w500" id="login" x-data="scanShow()">
         <div class="card-header"><div class="card-title text-bold">{$configs.name}</div><div class="card-subtitle mt-4">{$configs.about}</div></div>
         {if config('config.wechat_account.account') == true}
         <div class="login_type" @click="open"><div id="account" class="scan-icon"><i></i><div class="tooltip-content">微信扫码</div></div></div>

@@ -33,7 +33,7 @@ class Weapp extends ApiController
             if(!empty($nickname)){
                 $data['nickname'] = $nickname;
             }
-            SystemUser::apps()->where(['id' => $this->request->user->id])->update($data);
+            SystemUser::apps()->cache(true)->where(['id' => $this->request->user->id])->update($data);
             return enjson(200);
         }else{
             return enjson(401);
@@ -177,5 +177,5 @@ class Weapp extends ApiController
                 return enjson(403,'目录无权限');
             }
         }
-    } 
+    }
 }

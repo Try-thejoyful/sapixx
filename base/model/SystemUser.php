@@ -91,37 +91,54 @@ class SystemUser extends BaseModel
 
     /**
      * 创建微信用户
-     * @param string  $invite_code  邀请码
+     * @param string  $invite_code 邀请码
      */
     public static function addWechatUser($data)
     {
-        $rel = self::apps()->where(['unionid' => $data['unionid'],'is_delete' => 0])->find();
-        if($rel) {
-            if($rel->is_lock) { //被锁定
-                return false;
+        if(empty($data['unionid'])){
+            $ruid = SystemUserRuid::apps()->where(['client_id' => $data['client_id'],'login_id' => $data['openid']])->find();
+            if($ruid) {
+                $rel = self::where(['id' => $ruid->uid,'is_delete' => 0])->find();
+                if($rel->is_lock) {
+                    return false;
+                }
+                if(isset($data['nickname']) && isset($data['face'])){
+                    $rel->nickname = $data['nickname'];
+                    $rel->face     = $data['face'];
+                    $rel->save();
+                }
+                return $rel;
             }
-            if(isset($data['nickname']) && isset($data['face'])) {
-                $rel->nickname = $data['nickname'];
-                $rel->face     = $data['face'];
-                $rel->save();
-            }
-            return $rel;
-        } else {
-            if(isset($data['nickname']) && isset($data['face'])) {
-                $data['nickname'] = $data['nickname'];
-                $data['face']     = $data['face'];
-            }
-            $data['apps_id']  = $data['apps_id'];
-            $data['unionid']  = $data['unionid'];
-            $result = self::create($data);
-            if($result && !empty($data['invite'])) {
-                $invite = self::isInvite($data['invite']);
-                if($invite) {
-                    SystemUserRelation::addLayer($result->id, $invite);
+        }else{
+            $rel = self::apps()->where(['unionid' => $data['unionid'],'is_delete' => 0])->find();
+            if($rel) {
+                if($rel->is_lock) {
+                    return false;
+                }
+                if(isset($data['nickname']) && isset($data['face'])){
+                    $rel->nickname = $data['nickname'];
+                    $rel->face     = $data['face'];
+                    $rel->save();
+                }
+                return $rel;
+            }else{
+                $ruid = SystemUserRuid::apps()->where(['client_id' => $data['client_id'],'login_id' => $data['openid']])->find();
+                if($ruid){
+                    $user = self::find($ruid->uid);
+                    $user->unionid = $data['unionid'];
+                    $user->save();
+                    return $user;
                 }
             }
-            return self::where(['id' => $result->id])->find();
         }
+        //不存在创建用户
+        $result = self::create($data);
+        if($result && !empty($data['invite'])){
+            $invite = self::isInvite($data['invite']);
+            if($invite){
+                SystemUserRelation::addLayer($result->id,$invite);
+            }
+        }
+        return self::find($result->id);
     }
-
 }

@@ -42,5 +42,3 @@ Do.add('date', { path: package + 'date/laydate.js' });
 Do.add('linkage', { path: package + 'linkage/jquery.select.js' });
 //编辑器
 Do.add('editor', { path: package + 'editor/kindeditor.js' });
-// Do.add('editorcss',{path : package + 'editor/style.css',type : 'css'});
-// Do.add('editor', { path: package + 'editor/wangeditor.js', type: 'js',requires: ['editorcss']});
