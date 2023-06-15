@@ -30,9 +30,9 @@ class Login extends ApiController
         }
         $param = [
             'code'   => $this->request->param('code/s'),
-            'invite' => $this->request->param('invite/s',''),
+            'invite' => $this->request->param('invite/s', ''),
         ];
-        $this->validate($param,'Login.weapp');
+        $this->validate($param, 'Login.weapp');
         try {
             $data = [
                 'appid'      => $this->request->client->appid,
@@ -44,7 +44,7 @@ class Login extends ApiController
                 $app = app('wechat')->openPlatform();
                 $data['component_appid']        = $app->getAccount()->getAppId();
                 $data['component_access_token'] = $app->getComponentAccessToken()->getToken();
-                $response = $app->getClient()->get('sns/component/jscode2session',$data);
+                $response = $app->getClient()->get('sns/component/jscode2session', $data);
                 if ($response->isFailed()) {
                     return enjson(10001, $response['errmsg']);
                 }
@@ -53,7 +53,7 @@ class Login extends ApiController
                 $response = app('wechat')->data($data)->get('sns/jscode2session');
             }
         } catch (\Exception $e) {
-            return enjson(403,$e->getMessage());
+            return enjson(403, $e->getMessage());
         }
         //自动判断是登录还是注册
         $rel = SystemUser::addWechatUser([
@@ -84,7 +84,7 @@ class Login extends ApiController
             'ucode'             => $rel->invite_code,
             'session_id'        => app('session')->getId()
         ]);
- 
+
     }
 
     /**
@@ -100,31 +100,36 @@ class Login extends ApiController
             'get'      => $this->request->param('get/s'),
             'code'     => $this->request->param('code/s'),
             'state'    => $this->request->param('state/s'),
-            'invite'   => $this->request->param('invite/s',''),
+            'invite'   => $this->request->param('invite/s', ''),
             'callback' => $this->request->param('callback/s'),
         ];
         $this->validate($param, 'Login.wemp');
         //获取授权异常
         try {
             $response = app('wechat')->new()->getOauth()->userFromCode($param['code']);
+            $data   = $response->getRaw();
+            $openid = $response->getId() ?: $data['openid'];
+            if(empty($openid)) {
+                abort(403, '微信账号授权失败');
+            }
+            //获取unionid
+            if(empty($data['unionid'])) {
+                $union = app('wechat')->client('wechatmp')->data(['openid' => $response->getId()])->get('cgi-bin/user/info');
+                $unionid = $union['unionid']??'';
+            } else {
+                $unionid = $data['unionid'];
+            }
         } catch (\Exception $e) {
             $this->error($e->getMessage());
-        }
-        //获取unionid
-        try {
-            $union = app('wechat')->client('wechatmp')->data(['openid' => $response->getId()])->get('cgi-bin/user/info');
-            $unionid = $union['unionid']??'';
-        } catch (\Exception $e) {
-            //屏蔽异常
         }
         //判断是登录还是注册
         $rel = SystemUser::addWechatUser([
             'apps_id'   => $this->request->apps->id,
             'client_id' => $this->request->client->id,
-            'openid'    => $response->getId(),
-            'nickname'  => $response->getNickname(),
-            'face'      => $response->getAvatar(),
+            'openid'    => $openid,
             'unionid'   => $unionid,
+            'nickname'  => $response->getNickname(),
+            'face'      => $response->getAvatar()?:($data['headimgurl']?:''),
             'invite'    => $param['invite'],
         ]);
         if(empty($rel)) {
@@ -145,6 +150,6 @@ class Login extends ApiController
         if(isset($param['callback'])) {
             return redirect(urldecode($param['callback']));
         }
-        return redirect((string)url('web/'.$param['get'].'/index',['token' => app('jwt')->enJwt($rel->id)]));
+        return redirect((string)url('web/'.$param['get'].'/index', ['token' => app('jwt')->enJwt($rel->id)]));
     }
 }

@@ -7,26 +7,26 @@
  * 初始化应用,并设置常用常量
  */
 declare(strict_types=1);
+
 namespace base\constant;
+
 use think\facade\Env;
 use think\facade\Config;
 use think\facade\Request;
 
 class InitApp
 {
-
     /**
      * 系统版本
      * @var string
      */
     protected $version = 'v2.3.6';
-    
+
     /**
      * 应用名称
      * @var string
      */
     protected $sysname = 'SAPI++';
-
 
     /**
      * SAPI++服务中心与应用互联(改变后将没办法检查版本、升级和跨平台应用互联服务)
@@ -73,14 +73,14 @@ class InitApp
         defined('PATH_COMMON') or define('PATH_COMMON', PATH_PUBLIC . 'common' . DS);
         defined('PATH_RES') or define('PATH_RES', PATH_PUBLIC . 'res' . DS);
         defined('PATH_STATIC') or define('PATH_STATIC', PATH_PUBLIC . 'static' . DS);
-        defined('DB_PREFIX') or define('DB_PREFIX', env('database.prefix','ai_'));
+        defined('DB_PREFIX') or define('DB_PREFIX', env('database.prefix', 'ai_'));
         defined('IS_DEBUG') or  define('IS_DEBUG', Env::get('APP_DEBUG'));
         defined('DAMAIN') or  define('DAMAIN', Request::domain().'/');
-        defined('BASEVER') or define('BASEVER',$this->version);
-        defined('SYSNAME') or define('SYSNAME',$this->sysname);
-        defined('SYSAPP') or define('SYSAPP',$this->sysapp);
-        defined('FORBIDEN') or define('FORBIDEN',$this->forbidden);
-        defined('BASEURI') or define('BASEURI',$this->baseuri);
+        defined('BASEVER') or define('BASEVER', $this->version);
+        defined('SYSNAME') or define('SYSNAME', $this->sysname);
+        defined('SYSAPP') or define('SYSAPP', $this->sysapp);
+        defined('FORBIDEN') or define('FORBIDEN', $this->forbidden);
+        defined('BASEURI') or define('BASEURI', $this->baseuri);
     }
 
     /**
@@ -89,7 +89,7 @@ class InitApp
     private function initDebugEnv()
     {
         if (IS_DEBUG) {
-            ini_set('display_errors','On');
+            ini_set('display_errors', 'On');
             //如果是调试模式将关闭视图缓存
             Config::set(['tpl_cache' => false,'strip_space' => false,'cache_time' => 3600], 'view');
             // 如果是开发模式那么将异常模板修改成官方的
