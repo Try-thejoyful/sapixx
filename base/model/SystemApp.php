@@ -4,15 +4,17 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 应用商店 
+ * 应用商店
  */
+
 namespace base\model;
+
 use base\BaseModel;
 use util\Ary;
 use util\Dir;
 
-class SystemApp extends BaseModel{
-
+class SystemApp extends BaseModel
+{
     protected $json          = ['theme'];
     protected $jsonAssoc     = true;
     protected static $title  = [
@@ -25,59 +27,60 @@ class SystemApp extends BaseModel{
     ];
 
     //租户应用
-    public function apps(){
-        return $this->hasMany('SystemApps','app_id');
+    public function apps()
+    {
+        return $this->hasMany('SystemApps', 'app_id');
     }
 
     //获取器应用类型
-    public function getConfigAttr($value,$data)
+    public function getConfigAttr($value, $data)
     {
         $config = app('configs')->version($data['appname']);
-        if(empty($config)){
+        if(empty($config)) {
             return [];
         }
         return self::getAppConfig($config);
     }
 
     //应用状态
-    public function getLockTextAttr($value,$data)
+    public function getLockTextAttr($value, $data)
     {
         $status = [0 => '上架',1 => '下架'];
         return $status[$data['is_lock']];
     }
 
     //应用Logo
-    public function getLogoAttr($value,$data)
+    public function getLogoAttr($value, $data)
     {
-        if(empty($value)){
-            if(file_exists(PATH_STATIC.$data['appname'].DS.'logo.png')){
+        if(empty($value)) {
+            if(file_exists(PATH_STATIC.$data['appname'].DS.'logo.png')) {
                 return DAMAIN.'static/'.$data['appname'].'/logo.png';
-            }else{
+            } else {
                 return DAMAIN.'static/error.png';
             }
-        }else{
+        } else {
             return $value;
         }
     }
 
     //处理应用配置内容
-    public static function getAppConfig($config):array
+    public static function getAppConfig($config): array
     {
         //应用类型
         $types = [];
-        foreach (explode('|',$config['types']) as $value) {
-            $types[$value?:'none'] = self::$title[$value]??'无终端';
+        foreach (explode('|', $config['types']) as $value) {
+            $types[$value ?: 'none'] = self::$title[$value]??'无终端';
         }
         $config['types']   = $types;
         //支付方式
         $config['payment'] = [];
-        if($config['is_wechatpay']){
+        if($config['is_wechatpay']) {
             $config['payment'][]= '微信支付';
         }
-        if($config['is_alipay']){
+        if($config['is_alipay']) {
             $config['payment'][]= '支付宝';
         }
-        if(empty($config['payment'])){
+        if(empty($config['payment'])) {
             $config['payment'][]= '无支付服务';
         }
         //接入方式
@@ -88,17 +91,18 @@ class SystemApp extends BaseModel{
 
     /**
      * 待安装APP列表
-     * @param  array $param 
+     * @param  array $param
      */
-    public static function offApp(){
+    public static function offApp()
+    {
         $install_app = self::column('appname');
-        $waiting_app = array_values(Ary::array_remove_empty(array_diff(Dir::getDir(PATH_APP,FORBIDEN),$install_app)));
-        $system_app  = array_values(Ary::array_remove_empty(array_diff(Dir::getDir(PATH_SAPIXX, ['admin','tenant','apis','install']),$install_app)));
-        $install     = array_merge($waiting_app,$system_app);
+        $waiting_app = array_values(Ary::array_remove_empty(array_diff(Dir::getDir(PATH_APP, FORBIDEN), $install_app)));
+        $system_app  = array_values(Ary::array_remove_empty(array_diff(Dir::getDir(PATH_SAPIXX, ['admin','tenant','apis','install']), $install_app)));
+        $install     = array_merge($waiting_app, $system_app);
         $app = [];
         foreach ($install as $key => $value) {
             $config = app('configs')->version($value);
-            if(!empty($config)){
+            if(!empty($config)) {
                 $app[$key] = self::getAppConfig($config);
                 $app[$key]['appname'] = $value;
                 $app[$key]['logo']    = DAMAIN.'static/offline.png';
@@ -109,9 +113,10 @@ class SystemApp extends BaseModel{
 
     /**
      * 管理小程序
-     * @param  array $param 
+     * @param  array $param
      */
-    public static function edit(array $param){
+    public static function edit(array $param)
+    {
         $data['title']       = $param['title'];
         $data['logo']        = $param['logo']??'';
         $data['about']       = $param['about']??'';
@@ -119,12 +124,14 @@ class SystemApp extends BaseModel{
         $data['price']       = $param['price']??0;
         $data['qrcode']      = $param['qrcode']??'';
         $data['theme']       = $param['theme']??[];
+        $data['cloud_id']    = $param['cloud_id']??'';
+        $data['cloud_key']   = $param['cloud_key']??'';
         $data['cloud_url']   = $param['cloud_url']??'';
         $data['update_time'] = time();
-        if(isset($param['id']) && $param['id'] > 0){
+        if(isset($param['id']) && $param['id'] > 0) {
             $data['id'] = $param['id'];
             return self::update($data);
-        }else{
+        } else {
             $data['appname']     = strtolower($param['appname']);
             $data['create_time'] = time();
             $data['is_cloud']    = $param['is_cloud']??0;

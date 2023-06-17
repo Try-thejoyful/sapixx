@@ -226,6 +226,8 @@ CREATE TABLE `ai_system_app` (
   `sort` int(11) DEFAULT '0',
   `is_cloud` tinyint(1) DEFAULT '0',
   `cloud_url` varchar(255) DEFAULT NULL,
+  `cloud_id` varchar(255) DEFAULT NULL,
+  `cloud_key` varchar(255) DEFAULT NULL,
   `create_time` int(11) DEFAULT NULL,
   `update_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)

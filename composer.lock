@@ -390,16 +390,16 @@
         },
         {
             "name": "firebase/php-jwt",
-            "version": "v6.5.0",
+            "version": "v6.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firebase/php-jwt.git",
-                "reference": "e94e7353302b0c11ec3cfff7180cd0b1743975d2"
+                "reference": "71278f20b0a623389beefe87a641d03948a38870"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firebase/php-jwt/zipball/e94e7353302b0c11ec3cfff7180cd0b1743975d2",
-                "reference": "e94e7353302b0c11ec3cfff7180cd0b1743975d2",
+                "url": "https://api.github.com/repos/firebase/php-jwt/zipball/71278f20b0a623389beefe87a641d03948a38870",
+                "reference": "71278f20b0a623389beefe87a641d03948a38870",
                 "shasum": ""
             },
             "require": {
@@ -447,9 +447,9 @@
             ],
             "support": {
                 "issues": "https://github.com/firebase/php-jwt/issues",
-                "source": "https://github.com/firebase/php-jwt/tree/v6.5.0"
+                "source": "https://github.com/firebase/php-jwt/tree/v6.7.0"
             },
-            "time": "2023-05-12T15:47:07+00:00"
+            "time": "2023-06-14T15:29:26+00:00"
         },
         {
             "name": "godruoyi/php-snowflake",
@@ -4081,16 +4081,16 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.11.5",
+            "version": "6.12.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/w7corp/easywechat.git",
-                "reference": "27532a37cbf2fadbb8813b7d2691d56c393ccc6d"
+                "reference": "7487ea7bec3fce156d49f37d2d486535861ec636"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/27532a37cbf2fadbb8813b7d2691d56c393ccc6d",
-                "reference": "27532a37cbf2fadbb8813b7d2691d56c393ccc6d",
+                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/7487ea7bec3fce156d49f37d2d486535861ec636",
+                "reference": "7487ea7bec3fce156d49f37d2d486535861ec636",
                 "shasum": ""
             },
             "require": {
@@ -4169,7 +4169,7 @@
             ],
             "support": {
                 "issues": "https://github.com/w7corp/easywechat/issues",
-                "source": "https://github.com/w7corp/easywechat/tree/6.11.5"
+                "source": "https://github.com/w7corp/easywechat/tree/6.12.1"
             },
             "funding": [
                 {
@@ -4177,7 +4177,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-06-03T16:47:40+00:00"
+            "time": "2023-06-14T13:26:31+00:00"
         },
         {
             "name": "yansongda/pay",

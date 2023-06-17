@@ -25,26 +25,35 @@
             <input type="hidden" name="id" value="{$info.id??0}" />
             {if empty($info.id) && isset($license.cloudkey) && isset($license.key)}
             <div class="form-group">
-                <label class="form-label">云应用<span class="text-gray text-tiny ml-4">创建后禁止修改</span></label>
-                <div class="form-group"><label class="form-switch"><input name="is_cloud" type="checkbox" value="1" @click="cloud"><i class="form-icon"></i> 非部署在系统内的应用</label></div>
+                <div class="form-group"><label class="form-switch"><input name="is_cloud" type="checkbox" value="1" @click="cloud"><i class="form-icon"></i>是否应用盒子<span class="text-gray text-tiny ml-4">应用类型创建后禁止修改</span></label></div>
             </div> 
             {/if}
             <div class="form-group" x-show="!is_cloud">
                 <label class="form-label">应用目录<span class="text-gray text-tiny ml-4">禁止修改</span></label>
                 <div class="input-group">
                     <label class="input-addon">{$path} /</label>
-                    <input name="appname" class="form-input" data-rule="required;letters" type="text" value="{$info.appname??''}" {$info.id?'disabled':''} x-model="appname">
+                    <input autocomplete="off" name="appname" class="form-input" data-rule="required;letters" type="text" value="{$info.appname??''}" {$info.id?'disabled':''} x-model="appname">
                 </div>
             </div>
             <div class="form-group" x-show="is_cloud">
-                <label class="form-label">云应用通知URL<span class="text-gray text-tiny ml-8">请填写完整的通知URL地址</span></label>
+                <label class="form-label">应用通讯URL<span class="text-gray text-tiny ml-8">请填写完整的第三方通讯URL地址</span></label>
                 <div class="input-group">
-                    <input class="form-input" data-rule="url" type="text" name="cloud_url" value="{$info->cloud_url?:''}" /> 
+                    <input autocomplete="off" class="form-input" data-rule="url" type="text" name="cloud_url" value="{$info->cloud_url?:''}" /> 
+                </div>
+            </div>
+            <div class="form-group" x-show="is_cloud">
+                <label class="form-label">应用秘钥与唯一标识<span class="text-gray text-tiny ml-8">通讯秘钥为空时使用全局秘钥</span></label>
+                <div class="input-group">
+                    <label class="input-addon">应用标识</label>
+                    <input autocomplete="off" class="form-input" type="text" name="cloud_id" value="{$info->cloud_id?:''}" /> 
+                    <label class="input-addon">通讯秘钥</label>
+                    <input autocomplete="off" class="form-input" type="text" name="cloud_key" value="{$info->cloud_key?:''}" />
+                    <button type="button" class="btn" id="secret" gray><i class="icon icon-2x bi-arrow-repeat"></i>生成</button>
                 </div>
             </div>
             <div class="form-group">
                 <label class="form-label">应用名称</label>
-                <input name="title" class="form-input" data-rule="required" type="text" value="{$info.title??''}" x-model="title">
+                <input autocomplete="off" name="title" class="form-input" data-rule="required" type="text" value="{$info.title??''}" x-model="title">
             </div>
             <div class="form-group">
                 <label class="form-label">应用简述</label>
@@ -85,7 +94,7 @@
 {/block}
 {block name='js'}
 <script type="text/javascript">
-Do('form','upload',function () {
+Do('base','form','upload',function () {
     $('#form').isForm();
     var upload = "{:url('common/upload')}";
     $('#qrcode').upload({multiple:false,uri:upload},(rel)=>{
@@ -96,6 +105,7 @@ Do('form','upload',function () {
         $(".logo").attr("src",rel.url);
     });
     $('#theme').multUpload({uri:upload});
+    $('#secret').randomWord({len:32,dom:"input[name='cloud_key']"})
 });
 function editApp(){return {
     title:'{$info.title??""}',
