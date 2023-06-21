@@ -96,10 +96,10 @@ class SystemUser extends BaseModel
     public static function addWechatUser($data)
     {
         if(empty($data['unionid'])) {
-            $ruid = SystemUserRuid::apps()->where(['client_id' => $data['client_id'],'login_id' => $data['openid']])->find();
+            $ruid = SystemUserRuid::apps()->where(['client_id' => $data['client_id'],'login_id' => $data['openid'],'is_delete' => 0])->find();
             if($ruid) {
                 $rel = self::where(['id' => $ruid->uid,'is_delete' => 0])->find();
-                if($rel->is_lock) {
+                if(empty($rel) || $rel->is_lock) {
                     return false;
                 }
                 if(isset($data['nickname']) && isset($data['face'])) {
@@ -112,7 +112,7 @@ class SystemUser extends BaseModel
         } else {
             $rel = self::apps()->where(['unionid' => $data['unionid'],'is_delete' => 0])->find();
             if($rel) {
-                if($rel->is_lock) {
+                if(empty($rel) || $rel->is_lock) {
                     return false;
                 }
                 if(isset($data['nickname']) && isset($data['face'])) {
@@ -122,9 +122,12 @@ class SystemUser extends BaseModel
                 }
                 return $rel;
             } else {
-                $ruid = SystemUserRuid::apps()->where(['client_id' => $data['client_id'],'login_id' => $data['openid']])->find();
+                $ruid = SystemUserRuid::apps()->where(['client_id' => $data['client_id'],'login_id' => $data['openid'],'is_delete' => 0])->find();
                 if($ruid) {
                     $user = self::find($ruid->uid);
+                    if(empty($user) || $user->is_lock) {
+                        return false;
+                    }
                     $user->unionid = $data['unionid'];
                     $user->save();
                     return $user;

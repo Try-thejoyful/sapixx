@@ -10,6 +10,7 @@ CREATE TABLE `ai_system_user_ruid` (
   `client_id` int(11) DEFAULT NULL,
   `apps_id` int(11) DEFAULT NULL,
   `login_id` varchar(50) DEFAULT NULL COMMENT '登录ID',
+  `is_delete` tinyint(1) DEFAULT '0',
   `secret` varchar(255) DEFAULT NULL COMMENT '秘钥',
   `login_ip` varchar(20) DEFAULT NULL,
   `update_time` int(11) DEFAULT NULL,

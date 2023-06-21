@@ -108,6 +108,12 @@ class Login extends ApiController
         try {
             $response = app('wechat')->new()->getOauth()->userFromCode($param['code']);
             $data   = $response->getRaw();
+            if(isset($data['errcode'])) {
+                abort(403, $data['errmsg']);
+            }
+            if(empty($data['openid'])) {
+                abort(403, '获得公众号Openid失败');
+            }
             $openid = $response->getId() ?: $data['openid'];
             if(empty($openid)) {
                 abort(403, '微信账号授权失败');
@@ -129,7 +135,7 @@ class Login extends ApiController
             'openid'    => $openid,
             'unionid'   => $unionid,
             'nickname'  => $response->getNickname(),
-            'face'      => $response->getAvatar()?:($data['headimgurl']?:''),
+            'face'      => $response->getAvatar() ?: ($data['headimgurl'] ?: ''),
             'invite'    => $param['invite'],
         ]);
         if(empty($rel)) {
