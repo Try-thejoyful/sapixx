@@ -2,13 +2,49 @@
 branches: {
   }
 fileChange:
-  /upgrade:
-    newFile: !uuid '3ada986a19ec9b087d169e8d34ca103ca0421336'
-    oldFile: !uuid '3ae09bdf4130ea8f755a5281f56f1e97ce517e17'
-  /upgrade/2.3.5to2.3.8.zip:
-    newFile: !uuid '51348471bbe351410573c0e784ced8e96fd2f0cb'
-    oldFile: null
-gitCommitId: !uuid '794e88b38ba71c7aac7683b843ae75096d232b36'
+  /base:
+    newFile: !uuid '800404a6a19993271d5c575659493debac38d359'
+    oldFile: !uuid '70291fb1bec66f92f943609af2992a74d1089016'
+  /base/model:
+    newFile: !uuid '5f93c54ccd9752737179f30ffc497ac5251786cb'
+    oldFile: !uuid '8c99cb9c34519f8fcaa2a3d1a3672c54bf48dfe6'
+  /base/model/SystemUser.php:
+    newFile: !uuid '155611ad2a9c6ac609958b8210bb277978c294ac'
+    oldFile: !uuid 'd0faa7e10e7cd1201026f4e380057ebaa15254bd'
+  /platform:
+    newFile: !uuid '771db0369f0c1c8a9ba375eac0907ee495b76bca'
+    oldFile: !uuid 'f4d445a794ccd67f599635919dbba23e913f5ecc'
+  /platform/apis:
+    newFile: !uuid '1eb0d0c0a613744c0818f09234b44aef0ae311b0'
+    oldFile: !uuid '78a855c952d11bd750d772bec341e3e2f21b6ca1'
+  /platform/apis/controller:
+    newFile: !uuid '2d5fb5155dffb52743b7c4720e90df62c162c2e5'
+    oldFile: !uuid 'b75cd555947365f886b7888ce51d319f77352d88'
+  /platform/apis/controller/service:
+    newFile: !uuid '0b164f8fd58dd70fe24e8b06e9daea808342efbb'
+    oldFile: !uuid '53a61e0b8fe5f9d8389720471f0a26a32450147b'
+  /platform/apis/controller/service/Login.php:
+    newFile: !uuid '6de5f7bb7ac9bd93fb0bf63e491a232f4799271f'
+    oldFile: !uuid '7f885d81bca635f0a3fa0da2f41a60121dd9958d'
+  /platform/install:
+    newFile: !uuid 'bbc0a4e4288ce4e962aead04c6fc2df6e6192e3a'
+    oldFile: !uuid 'c0b02481b5d50b0a7bb839560a92e2f01a9c99ec'
+  /platform/install/data:
+    newFile: !uuid 'c641f983e3db7236995c7597a1277fa712c3e7db'
+    oldFile: !uuid '22680b79fca3329a5f6b41b9ff3afeb2e1aa3340'
+  /platform/install/data/install.sql:
+    newFile: !uuid '8f6a0de6bf35b8a593f64ba86782039f85eefad4'
+    oldFile: !uuid '26da159081ace81de08bcd0f67f2775f3ae53b4d'
+  /platform/tenant:
+    newFile: !uuid 'd2cecd845e3ae1c37b96a4d9b288f4d65887c766'
+    oldFile: !uuid '24e463565e2e24862167462dfb5dc59ffda35136'
+  /platform/tenant/controller:
+    newFile: !uuid '7a8384630d509690bb8f7a074b59d9e722414b3e'
+    oldFile: !uuid '6b6133acfefbc024c9537c07cc04948973e10052'
+  /platform/tenant/controller/User.php:
+    newFile: !uuid 'e5d3033fbb897b540dd899936fb7e7709af7d2c8'
+    oldFile: !uuid '5e3d1494cd993e8278c711f4e836c554b815c04a'
+gitCommitId: !uuid '35ea22e3e552a2ec6eb2588c420ddb5bc79b6770'
 renames: {
   }
-revisionId: 415
+revisionId: 416
