@@ -6,14 +6,15 @@
  * @author pillar<ltmn@qq.com>
  * 微信公众号中间件
  */
+
 namespace base\middleware;
+
 use think\App;
 use think\facade\View;
 use base\model\SystemAppsClient;
 
 class Wechat
 {
-
     /** @var App */
     protected $app;
 
@@ -25,27 +26,35 @@ class Wechat
     public function handle($request, \Closure $next)
     {
         //读取站点信息
-        $client = $request->client?:self::getApps();
-        if(empty($client)){
-            abort(404,'访问应用不存在或未开通服务');
+        $client = $request->client ?: self::getApps();
+        if(empty($client)) {
+            abort(404, '访问应用不存在或未开通服务');
         }
+        
         //应用信息
         $request->client  = $client;
         $request->apps    = $client->apps;
         $request->app     = $client->app;
+
         //判断是否登录,没有登录直接退出
-        $getUserLogin = $this->app->user->getLogin($request->param('token/s',''));
-        if (empty($getUserLogin)) {
+        $request->user = $this->app->user->getLogin($request->param('token/s',''));
+        if (empty($request->user)) {
             $this->app->user->clearLogin();
-            $app = app('wechat')->new();
-            $url = $app->getOauth()->scopes(['snsapi_base'])->redirect(apis('service/login/official',['get' =>$client->idcode,'invite' => $request->param('invite/s'),'callback' => urlencode($request->domain().$request->url())],true));
-            return redirect($url);
+            session('official',['get' => $client->idcode,'invite' => $request->param('invite/s'),'callback' => urlencode($request->domain().$request->url())]);
+            return redirect(apis('service/login/official'));
         }
-        $request->user    = $getUserLogin;
+        
         $request->config  = (object)$this->app->config->get('config');
         $request->configs = (object)$this->app->config->get('version');
         $request->web     = $request->config->site;
-        View::assign(['web' => $request->web,'user' => $request->user,'apps' => $request->apps,'app' => $request->app,'configs' => (array)$request->configs]);
+
+        View::assign([
+            'web'     => $request->web,
+            'user'    => $request->user,
+            'apps'    => $request->apps,
+            'app'     => $request->app,
+            'configs' => (array)$request->configs
+        ]);
         return $next($request);
     }
 
@@ -56,7 +65,7 @@ class Wechat
     protected function getApps()
     {
         $client_id = $this->app->request->param('get/s');
-        if (empty($client_id) || !preg_match('/^([a-zA-Z0-9]){6}$/',$client_id)) {
+        if (empty($client_id) || !preg_match('/^([a-zA-Z0-9]){6}$/', $client_id)) {
             return false;
         }
         return SystemAppsClient::where(['id' => idcode($client_id)])->cache(true)->find();

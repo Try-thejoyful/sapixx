@@ -84,7 +84,6 @@ class Login extends ApiController
             'ucode'             => $rel->invite_code,
             'session_id'        => app('session')->getId()
         ]);
-
     }
 
     /**
@@ -93,6 +92,12 @@ class Login extends ApiController
      */
     public function official()
     {
+        //判断是否登录
+        if(session('?official')) {
+            return view('/officialAuthorize')->assign(session('official'));
+        }
+
+        //开始获取登录信息
         if(!$this->request->client) {
             $this->error('应用未找到或禁用');
         }
@@ -104,23 +109,20 @@ class Login extends ApiController
             'callback' => $this->request->param('callback/s'),
         ];
         $this->validate($param, 'Login.wemp');
-        //获取授权异常
+        //获取账号授权信息
         try {
-            $response = app('wechat')->new()->getOauth()->userFromCode($param['code']);
-            $data   = $response->getRaw();
-            if(isset($data['errcode'])) {
-                abort(403, $data['errmsg']);
+            $response = app('wechat')->new()->getOauth()->scopes(['snsapi_userinfo'])->userFromCode($param['code']);
+            $data = $response->getRaw();
+            if(isset($data['errcode'])){
+                abort(403,$data['errmsg']);
             }
-            if(empty($data['openid'])) {
-                abort(403, '获得公众号Openid失败');
-            }
-            $openid = $response->getId() ?: $data['openid'];
+            $openid = $response->getId();
             if(empty($openid)) {
-                abort(403, '微信账号授权失败');
+                abort(403,'微信账号授权失败');
             }
             //获取unionid
             if(empty($data['unionid'])) {
-                $union = app('wechat')->client('wechatmp')->data(['openid' => $response->getId()])->get('cgi-bin/user/info');
+                $union = app('wechat')->client('wechatmp')->data(['openid' => $openid])->get('cgi-bin/user/info');
                 $unionid = $union['unionid']??'';
             } else {
                 $unionid = $data['unionid'];
@@ -135,7 +137,7 @@ class Login extends ApiController
             'openid'    => $openid,
             'unionid'   => $unionid,
             'nickname'  => $response->getNickname(),
-            'face'      => $response->getAvatar() ?: ($data['headimgurl'] ?: ''),
+            'face'      => $response->getAvatar(),
             'invite'    => $param['invite'],
         ]);
         if(empty($rel)) {
@@ -157,5 +159,24 @@ class Login extends ApiController
             return redirect(urldecode($param['callback']));
         }
         return redirect((string)url('web/'.$param['get'].'/index', ['token' => app('jwt')->enJwt($rel->id)]));
+    }
+
+    /**
+     * 公众号授权重定向
+     * @return void
+     */
+    public function officialUri(){
+        if(session('?official')) {
+            $office = session('official');
+            $url = app('wechat')->new()->getOauth()->scopes(['snsapi_userinfo'])->redirect(apis('service/login/official',[
+                'get'      => $office['get'],
+                'invite'   => $office['invite'],
+                'callback' => $office['callback']
+            ]));
+            session('official', null);
+            return redirect($url);
+        }else{
+            $this->error('请重新授权登录');;
+        }
     }
 }

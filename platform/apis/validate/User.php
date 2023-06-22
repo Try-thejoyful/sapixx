@@ -22,7 +22,7 @@ class User extends Validate{
         'token'                => '不合法的数据来源',
         'safepassword.require' => '密码必须输入',
         'safepassword.length'  => '密码只能输入6位数字',
-        'resafepassword'     => '密码输入不一致',
+        'resafepassword'       => '密码输入不一致',
         'phone'                => '手机号错误',
         'code'                 => '验证码错误',
     ];

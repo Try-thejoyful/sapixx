@@ -5,26 +5,28 @@
  * @link https://www.sapixx.com
  * 微信开放平台授权事件
  */
-declare (strict_types = 1);
+declare (strict_types=1);
+
 namespace base\event;
+
 use think\facade\Event;
 use util\Dir;
 
 class WechatTicket
 {
-
     /**
      * 微信开放平台推送事件
     */
-    public function onWithMessage($message){
-        $appPath = Dir::getDir(PATH_APP,FORBIDEN);
+    public function onWithMessage($message)
+    {
+        $appPath = Dir::getDir(PATH_APP, FORBIDEN);
         foreach ($appPath as $value) {
             try {
                 $wechat_ticket = PATH_APP.$value.DS.'event'.DS.'WechatTicket.php';
                 $namespace = "app\\{$value}\\event\\WechatTicket";
-                if(is_file($wechat_ticket) && class_exists($namespace) && method_exists($namespace,'handle')){
-                    Event::listen($value,$namespace);
-                    Event::trigger($value,$message);
+                if(is_file($wechat_ticket) && class_exists($namespace) && method_exists($namespace, 'handle')) {
+                    Event::listen($value, $namespace);
+                    Event::trigger($value, $message);
                 }
             } catch (\Exception $e) {
                 //错误跳过
@@ -33,24 +35,34 @@ class WechatTicket
     }
 
     /**
-     *处理授权成功事件 
+     *处理授权成功事件
     */
-    public function onAuthorize($message){}
+    public function onAuthorize($message)
+    {
+
+    }
 
     /**
-     *处理授权更新事件 
+     *处理授权更新事件
     */
-    public function onAuthorizeUpdated($message){}
+    public function onAuthorizeUpdated($message)
+    {
+
+    }
 
     /**
-     *处理授权取消事件 
+     *处理授权取消事件
     */
-    public function onUnauthorized($message){}
+    public function onUnauthorized($message)
+    {
+
+    }
 
     /**
      *处理 VerifyTicket 推送事件
     */
-    public function onVerifyTicket($message){
-        
+    public function onVerifyTicket($message)
+    {
+
     }
 }

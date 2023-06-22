@@ -114,6 +114,8 @@ class User extends Common
         }
         $result->is_lock = $result->is_lock ? 0 : 1;
         $result->save();
+        //调用状态改变事件
+        eventer('UserLockAfter',$this->request->app->appname,$result);
         return enjson(200);
     }
 
@@ -135,6 +137,8 @@ class User extends Common
         //删除终端用户
         $result->client->is_delete = 1;
         $result->client->save();
+        //调用删除事件
+        eventer('UserDeleteAfter',$this->request->app->appname,$result);
         return enjson(200);
     }
 

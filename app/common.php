@@ -16,7 +16,7 @@ use Ramsey\Uuid\Uuid;
 /**
  * 注册并监听事件
  * @param string $event 注册事件名称
- * @param string $appname 要执行的应用事件
+ * @param string $appname 要执行事件的应用
  * @param mixed $param 参数
  * @return array
  */
@@ -61,7 +61,7 @@ function enjson(int $code = 200, $msg = '', $data = [])
  * @param string      $url    路由地址
  * @param array       $vars   变量
  * @param bool|string $domain 域名
- * @return UrlBuild
+ * @return string
  */
 function api(string $version = 'v1.0', string $url = '', array $vars = [], $domain = true): string
 {
@@ -77,7 +77,7 @@ function api(string $version = 'v1.0', string $url = '', array $vars = [], $doma
  * @param string      $url    路由地址
  * @param array       $vars   变量
  * @param bool|string $domain 域名
- * @return UrlBuild
+ * @return string
  */
 function apis(string $url = '', array $vars = [], $domain = true): string
 {
@@ -91,9 +91,9 @@ function apis(string $url = '', array $vars = [], $domain = true): string
  * @param array       $vars   变量
  * @param bool|string $domain 域名
  * @param string      $client 用于跨端调用支持参数,web|app|wechatmp|wechatapp|alipayapp|douyinapp
- * @return UrlBuild
+ * @return string
  */
-function web(string $url = '', array $vars = [], $domain = false,string $client_name = ''): string
+function web(string $url = '', array $vars = [], $domain = false, string $client_name = ''): string
 {
     $appname = app('http')->getName();
     if ($key = array_search($appname, config('app.domain_bind'))) {
@@ -103,12 +103,12 @@ function web(string $url = '', array $vars = [], $domain = false,string $client_
         $root   = '/web';
         $client = '';
         if(empty($client_name)) {
-            $client = substr(Request::baseUrl(),5,6);
+            $client = substr(Request::baseUrl(), 5, 6);
         } else {
             $config = app('configs')->client($client_name);
-            if(empty($config->domain)){
-                $client = empty($config)?'':$config->id_code;
-            }else{
+            if(empty($config->domain)) {
+                $client = empty($config) ? '' : $config->id_code;
+            } else {
                 $domain = $config->domain;
                 $root   = '';
             }
