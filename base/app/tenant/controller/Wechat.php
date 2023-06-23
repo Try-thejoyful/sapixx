@@ -17,7 +17,7 @@ use EasyWeChat\Kernel\Form\Form;
 
 class Wechat extends Common
 {
-    protected $middlewares = ['platform\tenant\middleware\Manage'];
+    protected $middlewares = ['base\app\tenant\middleware\Manage'];
 
     /**
      * 微信小程序

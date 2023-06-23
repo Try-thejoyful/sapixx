@@ -115,7 +115,7 @@ class App extends Common
             $view['path'] = 'app';
             $info = SystemApp::where(['id' => $this->request->param('id/d')])->find();
             if($info && isset(array_flip(SYSAPP)[$info->appname])) {
-                $view['path'] = 'platform';
+                $view['path'] = 'base/app';
             }
             $view['info']    = $info;
             $view['license'] = SystemConfig::configs('license');
