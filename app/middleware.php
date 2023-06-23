@@ -12,6 +12,4 @@ return [
     \think\middleware\SessionInit::class,
     //跨域请求支持
     \base\constant\InitCross::class,
-    // 全局请求缓存
-    \think\middleware\CheckRequestCache::class,
 ];
