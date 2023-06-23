@@ -6,15 +6,17 @@
  * @author pillar<ltmn@qq.com>
  * 文件管理
  */
+
 namespace base\logic;
+
 use think\exception\ValidateException;
 use think\Request;
 use apixx\filesystem\facade\Filesystem;
 use think\facade\Config;
 use base\model\SystemAppsConfig;
 
-class Upload {
-
+class Upload
+{
     /**
      * 请求对象
      * @var object
@@ -27,7 +29,8 @@ class Upload {
      */
     protected $config;
 
-    public function __construct(Request $request) {
+    public function __construct(Request $request)
+    {
         $this->request = $request;
         $this->config  = Filesystem::getConfig();
     }
@@ -39,37 +42,38 @@ class Upload {
      * @param string $file
      * @return array
      */
-    public function start($private = false,string $type = 'tenant',string $file = 'file'){
-        if($type == 'admin'){
+    public function start($private = false, string $type = 'tenant', string $file = 'file')
+    {
+        if($type == 'admin') {
             $bucket = 'platform';
-        }else{
-            $appname = ($this->request->app?$this->request->app->appname:'storage');
-            $apps_id = $this->request->apps?'/'.idcode($this->request->apps->id,false):'';
+        } else {
+            $appname = ($this->request->app ? $this->request->app->appname : 'storage');
+            $apps_id = $this->request->apps ? '/'.idcode($this->request->apps->id, false) : '';
             $bucket  = $appname.$apps_id;
         }
         //储存方式配置读取
         $uploadDriver = $this->config['default'];
-        if($private || $uploadDriver == 'local'){
+        if($private || $uploadDriver == 'local') {
             $uploadDriver = 'local';
-        }else{
-            if($type != 'admin'){
+        } else {
+            if($type != 'admin') {
                 $uploadDriver = $this->getAppsConfig();
             }
         }
         $uploadConfig = $this->config['disks'][$uploadDriver];
-        if(empty($uploadConfig )){
-            exitjson(403,'未找到配置参数');
+        if(empty($uploadConfig)) {
+            exitjson(403, '未找到配置参数');
         }
         try {
             $files = $this->request->file($file);
-            if(empty($files)){
-                abort(403,'未找到上传资源');
+            if(empty($files)) {
+                abort(403, '未找到上传资源');
             }
             validate(['file' => ['fileSize' => $this->config['filesize']*1024*1024,'fileExt'  => $this->config['fileext'],'fileMime' => $this->config['filemime']]])->check(['file' => $files]);
-            $result = Filesystem::disk($uploadDriver)->putFile($bucket,$files);
+            $result = Filesystem::disk($uploadDriver)->putFile($bucket, $files);
             //返回上传信息
             $fileinfo  = pathinfo($result);
-            $data['full_path'] = str_replace('\\','/',$result);
+            $data['full_path'] = str_replace('\\', '/', $result);
             $data['name']      = $_FILES[$file]['name'];
             $data['type']      = $_FILES[$file]['type'];
             $data['size']      = $_FILES[$file]['size'];
@@ -78,10 +82,10 @@ class Upload {
             $data['extension'] = $fileinfo['extension'];
             $data['driver']    = $type;
             return $data;
-        }catch (ValidateException $e) {
-            exitjson(403,$e->getError());
+        } catch (ValidateException $e) {
+            exitjson(403, $e->getError());
         } catch (\Exception $e) {
-            exitjson(403,$e->getMessage());
+            exitjson(403, $e->getMessage());
         }
     }
 
@@ -92,23 +96,24 @@ class Upload {
      * @param string $file
      * @return array
      */
-    public function local(string $file = 'file'){
-        $appname = ($this->request->app?$this->request->app->appname:'storage');
-        $apps_id = $this->request->apps?'/'.idcode($this->request->apps->id,false):'';
+    public function local(string $file = 'file')
+    {
+        $appname = ($this->request->app ? $this->request->app->appname : 'storage');
+        $apps_id = $this->request->apps ? '/'.idcode($this->request->apps->id, false) : '';
         $bucket  = $appname.$apps_id;
         $uploadConfig = $this->config['disks']['public'];
-        if(empty($uploadConfig)){
-            exitjson(403,'未找到配置参数');
+        if(empty($uploadConfig)) {
+            exitjson(403, '未找到配置参数');
         }
         try {
             $files = $this->request->file($file);
-            if(empty($files)){
-                abort(403,'未找到上传资源');
+            if(empty($files)) {
+                abort(403, '未找到上传资源');
             }
             validate(['file' => ['fileSize' => $this->config['filesize']*1024*1024,'fileExt'  => $this->config['fileext'],'fileMime' => $this->config['filemime']]])->check(['file' => $files]);
-            $result  = Filesystem::disk('public')->putFile($bucket,$files);
+            $result  = Filesystem::disk('public')->putFile($bucket, $files);
             $fileinfo  = pathinfo($result);
-            $data['full_path'] = str_replace('\\','/',$result);
+            $data['full_path'] = str_replace('\\', '/', $result);
             $data['name']      = $_FILES[$file]['name'];
             $data['type']      = $_FILES[$file]['type'];
             $data['size']      = $_FILES[$file]['size'];
@@ -117,21 +122,22 @@ class Upload {
             $data['extension'] = $fileinfo['extension'];
             $data['driver']    = 'public';
             return $data;
-        }catch (ValidateException $e) {
-            exitjson(403,$e->getError());
+        } catch (ValidateException $e) {
+            exitjson(403, $e->getError());
         } catch (\Exception $e) {
-            exitjson(403,$e->getMessage());
+            exitjson(403, $e->getMessage());
         }
     }
 
     /**
      * 读取应用的独立上传配置
      **/
-    public function getAppsConfig(){
+    public function getAppsConfig()
+    {
         //读取判断是否用户自主配置
         try {
-            $config = SystemAppsConfig::configs('storage',true);
-            if(!empty($config)){
+            $config = SystemAppsConfig::configs('storage', true);
+            if(!empty($config)) {
                 switch ($config['driver']) {
                     case 'aliyun':
                         $appconfig = [
@@ -169,14 +175,14 @@ class Upload {
                         break;
                 }
                 //设置应用独立配置
-                Config::set(['disks' => [$config['driver'] => $appconfig]],'filesystem');
+                Config::set(['disks' => [$config['driver'] => $appconfig]], 'filesystem');
                 //获取应用独立配置,并重写函数
                 $this->config  = Filesystem::getConfig();
                 return $config['driver'];
             }
             return $this->config['default'];
         } catch (\Exception $e) {
-            exitjson(403,'自助储存配置出错');
+            exitjson(403, '自助储存配置出错');
         }
     }
 }

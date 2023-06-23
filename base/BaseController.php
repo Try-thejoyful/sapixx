@@ -24,7 +24,6 @@ use think\facade\View;
  */
 abstract class BaseController
 {
-
     /**
      * Request实例
      * @var \think\Request
@@ -54,17 +53,17 @@ abstract class BaseController
      * @var integer
      */
     protected $page  = 0;
-    
+
     /**
      * 请求的参数
      * @var array
      */
     protected $param;
 
-     /**
-     * 中间件定义
-     * @var array
-     */
+    /**
+    * 中间件定义
+    * @var array
+    */
     protected $middleware = [];
 
     /**
@@ -99,10 +98,11 @@ abstract class BaseController
      * 初始化
      * @return void
      */
-    protected function initialize(){
+    protected function initialize()
+    {
         //...控制器初始化方法
     }
-   
+
     /**
      * 设置控制器常用参数
      * @return void
@@ -111,23 +111,23 @@ abstract class BaseController
     {
         $this->param = $this->request->param();
         $this->pages = $this->setPage();
-        $this->page  = $this->request->param('page/d',1);
+        $this->page  = $this->request->param('page/d', 1);
     }
-    
+
     /**
      * 初始化请求配置
      */
     protected function initRequestConfig()
     {
-        $json = false!==stripos($this->request->header('content-type',''),'application/json');
+        $json = false!==stripos($this->request->header('content-type', ''), 'application/json');
         // 定义是否GET请求
         defined('IS_GET') or define('IS_GET', $this->request->isGet());
         // 定义是否POST请求
         defined('IS_POST') or define('IS_POST', $this->request->isPost());
         // 定义是否AJAX请求
-        defined('IS_AJAX') or define('IS_AJAX', $this->request->isAjax()?:$json);
+        defined('IS_AJAX') or define('IS_AJAX', $this->request->isAjax() ?: $json);
         // 定义是否JSON请求
-        defined('IS_JSON') or define('IS_JSON', $this->request->isJson()?:$json);
+        defined('IS_JSON') or define('IS_JSON', $this->request->isJson() ?: $json);
         // 定义是否PAJAX请求
         defined('IS_PJAX') or define('IS_PJAX', $this->request->isPjax());
         // 定义是否PUT请求
@@ -159,9 +159,9 @@ abstract class BaseController
      * 控制器中添加中间件
      * ————————————————————————————
      * 可以向中间件传参数,是否需要可以根据中间件方法handle中第三个参数决定
-     * $this->middleware('acl','参数1','参数2','参数3') 
-     * $this->middleware('acl')->only('fn1','fn2')或->except('fn3','fn4'); 
-     * only('生效控制器方法1','生效控制器方法2')或->except('不生效制器方法1','不生效制器方法2'); 
+     * $this->middleware('acl','参数1','参数2','参数3')
+     * $this->middleware('acl')->only('fn1','fn2')或->except('fn3','fn4');
+     * only('生效控制器方法1','生效控制器方法2')或->except('不生效制器方法1','不生效制器方法2');
      * ————————————————————————————
      * @param string|object $middleware
      * @param ...$params
@@ -173,16 +173,19 @@ abstract class BaseController
             'middleware' => [$middleware, $params],
             'options'    => &$options,
         ];
-        return new class($options) {
+        return new class ($options) {
             protected $options;
-            public function __construct(array &$options){
+            public function __construct(array &$options)
+            {
                 $this->options = &$options;
             }
-            public function only($methods){
+            public function only($methods)
+            {
                 $this->options['only'] = is_array($methods) ? $methods : func_get_args();
                 return $this;
             }
-            public function except($methods){
+            public function except($methods)
+            {
                 $this->options['except'] = is_array($methods) ? $methods : func_get_args();
                 return $this;
             }
@@ -193,19 +196,20 @@ abstract class BaseController
      * 应用控制器中添加中间件(避免和middleware冲突)
      * @return void
      */
-    protected function middlewares(){
-        if(!empty($this->middlewares)){
-            $this->middleware = array_merge($this->middleware,$this->middlewares);
+    protected function middlewares()
+    {
+        if(!empty($this->middlewares)) {
+            $this->middleware = array_merge($this->middleware, $this->middlewares);
         }
     }
 
-   /**
-     * 强制验证当前访问的控制器方法method
-     * @return void
-     */
+    /**
+      * 强制验证当前访问的控制器方法method
+      * @return void
+      */
     private function checkMethodRules(): void
     {
-        if(empty($this->method) && !is_array($this->method)){
+        if(empty($this->method) && !is_array($this->method)) {
             return;
         }
         $action = strtolower($this->request->action());
@@ -222,7 +226,7 @@ abstract class BaseController
         }
         $this->error('illegal request method');
     }
-    
+
     /**
      * 获取当前的 response 输出类型
      * @access protected
@@ -244,11 +248,11 @@ abstract class BaseController
      * @return void
      * @throws HttpResponseException
      */
-    protected function success(string $msg = '操作成功',string $title ='操作成功', string $url = null)
+    protected function success(string $msg = '操作成功', string $title ='操作成功', string $url = null)
     {
         if (empty($url)) {
-            $url = Request::isAjax()?'':'javascript:history.back(-1);';
-        } elseif (!str_contains($url,'://') && !str_starts_with($url,'/')) {
+            $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
+        } elseif (!str_contains($url, '://') && !str_starts_with($url, '/')) {
             $url = (string)url($url);
         }
         $type = $this->getResponseType();
@@ -271,17 +275,17 @@ abstract class BaseController
      * @return void
      * @throws HttpResponseException
      */
-    protected function error($msg = '操作失败',string $title ='操作失败', string $url = null)
+    protected function error($msg = '操作失败', string $title ='操作失败', string $url = null)
     {
         if (empty($url)) {
-            $url = Request::isAjax()?'':'javascript:history.back(-1);';
-        } elseif (!str_contains($url,'://') && !str_starts_with($url,'/')) {
+            $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
+        } elseif (!str_contains($url, '://') && !str_starts_with($url, '/')) {
             $url = (string)url($url);
         }
         $type = $this->getResponseType();
         $result = ['code' => 404, 'message'  => $msg, 'msg'  => $msg,'title'  => $title,'url'  => $url];
         if ('html' == strtolower($type)) {
-            $result = View::layout(false)->fetch(Config::get('app.return_tmpl'),$result);
+            $result = View::layout(false)->fetch(Config::get('app.return_tmpl'), $result);
         }
         $response = Response::create($result, $type);
         throw new HttpResponseException($response);
@@ -301,16 +305,16 @@ abstract class BaseController
     protected function jump($msg = '操作失败', string $url = null, $data = [], $wait = 3)
     {
         if (empty($url)) {
-            $url = Request::isAjax()?'':'javascript:history.back(-1);';
-        } elseif (!str_contains($url,'://') && !str_starts_with($url,'/')) {
+            $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
+        } elseif (!str_contains($url, '://') && !str_starts_with($url, '/')) {
             $url = (string)url($url);
         }
         $type   = $this->getResponseType();
         $result = ['code' => 302,'message' => $msg,'msg'  => $msg,'data' => $data,'url'  => $url,'wait' => $wait];
         if ('html' == strtolower($type)) {
-            $result = View::layout(false)->fetch(Config::get('app.jump_tmpl'),$result);
+            $result = View::layout(false)->fetch(Config::get('app.jump_tmpl'), $result);
         }
-        $response = Response::create($result,$type);
+        $response = Response::create($result, $type);
         throw new HttpResponseException($response);
     }
 
@@ -363,7 +367,8 @@ abstract class BaseController
      * @param array  $args
      * @return void
      */
-    public function __call($method, $args){
-        abort(404,'未找到你请求的URL "'.$method.'" 页面资源');
+    public function __call($method, $args)
+    {
+        abort(404, '未找到你请求的URL "'.$method.'" 页面资源');
     }
 }

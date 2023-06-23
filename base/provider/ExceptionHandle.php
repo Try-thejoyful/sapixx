@@ -1,13 +1,13 @@
 <?php
-// +----------------------------------------------------------------------
-// | ThinkPHP [ WE CAN DO IT JUST THINK ]
-// +----------------------------------------------------------------------
-// | Copyright (c) 2006~2021 http://thinkphp.cn All rights reserved.
-// +----------------------------------------------------------------------
-// | Licensed ( https://www.gnu.org/licenses/gpl-3.0.txt )
-// +----------------------------------------------------------------------
-// | Author: liu21st <liu21st@gmail.com>
-// +----------------------------------------------------------------------
+/**
+ * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @license https://www.gnu.org/licenses/gpl-3.0.txt
+ * @link https://www.sapixx.com
+ * @author pillar<ltmn@qq.com>
+ *
+ * 异常接管
+ */
+
 namespace base\provider;
 
 use think\db\exception\DataNotFoundException;
@@ -25,7 +25,6 @@ use Throwable;
  */
 class ExceptionHandle extends Handle
 {
-
     protected const HTTP_SUCCESS = 200;
 
     /**
@@ -55,7 +54,6 @@ class ExceptionHandle extends Handle
 
     /**
      * Render an exception into an HTTP response.
-     *
      * @access public
      * @param \think\Request   $request
      * @param Throwable $e
@@ -63,13 +61,6 @@ class ExceptionHandle extends Handle
      */
     public function render($request, Throwable $e): Response
     {
-        // 添加自定义异常处理机制
-        if (method_exists($e, "getStatusCode")) {
-            $httpCode = $e->getStatusCode();
-        } else {
-            $httpCode = self::HTTP_SUCCESS;
-        }
-
         // 参数验证错误
         if ($e instanceof ValidateException) {
             return enjson(403, $e->getError());
@@ -79,8 +70,8 @@ class ExceptionHandle extends Handle
         if ($e instanceof HttpException && ($request->isAjax() || $request->isJson())) {
             return enjson(403, $e->getMessage());
         }
-        
-        View::assign(['message' => $e->getMessage(),'title' => '友情提示', 'code' => $httpCode ?: self::HTTP_SUCCESS]);
-        return parent::render($request,$e);
+
+        View::assign(['message' => $e->getMessage(),'title' => '友情提示', 'code' => self::HTTP_SUCCESS]);
+        return parent::render($request, $e);
     }
 }

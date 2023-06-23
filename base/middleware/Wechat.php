@@ -30,20 +30,20 @@ class Wechat
         if(empty($client)) {
             abort(404, '访问应用不存在或未开通服务');
         }
-        
+
         //应用信息
         $request->client  = $client;
         $request->apps    = $client->apps;
         $request->app     = $client->app;
 
         //判断是否登录,没有登录直接退出
-        $request->user = $this->app->user->getLogin($request->param('token/s',''));
+        $request->user = $this->app->user->getLogin($request->param('token/s', ''));
         if (empty($request->user)) {
             $this->app->user->clearLogin();
-            session('official',['get' => $client->idcode,'invite' => $request->param('invite/s'),'callback' => urlencode($request->domain().$request->url())]);
+            session('official', ['get' => $client->idcode,'invite' => $request->param('invite/s'),'callback' => urlencode($request->domain().$request->url())]);
             return redirect(apis('service/login/official'));
         }
-        
+
         $request->config  = (object)$this->app->config->get('config');
         $request->configs = (object)$this->app->config->get('version');
         $request->web     = $request->config->site;

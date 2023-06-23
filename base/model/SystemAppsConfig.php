@@ -6,11 +6,13 @@
  * @author pillar<ltmn@qq.com>
  * 租户配置表
  */
+
 namespace base\model;
+
 use base\BaseModel;
 
-class SystemAppsConfig extends BaseModel{
-
+class SystemAppsConfig extends BaseModel
+{
     protected $json      = ['config'];
     protected $jsonAssoc = true;
 
@@ -19,16 +21,17 @@ class SystemAppsConfig extends BaseModel{
      */
     public function send()
     {
-        return $this->hasOne('SystemAppsRelease','client_id');
+        return $this->hasOne('SystemAppsRelease', 'client_id');
     }
 
-   /**
-     * 获取配置参数
-     * @param  array 数据
-     */
-    public static function configs(string $title,$is_config = false){
+    /**
+      * 获取配置参数
+      * @param  array 数据
+      */
+    public static function configs(string $title, $is_config = false)
+    {
         $rel = self::apps()->where(['title' => $title])->find();
-        if(empty($rel)){
+        if(empty($rel)) {
             return false;
         }
         return $is_config ? $rel->config : $rel;

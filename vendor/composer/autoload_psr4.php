@@ -12,7 +12,6 @@ return array(
     'think\\api\\' => array($vendorDir . '/topthink/think-api/src'),
     'think\\' => array($vendorDir . '/topthink/framework/src/think', $vendorDir . '/topthink/think-helper/src', $vendorDir . '/topthink/think-orm/src', $vendorDir . '/topthink/think-template/src'),
     'plugin\\' => array($baseDir . '/plugin'),
-    'platform\\' => array($baseDir . '/platform'),
     'base\\' => array($baseDir . '/base'),
     'app\\' => array($baseDir . '/app'),
     'apixx\\filesystem\\' => array($vendorDir . '/apixx/think-filesystem/src'),

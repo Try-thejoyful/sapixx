@@ -42,7 +42,6 @@
         "psr-4": {
             "app\\": "app",
             "base\\": "base",
-            "platform\\": "platform",
             "plugin\\": "plugin"
         },
         "psr-0": {

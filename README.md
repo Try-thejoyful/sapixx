@@ -2,16 +2,14 @@
 
 SAPI++ 是多应用、多租户、多终端的SaaS平台开发框架。基于ThinkPHP6.x的多应用模式开发,开发者不需要二次学习,就可以开发自己的多应用多租户SaaS服务平台，简单好用是SAPI++的特点。
 
+
+####  对你有帮助.感谢动下鼠标点下 star :+1:
+
 #### 官网与手册
 
 http://www.sapixx.com
 
-![SAPI](upgrade/res/banner.png)
-
-####  对你有帮助.感谢动下鼠标点下 star :+1:
-
-![输入图片说明](https://www.sapixx.com/res/banner.png)
-#### SAPI++ v2.0 特点
+#### SAPI++ v2.0的特点
 
  -  **开箱即用**  分钟快速安装，安装后即可进入开发无需复杂配置。
  -  **应用隔离**  支持分库分表，用户数据安全自助决定。
@@ -22,7 +20,7 @@ http://www.sapixx.com
  -  **独立域名**  所有租户支持独立绑定独立域名.例:WEB/H5可绑定独立访问。
 
 
-#### SAPI++ v2.0 优势
+#### SAPI++ v2.0的优势
 
 - 接入微信开放平台,SaaS应用(微信小程序)一键授权发布;
 - 完善的微信公众号、小程序帐号授权体系,基于API已全部封装,不用二次开发,你只需关注应用功能的开发；
@@ -31,6 +29,8 @@ http://www.sapixx.com
 - 租户的购买、授权、充值、消费账单管理；
 - 支持完善的会员帐号体系,和无限极会员层级管理；
 - 租户同时购买授权无数个产品应用
+
+![特点](https://www.sapixx.com/res/index.png)
 
 ![后台截图1](https://www.sapixx.com/res/sapixx1.png)
 
@@ -44,12 +44,12 @@ http://www.sapixx.com
 当你在使用过程中遇到问题，请查阅手册 常见问题 或者在这里提问 [Gitee](https://gitee.com/goodline/sapixx/issues "Gitee"). 如果还是不能解决你的问题，请加入讨论(微信群或QQ群)联系我们。
 
 ####  联系我
- 
-<div align="center">
 
-![联系我]![输入图片说明](upgrade/res/contact_us.png)
+![联系我](https://www.sapixx.com/images/pillar.png "联系我")
 
-</div>
+####  微信群
+
+![微信群](https://www.sapixx.com/images/group.png "微信群")
 
 
 #### 使用须知

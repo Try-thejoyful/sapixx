@@ -6,25 +6,26 @@
  * @author pillar<ltmn@qq.com>
  * 用户管理
  */
+
 namespace base\model;
+
 use base\model\SystemApps;
 use base\BaseModel;
 
 class SystemTenant extends BaseModel
 {
-
     /**
      * 获取后转换日期格式
      */
     public function getLoginTimeAttr($value)
     {
-        return date('Y-m-d H:i',$value);
+        return date('Y-m-d H:i', $value);
     }
 
     //随机一个头绪
     public function getAvatarAttr($value)
     {
-        $num = range(1,5);
+        $num = range(1, 5);
         shuffle($num);
         return DAMAIN.'common/img/avatar-5.png';
     }
@@ -35,7 +36,7 @@ class SystemTenant extends BaseModel
      */
     public function agent()
     {
-        return $this->hasOne(SystemAgent::class,'id', 'agent_id');
+        return $this->hasOne(SystemAgent::class, 'id', 'agent_id');
     }
 
     /**
@@ -43,7 +44,7 @@ class SystemTenant extends BaseModel
      */
     public function apps()
     {
-        return $this->hasMany(SystemApps::class,'tenant_id');
+        return $this->hasMany(SystemApps::class, 'tenant_id');
     }
 
     /**
@@ -51,7 +52,7 @@ class SystemTenant extends BaseModel
      */
     public function subTenant()
     {
-        return $this->hasMany(SystemTenant::class,'parent_id');
+        return $this->hasMany(SystemTenant::class, 'parent_id');
     }
 
     /**
@@ -68,15 +69,15 @@ class SystemTenant extends BaseModel
                 $data['password'] = password_hash(md5($param['password']), PASSWORD_DEFAULT);
             }
             if (!empty($param['safe_password'])) {
-                $data['safe_password'] = password_hash(md5($param['safe_password']),PASSWORD_DEFAULT);
+                $data['safe_password'] = password_hash(md5($param['safe_password']), PASSWORD_DEFAULT);
             }
             self::where(['id' => $param['id']])->update($data);
             return self::find($param['id']);
         } else {
             $data['parent_id']      = $param['parent_id']??0;
             $data['lock_config']    = $param['lock_config']??0;
-            $data['password']       = empty($param['password'])?password_hash(md5(123456),PASSWORD_DEFAULT):password_hash(md5($param['password']),PASSWORD_DEFAULT);
-            $data['safe_password']  = empty($param['safe_password'])?password_hash(md5(substr($param['phone_id'],-6)), PASSWORD_DEFAULT):password_hash(md5($param['safe_password']),PASSWORD_DEFAULT);
+            $data['password']       = empty($param['password']) ? password_hash(md5(123456), PASSWORD_DEFAULT) : password_hash(md5($param['password']), PASSWORD_DEFAULT);
+            $data['safe_password']  = empty($param['safe_password']) ? password_hash(md5(substr($param['phone_id'], -6)), PASSWORD_DEFAULT) : password_hash(md5($param['safe_password']), PASSWORD_DEFAULT);
             $data['login_ip']       = request()->ip();
             $data['login_time']     = time();
             return self::create($data);
@@ -108,14 +109,14 @@ class SystemTenant extends BaseModel
         return $result->save();
     }
 
- 
+
     /**
      * 增加金额
      * @param int $tenant_id
      * @param float $money
      * @return void
      */
-    public static function moneyInc($tenant_id,$money)
+    public static function moneyInc($tenant_id, $money)
     {
         $bank = self::where(['id' => $tenant_id])->find();
         if ($bank) {
@@ -132,18 +133,18 @@ class SystemTenant extends BaseModel
      * @param float $money
      * @return void
      */
-    public static function moneyDec($tenant_id,$money)
+    public static function moneyDec($tenant_id, $money)
     {
         $bank = self::where(['id' => $tenant_id])->find();
         if ($bank) {
             //判断余额
-            if(money($bank->money+$bank->lock_money) < $money){
+            if(money($bank->money+$bank->lock_money) < $money) {
                 return false;
             }
             //减少余额
-            if($bank->money >= $money){
+            if($bank->money >= $money) {
                 $bank->money = ['dec',$money];
-            }else{
+            } else {
                 $bank->lock_money = ['dec',money($money-$bank->money)];
                 $bank->money      = 0;
             }

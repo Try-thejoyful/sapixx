@@ -44,7 +44,7 @@ class Configs
      */
     protected static function config(string $app, string $files): array
     {
-        $path = isset(array_flip(SYSAPP)[$app]) ? PATH_SAPIXX : PATH_APP;
+        $path = isset(array_flip(SYSAPP)[$app]) ? PATH_SYSAPP : PATH_APP;
         $module_config = $path . $app . DS . 'config' . DS . $files;
         return is_file($module_config) ? include $module_config : [];
     }
@@ -95,11 +95,11 @@ class Configs
         return is_file($module_config) ? include $module_config : [];
     }
 
-   /**
-     * 读取租户的应用配置
-     * @param string $app
-     * @return void
-     */
+    /**
+      * 读取租户的应用配置
+      * @param string $app
+      * @return void
+      */
     public function getCfg(string $title)
     {
         $config = ['storage','wechatsp','wechatpay','alipay'];
@@ -113,11 +113,11 @@ class Configs
         return (object)$wechatsp->config;
     }
 
-   /**
-     * 读取租户的应用配置
-     * @param string $app
-     * @return void
-     */
+    /**
+      * 读取租户的应用配置
+      * @param string $app
+      * @return void
+      */
     public function client(string $title)
     {
         $client = ['web','app','wechatmp','wechatapp','alipayapp','douyinapp'];

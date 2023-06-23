@@ -22,10 +22,10 @@ class SystemUserRuid extends BaseModel
         return $this->hasOne('SystemUser', 'uid', 'id');
     }
 
-     /**
-     * 客户端ID
+    /**
+    * 客户端ID
     * @return void
-     */
+    */
     public function client()
     {
         return $this->hasOne('SystemAppsClient', 'id', 'client_id');

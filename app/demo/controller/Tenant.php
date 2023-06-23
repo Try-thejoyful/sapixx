@@ -5,12 +5,13 @@
  * @link https://www.sapixx.com
  * 租户端
  */
+
 namespace app\demo\controller;
+
 use base\TenantController;
 
 class Tenant extends TenantController
 {
-
     /**
      * 后台主框架
      */

@@ -23,10 +23,10 @@ class SystemUserRelation extends BaseModel
         return $this->hasOne('SystemUser', 'id', 'uid');
     }
 
-     /**
-     * 用户信息关联
+    /**
+    * 用户信息关联
     * @return void
-     */
+    */
     public function parentUser()
     {
         return $this->hasOne('SystemUser', 'id', 'parent_id');
@@ -50,10 +50,10 @@ class SystemUserRelation extends BaseModel
             $value->uid       = $uid;
             return $value;
         });
-        $data = array_merge($layer->toArray(),[['uid' => $uid,'parent_id' => $parent_id,'layer' => 1]]);
+        $data = array_merge($layer->toArray(), [['uid' => $uid,'parent_id' => $parent_id,'layer' => 1]]);
         SystemUserRelation::limit(100)->insertAll($data);
         //创建邀请关系后事件
-        invoke(fn (Request $request) => eventer('UserRelationAfter', empty($request->app->appname)?'tenant':$request->app->appname, $data));
+        invoke(fn (Request $request) => eventer('UserRelationAfter', empty($request->app->appname) ? 'tenant' : $request->app->appname, $data));
         return true;
     }
 

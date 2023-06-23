@@ -6,21 +6,22 @@
  * @author pillar<ltmn@qq.com>
  * 租户子应用管理
  */
+
 namespace base\model;
+
 use base\model\SystemApps;
 use base\BaseModel;
 
 class SystemTenantApps extends BaseModel
 {
-
     protected $autoWriteTimestamp = true;
 
-   /**
-     * 关联的租户
-     */
+    /**
+      * 关联的租户
+      */
     public function tenant()
     {
-        return $this->hasOne('SystemTenant', 'id','tenant_id');
+        return $this->hasOne('SystemTenant', 'id', 'tenant_id');
     }
 
     /**
@@ -28,7 +29,7 @@ class SystemTenantApps extends BaseModel
      */
     public function group()
     {
-        return $this->hasOne(SystemTenantGroup::class,'id','group_id');
+        return $this->hasOne(SystemTenantGroup::class, 'id', 'group_id');
     }
 
     /**
@@ -36,6 +37,6 @@ class SystemTenantApps extends BaseModel
      */
     public function apps()
     {
-        return $this->hasOne(SystemApps::class,'id','apps_id');
+        return $this->hasOne(SystemApps::class, 'id', 'apps_id');
     }
 }

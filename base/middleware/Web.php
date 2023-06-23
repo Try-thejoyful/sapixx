@@ -6,7 +6,9 @@
  * @author pillar<ltmn@qq.com>
  * H5/WEB中间件
  */
+
 namespace base\middleware;
+
 use think\App;
 use think\facade\View;
 use base\model\SystemAppsClient;
@@ -21,11 +23,11 @@ class Web
         $this->app = $app;
     }
 
-    public function handle($request,\Closure $next)
+    public function handle($request, \Closure $next)
     {
         $request->apps    = $request->client->apps;
         $request->app     = $request->client->app;
-        $request->user    = $this->app->user->getLogin($request->param('token',''));
+        $request->user    = $this->app->user->getLogin($request->param('token', ''));
         $request->config  = (object)$this->app->config->get('config');
         $request->configs = (object)$this->app->config->get('version');
         $request->web     = $request->config->site;

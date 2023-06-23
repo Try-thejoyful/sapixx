@@ -15,7 +15,6 @@ use think\facade\View;
 
 class Admin
 {
-
     /** @var App */
     protected $app;
 
@@ -41,7 +40,7 @@ class Admin
         $controller = strtolower(trim($request->controller()));
         $action     = strtolower(trim($request->action()));
         $noLogin    = ['admin' => ['index' => ['login','logout']]];  //不需要登录验证的页面
-        //如果当前访问是无需登录验证则直接返回  
+        //如果当前访问是无需登录验证则直接返回
         if (isset($noLogin[$module])) {
             if (isset($noLogin[$module][$controller]) && in_array($action, $noLogin[$module][$controller])) {
                 View::assign(['web' => $request->web,'configs' => (array)$request->configs]);
@@ -57,16 +56,16 @@ class Admin
         }
         $request->app = $this->app->admin->getApp() ?: false; //管理应用信息
         //未进入应用管理.禁止进入任何应用管理界面
-        if($request->import != 'plugin'){
-            if(!$request->app && !isset(array_flip(SYSAPP)[$module])){
-                $this->errorInfo(403,'请先进入应用管理中心');
+        if($request->import != 'plugin') {
+            if(!$request->app && !isset(array_flip(SYSAPP)[$module])) {
+                $this->errorInfo(403, '请先进入应用管理中心');
             }
-            if($request->app && $request->app->config['is_admin'] == 0){
-                $this->errorInfo(403,'应用未开启管理中台');
+            if($request->app && $request->app->config['is_admin'] == 0) {
+                $this->errorInfo(403, '应用未开启管理中台');
             }
             //进入应用管理界面的,禁止跨应用管理
-            if($request->app && !isset(array_flip(SYSAPP)[$module]) && $module != $request->app->appname){
-                $this->errorInfo(403,'禁止直接跨应用管理,请先切换应用.');
+            if($request->app && !isset(array_flip(SYSAPP)[$module]) && $module != $request->app->appname) {
+                $this->errorInfo(403, '禁止直接跨应用管理,请先切换应用.');
             }
         }
         View::assign([
@@ -84,9 +83,9 @@ class Admin
      * 打印错误(兼容性代码)
      * @return void
      */
-    public function errorInfo(int $code,$message)
+    public function errorInfo(int $code, $message)
     {
-        return (IS_AJAX || IS_JSON)?exitjson($code,$message):abort($code,$message);
+        return (IS_AJAX || IS_JSON) ? exitjson($code, $message) : abort($code, $message);
     }
 
     /**

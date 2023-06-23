@@ -6,19 +6,20 @@
  * @author pillar<ltmn@qq.com>
  * 租户应用
  */
+
 namespace base\model;
+
 use base\model\SystemTenant;
 use base\BaseModel;
 
 class SystemApps extends BaseModel
 {
-
     /**
      * 获取后转换日期格式
      */
     public function getEndTimeAttr($value)
     {
-        return date('Y-m-d',$value);
+        return date('Y-m-d', $value);
     }
 
     /**
@@ -34,7 +35,7 @@ class SystemApps extends BaseModel
      */
     public function client()
     {
-        return $this->hasMany('SystemAppsClient','apps_id');
+        return $this->hasMany('SystemAppsClient', 'apps_id');
     }
 
     /**

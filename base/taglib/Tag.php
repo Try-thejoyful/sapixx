@@ -6,12 +6,13 @@
  * @author pillar<ltmn@qq.com>
  * 简化扩展标签库
  */
+
 namespace base\taglib;
 
 use think\template\TagLib;
 
-class Tag extends TagLib{
-
+class Tag extends TagLib
+{
     /**
      * 定义标签列表
      */
@@ -49,9 +50,9 @@ class Tag extends TagLib{
         return $parseStr;
     }
 
- /**
-     * 这是一个闭合标签的简单演示
-     */
+    /**
+        * 这是一个闭合标签的简单演示
+        */
     public function tagImgs(array $tag): string
     {
         $name   = isset($tag['name']) ? $this->autoBuildVar($tag['name']) : '[]';
@@ -100,5 +101,5 @@ class Tag extends TagLib{
         $parseStr .='</div>';
         $parseStr .='</div>';
         return $parseStr;
-    } 
+    }
 }

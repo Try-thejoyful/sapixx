@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 namespace base\service;
+
 use think\facade\Session;
 use think\facade\Request;
 use base\model\SystemApp;
@@ -16,7 +17,6 @@ use code\Code;
 
 class CheckAdmin
 {
-
     /**
      * 管理员Session名称
      * @var string
@@ -38,10 +38,10 @@ class CheckAdmin
      */
     public function __construct()
     {
-        $this->admin_session   = uuid(5,false,Request::host(true) . "sapixx_admin");
-        $this->admin_key       = uuid(5,false,Request::host(true) . "sapixx_admin_key");
-        $this->app_session     = uuid(5,false,Request::host(true) . "sapixx_app");
-        $this->app_session_key = uuid(5,false,Request::host(true) . "sapixx_app_key");
+        $this->admin_session   = uuid(5, false, Request::host(true) . "sapixx_admin");
+        $this->admin_key       = uuid(5, false, Request::host(true) . "sapixx_admin_key");
+        $this->app_session     = uuid(5, false, Request::host(true) . "sapixx_app");
+        $this->app_session_key = uuid(5, false, Request::host(true) . "sapixx_app_key");
     }
 
     /**
@@ -52,7 +52,7 @@ class CheckAdmin
     public function getLogin()
     {
         if (Session::has($this->admin_session)) {
-            $admin = Code::de(Session::get($this->admin_session),$this->admin_key);
+            $admin = Code::de(Session::get($this->admin_session), $this->admin_key);
             if ($admin) {
                 return json_decode($admin);
             }
@@ -73,7 +73,7 @@ class CheckAdmin
             'last_login_ip'   => $param->last_login_ip,
             'id'              => $param->id
         ];
-        Session::set($this->admin_session,Code::en(json_encode($data),$this->admin_key));
+        Session::set($this->admin_session, Code::en(json_encode($data), $this->admin_key));
         Session::save();
     }
 
@@ -97,11 +97,11 @@ class CheckAdmin
     public function getApp($param = '')
     {
         if (Session::has($this->app_session)) {
-            $app = Code::de(Session::get($this->app_session),$this->app_session_key);
+            $app = Code::de(Session::get($this->app_session), $this->app_session_key);
             if ($app) {
                 $app  = json_decode($app);
                 $rel = SystemApp::where(['id' => $app->appid])->find();
-                if($rel && $param){
+                if($rel && $param) {
                     return $rel->getAttr($param);
                 }
                 return $rel;
@@ -116,7 +116,7 @@ class CheckAdmin
      */
     public function setApp($param)
     {
-        Session::set($this->app_session,Code::en(json_encode($param),$this->app_session_key));
+        Session::set($this->app_session, Code::en(json_encode($param), $this->app_session_key));
         Session::save();
     }
 

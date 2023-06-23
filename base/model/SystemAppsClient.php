@@ -6,12 +6,13 @@
  * @author pillar<ltmn@qq.com>
  * 租户应用ID管理
  */
+
 namespace base\model;
+
 use base\BaseModel;
 
 class SystemAppsClient extends BaseModel
 {
-
     protected $json          = ['config'];
     protected $jsonAssoc     = true;
     protected static $title  = [
@@ -36,37 +37,37 @@ class SystemAppsClient extends BaseModel
      */
     public function app()
     {
-        return $this->hasOne('SystemApp', 'id','app_id')->cache(true);
+        return $this->hasOne('SystemApp', 'id', 'app_id')->cache(true);
     }
 
-     /**
-     * 关联租户应用
-     */
+    /**
+    * 关联租户应用
+    */
     public function apps()
     {
-        return $this->hasOne('SystemApps', 'id','apps_id')->cache(true);
+        return $this->hasOne('SystemApps', 'id', 'apps_id')->cache(true);
     }
 
-     /**
-     * 读取对应终端的用户ID
-     */
+    /**
+    * 读取对应终端的用户ID
+    */
     public function ruid()
     {
-        return $this->hasOne('SystemUserRuid','client_id','id');
+        return $this->hasOne('SystemUserRuid', 'client_id', 'id');
     }
 
-     /**
-     * 判断租户应用状态
-     */
+    /**
+    * 判断租户应用状态
+    */
     public function release()
     {
-        return $this->hasOne('SystemAppsRelease', 'client_id','id');
+        return $this->hasOne('SystemAppsRelease', 'client_id', 'id');
     }
 
     //ID加密
-    public function getIdCodeAttr($value,$data)
+    public function getIdCodeAttr($value, $data)
     {
-        return idcode($data['id'],false);
+        return idcode($data['id'], false);
     }
 
     /**
@@ -75,18 +76,18 @@ class SystemAppsClient extends BaseModel
      * @param array $data
      * @return void
      */
-    public static function getNameAttr($value,$data)
+    public static function getNameAttr($value, $data)
     {
         return self::$title[$data['title']??'web']??'异常应用';
     }
 
-  
+
     /**
      * 判断应用配置类型和名称
      * @param string $value
      * @return array
      */
-    public static function getTypes($value):array
+    public static function getTypes($value): array
     {
         return ['logo' => self::$logo[$value],'title' => self::$title[$value??'web']??'异常应用'];
     }
@@ -97,18 +98,19 @@ class SystemAppsClient extends BaseModel
      * @param array $data
      * @return void
      */
-    public static function getLogoAttr($value,$data)
+    public static function getLogoAttr($value, $data)
     {
         $title = $data['title']??'web';
         return self::$logo[$title];
     }
 
 
-   /**
-     * 获取配置参数
-     * @param  string $title
-     */
-    public static function configs(string $title){
+    /**
+      * 获取配置参数
+      * @param  string $title
+      */
+    public static function configs(string $title)
+    {
         return self::where(['title' => $title])->apps()->find();
     }
 
@@ -117,27 +119,28 @@ class SystemAppsClient extends BaseModel
      * @param $param
      * @return object
      */
-    public static function edit($param){
+    public static function edit($param)
+    {
         $data['appid']       = $param['appid'];
-        if(isset($param['secret'])){
+        if(isset($param['secret'])) {
             $data['secret']  = $param['secret'];
         }
-        if(isset($param['token'])){
-            $data['token']   = $param['token']; 
+        if(isset($param['token'])) {
+            $data['token']   = $param['token'];
         }
-        if(isset($param['aes_key'])){
-            $data['aes_key'] = $param['aes_key']; 
+        if(isset($param['aes_key'])) {
+            $data['aes_key'] = $param['aes_key'];
         }
-        if(isset($param['config'])){
-            $data['config'] = $param['config']; 
+        if(isset($param['config'])) {
+            $data['config'] = $param['config'];
         }
-        $data['update_time'] = time(); 
+        $data['update_time'] = time();
         $rel = self::where(['title' => $param['title']])->apps()->find();
-        if($rel){
+        if($rel) {
             $data['id'] = $rel->id;
             SystemAppsClient::update($data);
             return $rel;
-        }else{
+        } else {
             $data['title']      = $param['title'];
             $data['apps_id']    = $param['apps_id'];
             $data['app_id']     = $param['app_id'];

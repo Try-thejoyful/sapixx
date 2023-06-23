@@ -7,7 +7,9 @@
  * 用户服务引入
  */
 declare(strict_types=1);
+
 namespace base\constant;
+
 use think\Service;
 use base\logic\Wechat;
 use base\logic\Wepay;
@@ -19,7 +21,6 @@ use base\logic\Upload;
  */
 class InitLogic extends Service
 {
-
     //快速绑定
     public $bind = [
         'wechat'  => Wechat::class, //微信服务

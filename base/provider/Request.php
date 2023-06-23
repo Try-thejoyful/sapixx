@@ -6,11 +6,12 @@
  * @author pillar<ltmn@qq.com>
  * 请求统一处理
  */
+
 namespace base\provider;
 
 // 应用请求对象类
 class Request extends \think\Request
 {
     protected $filter = ['htmlentities_request'];
-    
+
 }

@@ -6,14 +6,9 @@
  * @author pillar<ltmn@qq.com>
  * 扩展基础模型
  */
+
 namespace base;
 
 class PluginModel extends BaseModel
 {
-    //插件数据库默认后置
-    protected $suffix = '_plugin';
-    
-    //定义全局的查询范围
-    protected $globalScope = ['Apps'];
-
 }

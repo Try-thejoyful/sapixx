@@ -6,7 +6,9 @@
  * @author pillar<ltmn@qq.com>
  * 短信验证码服务
  */
+
 namespace base\logic;
+
 use think\Request;
 use think\facade\Session;
 use think\api\Client;
@@ -15,7 +17,6 @@ use base\model\SystemTenantBill;
 
 class Sms
 {
-
     protected $sms_session_name  = 'sapixx#com/smscode';  //SESSION值
     protected $request;
     protected $expire  = 120;
@@ -23,7 +24,7 @@ class Sms
     public function __construct(Request $request)
     {
         $this->request = $request;
-        $this->sms_session_name = uuid(5,false,$this->request->host(true)."sapixx#com/smscode");
+        $this->sms_session_name = uuid(5, false, $this->request->host(true)."sapixx#com/smscode");
     }
 
     /**
@@ -37,7 +38,7 @@ class Sms
     {
         $data['phone_id'] = $phone_id;
         $data['code']     = getcode(4);
-        if (!IS_DEBUG) { 
+        if (!IS_DEBUG) {
             try {
                 $config = config('config.topthink_api');
                 if ($is_buy && $this->request->tenant) {
@@ -45,20 +46,20 @@ class Sms
                         abort(403, '帐号余额不足,请联系应用服务商');
                     }
                     SystemTenantBill::create(['money' =>-$config['price'],'state' => 1,'tenant_id' => $this->request->tenant->id,'order_sn'=>uuid(),'message' => '发送短信']);
-                    SystemTenant::moneyDec($this->request->tenant->id,$config['price']);
+                    SystemTenant::moneyDec($this->request->tenant->id, $config['price']);
                 }
                 //短信发送请求
                 $client = new Client($config['appcode']);
                 $result = $client->smsSend()->withSignId($config['signId'])->withTemplateId($config['templateId'])->withPhone($phone_id)->withParams(json_encode(['code'=>$data['code']]))->request();
                 if (isset($result) && $result['code'] != 0) {
-                    abort(403,$result['message']);
+                    abort(403, $result['message']);
                 }
-            }catch (\Exception $e) {
-                exitjson(403,$e->getMessage());
-            } 
+            } catch (\Exception $e) {
+                exitjson(403, $e->getMessage());
+            }
         }
         self::setCode($data);
-        return IS_DEBUG?$data:[];
+        return IS_DEBUG ? $data : [];
     }
 
     /**
@@ -68,7 +69,7 @@ class Sms
      */
     public function setCode(array $data)
     {
-        Session::set($this->sms_session_name,$data);
+        Session::set($this->sms_session_name, $data);
         Session::save();
     }
 
@@ -77,7 +78,7 @@ class Sms
      * @param  string $phone_id 验证手机号
      * @param  string $sms_code 验证码验证码
      */
-    public function isCode($phone_id,$sms_code)
+    public function isCode($phone_id, $sms_code)
     {
         if (!Session::has($this->sms_session_name)) {
             return false;

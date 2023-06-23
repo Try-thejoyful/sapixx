@@ -6,10 +6,11 @@
  * @author pillar<ltmn@qq.com>
  * 企业微信
  */
+
 namespace base;
 
 class WeComController extends BaseController
 {
     //定义默认中间件
-    protected $middleware = ['wechat'];
+    protected $middleware = ['base\middleware\Wechat'];
 }

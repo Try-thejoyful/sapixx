@@ -6,12 +6,13 @@
  * @author pillar<ltmn@qq.com>
  * API用户登录验证中间件
  */
+
 namespace base\middleware;
+
 use think\App;
 
 class ApiAcl
 {
-
     /** @var App */
     protected $app;
 
@@ -22,8 +23,8 @@ class ApiAcl
 
     public function handle($request, \Closure $next)
     {
-        if(!$request->user){
-            return enjson(401,'帐号未登录,禁止访问');
+        if(!$request->user) {
+            return enjson(401, '帐号未登录,禁止访问');
         }
         return $next($request);
     }

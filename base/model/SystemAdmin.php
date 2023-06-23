@@ -6,7 +6,9 @@
  * @author pillar<ltmn@qq.com>
  * 管理用户表
  */
+
 namespace base\model;
+
 use base\BaseModel;
 
 class SystemAdmin extends BaseModel
@@ -44,13 +46,13 @@ class SystemAdmin extends BaseModel
         $result = SystemAdmin::where(['username' => $param['login_id'], 'locks' => 0])->find();
         if ($result) {
             if (!password_verify(md5($param['login_password']), $result->getAttr('password'))) {
-                return FALSE;
+                return false;
             }
             $result->last_login_time = time();
             $result->last_login_ip   = request()->ip();
             $result->save();
             return $result;
         }
-        return FALSE;
+        return false;
     }
 }

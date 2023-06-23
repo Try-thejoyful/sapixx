@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 namespace base\service;
+
 use think\Request;
 use think\facade\Config;
 use Firebase\JWT\JWT;
@@ -20,15 +21,14 @@ use code\Code;
  */
 class CheckJwt
 {
-
-    /** 
-     * @var Request 
+    /**
+     * @var Request
      */
     protected $request;
 
-    /** 
+    /**
      * JWT的配置信息
-     * @var array 
+     * @var array
      */
     protected static $config;
 
@@ -37,7 +37,7 @@ class CheckJwt
         self::$config  = Config::get('api');
         $this->request = $request;
     }
- 
+
     /** 加密
      * @param $jwt object|array 要加密的Data对象
      * @return mixed 已编码的json token字符串
@@ -45,13 +45,13 @@ class CheckJwt
      */
     public static function enJwt($jwt)
     {
-        try { 
+        try {
             return Jwt::encode([
                 'data' => self::enToken($jwt),
                 'iat'  => time(),
                 'exp'  => time() + self::$config['jwt_logout_time']??604800,  //604800 = 7天
                 'nbf'  => time() - self::$config['jwt_logout_time']??604800
-            ],self::$config['jwt_secret_key'],self::$config['jwt_algorithm']);
+            ], self::$config['jwt_secret_key'], self::$config['jwt_algorithm']);
         } catch (\Exception $e) {
             return false;
         }
@@ -65,7 +65,7 @@ class CheckJwt
     public static function deJwt($jwt)
     {
         try {
-            $jwt = (array)Jwt::decode($jwt, new Key(self::$config['jwt_secret_key'],self::$config['jwt_algorithm']));
+            $jwt = (array)Jwt::decode($jwt, new Key(self::$config['jwt_secret_key'], self::$config['jwt_algorithm']));
             return self::deToken($jwt['data']);
         } catch (\Exception $e) {
             return false;
@@ -80,7 +80,7 @@ class CheckJwt
      */
     public static function enToken($string)
     {
-        return Code::en($string,self::$config['jwt_salt'],'ENCODE',self::$config['jwt_logout_time']);
+        return Code::en($string, self::$config['jwt_salt'], 'ENCODE', self::$config['jwt_logout_time']);
     }
 
     /**
@@ -91,7 +91,7 @@ class CheckJwt
     public static function deToken($string)
     {
         try {
-            return Code::de($string,self::$config['jwt_salt']);
+            return Code::de($string, self::$config['jwt_salt']);
         } catch (\Exception $e) {
             return false;
         }
@@ -103,13 +103,14 @@ class CheckJwt
      * @param string $signType
      * @return string
      */
-    public static function makeSign(array $data,$key,$signType = 'HMAC-SHA256'){
+    public static function makeSign(array $data, $key, $signType = 'HMAC-SHA256')
+    {
         ksort($data);
         $string = self::toUrlParams($data)."&key=".$key;
         if ($signType == 'md5') {
             $string = md5($string);
         } else {
-            $string = hash_hmac("sha256",$string,$key);
+            $string = hash_hmac("sha256", $string, $key);
         }
         return strtoupper($string);
     }
@@ -119,14 +120,15 @@ class CheckJwt
      * @param $data
      * @return string
      */
-    public static function toUrlParams(array $data){
+    public static function toUrlParams(array $data)
+    {
         $buff = "";
         foreach ($data as $k => $v) {
             if ($k != "sign" && $v !== "null" && $v !== "" && !is_null($v) && !is_array($v)) {
                 $buff .= $k . "=" . $v . "&";
             }
         }
-        $buff = trim($buff,"&");
+        $buff = trim($buff, "&");
         return $buff;
     }
 }

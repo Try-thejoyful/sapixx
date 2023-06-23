@@ -42,7 +42,6 @@ class ComposerStaticInit1ff3e7be9e00827c6e6d60832efeede2
         'p' => 
         array (
             'plugin\\' => 7,
-            'platform\\' => 9,
         ),
         'b' => 
         array (
@@ -180,10 +179,6 @@ class ComposerStaticInit1ff3e7be9e00827c6e6d60832efeede2
         'plugin\\' => 
         array (
             0 => __DIR__ . '/../..' . '/plugin',
-        ),
-        'platform\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/platform',
         ),
         'base\\' => 
         array (

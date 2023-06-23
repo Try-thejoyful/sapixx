@@ -6,6 +6,7 @@
  * @author pillar<ltmn@qq.com>
  * 租户中间件
  */
+
 namespace base\middleware;
 
 use think\App;
@@ -17,7 +18,6 @@ use base\model\SystemTenantApps;
 
 class Tenant
 {
-
     /** @var App */
     protected $app;
 
@@ -54,45 +54,45 @@ class Tenant
         $request->tenant->is_manage = true;
         $request->tenant->group_id  = 0;
         $request->apps = $this->app->tenant->getApps(); //租户应用
-        if($request->apps){
+        if($request->apps) {
             $selfapp = SystemTenantApps::where(['tenant_id' => $request->tenant->id,'apps_id' =>$request->apps->id])->cache(120)->field('id,group_id')->find();
-            if($selfapp){
+            if($selfapp) {
                 $request->tenant->is_manage = false;
                 $request->tenant->group_id  = $selfapp->group_id;
             }
         }
         //子帐号锁定后退出
-        if(!$request->tenant->is_manage && !$request->apps){
+        if(!$request->tenant->is_manage && !$request->apps) {
             $this->app->tenant->clearLogin();
             return response($script);
         }
-        $request->app = $request->apps?$request->apps->app:false;
-        if($request->import == 'plugin' && $request->apps){
+        $request->app = $request->apps ? $request->apps->app : false;
+        if($request->import == 'plugin' && $request->apps) {
             //应用开通的扩展判断
             $request->plugins = SystemPlugins::where(['apps_id' => $request->apps->id,'plugin_id' => $request->plugin->id,'is_lock' => 0])->find();
-            if(empty($request->plugins)){
-                $this->errorInfo(403,'当前扩展功能未启用');
+            if(empty($request->plugins)) {
+                $this->errorInfo(403, '当前扩展功能未启用');
             }
             //判断是否子管理(子管理,权限组,扩展权限)
-            if(!$request->tenant->is_manage){
-                if(empty($request->plugins->group_ids)){
-                    $this->errorInfo(403,'请联系管理员开启访问权限');
+            if(!$request->tenant->is_manage) {
+                if(empty($request->plugins->group_ids)) {
+                    $this->errorInfo(403, '请联系管理员开启访问权限');
                 }
-                if(!in_array($request->tenant->group_id,$request->plugins->group_ids)){
-                    $this->errorInfo(403,'没有访问扩展功能的权限');
+                if(!in_array($request->tenant->group_id, $request->plugins->group_ids)) {
+                    $this->errorInfo(403, '没有访问扩展功能的权限');
                 }
             }
-        }else{
+        } else {
             //是否跨应用访问
-            if($request->app && !isset(array_flip(SYSAPP)[$module]) && $module != $request->app->appname){
-                $this->errorInfo(403,'未开通应用或进入应用管理中心');
+            if($request->app && !isset(array_flip(SYSAPP)[$module]) && $module != $request->app->appname) {
+                $this->errorInfo(403, '未开通应用或进入应用管理中心');
             }
         }
         //判断应用过期
-        if($request->apps && $request->apps->getData('end_time') <= time()){
+        if($request->apps && $request->apps->getData('end_time') <= time()) {
             $this->app->tenant->clearApps();
             SystemApps::where(['id' =>$request->apps->id])->update(['is_lock' => 1]);
-            $this->errorInfo(403,'你的应用已于 '.$request->apps->end_time.' 过期,请先续费.');
+            $this->errorInfo(403, '你的应用已于 '.$request->apps->end_time.' 过期,请先续费.');
         }
         View::assign([
             'tenant'     => $request->tenant,
@@ -104,16 +104,16 @@ class Tenant
         ]);
         return $next($request);
     }
-    
+
     /**
      * 打印错误(兼容性代码)
      * @return void
      */
-    public function errorInfo(int $code,$message)
+    public function errorInfo(int $code, $message)
     {
-        return (IS_AJAX || IS_JSON)?exitjson($code,$message):abort($code,$message);
+        return (IS_AJAX || IS_JSON) ? exitjson($code, $message) : abort($code, $message);
     }
-    
+
     /**
      * 面包屑
      * @return void
@@ -133,8 +133,8 @@ class Tenant
             }
         }
         //前面追加
-        if(!empty($breadcrumb) && $this->app->tenant->getApps()){
-            array_unshift($breadcrumb,['name'=>$this->app->tenant->getApps('title'),'icon' =>'house','url'=>(string)url('tenant/index/welcome')]);
+        if(!empty($breadcrumb) && $this->app->tenant->getApps()) {
+            array_unshift($breadcrumb, ['name'=>$this->app->tenant->getApps('title'),'icon' =>'house','url'=>(string)url('tenant/index/welcome')]);
         }
         return $breadcrumb;
     }

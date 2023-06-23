@@ -4,9 +4,10 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 
+ *
  * 重新定义分页方式
  */
+
 namespace base\provider;
 
 class Paginator extends \think\Paginator

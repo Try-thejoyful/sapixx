@@ -1,0 +1,120 @@
+{extend name="./layout" /}
+{block name="body"}
+<div x-data="initSapixx">
+    <div class="layoutBar {$is_siderbar?'show':'d-none'}">
+        <div class="layoutConsole"><img src="{$apps.logo??''}" class="w40 h40 rounded img-fit-cover"></div>
+        <div class="layoutNav" x-html="siderbar"></div>
+    </div>
+    <div class="layoutMain {$is_siderbar?'sun show':'moon'}">
+        <div class="haderbar" @click="header=!header" :style="!header&&{top:'5px'}"><i class="icon bi-three-dots icon-2x"></i></div>
+        <div id="header" class="space space-align-center cols col-gapless shadow-sm" :style="!header&&{top:'-55px'}">
+            <div class="col-auto {$is_siderbar?'d-none':'show'}"><div class="layoutLogo"></div></div>
+            <div class="col">
+                <div class="btn-group apps-btn">
+                    <a href="#" class="btn hide-xs" @click="open"><i class="icon icon-2x bi-ui-checks-grid"></i></a>
+                    <a href="{:url('tenant/index/index')}" target="_top" class="btn"><i class="icon icon-2x bi-house mr-4"></i>控制台</a>
+                    <a href="{:url('tenant/store/index')}" target="iframe" class="btn hide-xs"><i class="icon icon-2x bi-bag-plus mr-4"></i>应用商店</a>
+                    <div class="apps round shadow"  x-html="apps" x-show="show" @click="show=false" x-transition.duration.300ms></div>
+                    <div class="apps-shade" x-show="show" @click="show=false"></div>
+                </div>
+            </div>
+            <div class="col-auto">
+                <div class="dropdown dropdown-right space btn-group account"> 
+                    <a href="{:url('tenant/account/index')}" class="btn hide-xs" target="iframe">{$tenant.username}</a>
+                    <button type="button" class="btn dropdown-toggle" icon><i class="icon icon-2x bi-caret-down-fill"></i></button>
+                    <ul class="menu round">
+                        <li class="menu-item"><a target="iframe" href="{:url('account/index')}"><i class="icon bi-person mr-4"></i>帐号中心</a></li>
+                        <li class="menu-item"><a target="iframe" href="{:url('account/password')}"><i class="icon bi-key mr-4"></i>修改密码</a></li>
+                        <li class="menu-item"><a target="_top" href="{:url('tenant/index/logout')}"><i class="icon bi-power mr-4"></i>退出登录</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div id="menu" x-html="menu" class="scrollbar shadow-sm {$is_full?'d-none':''}" :style="!header&&{top:'5px'}"></div>
+        <div id="{$is_full?'fulliframe':'iframeBody'}" :style="!header&&{top:'5px'}"><iframe title="body" id="iframe" name="iframe" src="{:url('tenant/index/welcome')}"></iframe></div>
+    </div>
+</div>
+{/block}
+{block name="js"}{literal}
+<!-- 管理菜单 -->
+<template id="menutpl">
+    {{each data value}}
+    <div class="accordion">
+        <input hidden type="checkbox" id="accordion-{{$index}}" name="accordion-checkbox" {{!$index?'checked':''}}>
+        <label class="accordion-header c-hand text-bold" for="accordion-{{$index}}"><i class="icon bi-{{value.icon}}"></i><span>{{value.name}}</span></label>
+        <div class="accordion-body">
+            <ul class="menu">
+                {{each value.menu rs}}
+                    <li class="menu-item" :class="url=='{{rs.url}}'?'menu-item-selected':''"><a href="#" @click="iframes('{{rs.url}}')">{{rs.name}}</a></li>
+                {{/each}}
+            </ul>
+        </div>
+    </div>
+    {{/each}}
+</template>
+<!-- 左侧导航 -->
+<template id="siderbar">
+    <ul class="space space-vertical space-justify-center">
+        {{each data rs}}
+            <li @click="sider('{{rs.anchor}}')" :class="nav=='{{rs.anchor}}'?'focus':'hidden'"><i class="icon icon-1x bi-{{rs.icon}}"></i><p>{{rs.name}}</p></li>
+        {{/each}}
+    </ul>
+</template>
+<!-- 应用模版 -->
+<template id="apps">
+    {{if data.length}}
+        <div class="cols col-gapless">
+            {{each data value}}
+                <div class="col col-3 p-8 text-center link rounded" @click="manage({{value.id}})">
+                    <img src="{{value.logo}}" class="w60 h60 rounded img-fit-cover">
+                    <p class="pt-4 text-gray">{{value.title}}</p>
+                </div>
+            {{/each}}
+        </div>
+    {{else}}
+        <div class="empty">
+            <div class="empty-icon text-primary"><i class="icon bi-menu-app"></i></div>
+            <p class="empty-title text-bold">没有应用</p><p class="empty-subtitle text-tiny">你还没有开通任何应用,现在去开通</p>
+            <p class="empty-title mt-16"><a class="btn" href="{{url}}" target="iframe" primary>开通应用</a></p>
+        </div>
+    {{/if}} 
+</template>{/literal}
+<script src="__PUBLIC__/js/http.js"></script>
+<script src="__PUBLIC__/js/template.js"></script>
+<script type="text/javascript">
+Do('nprogress','layer',()=>{
+    NProgress.configure({speed:600});NProgress.start();NProgress.done() 
+})
+function initSapixx(){
+    return {
+        show:false,header:true,nav:'tenant',siderbar:'',apps:'',menu:'',url:'',
+        init(){
+            http.get("{:url('tenant/index/siderbar')}",(rel) => {
+                this.siderbar = template('siderbar',{data: rel.data})
+            })
+            this.getMenu();
+        },open(){
+            this.show = !this.show
+            if(this.show){http.get("{:url('account/apps')}",(rel) =>{
+                this.apps = template('apps',{data:rel.data,url:'{:url("tenant/store/index")}'})
+            })}
+        },manage(id){
+            http.get("{:url('account/manage')}?id="+id,() => {
+                window.location.reload();
+            })
+        },sider(nav) {
+            this.nav = nav
+            this.show = false
+            this.getMenu();
+        },getMenu() {
+            http.get("{:url('tenant/index/menu')}",{menu:this.nav}, (rel) => {
+                this.menu = template('menutpl',{data:rel.data})
+            })
+        },iframes(url){
+            this.url = url
+            $('#iframe').attr('src',this.url);
+        }
+    }
+}
+</script>
+{/block}

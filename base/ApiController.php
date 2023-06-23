@@ -6,12 +6,13 @@
  * @author pillar<ltmn@qq.com>
  * API接口访问基础控制器
  */
+
 namespace base;
 
 class ApiController extends BaseController
 {
     //定义默认API中间件
-    protected $middleware = ['api'];
+    protected $middleware = ['base\middleware\Api'];
     //强制登录验证
     protected $acl         = [];
     //免于登录控制
@@ -20,11 +21,12 @@ class ApiController extends BaseController
     /**
      * 初始化
      */
-    protected function initialize(){
-        if(!empty($this->acl) || !empty($this->aclOff)){
-            if(empty($this->acl)){
+    protected function initialize()
+    {
+        if(!empty($this->acl) || !empty($this->aclOff)) {
+            if(empty($this->acl)) {
                 $this->middleware['base\middleware\ApiAcl::class'] = ['except' => $this->aclOff];
-            }else{
+            } else {
                 $this->middleware['base\middleware\ApiAcl::class'] = ['only' => $this->acl];
             }
         }
@@ -35,6 +37,6 @@ class ApiController extends BaseController
      */
     public function checkVar()
     {
-        return enjson(200,SYSNAME.BASEVER);
+        return enjson(200, SYSNAME.BASEVER);
     }
 }

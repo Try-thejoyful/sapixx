@@ -7,7 +7,9 @@
  * 系统服务引入
  */
 declare(strict_types=1);
+
 namespace base\constant;
+
 use think\Service;
 use think\Request;
 use base\service\Configs;
@@ -22,7 +24,6 @@ use util\Dir;
  */
 class InitService extends Service
 {
-
     //快速绑定
     public $bind = [
         'admin'   => CheckAdmin::class,
@@ -50,7 +51,7 @@ class InitService extends Service
         if ($request->isCli()) {
             $files = [];
             //应用
-            $appPath = Dir::getDir(PATH_APP,FORBIDEN);
+            $appPath = Dir::getDir(PATH_APP, FORBIDEN);
             foreach ($appPath as $value) {
                 $file = PATH_APP.$value.DS.'console'.$this->app->getConfigExt();
                 if (file_exists($file)) {
@@ -58,9 +59,9 @@ class InitService extends Service
                 }
             }
             //平台
-            $platformPath = Dir::getDir(PATH_SAPIXX);
+            $platformPath = Dir::getDir(PATH_SYSAPP);
             foreach ($platformPath as $value) {
-                $file = PATH_SAPIXX.$value.DS.'console'.$this->app->getConfigExt();
+                $file = PATH_SYSAPP.$value.DS.'console'.$this->app->getConfigExt();
                 if (file_exists($file)) {
                     $files[] = require_once $file;
                 }
@@ -75,11 +76,11 @@ class InitService extends Service
             }
             $title = [];
             $class = [];
-            array_walk_recursive($files, function($value,$key) use (&$class,&$title) {
-                array_push($class,$value);
-                array_push($title,$key);
+            array_walk_recursive($files, function ($value, $key) use (&$class, &$title) {
+                array_push($class, $value);
+                array_push($title, $key);
             });
-            $this->commands(array_combine($title,$class));
+            $this->commands(array_combine($title, $class));
         }
     }
 }

@@ -9,12 +9,19 @@
 use base\provider\ExceptionHandle;
 use base\provider\Request;
 use base\provider\Paginator;
-use time\Time,tree\Tree,filter\Filter,code\Code,util\Ary,util\Dir,util\Util;
+use time\Time;
+use tree\Tree;
+use filter\Filter;
+use code\Code;
+use util\Ary;
+use util\Dir;
+use util\Util;
+
 return [
     'think\Request'          => Request::class,
     'think\exception\Handle' => ExceptionHandle::class,
     'think\Paginator'        => Paginator::class,
-    'time'                   => Time::class, 
+    'time'                   => Time::class,
     'tree'                   => Tree::class,
     'filter'                 => Filter::class,
     'code'                   => Code::class,

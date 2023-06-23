@@ -6,11 +6,13 @@
  * @author pillar<ltmn@qq.com>
  * 系统配置表
  */
+
 namespace base\model;
+
 use base\BaseModel;
 
-class SystemConfig extends BaseModel{
-
+class SystemConfig extends BaseModel
+{
     protected $json = ['config'];
     protected $jsonAssoc = true;
     protected $autoWriteTimestamp = true;
@@ -19,20 +21,22 @@ class SystemConfig extends BaseModel{
      * 获取配置参数
      * @param  array 数据
      */
-    public static function configs(string $title){
+    public static function configs(string $title)
+    {
         $rel = self::where(['title' => $title])->find();
-        if(empty($rel)){
+        if(empty($rel)) {
             return false;
         }
         return $rel->config;
     }
 
     //编辑和创建
-    public static function edit($title,array $config){
+    public static function edit($title, array $config)
+    {
         $rel = self::where(['title' => $title])->find();
-        if(empty($rel)){
+        if(empty($rel)) {
             return self::create(['config' => $config,'title' => $title]);
-        }else{
+        } else {
             $rel->config = $config;
             return $rel->save();
         }
