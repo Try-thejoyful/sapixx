@@ -2,28 +2,43 @@
 branches: {
   }
 fileChange:
-  /upgrade:
-    newFile: !uuid '340e26362f89a727e9140345ca0d8e506f0e784b'
-    oldFile: !uuid '3ada986a19ec9b087d169e8d34ca103ca0421336'
-  /upgrade/2.3.0to2.3.2.zip:
-    newFile: null
-    oldFile: !uuid '2e7c3071d95e4dd3267964d77ace7e7f65e9c8cd'
-  /upgrade/2.3.2to2.3.3..zip:
-    newFile: null
-    oldFile: !uuid '8f10d5baf6c92926c36d899adcbfe744eff5f94b'
-  /upgrade/2.3.3.xto2.3.4.zip:
-    newFile: null
-    oldFile: !uuid '86907cbdb07f14861a6540e6d5674da9e08583ac'
-  /upgrade/2.3.4to2.3.5.zip:
-    newFile: null
-    oldFile: !uuid '75ecf2a68c28560baefe5fe1ecfaef5bc4a30943'
-  /upgrade/2.3.5to2.3.8.zip:
-    newFile: null
-    oldFile: !uuid '51348471bbe351410573c0e784ced8e96fd2f0cb'
-  /upgrade/2.xto2.3.0.zip:
-    newFile: null
-    oldFile: !uuid '3c42714415ca0c3fbe2fb3f7bda67a69bb9c671b'
-gitCommitId: !uuid '91b49b13d3c3c7250635d465b5799efa46e7ac13'
+  /base:
+    newFile: !uuid '65ae8e43c2a691391d78d7d1ec72d5a7605cbc30'
+    oldFile: !uuid 'a766ae628e2353dce4779b62bda126e0b4b1f946'
+  /base/app:
+    newFile: !uuid '27489fab411bfcc4f032537e6b1e5b3d7b5c0d18'
+    oldFile: !uuid 'efac42ed64f868b581f780222b2a976076b7ce51'
+  /base/app/admin:
+    newFile: !uuid '2a9dcb479a6b3e55b008fd6a0c9501ff5f1b1d65'
+    oldFile: !uuid '55006ae5a5304d6f15a8da33c687beffc4278cd8'
+  /base/app/admin/controller:
+    newFile: !uuid 'fd2226aae6e6aaf4d4bdbdcf0b49b437d8d67a77'
+    oldFile: !uuid '8a5846ce8662030806119e1866ca82a7b8d86f38'
+  /base/app/admin/controller/App.php:
+    newFile: !uuid '904a9ac8d4342a6cc6a14df7e935dc06876313f5'
+    oldFile: !uuid '0e9075d48d358ed09fe371039163e484bd875d60'
+  /base/app/tenant:
+    newFile: !uuid '66d3c830a5a43d3c61fd7dfd20d539e6bdd35d4b'
+    oldFile: !uuid 'f29bc8e95ee8d5986aa1b8f64a99b703dc1b3200'
+  /base/app/tenant/controller:
+    newFile: !uuid '395dc058414ee45209ded448e41f970b113f3cc8'
+    oldFile: !uuid '931c3c9908a6fc9cf040becff9efcfe1013ffb2f'
+  /base/app/tenant/controller/Acl.php:
+    newFile: !uuid '42e42af266e835473fa5fdf407c0c2be0fac778d'
+    oldFile: !uuid 'f35b3afc525a2fc1cc6cc1aab78b592a59216f1d'
+  /base/app/tenant/controller/Apps.php:
+    newFile: !uuid '8de023303a289e90dfe40052e21190f14a4ef34a'
+    oldFile: !uuid 'adf07b125692b42cb586f1d04ffb8ffe6acc5991'
+  /base/app/tenant/controller/Plugin.php:
+    newFile: !uuid '765f07ebf6bc6f2ecbab6f8f6fe50fd090e82e2c'
+    oldFile: !uuid '193138bb4d1b3473de18a67e9e7bc575bc104f1c'
+  /base/app/tenant/controller/User.php:
+    newFile: !uuid '39d8a6d10a15b92c9a32dbbf679a5c5360b3291f'
+    oldFile: !uuid 'ee28a83502ace580641c5185ce03367764dc7638'
+  /base/app/tenant/controller/Wechat.php:
+    newFile: !uuid 'd722ba67806d6045a11c24083ef4537b79055ce1'
+    oldFile: !uuid '82946dcd029660432edd3ba95f0345f4232869dc'
+gitCommitId: !uuid '10a2c0a97bab9214642477b6d10ea8dba097e320'
 renames: {
   }
-revisionId: 422
+revisionId: 423
