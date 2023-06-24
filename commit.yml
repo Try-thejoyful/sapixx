@@ -2,13 +2,16 @@
 branches: {
   }
 fileChange:
-  /app:
-    newFile: !uuid '76f1c23f4f5e56d3026584b879e4bf250eec1724'
-    oldFile: !uuid '7d756e7667a5f471bd97b5ac1f3c4a93d6fdd14f'
-  /app/middleware.php:
-    newFile: !uuid '69e202effd11454125ebf0c23fd2bde7f78c7103'
-    oldFile: !uuid 'c1e217792f2d6f6d8001b31b67c0c977d08a9af7'
-gitCommitId: !uuid 'ad5baee067464731c09cfcbf439764faea99ca59'
+  /public:
+    newFile: !uuid 'bb1e99528a137d74a9da01c94404b3a60b93552e'
+    oldFile: !uuid '6892c3e172f69baad6bbeee90f7d8558316d0fae'
+  /public/.htaccess:
+    newFile: !uuid 'ae3707a8c5e82fc6248ba0ed12a34ebd04a3888d'
+    oldFile: !uuid '736ef12bcd63dbcdf1a3263b83601f20f52381f0'
+  /public/nginx.htaccess:
+    newFile: !uuid '32c9ad6c1b1220befdb2e77df712df85fd897b8f'
+    oldFile: !uuid 'a92508ce626914abf14b5177135ccee2245d18b3'
+gitCommitId: !uuid '50aadb59ad944997c5f9e389ff31a75df190337a'
 renames: {
   }
-revisionId: 424
+revisionId: 425
