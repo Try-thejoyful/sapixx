@@ -28,9 +28,9 @@ class TenantController extends BaseController
     {
         if(!empty($this->acl) || !empty($this->aclOff)) {
             if(empty($this->acl)) {
-                $this->middleware['acl'] = ['except' => $this->aclOff];
+                $this->middleware['base\middleware\Acl::class'] = ['except' => $this->aclOff];
             } else {
-                $this->middleware['acl'] = ['only' => $this->acl];
+                $this->middleware['base\middleware\Acl::class'] = ['only' => $this->acl];
             }
         }
     }

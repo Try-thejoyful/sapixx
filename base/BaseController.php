@@ -159,8 +159,8 @@ abstract class BaseController
      * 控制器中添加中间件
      * ————————————————————————————
      * 可以向中间件传参数,是否需要可以根据中间件方法handle中第三个参数决定
-     * $this->middleware('acl','参数1','参数2','参数3')
-     * $this->middleware('acl')->only('fn1','fn2')或->except('fn3','fn4');
+     * $this->middleware('base\middleware\Acl::class','参数1','参数2','参数3')
+     * $this->middleware('base\middleware\Acl::class')->only('fn1','fn2')或->except('fn3','fn4');
      * only('生效控制器方法1','生效控制器方法2')或->except('不生效制器方法1','不生效制器方法2');
      * ————————————————————————————
      * @param string|object $middleware
