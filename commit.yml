@@ -2,25 +2,22 @@
 branches: {
   }
 fileChange:
-  /public:
-    newFile: !uuid '1a50d2870224bc3148a0b65bd454cada29a185b4'
-    oldFile: !uuid '8af5e3791d4ffed05a391168459843b3eaf11029'
-  /public/common:
-    newFile: !uuid '3f6389d3618a7dffddef6eece80db1a211326169'
-    oldFile: !uuid '854658c95ed226a4153a9d39d1280661721cce27'
-  /public/common/layui:
-    newFile: !uuid '1c0981a61905379784135007a4a05705bfb122f7'
-    oldFile: !uuid '3a6b072c1a65660967651a4a0a818408622925ad'
-  /public/common/layui/css:
-    newFile: !uuid '27efebe075d02e062e7da4dfad33bee298a05fc8'
-    oldFile: !uuid '712bb4ea96327a5cb86ad1615def1c7266da6c05'
-  /public/common/layui/css/layui.css:
-    newFile: !uuid 'f20e2a6d4e6f36d7b9f49ec90411224c2d2d3b3d'
-    oldFile: !uuid '292a3b0b0224bb83416784247471f1a865a4e72a'
-  /public/common/layui/layui.js:
-    newFile: !uuid 'fe749d37aab8c186cb4d33d4eebe7563df3a0bd5'
-    oldFile: !uuid '699121b7eb91ea1b79d0f512e207a2e51b747a9a'
-gitCommitId: !uuid '2ce2f0b2b4568295e1c80a2e137711baadba0245'
+  /base:
+    newFile: !uuid '6e744d40b4a083daf942b620c3259f3f20efff39'
+    oldFile: !uuid 'fb56d7222c02c44abd18a750d3703549eb62ea52'
+  /base/BaseController.php:
+    newFile: !uuid '2e610b8711d7e44241574f63d3c49840e4e4dbd2'
+    oldFile: !uuid 'aff6d84b5444d15ad8c133dd78f6ddb4b90138a7'
+  /base/TenantController.php:
+    newFile: !uuid '3a1c2f53464b031ce3479d7ab57bdb2e0a7d3200'
+    oldFile: !uuid '4c9a92dc858161fd750a98f925f1f60e66b4d22e'
+  /config:
+    newFile: !uuid 'e82bfdd7abe753851179e45e3adffe0523fbe99c'
+    oldFile: !uuid '8b27f423238618c5161a745c2ae3ff125ff27ad4'
+  /config/middleware.php:
+    newFile: !uuid 'bf24bf312b11cf5b03d49c3dc0e57dfa0af85fe3'
+    oldFile: !uuid '0d1732792c3df7a6e45d7a6a3df750d7fa5b850b'
+gitCommitId: !uuid '7e0d9863540ab13e79025f2d219876f6db3d4831'
 renames: {
   }
-revisionId: 428
+revisionId: 429
