@@ -39,21 +39,27 @@ class SystemUserRelation extends BaseModel
      */
     public static function addLayer(int $uid, int $parent_id)
     {
-        $result  = SystemUserRelation::where(['uid' => $uid])->find();
-        if($result) {
+        try {
+            $result  = SystemUserRelation::where(['uid' => $uid])->find();
+            if($result) {
+                return false;
+            }
+            $layer = SystemUserRelation::where(['uid' => $parent_id])->field(['uid','parent_id','layer'])->order('layer desc')->select();
+            $layer->filter(function ($value) use ($uid) {
+                $value->layer     = $value->layer+1;
+                $value->parent_id = $value->parent_id;
+                $value->uid       = $uid;
+                return $value;
+            });
+            $data = array_merge($layer->toArray(), [['uid' => $uid,'parent_id' => $parent_id,'layer' => 1]]);
+            SystemUserRelation::limit(100)->insertAll($data);
+        } catch (\Exception $e) {
             return false;
         }
-        $layer = SystemUserRelation::where(['uid' => $parent_id])->field(['uid','parent_id','layer'])->order('layer desc')->select();
-        $layer->filter(function ($value) use ($uid) {
-            $value->layer     = $value->layer+1;
-            $value->parent_id = $value->parent_id;
-            $value->uid       = $uid;
-            return $value;
-        });
-        $data = array_merge($layer->toArray(), [['uid' => $uid,'parent_id' => $parent_id,'layer' => 1]]);
-        SystemUserRelation::limit(100)->insertAll($data);
         //创建邀请关系后事件
-        invoke(fn (Request $request) => eventer('UserRelationAfter', empty($request->app->appname) ? 'tenant' : $request->app->appname, $data));
+        try {
+            invoke(fn (Request $request) => eventer('UserRelationAfter', empty($request->app->appname) ? 'tenant' : $request->app->appname, $data));
+        } catch (\Exception $e) {}
         return true;
     }
 

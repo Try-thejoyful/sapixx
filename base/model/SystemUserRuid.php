@@ -42,6 +42,7 @@ class SystemUserRuid extends BaseModel
             $rel->uid         = $data['uid'];
             $rel->login_ip    = request()->ip();
             $rel->update_time = time();
+            $rel->is_delete   = 0;
             $rel->save();
             return $rel;
         }

@@ -115,7 +115,9 @@ class User extends Common
         $result->is_lock = $result->is_lock ? 0 : 1;
         $result->save();
         //调用状态改变事件
-        eventer('UserLockAfter', $this->request->app->appname, $result);
+        try {
+            eventer('UserLockAfter', $this->request->app->appname, $result);
+        } catch (\Exception $e) {}
         return enjson(200);
     }
 
@@ -134,11 +136,12 @@ class User extends Common
         $result->is_lock   = 1;
         $result->phone     = '';
         $result->save();
-        //删除终端用户
-        $result->client->is_delete = 1;
-        $result->client->save();
+        //批量删除终端用户
+        SystemUserRuid::where(['uid' => $id])->update(['is_delete' => 1]);
         //调用删除事件
-        eventer('UserDeleteAfter', $this->request->app->appname, $result);
+        try {
+            eventer('UserDeleteAfter', $this->request->app->appname, $result);
+        } catch (\Exception $e) {}
         return enjson(200);
     }
 

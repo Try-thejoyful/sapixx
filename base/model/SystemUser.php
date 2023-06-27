@@ -34,7 +34,9 @@ class SystemUser extends BaseModel
         $data->invite_code = Invite::enCode($data->id);
         $data->save();
         //创建后事件
-        invoke(fn (Request $request) => eventer('UserAfter', empty($request->app->appname) ? 'tenant' : $request->app->appname, $data));
+        try {
+            invoke(fn (Request $request) => eventer('UserAfter', empty($request->app->appname) ? 'tenant' : $request->app->appname, $data));
+        } catch (\Exception $e) {}
     }
 
     /**
@@ -95,51 +97,70 @@ class SystemUser extends BaseModel
      */
     public static function addWechatUser($data)
     {
-        if(empty($data['unionid'])) {
-            $ruid = SystemUserRuid::apps()->where(['client_id' => $data['client_id'],'login_id' => $data['openid'],'is_delete' => 0])->find();
-            if($ruid) {
-                $rel = self::where(['id' => $ruid->uid,'is_delete' => 0])->find();
-                if(empty($rel) || $rel->is_lock) {
-                    return false;
-                }
-                if(isset($data['nickname']) && isset($data['face'])) {
-                    $rel->nickname = $data['nickname'];
-                    $rel->face     = $data['face'];
-                    $rel->save();
-                }
-                return $rel;
-            }
-        } else {
-            $rel = self::apps()->where(['unionid' => $data['unionid'],'is_delete' => 0])->find();
-            if($rel) {
-                if(empty($rel) || $rel->is_lock) {
-                    return false;
-                }
-                if(isset($data['nickname']) && isset($data['face'])) {
-                    $rel->nickname = $data['nickname'];
-                    $rel->face     = $data['face'];
-                    $rel->save();
-                }
-                return $rel;
+        try {
+            if(empty($data['unionid'])) {
+                return self::getCreateUser($data);
             } else {
-                $ruid = SystemUserRuid::apps()->where(['client_id' => $data['client_id'],'login_id' => $data['openid'],'is_delete' => 0])->find();
-                if($ruid) {
-                    $user = self::find($ruid->uid);
-                    if(empty($user) || $user->is_lock) {
-                        return false;
+                $rel = self::apps()->where(['unionid' => $data['unionid'],'is_delete' => 0])->find();
+                if($rel) {
+                    if($rel->is_lock) {
+                        return;
                     }
-                    $user->unionid = $data['unionid'];
-                    $user->save();
-                    return $user;
+                    if(isset($data['nickname']) && isset($data['face'])) {
+                        $rel->nickname = $data['nickname'];
+                        $rel->face     = $data['face'];
+                        $rel->save();
+                    }
+                    return $rel;
+                } else {
+                    return self::getCreateUser($data,$data['unionid']);
                 }
             }
+        } catch (\Exception $e) {
+            return;  
         }
-        //不存在创建用户
+    }  
+
+    /**
+     * 获取登录用户并更新
+     * @param array $data
+     * @param string $unionid
+     * @return void
+     */
+    public static function getCreateUser($data,$unionid = null){
+        $ruid = SystemUserRuid::apps()->where(['client_id' => $data['client_id'],'login_id' => $data['openid'],'is_delete' => 0])->find();
+        if(empty($ruid)) {
+            return self::createUser($data);
+        }
+        $rel = self::find($ruid->uid);
+        if($rel->is_lock) {
+            return;
+        }
+        if($unionid){
+            $rel->unionid = $unionid;
+        }
+        if(isset($data['nickname']) && isset($data['face'])) {
+            $rel->nickname = $data['nickname'];
+            $rel->face     = $data['face'];
+        }
+        $rel->save();
+        return $rel;
+    }
+
+    /**
+     * 创建用户
+     */
+    public static function createUser($data)
+    {
         $result = self::create($data);
-        if($result && !empty($data['invite'])) {
+        if(empty($result)){
+            return;
+        }
+        //创建关系
+        if(!empty($data['invite'])) {
             $invite = self::isInvite($data['invite']);
             if($invite) {
-                SystemUserRelation::addLayer($result->id, $invite);
+                SystemUserRelation::addLayer($result->id,$invite);
             }
         }
         return self::find($result->id);

@@ -64,7 +64,7 @@ class Login extends ApiController
             'invite'    => $param['invite']
         ]);
         if(empty($rel)) {
-            return enjson(11104);
+            return enjson(11104,'账号认证失败或已被锁定');
         }
         //获取(注册/登录)数据
         $result = SystemUserRuid::addWechatUserRuid([
@@ -75,7 +75,7 @@ class Login extends ApiController
             'secret'    => $response['session_key']
         ]);
         if(empty($result)) {
-            return enjson(403, '用户认证失败');
+            return enjson(403,'账号认证失败');
         }
         return enjson(200, [
             'uid'               => $rel->id,
@@ -96,7 +96,6 @@ class Login extends ApiController
         if(session('?official')) {
             return view('/officialAuthorize')->assign(session('official'));
         }
-
         //开始获取登录信息
         if(!$this->request->client) {
             $this->error('应用未找到或禁用');
@@ -105,7 +104,7 @@ class Login extends ApiController
             'get'      => $this->request->param('get/s'),
             'code'     => $this->request->param('code/s'),
             'state'    => $this->request->param('state/s'),
-            'invite'   => $this->request->param('invite/s', ''),
+            'invite'   => $this->request->param('invite/s',''),
             'callback' => $this->request->param('callback/s'),
         ];
         $this->validate($param, 'Login.wemp');
@@ -141,7 +140,7 @@ class Login extends ApiController
             'invite'    => $param['invite'],
         ]);
         if(empty($rel)) {
-            $this->error('用户不存在');
+            $this->error('账号认证失败或已被锁定');
         }
         //获取(注册/登录)数据
         $result = SystemUserRuid::addWechatUserRuid([
@@ -152,10 +151,10 @@ class Login extends ApiController
             'secret'    => $param['state']
         ]);
         if(empty($result)) {
-            $this->error('用户认证失败');
+            $this->error('账号认证失败');
         }
         $this->app->user->setLogin($rel->id);
-        if(isset($param['callback'])) {
+        if(!empty($param['callback'])) {
             return redirect(urldecode($param['callback']));
         }
         return redirect((string)url('web/'.$param['get'].'/index', ['token' => app('jwt')->enJwt($rel->id)]));
@@ -173,7 +172,7 @@ class Login extends ApiController
                 'invite'   => $office['invite'],
                 'callback' => $office['callback']
             ]));
-            session('official', null);
+            session('official',null);
             return redirect($url);
         }else{
             $this->error('请重新授权登录');;
