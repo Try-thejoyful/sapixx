@@ -47,12 +47,6 @@ $config = [
     // 可选，签名有效期，默认 60 分钟
     'signature_expires' => '+60 minutes', 
     
-    // 可选，是否使用 https，默认 false
-    'use_https' => true, 
-    
-    // 可选，自定义域名
-    'domain' => 'emample-12340000.cos.test.com', 
-    
     // 可选，guzzle 配置
     // 参考：https://docs.guzzlephp.org/en/7.0/request-options.html
     'guzzle' => [
@@ -72,7 +66,7 @@ $config = [
 
 ### 返回值
 
-所有的接口调用都会返回 [`Overtrue\CosClient\Http\Response`](https://github.com/overtrue/qcloud-cos-client/blob/master/src/Http/Response.php) 对象，改对象提供了以下便捷方法：
+所有的接口调用都会返回 [`Overtrue\CosClient\Http\Response`](https://github.com/overtrue/qcloud-cos-client/blob/master/src/Http/Response.php) 对象，该对象提供了以下便捷方法：
 
 ```php
 array|null $response->toArray(); // 获取响应内容数组转换结果                                                

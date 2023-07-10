@@ -10,6 +10,9 @@ use base\WechatController;
 
 class Index extends WechatController
 {
+
+    protected $acl = ['index'];   //控制是否需要登录
+    
     /**
      * 首页
      */

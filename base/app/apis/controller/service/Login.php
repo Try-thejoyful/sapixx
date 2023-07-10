@@ -16,7 +16,7 @@ class Login extends ApiController
 {
     //请求方式
     protected $method = [
-        'weapp'     => 'post',
+        'weapp' => 'post',
     ];
 
     /**
@@ -33,27 +33,23 @@ class Login extends ApiController
             'invite' => $this->request->param('invite/s', ''),
         ];
         $this->validate($param, 'Login.weapp');
-        try {
-            $data = [
-                'appid'      => $this->request->client->appid,
-                'js_code'    => $param['code'],
-                'grant_type' => 'authorization_code',
-            ];
-            $is_open_wechat = $this->request->app->config['is_open_wechat']??false;
-            if($is_open_wechat) {
-                $app = app('wechat')->openPlatform();
-                $data['component_appid']        = $app->getAccount()->getAppId();
-                $data['component_access_token'] = $app->getComponentAccessToken()->getToken();
-                $response = $app->getClient()->get('sns/component/jscode2session', $data);
-                if ($response->isFailed()) {
-                    return enjson(10001, $response['errmsg']);
-                }
-            } else {
-                $data['secret'] = $this->request->client->secret;
-                $response = app('wechat')->data($data)->get('sns/jscode2session');
+        $data = [
+            'appid'      => $this->request->client->appid,
+            'js_code'    => $param['code'],
+            'grant_type' => 'authorization_code',
+        ];
+        $is_open_wechat = $this->request->app->config['is_open_wechat']??false;
+        if($is_open_wechat) {
+            $app = app('wechat')->openPlatform();
+            $data['component_appid']        = $app->getAccount()->getAppId();
+            $data['component_access_token'] = $app->getComponentAccessToken()->getToken();
+            $response = $app->getClient()->get('sns/component/jscode2session', $data);
+            if ($response->isFailed()) {
+                return enjson(10001, $response['errmsg']);
             }
-        } catch (\Exception $e) {
-            return enjson(403, $e->getMessage());
+        } else {
+            $data['secret'] = $this->request->client->secret;
+            $response = app('wechat')->data($data)->get('sns/jscode2session');
         }
         //自动判断是登录还是注册
         $rel = SystemUser::addWechatUser([
@@ -64,7 +60,7 @@ class Login extends ApiController
             'invite'    => $param['invite']
         ]);
         if(empty($rel)) {
-            return enjson(11104,'账号认证失败或已被锁定');
+            return enjson(11104, '账号认证失败或已被锁定');
         }
         //获取(注册/登录)数据
         $result = SystemUserRuid::addWechatUserRuid([
@@ -75,7 +71,7 @@ class Login extends ApiController
             'secret'    => $response['session_key']
         ]);
         if(empty($result)) {
-            return enjson(403,'账号认证失败');
+            return enjson(403, '账号认证失败');
         }
         return enjson(200, [
             'uid'               => $rel->id,
@@ -92,10 +88,6 @@ class Login extends ApiController
      */
     public function official()
     {
-        //判断是否登录
-        if(session('?official')) {
-            return view('/officialAuthorize')->assign(session('official'));
-        }
         //开始获取登录信息
         if(!$this->request->client) {
             $this->error('应用未找到或禁用');
@@ -104,7 +96,7 @@ class Login extends ApiController
             'get'      => $this->request->param('get/s'),
             'code'     => $this->request->param('code/s'),
             'state'    => $this->request->param('state/s'),
-            'invite'   => $this->request->param('invite/s',''),
+            'invite'   => $this->request->param('invite/s', ''),
             'callback' => $this->request->param('callback/s'),
         ];
         $this->validate($param, 'Login.wemp');
@@ -112,12 +104,12 @@ class Login extends ApiController
         try {
             $response = app('wechat')->new()->getOauth()->scopes(['snsapi_userinfo'])->userFromCode($param['code']);
             $data = $response->getRaw();
-            if(isset($data['errcode'])){
-                abort(403,$data['errmsg']);
+            if(isset($data['errcode'])) {
+                abort(403, $data['errmsg']);
             }
             $openid = $response->getId();
             if(empty($openid)) {
-                abort(403,'微信账号授权失败');
+                abort(403, '微信账号授权失败');
             }
             //获取unionid
             if(empty($data['unionid'])) {
@@ -158,24 +150,5 @@ class Login extends ApiController
             return redirect(urldecode($param['callback']));
         }
         return redirect((string)url('web/'.$param['get'].'/index', ['token' => app('jwt')->enJwt($rel->id)]));
-    }
-
-    /**
-     * 公众号授权重定向
-     * @return void
-     */
-    public function officialUri(){
-        if(session('?official')) {
-            $office = session('official');
-            $url = app('wechat')->new()->getOauth()->scopes(['snsapi_userinfo'])->redirect(apis('service/login/official',[
-                'get'      => $office['get'],
-                'invite'   => $office['invite'],
-                'callback' => $office['callback']
-            ]));
-            session('official',null);
-            return redirect($url);
-        }else{
-            $this->error('请重新授权登录');;
-        }
     }
 }

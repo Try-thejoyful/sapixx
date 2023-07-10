@@ -35,19 +35,12 @@ class Wechat
         $request->client  = $client;
         $request->apps    = $client->apps;
         $request->app     = $client->app;
-
-        //判断是否登录,没有登录直接退出
-        $request->user = $this->app->user->getLogin($request->param('token/s', ''));
-        if (empty($request->user)) {
-            $this->app->user->clearLogin();
-            session('official', ['get' => $client->idcode,'invite' => $request->param('invite/s'),'callback' => urlencode($request->domain().$request->url())]);
-            return redirect(apis('service/login/official'));
-        }
-
         $request->config  = (object)$this->app->config->get('config');
         $request->configs = (object)$this->app->config->get('version');
         $request->web     = $request->config->site;
+        $request->user    = self::getUser();  //登录用户
 
+        //赋值到模版使用
         View::assign([
             'web'     => $request->web,
             'user'    => $request->user,
@@ -55,7 +48,23 @@ class Wechat
             'app'     => $request->app,
             'configs' => (array)$request->configs
         ]);
+
         return $next($request);
+    }
+
+    /**
+     * 读取登录用户
+     * @return bool|object
+     */
+    protected function getUser()
+    {
+        //记录邀请码
+        $invite = $this->app->request->param('invite/s',null);
+        if($invite){
+            session('invite',$invite);
+        }
+        //获取登录用户信息
+        return $this->app->user->getLogin($this->app->request->param('token/s',''));
     }
 
     /**

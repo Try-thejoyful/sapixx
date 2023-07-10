@@ -20,6 +20,7 @@ use League\Flysystem\UnableToSetVisibility;
 use League\Flysystem\UnableToWriteFile;
 use League\Flysystem\Visibility;
 use Psr\Http\Message\StreamInterface;
+use Closure;
 use think\Cache;
 use think\File;
 use think\file\UploadedFile;
@@ -380,11 +381,11 @@ abstract class Driver
      * 保存文件
      * @param string $path 路径
      * @param File|string $file 文件
-     * @param null|string|\Closure $rule 文件名规则
+     * @param string|Closure $rule 文件名规则
      * @param array $options 参数
      * @return bool|string
      */
-    public function putFile(string $path,$file,$rule = null,array $options = [])
+    public function putFile(string $path,$file,string|Closure $rule = '', array $options = [])
     {
         $file = is_string( $file ) ? new File( $file ) : $file;
         return $this->putFileAs( $path,$file,$file->hashName( $rule ),$options );

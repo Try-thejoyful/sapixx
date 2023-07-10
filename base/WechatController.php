@@ -13,4 +13,24 @@ class WechatController extends BaseController
 {
     //定义默认中间件
     protected $middleware = ['base\middleware\Wechat'];
+
+    //强制登录验证
+    protected $acl         = [];
+
+    //免于登录控制
+    protected $aclOff      = [];
+
+    /**
+     * 初始化
+     */
+    protected function initialize()
+    {
+        if(!empty($this->acl) || !empty($this->aclOff)) {
+            if(empty($this->acl)) {
+                $this->middleware['base\middleware\ApiAcl::class'] = ['except' => $this->aclOff];
+            } else {
+                $this->middleware['base\middleware\ApiAcl::class'] = ['only' => $this->acl];
+            }
+        }
+    }
 }
