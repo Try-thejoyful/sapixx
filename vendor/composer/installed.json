@@ -293,17 +293,17 @@
         },
         {
             "name": "apixx/think-filesystem",
-            "version": "1.0",
-            "version_normalized": "1.0.0.0",
+            "version": "1.0.1",
+            "version_normalized": "1.0.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/LeePillar/think-filesystem.git",
-                "reference": "8376cd4976b6fa26bf6abac7790831acd91f4ac7"
+                "reference": "5c6801582ee5ca8abe2e47f7f631f96ec52a2174"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LeePillar/think-filesystem/zipball/8376cd4976b6fa26bf6abac7790831acd91f4ac7",
-                "reference": "8376cd4976b6fa26bf6abac7790831acd91f4ac7",
+                "url": "https://api.github.com/repos/LeePillar/think-filesystem/zipball/5c6801582ee5ca8abe2e47f7f631f96ec52a2174",
+                "reference": "5c6801582ee5ca8abe2e47f7f631f96ec52a2174",
                 "shasum": ""
             },
             "require": {
@@ -313,7 +313,7 @@
                 "apixx/flysystem-qiniu": "^1.0",
                 "guzzlehttp/guzzle": "^7.0"
             },
-            "time": "2022-11-15T11:36:07+00:00",
+            "time": "2023-07-08T11:51:05+00:00",
             "type": "library",
             "extra": {
                 "think": {
@@ -341,7 +341,7 @@
             "description": "flysystem for thinkphp6.1",
             "support": {
                 "issues": "https://github.com/LeePillar/think-filesystem/issues",
-                "source": "https://github.com/LeePillar/think-filesystem/tree/1.0"
+                "source": "https://github.com/LeePillar/think-filesystem/tree/1.0.1"
             },
             "install-path": "../apixx/think-filesystem"
         },
@@ -405,17 +405,17 @@
         },
         {
             "name": "firebase/php-jwt",
-            "version": "v6.8.0",
-            "version_normalized": "6.8.0.0",
+            "version": "v6.8.1",
+            "version_normalized": "6.8.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firebase/php-jwt.git",
-                "reference": "48b0210c51718d682e53210c24d25c5a10a2299b"
+                "reference": "5dbc8959427416b8ee09a100d7a8588c00fb2e26"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firebase/php-jwt/zipball/48b0210c51718d682e53210c24d25c5a10a2299b",
-                "reference": "48b0210c51718d682e53210c24d25c5a10a2299b",
+                "url": "https://api.github.com/repos/firebase/php-jwt/zipball/5dbc8959427416b8ee09a100d7a8588c00fb2e26",
+                "reference": "5dbc8959427416b8ee09a100d7a8588c00fb2e26",
                 "shasum": ""
             },
             "require": {
@@ -433,7 +433,7 @@
                 "ext-sodium": "Support EdDSA (Ed25519) signatures",
                 "paragonie/sodium_compat": "Support EdDSA (Ed25519) signatures when libsodium is not present"
             },
-            "time": "2023-06-20T16:45:35+00:00",
+            "time": "2023-07-14T18:33:00+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -465,7 +465,7 @@
             ],
             "support": {
                 "issues": "https://github.com/firebase/php-jwt/issues",
-                "source": "https://github.com/firebase/php-jwt/tree/v6.8.0"
+                "source": "https://github.com/firebase/php-jwt/tree/v6.8.1"
             },
             "install-path": "../firebase/php-jwt"
         },
@@ -1556,17 +1556,17 @@
         },
         {
             "name": "overtrue/socialite",
-            "version": "4.8.0",
-            "version_normalized": "4.8.0.0",
+            "version": "4.8.1",
+            "version_normalized": "4.8.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/overtrue/socialite.git",
-                "reference": "e55fdf50f8003be8f03a85a7e5a5b7c5716f4c9a"
+                "reference": "470b781f288fbb24c8b105cfdada215d83d84d4b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/overtrue/socialite/zipball/e55fdf50f8003be8f03a85a7e5a5b7c5716f4c9a",
-                "reference": "e55fdf50f8003be8f03a85a7e5a5b7c5716f4c9a",
+                "url": "https://api.github.com/repos/overtrue/socialite/zipball/470b781f288fbb24c8b105cfdada215d83d84d4b",
+                "reference": "470b781f288fbb24c8b105cfdada215d83d84d4b",
                 "shasum": ""
             },
             "require": {
@@ -1584,7 +1584,7 @@
                 "phpstan/phpstan": "^1.7",
                 "phpunit/phpunit": "^9.0"
             },
-            "time": "2023-01-10T14:29:55+00:00",
+            "time": "2023-07-17T08:56:49+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -1620,7 +1620,7 @@
             ],
             "support": {
                 "issues": "https://github.com/overtrue/socialite/issues",
-                "source": "https://github.com/overtrue/socialite/tree/4.8.0"
+                "source": "https://github.com/overtrue/socialite/tree/4.8.1"
             },
             "funding": [
                 {
@@ -4223,17 +4223,17 @@
         },
         {
             "name": "topthink/think-orm",
-            "version": "v3.0.10",
-            "version_normalized": "3.0.10.0",
+            "version": "v3.0.12",
+            "version_normalized": "3.0.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/top-think/think-orm.git",
-                "reference": "68b011d5e8b350f8739b9e92c0503a723b47a29c"
+                "reference": "d0cf445bfb31bc4433c38c4222dede2cf0aff8d0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/top-think/think-orm/zipball/68b011d5e8b350f8739b9e92c0503a723b47a29c",
-                "reference": "68b011d5e8b350f8739b9e92c0503a723b47a29c",
+                "url": "https://api.github.com/repos/top-think/think-orm/zipball/d0cf445bfb31bc4433c38c4222dede2cf0aff8d0",
+                "reference": "d0cf445bfb31bc4433c38c4222dede2cf0aff8d0",
                 "shasum": ""
             },
             "require": {
@@ -4245,9 +4245,9 @@
                 "topthink/think-helper": "^3.1"
             },
             "require-dev": {
-                "phpunit/phpunit": "^7|^8|^9.5"
+                "phpunit/phpunit": "^8|^9.5|^10"
             },
-            "time": "2023-06-21T02:40:23+00:00",
+            "time": "2023-08-25T07:19:22+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -4275,7 +4275,7 @@
             ],
             "support": {
                 "issues": "https://github.com/top-think/think-orm/issues",
-                "source": "https://github.com/top-think/think-orm/tree/v3.0.10"
+                "source": "https://github.com/top-think/think-orm/tree/v3.0.12"
             },
             "install-path": "../topthink/think-orm"
         },
@@ -4369,17 +4369,17 @@
         },
         {
             "name": "w7corp/easywechat",
-            "version": "6.12.3",
-            "version_normalized": "6.12.3.0",
+            "version": "6.12.9",
+            "version_normalized": "6.12.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/w7corp/easywechat.git",
-                "reference": "10b9f31b61b4e5327c9e4457dffcf307de2deb6c"
+                "reference": "516919276be520c8664d3175be60a33e20d62ae7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/10b9f31b61b4e5327c9e4457dffcf307de2deb6c",
-                "reference": "10b9f31b61b4e5327c9e4457dffcf307de2deb6c",
+                "url": "https://api.github.com/repos/w7corp/easywechat/zipball/516919276be520c8664d3175be60a33e20d62ae7",
+                "reference": "516919276be520c8664d3175be60a33e20d62ae7",
                 "shasum": ""
             },
             "require": {
@@ -4414,7 +4414,7 @@
                 "phpunit/phpunit": "^9.5",
                 "symfony/var-dumper": "^5.2"
             },
-            "time": "2023-07-05T14:14:28+00:00",
+            "time": "2023-08-30T09:12:07+00:00",
             "type": "library",
             "extra": {
                 "hooks": {
@@ -4460,7 +4460,7 @@
             ],
             "support": {
                 "issues": "https://github.com/w7corp/easywechat/issues",
-                "source": "https://github.com/w7corp/easywechat/tree/6.12.3"
+                "source": "https://github.com/w7corp/easywechat/tree/6.12.9"
             },
             "funding": [
                 {
@@ -4616,17 +4616,17 @@
         },
         {
             "name": "zing/esdk-obs-php",
-            "version": "3.22.6.3",
-            "version_normalized": "3.22.6.3",
+            "version": "3.23.5.1",
+            "version_normalized": "3.23.5.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/zingimmick/huaweicloud-sdk-php-obs.git",
-                "reference": "3958a34e954ca116b77adad99f662efedce8243f"
+                "reference": "0f41b7093709e7357bdb2f31679b8446fcbdc01f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/zingimmick/huaweicloud-sdk-php-obs/zipball/3958a34e954ca116b77adad99f662efedce8243f",
-                "reference": "3958a34e954ca116b77adad99f662efedce8243f",
+                "url": "https://api.github.com/repos/zingimmick/huaweicloud-sdk-php-obs/zipball/0f41b7093709e7357bdb2f31679b8446fcbdc01f",
+                "reference": "0f41b7093709e7357bdb2f31679b8446fcbdc01f",
                 "shasum": ""
             },
             "require": {
@@ -4635,7 +4635,7 @@
                 "monolog/monolog": "^1.23.0 || ^2.0 || ^3.0",
                 "php": ">=7.1"
             },
-            "time": "2023-05-23T13:24:32+00:00",
+            "time": "2023-07-15T03:43:24+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -4653,7 +4653,7 @@
                 "php"
             ],
             "support": {
-                "source": "https://github.com/zingimmick/huaweicloud-sdk-php-obs/tree/3.22.6.3"
+                "source": "https://github.com/zingimmick/huaweicloud-sdk-php-obs/tree/3.23.5.1"
             },
             "install-path": "../zing/esdk-obs-php"
         }
