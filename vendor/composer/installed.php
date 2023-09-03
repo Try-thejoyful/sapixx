@@ -56,9 +56,9 @@
             'dev_requirement' => false,
         ),
         'apixx/think-filesystem' => array(
-            'pretty_version' => '1.0.1',
-            'version' => '1.0.1.0',
-            'reference' => '5c6801582ee5ca8abe2e47f7f631f96ec52a2174',
+            'pretty_version' => '1.02',
+            'version' => '1.02.0.0',
+            'reference' => 'df0ea635109b701cbfd8a0f99e53bcbeaaeae5cf',
             'type' => 'library',
             'install_path' => __DIR__ . '/../apixx/think-filesystem',
             'aliases' => array(),

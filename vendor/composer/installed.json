@@ -293,17 +293,17 @@
         },
         {
             "name": "apixx/think-filesystem",
-            "version": "1.0.1",
-            "version_normalized": "1.0.1.0",
+            "version": "1.02",
+            "version_normalized": "1.02.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/LeePillar/think-filesystem.git",
-                "reference": "5c6801582ee5ca8abe2e47f7f631f96ec52a2174"
+                "reference": "df0ea635109b701cbfd8a0f99e53bcbeaaeae5cf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LeePillar/think-filesystem/zipball/5c6801582ee5ca8abe2e47f7f631f96ec52a2174",
-                "reference": "5c6801582ee5ca8abe2e47f7f631f96ec52a2174",
+                "url": "https://api.github.com/repos/LeePillar/think-filesystem/zipball/df0ea635109b701cbfd8a0f99e53bcbeaaeae5cf",
+                "reference": "df0ea635109b701cbfd8a0f99e53bcbeaaeae5cf",
                 "shasum": ""
             },
             "require": {
@@ -313,7 +313,7 @@
                 "apixx/flysystem-qiniu": "^1.0",
                 "guzzlehttp/guzzle": "^7.0"
             },
-            "time": "2023-07-08T11:51:05+00:00",
+            "time": "2023-09-03T09:20:29+00:00",
             "type": "library",
             "extra": {
                 "think": {
@@ -341,7 +341,7 @@
             "description": "flysystem for thinkphp6.1",
             "support": {
                 "issues": "https://github.com/LeePillar/think-filesystem/issues",
-                "source": "https://github.com/LeePillar/think-filesystem/tree/1.0.1"
+                "source": "https://github.com/LeePillar/think-filesystem/tree/1.02"
             },
             "install-path": "../apixx/think-filesystem"
         },
