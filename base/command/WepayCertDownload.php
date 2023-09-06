@@ -34,12 +34,12 @@ class WepayCertDownload extends Command
                 $output->writeln("无效的ApiV3Key，长度应为32个字节");
                 die;
             }
-            if(!is_file($config['certkey'])) {
-                $output->writeln("支付证书必须配置");
+            if(!file_exists(PATH_STORAGE.$config['certkey'])) {
+                $output->writeln("支付证书秘钥必须配置");
                 die;
             }
-            if(!is_file($config['cert'])) {
-                $output->writeln("支付证书秘钥必须配置");
+            if(!file_exists(PATH_STORAGE.$config['cert'])) {
+                $output->writeln("支付证书必须配置");
                 die;
             }
             if(!Dir::isDirs(PATH_RUNTIME)) {
@@ -52,8 +52,8 @@ class WepayCertDownload extends Command
             }
             $setting['mch_id']        = $config['mchid'];
             $setting['secret_key']    = $config['secretv3'];
-            $setting['private_key']   = $config['certkey'];
-            $setting['certificate']   = $config['cert'];
+            $setting['private_key']   = PATH_STORAGE.$config['certkey'];
+            $setting['certificate']   = PATH_STORAGE.$config['cert'];
             $setting['http']['throw'] = false;
             $app = new Application($setting);
             $response = $app->getClient()->get('v3/certificates');

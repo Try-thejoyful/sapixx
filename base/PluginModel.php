@@ -11,4 +11,5 @@ namespace base;
 
 class PluginModel extends BaseModel
 {
+    
 }

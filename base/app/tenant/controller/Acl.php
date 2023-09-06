@@ -152,7 +152,7 @@ class Acl extends Common
         SystemTenantApps::where(['apps_id' => $this->request->apps->id,'id' => $id])->delete();
         $apps = SystemApps::where(['tenant_id' => $id])->count();
         $bill = SystemTenantBill::where(['tenant_id' => $id])->count();
-        if(empty($apps) || empty($bill)) {
+        if(empty($apps) && empty($bill)) {
             SystemTenant::where(['parent_id' => $this->request->tenant->id,'id' => $id])->delete();
         }
         return enjson(204);

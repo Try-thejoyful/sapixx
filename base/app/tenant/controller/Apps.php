@@ -266,11 +266,11 @@ class Apps extends Common
         if (strlen($config['secretv3']??null) != 32) {
             return enjson(0, '无效的APIv3密钥,长度应为32个字节');
         }
-        if(!is_file($config['certkey']??null)) {
-            return enjson(0, '支付证书必须上传');
-        }
-        if(!is_file($config['cert']??null)) {
+        if(empty($config['certkey']) || !file_exists(PATH_STORAGE.$config['certkey'])) {
             return enjson(0, '支付证书秘钥必须上传');
+        }
+        if(empty($config['cert']) || !file_exists(PATH_STORAGE.$config['cert'])) {
+            return enjson(0, '支付证书必须上传');
         }
         if(!Dir::isDirs(PATH_RUNTIME)) {
             return enjson(0, '目录Runtime无写权限,请联系你的服务商');
@@ -283,8 +283,8 @@ class Apps extends Common
         //支付配置
         $setting['mch_id']        = $config['mchid'];
         $setting['secret_key']    = $config['secretv3'];
-        $setting['private_key']   = $config['certkey'];
-        $setting['certificate']   = $config['cert'];
+        $setting['private_key']   = PATH_STORAGE.$config['certkey'];
+        $setting['certificate']   = PATH_STORAGE.$config['cert'];
         $setting['http']['throw'] = false;
         $app = new Application($setting);
         $response = $app->getClient()->get('v3/certificates');
