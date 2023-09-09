@@ -1,4 +1,4 @@
-感谢您选择撒皮SaaS应用管理引擎（以下简称Sapi++）。
+感谢您选择智者SaaS应用管理引擎（以下简称Sapi++）。
 Sapi++遵循gpl-3.0开源协议发布，并提供免费使用。
 Copyright © 2022 All rights reserved。
 Designed & Developed by BrownStone
