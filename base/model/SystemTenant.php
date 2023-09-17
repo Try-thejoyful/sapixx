@@ -27,7 +27,7 @@ class SystemTenant extends BaseModel
     {
         $num = range(1, 5);
         shuffle($num);
-        return DAMAIN.'common/img/avatar-5.png';
+        return DOMAIN.'common/img/avatar-5.png';
     }
 
     /**

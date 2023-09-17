@@ -29,7 +29,7 @@ class License extends Common
             $info = SystemConfig::create(['config' => $param,'title' => 'license']);
         }
         $view['info']       = $info;
-        $view['logo']       = DAMAIN.'common/img/logo.png';
+        $view['logo']       = DOMAIN.'common/img/logo.png';
         $view['about']      = 'SAPI++多应用多租户SaaS应用引擎,支持（微信/抖音/支付宝/百度/轻应用）等平台。集成强大的RBAC权限、API鉴权与应用扩展等特性，简单、高效、易扩展的快速完成SaaS应用开发。';
         $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'关于应用','url'=> (string)url('license/index')]];
         return view()->assign($view);

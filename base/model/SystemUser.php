@@ -59,7 +59,7 @@ class SystemUser extends BaseModel
     //用户头像
     public function getFaceAttr($value)
     {
-        return $value ?: DAMAIN.'common/img/nickname.png';
+        return $value ?: DOMAIN.'common/img/nickname.png';
     }
 
     //用户昵称

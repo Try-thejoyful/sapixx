@@ -256,7 +256,7 @@ class App extends Common
             $data = [
                 'appname'    => $appname,
                 'title'      => $param['name'],
-                'logo'       => DAMAIN.'static/'.$appname.'/logo.png',
+                'logo'       => DOMAIN.'static/'.$appname.'/logo.png',
                 'about'      => $param['about']??'',
                 'expire_day' => 7,
                 'price'      => 0,

@@ -24,12 +24,12 @@ class SystemAppsClient extends BaseModel
         'douyinapp' => '字节跳动'
     ];
     protected static $logo = [
-        'web'       => DAMAIN.'common/img/web.svg',
-        'app'       => DAMAIN.'common/img/app.svg',
-        'wechatmp'  => DAMAIN.'common/img/wechatmp.svg',
-        'wechatapp' => DAMAIN.'common/img/wechatapp.svg',
-        'douyinapp' => DAMAIN.'common/img/douyinapp.svg',
-        'alipayapp' => DAMAIN.'common/img/alipay.svg'
+        'web'       => DOMAIN.'common/img/web.svg',
+        'app'       => DOMAIN.'common/img/app.svg',
+        'wechatmp'  => DOMAIN.'common/img/wechatmp.svg',
+        'wechatapp' => DOMAIN.'common/img/wechatapp.svg',
+        'douyinapp' => DOMAIN.'common/img/douyinapp.svg',
+        'alipayapp' => DOMAIN.'common/img/alipay.svg'
     ];
 
     /**

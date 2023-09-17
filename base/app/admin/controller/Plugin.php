@@ -173,7 +173,7 @@ class Plugin extends Common
             $data = [
                 'appname'    => $appname,
                 'title'      => $param['name'],
-                'logo'       => DAMAIN.'static/plugin/'.$appname.'/logo.png',
+                'logo'       => DOMAIN.'static/plugin/'.$appname.'/logo.png',
                 'about'      => $param['about']??'',
                 'price'      => 0
             ];

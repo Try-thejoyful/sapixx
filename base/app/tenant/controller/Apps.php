@@ -95,7 +95,7 @@ class Apps extends Common
                     $view['domain'] = 'Web服务保存配置后开启';
                 } else {
                     $view['is_web'] = true;
-                    $view['domain'] = $info->domain ? '//'.$info->domain : (DAMAIN.'web/'.$info->id_code);
+                    $view['domain'] = $info->domain ? '//'.$info->domain : (DOMAIN.'web/'.$info->id_code);
                 }
             }
             return view()->assign($view);

@@ -105,7 +105,7 @@ class Apps extends Common
             if(empty($info)) {
                 $this->error(404, "页面不存在");
             }
-            $info->logo = $info->logo ?: DAMAIN."static/{$info->app->appname}/logo.png";
+            $info->logo = $info->logo ?: DOMAIN."static/{$info->app->appname}/logo.png";
             $view['info'] = $info;
             return view()->assign($view);
         }

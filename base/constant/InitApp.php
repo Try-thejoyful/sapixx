@@ -75,7 +75,7 @@ class InitApp
         defined('PATH_STATIC') or define('PATH_STATIC', PATH_PUBLIC . 'static' . DS);
         defined('DB_PREFIX') or define('DB_PREFIX', env('database.prefix', 'ai_'));
         defined('IS_DEBUG') or  define('IS_DEBUG', Env::get('APP_DEBUG'));
-        defined('DAMAIN') or  define('DAMAIN', Request::domain().'/');
+        defined('DOMAIN') or  define('DOMAIN', Request::domain().'/');
         defined('BASEVER') or define('BASEVER', $this->version);
         defined('SYSNAME') or define('SYSNAME', $this->sysname);
         defined('SYSAPP') or define('SYSAPP', $this->sysapp);
