@@ -1,7 +1,7 @@
 /*******************************************************************************
 * KindEditor - WYSIWYG HTML Editor for Internet
 * Copyright (C) 2006-2011 kindsoft.net
-* @author Roddy <ltmn@qq.com>
+* @author Roddy
 * @site http://www.kindsoft.net/
 * @licence http://www.kindsoft.net/license.php
 *******************************************************************************/
@@ -12,7 +12,7 @@ function KSWFUpload(options) {
 //KSWFUpload
 K.extend(KSWFUpload, {
 	alert: function(text){
-		K.dialog({
+		var dialog = K.dialog({
 			width : 300,
 			height: 150,
 			title : '提示',

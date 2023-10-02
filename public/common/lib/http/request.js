@@ -14,8 +14,9 @@ fly.interceptors.request.use((request) => {
     return request;
 })
 //添加响应拦截器，响应拦截器会在then/catch处理之前执行
-fly.interceptors.response.use((response) => {
-        rel = response.data
+fly.interceptors.response.use(
+    (response) => {
+        let rel = response.data
         switch (rel.code) {
             case 200: //请求成功,并返回状态
                 parent.layer.toast(rel.message, {skin: 'success'});
@@ -41,6 +42,7 @@ fly.interceptors.response.use((response) => {
                 parent.layer.toast(rel.message,{skin:'error'});
                 break;
         }
+        return response;
     },(err) => {
         console.log(err)
     }
