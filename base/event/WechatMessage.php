@@ -30,7 +30,7 @@ class WechatMessage
                 switch ($message['Event']) {
                     case 'weapp_audit_success':
                         $release->state     = 0;
-                        $release->is_commit = 3;
+                        $release->is_commit = 2;
                         break;
                     case 'weapp_audit_fail':
                         $release->is_commit = 0;
