@@ -92,7 +92,7 @@ class Tag extends TagLib
         $parseStr .='    </div>';
         $parseStr .='  </div>';
         $parseStr .='</div>';
-        $parseStr .= '<?php endif;?>';
+        $parseStr .='<?php endif;?>';
         $parseStr .='<div class="col col-auto ui-img-botton mb-4 mt-4">';
         $parseStr .='<div class="card card-hover card-sm w120" id="'.$dom.'" data-name="'.$dom.'">';
         $parseStr .='<div class="space space-align-center h80"><img class="img-responsive h50" src="__PUBLIC__/img/upload.svg" /></div>';

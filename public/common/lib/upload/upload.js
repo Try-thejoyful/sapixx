@@ -61,8 +61,8 @@
                     if (imgs_num+1 >= upload_num) {
                         $('.'+input_name).find('.ui-img-botton').hide();
                     }
-                } 
-                "function" == typeof options ? options(data) : "function" == typeof callback && callback(data);
+                }
+                "function" == typeof options ? options(data,that) : "function" == typeof callback && callback(data,that);
             });
             uploader.on('uploadComplete', function (file) {
                 $(that).removeClass('loading');
