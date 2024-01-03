@@ -2,13 +2,1042 @@
 branches: {
   }
 fileChange:
-  /public:
-    newFile: !uuid 'b6c37ea478df2e69a16782507c0400493f59caf9'
-    oldFile: !uuid '7527400f8ae46afbc66631366a9557a0033b12c2'
-  /public/.htaccess:
-    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
-    oldFile: !uuid 'ae3707a8c5e82fc6248ba0ed12a34ebd04a3888d'
-gitCommitId: !uuid 'd1fbae8bfdeacc65b52bb5eee5098a9a102ee9f4'
-renames: {
-  }
-revisionId: 443
+  /composer.json:
+    newFile: !uuid '77a4a6a1f50adfab65bf137331a81dc02562a9da'
+    oldFile: !uuid 'd0a512c8d4b5a8fef246b4e7657b655e05dcdbd8'
+  /composer.lock:
+    newFile: !uuid 'aacd5b1fdd5126f22fd1f7d3c580dfd902ebaffb'
+    oldFile: !uuid '4715a907e1fef198f7aa1a8b65a79b9ccbbfa4d5'
+  /vendor:
+    newFile: !uuid 'a9ec483017eec2f5f376aa25647bf1d29d29f4c6'
+    oldFile: !uuid '3b798fbb75b963252125adefa838bdf32b249c98'
+  /vendor/composer:
+    newFile: !uuid 'dc2da7c93ce403def40b78de0c6b6cf511e965ad'
+    oldFile: !uuid 'c83ac50b6986415ed50ff8fb5f4fedce6b7d6c29'
+  /vendor/composer/autoload_psr4.php:
+    newFile: !uuid 'a1c7a9fd43429047e3fa7197b5cec1fa5ce72f10'
+    oldFile: !uuid '886a62d4dd856e998c5db6d4cca9710fde8c48c8'
+  /vendor/composer/autoload_static.php:
+    newFile: !uuid '15737d4672a762fc885a58dbbae8f8cd2f566283'
+    oldFile: !uuid 'd190b5b081e012f66c3514fa2e570538d69ae5e5'
+  /vendor/composer/installed.json:
+    newFile: !uuid '66d80df6e18be4d877f682e1a58edf18168dc4fb'
+    oldFile: !uuid 'ce246d496a15351d1e0db8fad4b107255c383c38'
+  /vendor/composer/installed.php:
+    newFile: !uuid '46a088ce6655baba071cf283bea7529339791e53'
+    oldFile: !uuid 'a4c5c65b8d4659463dd346a75178a09c7acc54fb'
+  /vendor/firebase:
+    newFile: !uuid 'fac283590e2234ff50550dc266ae70eecfdde45f'
+    oldFile: !uuid '34a64a49d48e16209499564fc67f7d3ded359c31'
+  /vendor/firebase/php-jwt:
+    newFile: !uuid '0e2dd34c50279885a01944dd2b68334a941099ad'
+    oldFile: !uuid 'da78bad76a294ce2fc5348c03740fb2762c4b6cc'
+  /vendor/firebase/php-jwt/CHANGELOG.md:
+    newFile: !uuid '644fa0beafa3c6e7562888579f985da1d41ca70a'
+    oldFile: !uuid '4279dfd2331dfd77957efab6da015e5aa8f2e6b9'
+  /vendor/firebase/php-jwt/src:
+    newFile: !uuid '4989673f2d8956b446e757a258c96d8a0bb05a2c'
+    oldFile: !uuid '572b6554da74398da205cf4312c3ff63d42dd33b'
+  /vendor/firebase/php-jwt/src/JWT.php:
+    newFile: !uuid '263492068cb19597187b4cbbb7801931614bef76'
+    oldFile: !uuid '6efcbb56d75486ec38a1799d7768666090974651'
+  /vendor/guzzlehttp:
+    newFile: !uuid '19fae874dbb39465fbbb742f2118ea8067379e43'
+    oldFile: !uuid 'ff6de48a66966dde32ef2da2be1b20fa6662ebb2'
+  /vendor/guzzlehttp/guzzle:
+    newFile: !uuid '3b1f5f3105cb5fc115e4aec4a0a887f43c61480c'
+    oldFile: !uuid '82eac4a195e8731595d013555865616042916a3c'
+  /vendor/guzzlehttp/guzzle/CHANGELOG.md:
+    newFile: !uuid '13709d1b8a3ac90db759e89a2f1031b31dc33b70'
+    oldFile: !uuid '990b86c9e60cef42fcf7883775c9f76f8284f26a'
+  /vendor/guzzlehttp/guzzle/README.md:
+    newFile: !uuid '6d78a9309c5fb92bae2e0339002e4875d32702ca'
+    oldFile: !uuid '0786462b34a98f53df412a4e6e8a4bd20967a126'
+  /vendor/guzzlehttp/guzzle/UPGRADING.md:
+    newFile: !uuid '4efbb5962ef79b9f6322f05b20773a4e6918de5e'
+    oldFile: !uuid '8fa0afb5dc19f5b7cc6e03929c4fc1f9ef25d88e'
+  /vendor/guzzlehttp/guzzle/composer.json:
+    newFile: !uuid '69583d7cc2329efd8c0de38aa4838c077297c361'
+    oldFile: !uuid '72defd61413a08fc7b75b27bd3bebfad0dd2b9fe'
+  /vendor/guzzlehttp/guzzle/src:
+    newFile: !uuid 'dbf097882ac8b50a08d14468355842246736df8a'
+    oldFile: !uuid 'ce58d1d2dd1cc183febe3167fb7ccec55178cbb6'
+  /vendor/guzzlehttp/guzzle/src/Cookie:
+    newFile: !uuid '1357f35aa701622fe5e6deec7b4e2b4840a52558'
+    oldFile: !uuid '3276827f35881ff48e97b120c5a69e6b10d78ea6'
+  /vendor/guzzlehttp/guzzle/src/Cookie/CookieJar.php:
+    newFile: !uuid 'c29b4b7e915910871164c1d08685093ebc22335a'
+    oldFile: !uuid 'fa2b10a8c6bd07dd2ed895ea3113d803d77db7bb'
+  /vendor/guzzlehttp/guzzle/src/Cookie/SetCookie.php:
+    newFile: !uuid 'c9806da88204daa9237d29116caaa68faaa358a0'
+    oldFile: !uuid 'd74915bedd3294a8960db20a3db6ea354fa7ffc9'
+  /vendor/guzzlehttp/guzzle/src/Handler:
+    newFile: !uuid '1b9ecfe863231a7e4c7d395eefde346c8c3f0afa'
+    oldFile: !uuid '23c441fb19a197be1129c8fa1434268a84283fae'
+  /vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php:
+    newFile: !uuid '16a9422321e42075ec894f3f76536d1ae2efcaeb'
+    oldFile: !uuid 'be88d9e49707ab179ab7a2686f1293f00b164f49'
+  /vendor/guzzlehttp/guzzle/src/RequestOptions.php:
+    newFile: !uuid 'a38768c0c100e03f653eb47cff1b16ec80d65bd7'
+    oldFile: !uuid 'bf3b02b6bb5335bb0190eb2a9e1f615d6263fc3e'
+  /vendor/guzzlehttp/guzzle/src/Utils.php:
+    newFile: !uuid '93d6d39cd98fa6f04c7699fc56dbb477fc87c172'
+    oldFile: !uuid 'fcf571d6b52d7b142d0062dfbfecc9ef5351f638'
+  /vendor/guzzlehttp/promises:
+    newFile: !uuid 'd1d2358034067ac41878937273c827b6c62f774c'
+    oldFile: !uuid '20da35dbb9a49a276cdc1923ed64657d2982e6ad'
+  /vendor/guzzlehttp/promises/CHANGELOG.md:
+    newFile: !uuid 'c73afb903de030a7bdbda2ec54b15ab9c2dbec0b'
+    oldFile: !uuid 'eaf2af426f90381f39249921ef18bd3c72738492'
+  /vendor/guzzlehttp/promises/composer.json:
+    newFile: !uuid '6c5bdd662a3fde53e2e022eabe2e6484a6eeaa9f'
+    oldFile: !uuid 'fc1989ec139d211b2084dc373575835020c6ffd6'
+  /vendor/guzzlehttp/promises/src:
+    newFile: !uuid '9b3ed2b1cbb12cd29c314e56123de6851105e692'
+    oldFile: !uuid '3e76ec7a0d53aeca6d49145cc19445c8ff277004'
+  /vendor/guzzlehttp/promises/src/Each.php:
+    newFile: !uuid 'c09d23c60b814fafe3dc4390a70996cdcd9b843c'
+    oldFile: !uuid '1a7aa0fb63e4ad77d77d6f86d5dcb3739ccdca5e'
+  /vendor/guzzlehttp/promises/src/EachPromise.php:
+    newFile: !uuid 'e12389818c50ba262e95a58d768c4916605b5993'
+    oldFile: !uuid '28dd9793a68a9ace5aaedea284b709f1d44c7d30'
+  /vendor/guzzlehttp/promises/src/RejectionException.php:
+    newFile: !uuid '72a81ba20d17d3262aef2cece5e695596746bd89'
+    oldFile: !uuid '47dca8624867da19af02982e0abb499681bb3214'
+  /vendor/guzzlehttp/psr7:
+    newFile: !uuid 'c336081ec75eca7ddf72755e8d982aab501731c7'
+    oldFile: !uuid '37f292f760a1db19eec77449424c8e77bf1f68d1'
+  /vendor/guzzlehttp/psr7/CHANGELOG.md:
+    newFile: !uuid 'fe3eda70ab10d407b9267ff9c0b16a726a9eaa18'
+    oldFile: !uuid 'd897feedda0ddf6bd210b37debc4dcda55e3cc11'
+  /vendor/guzzlehttp/psr7/README.md:
+    newFile: !uuid '850fa9d70e8962fc49d341b16a18a07f1eb63e74'
+    oldFile: !uuid 'a64ec9046198cb770f82a9309e65fc10664f842e'
+  /vendor/guzzlehttp/psr7/composer.json:
+    newFile: !uuid '70293fc40626fbbfc726ed50c0a23f4e2e7f50ff'
+    oldFile: !uuid 'd51dd622ef81c436fcadb3ae944d91254e397eb9'
+  /vendor/guzzlehttp/psr7/src:
+    newFile: !uuid 'a5555529b9587056c1b2b5f3928f0981cd61019a'
+    oldFile: !uuid '6fda01cf7697ef7b687f8ccecbc53ed2afbfafbe'
+  /vendor/guzzlehttp/psr7/src/FnStream.php:
+    newFile: !uuid '9e6a7f31af3490ebb23ff31d88648f6bbd90e248'
+    oldFile: !uuid '9fdddb9c6a2e167d7e0d3c297d176820b1455f13'
+  /vendor/guzzlehttp/psr7/src/Header.php:
+    newFile: !uuid 'bbce8b03d205e065de58824e61c1b5bf1397eb49'
+    oldFile: !uuid '6e38e003128026bac3bbdd4fcb4f9501e27e01d0'
+  /vendor/guzzlehttp/psr7/src/InflateStream.php:
+    newFile: !uuid 'e674c9ab66f11eee9aa1cbfda5d1e333ee04e342'
+    oldFile: !uuid '599b55da3fe253b7288a87294d40fb5a27658952'
+  /vendor/guzzlehttp/psr7/src/Message.php:
+    newFile: !uuid '5561a5130d8d156575f08f1c151d2d419de115bc'
+    oldFile: !uuid '6e6c3e51be4b5acb54ef5d71285a352fa575b7a6'
+  /vendor/guzzlehttp/psr7/src/MessageTrait.php:
+    newFile: !uuid '65dbc4ba0a878c9d94108b87aacc6a5ef84645a4'
+    oldFile: !uuid 'e05ebea88fc0a55161e6488378021bebee49463f'
+  /vendor/guzzlehttp/psr7/src/MultipartStream.php:
+    newFile: !uuid 'd23fba8a3addc8756ce1b903ce846f894b486136'
+    oldFile: !uuid '41c48eef8a0474cf550eadbd9605c1520b2c0505'
+  /vendor/guzzlehttp/psr7/src/PumpStream.php:
+    newFile: !uuid 'e2040709fafb13c297d20b62838e370998a0273c'
+    oldFile: !uuid '5585190cfd3d83c07d2895a62850feabfa91f531'
+  /vendor/guzzlehttp/psr7/src/Request.php:
+    newFile: !uuid 'faafe1ad8bf4527e8719f03c3f94826d446230de'
+    oldFile: !uuid 'db29d95d38cd1050cf029b1d012ef85b40404a06'
+  /vendor/guzzlehttp/psr7/src/Response.php:
+    newFile: !uuid '00f16e2d9ac2870cefef5a530bbc28890787b66e'
+    oldFile: !uuid '8fc11478be701982bc9c035c80ffd7bf25eb5c3c'
+  /vendor/guzzlehttp/psr7/src/ServerRequest.php:
+    newFile: !uuid '3cc953453b2094e30d5112b3b5746353e4ddf1c0'
+    oldFile: !uuid 'c852d96f53a6fc153a474db1ff6d6aeafde99035'
+  /vendor/guzzlehttp/psr7/src/Stream.php:
+    newFile: !uuid '0aff9b2b7a2b704cd248faec16d48777af599306'
+    oldFile: !uuid 'f730ddacf4541b5a024ed114cc84649beb9fbbb2'
+  /vendor/guzzlehttp/psr7/src/StreamDecoratorTrait.php:
+    newFile: !uuid '601c13afb341614e211b9816b9d29c8a2a214084'
+    oldFile: !uuid '96196a3eaead92aab398e4d8ec5f1e47cc0e0c19'
+  /vendor/guzzlehttp/psr7/src/StreamWrapper.php:
+    newFile: !uuid 'ae853881423e6fa78faed91f9c5d4f2e633fa0c8'
+    oldFile: !uuid 'b3655cb3a98af1a24e49d76d42e8fd13fff32ff9'
+  /vendor/guzzlehttp/psr7/src/UploadedFile.php:
+    newFile: !uuid 'b26719937654c92a1c4c3b358846a127272e7f5c'
+    oldFile: !uuid 'b1521bcf86521c14d1ff43a35f6365992f1a2fdc'
+  /vendor/guzzlehttp/psr7/src/Uri.php:
+    newFile: !uuid 'f1feee8714e621e280466419c3b76f0fc5beaeec'
+    oldFile: !uuid 'fbba7f12303407365b32fff0bc814bd24858643d'
+  /vendor/guzzlehttp/psr7/src/UriNormalizer.php:
+    newFile: !uuid 'e174557379c67b97bf9432aedc3b7958c4fc90c4'
+    oldFile: !uuid 'cd4c383aa16185fa45db8cc2e5314bf54ca36ccb'
+  /vendor/guzzlehttp/psr7/src/UriResolver.php:
+    newFile: !uuid '3737be1e574b445b2ace8b4e04101ccbe778e213'
+    oldFile: !uuid '38d5793c7b1a160cbcf6f9d057b2de79e5a52f74'
+  /vendor/guzzlehttp/psr7/src/Utils.php:
+    newFile: !uuid 'bf5ea9dba8d47cde6757ee589963ac93a383cc40'
+    oldFile: !uuid '917c05e304fc14eb91e11b50f07c2a26a2064c61'
+  /vendor/league:
+    newFile: !uuid '710c8181b18746f5c1e11e3c3e2f83863370d241'
+    oldFile: !uuid '6b1319512a2c5af58fd9509239955c2aef7cd90f'
+  /vendor/league/flysystem:
+    newFile: !uuid 'f8e24e57e7838366b8499d0cee6f06e060232181'
+    oldFile: !uuid '5fc293eff50c79f3f759de265de9df44cff03330'
+  /vendor/league/flysystem-local:
+    newFile: !uuid '29a9f3de9e90ef5f49ee087cc297b6a50a1e991b'
+    oldFile: !uuid '604deffeb3748616a1c2dd67a2ade0cd1196525c'
+  /vendor/league/flysystem-local/FallbackMimeTypeDetector.php:
+    newFile: !uuid '382ecefb28a263fbf25d9847c9d4609fbbe59856'
+    oldFile: !uuid '5344b1632e533bdb1ee459bff8ba19cbb5707014'
+  /vendor/league/flysystem-local/LocalFilesystemAdapter.php:
+    newFile: !uuid '58694871ef8c641ad1b5d067b29aaed856577fed'
+    oldFile: !uuid '9edc39f6e38d77eadb7ba9d1441193e2695378d3'
+  /vendor/league/flysystem/composer.json:
+    newFile: !uuid 'c2f8f800ad3f7e31f9865554f1c48b46fb48a810'
+    oldFile: !uuid 'e4dcd787547039405e9faa3ab48a1faf2d9f7dfc'
+  /vendor/league/flysystem/src:
+    newFile: !uuid '4a2325b148839923f9f18e08b5a3f66e5a877254'
+    oldFile: !uuid 'c1add5ebaf9f6d24b7a1e74f53aa387d20d81ffc'
+  /vendor/league/flysystem/src/Config.php:
+    newFile: !uuid 'becf0478b88eac108c1025806d619056b2e71888'
+    oldFile: !uuid '96fa7d63e6508ea2ccae172b3fccfd6c61c376ba'
+  /vendor/league/flysystem/src/DecoratedAdapter.php:
+    newFile: !uuid '6428d1cb252bd422c7fab2bb2cace980468ab1a0'
+    oldFile: null
+  /vendor/league/flysystem/src/Filesystem.php:
+    newFile: !uuid '5e42f3a894f15c42de09516e0a5c05fc250236c8'
+    oldFile: !uuid '0ee74f2696bcb915fca63207a92b4bd4e8b60e27'
+  /vendor/league/flysystem/src/MountManager.php:
+    newFile: !uuid '66d5f052a2a49be9a5d47dacaad243620bb9d860'
+    oldFile: !uuid '3dcfd234c7803e02471c25d088c9450c511e74d4'
+  /vendor/overtrue:
+    newFile: !uuid 'ecc5e4a8b51cdc3327439b2278d13e0acbe50606'
+    oldFile: !uuid 'b400f2f569532e00d49d922dd217ca7f6435b971'
+  /vendor/overtrue/qcloud-cos-client:
+    newFile: !uuid 'd68c68a5a5f1140c660fe23208cdebd53f767807'
+    oldFile: !uuid '0b15e5e3b62d6e7a38cf9f385539eb9e08828832'
+  /vendor/overtrue/qcloud-cos-client/src:
+    newFile: !uuid '6f91cd5f0be0aa77f4286c67419af2307b9b9300'
+    oldFile: !uuid '86f79666c1d8673b7d8a85fc3a4354bd8d1e11ac'
+  /vendor/overtrue/qcloud-cos-client/src/ObjectClient.php:
+    newFile: !uuid 'a26617c1c079c7c76990e791167a5e1fc0fc8861'
+    oldFile: !uuid '9322ee220f6504234a7e2ef2e48a64b978195960'
+  /vendor/overtrue/qcloud-cos-client/src/Support:
+    newFile: !uuid '7d1ba49b3d4bdd453b55123f52e9d56418d770b1'
+    oldFile: !uuid '39136606d3b0d9d3b741c5d3ce6449a225a7cd4c'
+  /vendor/overtrue/qcloud-cos-client/src/Support/XML.php:
+    newFile: !uuid '9062d2c1120a5e61c43cbf10fd38c400c35a5413'
+    oldFile: !uuid '42a92750cbaaf9d01296ee1ca4277d3ee1a7ba20'
+  /vendor/psr:
+    newFile: !uuid '989b5962b2f2196854bae1e462bb846d97b34d0c'
+    oldFile: !uuid '3899418fc3ba82bf708130f686f6abd837250cfb'
+  /vendor/psr/container:
+    newFile: !uuid 'c16e6dacef50f928af6fdb6f4fc920f3b218a0f4'
+    oldFile: !uuid '3908fb7db412bb16d644a752bdce77ae8ab396d9'
+  /vendor/psr/container/composer.json:
+    newFile: !uuid 'baf6cd1a03befcff9914bda038c27edb5342e7a4'
+    oldFile: !uuid '017f41ea6912a274b1bf20116adcf6f14ba0c1fa'
+  /vendor/psr/container/src:
+    newFile: !uuid 'b272cfd545dd1c9283550b388c7d6d6c981eec99'
+    oldFile: !uuid 'b73b6e7d18e93003d67678a409eb61dcc12786c7'
+  /vendor/psr/container/src/ContainerInterface.php:
+    newFile: !uuid 'b2cad40153358d09f18631ac5044fa47ceb8d8fa'
+    oldFile: !uuid 'cf8e7fd330ffcac7259d2c908c26581736dcf4ae'
+  /vendor/psr/log:
+    newFile: !uuid 'c1644cf77af5d77ed4f62178b44ddabb4f9d01a6'
+    oldFile: !uuid '77c390090ea28fd1377ca2d62803b7e86a8ebfb0'
+  /vendor/psr/log/Psr:
+    newFile: null
+    oldFile: !uuid '1d280b6ef67c5a1cc65f8deb58c81a2270f95ec8'
+  /vendor/psr/log/Psr/Log:
+    newFile: null
+    oldFile: !uuid 'dec5345382063de2502bbad4b30e4f6696d9eb0c'
+  /vendor/psr/log/Psr/Log/AbstractLogger.php:
+    newFile: null
+    oldFile: !uuid 'e02f9daf3d5141e3dbf4a896ce5c33bd7480a52f'
+  /vendor/psr/log/Psr/Log/InvalidArgumentException.php:
+    newFile: null
+    oldFile: !uuid '67f852d1dbc660ba05e703fe9b727727da2b3f78'
+  /vendor/psr/log/Psr/Log/LogLevel.php:
+    newFile: null
+    oldFile: !uuid '9cebcace652f5bc52ee4c20497162df4ef00b16d'
+  /vendor/psr/log/Psr/Log/LoggerAwareInterface.php:
+    newFile: null
+    oldFile: !uuid '4d64f4786adb9b25259533304542302ca687eba2'
+  /vendor/psr/log/Psr/Log/LoggerAwareTrait.php:
+    newFile: null
+    oldFile: !uuid '82bf45c89bab425951c8f18a41e26818b568c888'
+  /vendor/psr/log/Psr/Log/LoggerInterface.php:
+    newFile: null
+    oldFile: !uuid '2206cfde41aec794089817f90269a03d251db018'
+  /vendor/psr/log/Psr/Log/LoggerTrait.php:
+    newFile: null
+    oldFile: !uuid 'e392fef0a0cb0a6653ab2a2a887e8811937ef51f'
+  /vendor/psr/log/Psr/Log/NullLogger.php:
+    newFile: null
+    oldFile: !uuid 'c8f7293b1c66886bcb2d47f30f5a8decc67712ba'
+  /vendor/psr/log/Psr/Log/Test:
+    newFile: null
+    oldFile: !uuid '809f84ffbffd9a8972feef07dcd9da6d76724801'
+  /vendor/psr/log/Psr/Log/Test/DummyTest.php:
+    newFile: null
+    oldFile: !uuid '9638c11018611d55562401c5159513211ca1c377'
+  /vendor/psr/log/Psr/Log/Test/LoggerInterfaceTest.php:
+    newFile: null
+    oldFile: !uuid 'e1e5354d2c8b008e46aa93fdac3a2c9a824fc451'
+  /vendor/psr/log/Psr/Log/Test/TestLogger.php:
+    newFile: null
+    oldFile: !uuid '1be3230496b704fe90bc5e6cf69e7a615863c7d1'
+  /vendor/psr/log/composer.json:
+    newFile: !uuid '879fc6f53bb5300b2f86596eb0ea0bdd573040f5'
+    oldFile: !uuid 'ca05695377036e0929399770700c85b237aa67ed'
+  /vendor/psr/log/src:
+    newFile: !uuid '5aec09efab36ac88a91b231f91a272e6141e2ce1'
+    oldFile: null
+  /vendor/psr/log/src/AbstractLogger.php:
+    newFile: !uuid 'd60a091affaef37636c2e19962c167fe2a626f1d'
+    oldFile: null
+  /vendor/psr/log/src/InvalidArgumentException.php:
+    newFile: !uuid '67f852d1dbc660ba05e703fe9b727727da2b3f78'
+    oldFile: null
+  /vendor/psr/log/src/LogLevel.php:
+    newFile: !uuid '9cebcace652f5bc52ee4c20497162df4ef00b16d'
+    oldFile: null
+  /vendor/psr/log/src/LoggerAwareInterface.php:
+    newFile: !uuid 'cc46a95147cdde1bbcb86d792318640ddc971907'
+    oldFile: null
+  /vendor/psr/log/src/LoggerAwareTrait.php:
+    newFile: !uuid '4fb57a29226317fa457ef12b1dfb1053398501bc'
+    oldFile: null
+  /vendor/psr/log/src/LoggerInterface.php:
+    newFile: !uuid 'b3a24b5f7e9d6d9b09680cee1491ceff9ee973b6'
+    oldFile: null
+  /vendor/psr/log/src/LoggerTrait.php:
+    newFile: !uuid '9c8733f957fdf7dd1737de7d42e570431ab60380'
+    oldFile: null
+  /vendor/psr/log/src/NullLogger.php:
+    newFile: !uuid 'c1cc3c0692a2f64d306dda1596dc43ca92698a65'
+    oldFile: null
+  /vendor/psr/simple-cache:
+    newFile: !uuid 'b6a46a8906a8f10fd74efc0aaf0779fdb89ae804'
+    oldFile: !uuid '9a07d5a904f594737b0e92d9f7b15672111212b6'
+  /vendor/psr/simple-cache/composer.json:
+    newFile: !uuid 'f307a84568bbcd9669aae384b6b2895e5caf6e15'
+    oldFile: !uuid '2978fa559a7e3863ab6f511e67e6c0b29cb34fb6'
+  /vendor/psr/simple-cache/src:
+    newFile: !uuid 'ef88df029a70b42f296433c403656c419b8876dc'
+    oldFile: !uuid '16cf5ec648111129db915c9ccc73b514611800f3'
+  /vendor/psr/simple-cache/src/CacheException.php:
+    newFile: !uuid 'f61b24c2b4bf7cd0379f6186042a07cc3c6ab4b2'
+    oldFile: !uuid 'eba53815c0c987014014a7d62c9f48da16ad29b3'
+  /vendor/psr/simple-cache/src/CacheInterface.php:
+    newFile: !uuid '671e340c5711ff7bffc187406f3ae571d5ec58af'
+    oldFile: !uuid '99e8d9574884ae99f8336e3684ef036dd97764e5'
+  /vendor/qiniu:
+    newFile: !uuid 'edf1486904d583dfbcc32148b4ed18f05d538485'
+    oldFile: !uuid 'ce2f8f8271f30c907e22831dc268c43302077535'
+  /vendor/qiniu/php-sdk:
+    newFile: !uuid 'cf8f9c7622c5abc139aac7376bd786d47e71f5cf'
+    oldFile: !uuid '702a75a86977f6597cf4c8c2de2581f7724ed5da'
+  /vendor/qiniu/php-sdk/CHANGELOG.md:
+    newFile: !uuid '1f750eacdcd1a3c025eaafd51c974dda76b959bd'
+    oldFile: !uuid '4c61f597270b44df3997e88c3284e487d33a1bec'
+  /vendor/qiniu/php-sdk/examples:
+    newFile: !uuid '731f5e74a058c5001ce8107bca3700add57132c8'
+    oldFile: !uuid '941ff9ad22ab2abed1d7a0df3f472b3761faddbe'
+  /vendor/qiniu/php-sdk/examples/bucket_lifecycleRule.php:
+    newFile: !uuid 'f51524cd3d984c665521229b03acedc7480b62c4'
+    oldFile: !uuid '9dc0f84c272538d7e88894d180d3aa131490bd5b'
+  /vendor/qiniu/php-sdk/examples/rs_batch_change_type.php:
+    newFile: !uuid 'a19d0d47bbe8cf7b902868121857f39cb30336f7'
+    oldFile: !uuid '6c8df84a104c7ab018e9f58ef717fd466f8463d4'
+  /vendor/qiniu/php-sdk/examples/rs_change_type.php:
+    newFile: !uuid '8b3201fcdd5a58e99a5f2b594c413282c38ac2be'
+    oldFile: !uuid '802c9f446a158d9ff9a7d3660af7b12e944af69b'
+  /vendor/qiniu/php-sdk/src:
+    newFile: !uuid 'fa1675ad0416f565ff1654b63398e511ae31b57f'
+    oldFile: !uuid '419ffafe54380b2a4c37e2ae528c9f7708b7b624'
+  /vendor/qiniu/php-sdk/src/Qiniu:
+    newFile: !uuid '638d4ee0dd6960f478e2ccb735babbbea94d2d8f'
+    oldFile: !uuid 'bc0b0de5418441600f297f2793b332cb21b65620'
+  /vendor/qiniu/php-sdk/src/Qiniu/Config.php:
+    newFile: !uuid '75dfc949d8d8d570f206cc59438cd7183e44c66a'
+    oldFile: !uuid 'e506f8b50486f6f05d6f7b27d0ff79a12bccb138'
+  /vendor/qiniu/php-sdk/src/Qiniu/Storage:
+    newFile: !uuid '7e18d8da88853c42fce8e71e2f690b08d467cff6'
+    oldFile: !uuid 'fcf8f2929548f8091256c371de77c795350e1989'
+  /vendor/qiniu/php-sdk/src/Qiniu/Storage/BucketManager.php:
+    newFile: !uuid 'bfca4fc1d55c028928ff0ea335b668afc72ddb20'
+    oldFile: !uuid 'dc66eb2aed9fc55bd46f66f831630dc9fe595bc1'
+  /vendor/qiniu/php-sdk/src/Qiniu/functions.php:
+    newFile: !uuid 'cc258d7ecd0942ecc33b6c8f1f78b81f8ca4cfc9'
+    oldFile: !uuid '5e0402ac2679ed32d572f21ec243a1847dc00748'
+  /vendor/qiniu/php-sdk/tests:
+    newFile: !uuid 'a0869166940ecf63cc43173fd25ca1f6d8c01971'
+    oldFile: !uuid '5118a1d3f0e4cb888002070ff97259162dd5edc4'
+  /vendor/qiniu/php-sdk/tests/Qiniu:
+    newFile: !uuid '19af4f0f37745acfb07dc011186d92b2eda62594'
+    oldFile: !uuid 'dde7553d1b6fc4a9c6b030a2726fc893abe8b07b'
+  /vendor/qiniu/php-sdk/tests/Qiniu/Tests:
+    newFile: !uuid 'c87be452a9309ba75bebeb79bb15bdc36307e893'
+    oldFile: !uuid '9f1de4f074f2d8d9a420bf0204705e8927c2b70a'
+  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/BucketTest.php:
+    newFile: !uuid '046769860fb7423819592925ed3840ae1122dbc4'
+    oldFile: !uuid 'd30b67489633b573c4e6bc30195508850918c655'
+  /vendor/qiniu/php-sdk/tests/Qiniu/Tests/EntryTest.php:
+    newFile: !uuid '73bfac4c911d729fb795c6013e6612d80508f78d'
+    oldFile: !uuid 'ebed18751bb5f1ce5c568f29a89e926495b9f503'
+  /vendor/services.php:
+    newFile: !uuid '1216205b13df91a5cc1a3b55913fe3e4c1cf7756'
+    oldFile: !uuid '17f051ff4d8925c98f6f73450cc4c21807ad7bf9'
+  /vendor/symfony:
+    newFile: !uuid 'e5c5d697b7e3b98331584801bc4fd292d9a68669'
+    oldFile: !uuid '0491e9b7ba27f491cd7004013d556f73ce156441'
+  /vendor/symfony/cache:
+    newFile: !uuid '024b0cbb7fa7388724b14dda68c73216b716f082'
+    oldFile: !uuid '0bb019c04e1a0ccd16a7ba953fd0ccb820e04ffa'
+  /vendor/symfony/cache/Adapter:
+    newFile: !uuid '452e625b1b3e8a46f662be9ca84ec40066f3de28'
+    oldFile: !uuid '2c29ee9335fbc9bd0147cef0fbbf821c8bbc9133'
+  /vendor/symfony/cache/Adapter/DoctrineDbalAdapter.php:
+    newFile: !uuid 'd0ff0e55eb377ec18c4c5598a4f8d0c7ecce5c79'
+    oldFile: !uuid 'eacf8eb9bcc887ae7adc484fefb5c6cf8c0254c8'
+  /vendor/symfony/cache/Adapter/PdoAdapter.php:
+    newFile: !uuid 'ba0aaa15853bff3e7b4b15884c38b279a345073e'
+    oldFile: !uuid 'b339defeb30fddbb69085a32c848aabf8ac01816'
+  /vendor/symfony/cache/Traits:
+    newFile: !uuid '632cd74047346666dcafedb5b14dd2323d8cfaa5'
+    oldFile: !uuid 'bf2822c3392a3a1bbc05fae1a936b3d2479265b2'
+  /vendor/symfony/cache/Traits/RedisTrait.php:
+    newFile: !uuid '352d142c9e5b47733a63c30e21251b989d3502f8'
+    oldFile: !uuid 'eb97957320f65738d316d5a3d0654925e6a3250a'
+  /vendor/symfony/service-contracts:
+    newFile: !uuid '7e433d68339790253cd17207420a55bba8222b54'
+    oldFile: !uuid 'f417e1519ebd5f57f1f82206c821e77c7520d198'
+  /vendor/symfony/service-contracts/ServiceLocatorTrait.php:
+    newFile: !uuid '19d3e80ff9aa95c2c69fd3c2479da0bdd358665e'
+    oldFile: !uuid '74dfa4362e467f9b919ec803a54bdcc0d57150f6'
+  /vendor/symfony/service-contracts/ServiceSubscriberInterface.php:
+    newFile: !uuid '881ab971aa5a699878b28d41fec3a2611f5403ed'
+    oldFile: !uuid '098ab908cdfc752f7d6572745a7ecd0e39ae4f8c'
+  /vendor/symfony/service-contracts/ServiceSubscriberTrait.php:
+    newFile: !uuid 'ee9d9d9ddee83a16cfa23681618d3c45839c05db'
+    oldFile: !uuid '16e3eb2c19757dc9593f897bf8ef2198f67a78ab'
+  /vendor/symfony/service-contracts/Test:
+    newFile: !uuid '0ad6f78ebe8e012ed61b44f2cc2b21aff1de2a9b'
+    oldFile: !uuid 'a4ab609cfadfa63c5d41db308f27a6799b401e00'
+  /vendor/symfony/service-contracts/Test/ServiceLocatorTest.php:
+    newFile: !uuid '88f6a0687af10eaddd1071d32c95901e04d608a7'
+    oldFile: !uuid '2a1b565f5023d0bd1b44933d1b98179445616452'
+  /vendor/symfony/service-contracts/composer.json:
+    newFile: !uuid 'd3b047f9a42ba050bc393a2a1a6cce72043b0bc7'
+    oldFile: !uuid 'f0586370103670d8c6fed5912026745c0f658c41'
+  /vendor/topthink:
+    newFile: !uuid '3cb699bb29227de4095e1e29b3c547567a713e29'
+    oldFile: !uuid 'd5a3e9cfc5a0b9ad2c31d2f56050bed6ae428215'
+  /vendor/topthink/framework:
+    newFile: !uuid '839c5c9ba0d52d38d683b3d14020011a05602427'
+    oldFile: !uuid 'ca3428d21e5fd098197778e54f72515ee6378fb4'
+  /vendor/topthink/framework/.github:
+    newFile: !uuid '6b6e4f6d0bd80fecf10f49cfe4d6d21b2beef63d'
+    oldFile: null
+  /vendor/topthink/framework/.github/workflows:
+    newFile: !uuid '6cf71a9eb723edf921bb5cc577010fa48ef8b4c3'
+    oldFile: null
+  /vendor/topthink/framework/.github/workflows/build.yml:
+    newFile: !uuid 'f2f553760612e1b4da25647f1a9a25ed9830811e'
+    oldFile: null
+  /vendor/topthink/framework/.gitignore:
+    newFile: !uuid '1accf159ad83da6c4a52254ac484b0c91c37c941'
+    oldFile: !uuid 'b2fd3b9790b182b9519977d83cb92b7fcecc9088'
+  /vendor/topthink/framework/.travis.yml:
+    newFile: null
+    oldFile: !uuid 'abaa2711b1559437c7bc48048f1af8af6bc5f897'
+  /vendor/topthink/framework/LICENSE.txt:
+    newFile: !uuid '3dcd79ff46417196f8a72665c137e0aab6575bc8'
+    oldFile: !uuid '4e910bb20796fb2266e00f2aa9cb7caaefbf94f0'
+  /vendor/topthink/framework/README.md:
+    newFile: !uuid '906d042cbec3deadf577814cac5f5b925ea717b0'
+    oldFile: !uuid '8781de07d9e3173f6a089d85e3e4a983907a0523'
+  /vendor/topthink/framework/composer.json:
+    newFile: !uuid '012682dbd82b6ede8b4269ab1c95f97390a7cc42'
+    oldFile: !uuid '2d9685eeb6dff07d618cd393ddba5cb5c7a99a2b'
+  /vendor/topthink/framework/phpunit.xml.dist:
+    newFile: !uuid '4966885854895fc6945566dfcf96a6d7f4d16f04'
+    oldFile: !uuid 'e20a1338110e131958e80f04d5d3894a6c4b8cb7'
+  /vendor/topthink/framework/src:
+    newFile: !uuid '440910ec3b80ae071113f0f0d8f99387313da5e0'
+    oldFile: !uuid 'e23b17a2b3e49c6256dc1d9592bb050c7c37c218'
+  /vendor/topthink/framework/src/helper.php:
+    newFile: !uuid '0df09c5f20eae8c22355411c7324525c70fecd0b'
+    oldFile: !uuid 'caba0ae08c3810a8c57909075e848451cae75f7f'
+  /vendor/topthink/framework/src/lang:
+    newFile: !uuid 'e839210ee3de30b60afd3c5b2c91cc12f1f2fca6'
+    oldFile: !uuid '6b1697559e25992611315d902951ad4042d627a5'
+  /vendor/topthink/framework/src/lang/zh-cn.php:
+    newFile: !uuid '9bfb60b166f2433b10b82925d114a8d9bafaa826'
+    oldFile: !uuid 'a546330a06202d7356035a02679c77b33b3a0698'
+  /vendor/topthink/framework/src/think:
+    newFile: !uuid '09601a29c9b72babf26cb0171f22fcbe2399c252'
+    oldFile: !uuid '0afaad3dbd1cf368695e28321183388d505ae934'
+  /vendor/topthink/framework/src/think/App.php:
+    newFile: !uuid '6dda75852f94b1afbf73f1b508a6cdebfdab8031'
+    oldFile: !uuid '597cf8789d6332245dbcf71dbcf1dfd3e0d8a28d'
+  /vendor/topthink/framework/src/think/Cache.php:
+    newFile: !uuid 'cbafd27978191537cebefd2c40f7b0359f0e3485'
+    oldFile: !uuid 'f802b556fab9632d5bdba76d156e3493098e20f5'
+  /vendor/topthink/framework/src/think/Config.php:
+    newFile: !uuid 'b0288c7dbf257f912d94235794bc2ff61fec52e3'
+    oldFile: !uuid '9162e82fd91b36e7e34eae129ebe769eb17c6fad'
+  /vendor/topthink/framework/src/think/Console.php:
+    newFile: !uuid '91af08b28de9e3587b0cba9d367411617531dc5c'
+    oldFile: !uuid '27f12baad901e5c160afb1d2407e05653c090f4e'
+  /vendor/topthink/framework/src/think/Container.php:
+    newFile: !uuid 'e6a365e0c9c19c8c6bc215d061558632fbec9d1b'
+    oldFile: !uuid 'f286c73bf79f72553189320cb61cc835e4bcaa04'
+  /vendor/topthink/framework/src/think/Cookie.php:
+    newFile: !uuid '41eeac36baf2af7d3a4970379e3b2eb8a5514bb2'
+    oldFile: !uuid '04774a6fd43211fc2e9f9f64b95b66fd33940ed9'
+  /vendor/topthink/framework/src/think/Db.php:
+    newFile: !uuid '809e04f689ae282d535dbf55323ce8596353fe36'
+    oldFile: !uuid '0048874fb837df692337bde9b9fa75f582a05f70'
+  /vendor/topthink/framework/src/think/Env.php:
+    newFile: !uuid 'f1772ea528a752be94c0fca3ff00cdbcd55a49cc'
+    oldFile: !uuid '9e1b7f4b9483657616a69d639d6e14a22fa5c8e2'
+  /vendor/topthink/framework/src/think/Event.php:
+    newFile: !uuid 'c806cf7a1041b5cc48af889cc1980a3959613b43'
+    oldFile: !uuid '3c70aadf25b62e9b8cdb7ecaf817a261fccd7f2e'
+  /vendor/topthink/framework/src/think/Exception.php:
+    newFile: !uuid '4eb6d5c79acce929a9c66d309fb2858cff6b5bbd'
+    oldFile: !uuid '5cf79548a7ab4d3f7175d2d6c1729e9fddeb287c'
+  /vendor/topthink/framework/src/think/Facade.php:
+    newFile: !uuid '51378da4f2fcb0607c2fd247c6f4d82776ecd276'
+    oldFile: !uuid '9a0e33394902d44f005354a9059ce5fc8e878a2c'
+  /vendor/topthink/framework/src/think/File.php:
+    newFile: !uuid 'bc6797167aa8ebcbda05a1b43df5edf6019f266d'
+    oldFile: !uuid '59230b5fea01c65f46d22e2cd385f5086ebe5bb3'
+  /vendor/topthink/framework/src/think/Http.php:
+    newFile: !uuid '8af0805e3580141620805bfd7e849cd39304f532'
+    oldFile: !uuid '4e49c88cb8689331a6e91655e91f2b467bd9c6b3'
+  /vendor/topthink/framework/src/think/Lang.php:
+    newFile: !uuid 'd62c98657e9ed55d5dd6da428d110c3f4dc1b234'
+    oldFile: !uuid 'b89108482206c6d6d9e20c6715af604c1852fe86'
+  /vendor/topthink/framework/src/think/Log.php:
+    newFile: !uuid 'e168aa8e25f57b7baaadf669e6ca53a48b7547b2'
+    oldFile: !uuid 'c31210ce454a40573b5c02059056ef2032bfb01b'
+  /vendor/topthink/framework/src/think/Manager.php:
+    newFile: !uuid '93d3aed1ea0f626ab2fd63acbdc7e8121523e211'
+    oldFile: !uuid 'ca3f6a5a9e4e05644786e2b41fe2eff627599cd8'
+  /vendor/topthink/framework/src/think/Middleware.php:
+    newFile: !uuid '6c12976f0521f1791fda181ae9b99ae9e4e2570c'
+    oldFile: !uuid 'a3db0f2f3035bf01ea1b5f21c0c5861575072eca'
+  /vendor/topthink/framework/src/think/Pipeline.php:
+    newFile: !uuid 'd20f413c2bc7bf0a75ce12084e3f958f32edd00f'
+    oldFile: !uuid '77151f3acbf2b2b8cac3da2ee8015678a3a93558'
+  /vendor/topthink/framework/src/think/Request.php:
+    newFile: !uuid '37815f753a4764c41e165768ba5c4ab7e2ef6a33'
+    oldFile: !uuid '99f4f8063ab8ed7b3f619ea85721fb64bab43bfb'
+  /vendor/topthink/framework/src/think/Response.php:
+    newFile: !uuid '62bce6c3de89e29248d92f2e622222292c4a29f9'
+    oldFile: !uuid '49f26dc03ef895c149f02096c75cf534604990ec'
+  /vendor/topthink/framework/src/think/Route.php:
+    newFile: !uuid 'b891256bc59ab320d8a18dfd24cc22cafa5dc316'
+    oldFile: !uuid '60eba4af402ba670e0c28549a00754e109f09b80'
+  /vendor/topthink/framework/src/think/Service.php:
+    newFile: !uuid '9d0559f23a19d72c20f24a72d279aac8b919dda3'
+    oldFile: !uuid 'd9e89601acd6ef6c1202061afb55f04211d7cfe1'
+  /vendor/topthink/framework/src/think/Session.php:
+    newFile: !uuid '7faccb76c31294627335fb6810183a4547247d2c'
+    oldFile: !uuid '6c84faf8f8f3ecc4fd6bccb6e327483f49d44035'
+  /vendor/topthink/framework/src/think/Validate.php:
+    newFile: !uuid 'ba66215caed8596392662b1c06b036cc1076caf6'
+    oldFile: !uuid '078840641539fcb51db56c26aaa4fa61075c840a'
+  /vendor/topthink/framework/src/think/View.php:
+    newFile: !uuid '73579f4b48438fdc13c543cc30871b62b5478877'
+    oldFile: !uuid '2e7108840f06dcf5720e5017097b95213ad89038'
+  /vendor/topthink/framework/src/think/cache:
+    newFile: !uuid 'bf51fe87f93ab5cc9f675ab69bae133331ffe146'
+    oldFile: !uuid '4fd1c192591dc87bb2ba6596c90d53be92e8ea89'
+  /vendor/topthink/framework/src/think/cache/Driver.php:
+    newFile: !uuid '2929e5ac83cc083d58d33c78417e19dbb01e7ead'
+    oldFile: !uuid '7dc0d30a292206f3a2a3da32a1f9966d26d61058'
+  /vendor/topthink/framework/src/think/cache/TagSet.php:
+    newFile: !uuid '7b1aca1871fafe49e71f2b30feae39544efe9bb7'
+    oldFile: !uuid '5ba20769acb411e0951cfc751b76783be29e88b7'
+  /vendor/topthink/framework/src/think/cache/driver:
+    newFile: !uuid '8ed6195477074abdd05ccb3c836b7d109f294ad2'
+    oldFile: !uuid '14113934154f121bed841541e06a31444b23840d'
+  /vendor/topthink/framework/src/think/cache/driver/File.php:
+    newFile: !uuid 'ecd960ad78ae0cb60c438a0c840a05a98d9810c8'
+    oldFile: !uuid '70a4757d79d6fb62f38eb67c0bc1c5def0d314f0'
+  /vendor/topthink/framework/src/think/cache/driver/Memcache.php:
+    newFile: !uuid 'f8f4fbfd5c91cf31a5f15f76679a331683a747e4'
+    oldFile: !uuid '2fbbb9c7296f34212521e841f3f112979c3af2a5'
+  /vendor/topthink/framework/src/think/cache/driver/Memcached.php:
+    newFile: !uuid '8299d9c5f2f7c8fd04ba5bfa32722c31af7d3d8c'
+    oldFile: !uuid '71edb058f681d551cee1a86af78c1a751d7bb7da'
+  /vendor/topthink/framework/src/think/cache/driver/Redis.php:
+    newFile: !uuid '32a621c9e8ede98047b2eb40d9ce6262f6cac308'
+    oldFile: !uuid '791b27b88f55dbcd37aa9d5aae11ee73daab8658'
+  /vendor/topthink/framework/src/think/cache/driver/Wincache.php:
+    newFile: !uuid '2fdd8bdde005eeaebce461eee31e4a72f491c901'
+    oldFile: !uuid '8b3e8b8631d5e3fd3015cd2afb3cfdba6f0dc4b5'
+  /vendor/topthink/framework/src/think/console:
+    newFile: !uuid 'e848c50cf1d96a0a42bd6d62c1fd1ed6d900d992'
+    oldFile: !uuid '5ba098b51d4167669546105388326f8b1788ee12'
+  /vendor/topthink/framework/src/think/console/Command.php:
+    newFile: !uuid '473869d299d62bde03fb379e14f476a6d1c7cd36'
+    oldFile: !uuid 'bd3fb209b8ce436d77a5450629a17ef6144cbadd'
+  /vendor/topthink/framework/src/think/console/Input.php:
+    newFile: !uuid '71769e3670cae1b4b6ea83aaba2dd3ee5bbaa3ea'
+    oldFile: !uuid '9ae9077584e69edb003c7c23da734598c2f0a817'
+  /vendor/topthink/framework/src/think/console/command:
+    newFile: !uuid '76780cf58712cfc2b4c35670109bb75d7bd3eb32'
+    oldFile: !uuid '9e57feba10fcf0a8c894318d3f428294a3a30fc3'
+  /vendor/topthink/framework/src/think/console/command/Make.php:
+    newFile: !uuid 'ac2453d42c67e2944b38697e9ed657e7a03acc1b'
+    oldFile: !uuid 'a74e9e8bc52b764b84fc22773bbe93d854af8617'
+  /vendor/topthink/framework/src/think/console/command/RouteList.php:
+    newFile: !uuid '546cf4d9ea6b8575b7612c62b40bee789585731b'
+    oldFile: !uuid 'cfc7293ed0b76c33b54154e9b7790ae53ae0401b'
+  /vendor/topthink/framework/src/think/console/command/RunServer.php:
+    newFile: !uuid '1a7927d9c7fa1ac9c92704f2d9067f781abc5b97'
+    oldFile: !uuid 'd507c1d8c0d5c0b77a77201155aaffc00d2bdc27'
+  /vendor/topthink/framework/src/think/console/command/ServiceDiscover.php:
+    newFile: !uuid '5de73f8695f99bc95e8c116a7ebccac31209e02c'
+    oldFile: !uuid 'e90f43398376e21e6ec28da9bf2855405c2879b0'
+  /vendor/topthink/framework/src/think/console/command/VendorPublish.php:
+    newFile: !uuid 'e1f3ce1b22e680644b7107ec4ed9974df141ffaa'
+    oldFile: !uuid '3998765759699a1e0381be11095f0075228818fd'
+  /vendor/topthink/framework/src/think/console/command/Version.php:
+    newFile: !uuid 'e55206008dc53ba6c075a91f29af6ec6d40af6a1'
+    oldFile: !uuid 'beb49d2c6cbcc17aa8f9b2d829df3ca8a9baf413'
+  /vendor/topthink/framework/src/think/console/command/make:
+    newFile: !uuid 'cc6aaa3333de9ac7e9d129b39e36d5d7f62809f1'
+    oldFile: !uuid '77940ec0a0293ccbeaea4700e4e2a3c016cf0603'
+  /vendor/topthink/framework/src/think/console/command/make/Command.php:
+    newFile: !uuid '7fca7f0a6ae735f8af8ac339312659187573c9ca'
+    oldFile: !uuid '9549a02153ee21aa387cf271a3958e4eb7f3c785'
+  /vendor/topthink/framework/src/think/console/command/make/Controller.php:
+    newFile: !uuid 'c4a23acf72e512ec1dea3a78cb6875aaafd82bbc'
+    oldFile: !uuid '4a8d226c09cabd3ba686485f11c152876bf39d81'
+  /vendor/topthink/framework/src/think/console/command/make/Event.php:
+    newFile: !uuid 'fa8052f18181f173adcd628d344921334628c9af'
+    oldFile: !uuid '6b16689842ce2dc3dd9ead07a52418dc6cd69cc4'
+  /vendor/topthink/framework/src/think/console/command/make/Listener.php:
+    newFile: !uuid '48265ac9fad5178a4657c5516764f0fea40e2750'
+    oldFile: !uuid '5c926736844eb080f48638373e832c967802d061'
+  /vendor/topthink/framework/src/think/console/command/make/Middleware.php:
+    newFile: !uuid 'bd410b7aded91fe4e61f87b8193823bdf0777a20'
+    oldFile: !uuid '3b68b4a7f3517f6348f45915fbb4f2affcf9412e'
+  /vendor/topthink/framework/src/think/console/command/make/Model.php:
+    newFile: !uuid '4ae6889b7b10e7ca3e2ae0ff7989329fb65590ce'
+    oldFile: !uuid 'cb7a23c4f804fbb47640cd1b782821bc8b933649'
+  /vendor/topthink/framework/src/think/console/command/make/Service.php:
+    newFile: !uuid 'e95d14abda8849f0dba5cb31334b3a2e6801333d'
+    oldFile: !uuid 'c4bbaa0eb740c6c24f0cf7a4295bc402a56a0d05'
+  /vendor/topthink/framework/src/think/console/command/make/Subscribe.php:
+    newFile: !uuid 'a702fb8611d67d3afc76c6ed7b7b80da73d2bdcf'
+    oldFile: !uuid 'a1dc2a820552b797d18ecfa7c87eb96b04b48a73'
+  /vendor/topthink/framework/src/think/console/command/make/Validate.php:
+    newFile: !uuid '09e50625004e13c21a5a4b62c2da24d383e6d490'
+    oldFile: !uuid '8d364316139243538a0d86bf08a0dd0274c91e16'
+  /vendor/topthink/framework/src/think/console/command/optimize:
+    newFile: !uuid '96daae989f30115afa9a392c8a77f67ce57869f6'
+    oldFile: !uuid 'fa4841193e1c3fafe95699ac99344659d3ff6119'
+  /vendor/topthink/framework/src/think/console/command/optimize/Route.php:
+    newFile: !uuid '30ef76ab795a174db376ae794df6411b08e517ac'
+    oldFile: !uuid '56f7f5a9ba223e5db2cb7fc0ea03f433cd25ada7'
+  /vendor/topthink/framework/src/think/console/command/optimize/Schema.php:
+    newFile: !uuid '3ee3f42fed176bc7ec9e5e61896b88cd9a590dc9'
+    oldFile: !uuid '424daaf3092196e82be2d6e1302cb3edbe4eccca'
+  /vendor/topthink/framework/src/think/console/input:
+    newFile: !uuid '60a177f6db2dad858ebe9e19a6b16a52f6df40c2'
+    oldFile: !uuid 'a990a8aeef7049ad51bb481ed77e4e4717ff7587'
+  /vendor/topthink/framework/src/think/console/input/Option.php:
+    newFile: !uuid '85540872bd561a6fdc81aa30a90cfccdf3eb4814'
+    oldFile: !uuid 'd7e6514424af5cc3a5651f16c09c4c873ea8ad86'
+  /vendor/topthink/framework/src/think/console/output:
+    newFile: !uuid '1216a2f2522cf39e02ef2a2b2bad7f632b29263c'
+    oldFile: !uuid '14c6d847362776368c06515fbd93114ece5472e5'
+  /vendor/topthink/framework/src/think/console/output/Ask.php:
+    newFile: !uuid '01bc2192a20367be4f671d2b39c967c448f91ae2'
+    oldFile: !uuid '0058d052c1d8499fdb74bcfb03706fb95bf901fa'
+  /vendor/topthink/framework/src/think/console/output/Descriptor.php:
+    newFile: !uuid '2985ddbed72b4e7cf5d733f9f24501e33f82ec65'
+    oldFile: !uuid '84d487c3a16070ce718f181a4a666b248d7dda4e'
+  /vendor/topthink/framework/src/think/console/output/driver:
+    newFile: !uuid '730d287aa22dabb0fa6c8e374ed41a8e5b4e86f4'
+    oldFile: !uuid '186357a5b3e22ce07e2638d15fa60d41dc692f88'
+  /vendor/topthink/framework/src/think/console/output/driver/Console.php:
+    newFile: !uuid '5c0a9ef21e8b774c194c876a8377c6c408dfa491'
+    oldFile: !uuid '3061f5576580ff34bf77b691e040e795ed37eca9'
+  /vendor/topthink/framework/src/think/contract:
+    newFile: !uuid 'cdc3a78ecc5047a4afc44c2f7a1ba06fa0a63bf8'
+    oldFile: !uuid 'dce0fb25012842d5c9eee831337aaf8fb61d6996'
+  /vendor/topthink/framework/src/think/contract/CacheHandlerInterface.php:
+    newFile: !uuid 'ba2b7f1cce5f59223c1fc11fbb619830ebdd06cc'
+    oldFile: !uuid 'da5e696328b6a5537b7ad3b65b816afcd997f69b'
+  /vendor/topthink/framework/src/think/contract/ModelRelationInterface.php:
+    newFile: !uuid '545b21d4a79cb38c740cac896b7fe0b8b56806a6'
+    oldFile: !uuid '1f6f994e890cc31f38cb80e9cf4788ed32e24963'
+  /vendor/topthink/framework/src/think/contract/SessionHandlerInterface.php:
+    newFile: !uuid '99782e16e504bfeb1ff99f7339e9ebf37d39e5e0'
+    oldFile: !uuid '0b2e4142476d409464e0e1de5506aa91e3287bbc'
+  /vendor/topthink/framework/src/think/contract/TemplateHandlerInterface.php:
+    newFile: !uuid 'c361364db994b9279fc5c4b66290932e694c9cc2'
+    oldFile: !uuid '9be93d2e45a4084936ff563fb7cdf45c3712209a'
+  /vendor/topthink/framework/src/think/event:
+    newFile: !uuid '904f9cfb953df9b15b0771fd35108e145ac8a88f'
+    oldFile: !uuid 'dde17203a87840ade1eb9c1ff850a4542a52a8d0'
+  /vendor/topthink/framework/src/think/event/AppInit.php:
+    newFile: !uuid 'fa27ea6441ed5f70b3fbc53882c77a17e71132de'
+    oldFile: !uuid 'dda820b5ecac9b099c656ac7222278f003eddeac'
+  /vendor/topthink/framework/src/think/event/HttpEnd.php:
+    newFile: !uuid 'de0b4c3b13d4808494ebee09f801486499bfcbcd'
+    oldFile: !uuid 'c40da57d715d65e425e242ed51b15bfcf8facc0f'
+  /vendor/topthink/framework/src/think/event/HttpRun.php:
+    newFile: !uuid '4a6d3ffcdd1adb4ce3a8fbf006e9c99e17a084e2'
+    oldFile: !uuid 'ce67e93e41fa41d3bd26f7252e155c92f063889e'
+  /vendor/topthink/framework/src/think/event/LogRecord.php:
+    newFile: !uuid '3fd6767988c480eff2807488b3c6ee8c4518ac0a'
+    oldFile: !uuid '237468dd5ee1b4671c75850527319893b5f00f9d'
+  /vendor/topthink/framework/src/think/event/LogWrite.php:
+    newFile: !uuid 'f339fba2b6f894df851440774f42e9b1ef7ee53f'
+    oldFile: !uuid 'a7873018d85ab1cd71a5e94e1f76314061a4ea25'
+  /vendor/topthink/framework/src/think/event/RouteLoaded.php:
+    newFile: !uuid '6b1b527014c1b866063f5c00351d495d4826124c'
+    oldFile: !uuid 'ace7992f38cfba87aa1e8b4730fdf8731ab87a93'
+  /vendor/topthink/framework/src/think/exception:
+    newFile: !uuid '39d900973ab2c540618bb353ad9cda8556fce4f3'
+    oldFile: !uuid 'f121a6941f0bce6f55c2b2fdf7848c4636ba7ab7'
+  /vendor/topthink/framework/src/think/exception/ClassNotFoundException.php:
+    newFile: !uuid '93ec89f9dbfd979561934a304f17afb7dc08c74a'
+    oldFile: !uuid 'c4cda77d5a25e1d07c81d505cf6c85280e0fecdf'
+  /vendor/topthink/framework/src/think/exception/ErrorException.php:
+    newFile: !uuid 'e8ae7ecad1f6473fecaff36c01cb3efa8a4666b6'
+    oldFile: !uuid 'd1a237803a9f96947dc95b3f176028029f8f5cdd'
+  /vendor/topthink/framework/src/think/exception/FileException.php:
+    newFile: !uuid '505f7bac5c1c53a36340489294c6d3021b66d39b'
+    oldFile: !uuid '228a1898cff2bbcd24399aaa9dbca16eb21feb19'
+  /vendor/topthink/framework/src/think/exception/FuncNotFoundException.php:
+    newFile: !uuid '0f653762fb40b57b0fdd9c8026e775e70e68f339'
+    oldFile: !uuid 'ee2bcad2e05328b1b37c106708f48b23f0dc9ec9'
+  /vendor/topthink/framework/src/think/exception/Handle.php:
+    newFile: !uuid '7d64e13725420e698d5e3a70d60442c31b99a21a'
+    oldFile: !uuid '1f783bc52e83741a558272c379141fbd9acbf3f7'
+  /vendor/topthink/framework/src/think/exception/HttpException.php:
+    newFile: !uuid '7ccc670a5cd84fd3ff62b2c92634a2e876823048'
+    oldFile: !uuid '45302e587ce0b8d9fc02d5e944d3bd5b7cab080c'
+  /vendor/topthink/framework/src/think/exception/HttpResponseException.php:
+    newFile: !uuid 'fc22fb46d735d8e9a42221ec7b7d0e181e42be24'
+    oldFile: !uuid '607813d97b6484af2080e1ee62e3a63fb165c0f7'
+  /vendor/topthink/framework/src/think/exception/InvalidArgumentException.php:
+    newFile: !uuid 'd7603c92e7a81b357a0451290c03af4c8964504d'
+    oldFile: !uuid '8ccd6f6a73cdc38fa3ecccb4c38a1f3be9cf9d7a'
+  /vendor/topthink/framework/src/think/facade:
+    newFile: !uuid '04865ae9f0a399f1666a3d4a79450c8c5fac3f94'
+    oldFile: !uuid 'ce8ad2045b929328c54c525ac045a37f089935b3'
+  /vendor/topthink/framework/src/think/facade/App.php:
+    newFile: !uuid 'b30d4ac316c92c24734acf64ee65806d95a99afe'
+    oldFile: !uuid 'e9f81050e47a517eac12ef78d8b6d482159e1328'
+  /vendor/topthink/framework/src/think/facade/Cache.php:
+    newFile: !uuid '98d86f5ff51110d0245773f96d71fd3b43af5aea'
+    oldFile: !uuid 'aac105d44debb317db5da6fc4554cdd38458a476'
+  /vendor/topthink/framework/src/think/facade/Config.php:
+    newFile: !uuid 'e392af6f8447bc34e01be3d5316290d915c1fe9d'
+    oldFile: !uuid '4ce73dd6e3d41822e2e0e96697fc0569a7596c40'
+  /vendor/topthink/framework/src/think/facade/Console.php:
+    newFile: !uuid 'ca2bb4394a8d880a90cad9a20707d48dcda3dc3d'
+    oldFile: !uuid '30dd935e967d28d1d8c7f8d4e7cbf612076f47b6'
+  /vendor/topthink/framework/src/think/facade/Cookie.php:
+    newFile: !uuid '1d29c2782d92860228d61537d1e5133e2a7a6c18'
+    oldFile: !uuid '960f4a3dfcd1ac70e9f38cbbf3a2a1dc67ffc13c'
+  /vendor/topthink/framework/src/think/facade/Env.php:
+    newFile: !uuid '44f4a2ab51f6d7f35db9e77ae590fbc1cfeadfbe'
+    oldFile: !uuid 'bed253805dd455f20f7d943dce6e967be92ee732'
+  /vendor/topthink/framework/src/think/facade/Event.php:
+    newFile: !uuid '6429669c20ad26391326aff2cc330c43a7678e58'
+    oldFile: !uuid 'c09d816678f142cc6b9b79ed8c3a7c60d5aae062'
+  /vendor/topthink/framework/src/think/facade/Lang.php:
+    newFile: !uuid 'ff22bfd3a85828bf491d626598349491ef762871'
+    oldFile: !uuid 'b460fe2f9b2b0a1143c853f01aef7b49983f858c'
+  /vendor/topthink/framework/src/think/facade/Log.php:
+    newFile: !uuid 'cf078825b48596cdc1f6fdecb86ed8e0b54753d0'
+    oldFile: !uuid '7c43d37e76374aa56928955b46bc8682ea6fdc03'
+  /vendor/topthink/framework/src/think/facade/Middleware.php:
+    newFile: !uuid '426501c665e511c1f59c3821f495feb56aadbaf6'
+    oldFile: !uuid '4203f821ea5348855a442d31443b775742257e71'
+  /vendor/topthink/framework/src/think/facade/Request.php:
+    newFile: !uuid '63896928b47cfbc8ac7c4136dd2f294b5696ece9'
+    oldFile: !uuid '6531f4678b1c96c1a866f4f266ec86ec609909c6'
+  /vendor/topthink/framework/src/think/facade/Route.php:
+    newFile: !uuid '550359ec0851beaef391cce645ec44a4f3fa0f56'
+    oldFile: !uuid '1b9a8726c347024f7bf777a846aaef20e6383df8'
+  /vendor/topthink/framework/src/think/facade/Session.php:
+    newFile: !uuid '1e5e12aa268a7d8f1478c8a6b2d25bfe87ce4c82'
+    oldFile: !uuid '68bf9936231f7a5d5d991b8bb8ef156515afea0e'
+  /vendor/topthink/framework/src/think/facade/Validate.php:
+    newFile: !uuid '195fb56d06f5e4a739babed695616f6a01ff253a'
+    oldFile: !uuid '6db6d34a4cccd71b508da61883bcc644d9e9e486'
+  /vendor/topthink/framework/src/think/facade/View.php:
+    newFile: !uuid 'c3e2d54c1e9431668ec84239c16ad9cc10ea84ec'
+    oldFile: !uuid 'acde3b5771e4dee00786f8ae8fe7abdd1582b5ca'
+  /vendor/topthink/framework/src/think/file:
+    newFile: !uuid '36896a08bb199eed9f58038bb387fc9a875958de'
+    oldFile: !uuid '5b92f8411ea517c3a9847d8f2f8ed99e5aedd016'
+  /vendor/topthink/framework/src/think/file/UploadedFile.php:
+    newFile: !uuid '290996645ca284a5dfac4bfbd3ebd50388e80e61'
+    oldFile: !uuid '7dff766e13d517573098296f07c58c2e343145a1'
+  /vendor/topthink/framework/src/think/initializer:
+    newFile: !uuid '1e98859db792752d32d93b4b9f0f1540bc39a6ab'
+    oldFile: !uuid '0ed478ee2e9205b5f9134e45e826b2ffb1ed1747'
+  /vendor/topthink/framework/src/think/initializer/BootService.php:
+    newFile: !uuid '0545f3cef672698b73e01691176c3c1efe538723'
+    oldFile: !uuid 'bab6d3904c52d58f9dde5a093ce6d27332bb086b'
+  /vendor/topthink/framework/src/think/initializer/Error.php:
+    newFile: !uuid '4e8d02e6dc367cd4fbfe91355a209f62205d6072'
+    oldFile: !uuid '5018b1ef0ff85e13b1ba482571674e459e452e15'
+  /vendor/topthink/framework/src/think/initializer/RegisterService.php:
+    newFile: !uuid '77c62b8669b7bd104f8a9cdd74e606e9be76c217'
+    oldFile: !uuid 'b682a0b0ee3f3b609ff7d3ad624360a38ca0db10'
+  /vendor/topthink/framework/src/think/log:
+    newFile: !uuid 'ba2cb2d1e8785c14c0604232343f46a5039e5176'
+    oldFile: !uuid '0baf52d35768d0b026645cd38c57a43e2b296ad7'
+  /vendor/topthink/framework/src/think/log/Channel.php:
+    newFile: !uuid 'b95cae5736a98e4d94b7759afe86bd0ee52351c1'
+    oldFile: !uuid '1de96f1a5171ec939ecd88ac90e22742a70fbf2f'
+  /vendor/topthink/framework/src/think/log/ChannelSet.php:
+    newFile: !uuid '0a227af00fcbc664bc341c8d03d657942873699e'
+    oldFile: !uuid '6dcb0bdb0ec026e7526c95eecfbed2aaf99216d0'
+  /vendor/topthink/framework/src/think/log/driver:
+    newFile: !uuid '31bdfad833e3ed9120f59e433a25c8362d91d72d'
+    oldFile: !uuid 'a14b970217844b480ab9f4c94d37344c1ad8bd93'
+  /vendor/topthink/framework/src/think/log/driver/Socket.php:
+    newFile: !uuid '427dab64fee6ea92e8ecacc04743ad9b59e3a20e'
+    oldFile: !uuid '2cfb943392497065347ade05fb3dc065a14d7a0a'
+  /vendor/topthink/framework/src/think/middleware:
+    newFile: !uuid '3299189495d486b7cf481cdb91082775a6948270'
+    oldFile: !uuid '61471a1925d03a34df8badf3b2ff9153ec0e8bb3'
+  /vendor/topthink/framework/src/think/middleware/AllowCrossDomain.php:
+    newFile: !uuid '7f258edcccdd7efea62f32eff2553cc28d7b4b67'
+    oldFile: !uuid 'b7ab842c4c3f618a77b9786170ea7dc184f8fe75'
+  /vendor/topthink/framework/src/think/middleware/CheckRequestCache.php:
+    newFile: !uuid 'c3e7e57174084dd36703b33c4344ce5b95d2fc0d'
+    oldFile: !uuid 'b1143519c8256a78225b2ef16dab55b4975fb061'
+  /vendor/topthink/framework/src/think/middleware/FormTokenCheck.php:
+    newFile: !uuid '542d396d8e98840691045bade24aac457ceafc58'
+    oldFile: !uuid 'efbb77b1729bde2e0fc13a91f7624d958c9e0a47'
+  /vendor/topthink/framework/src/think/middleware/LoadLangPack.php:
+    newFile: !uuid '82e6a987c9fa74ceca04b495fd8936086f27c4f2'
+    oldFile: !uuid 'af0324b83c6098c94333378ad5f2e7de2b0105b0'
+  /vendor/topthink/framework/src/think/middleware/SessionInit.php:
+    newFile: !uuid '3f2c4542d23c5bd87b46b9b0b2b3fa03d17e157b'
+    oldFile: !uuid '55cea3b6def2d529f0ea30ed5bfba8955cfa4626'
+  /vendor/topthink/framework/src/think/response:
+    newFile: !uuid '51b9513db85f16cf86098c01b3ca280939068f2d'
+    oldFile: !uuid 'd68ee6e87dec1ad3f2b88be7776cf03d470c221f'
+  /vendor/topthink/framework/src/think/response/File.php:
+    newFile: !uuid '22a442ca9191dd6da5a0c461985ffe81ddf8f912'
+    oldFile: !uuid '1e45f2f488d015766e8335a574d7a6d1afb2f189'
+  /vendor/topthink/framework/src/think/response/Html.php:
+    newFile: !uuid '11170f23a3e41effe7f1713b20accb2a9c10936e'
+    oldFile: !uuid 'c158f781580adacee589f5385542b92cd7424475'
+  /vendor/topthink/framework/src/think/response/Json.php:
+    newFile: !uuid '0196c3093be760f933ef4371263fecc745eda254'
+    oldFile: !uuid 'a84501f55e7e9663be773feb34ab70e1d59e790a'
+  /vendor/topthink/framework/src/think/response/Jsonp.php:
+    newFile: !uuid '3a9b3fe6f71b4800e09b7a022da68a526ff94444'
+    oldFile: !uuid '81d3a06e1848d5a316a5660f8d47b15fb37706fb'
+  /vendor/topthink/framework/src/think/response/Redirect.php:
+    newFile: !uuid 'b984307f0a4a72c35d10d87d7a7d845dbaca8cb3'
+    oldFile: !uuid 'c6d71aee75c97c088230866ba992ebab4275e411'
+  /vendor/topthink/framework/src/think/response/View.php:
+    newFile: !uuid '65f41e9bc233e1d37aad9dd633257afecb5fdb5d'
+    oldFile: !uuid '2c116c778ae3ecaeba2272e74e122808206b982b'
+  /vendor/topthink/framework/src/think/response/Xml.php:
+    newFile: !uuid '55e24fbecb2eae89ddc510fc07b73765ae70bc91'
+    oldFile: !uuid 'bddbb48b5e0744bdd4921fb1ea18bf9ff63ca0c4'
+  /vendor/topthink/framework/src/think/route:
+    newFile: !uuid '03255acf5e03f9a12b9246d763d2084626147ec6'
+    oldFile: !uuid 'd61c03a663c11518aabd2c53aa66c01ae0c141db'
+  /vendor/topthink/framework/src/think/route/Dispatch.php:
+    newFile: !uuid '1449e6e5308d7f5fc5e3eb85d5277107c0f87164'
+    oldFile: !uuid 'e0baad9e9bc338590004e88d4da3ac21f13bcd16'
+  /vendor/topthink/framework/src/think/route/Domain.php:
+    newFile: !uuid '0092637c96e8b2c0d68fb5e094cec6db5abd14c4'
+    oldFile: !uuid '4cf03cf4a1d6604d47198c9f99337cf84d9903ba'
+  /vendor/topthink/framework/src/think/route/Resource.php:
+    newFile: !uuid 'a0494862e1f2dd7c1a0493ba9cb7beece492baf0'
+    oldFile: !uuid '33cd8241945ea9cdb14892408d301436b69b27b4'
+  /vendor/topthink/framework/src/think/route/Rule.php:
+    newFile: !uuid '75f2b18e0f07c0df3ac8314dfb83f7c9b7394f39'
+    oldFile: !uuid 'e909e78651f5743c20876c82fa4efeba6b756567'
+  /vendor/topthink/framework/src/think/route/RuleGroup.php:
+    newFile: !uuid 'b678d3266e37dc3d6d2f928817cd0f4c6deb4d8c'
+    oldFile: !uuid 'f8fbc1ef347d2a3bda6037352896e46d18ae1dd0'
+  /vendor/topthink/framework/src/think/route/RuleItem.php:
+    newFile: !uuid '68e9c5c2cf2752ef33dda7141214b151e4c8fa90'
+    oldFile: !uuid 'cdde273e5b94112466d4b146f86b2aec61c25514'
+  /vendor/topthink/framework/src/think/route/RuleName.php:
+    newFile: !uuid 'faea0d8fd668c3e4895cf8b38051b1940e0d8fa9'
+    oldFile: !uuid 'dd93a0d67f64231899f3c1a82324f7ef4da7f2aa'
+  /vendor/topthink/framework/src/think/route/Url.php:
+    newFile: !uuid '60786dca26084d5f1bda3387234a7f6d472adc91'
+    oldFile: !uuid '9e60fca3041778c97952b460226219b61dc32fb6'
+  /vendor/topthink/framework/src/think/route/dispatch:
+    newFile: !uuid '7a94c833912cc8fdf2283b279844ffbd96f070f5'
+    oldFile: !uuid '8e0e9bb0d026186297bee8c0a702134a1bb4ce7b'
+  /vendor/topthink/framework/src/think/route/dispatch/Callback.php:
+    newFile: !uuid '26614ccbfff5af09e1041c3d256f1d4680027762'
+    oldFile: !uuid '2044ef8e7f58ed42f4f1d3653d4f4de1b20e20d5'
+  /vendor/topthink/framework/src/think/route/dispatch/Controller.php:
+    newFile: !uuid 'c36e521a87f5a3fdaf69949b2640125e36af7f2a'
+    oldFile: !uuid 'f18512cb0b2057cd4ebaa2b55ea07f9954fcb456'
+  /vendor/topthink/framework/src/think/route/dispatch/Url.php:
+    newFile: !uuid '15a8a54f8c14aaa78eb18ed27e0c97c7787c5761'
+    oldFile: !uuid '147f5cb75a9a8bfba0c0872de91dd9a0ec030867'
+  /vendor/topthink/framework/src/think/service:
+    newFile: !uuid '6ac06a6ceec238a5a9a95d5eeb2261d4e9822438'
+    oldFile: !uuid 'f8c43b6b21aeda6e4d6ab568959fdcf5d3abf7a0'
+  /vendor/topthink/framework/src/think/service/ModelService.php:
+    newFile: !uuid 'bffdcab9dd946ac6472e3eb07c67818cd6023b9e'
+    oldFile: !uuid 'b517c4e052f4dfcc3635354facf7d31a997d5be0'
+  /vendor/topthink/framework/src/think/service/PaginatorService.php:
+    newFile: !uuid '50fa1ede2e27887d212831adc8afa88db45164b5'
+    oldFile: !uuid 'a01977d01ab5166f49c9b6f7068d1e486124d468'
+  /vendor/topthink/framework/src/think/service/ValidateService.php:
+    newFile: !uuid '45306c9dbefd2326a71e5ff81c780a1d722a7962'
+    oldFile: !uuid '94d7638a6a00241b46f7767a186935a2de044834'
+  /vendor/topthink/framework/src/think/session:
+    newFile: !uuid '6a951522f4f60d54ae0e692310bbd83386c4b4b3'
+    oldFile: !uuid 'c836952455c274fb90b0c95ce19f45db664fa981'
+  /vendor/topthink/framework/src/think/session/Store.php:
+    newFile: !uuid '50e402b7abd26838afefdc9c645d3f572db8c41f'
+    oldFile: !uuid '49e1ba909951a539d17b5bf62edb15160650a24e'
+  /vendor/topthink/framework/src/think/session/driver:
+    newFile: !uuid 'c7fb341475987eb5b9453e39fb0c818354d4823b'
+    oldFile: !uuid '935856846289867b32f9479bcb6eeee63522f2a7'
+  /vendor/topthink/framework/src/think/session/driver/Cache.php:
+    newFile: !uuid '910b8bf5e869cf09d657ce62389564bdf9209241'
+    oldFile: !uuid '4fabc799aebecc69755255a2abed1e4b1475236d'
+  /vendor/topthink/framework/src/think/session/driver/File.php:
+    newFile: !uuid 'ac2268f77ca218b3206dc7a25b940ed866166940'
+    oldFile: !uuid '788f3230e6cb19e2ce1c2639175afdf96c71d711'
+  /vendor/topthink/framework/src/think/validate:
+    newFile: !uuid '3c6bb579cb53fcd93f89580d0188bc342c1f7c5c'
+    oldFile: !uuid '99f2f18a69cc0864eb36cbf64a761360e228a191'
+  /vendor/topthink/framework/src/think/validate/ValidateRule.php:
+    newFile: !uuid 'a2ed9592e4f52501422c167bde67e6804c656447'
+    oldFile: !uuid '18e5ea33248bd8ead7390b028d58885177073252'
+  /vendor/topthink/framework/src/think/view:
+    newFile: !uuid '1f040035ffa6f7d8da09f37c8419e65cef419578'
+    oldFile: !uuid 'c8396fcf3d2cacf70e63c622d8d137d57a4cc9f2'
+  /vendor/topthink/framework/src/think/view/driver:
+    newFile: !uuid '058a7b3763fef27d17181cfe10bb8589a827e07e'
+    oldFile: !uuid '239899b16dde33355367bf044b5891871755930f'
+  /vendor/topthink/framework/src/think/view/driver/Php.php:
+    newFile: !uuid '7f7c0f6dc6c59d83d4b942f448bb032946a83c73'
+    oldFile: !uuid '9e6e54aa3eac2409aacca1544b1d4ecf50c8747d'
+  /vendor/topthink/framework/src/tpl:
+    newFile: !uuid 'd92e7c38a6e367597dc6e7810096beea363981f9'
+    oldFile: !uuid 'f6e0dd53f6096f040070dcc4113b0f2acfa27cd8'
+  /vendor/topthink/framework/src/tpl/think_exception.tpl:
+    newFile: !uuid '0bc63281fd7fa0e4e8351b1fcfa21c10a808caf7'
+    oldFile: !uuid '6ea9677cdd5cedffa34fbde717b637fd18b834e1'
+  /vendor/topthink/framework/tests:
+    newFile: !uuid '91d289e69922837598e3a4529509c32d97dacc10'
+    oldFile: !uuid '213f9e56031de146ee36ac4079a1b1d9b370cba4'
+  /vendor/topthink/framework/tests/AppTest.php:
+    newFile: !uuid 'd63024f37de9f0dd2a2b9d1a9835f430f8241531'
+    oldFile: !uuid '6b8601521acc269f859e21e0175be4bef572f6d7'
+  /vendor/topthink/framework/tests/CacheTest.php:
+    newFile: !uuid '82bae1e5ec284dbeacb621c4f1ea41b1dbe66e39'
+    oldFile: !uuid '5b5a13cbc7bb69279237d614ceac33e2ee1129e9'
+  /vendor/topthink/framework/tests/ContainerTest.php:
+    newFile: !uuid '909c32252460252a896062a897a122be66459e29'
+    oldFile: !uuid 'e27deb088a3e3b8fd7f2d67f2bcfe3c4e8348a40'
+  /vendor/topthink/framework/tests/EventTest.php:
+    newFile: !uuid '797c4d6913a9e0bb65ebf41d08349ab5f3b786d8'
+    oldFile: !uuid 'ded5a36d576b23fa14f347f56021ec797947701f'
+  /vendor/topthink/framework/tests/HttpTest.php:
+    newFile: !uuid 'dd91b9baadf16b6ef25d531371ceab0f574de9b9'
+    oldFile: !uuid 'c3e0abd33eddbe69eb24efebb3956e5a9d39fbe5'
+  /vendor/topthink/framework/tests/LogTest.php:
+    newFile: !uuid '218b815e3a8e60ef271a728d3486d167d1ec51ef'
+    oldFile: !uuid '981110f561e779bd62be4bfe6da24eb6b3ace62e'
+  /vendor/topthink/framework/tests/MiddlewareTest.php:
+    newFile: !uuid 'e57aecf6eef935005967ff79c62de62c436472d5'
+    oldFile: !uuid 'aa53059c088b9b30d9a7ea69aab900d6a5185006'
+  /vendor/topthink/framework/tests/RouteTest.php:
+    newFile: !uuid 'e6013cc59045124b6a489b8509e14b2080d10dee'
+    oldFile: !uuid '6a7f8ee2459008b0cc112bb6d0fadee8d7dea3bf'
+  /vendor/topthink/framework/tests/SessionTest.php:
+    newFile: !uuid 'f9b4827cf27481e935ee8381875b57541a91e143'
+    oldFile: !uuid 'b3b48a70dadbe403d597444186b0bac6a82c9a70'
+  /vendor/topthink/framework/tests/UrlRouteTest.php:
+    newFile: !uuid '28c502f3ad0cc5829edf5981846eef36bc2104a7'
+    oldFile: null
+  /vendor/topthink/framework/tests/ViewTest.php:
+    newFile: !uuid '95ea11932a14be7bc13e904ead9c5d3d83135736'
+    oldFile: !uuid 'e4135109a5f683a56b1e47053ef73289557d8bfb'
+  /vendor/w7corp:
+    newFile: !uuid '7e2de04de4e39617172c47282210cfb5628a7906'
+    oldFile: !uuid 'dffe282c17573286364ea0e73280a50d14be0e83'
+  /vendor/w7corp/easywechat:
+    newFile: !uuid '8455eb9491150e8610ae3d6996c5abfc09219134'
+    oldFile: !uuid 'd6e644f9ff30776ff3810a41e4d9ae84e93fa9b8'
+  /vendor/w7corp/easywechat/README.md:
+    newFile: !uuid 'f2a07581a5e836867f88542cac2a86d8ed50a1ff'
+    oldFile: !uuid 'd783674f3a7030fff51fd1e9e091971583dd6a09'
+  /vendor/w7corp/easywechat/docs:
+    newFile: !uuid '43990468aacfa1064097e54d0e8d8fdc580a8649'
+    oldFile: !uuid 'dcf1b736d3f814cc51e52d1e872cadbb705458d6'
+  /vendor/w7corp/easywechat/docs/package.json:
+    newFile: !uuid '5f428f8a104c1979025a99d4bb32c0b22c93e8e3'
+    oldFile: !uuid 'c14694752ee3506e12ee15d7e56adfd481825638'
+  /vendor/w7corp/easywechat/docs/pnpm-lock.yaml:
+    newFile: !uuid '30deda3adca31d7b2307d27167ab256de95cf87d'
+    oldFile: !uuid '1494991b091f12067e944c6dcff0068285c16a64'
+  /vendor/w7corp/easywechat/docs/src:
+    newFile: !uuid 'ba2b2f43b05e06c761a28abbf79ac4563b654b65'
+    oldFile: !uuid '893d859b1186362ede3f02d4f82bad65e4811b58'
+  /vendor/w7corp/easywechat/docs/src/4.x:
+    newFile: !uuid 'd7c3540f1dc24414521e20809f9c09f063661bf9'
+    oldFile: !uuid '3b29bfc98e9e9e4f2fe5bf2e517be7d3dde7e525'
+  /vendor/w7corp/easywechat/docs/src/4.x/client.md:
+    newFile: !uuid '78dc58638ddf24ced2b09ab4f7aa1fa056240ea9'
+    oldFile: !uuid '8c486d0d5ec00c372141a0da760559e66cdf9028'
+  /vendor/w7corp/easywechat/docs/src/6.x:
+    newFile: !uuid 'bc3bcc862761e098bc20d2272fbf07c5a9a3dfdf'
+    oldFile: !uuid '5d2a7a5e152e67bd7dfd3bab93bf07979d43bcf0'
+  /vendor/w7corp/easywechat/docs/src/6.x/client.md:
+    newFile: !uuid '80a8649d13a1a5d4b06cdf2ded23d911b870a6c8'
+    oldFile: !uuid '99e1b5e5181070db5143658dc23d723f9b207123'
+  /vendor/w7corp/easywechat/docs/src/6.x/introduction.md:
+    newFile: !uuid 'e240b1fc7bef74ece789491c4a10630e0c9c02b2'
+    oldFile: !uuid 'b61ca21a3b9a4b317e4c99ce3bb0bb1fc6be22f5'
+  /vendor/w7corp/easywechat/src:
+    newFile: !uuid 'f7c4692aebd7ffa6675148baac1f7ec7e4191674'
+    oldFile: !uuid 'e1985b652ecbc18a5c6297a0acdb086951004a2d'
+  /vendor/w7corp/easywechat/src/Kernel:
+    newFile: !uuid 'ab995c3c3e7a4c98a1c938ce4ab7d030f8437049'
+    oldFile: !uuid 'd1e4c4eaea073b1410a6d60b3f66b68888b662e7'
+  /vendor/w7corp/easywechat/src/Kernel/Traits:
+    newFile: !uuid '82e1655533deb989ac7103c8980603a30fa0fb72'
+    oldFile: !uuid '4231895e1b0144fec9dbc98805319958ac36d43b'
+  /vendor/w7corp/easywechat/src/Kernel/Traits/InteractWithHttpClient.php:
+    newFile: !uuid '44476f21c820de6beb209a2b00ef5c6be28222fa'
+    oldFile: !uuid 'aa914a9ce7bb348daffe3531f1c63678db24e78b'
+  /vendor/w7corp/easywechat/src/Work:
+    newFile: !uuid '5448d1f0cb66373e89c865db009111d6692b8694'
+    oldFile: !uuid '3e1f13908024f5243c36307ec56ed520d05e67b9'
+  /vendor/w7corp/easywechat/src/Work/Server.php:
+    newFile: !uuid '30519144f5aac2a3deb44e160793558009a141c8'
+    oldFile: !uuid '4d8722a560a530608f3f947e32d6328ca7c0097c'
+gitCommitId: !uuid 'bb96a3c703578348a32695109cac9693751a0ccd'
+renames:
+  /vendor/psr/log/src/InvalidArgumentException.php: /vendor/psr/log/Psr/Log/InvalidArgumentException.php
+  /vendor/psr/log/src/LogLevel.php: /vendor/psr/log/Psr/Log/LogLevel.php
+  /vendor/psr/log/src/LoggerAwareInterface.php: /vendor/psr/log/Psr/Log/LoggerAwareInterface.php
+  /vendor/psr/log/src/LoggerAwareTrait.php: /vendor/psr/log/Psr/Log/LoggerAwareTrait.php
+  /vendor/psr/log/src/LoggerInterface.php: /vendor/psr/log/Psr/Log/LoggerInterface.php
+  /vendor/psr/log/src/LoggerTrait.php: /vendor/psr/log/Psr/Log/LoggerTrait.php
+  /vendor/psr/log/src/NullLogger.php: /vendor/psr/log/Psr/Log/NullLogger.php
+revisionId: 444
