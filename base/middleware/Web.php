@@ -11,7 +11,6 @@ namespace base\middleware;
 
 use think\App;
 use think\facade\View;
-use base\model\SystemAppsClient;
 
 class Web
 {
@@ -31,7 +30,7 @@ class Web
         $request->config  = (object)$this->app->config->get('config');
         $request->configs = (object)$this->app->config->get('version');
         $request->web     = $request->config->site;
-        View::assign(['web' => $request->web,'app' => $request->app,'configs' => (array)$request->configs]);
+        View::assign(['web' => $request->web,'app' => $request->app,'apps' => $request->apps,'configs' => (array)$request->configs]);
         return $next($request);
     }
 
