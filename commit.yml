@@ -3,15 +3,15 @@ branches: {
   }
 fileChange:
   /base:
-    newFile: !uuid '256fbb595f16394921a6b050db3eaabf5400ddce'
-    oldFile: !uuid 'e19f99c82b1d7b316ebaf0062a50c9ca07b708d2'
-  /base/middleware:
-    newFile: !uuid '611e464e262c13bc07e2c7656549e5359d59ff60'
-    oldFile: !uuid 'd39eb408bfec1983b22e6e5d4f362073ebec1177'
-  /base/middleware/Web.php:
-    newFile: !uuid '667d7c69f2ea7e2b68e51bf0ba2d6f363f52d87a'
-    oldFile: !uuid '74ade10be45a47f1b3edc14b1951e93031be8653'
-gitCommitId: !uuid 'b8ab17eb5778dd936c3cbab7fe862d27402f0d37'
+    newFile: !uuid '5f0a5dae0e1dad49f72acd015dd12c38fc560560'
+    oldFile: !uuid '256fbb595f16394921a6b050db3eaabf5400ddce'
+  /base/model:
+    newFile: !uuid 'd965094cf826ec8b80387645f4ecfd61d13629fd'
+    oldFile: !uuid '7f189e880f2047e20fa6fa52eede039ef8918f0a'
+  /base/model/SystemTenantBill.php:
+    newFile: !uuid '6b5b5f7911f727d714f6a7ddaf0287045ff6ec7f'
+    oldFile: !uuid '5e5380f5fda7ec8a3c9c4ebc7ac60328c12af3d3'
+gitCommitId: !uuid '77515bf4ca7c00ded343aa225c85086037c9ca83'
 renames: {
   }
-revisionId: 449
+revisionId: 450
