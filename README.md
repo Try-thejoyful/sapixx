@@ -45,10 +45,6 @@ http://www.sapixx.com
 
 ![联系我](https://www.sapixx.com/img/wechat.png "联系我")
 
-####  微信群
-
-![微信群](https://www.sapixx.com/img/group.png "微信群")
-
 
 #### 使用须知
 
