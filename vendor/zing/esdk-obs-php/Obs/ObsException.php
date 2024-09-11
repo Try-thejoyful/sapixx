@@ -23,9 +23,9 @@ use Obs\Log\ObsLog;
 
 class ObsException extends \RuntimeException
 {
-	const CLIENT = 'client';
+    const CLIENT = 'client';
 
-	const SERVER = 'server';
+    const SERVER = 'server';
 
     private $response;
 
@@ -41,9 +41,9 @@ class ObsException extends \RuntimeException
 
     private $hostId;
 
-    public function __construct ($message = '', $code = 0, $previous = null)
+    public function __construct($message = '', $code = 0, $previous = null)
     {
-    	parent::__construct($message, $code, $previous);
+        parent::__construct($message, $code, $previous);
     }
 
     public function setExceptionCode($exceptionCode)
@@ -63,7 +63,7 @@ class ObsException extends \RuntimeException
 
     public function getExceptionMessage()
     {
-    	return $this->exceptionMessage ? $this->exceptionMessage : $this->message;
+        return $this->exceptionMessage ? $this->exceptionMessage : $this->message;
     }
 
     public function setExceptionType($exceptionType)
@@ -111,30 +111,37 @@ class ObsException extends \RuntimeException
         return $this->response ? $this->response->getStatusCode() : -1;
     }
 
-    public function setHostId($hostId){
-    	$this->hostId = $hostId;
+    public function setHostId($hostId)
+    {
+        $this->hostId = $hostId;
     }
 
-    public function getHostId(){
-    	return $this->hostId;
+    public function getHostId()
+    {
+        return $this->hostId;
     }
 
     public function __toString()
     {
-        $message = get_class($this) . ': '
-            . 'OBS Error Code: ' . $this->getExceptionCode() . ', '
-            . 'Status Code: ' . $this->getStatusCode() . ', '
-            . 'OBS Error Type: ' . $this->getExceptionType() . ', '
-            . 'OBS Error Message: ' . ($this->getExceptionMessage() ? $this->getExceptionMessage():$this->getMessage());
+        $className = get_class($this);
+        $statusCode = $this->getStatusCode();
 
+        $errCodeMsg = "OBS Error Code: {$statusCode}";
+        $statusCodeMsg = "Status Code: {$this->getStatusCode()}";
+        $errTypeMsg = "OBS Error Type: {$this->getExceptionType()}";
+        $errMsg = $this->getExceptionMessage() ? $this->getExceptionMessage() : $this->getMessage();
+        $newErrMsg = "OBS Error Message: {$errMsg}";
+        $message = "{$className}: {$errCodeMsg}, {$statusCodeMsg}, {$errTypeMsg}, $newErrMsg";
         // Add the User-Agent if available
         if ($this->request) {
-            $message .= ', ' . 'User-Agent: ' . $this->request->getHeaderLine('User-Agent');
+            $message = "{$message}, 'User-Agent: {$this->request->getHeaderLine('User-Agent')}";
         }
         $message .= "\n";
 
-        ObsLog::commonLog(INFO, "http request:status:%d, %s",$this->getStatusCode(),"code:".$this->getExceptionCode().", message:".$this->getMessage());
+        ObsLog::commonLog(INFO,
+            "http request:status:%d, %s",
+            $statusCode, "code:{$this->getExceptionCode()}, message:{$errMsg}");
+
         return $message;
     }
-
 }
