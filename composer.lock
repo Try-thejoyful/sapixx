@@ -3832,16 +3832,16 @@
         },
         {
             "name": "topthink/think-orm",
-            "version": "v3.0.27",
+            "version": "v3.0.28",
             "source": {
                 "type": "git",
                 "url": "https://github.com/top-think/think-orm.git",
-                "reference": "9c691f6bedc8a47103767a9a682810308c30c010"
+                "reference": "407dfd782b6124b2a33c9867e9c09041f36fb4ba"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/top-think/think-orm/zipball/9c691f6bedc8a47103767a9a682810308c30c010",
-                "reference": "9c691f6bedc8a47103767a9a682810308c30c010",
+                "url": "https://api.github.com/repos/top-think/think-orm/zipball/407dfd782b6124b2a33c9867e9c09041f36fb4ba",
+                "reference": "407dfd782b6124b2a33c9867e9c09041f36fb4ba",
                 "shasum": ""
             },
             "require": {
@@ -3884,9 +3884,9 @@
             ],
             "support": {
                 "issues": "https://github.com/top-think/think-orm/issues",
-                "source": "https://github.com/top-think/think-orm/tree/v3.0.27"
+                "source": "https://github.com/top-think/think-orm/tree/v3.0.28"
             },
-            "time": "2024-09-11T01:29:29+00:00"
+            "time": "2024-10-10T02:14:17+00:00"
         },
         {
             "name": "topthink/think-template",
