@@ -7,12 +7,12 @@
  * 默认路由配置
  */
 use think\facade\Route;
-Route::rule('index', 'tenant/index/index');
-Route::rule('login', 'tenant/index/login');
-Route::rule('register','tenant/index/register');
-Route::rule('forgot', 'tenant/index/forgot');
-Route::rule('logout', 'tenant/index/logout');
-Route::rule('account','tenant/account/index');
-Route::rule('manage','tenant/account/manage');
+Route::rule('index', 'index/index');
+Route::rule('login', 'index/login');
+Route::rule('register','index/register');
+Route::rule('forgot', 'index/forgot');
+Route::rule('logout', 'index/logout');
+Route::rule('account','account/index');
+Route::rule('manage','account/manage');
 Route::rule('upload','common/upload');
 Route::rule('storage','common/storage');

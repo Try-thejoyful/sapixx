@@ -15,7 +15,7 @@ class Common extends TenantController{
      * 中台转入租户管理
      */
     public function index(){
-        return redirect((string)url('tenant/index/index'),302);
+        return redirect((string)url('index/index'),302);
     }
 
     /**

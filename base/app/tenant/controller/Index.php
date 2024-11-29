@@ -58,7 +58,7 @@ class Index extends Common
         if($this->request->apps){
             return redirect((string)url($this->request->app->appname.'/tenant/index'));
         }else{
-            return redirect((string)url('tenant/store/index'));
+            return redirect((string)url('store/index'));
         }
     }
 
@@ -299,7 +299,7 @@ class Index extends Common
                 }else{
                     $this->app->tenant->clearTempPassword();
                 }
-                return enjson(302,['url' => (string)url('tenant/index/index')]);
+                return enjson(302,['url' => (string)url('index/index')]);
             }
         } else {
             $view['qrcode'] = Config::get('config.we_account.account');
@@ -359,7 +359,7 @@ class Index extends Common
                         $this->app->tenant->setApps($weapp->toArray()[0]['id']);
                     }
                     $this->app->tenant->setLogin($tenant->id);
-                    return enjson(302,['url' => (string)url('tenant/index/index')]);
+                    return enjson(302,['url' => (string)url('index/index')]);
                 }
             }
         }
@@ -403,7 +403,7 @@ class Index extends Common
             if ($rel) {
                 $this->app->tenant->clearLogin();
                 $this->app->tenant->setLogin($rel->id);
-                return enjson(302,['url' => (string)url('tenant/index/index')]);
+                return enjson(302,['url' => (string)url('index/index')]);
             }
         } else {
             return view();
@@ -437,7 +437,7 @@ class Index extends Common
             if ($rel) {
                 $this->app->tenant->clearLogin();
                 $this->app->tenant->setLogin($rel->id);
-                return enjson(302,['url' => (string)url('tenant/index/index')]);
+                return enjson(302,['url' => (string)url('index/index')]);
             }
         } else {
             return view();
@@ -450,7 +450,7 @@ class Index extends Common
     public function logout()
     {
         $this->app->tenant->clearLogin();
-        return redirect((string)url('tenant/index/login'));
+        return redirect((string)url('index/login'));
     }
 
     /**

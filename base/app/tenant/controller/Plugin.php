@@ -129,7 +129,7 @@ class Plugin extends Common
                 'apps_id'   => $this->request->apps->id,
                 'tenant_id' => $this->request->tenant->id
             ]);
-            return $win ? enjson(202) : enjson(200, ['url' => (string)url('tenant/plugin/index')]);
+            return $win ? enjson(202) : enjson(200, ['url' => (string)url('plugin/index')]);
         } else {
             $id   =  $this->request->param('id/d', 0);
             $info = SystemPlugin::where(['id' => $id])->find();

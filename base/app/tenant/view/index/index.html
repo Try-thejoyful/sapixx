@@ -12,26 +12,26 @@
             <div class="col">
                 <div class="btn-group apps-btn">
                     <a href="#" class="btn hide-xs" @click="open"><i class="icon icon-2x bi-ui-checks-grid"></i></a>
-                    <a href="{:url('tenant/index/index')}" target="_top" class="btn"><i class="icon icon-2x bi-house mr-4"></i>控制台</a>
-                    <a href="{:url('tenant/store/index')}" target="iframe" class="btn hide-xs"><i class="icon icon-2x bi-bag-plus mr-4"></i>应用商店</a>
+                    <a href="{:url('index/index')}" target="_top" class="btn"><i class="icon icon-2x bi-house mr-4"></i>控制台</a>
+                    <a href="{:url('store/index')}" target="iframe" class="btn hide-xs"><i class="icon icon-2x bi-bag-plus mr-4"></i>应用商店</a>
                     <div class="apps round shadow"  x-html="apps" x-show="show" @click="show=false" x-transition.duration.300ms></div>
                     <div class="apps-shade" x-show="show" @click="show=false"></div>
                 </div>
             </div>
             <div class="col-auto">
                 <div class="dropdown dropdown-right space btn-group account"> 
-                    <a href="{:url('tenant/account/index')}" class="btn hide-xs" target="iframe">{$tenant.username}</a>
+                    <a href="{:url('account/index')}" class="btn hide-xs" target="iframe">{$tenant.username}</a>
                     <button type="button" class="btn dropdown-toggle" icon><i class="icon icon-2x bi-caret-down-fill"></i></button>
                     <ul class="menu round">
                         <li class="menu-item"><a target="iframe" href="{:url('account/index')}"><i class="icon bi-person mr-4"></i>帐号中心</a></li>
                         <li class="menu-item"><a target="iframe" href="{:url('account/password')}"><i class="icon bi-key mr-4"></i>修改密码</a></li>
-                        <li class="menu-item"><a target="_top" href="{:url('tenant/index/logout')}"><i class="icon bi-power mr-4"></i>退出登录</a></li>
+                        <li class="menu-item"><a target="_top" href="{:url('index/logout')}"><i class="icon bi-power mr-4"></i>退出登录</a></li>
                     </ul>
                 </div>
             </div>
         </div>
         <div id="menu" x-html="menu" class="scrollbar shadow-sm {$is_full?'d-none':''}" :style="!header&&{top:'5px'}"></div>
-        <div id="{$is_full?'fulliframe':'iframeBody'}" :style="!header&&{top:'5px'}"><iframe title="body" id="iframe" name="iframe" src="{:url('tenant/index/welcome')}"></iframe></div>
+        <div id="{$is_full?'fulliframe':'iframeBody'}" :style="!header&&{top:'5px'}"><iframe title="body" id="iframe" name="iframe" src="{:url('index/welcome')}"></iframe></div>
     </div>
 </div>
 {/block}
@@ -89,14 +89,14 @@ function initSapixx(){
     return {
         show:false,header:true,nav:'tenant',siderbar:'',apps:'',menu:'',url:'',
         init(){
-            http.get("{:url('tenant/index/siderbar')}",(rel) => {
+            http.get("{:url('index/siderbar')}",(rel) => {
                 this.siderbar = template('siderbar',{data: rel.data})
             })
             this.getMenu();
         },open(){
             this.show = !this.show
             if(this.show){http.get("{:url('account/apps')}",(rel) =>{
-                this.apps = template('apps',{data:rel.data,url:'{:url("tenant/store/index")}'})
+                this.apps = template('apps',{data:rel.data,url:'{:url("store/index")}'})
             })}
         },manage(id){
             http.get("{:url('account/manage')}?id="+id,() => {
@@ -107,7 +107,7 @@ function initSapixx(){
             this.show = false
             this.getMenu();
         },getMenu() {
-            http.get("{:url('tenant/index/menu')}",{menu:this.nav}, (rel) => {
+            http.get("{:url('index/menu')}",{menu:this.nav}, (rel) => {
                 this.menu = template('menutpl',{data:rel.data})
             })
         },iframes(url){

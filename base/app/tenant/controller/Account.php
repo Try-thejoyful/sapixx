@@ -140,7 +140,7 @@ class Account extends Common{
             $data['password'] = password_hash(md5($param['password']), PASSWORD_DEFAULT);
             $data['id']       = $this->request->tenant->id;
             SystemTenant::update($data);
-            return enjson(200,['is_parent' => true,'url' => (string)url('tenant/index/logout')]);
+            return enjson(200,['is_parent' => true,'url' => (string)url('index/logout')]);
         } else {
             $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'修改密码']];
             return view()->assign($view);
@@ -387,7 +387,7 @@ class Account extends Common{
             }
             $rel = SystemTenantBill::where(['order_sn' => $ordersn,'tenant_id' => $this->request->tenant->id,'state' => 1])->find();
             if(!empty($rel)){
-                return enjson(200,['url' => (string)url('tenant/account/index')]); 
+                return enjson(200,['url' => (string)url('account/index')]); 
             }
         }
         return enjson(204);
@@ -409,7 +409,7 @@ class Account extends Common{
                     $tenant->ticket = null;
                     $tenant->save();
                     Cookie::delete('login_ticket');
-                    return enjson(200,['url' => (string)url('tenant/account/index')]); 
+                    return enjson(200,['url' => (string)url('account/index')]); 
                 }
             }
         }

@@ -172,7 +172,7 @@ class Model implements \ArrayAccess, \IteratorAggregate, \Countable, ToArrayInte
     }
 
     #[\ReturnTypeWillChange]
-    public function offsetExists($offset): bool
+    public function offsetExists($offset)
     {
         return isset($this->data[$offset]);
     }
@@ -188,7 +188,7 @@ class Model implements \ArrayAccess, \IteratorAggregate, \Countable, ToArrayInte
     {
         $this->data[$offset] = $value;
     }
-
+    
     #[\ReturnTypeWillChange]
     public function offsetUnset($offset): void
     {

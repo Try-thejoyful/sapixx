@@ -129,7 +129,7 @@ class Acl extends Common
             if($id) {
                 $result = SystemTenant::where(['parent_id' =>  $this->request->tenant->id,'id' => $id])->find();
                 if(!empty($result)) {
-                    return redirect((string)url('tenant/acl/edit', ['id' => $id]));
+                    return redirect((string)url('acl/edit', ['id' => $id]));
                 }
             }
             $view['info']  = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'tenant_id'=> $id])->find();

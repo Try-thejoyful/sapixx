@@ -100,7 +100,7 @@ class License extends Common
             $rel->save();
             abort(200, '应用秘钥创建成功');
         } catch (\Exception $e) {
-            $this->jump($e->getMessage(), (string)url('admin/index/index'));
+            $this->jump($e->getMessage(), (string)url('index/index'));
         }
     }
 

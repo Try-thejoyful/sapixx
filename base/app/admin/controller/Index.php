@@ -74,7 +74,7 @@ class Index extends Common
             $result  = SystemAdmin::login($data);
             if ($result) {
                 $this->app->admin->setlogin($result);
-                return enjson(302, ['url' => (string)url('admin/index/index')]);
+                return enjson(302, ['url' => (string)url('index/index')]);
             }
             return enjson(11105);
         } else {
@@ -97,7 +97,7 @@ class Index extends Common
             $data['password'] = password_hash(md5($param['password']), PASSWORD_DEFAULT);
             $data['id']       = $this->request->admin->id;
             SystemAdmin::update($data);
-            return enjson(200, ['is_parent' => true,'url' => (string)url('admin/index/logout')]);
+            return enjson(200, ['is_parent' => true,'url' => (string)url('index/logout')]);
         } else {
             $view['info'] = SystemAdmin::where(['id' => $this->request->admin->id])->find();
             $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'修改密码']];
@@ -111,6 +111,6 @@ class Index extends Common
     public function logout()
     {
         $this->app->admin->clearLogin();
-        return redirect((string)url('admin/index/login'));
+        return redirect((string)url('index/login'));
     }
 }

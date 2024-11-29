@@ -410,7 +410,7 @@ class Wechat extends Common
                 $rel->reason    = null;
                 $rel->save();
             }
-            return redirect((string)url('tenant/apps/index'));
+            return redirect((string)url('apps/index'));
         } catch (\Exception $e) {
             $this->error($e->getMessage());
         }

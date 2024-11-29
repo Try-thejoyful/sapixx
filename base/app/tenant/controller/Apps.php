@@ -82,7 +82,7 @@ class Apps extends Common
             $info = SystemAppsClient::configs($title);
             if($title == 'wechatmp' || $title == 'wechatapp') {
                 if($is_open_wechat && empty($info->config)) {
-                    return redirect((string)url('tenant/wechat/'.$title));
+                    return redirect((string)url('wechat/'.$title));
                 }
             }
             $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'微信公众号']]);

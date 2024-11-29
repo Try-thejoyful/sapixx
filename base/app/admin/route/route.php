@@ -9,9 +9,9 @@
 
 use think\facade\Route;
 //控制台
-Route::rule('index', 'admin/index/index');
-Route::rule('login', 'admin/index/login');
-Route::rule('password','admin/index/password');
-Route::rule('logout', 'admin/index/logout');
+Route::rule('index', 'index/index');
+Route::rule('login', 'index/login');
+Route::rule('password','index/password');
+Route::rule('logout', 'index/logout');
 Route::rule('totanent_<id>', 'apps/toTanent');
 Route::rule('upload','common/upload');

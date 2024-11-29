@@ -9,7 +9,7 @@
 <div id="layoutLogin" class="space space-align-center space-justify-center">
     <div class="card w500" id="login">
         <div class="card-header"><div class="card-title text-bold">{$configs.name}</div></div>
-        <form id="form" class="form-horizontal form-lg" action="{:url('tenant/index/forgot')}">
+        <form id="form" class="form-horizontal form-lg" action="{:url('index/forgot')}">
             <div class="card-body mt-24">
                 <div class="form-group input-group">
                     <span class="input-addon"><i class="icon bi-person"></i></span>
@@ -24,7 +24,7 @@
             </div> 
             <div class="card-footer">
                 <button class="btn btn-block" type="submit" danger>重设密码,并登录</button>
-                <a href="{:url('tenant/index/login')}" class="btn btn-block mt-8" text><i class="icon bi-chevron-left"></i> 返回</a>
+                <a href="{:url('index/login')}" class="btn btn-block mt-8" text><i class="icon bi-chevron-left"></i> 返回</a>
             </div>
         </form>
     </div>
