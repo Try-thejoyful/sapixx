@@ -19,7 +19,7 @@ class Index extends BaseController
     // 初始化
     protected function initialize()
     {
-        if (file_exists(PATH_RUNTIME."install.lock")) {
+        if (file_exists(PATH_STORAGE.DS."install.lock")) {
             header('HTTP/1.1 301 Moved Permanently');
             header('Location:'.Request::domain());
             exit('请删除install.lock文件后再运行SAPI++安装器!');
@@ -105,7 +105,7 @@ class Index extends BaseController
                     }
                 }
                 $link->close();
-                @touch(PATH_RUNTIME.'install.lock');
+                @touch(PATH_STORAGE.'install.lock');
                 return enjson(302, ['url' => Request::domain()]);
             } catch (\Exception $e) {
                 return enjson(0, $e->getMessage());

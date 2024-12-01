@@ -42,11 +42,11 @@ class WepayCertDownload extends Command
                 $output->writeln("支付证书必须配置");
                 die;
             }
-            if(!Dir::isDirs(PATH_RUNTIME)) {
-                $output->writeln("目录Runtime无写权限");
+            if(!Dir::isDirs(PATH_STORAGE)) {
+                $output->writeln("目录 Private 无写权限");
                 die;
             }
-            $storage = PATH_STORAGE.DS.'sapixx'.DS;
+            $storage = PATH_STORAGE.DS.'base'.DS;
             if(!Dir::isDirs($storage)) {
                 Dir::mkDirs($storage);
             }
@@ -69,7 +69,7 @@ class WepayCertDownload extends Command
             $ciphertext = Sign::decryptCiphertext($data, $setting['secret_key']);
             $cert = $storage.$data['serial_no'].'.pem';
             if(!Dir::fileBody($cert, $ciphertext)) {
-                $output->writeln("平台正式保存失败,请查看runtime是否有写权限");
+                $output->writeln("平台正式保存失败,请查看 Private 是否有写权限");
                 die;
             }
             $output->writeln('证书名称：'.$data['serial_no'].'.pem');

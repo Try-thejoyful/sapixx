@@ -241,12 +241,20 @@ class App extends Common
             if(empty($param)) {
                 return enjson(403, '未找到应用配置信息');
             }
-            if (!Dir::isDirs(PATH_STATIC)) {
-                return enjson(403, '静态资源static目录权限不足');
+            //检测目录权限
+            if (!Dir::isDirs(PATH_STORAGE)) {
+                return enjson(0, '私有资源 private 目录权限不足');
             }
-            $static_dir = PATH_STATIC.$appname.DS;
-            if (file_exists($static_dir.'install.lock')) {
-                return enjson(403, '请删除[public/static/'.$appname.'/install.lock]锁文件再安装');
+            //静态资源路径
+            if (!Dir::isDirs(PATH_STATIC)) {
+                return enjson(0, '静态资源 static 目录权限不足');
+            }
+            //路径与锁文件
+            $static_dir   = PATH_STATIC.$appname.DS;
+            $private_dir  = PATH_STORAGE.DS.'install'.DS;
+            $install_lock = 'app_'.$appname.'.lock';
+            if (file_exists($private_dir.$install_lock)) {
+                return enjson(0, '请删除[private/install/'.$install_lock.']文件锁');
             }
             $app = SystemApp::column('appname');
             if(in_array($appname, $app)) {
@@ -275,7 +283,7 @@ class App extends Common
                     Dir::copyDirs($static, $static_dir);
                 }
                 //创建应用锁
-                @touch($static_dir.'install.lock');
+                @touch($private_dir.$install_lock);
                 //执行安装
                 $array = Sql::sqlAarray($install_sql, DB_PREFIX);
                 foreach ($array as $sql) {

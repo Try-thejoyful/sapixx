@@ -20,7 +20,7 @@ class InitApp
      * 系统版本
      * @var string
      */
-    protected $version = 'v2.6.0';
+    protected $version = 'v2.6.1';
 
     /**
      * 应用名称
@@ -68,7 +68,7 @@ class InitApp
         defined('PATH_SYSAPP') or define('PATH_SYSAPP', PATH_TOOT . "base" . DS."app".DS);
         defined('PATH_PLUGIN') or define('PATH_PLUGIN', PATH_TOOT . "plugin" . DS);
         defined('PATH_RUNTIME') or define('PATH_RUNTIME', PATH_TOOT . "runtime" . DS);
-        defined('PATH_STORAGE') or define('PATH_STORAGE', PATH_RUNTIME ."storage");
+        defined('PATH_STORAGE') or define('PATH_STORAGE', PATH_TOOT ."private");
         defined('PATH_PUBLIC') or define('PATH_PUBLIC', public_path());
         defined('PATH_COMMON') or define('PATH_COMMON', PATH_PUBLIC . 'common' . DS);
         defined('PATH_RES') or define('PATH_RES', PATH_PUBLIC . 'res' . DS);

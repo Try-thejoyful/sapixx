@@ -36,14 +36,14 @@ return [
 
     /**
      * 微信服务商
-     * 证书根路径 runtime/storage
+     * 证书根路径 private
      */
     'wechat_sp' => [
         'appid'          => '',  //发起微信支付的APPID
         'mchid'          => '',  //收款商户号
         'secret'         => '',  //API密钥
-        'cert'           => '/storage/sapixx/apiclient_cert.pem',  //支付证书,"/" 开始
-        'certkey'        => '/storage/sapixx/apiclient_key.pem',  //证书密钥,"/" 开始
+        'cert'           => '/private/apiclient_cert.pem',  //支付证书,"/" 开始
+        'certkey'        => '/private/apiclient_key.pem',  //证书密钥,"/" 开始
         'secretv3'       => '',  //APIv3密钥
         'serial_no'      => '',  //APIv3证书序列号
         'platform_certs' => '',  //APIv3平台证书
@@ -52,14 +52,14 @@ return [
     /**
      * 
      * 微信支付商户号
-     * 证书根路径 runtime/storage
+     * 证书根路径 private
      */
     'wechat_pay' => [
         'appid'          => '',  //发起微信支付的APPID
         'mchid'          => '',  //收款商户号
         'secret'         => '',  //API密钥
-        'cert'           => '/sapixx/apiclient_cert.pem',  //支付证书,"/" 开始
-        'certkey'        => '/sapixx/apiclient_key.pem',  //证书密钥,"/" 开始
+        'cert'           => '/private/apiclient_cert.pem',  //支付证书,"/" 开始
+        'certkey'        => '/private/apiclient_key.pem',  //证书密钥,"/" 开始
         'secretv3'       => '',  //APIv3密钥
         'serial_no'      => '',  //APIv3证书序列号
         'platform_certs' => '',  //APIv3平台证书,"/" 开始

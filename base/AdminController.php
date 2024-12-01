@@ -22,7 +22,7 @@ class AdminController extends BaseController
     public function upload()
     {
         if(IS_POST) {
-            $private = $this->request->param('private/d', 0);  //安全目录(本地runtime/storage),对外不访问
+            $private = $this->request->param('private/d', 0);  //安全目录(本地private),对外不访问
             $result  = $this->app->upload->start($private ? true : false, 'admin');
             return enjson(200, $result);
         } else {

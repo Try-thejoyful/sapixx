@@ -259,7 +259,7 @@ class InitRoute
     private function checkSystem()
     {
         //检查是否已经正常安装系统
-        if (!file_exists(PATH_RUNTIME."install.lock")) {
+        if (!file_exists(PATH_STORAGE.DS."install.lock")) {
             Config::set(['default_app' => 'install'], 'app');
             $this->import = 'install';
         } else {

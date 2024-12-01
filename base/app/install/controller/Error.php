@@ -18,7 +18,7 @@ class Error
      */
     public function __call($method, $args)
     {
-        if (is_file(PATH_RUNTIME.'install.lock'))
+        if (is_file(PATH_STORAGE.DS.'install.lock'))
         {
             exit('请删除install.lock文件后再运行SAPI++安装器!');
         }

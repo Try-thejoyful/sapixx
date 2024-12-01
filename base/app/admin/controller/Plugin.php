@@ -158,12 +158,21 @@ class Plugin extends Common
             if(empty($param)) {
                 return enjson(0, '未找到扩展配置信息');
             }
-            if (!Dir::isDirs(PATH_STATIC)) {
-                return enjson(0, '静态资源static目录权限不足');
+            //检测目录权限
+            if (!Dir::isDirs(PATH_STORAGE)) {
+                return enjson(0, '私有资源 private 目录权限不足');
             }
-            $static_dir = PATH_STATIC.'plugin'.DS.$appname.DS;
-            if (file_exists($static_dir.'install.lock')) {
-                return enjson(0, '请删除[public/static/plugin/'.$appname.'/install.lock]锁文件再安装');
+            //静态资源路径
+            if (!Dir::isDirs(PATH_STATIC)) {
+                return enjson(0, '静态资源 static 目录权限不足');
+            }
+            //路径与锁文件
+            $static_dir   = PATH_STATIC.'plugin'.DS.$appname.DS;
+            $private_dir  = PATH_STORAGE.DS.'install'.DS;
+            $install_lock = 'plugin_'.$appname.'.lock';
+            //检测是否安装
+            if (file_exists($private_dir.$install_lock)) {
+                return enjson(0, '请删除[private/install/'.$install_lock.']文件锁');
             }
             $app = SystemPlugin::column('appname');
             if(in_array($appname, $app)) {
@@ -190,7 +199,7 @@ class Plugin extends Common
                     Dir::copyDirs($static, $static_dir);
                 }
                 //创建扩展锁
-                @touch($static_dir.'install.lock');
+                @touch($private_dir.$install_lock);
                 //执行安装
                 $array = Sql::sqlAarray($install_sql, DB_PREFIX);
                 foreach ($array as $sql) {

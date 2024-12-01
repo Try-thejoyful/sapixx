@@ -66,7 +66,7 @@ class TenantController extends BaseController
     public function upload()
     {
         if(IS_POST) {
-            $private = $this->request->param('private/d', 0); //安全目录(本地runtime/storage),对外不访问
+            $private = $this->request->param('private/d', 0); //安全目录(本地private),对外不访问
             $local   = $this->request->param('local/d', 0); //true强制本地
             $upload  = $this->app->upload;
             $result  = $local ? $upload->local() : $upload->start($private ? true : false);

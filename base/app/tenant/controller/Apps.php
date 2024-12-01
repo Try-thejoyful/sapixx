@@ -272,11 +272,11 @@ class Apps extends Common
         if(empty($config['cert']) || !file_exists(PATH_STORAGE.$config['cert'])) {
             return enjson(0, '支付证书必须上传');
         }
-        if(!Dir::isDirs(PATH_RUNTIME)) {
-            return enjson(0, '目录Runtime无写权限,请联系你的服务商');
+        if(!Dir::isDirs(PATH_STORAGE)) {
+            return enjson(0, '目录Private无写权限,请联系你的服务商');
         }
         //保存目录(如果没有权限自动创建)
-        $storage = PATH_STORAGE.DS.$this->request->app->appname.DS.idcode($this->request->apps->id, false).DS;
+        $storage = PATH_STORAGE.$this->request->app->appname.DS.idcode($this->request->apps->id, false).DS;
         if(!Dir::isDirs($storage)) {
             Dir::mkDirs($storage);
         }
@@ -298,7 +298,7 @@ class Apps extends Common
         $ciphertext = Sign::decryptCiphertext($data, $setting['secret_key']);
         $cert = $storage.$data['serial_no'].'.pem';
         if(!Dir::fileBody($cert, $ciphertext)) {
-            return enjson(0, '平台正式保存失败,请查看runtime是否有写权限');
+            return enjson(0, '平台正式保存失败,请查看Private是否有写权限');
         }
         $config['platform_certs'] = str_replace('\\', '/', substr($cert, strlen(PATH_STORAGE)));
         $config['serial_no']      = $data['serial_no'];
