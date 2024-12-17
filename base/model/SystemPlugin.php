@@ -43,7 +43,7 @@ class SystemPlugin extends BaseModel
             if(file_exists(PATH_STATIC.'plugin'.DS.$data['appname'].DS.'logo.png')) {
                 return DOMAIN.'static/plugin/'.$data['appname'].'/logo.png';
             } else {
-                return DOMAIN.'static/error.png';
+                return DOMAIN.'common/img/error.png';
             }
         } else {
             return $value;
@@ -70,7 +70,7 @@ class SystemPlugin extends BaseModel
             if(!empty($config)) {
                 $app[$key] = $config;
                 $app[$key]['appname'] = $value;
-                $app[$key]['logo']    = DOMAIN.'static/offline.png';
+                $app[$key]['logo']    = DOMAIN.'common/img/offline.png';
             }
         }
         return $app;

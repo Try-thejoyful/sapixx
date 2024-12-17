@@ -56,7 +56,7 @@ class SystemApp extends BaseModel
             if(file_exists(PATH_STATIC.$data['appname'].DS.'logo.png')) {
                 return DOMAIN.'static/'.$data['appname'].'/logo.png';
             } else {
-                return DOMAIN.'static/error.png';
+                return DOMAIN.'common/img/error.png';
             }
         } else {
             return $value;
@@ -105,7 +105,7 @@ class SystemApp extends BaseModel
             if(!empty($config)) {
                 $app[$key] = self::getAppConfig($config);
                 $app[$key]['appname'] = $value;
-                $app[$key]['logo']    = DOMAIN.'static/offline.png';
+                $app[$key]['logo']    = DOMAIN.'common/img/offline.png';
             }
         }
         return $app;
