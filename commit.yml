@@ -2,110 +2,25 @@
 branches: {
   }
 fileChange:
-  /base:
-    newFile: !uuid '4ac1214725148c705d33fcf4a38a5d89b5fbaa74'
-    oldFile: !uuid 'cbffe718d203e00f7e0035cc2161e9fb25d6f00b'
-  /base/constant:
-    newFile: !uuid '5034328a3e6e72653d6055a2baaca45f726852ce'
-    oldFile: !uuid 'de6f8e11bab1c2588c8e5d5bc11fe13041a65dad'
-  /base/constant/InitApp.php:
-    newFile: !uuid '53394f82b3aba4b439e2dd6526ae4410223e2eab'
-    oldFile: !uuid '918e08ed081c29ede39f409bce67feb0eaafd68b'
-  /base/model:
-    newFile: !uuid 'ee91b2ea095fcbe8ef09ca3cde0dcd9f015dfebf'
-    oldFile: !uuid 'd965094cf826ec8b80387645f4ecfd61d13629fd'
-  /base/model/SystemApp.php:
-    newFile: !uuid '19e2fe2009af6bab64e9b169133a095830ac2ae1'
-    oldFile: !uuid 'c76c29264fb81d43c78e1aad34911160e2c63f48'
-  /base/model/SystemPlugin.php:
-    newFile: !uuid 'ce8a16f9d82bd0902b6261ea968d935bb51ac9a8'
-    oldFile: !uuid '4adf3f6b581d2ea2768bee0f7138d64919a62074'
   /public:
-    newFile: !uuid '4258f81b5e07f1080fa9441008929c926f03b4b8'
-    oldFile: !uuid 'b6c37ea478df2e69a16782507c0400493f59caf9'
+    newFile: !uuid '91dac1e6c88a7724acc00926585dc078571dd9d0'
+    oldFile: !uuid '4258f81b5e07f1080fa9441008929c926f03b4b8'
   /public/common:
-    newFile: !uuid '920fdfe1082e45618a517073b943475912e49a92'
-    oldFile: !uuid 'b15a6e6328308dbce22ab0bed3f041926f91cc54'
-  /public/common/element:
+    newFile: !uuid '50bf3f0e1d2f9885396c712b7ea6ed739a516c77'
+    oldFile: !uuid '920fdfe1082e45618a517073b943475912e49a92'
+  /public/common/lib:
+    newFile: !uuid 'cc5f194a6c23076faf0ae05416923e70edef573c'
+    oldFile: !uuid '30d1c6d6e7ffd5504dea304d170060c8a2ccc07f'
+  /public/common/lib/jquery-1.9.1.min.js:
     newFile: null
-    oldFile: !uuid 'd4e26a70a16fc0736825b577b5696de0c4a3cc81'
-  /public/common/element/README.md:
-    newFile: null
-    oldFile: !uuid '5d5bf541ecb8e36af833f027c867604c10f9dc8d'
-  /public/common/element/element.css:
-    newFile: null
-    oldFile: !uuid '619b14062feccc87d23dc4286f8719c3985dc0f0'
-  /public/common/element/element.js:
-    newFile: null
-    oldFile: !uuid '18c1c23d462d1347b264cdc7dcbb76ccf3be878a'
-  /public/common/element/fonts:
-    newFile: null
-    oldFile: !uuid 'f340496161ad88922dba2c1887e5ce0da5bd030a'
-  /public/common/element/fonts/element-icons.woff:
-    newFile: null
-    oldFile: !uuid '02b9a2539e425a7a8c244faba92527602be76212'
-  /public/common/img:
-    newFile: !uuid '31dfb52e7a784862be221e0927319d10fed7f644'
-    oldFile: !uuid 'd897074c605cb6cffaada0593168d6d4ae0effe4'
-  /public/common/img/error.png:
-    newFile: !uuid '9f5fa9060ec07a3cd960ab0875f7e963ff042066'
+    oldFile: !uuid 'e836475870da67f3c72f64777c6e0f37d9f4c87b'
+  /public/common/lib/jquery.min.js:
+    newFile: !uuid 'baf8dfe7aec90a19e5811f4e61c7f2fbf3a6e6bf'
     oldFile: null
-  /public/common/img/offline.png:
-    newFile: !uuid '528c19e15a7991dbbe1831e20d23688c936fa880'
-    oldFile: null
-  /public/common/js:
-    newFile: !uuid '3ec181354361dfd577e5433b540d78dd524f64ff'
-    oldFile: !uuid 'bf373491221a99131b5a6f731f1d5aa064bdae94'
-  /public/common/js/vue2.js:
-    newFile: null
-    oldFile: !uuid 'efebcc61f587d3fb39c511d0075925f3f71ec32b'
-  /public/common/js/vue3.js:
-    newFile: null
-    oldFile: !uuid '1db98bb19a938a4563e2703ab14419a4081e4532'
-  /public/common/layui:
-    newFile: null
-    oldFile: !uuid '1c0981a61905379784135007a4a05705bfb122f7'
-  /public/common/layui/css:
-    newFile: null
-    oldFile: !uuid '27efebe075d02e062e7da4dfad33bee298a05fc8'
-  /public/common/layui/css/layui.css:
-    newFile: null
-    oldFile: !uuid 'f20e2a6d4e6f36d7b9f49ec90411224c2d2d3b3d'
-  /public/common/layui/font:
-    newFile: null
-    oldFile: !uuid '2dc900521fb736302f64eeab0a8186522067240f'
-  /public/common/layui/font/iconfont.eot:
-    newFile: null
-    oldFile: !uuid '3f5e98bb584b80ae0ce0d39b598fb37423ea8220'
-  /public/common/layui/font/iconfont.svg:
-    newFile: null
-    oldFile: !uuid '4f1920deddba24bdb57bdc74a8abcc160f4d960f'
-  /public/common/layui/font/iconfont.ttf:
-    newFile: null
-    oldFile: !uuid '6e84a89e031247509801ae5d65cc8d20323cb766'
-  /public/common/layui/font/iconfont.woff:
-    newFile: null
-    oldFile: !uuid 'acd7ed6082729ae968e44aa9f676cd50a37e8eb6'
-  /public/common/layui/font/iconfont.woff2:
-    newFile: null
-    oldFile: !uuid '5badd6e38ec077cd5b50da3d41f029f7534be086'
-  /public/common/layui/layui.js:
-    newFile: null
-    oldFile: !uuid 'fe749d37aab8c186cb4d33d4eebe7563df3a0bd5'
-  /public/static:
-    newFile: !uuid 'a2f315747e91e70ec072af19eba9c9cdecfdbe7c'
-    oldFile: !uuid '75e9faa3797a51c4d7f154cbe010ff6fe280c9bf'
-  /public/static/README.md:
-    newFile: !uuid 'ed4132a0140b8fffcb0041de80796327041f519b'
-    oldFile: null
-  /public/static/error.png:
-    newFile: null
-    oldFile: !uuid '9f5fa9060ec07a3cd960ab0875f7e963ff042066'
-  /public/static/offline.png:
-    newFile: null
-    oldFile: !uuid '528c19e15a7991dbbe1831e20d23688c936fa880'
-gitCommitId: !uuid '38c26d40973e524cf2687b546b67c1a66ea55bb5'
-renames:
-  /public/common/img/error.png: /public/static/error.png
-  /public/common/img/offline.png: /public/static/offline.png
-revisionId: 463
+  /public/common/lib/package.js:
+    newFile: !uuid 'e561c19663df776780209946d68307a79006b325'
+    oldFile: !uuid '2b211efcd274d585b0e3d35c313842c14a0c7dc0'
+gitCommitId: !uuid 'ee2a0ddae1093bc947d73d2b63d30c21ae6417fa'
+renames: {
+  }
+revisionId: 464
