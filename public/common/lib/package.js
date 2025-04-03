@@ -2,7 +2,7 @@
 var js = document.scripts;
 var package = js[js.length-1].src.substring(0,js[js.length-1].src.lastIndexOf("/")+1);
 //定义加载核心库
-Do.setConfig('coreLib', [package+'jquery-2.2.4.min.js']);
+Do.setConfig('coreLib', [package+'jquery.min.js']);
 //进度条
 Do.add('nprogress_css',{path :package + 'nprogress/nprogress.css',type : 'css'});
 Do.add('nprogress', { path: package + 'nprogress/nprogress.js', type: 'js',requires:['nprogress_css']});
