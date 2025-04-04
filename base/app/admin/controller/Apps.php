@@ -87,17 +87,12 @@ class Apps extends Common
     public function edit()
     {
         if(IS_AJAX) {
-            $param = [
-                'id'       => $this->request->param('id/d', 0),
-                'title'    => $this->request->param('title/s'),
-                'about'    => $this->request->param('about/s'),
-                'end_time' => $this->request->param('end_time/s'),
-            ];
-            $this->validate($param, 'Apps.edit');
-            $data['id']        = $param['id'];
-            $data['title']     = $param['title'];
-            $data['about']     = $param['about'];
-            $data['end_time']  = strtotime($param['end_time']);
+            $data['id']        = $this->request->param('id/d', 0);
+            $data['title']     = $this->request->param('title/s');
+            $data['about']     = $this->request->param('about/s');
+            $data['end_time']  = $this->request->param('end_time/s');
+            $this->validate($data, 'Apps.edit');
+            $data['end_time']  = strtotime($data['end_time']);
             SystemApps::update($data);
             return enjson(200, ['url' => (string)url('apps/index')]);
         } else {

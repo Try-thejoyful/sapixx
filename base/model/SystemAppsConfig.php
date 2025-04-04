@@ -13,9 +13,17 @@ use base\BaseModel;
 
 class SystemAppsConfig extends BaseModel
 {
-    protected $json      = ['config'];
-    protected $jsonAssoc = true;
-
+     /**
+     * 字段类型设置
+     * @return array
+     */
+    protected function getOptions():array 
+    {
+        return [
+            'jsonAssoc'=> true, 
+        ];
+    }
+    
     /**
      * 发布状态
      */

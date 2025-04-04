@@ -20,7 +20,7 @@ class InitApp
      * 系统版本
      * @var string
      */
-    protected $version = 'v2.6.2';
+    protected $version = 'v2.7.0';
 
     /**
      * 应用名称

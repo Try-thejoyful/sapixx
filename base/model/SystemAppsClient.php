@@ -13,8 +13,6 @@ use base\BaseModel;
 
 class SystemAppsClient extends BaseModel
 {
-    protected $json          = ['config'];
-    protected $jsonAssoc     = true;
     protected static $title  = [
         'web'       => 'Web',
         'app'       => 'APP',
@@ -23,6 +21,7 @@ class SystemAppsClient extends BaseModel
         'alipayapp' => '支付宝',
         'douyinapp' => '字节跳动'
     ];
+
     protected static $logo = [
         'web'       => DOMAIN.'common/img/web.svg',
         'app'       => DOMAIN.'common/img/app.svg',
@@ -31,6 +30,17 @@ class SystemAppsClient extends BaseModel
         'douyinapp' => DOMAIN.'common/img/douyinapp.svg',
         'alipayapp' => DOMAIN.'common/img/alipay.svg'
     ];
+
+     /**
+     * 字段类型设置
+     * @return array
+     */
+    protected function getOptions():array 
+    {
+        return [
+            'jsonAssoc'=> true, 
+        ];
+    }
 
     /**
      * 关联系统应用

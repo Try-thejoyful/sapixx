@@ -2,7 +2,7 @@
 // +----------------------------------------------------------------------
 // | ThinkPHP [ WE CAN DO IT JUST THINK ]
 // +----------------------------------------------------------------------
-// | Copyright (c) 2006~2023 http://thinkphp.cn All rights reserved.
+// | Copyright (c) 2006~2025 http://thinkphp.cn All rights reserved.
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
@@ -240,7 +240,7 @@ class Redis extends Driver
      * @param string $tag 缓存标签
      * @return array
      */
-    public function getTagItems($tag): array
+    public function getTagItems(string $tag): array
     {
         $name = $this->getTagKey($tag);
         $key  = $this->getCacheKey($name);

@@ -13,8 +13,16 @@ use base\BaseModel;
 
 class SystemTenantGroup extends BaseModel
 {
-    protected $json      = ['rules','menu'];
-    protected $jsonAssoc = true;
+     /**
+     * 字段类型设置
+     * @return array
+     */
+    protected function getOptions():array 
+    {
+        return [
+            'jsonAssoc'=> true, 
+        ];
+    }
 
     //规则值
     public function getRulesTextAttr($value, $data)

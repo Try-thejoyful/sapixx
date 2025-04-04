@@ -2,7 +2,7 @@
 // +----------------------------------------------------------------------
 // | ThinkPHP [ WE CAN DO IT JUST THINK ]
 // +----------------------------------------------------------------------
-// | Copyright (c) 2006~2023 http://thinkphp.cn All rights reserved.
+// | Copyright (c) 2006~2025 http://thinkphp.cn All rights reserved.
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
@@ -86,6 +86,8 @@ class Route
         'url_common_param'      => true,
         // 操作方法的参数绑定方式 route get param
         'action_bind_param'     => 'get',
+        // API版本header变量
+        'api_version'           => 'Api-Version',
     ];
 
     /**
