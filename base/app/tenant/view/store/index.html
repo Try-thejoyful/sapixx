@@ -8,7 +8,6 @@
 {block name='main'}
 <div class="cols">
 {foreach $list as $key => $vo}
-{if !empty($vo.config)}
 <div class="col col-4 col-xl-6 col-sm-12 pb-16" >
     <div class="card" >
         <div class="card-header p-relative">
@@ -50,7 +49,6 @@
         </div>
     </div> 
 </div>
-{/if}
 {/foreach}
 {notempty name='$list->hasPages()'}<div class="card-footer">{$list|raw}</div>{/notempty}
 </div>
