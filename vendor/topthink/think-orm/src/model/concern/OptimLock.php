@@ -3,7 +3,7 @@
 // +----------------------------------------------------------------------
 // | ThinkPHP [ WE CAN DO IT JUST THINK ]
 // +----------------------------------------------------------------------
-// | Copyright (c) 2006~2025 http://thinkphp.cn All rights reserved.
+// | Copyright (c) 2006~2023 http://thinkphp.cn All rights reserved.
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
@@ -22,66 +22,64 @@ trait OptimLock
 {
     protected function getOptimLockField()
     {
-        return $this->getOption('optimLock') ?? 'lock_version';
+        return property_exists($this, 'optimLock') && isset($this->optimLock) ? $this->optimLock : 'lock_version';
     }
 
     /**
      * 数据检查.
-     * @param array $data 数据
-     * @param bool  $isUpdate 是否更新
+     *
      * @return void
      */
-    protected function checkData(array &$data, bool $isUpdate): void
+    protected function checkData(): void
     {
-        $isUpdate ? $this->updateLockVersion($data) : $this->recordLockVersion($data);
+        $this->isExists() ? $this->updateLockVersion() : $this->recordLockVersion();
     }
 
     /**
      * 记录乐观锁
      *
-     * @param array $data 数据
      * @return void
      */
-    protected function recordLockVersion(array &$data): void
+    protected function recordLockVersion(): void
     {
         $optimLock = $this->getOptimLockField();
 
-        $this->setData($optimLock, 0);
-        $data[$optimLock] = 0;
+        if ($optimLock) {
+            $this->set($optimLock, 0);
+        }
     }
 
     /**
      * 更新乐观锁
      *
-     * @param array $data 数据
      * @return void
      */
-    protected function updateLockVersion(array &$data): void
+    protected function updateLockVersion(): void
     {
         $optimLock = $this->getOptimLockField();
-        $lockVer   = $this->getOrigin($optimLock);
 
-        $this->setData($optimLock, $lockVer + 1);
-        $data[$optimLock] = $lockVer + 1;
+        if ($optimLock && $lockVer = $this->getOrigin($optimLock)) {
+            // 更新乐观锁
+            $this->set($optimLock, $lockVer + 1);
+        }
     }
 
-    public function getDbWhere($where)
+    public function getWhere()
     {
-        $db = $this->db();
-        // 检查条件
-        if (!empty($where)) {
-            $db->where($where);
-        }
+        $where      = parent::getWhere();
         $optimLock  = $this->getOptimLockField();
-        $lockVer    = $this->getOrigin($optimLock);
-        $pk         = $this->getPk();
-        if (is_array($pk)) {
-            $db->where($this->getKey());
-        } else {
-            $db->where($pk, '=', $this->getKey());
-        }
-        $db->where($optimLock, '=', $lockVer);
 
-        return $db;
+        if ($optimLock && $lockVer = $this->getOrigin($optimLock)) {
+            $where[] = [$optimLock, '=', $lockVer];
+        }
+
+        return $where;
+    }
+
+    protected function checkResult($result): void
+    {
+        if (!$result) {
+            throw new Exception('record has update');
+        }
     }
 }

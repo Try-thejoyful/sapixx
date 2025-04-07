@@ -3,7 +3,7 @@
 // +----------------------------------------------------------------------
 // | ThinkPHP [ WE CAN DO IT JUST THINK ]
 // +----------------------------------------------------------------------
-// | Copyright (c) 2006~2025 http://thinkphp.cn All rights reserved.
+// | Copyright (c) 2006~2023 http://thinkphp.cn All rights reserved.
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
@@ -19,9 +19,8 @@ use PDOStatement;
 use think\db\exception\BindParamException;
 use think\db\exception\DbEventException;
 use think\db\exception\DbException;
-use think\db\exception\DuplicateException;
 use think\db\exception\PDOException;
-use think\model\contract\Modelable as Model;
+use think\Model;
 
 /**
  * 数据库连接基础类.
@@ -301,18 +300,19 @@ abstract class PDOConnection extends Connection
         $type = strtolower($type);
 
         return match (true) {
-            str_starts_with($type, 'set')           => 'set',
-            str_starts_with($type, 'enum')          => 'enum',
-            str_starts_with($type, 'bigint')        => 'bigint',
-            str_contains($type, 'float') || str_contains($type, 'double') || str_contains($type, 'real') || str_contains($type, 'numeric')          => 'float',
+            str_starts_with($type, 'set') => 'set',
+            str_starts_with($type, 'enum') => 'enum',
+            str_starts_with($type, 'bigint') => 'bigint',
+            str_contains($type, 'float') || str_contains($type, 'double') ||
+            str_contains($type, 'decimal') || str_contains($type, 'real') ||
+            str_contains($type, 'numeric') => 'float',
             str_contains($type, 'int') || str_contains($type, 'serial') ||
-            str_contains($type, 'bit')              => 'int',
-            str_contains($type, 'bool')             => 'bool',
-            str_contains($type, 'json')             => 'json',
-            str_starts_with($type, 'timestamp')     => 'timestamp',
-            str_starts_with($type, 'datetime')      => 'datetime',
-            str_starts_with($type, 'date')          => 'date',
-            default                                 => 'string',
+            str_contains($type, 'bit') => 'int',
+            str_contains($type, 'bool') => 'bool',
+            str_starts_with($type, 'timestamp') => 'timestamp',
+            str_starts_with($type, 'datetime') => 'datetime',
+            str_starts_with($type, 'date') => 'date',
+            default => 'string',
         };
     }
 
@@ -388,9 +388,6 @@ abstract class PDOConnection extends Connection
         if ($this->config['fields_cache'] && !empty($this->cache) && !$force) {
             $info = $this->cache->get($cacheKey);
             if (!empty($info)) {
-                if (is_object($info)) {
-                    $info = get_object_vars($info);
-                }
                 return $info;
             }
         }
@@ -426,7 +423,7 @@ abstract class PDOConnection extends Connection
 
         $info = $this->getSchemaInfo($tableName);
 
-        return $fetch && array_key_exists($fetch, $info) ? $info[$fetch] : $info;
+        return $fetch && isset($info[$fetch]) ? $info[$fetch] : $info;
     }
 
     /**
@@ -484,7 +481,7 @@ abstract class PDOConnection extends Connection
      *
      * @param mixed $tableName 数据表名
      *
-     * @return string|null
+     * @return string
      */
     public function getAutoInc($tableName)
     {
@@ -728,7 +725,7 @@ abstract class PDOConnection extends Connection
 
                 if ($this->cache->has($key)) {
                     $data = $this->cache->get($key);
-                    if (null !== $data && is_array($data)) {
+                    if (null !== $data) {
                         return $data;
                     }
                 }
@@ -836,9 +833,6 @@ abstract class PDOConnection extends Connection
             }
 
             if ($e instanceof \PDOException) {
-                if (str_contains($e->getMessage(),'1062 Duplicate entry')) {
-                    throw new DuplicateException($e, $this->config, $this->getLastsql());
-                }
                 throw new PDOException($e, $this->config, $this->getLastsql());
             } else {
                 throw $e;

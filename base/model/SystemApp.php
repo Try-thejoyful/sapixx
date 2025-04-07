@@ -15,6 +15,8 @@ use util\Dir;
 
 class SystemApp extends BaseModel
 {
+    protected $json          = ['theme'];
+    protected $jsonAssoc     = true;
     protected static $title  = [
         'web'       => 'Web',
         'app'       => 'APP',
@@ -23,17 +25,6 @@ class SystemApp extends BaseModel
         'alipayapp' => '支付宝',
         'douyinapp' => '字节跳动'
     ];
-
-     /**
-     * 字段类型设置
-     * @return array
-     */
-    protected function getOptions():array 
-    {
-        return [
-            'jsonAssoc'=> true, 
-        ];
-    }
 
     //租户应用
     public function apps()

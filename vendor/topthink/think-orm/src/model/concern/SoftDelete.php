@@ -3,7 +3,7 @@
 // +----------------------------------------------------------------------
 // | ThinkPHP [ WE CAN DO IT JUST THINK ]
 // +----------------------------------------------------------------------
-// | Copyright (c) 2006~2025 http://thinkphp.cn All rights reserved.
+// | Copyright (c) 2006~2023 http://thinkphp.cn All rights reserved.
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
@@ -13,7 +13,6 @@ declare (strict_types = 1);
 
 namespace think\model\concern;
 
-use Closure;
 use think\db\BaseQuery as Query;
 use think\Model;
 
@@ -27,15 +26,9 @@ use think\Model;
  */
 trait SoftDelete
 {
-    /**
-     * 获取查询对象
-     *
-     * @param array|null $scope 设置不使用的全局查询范围
-     * @return Query
-     */
-    public function getQuery(array | null $scope = []): Query
+    public function db($scope = []): Query
     {
-        $query = parent::getQuery($scope);
+        $query = parent::db($scope);
         $this->withNoTrashed($query);
 
         return $query;
@@ -78,7 +71,7 @@ trait SoftDelete
      */
     protected function getWithTrashedExp(): array
     {
-        return is_null($this->getOption('defaultSoftDelete')) ? ['notnull', ''] : ['<>', $this->getOption('defaultSoftDelete')];
+        return is_null($this->defaultSoftDelete) ? ['notnull', ''] : ['<>', $this->defaultSoftDelete];
     }
 
     /**
@@ -88,7 +81,7 @@ trait SoftDelete
      */
     public function delete(): bool
     {
-        if ($this->isEmpty() || false === $this->trigger('BeforeDelete')) {
+        if (!$this->isExists() || $this->isEmpty() || false === $this->trigger('BeforeDelete')) {
             return false;
         }
 
@@ -97,16 +90,32 @@ trait SoftDelete
 
         if ($name && !$force) {
             // 软删除
-            $this->exists()->withEvent(false)->save([$name => $this->getDateTime($name)]);
+            $this->set($name, $this->autoWriteTimestamp());
+
+            $this->exists()->withEvent(false)->save();
 
             $this->withEvent(true);
+        } else {
+            // 读取更新条件
+            $where = $this->getWhere();
 
-            $this->trigger('AfterDelete');
-            $this->exists(false);
-            $this->clear();
-            return true;            
-        } 
-        return parent::delete();
+            // 删除当前模型数据
+            $this->db()
+                ->where($where)
+                ->removeOption('soft_delete')
+                ->delete();
+        }
+
+        // 关联删除
+        if (!empty($this->relationWrite)) {
+            $this->autoRelationDelete($force);
+        }
+
+        $this->trigger('AfterDelete');
+
+        $this->exists(false);
+
+        return true;
     }
 
     /**
@@ -125,8 +134,9 @@ trait SoftDelete
         }
         $model = (new static());
 
-        $query = $model->getQuery();
+        $query = $model->db(false);
 
+        // 仅当强制删除时包含软删除数据
         if ($force) {
             $query->removeOption('soft_delete');
         }
@@ -134,7 +144,7 @@ trait SoftDelete
         if (is_array($data) && key($data) !== 0) {
             $query->where($data);
             $data = [];
-        } elseif ($data instanceof Closure) {
+        } elseif ($data instanceof \Closure) {
             call_user_func_array($data, [ &$query]);
             $data = [];
         }
@@ -164,11 +174,18 @@ trait SoftDelete
             return false;
         }
 
-        $db = $this->getDbWhere($where);
+        if (empty($where)) {
+            $pk = $this->getPk();
+            if (is_string($pk)) {
+                $where[] = [$pk, '=', $this->getData($pk)];
+            }
+        }
 
         // 恢复删除
-        $db->useSoftDelete($name, $this->getWithTrashedExp())
-            ->update([$name => $this->getOption('defaultSoftDelete')]);
+        $this->db(false)
+            ->where($where)
+            ->useSoftDelete($name, $this->getWithTrashedExp())
+            ->update([$name => $this->defaultSoftDelete]);
 
         $this->trigger('AfterRestore');
 
@@ -184,7 +201,7 @@ trait SoftDelete
      */
     public function getDeleteTimeField(bool $read = false): bool | string
     {
-        $field = $this->getOption('deleteTime', 'delete_time');
+        $field = property_exists($this, 'deleteTime') && isset($this->deleteTime) ? $this->deleteTime : 'delete_time';
 
         if (false === $field) {
             return false;
@@ -214,7 +231,7 @@ trait SoftDelete
         $field = $this->getDeleteTimeField(true);
 
         if ($field) {
-            $condition = is_null($this->getOption('defaultSoftDelete')) ? ['null', ''] : ['=', $this->getOption('defaultSoftDelete')];
+            $condition = is_null($this->defaultSoftDelete) ? ['null', ''] : ['=', $this->defaultSoftDelete];
             $query->useSoftDelete($field, $condition);
         }
     }

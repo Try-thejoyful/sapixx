@@ -3,7 +3,7 @@
 // +----------------------------------------------------------------------
 // | ThinkPHP [ WE CAN DO IT JUST THINK ]
 // +----------------------------------------------------------------------
-// | Copyright (c) 2006~2025 http://thinkphp.cn All rights reserved.
+// | Copyright (c) 2006~2023 http://thinkphp.cn All rights reserved.
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
@@ -15,8 +15,8 @@ namespace think\model\relation;
 use Closure;
 use think\Collection;
 use think\db\BaseQuery as Query;
-use think\helper\Str;
-use think\model\contract\Modelable as Model;
+use think\db\exception\DbException as Exception;
+use think\Model;
 use think\model\Relation;
 
 /**
@@ -56,12 +56,12 @@ class MorphMany extends Relation
      */
     public function __construct(Model $parent, string $model, string $morphKey, string $morphType, string $type)
     {
-        $this->parent    = $parent;
-        $this->model     = $model;
-        $this->type      = $type;
-        $this->morphKey  = $morphKey;
-        $this->morphType = $morphType;
-        $this->query     = (new $model())->getQuery();
+        $this->parent       = $parent;
+        $this->model        = $model;
+        $this->type         = $type;
+        $this->morphKey     = $morphKey;
+        $this->morphType    = $morphType;
+        $this->query        = (new $model())->db();
     }
 
     /**
@@ -80,7 +80,9 @@ class MorphMany extends Relation
 
         $this->baseQuery();
 
-        return $this->query->relation($subRelation)->select();
+        return $this->query->relation($subRelation)
+            ->select()
+            ->setParent(clone $this->parent);
     }
 
     /**
@@ -96,20 +98,7 @@ class MorphMany extends Relation
      */
     public function has(string $operator = '>=', int $count = 1, string $id = '*', string $joinType = '', ?Query $query = null)
     {
-        $model    = Str::snake(class_basename($this->parent));
-        $relation = Str::snake(class_basename($this->model));
-        $table    = $this->query->getTable();
-        $query    = $query ?: $this->parent->getQuery();
-        $alias    = $query->getAlias() ?: $model;
-
-        $query->alias($alias)
-            ->field($alias . '.*')
-            ->join([$table => $relation], $alias . '.' . $this->parent->getPk() . '=' . $relation . '.' . $this->morphKey)
-            ->where($relation . '.' . $this->morphType, '=', $this->type)
-            ->group($relation . '.' . $this->morphKey)
-            ->having('count(' . $id . ')' . $operator . $count);
-
-        return $this->getRelationSoftDelete($query, $relation);
+        throw new Exception('relation not support: has');
     }
 
     /**
@@ -122,22 +111,9 @@ class MorphMany extends Relation
      *
      * @return Query
      */
-    public function hasWhere($where = [], $fields = null, string $joinType = '', ?Query $query = null, string $logic = '')
+    public function hasWhere($where = [], $fields = null, string $joinType = '', ?Query $query = null)
     {
-        $table    = $this->query->getTable();
-        $query    = $query ?: $this->parent->getQuery();
-        $model    = Str::snake(class_basename($this->parent));
-        $relation = Str::snake(class_basename($this->model));
-        $alias    = $query->getAlias() ?: $model;
-        $fields   = $this->getRelationQueryFields($fields, $alias);
-
-        $query->alias($alias)
-            ->join([$table => $relation], $alias . '.' . $this->parent->getPk() . '=' . $relation . '.' . $this->morphKey, $joinType)
-            ->where($relation . '.' . $this->morphType, '=', $this->type)
-            ->group($relation . '.' . $this->morphKey)
-            ->field($fields);
-
-        return $this->getRelationSoftDelete($query, $relation, $where, $logic);
+        throw new Exception('relation not support: hasWhere');
     }
 
     /**
@@ -153,10 +129,10 @@ class MorphMany extends Relation
      */
     public function eagerlyResultSet(array &$resultSet, string $relation, array $subRelation, ?Closure $closure = null, array $cache = []): void
     {
-        $morphType = $this->morphType;
-        $morphKey  = $this->morphKey;
-        $type      = $this->type;
-        $range     = [];
+        $morphType  = $this->morphType;
+        $morphKey   = $this->morphKey;
+        $type       = $this->type;
+        $range      = [];
 
         foreach ($resultSet as $result) {
             $pk = $result->getPk();
@@ -179,7 +155,7 @@ class MorphMany extends Relation
                     $data[$result->$pk] = [];
                 }
 
-                $result->setRelation($relation, $this->resultSetBuild($data[$result->$pk]));
+                $result->setRelation($relation, $this->resultSetBuild($data[$result->$pk], clone $this->parent));
             }
         }
     }
@@ -200,8 +176,8 @@ class MorphMany extends Relation
         $pk = $result->getPk();
 
         if (isset($result->$pk)) {
-            $key  = $result->$pk;
-            $data = $this->eagerlyMorphToMany([
+            $key    = $result->$pk;
+            $data   = $this->eagerlyMorphToMany([
                 [$this->morphKey, '=', $key],
                 [$this->morphType, '=', $this->type],
             ], $subRelation, $closure, $cache);
@@ -210,7 +186,7 @@ class MorphMany extends Relation
                 $data[$key] = [];
             }
 
-            $result->setRelation($relation, $this->resultSetBuild($data[$key]));
+            $result->setRelation($relation, $this->resultSetBuild($data[$key], clone $this->parent));
         }
     }
 
@@ -225,7 +201,7 @@ class MorphMany extends Relation
      *
      * @return mixed
      */
-    public function relationCount(Model $result, ?Closure $closure = null, string $aggregate = 'count', string $field = 'id',  ? string &$name = null)
+    public function relationCount(Model $result, ?Closure $closure = null, string $aggregate = 'count', string $field = '*', ?string &$name = null)
     {
         $pk = $result->getPk();
 
@@ -255,17 +231,15 @@ class MorphMany extends Relation
      *
      * @return string
      */
-    public function getRelationCountQuery(?Closure $closure = null, string $aggregate = 'count', string $field = 'id',  ? string &$name = null) : string
+    public function getRelationCountQuery(?Closure $closure = null, string $aggregate = 'count', string $field = '*', ?string &$name = null): string
     {
         if ($closure) {
             $closure($this->query, $name);
         }
-        $alias = Str::snake(class_basename($this->model));
-        $alias = $this->query->getAlias() ?: $alias . '_' . $aggregate;
+
         return $this->query
-            ->alias($alias)
-            ->whereColumn($alias . '.' . $this->morphKey, $this->parent->getTable(true) . '.' . $this->parent->getPk())
-            ->where($alias . '.' . $this->morphType, '=', $this->type)
+            ->whereExp($this->morphKey, '=' . $this->parent->getTable(true) . '.' . $this->parent->getPk())
+            ->where($this->morphType, '=', $this->type)
             ->fetchSql()
             ->$aggregate($field);
     }
@@ -280,7 +254,7 @@ class MorphMany extends Relation
      *
      * @return array
      */
-    protected function eagerlyMorphToMany(array $where, array $subRelation = [], ?Closure $closure = null, array $cache = []) : array
+    protected function eagerlyMorphToMany(array $where, array $subRelation = [], ?Closure $closure = null, array $cache = []): array
     {
         // 预载入关联查询 支持嵌套预载入
         $this->query->removeOption('where');
@@ -325,7 +299,7 @@ class MorphMany extends Relation
      *
      * @return Model|false
      */
-    public function save(array | Model $data, bool $replace = true)
+    public function save(array|Model $data, bool $replace = true)
     {
         $model = $this->make();
 

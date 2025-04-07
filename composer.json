@@ -20,9 +20,9 @@
         }        
     ],
     "require": {
-        "php": ">=8.2.0",
-        "topthink/framework": "^8.x-dev",
-        "topthink/think-orm": "^3.0|^4.0",
+        "php": ">=8.1.0",
+        "topthink/framework": "^8.1",
+        "topthink/think-orm": "^3.0",
         "topthink/think-multi-app": "^1.1",
         "topthink/think-view": "^2.0",
         "topthink/think-captcha": "^3.0",
@@ -55,7 +55,7 @@
             "easywechat-composer/easywechat-composer": true
         },
         "platform": {
-            "php": "8.2.0"
+            "php": "8.1.0"
         }
     },
     "scripts": {

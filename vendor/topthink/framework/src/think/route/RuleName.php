@@ -133,11 +133,7 @@ class RuleName
 
                 foreach (['method', 'rule', 'name', 'route', 'domain', 'pattern', 'option'] as $param) {
                     $call        = 'get' . $param;
-                    if ('rule' == $param) {
-                        $val[$param] = $item->$call() ?: '/';
-                    } else {
-                        $val[$param] = $item->$call();
-                    }
+                    $val[$param] = $item->$call();
                 }
 
                 if ($item->isMiss()) {

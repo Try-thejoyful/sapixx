@@ -15,18 +15,6 @@ class SystemConfig extends BaseModel
 {
 
     /**
-     * 字段类型设置
-     * @return array
-     */
-    protected function getOptions():array 
-    {
-        return [
-            'jsonAssoc'          => true, 
-            'autoWriteTimestamp' => true
-        ];
-    }
-    
-    /**
      * 获取配置参数
      * @param  array 数据
      */

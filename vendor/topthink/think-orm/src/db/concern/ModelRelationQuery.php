@@ -3,7 +3,7 @@
 // +----------------------------------------------------------------------
 // | ThinkPHP [ WE CAN DO IT JUST THINK ]
 // +----------------------------------------------------------------------
-// | Copyright (c) 2006~2025 http://thinkphp.cn All rights reserved.
+// | Copyright (c) 2006~2023 http://thinkphp.cn All rights reserved.
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
@@ -15,8 +15,8 @@ namespace think\db\concern;
 
 use Closure;
 use think\helper\Str;
+use think\Model;
 use think\model\Collection as ModelCollection;
-use think\model\contract\Modelable as Model;
 
 /**
  * 模型及关联查询.
@@ -211,10 +211,11 @@ trait ModelRelationQuery
      *
      * @param string|array $fields 搜索字段
      * @param mixed        $data   搜索数据
+     * @param bool         $strict 是否严格检查数据
      *
      * @return $this
      */
-    public function withSearch(string | array $fields, $data = [])
+    public function withSearch($fields, $data = [], bool $strict = true)
     {
         if (is_string($fields)) {
             $fields = explode(',', $fields);
@@ -226,10 +227,15 @@ trait ModelRelationQuery
             if ($field instanceof Closure) {
                 $field($this, $data[$key] ?? null, $data);
             } elseif ($this->model) {
+                // 检查字段是否有数据
+                if ($strict && (!isset($data[$field]) || (empty($data[$field]) && !in_array($data[$field], ['0', 0])))) {
+                    continue;
+                }
+
                 $fieldName = is_numeric($key) ? $field : $key;
                 $method    = 'search' . Str::studly($fieldName) . 'Attr';
                 if (method_exists($this->model, $method)) {
-                    $this->model->$method($this, $data[$field] ?? null, $data);
+                    $this->model->$method($this, $data[$field], $data);
                 } elseif (isset($data[$field])) {
                     $this->where($fieldName, in_array($fieldName, $likeFields) ? 'like' : '=', in_array($fieldName, $likeFields) ? '%' . $data[$field] . '%' : $data[$field]);
                 }
@@ -302,7 +308,7 @@ trait ModelRelationQuery
      *
      * @return $this
      */
-    public function withAttr(string | array $name,  ? callable $callback = null)
+    public function withAttr(string | array $name, ?callable $callback = null)
     {
         if (is_array($name)) {
             foreach ($name as $key => $val) {
@@ -340,7 +346,7 @@ trait ModelRelationQuery
             return $this;
         }
 
-        $this->options['with'] = array_merge($this->options['with'] ?? [], (array) $with);
+        $this->options['with'] = (array) $with;
 
         return $this;
     }
@@ -402,7 +408,7 @@ trait ModelRelationQuery
      *
      * @return $this
      */
-    protected function withAggregate(string | array $relations, string $aggregate = 'count', $field = 'id', bool $subQuery = true)
+    protected function withAggregate(string | array $relations, string $aggregate = 'count', $field = '*', bool $subQuery = true)
     {
         if (empty($this->model)) {
             return $this;
@@ -470,14 +476,13 @@ trait ModelRelationQuery
      * 关联统计
      *
      * @param string|array $relation 关联方法名
-     * @param string       $field    字段(默认为id)
      * @param bool         $subQuery 是否使用子查询
      *
      * @return $this
      */
-    public function withCount(string | array $relation, string $field = 'id', bool $subQuery = true)
+    public function withCount(string | array $relation, bool $subQuery = true)
     {
-        return $this->withAggregate($relation, 'count', $field, $subQuery);
+        return $this->withAggregate($relation, 'count', '*', $subQuery);
     }
 
     /**
@@ -537,7 +542,7 @@ trait ModelRelationQuery
     }
 
     /**
-     * 查询关联数据存在（或超过多少条）的模型数据.
+     * 根据关联条件查询当前模型.
      *
      * @param string $relation 关联方法名
      * @param mixed  $operator 比较操作符
@@ -550,20 +555,6 @@ trait ModelRelationQuery
     public function has(string $relation, string $operator = '>=', int $count = 1, string $id = '*', string $joinType = '')
     {
         return $this->model->has($relation, $operator, $count, $id, $joinType, $this);
-    }
-
-    /**
-     * 查询关联数据不存在的模型数据.
-     *
-     * @param string $relation 关联方法名
-     * @param string $id       关联表的统计字段
-     * @param string $joinType JOIN类型
-     *
-     * @return $this
-     */
-    public function hasNot(string $relation, string $id = '*', string $joinType = '')
-    {
-        return $this->model->has($relation, '=', 0, $id, $joinType, $this);
     }
 
     /**
@@ -582,18 +573,33 @@ trait ModelRelationQuery
     }
 
     /**
-     * 根据关联条件查询当前模型.
+     * JSON字段数据转换.
      *
-     * @param string $relation 关联方法名
-     * @param mixed  $where    查询条件（数组或者闭包）
-     * @param mixed  $fields   字段
-     * @param string $joinType JOIN类型
+     * @param array $result 查询数据
      *
-     * @return $this
+     * @return void
      */
-    public function hasWhereOr(string $relation, $where = [], string $fields = '*', string $joinType = '')
+    protected function jsonModelResult(array &$result): void
     {
-        return $this->model->hasWhereOr($relation, $where, $fields, $joinType, $this);
+        $withAttr = $this->options['with_attr'];
+        foreach ($this->options['json'] as $name) {
+            if (!isset($result[$name])) {
+                continue;
+            }
+
+            $jsonData = json_decode($result[$name], true);
+            if (json_last_error() !== JSON_ERROR_NONE) {
+                continue;
+            }
+
+            if (isset($withAttr[$name])) {
+                foreach ($withAttr[$name] as $key => $closure) {
+                    $jsonData[$key] = $closure($jsonData[$key] ?? null, $jsonData);
+                }
+            }
+
+            $result[$name] = !$this->options['json_assoc'] ? (object) $jsonData : $jsonData;
+        }
     }
 
     /**
@@ -642,6 +648,11 @@ trait ModelRelationQuery
      */
     protected function resultToModel(array &$result): void
     {
+        // JSON数据处理
+        if (!empty($this->options['json'])) {
+            $this->jsonModelResult($result);
+        }
+
         // 实时读取延迟数据
         if (!empty($this->options['lazy_fields'])) {
             $id = $this->getKey($result);
@@ -652,12 +663,16 @@ trait ModelRelationQuery
             }
         }
 
-        $result = $this->model->newInstance($result);
+        $result = $this->model->newInstance(
+            $result,
+            !empty($this->options['is_resultSet']) ? null : $this->getModelUpdateCondition($this->options),
+            $this->options
+        );
 
         if ($this->suffix) {
             $result->setSuffix($this->suffix);
         }
-
+            
         // 模型数据处理
         foreach ($this->options['filter'] as $filter) {
             call_user_func_array($filter, [$result, $this->options]);
@@ -673,7 +688,6 @@ trait ModelRelationQuery
             foreach (['with', 'with_join'] as $with) {
                 if (!empty($this->options[$with])) {
                     $result->eagerlyResult(
-                        $result,
                         $this->options[$with],
                         $this->options['with_relation_attr'],
                         'with_join' == $with,
@@ -695,7 +709,10 @@ trait ModelRelationQuery
             $result->withFieldAttr($this->options['with_attr']);
         }
 
-        // 模型输出设置
+        if (!empty($this->options['mapping'])) {
+            $result->mapping($this->options['mapping']);
+        }
+
         foreach (['hidden', 'visible', 'append'] as $name) {
             if (!empty($this->options[$name])) {
                 [$value, $merge] = $this->options[$name];
@@ -703,9 +720,7 @@ trait ModelRelationQuery
             }
         }
 
-        // 字段映射
-        if (!empty($this->options['mapping'])) {
-            $result->mapping($this->options['mapping']);
-        }
+        // 刷新原始数据
+        $result->refreshOrigin();
     }
 }

@@ -399,30 +399,9 @@ abstract class Rule
      */
     public function filter(array $filter)
     {
-        return $this->setOption('filter', $filter);
-    }
+        $this->option['filter'] = $filter;
 
-    /**
-     * 检查Header信息
-     * @access public
-     * @param  string $version 
-     * @return $this
-     */
-    public function header(array $header = [])
-    {
-        return $this->setOption('header', $header);
-    }
-
-    /**
-     * 检查版本控制
-     * @access public
-     * @param  string $version 
-     * @return $this
-     */
-    public function version(string $version)
-    {
-        $key = $this->config('api_version');
-        return $this->header([$key => $version]);
+        return $this;
     }
 
     /**
@@ -433,7 +412,9 @@ abstract class Rule
      */
     public function default(array $default)
     {
-        return $this->setOption('default', $default);
+        $this->option['default'] = $default;
+
+        return $this;
     }
 
     /**
@@ -444,7 +425,9 @@ abstract class Rule
      */
     public function autoMiddleware(bool $auto = true)
     {
-        return $this->setOption('auto_middleware', $auto);
+        $this->option['auto_middleware'] = $auto;
+
+        return $this;
     }
 
     /**
@@ -494,7 +477,9 @@ abstract class Rule
      */
     public function validate($validate, string | array $scene = '', array $message = [], bool $batch = false)
     {
-        return $this->setOption('validate', [$validate, $scene, $message, $batch]);
+        $this->option['validate'] = [$validate, $scene, $message, $batch];
+
+        return $this;
     }
 
     /**
@@ -525,7 +510,9 @@ abstract class Rule
      */
     public function withoutMiddleware(array $middleware = [])
     {
-        return $this->setOption('without_middleware', $middleware);
+        $this->option['without_middleware'] = $middleware;
+
+        return $this;
     }
 
     /**
@@ -877,14 +864,6 @@ abstract class Rule
             }
         }
 
-        // 检查Header信息
-        if (isset($option['header'])) {
-            foreach ($option['header'] as $name => $value) {
-                if ($request->header($name, '') != $value) {
-                    return false;
-                }
-            }
-        }
         return true;
     }
 

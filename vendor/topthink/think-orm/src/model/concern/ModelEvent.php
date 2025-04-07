@@ -3,13 +3,13 @@
 // +----------------------------------------------------------------------
 // | ThinkPHP [ WE CAN DO IT JUST THINK ]
 // +----------------------------------------------------------------------
-// | Copyright (c) 2006~2025 http://thinkphp.cn All rights reserved.
+// | Copyright (c) 2006~2023 http://thinkphp.cn All rights reserved.
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
 // | Author: liu21st <liu21st@gmail.com>
 // +----------------------------------------------------------------------
-declare (strict_types = 1);
+declare(strict_types=1);
 
 namespace think\model\concern;
 
@@ -23,14 +23,37 @@ use think\helper\Str;
 trait ModelEvent
 {
     /**
-     * 设置Event对象 （用于兼容）
+     * Event对象
+     *
+     * @var object
+     */
+    protected static $event;
+
+    /**
+     * 是否需要事件响应.
+     *
+     * @var bool
+     */
+    protected $withEvent = true;
+
+    /**
+     * 事件观察者.
+     *
+     * @var string
+     */
+    protected $eventObserver;
+
+    /**
+     * 设置Event对象
      *
      * @param object $event Event对象
      *
      * @return void
      */
     public static function setEvent($event)
-    {}
+    {
+        self::$event = $event;
+    }
 
     /**
      * 当前操作的事件响应.
@@ -41,7 +64,7 @@ trait ModelEvent
      */
     public function withEvent(bool $event)
     {
-        $this->setOption('withEvent', $event);
+        $this->withEvent = $event;
 
         return $this;
     }
@@ -55,31 +78,30 @@ trait ModelEvent
      */
     protected function trigger(string $event): bool
     {
-        if (!$this->getOption('withEvent', true)) {
+        if (!$this->withEvent) {
             return true;
         }
 
-        $method = 'on' . Str::studly($event);
-        $obj    = $this->getOption('event');
-        $obser  = $this->getOption('eventObserver');
+        $call = 'on' . Str::studly($event);
+
         try {
-            if ($obser) {
-                $reflect  = new ReflectionClass($obser);
+            if ($this->eventObserver) {
+                $reflect  = new ReflectionClass($this->eventObserver);
                 $observer = $reflect->newinstance();
             } else {
-                $observer = $this;
+                $observer = static::class;
             }
 
-            if (method_exists($observer, $method)) {
-                $result = $this->invoke([$observer, $method], [$this]);
-            } elseif (is_object($obj) && method_exists($obj, 'trigger')) {
-                $result = $obj->trigger(static::class . '.' . $event, $this);
+            if (method_exists($observer, $call)) {
+                $result = $this->invoke([$observer, $call], [$this]);
+            } elseif (is_object(self::$event) && method_exists(self::$event, 'trigger')) {
+                $result = self::$event->trigger(static::class . '.' . $event, $this);
                 $result = empty($result) ? true : end($result);
             } else {
                 $result = true;
             }
 
-            return false !== $result;
+            return !(false === $result);
         } catch (ModelEventException $e) {
             return false;
         }

@@ -3,7 +3,7 @@
 // +----------------------------------------------------------------------
 // | ThinkPHP [ WE CAN DO IT JUST THINK ]
 // +----------------------------------------------------------------------
-// | Copyright (c) 2006~2025 http://thinkphp.cn All rights reserved.
+// | Copyright (c) 2006~2023 http://thinkphp.cn All rights reserved.
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
@@ -15,8 +15,7 @@ namespace think\model\relation;
 
 use Closure;
 use think\db\BaseQuery as Query;
-use think\helper\Str;
-use think\model\contract\Modelable as Model;
+use think\Model;
 
 /**
  * BelongsTo关联类.
@@ -38,7 +37,7 @@ class BelongsTo extends OneToOne
         $this->model      = $model;
         $this->foreignKey = $foreignKey;
         $this->localKey   = $localKey;
-        $this->query      = (new $model())->getQuery();
+        $this->query      = (new $model())->db();
         $this->relation   = $relation;
 
         if (get_class($parent) == $model) {
@@ -70,8 +69,10 @@ class BelongsTo extends OneToOne
         if ($relationModel) {
             if (!empty($this->bindAttr)) {
                 // 绑定关联属性
-                $this->parent->bindRelationAttr($relationModel, $this->bindAttr);
+                $this->bindAttr($this->parent, $relationModel);
             }
+
+            $relationModel->setParent(clone $this->parent);
         } else {
             $default       = $this->query->getOptions('default_model');
             $relationModel = $this->getDefaultModel($default);
@@ -90,17 +91,14 @@ class BelongsTo extends OneToOne
      *
      * @return string
      */
-    public function getRelationCountQuery(?Closure $closure = null, string $aggregate = 'count', string $field = 'id', &$name = ''): string
+    public function getRelationCountQuery(?Closure $closure = null, string $aggregate = 'count', string $field = '*', &$name = ''): string
     {
         if ($closure) {
             $closure($this->query, $name);
         }
 
-        $alias = Str::snake(class_basename($this->model));
-        $alias = $this->query->getAlias() ?: $alias . '_' . $aggregate;
         return $this->query
-            ->alias($alias)
-            ->whereColumn($alias . '.' . $this->localKey, $this->parent->getTable(true) . '.' . $this->foreignKey)
+            ->whereExp($this->localKey, '=' . $this->parent->getTable(true) . '.' . $this->foreignKey)
             ->fetchSql()
             ->$aggregate($field);
     }
@@ -116,7 +114,7 @@ class BelongsTo extends OneToOne
      *
      * @return int
      */
-    public function relationCount(Model $result, ?Closure $closure = null, string $aggregate = 'count', string $field = 'id',  ? string &$name = null)
+    public function relationCount(Model $result, ?Closure $closure = null, string $aggregate = 'count', string $field = '*', ?string &$name = null)
     {
         $foreignKey = $this->foreignKey;
 
@@ -144,21 +142,23 @@ class BelongsTo extends OneToOne
      *
      * @return Query
      */
-    public function has(string $operator = '>=', int $count = 1, string $id = '*', string $joinType = '', ?Query $query = null) : Query
+    public function has(string $operator = '>=', int $count = 1, string $id = '*', string $joinType = '', ?Query $query = null): Query
     {
         $table      = $this->query->getTable();
-        $model      = Str::snake(class_basename($this->parent));
-        $relation   = Str::snake(class_basename($this->model));
-        $query      = $query ?: $this->parent->getQuery();
-        $alias      = $query->getAlias() ?: $model;
+        $model      = class_basename($this->parent);
+        $relation   = class_basename($this->model);
+        $localKey   = $this->localKey;
+        $foreignKey = $this->foreignKey;
+        $softDelete = $this->query->getOptions('soft_delete');
+        $query      = $query ?: $this->parent->db()->alias($model);
 
-        return $query->alias($alias)
-            ->whereExists(function ($query) use ($table, $alias, $relation) {
-                $query->table([$table => $relation])
-                ->field($relation . '.' . $this->localKey)
-                ->whereColumn($alias . '.' . $this->foreignKey, $relation . '.' . $this->localKey);
-
-            $this->getRelationSoftDelete($query, $relation);
+        return $query->whereExists(function ($query) use ($table, $model, $relation, $localKey, $foreignKey, $softDelete) {
+            $query->table([$table => $relation])
+                ->field($relation . '.' . $localKey)
+                ->whereExp($model . '.' . $foreignKey, '=' . $relation . '.' . $localKey)
+                ->when($softDelete, function ($query) use ($softDelete, $relation) {
+                    $query->where($relation . strstr($softDelete[0], '.'), '=' == $softDelete[1][0] ? $softDelete[1][1] : null);
+                });
         });
     }
 
@@ -172,21 +172,35 @@ class BelongsTo extends OneToOne
      *
      * @return Query
      */
-    public function hasWhere($where = [], $fields = null, string $joinType = '', ?Query $query = null, string $logic = ''): Query
+    public function hasWhere($where = [], $fields = null, string $joinType = '', ?Query $query = null): Query
     {
-        $model    = Str::snake(class_basename($this->parent));
-        $relation = Str::snake(class_basename($this->model));
         $table    = $this->query->getTable();
-        $query    = $query ?: $this->parent->getQuery();
-        $alias    = $query->getAlias() ?: $model;
-        $fields   = $this->getRelationQueryFields($fields, $alias);
+        $model    = class_basename($this->parent);
+        $relation = class_basename($this->model);
 
-        $query->alias($alias)
+        if (is_array($where)) {
+            $this->getQueryWhere($where, $relation);
+        } elseif ($where instanceof Query) {
+            $where->via($relation);
+        } elseif ($where instanceof Closure) {
+            $where($this->query->via($relation));
+            $where = $this->query;
+        }
+
+        $fields     = $this->getRelationQueryFields($fields, $model);
+        $softDelete = $this->query->getOptions('soft_delete');
+        $query      = $query ?: $this->parent->db();
+
+        return $query->alias($model)
             ->via($model)
             ->field($fields)
-            ->join([$table => $relation], $alias . '.' . $this->foreignKey . '=' . $relation . '.' . $this->localKey, $joinType);
-
-        return $this->getRelationSoftDelete($query, $relation, $where, $logic);
+            ->join([$table => $relation], $model . '.' . $this->foreignKey . '=' . $relation . '.' . $this->localKey, $joinType ?: $this->joinType)
+            ->when($softDelete, function ($query) use ($softDelete, $relation) {
+                $query->where($relation . strstr($softDelete[0], '.'), '=' == $softDelete[1][0] ? $softDelete[1][1] : null);
+            })
+            ->where(function ($query) use ($where) {
+                $query->where($where);
+            });
     }
 
     /**
@@ -235,13 +249,16 @@ class BelongsTo extends OneToOne
                     $relationModel = $defaultModel;
                 } else {
                     $relationModel = $data[$result->$foreignKey];
+                    $relationModel->setParent(clone $result);
+                    $relationModel->exists(true);
                 }
 
                 // 设置关联属性
-                if (!empty($this->bindAttr) && $relationModel) {
-                    $result->bindRelationAttr($relationModel, $this->bindAttr, $relation);
-                } else {
-                    $result->setRelation($relation, $relationModel);
+                $result->setRelation($relation, $relationModel);
+                if (!empty($this->bindAttr)) {
+                    // 绑定关联属性
+                    $this->bindAttr($result, $relationModel);
+                    $result->hidden([$relation], true);
                 }
             }
         }
@@ -275,7 +292,12 @@ class BelongsTo extends OneToOne
             $relationModel = $this->getDefaultModel($default);
         } else {
             $relationModel = $data[$result->$foreignKey];
+            $relationModel->setParent(clone $result);
+            $relationModel->exists(true);
         }
+
+        // 设置关联属性
+        $result->setRelation($relation, $relationModel);
 
         // 动态绑定参数
         $bindAttr = $this->query->getOptions('bind_attr');
@@ -283,11 +305,10 @@ class BelongsTo extends OneToOne
             $this->bind($bindAttr);
         }
 
-        // 设置关联属性
-        if (!empty($this->bindAttr) && $relationModel) {
-            $result->bindRelationAttr($relationModel, $this->bindAttr, $relation);
-        } else {
-            $result->setRelation($relation, $relationModel);
+        if (!empty($this->bindAttr)) {
+            // 绑定关联属性
+            $this->bindAttr($result, $relationModel);
+            $result->hidden([$relation], true);
         }
     }
 
@@ -300,7 +321,7 @@ class BelongsTo extends OneToOne
      */
     public function associate(Model $model): Model
     {
-        $this->parent->set($this->foreignKey, $model->getKey());
+        $this->parent->setAttr($this->foreignKey, $model->getKey());
         $this->parent->save();
 
         return $this->parent->setRelation($this->relation, $model);
@@ -315,7 +336,7 @@ class BelongsTo extends OneToOne
     {
         $foreignKey = $this->foreignKey;
 
-        $this->parent->set($foreignKey, null);
+        $this->parent->setAttr($foreignKey, null);
         $this->parent->save();
 
         return $this->parent->setRelation($this->relation, null);

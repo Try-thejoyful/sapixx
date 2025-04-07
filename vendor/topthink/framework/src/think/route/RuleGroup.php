@@ -179,13 +179,12 @@ class RuleGroup extends Rule
             }
         }
 
-        $miss = $this->getMissRule($method);
         if ($this->bind) {
             // 检查分组绑定
-            return $this->checkBind($request, $url, $option, $miss);
+            return $this->checkBind($request, $url, $option);
         }
 
-        if ($miss) {
+        if ($miss = $this->getMissRule($method)) {
             // MISS路由
             return $miss->parseRule($request, '', $miss->getRoute(), $url, $miss->getOption());
         }
@@ -201,12 +200,6 @@ class RuleGroup extends Rule
      */
     protected function checkUrl(string $url): bool
     {
-        $url = str_replace('|', '/', $url);
-        if ($this->router->getRuleName()->getName($url)) {
-            // 定义过路由地址的 不支持访问
-            return false;
-        }
-
         if ($this->fullName) {
             $pos = strpos($this->fullName, '<');
 
@@ -216,7 +209,7 @@ class RuleGroup extends Rule
                 $str = $this->fullName;
             }
 
-            if ($str && 0 !== stripos($url, $str)) {
+            if ($str && 0 !== stripos(str_replace('|', '/', $url), $str)) {
                 return false;
             }
         }
@@ -499,10 +492,9 @@ class RuleGroup extends Rule
      * @param  Request   $request
      * @param  string    $url URL地址
      * @param  array     $option 分组参数
-     * @param  RuleItem  $miss
      * @return Dispatch
      */
-    public function checkBind(Request $request, string $url, array $option = [], ?RuleItem $miss = null): Dispatch
+    public function checkBind(Request $request, string $url, array $option = []): Dispatch
     {
         [$bind, $param] = $this->parseBindAppendParam($this->bind);
 
@@ -517,7 +509,7 @@ class RuleGroup extends Rule
         $name = $this->getFullName();
         $url  = trim(substr(str_replace('|', '/', $url), strlen($name)), '/');
 
-        return $this->$call($request, $url, $bind, $param, $option, $miss);
+        return $this->$call($request, $url, $bind, $param, $option);
     }
 
     protected function parseBindAppendParam(string $bind)
@@ -538,10 +530,9 @@ class RuleGroup extends Rule
      * @param  string    $class 类名（带命名空间）
      * @param  array     $param  路由变量
      * @param  array     $option 分组参数
-     * @param  RuleItem  $miss
      * @return CallbackDispatch
      */
-    protected function bindToClass(Request $request, string $url, string $class, array $param = [], array $option = [], ?RuleItem $miss = null): CallbackDispatch
+    protected function bindToClass(Request $request, string $url, string $class, array $param = [], array $option = []): CallbackDispatch
     {
         $array  = explode('/', $url, 2);
         $action = !empty($array[0]) ? $array[0] : $this->config('default_action');
@@ -550,7 +541,7 @@ class RuleGroup extends Rule
             $this->parseUrlParams($array[1], $param);
         }
 
-        return new CallbackDispatch($request, $this, [$class, $action], $param, $option, $miss);
+        return new CallbackDispatch($request, $this, [$class, $action], $param, $option);
     }
 
     /**
@@ -561,10 +552,9 @@ class RuleGroup extends Rule
      * @param  string    $namespace 命名空间
      * @param  array     $param  路由变量
      * @param  array     $option 分组参数
-     * @param  RuleItem  $miss
      * @return CallbackDispatch
      */
-    protected function bindToNamespace(Request $request, string $url, string $namespace, array $param = [], array $option = [], ?RuleItem $miss = null): CallbackDispatch
+    protected function bindToNamespace(Request $request, string $url, string $namespace, array $param = [], array $option = []): CallbackDispatch
     {
         $array  = explode('/', $url, 3);
         $class  = !empty($array[0]) ? $array[0] : $this->config('default_controller');
@@ -574,7 +564,7 @@ class RuleGroup extends Rule
             $this->parseUrlParams($array[2], $param);
         }
 
-        return new CallbackDispatch($request, $this, [trim($namespace, '\\') . '\\' . Str::studly($class), $method], $param, $option, $miss);
+        return new CallbackDispatch($request, $this, [trim($namespace, '\\') . '\\' . Str::studly($class), $method], $param, $option);
     }
 
     /**
@@ -585,10 +575,9 @@ class RuleGroup extends Rule
      * @param  string    $controller 控制器名
      * @param  array     $param  路由变量
      * @param  array     $option 分组参数
-     * @param  RuleItem  $miss
      * @return ControllerDispatch
      */
-    protected function bindToController(Request $request, string $url, string $controller, array $param = [], array $option = [], ?RuleItem $miss = null): ControllerDispatch
+    protected function bindToController(Request $request, string $url, string $controller, array $param = [], array $option = []): ControllerDispatch
     {
         $array  = explode('/', $url, 2);
         $action = !empty($array[0]) ? $array[0] : $this->config('default_action');
@@ -597,7 +586,7 @@ class RuleGroup extends Rule
             $this->parseUrlParams($array[1], $param);
         }
 
-        return new ControllerDispatch($request, $this, [$controller, $action], $param, $option, $miss);
+        return new ControllerDispatch($request, $this, [$controller, $action], $param, $option);
     }
 
     /**
@@ -608,10 +597,9 @@ class RuleGroup extends Rule
      * @param  string    $controller 控制器名
      * @param  array     $param  路由变量
      * @param  array     $option 分组参数
-     * @param  RuleItem  $miss
      * @return ControllerDispatch
      */
-    protected function bindToLayer(Request $request, string $url, string $layer, array $param = [], array $option = [], ?RuleItem $miss = null): ControllerDispatch
+    protected function bindToLayer(Request $request, string $url, string $layer, array $param = [], array $option = []): ControllerDispatch
     {
         $array      = explode('/', $url, 3);
         $controller = !empty($array[0]) ? $array[0] : $this->config('default_controller');
@@ -621,7 +609,7 @@ class RuleGroup extends Rule
             $this->parseUrlParams($array[2], $param);
         }
 
-        return new ControllerDispatch($request, $this, [$layer, $controller, $action], $param, $option, $miss);
+        return new ControllerDispatch($request, $this, [$layer, $controller, $action], $param, $option);
     }
 
     /**
@@ -636,7 +624,7 @@ class RuleGroup extends Rule
     {
         // 读取路由标识
         if (is_string($route)) {
-            $name = $this->fullName . '/' . $route;
+            $name = $route;
         } else {
             $name = null;
         }

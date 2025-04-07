@@ -32,7 +32,7 @@ class Index extends BaseController
     */
     public function index($i = '')
     {
-        $view['version']   = version_compare(PHP_VERSION, '8.2.0', '>=') ? 'check-lg' : 'x-lg';
+        $view['version']   = version_compare(PHP_VERSION, '8.1.0', '>=') ? 'check-lg' : 'x-lg';
         $view['pdo']       = extension_loaded('pdo') ? 'check-lg' : 'x-lg';
         $view['pdo_mysql'] = extension_loaded('pdo_mysql') ? 'check-lg' : 'x-lg';
         $view['gd']        = extension_loaded('gd') ? 'check-lg' : 'x-lg';

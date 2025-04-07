@@ -3,7 +3,7 @@
 // +----------------------------------------------------------------------
 // | ThinkPHP [ WE CAN DO IT JUST THINK ]
 // +----------------------------------------------------------------------
-// | Copyright (c) 2006~2025 http://thinkphp.cn All rights reserved.
+// | Copyright (c) 2006~2023 http://thinkphp.cn All rights reserved.
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
@@ -13,7 +13,7 @@
 namespace think\model\relation;
 
 use Closure;
-use think\model\contract\Modelable as Model;
+use think\Model;
 
 /**
  * 远程一对一关联类.
@@ -39,6 +39,7 @@ class HasOneThrough extends HasManyThrough
         $relationModel = $this->query->relation($subRelation)->find();
 
         if ($relationModel) {
+            $relationModel->setParent(clone $this->parent);
         } else {
             $default = $this->query->getOptions('default_model');
             $relationModel = $this->getDefaultModel($default);
@@ -87,6 +88,8 @@ class HasOneThrough extends HasManyThrough
                     $relationModel = $defaultModel;
                 } else {
                     $relationModel = $data[$result->$localKey];
+                    $relationModel->setParent(clone $result);
+                    $relationModel->exists(true);
                 }
 
                 // 设置关联属性
@@ -123,6 +126,8 @@ class HasOneThrough extends HasManyThrough
             $relationModel = $this->getDefaultModel($default);
         } else {
             $relationModel = $data[$result->$localKey];
+            $relationModel->setParent(clone $result);
+            $relationModel->exists(true);
         }
 
         $result->setRelation($relation, $relationModel);
@@ -156,7 +161,7 @@ class HasOneThrough extends HasManyThrough
         // 组装模型数据
         return array_map(function ($key) use ($list) {
             $set = $list->where($this->throughKey, '=', $key)->first();
-            return $set ?: null;
+            return $set ? clone $set : null;
         }, $keys);
     }
 }

@@ -3,7 +3,7 @@
 // +----------------------------------------------------------------------
 // | ThinkPHP [ WE CAN DO IT JUST THINK ]
 // +----------------------------------------------------------------------
-// | Copyright (c) 2006~2025 http://thinkphp.cn All rights reserved.
+// | Copyright (c) 2006~2023 http://thinkphp.cn All rights reserved.
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
@@ -17,7 +17,7 @@ use Closure;
 use think\db\exception\DbException as Exception;
 use think\db\Query;
 use think\helper\Str;
-use think\model\contract\Modelable as Model;
+use think\Model;
 use think\model\Relation;
 
 /**
@@ -105,7 +105,13 @@ class MorphTo extends Relation
         // 主键数据
         $pk = $this->parent->$morphKey;
 
-        return class_exists($model) ? $this->buildQuery((new $model())->relation($subRelation))->find($pk) : null;
+        $relationModel = class_exists($model) ? $this->buildQuery((new $model())->relation($subRelation))->find($pk) : null;
+
+        if ($relationModel) {
+            $relationModel->setParent(clone $this->parent);
+        }
+
+        return $relationModel;
     }
 
     /**
@@ -134,29 +140,27 @@ class MorphTo extends Relation
      *
      * @return Query
      */
-    public function hasWhere($where = [], $fields = null, string $joinType = '', ?Query $query = null, string $logic = '')
+    public function hasWhere($where = [], $fields = null, string $joinType = '', ?Query $query = null)
     {
-        $model = Str::snake(class_basename($this->parent));
+        $alias = class_basename($this->parent);
         $types = $this->parent->distinct()->column($this->morphType);
-        $query = $query ?: $this->parent->getQuery();
-        $alias = $query->getAlias() ?: $model;
+        $query = $query ?: $this->parent->db();
 
         return $query->alias($alias)
-            ->where(function (Query $query) use ($types, $where, $alias, $logic) {
+            ->where(function (Query $query) use ($types, $where, $alias) {
                 foreach ($types as $type) {
                     if ($type) {
-                        $query->whereExists(function (Query $query) use ($type, $where, $alias, $logic) {
+                        $query->whereExists(function (Query $query) use ($type, $where, $alias) {
                             $class = $this->parseModel($type);
                             /** @var Model $model */
                             $model = new $class();
 
                             $table = $model->getTable();
-                            $logic = 'OR' == $logic ? 'whereOr' : 'where';
                             $query
                                 ->table($table)
                                 ->where($alias . '.' . $this->morphType, $type)
-                                ->whereColumn($alias . '.' . $this->morphKey, $table . '.' . $model->getPk())
-                                ->$logic($where);
+                                ->whereRaw("`{$alias}`.`{$this->morphKey}`=`{$table}`.`{$model->getPk()}`")
+                                ->where($where);
                         }, 'OR');
                     }
                 }
@@ -267,6 +271,8 @@ class MorphTo extends Relation
                             $relationModel = null;
                         } else {
                             $relationModel = $data[$result->$morphKey];
+                            $relationModel->setParent(clone $result);
+                            $relationModel->exists(true);
                         }
 
                         $result->setRelation($relation, $relationModel);
@@ -330,6 +336,11 @@ class MorphTo extends Relation
             $data = (new $model())->with($subRelation)
                 ->cache($cache[0] ?? false, $cache[1] ?? null, $cache[2] ?? null)
                 ->find($pk);
+
+            if ($data) {
+                $data->setParent(clone $result);
+                $data->exists(true);
+            }
         }
 
         $result->setRelation($relation, $data ?: null);
@@ -349,8 +360,8 @@ class MorphTo extends Relation
         $morphType  = $this->morphType;
         $pk         = $model->getPk();
 
-        $this->parent->set($morphKey, $model->$pk);
-        $this->parent->set($morphType, $type ?: get_class($model));
+        $this->parent->setAttr($morphKey, $model->$pk);
+        $this->parent->setAttr($morphType, $type ?: get_class($model));
         $this->parent->save();
 
         return $this->parent->setRelation($this->relation, $model);
@@ -366,8 +377,8 @@ class MorphTo extends Relation
         $morphKey   = $this->morphKey;
         $morphType  = $this->morphType;
 
-        $this->parent->set($morphKey, null);
-        $this->parent->set($morphType, null);
+        $this->parent->setAttr($morphKey, null);
+        $this->parent->setAttr($morphType, null);
         $this->parent->save();
 
         return $this->parent->setRelation($this->relation, null);
