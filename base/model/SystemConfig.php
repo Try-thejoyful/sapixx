@@ -13,6 +13,9 @@ use base\BaseModel;
 
 class SystemConfig extends BaseModel
 {
+    protected $json = ['config'];
+    protected $jsonAssoc = true;
+    protected $autoWriteTimestamp = true;
 
     /**
      * 获取配置参数
