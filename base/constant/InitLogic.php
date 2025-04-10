@@ -22,7 +22,7 @@ use base\logic\Upload;
 class InitLogic extends Service
 {
     //快速绑定
-    public $bind = [
+    public array $bind = [
         'wechat'  => Wechat::class, //微信服务
         'wepay'   => Wepay::class, //微信支付
         'sms'     => Sms::class, //短信服务

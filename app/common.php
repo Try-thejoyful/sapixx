@@ -23,7 +23,7 @@ use Ramsey\Uuid\Uuid;
 function eventer(string $event, string $appname, $param = null)
 {
     $class = ucfirst($event);
-    $namespace = isset(array_flip(SYSAPP)[$appname]) ? "platform\\{$class}\\event\\{$event}" : "app\\{$appname}\\event\\{$class}";
+    $namespace = isset(array_flip(SYSAPP)[$appname]) ? "platform\\$class\\event\\$event" : "app\\$appname\\event\\$class";
     if(class_exists($namespace)) {
         Event::listen($event, $namespace);
         return Event::trigger($event, $param);
@@ -33,12 +33,12 @@ function eventer(string $event, string $appname, $param = null)
 
 /**
  * 接口参数返回
- * @param array $var  返回的数据
- * @param string|array  $msg  返回提示语,如果是数组就自动代替未返回的参数
  * @param integer $code 状态码 200
+ * @param array|string $msg 返回提示语,如果是数组就自动代替未返回的参数
+ * @param array $data
  * @return \think\response\Json
  */
-function exitjson(int $code = 200, $msg = '', $data = [])
+function exitjson(int $code = 200, array|string $msg = '', array $data = [])
 {
     $response = Response::create(apidata($code, $msg, $data), 'json', 200);
     throw new think\exception\HttpResponseException($response);
@@ -65,7 +65,7 @@ function enjson(int $code = 200, $msg = '', $data = [])
  */
 function api(string $version = 'v1.0', string $url = '', array $vars = [], $domain = true): string
 {
-    if($version != 'service' && !preg_match('/(^[v]\d{1}?(\.(0|[1-9]\d?)){1,2}$)/', $version)) {
+    if($version != 'service' && !preg_match('/(^v\d(\.(0|[1-9]\d?)){1,2}$)/', $version)) {
         abort(403, $version.' APIVersion Rules Error');
     }
     $domain = config('api.api_sub_domain') ?: $domain;
@@ -188,26 +188,14 @@ function uuid(int $type = 0, $number = false, $data = '')
         $snowflake = new Godruoyi\Snowflake\Snowflake();
         return $data.$snowflake->id();
     }
-    switch ($type) {
-        case 1: //基于时间
-            $uuid = Uuid::uuid1();
-            break;
-        case 2:  //随机
-            $uuid = Uuid::uuid4();
-            break;
-        case 3:  //基于主机ID、序列号
-            $uuid = Uuid::uuid6();
-            break;
-        case 4: //基于散列的MD5(不建议加密敏感数据)
-            $uuid = Uuid::uuid3(Uuid::NAMESPACE_DNS, $data);
-            break;
-        case 5: //基于SHA1(不建议加密敏感数据)
-            $uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $data);
-            break;
-        default:
-            $uuid = Uuid::uuid7();
-            break;
-    }
+    $uuid = match ($type) {
+        1 => Uuid::uuid1(),
+        2 => Uuid::uuid4(),
+        3 => Uuid::uuid6(),
+        4 => Uuid::uuid3(Uuid::NAMESPACE_DNS, $data),
+        5 => Uuid::uuid5(Uuid::NAMESPACE_DNS, $data),
+        default => Uuid::uuid7(),
+    };
     return $number ? $uuid->getInteger()->toString() : $uuid->toString();
 }
 
@@ -230,15 +218,15 @@ function idcode($id, bool $operation = true, int $length = 6)
 
 /**
  * 接口参数返回
- * @param mixed   $var  返回的数据
- * @param string  $msg  返回提示语,如果是数组就自动代替未返回的参数
+ * @param array $var  返回的数据
+ * @param string|array|object $msg 返回提示语,如果是数组就自动代替未返回的参数
  * @param integer $code 状态码 200
  * @return array
  */
-function apidata(int $code = 200, $msg = '', $var = [])
+function apidata(int $code = 200, string|array|object $msg = '', array $var = [])
 {
     $message  = Config::get('code');
-    $error = $message[(int)$code] ?? $message[10001];
+    $error = $message[$code] ?? $message[10001];
     if (is_array($msg) || is_object($msg)) {
         $var = $msg;
         $data['message'] = $error;

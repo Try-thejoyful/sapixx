@@ -246,7 +246,7 @@ class InitRoute
       */
     protected function checkApi(): bool
     {
-        if (empty($this->version) || !preg_match('/((^([a-zA-Z]*)$)|(^[v]\d{1}?(\.(0|[1-9]\d?)){1,2})$)/', $this->version)) {
+        if (empty($this->version) || !preg_match('/((^([a-zA-Z]*)$)|(^v\d(\.(0|[1-9]\d?)){1,2})$)/', $this->version)) {
             exitjson(403, 'APIVersion Rules Error');
         }
         return true;
@@ -256,7 +256,7 @@ class InitRoute
      * 1、检查是否已经正常安装系统
      * 2、检查API是否配置独立域名
      */
-    private function checkSystem()
+    private function checkSystem(): void
     {
         //检查是否已经正常安装系统
         if (!file_exists(PATH_STORAGE.DS."install.lock")) {
@@ -276,7 +276,7 @@ class InitRoute
     /**
      * 载入应用独立资源包
      */
-    private function LoadAppComposer()
+    private function LoadAppComposer(): void
     {
         $autoLoadFile = $this->app->getAppPath().$this->composer.'vendor'.DS.'autoload.php';
         if(file_exists($autoLoadFile)) {

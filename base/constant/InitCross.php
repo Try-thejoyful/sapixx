@@ -21,9 +21,9 @@ use think\facade\Session;
  */
 class InitCross
 {
-    protected $cookieDomain;
+    protected mixed $cookieDomain;
 
-    protected $header = [
+    protected array $header = [
         'Access-Control-Allow-Credentials' => 'true',
         'Access-Control-Max-Age'           => 1800,
         'Access-Control-Allow-Methods'     => 'GET, POST, PATCH, PUT, DELETE, OPTIONS',
@@ -40,10 +40,10 @@ class InitCross
      * @access public
      * @param Request $request
      * @param Closure $next
-     * @param array   $header
+     * @param array|null $header
      * @return Response
      */
-    public function handle($request, Closure $next, ?array $header = []): Response
+    public function handle(Request $request, Closure $next, ?array $header = []): Response
     {
         $header = !empty($header) ? array_merge($this->header, $header) : $this->header;
         //跨域问题

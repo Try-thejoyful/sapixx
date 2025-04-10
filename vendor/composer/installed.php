@@ -605,9 +605,9 @@
             'dev_requirement' => false,
         ),
         'topthink/think-helper' => array(
-            'pretty_version' => 'v3.1.10',
-            'version' => '3.1.10.0',
-            'reference' => 'ac66cc0859a12cd5d73258f50f338aadc95e9b46',
+            'pretty_version' => 'v3.1.11',
+            'version' => '3.1.11.0',
+            'reference' => '1d6ada9b9f3130046bf6922fe1bd159c8d88a33c',
             'type' => 'library',
             'install_path' => __DIR__ . '/../topthink/think-helper',
             'aliases' => array(),

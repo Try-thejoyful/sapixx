@@ -16,7 +16,7 @@ class SystemAdmin extends BaseModel
     /**
      * 添加或编辑用户
      * @param  array 数据
-     * @return bool
+     * @return SystemAdmin|bool
      */
     public static function updateUser($param)
     {
@@ -39,7 +39,6 @@ class SystemAdmin extends BaseModel
     /**
      * 判断登录用户
      * @access public
-     * @return bool
      */
     public static function login($param)
     {

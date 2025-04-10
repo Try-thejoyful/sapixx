@@ -20,36 +20,36 @@ class InitApp
      * 系统版本
      * @var string
      */
-    protected $version = 'v2.7.0';
+    protected string $version = 'v2.7.0';
 
     /**
      * 应用名称
      * @var string
      */
-    protected $sysname = 'SAPI++';
+    protected string $sysname = 'SAPI++';
 
     /**
      * SAPI++服务中心与应用互联(改变后将没办法检查版本、升级和跨平台应用互联服务)
      * @var string
      */
-    protected $baseuri = 'https://www.apixx.cn';
+    protected string $baseuri = 'https://www.apixx.cn';
 
     /**
      * 系统应用
      * @var array
      */
-    protected $sysapp    = ['admin','tenant','apis','install','index','cloud'];
+    protected array $sysapp    = ['admin','tenant','apis','install','index','cloud'];
 
     /**
      * 禁止应用名称
      * @var array
      */
-    protected $forbidden = ['admin','tenant','apis','install','web','api','plugin'];
+    protected array $forbidden = ['admin','tenant','apis','install','web','api','plugin'];
 
     /**
      * 初始化行为入口
      */
-    public function handle()
+    public function handle(): void
     {
         // 初始化系统常量
         $this->initPathConst();
@@ -60,7 +60,7 @@ class InitApp
     /**
      * 初始化路径常量
      */
-    private function initPathConst()
+    private function initPathConst(): void
     {
         defined('DS') or define('DS', DIRECTORY_SEPARATOR);
         defined('PATH_TOOT') or define('PATH_TOOT', root_path());
@@ -86,7 +86,7 @@ class InitApp
     /**
      * 调试模式缓存
      */
-    private function initDebugEnv()
+    private function initDebugEnv(): void
     {
         if (IS_DEBUG) {
             ini_set('display_errors', 'On');
