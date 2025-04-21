@@ -21,7 +21,7 @@ class Store extends Common
     public function index()
     {
         $view['breadcrumb'] = [['name'=>'应用商店','icon' => 'bag-plus','url' => (string)url('store/index')],['name' => '应用列表']];
-        $view['list'] = SystemApp::where(['is_lock' => 0])->order('sort asc,id desc')->paginate($this->setPage(12));
+        $view['list'] = SystemApp::where(['is_lock' => 0])->append(['config'])->order('sort asc,id desc')->paginate($this->setPage(9));
         return view()->assign($view);
     }
 

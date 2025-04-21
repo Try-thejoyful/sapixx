@@ -3,7 +3,7 @@
 <div class="card">
     <div class="card-header">
         <div class="cols">
-            <div class="col"><a href="{:url('apps/add')}" class="btn" primary>开通应用</a></div>
+            <div class="col"><a href="{:url('apps/add')}" class="btn win" primary>开通应用</a></div>
             <div class="col col-auto">
                 <form action="{:url('apps/index',['types' => $Request.param.types])}" class="input-group">
                     <input name="keyword" type="text" class="form-input" value="{$Request.param.keyword}" placeholder="应用名称或手机号">
@@ -16,64 +16,47 @@
             </div>
         </div>
     </div>
-    <div class="card-body">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>应用名称</th>
-                    <th class="w140">租户</th>
-                    <th class="w70">状态</th>
-                    <th class="w100">到期时间</th>
-                    <th class="w120">创建时间</th>
-                    <th class="w100">更新时间</th>
-                    <th class="w40">设置</th>
-                </tr>
-            </thead>
-            <tbody>
-                {foreach $list as $rs}
-                <tr>
-                    <td>
-                        <div class="tile tile-centered">
-                            <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$rs.logo}"></div>
-                            <div class="tile-content">
-                                <div class="text-dark">{$rs.title}</div>
-                                <div class="text-gray">{$rs.about??''}</div>
-                            </div>
-                            {if !$rs.is_lock}
-                            <div class="tile-action">
-                                <a class="btn tips tips-left" data-tips="租户中心" outline primary icon href="{:url('apps/toTanent',['id' => $rs->id])}" target="_blank">
-                                    <i class="icon bi-arrows-angle-expand"></i>
-                                </a>
-                            </div>
-                            {/if}
-                        </div>
-                    </td>
-                    <td>
-                        <a class="tile" href="{:url('tenant/details',['id' => $rs->tenant_id])}">
-                            <div class="tile-content">
-                                <p>{$rs.tenant.username}</p>
-                                <p><i class="bi bi-phone"></i> {$rs.tenant.phone_id}</p>
-                            </div>
-                        </a>
-                    </td>
-                    <td><a class="act status status-{$rs.is_lock?'':'success'}" href="{:url('apps/islock',['id'=>$rs.id])}" title="过期/解锁">{$rs.is_lock?'锁定':'正常'}</a></td>
-                    <td>{$rs.end_time|date='Y-m-d'}</td>
-                    <td>{$rs.create_time|date='Y-m-d H:i'}</td>
-                    <td>{$rs.update_time|date='Y-m-d'}</td>
-                    <td><a class="link win" href="{:url('apps/edit',['id'=>$rs.id])}">编辑</a></td> 
-                </tr>
-                {/foreach}
-            </tbody>
-        </table>
-    </div>
-    <div class="{$list->hasPages()?'card-footer':'d-hide'}">{$list|raw}</div>
 </div>
+<div class="cols mt-8">
+    {foreach $list as $key => $rs}
+    <div class="col col-3 col-xl-6 col-sm-12 pb-16" >
+        <div class="card" >
+            <div class="card-header p-relative">
+                <div class="tile">
+                    <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$rs.logo}"></div>
+                    <div class="tile-content">
+                        <div class="tile-title text-bold">{$rs.title??''} </div>
+                        <div class="tile-subtitle h40">{$rs.about??''}</div>
+                    </div>
+                    <div class="tile-action btn-group">
+                        <a outline primary icon class="btn btn-sm win" href="{:url('apps/edit',['id'=>$rs.id])}"> <i class="icon bi-pencil"></i></a>
+                        <a outline primary icon class="btn btn-sm" href="{:url('apps/toTanent',['id' => $rs->id])}" target="_blank"><i class="icon bi-arrows-angle-expand"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="list">
+                    <li class="list-item">有效期限<span class="ml-16 mr-8 tag">{$rs.create_time|date='Y-m-d'}</span> - <span class="tag ml-8">{$rs.end_time|date='Y-m-d'}</span></li>
+                    <li class="list-item">所属租户<a class="ml-16" href="{:url('tenant/details',['id' => $rs->tenant_id])}"><i class="icon bi-person"></i>{$rs.tenant.phone_id}</a></li>
+                    <li class="list-item">应用状态<a class="ml-16 act status status-{$rs.is_lock?'':'success'}" href="{:url('apps/islock',['id'=>$rs.id])}" title="过期/解锁">{$rs.is_lock?'锁定':'正常'}</a></li>
+                </div>
+            </div>
+        </div> 
+    </div>
+    {/foreach}
+</div>
+<div class="{$list->hasPages()?'card-footer':'d-hide'}">{$list|raw}</div>
 {/block}
 {block name="js"}
 <script type="text/javascript">
 Do('base',function(){
-    $('.act').actUrl({is_delete:true,text:'确认改变当前状态?'})
+    $('.act').actUrl({text:'确认改变当前状态?'})
     $('.win').win({reload:true})
 })
 </script>
+{/block}
+{block name="style"}
+<style type="text/css">
+    .tile-subtitle{overflow: hidden;}
+</style>
 {/block}
