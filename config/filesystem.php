@@ -14,7 +14,7 @@ return [
         //安全路径
         'local'  => [
             'type' => 'local',
-            'root' => app()->getRuntimePath() . 'storage',
+            'root' => app()->getRootPath() . 'private',
         ],
 
         //本地储存,不建议修改
