@@ -275,8 +275,10 @@ class Apps extends Common
         if(!Dir::isDirs(PATH_STORAGE)) {
             return enjson(0, '目录Private无写权限,请联系你的服务商');
         }
-        //保存目录(如果没有权限自动创建)
-        $storage = PATH_STORAGE.$this->request->app->appname.DS.idcode($this->request->apps->id, false).DS;
+        //应用ID
+        $client_id = idcode($this->request->apps->id,false).DS;
+        //证书目录(如果没有权限自动创建)
+        $storage = PATH_STORAGE.DS.$this->request->app->appname.DS.$client_id; 
         if(!Dir::isDirs($storage)) {
             Dir::mkDirs($storage);
         }
@@ -296,11 +298,12 @@ class Apps extends Common
         }
         $data = $response['data'][0];
         $ciphertext = Sign::decryptCiphertext($data, $setting['secret_key']);
-        $cert = $storage.$data['serial_no'].'.pem';
-        if(!Dir::fileBody($cert, $ciphertext)) {
+        //保存证书
+        $serial_no = $data['serial_no'].'.pem';
+        if(!Dir::fileBody($storage.$serial_no, $ciphertext)) {
             return enjson(0, '平台正式保存失败,请查看Private是否有写权限');
         }
-        $config['platform_certs'] = str_replace('\\', '/', substr($cert, strlen(PATH_STORAGE)));
+        $config['platform_certs'] = DS.$this->request->app->appname.DS.$client_id.$serial_no;
         $config['serial_no']      = $data['serial_no'];
         $rel->config = $config;
         $rel->save();

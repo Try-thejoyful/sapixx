@@ -28,7 +28,7 @@ class WepayCertDownload extends Command
     protected function execute(Input $input, Output $output)
     {
         try {
-            $name = trim($input->getArgument('name'));
+            $name = trim($input->getArgument('name')??'');
             $config = $name ? Config::get('config.wechat_sp') : Config::get('config.wechat_pay');
             if (strlen($config['secretv3']) != 32) {
                 $output->writeln("无效的ApiV3Key，长度应为32个字节");
@@ -46,7 +46,7 @@ class WepayCertDownload extends Command
                 $output->writeln("目录 Private 无写权限");
                 die;
             }
-            $storage = PATH_STORAGE.DS.'base'.DS;
+            $storage = PATH_STORAGE.DS.'base'.DS.($name ? 'wechatsp' : 'wechatpay').DS;
             if(!Dir::isDirs($storage)) {
                 Dir::mkDirs($storage);
             }
