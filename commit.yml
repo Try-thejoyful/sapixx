@@ -2,13 +2,37 @@
 branches: {
   }
 fileChange:
-  /config:
-    newFile: !uuid '28519d546cda2458356f81276ae4aead872d243f'
-    oldFile: !uuid 'ed083fe239f1e8893682e321f4388bca3849541d'
-  /config/filesystem.php:
-    newFile: !uuid 'df87035708534a6f56a288418a78d449d08f702d'
-    oldFile: !uuid '8615ca668cde663aab7934920d567f4ee2ed3dc2'
-gitCommitId: !uuid 'f3dc8e21924843f767163f4ac4adbe79c8f91725'
+  /base:
+    newFile: !uuid 'f750accc8dae1e0122fe9b403a1a804a56be5a5e'
+    oldFile: !uuid '1b0141c6bc117cf1da6a59498029684feba9dcea'
+  /base/app:
+    newFile: !uuid '1b46d176c9ee6d2ea66da5e5507e11625ccabbb4'
+    oldFile: !uuid 'a58758aa09ac8d2d3cc10eae7dcffb6641a676ff'
+  /base/app/tenant:
+    newFile: !uuid 'bdc0730973009e71f807c47e4888c64b36785012'
+    oldFile: !uuid '201f8e887b1ffcb92db83a564e99c2ed062b590e'
+  /base/app/tenant/controller:
+    newFile: !uuid '59326f25ffe70b95802c6b7c61fb1732c8068a9c'
+    oldFile: !uuid '43a93c77a8624bcc55f0abbba0cbd7c7cee3ae6b'
+  /base/app/tenant/controller/Apps.php:
+    newFile: !uuid 'a68c9cbf1e99fed2df9b11f9abff92f36becd08b'
+    oldFile: !uuid '0ece2378fa3c4d7775ca300b7272609d6823ba6f'
+  /base/app/tenant/view:
+    newFile: !uuid '58e375c7c516da3aa17947d9680a5e9d43d4f515'
+    oldFile: !uuid '0e59da635a29513ac6cbbe58c94f435a240576bd'
+  /base/app/tenant/view/apps:
+    newFile: !uuid '165db35090d22de602c5be0c202d8ad9819fcdc2'
+    oldFile: !uuid '07754bfd523bb87c385e2f5aa85cae63346b74c8'
+  /base/app/tenant/view/apps/config_wechat_sp.html:
+    newFile: !uuid '5c435f90da4b1af996c1aa0bd5f232f162ec9ef4'
+    oldFile: !uuid 'e19453c7523f3fe1e66fb085ecef93fd23b1e951'
+  /base/command:
+    newFile: !uuid 'f9f95058fd937fc2d8810594625189ef22b0ccd1'
+    oldFile: !uuid '6e61e0f03c2c40544ffa6eca5f4920ea45b8e527'
+  /base/command/WepayCertDownload.php:
+    newFile: !uuid '84e77f5402af11e722e6201d71e7519c8df13e83'
+    oldFile: !uuid 'b592aef8973a633f78a7c1ca00cb2ac9090f81c3'
+gitCommitId: !uuid '0a07f7359e2bc04e1bbe5c01a9e16d003a055728'
 renames: {
   }
-revisionId: 472
+revisionId: 473
