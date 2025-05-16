@@ -65,7 +65,7 @@ class SystemUser extends BaseModel
     //用户昵称
     public function getNicknameAttr($value)
     {
-        return $value ?: '匿名用户';
+        return $value ?: '匿名';
     }
 
     //绑定手机号别名
