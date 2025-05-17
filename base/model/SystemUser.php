@@ -55,17 +55,17 @@ class SystemUser extends BaseModel
             }
         }
     }
-
+    
     //用户头像
-    public function getFaceAttr($value)
+    public function getAsFaceAttr($value,$data)
     {
-        return $value ?: DOMAIN.'common/img/nickname.png';
+        return $data['face'] ?: DOMAIN.'common/img/nickname.png';
     }
 
     //用户昵称
-    public function getNicknameAttr($value)
+    public function getAsNicknameAttr($value, $data)
     {
-        return $value ?: '匿名';
+        return $data['nickname'] ?: '匿名';
     }
 
     //绑定手机号别名

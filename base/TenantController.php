@@ -55,7 +55,7 @@ class TenantController extends BaseController
         if(IS_AJAX) {
             $keyword = $this->request->param('keyword/s');
             $page    = $this->request->param('page/d', 1);
-            $list = SystemUser::apps()->withSearch(['keyword'], ['keyword' => $keyword])->where(['is_delete' => 0,'is_lock'=> 0])->field(['id','apps_id','invite_code','face','nickname','phone'])->append(['as_phone'])->page($page, 10)->select();
+            $list = SystemUser::apps()->withSearch(['keyword'], ['keyword' => $keyword])->where(['is_delete' => 0,'is_lock'=> 0])->field(['id','apps_id','invite_code','face','nickname','phone'])->append(['as_face','as_nickname','as_phone'])->page($page, 10)->select();
             return enjson(200, $list->toArray());
         }
     }

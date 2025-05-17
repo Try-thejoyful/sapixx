@@ -42,7 +42,6 @@ class Weapp extends ApiController
 
     /**
      * 绑定微信手机号
-     * @return void
      */
     public function bindPhone(){
         if (IS_POST) {
@@ -67,7 +66,6 @@ class Weapp extends ApiController
 
      /**
      * 获取绑定手机验证码
-     * @return void
      */
     public function getPhoneSms(){
         if (IS_POST) {

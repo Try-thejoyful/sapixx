@@ -6,10 +6,7 @@
  * @author pillar<ltmn@qq.com>
  * 基础模型
  */
-
 namespace base;
-
-use think\Request;
 
 class BaseModel extends \think\Model
 {
@@ -18,7 +15,6 @@ class BaseModel extends \think\Model
      * @param  integer $id  条件ID
      * @param  integer $sort  排序字段
      * @param  string  $field
-     * @return json
      */
     public function sort(int $id, int $sort = 0, $field = 'sort')
     {
@@ -39,7 +35,6 @@ class BaseModel extends \think\Model
      * 字段状态修改器
      * @param  integer $id    条件ID
      * @param  string  $field 状态字段名
-     * @return json
      */
     public function state(int $id, string $field = 'state')
     {
@@ -63,6 +58,6 @@ class BaseModel extends \think\Model
      */
     public function user()
     {
-        return $this->hasOne('base\model\SystemUser', 'id', 'uid')->field(['id','apps_id','invite_code','phone','nickname','face'])->append(['as_phone']);
+        return $this->hasOne('base\model\SystemUser', 'id', 'uid')->field(['id','apps_id','invite_code','phone','nickname','face'])->append(['as_face','as_nickname','as_phone']);
     }
 }

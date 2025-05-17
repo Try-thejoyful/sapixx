@@ -59,7 +59,7 @@ class User extends Common
         } else {
             $keyword = $this->request->param('keyword/s');
             $page    = $this->request->param('page/d', 1);
-            $view['list']    = SystemUser::apps()->withSearch(['keyword'], ['keyword' => $keyword])->where(['is_delete' => 0,'is_lock'=> 0])->append(['as_phone'])->page($page, 6)->select();
+            $view['list']    = SystemUser::apps()->withSearch(['keyword'], ['keyword' => $keyword])->where(['is_delete' => 0,'is_lock'=> 0])->append(['as_face','as_nickname','as_phone'])->page($page, 6)->select();
             $view['keyword'] = $keyword;
             return view()->assign($view);
         }
@@ -94,7 +94,7 @@ class User extends Common
             return enjson(200);
         } else {
             $id = $this->request->param('id/d');
-            $view['info'] = SystemUser::where(['id' => $id])->apps()->append(['as_phone'])->find();
+            $view['info'] = SystemUser::where(['id' => $id])->apps()->append(['as_face','as_nickname','as_phone'])->find();
             return view()->assign($view);
         }
     }
