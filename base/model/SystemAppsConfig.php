@@ -15,7 +15,7 @@ class SystemAppsConfig extends BaseModel
 {
     protected $json      = ['config'];
     protected $jsonAssoc = true;
-
+    protected $autoWriteTimestamp = true;
     /**
      * 发布状态
      */

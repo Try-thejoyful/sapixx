@@ -21,7 +21,7 @@ class Login extends ApiController
 
     /**
     * 小程序登录接口
-    * @return void
+    * @return \think\response\Json
     */
     public function weapp()
     {
