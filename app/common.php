@@ -41,8 +41,13 @@ function eventer(string $event, string $appname, mixed $param = null): array
  */
 function exitjson(int $code = 200, array|string $msg = '', array $data = []): Json
 {
-    $response = Response::create(apidata($code, $msg, $data), 'json', 200);
-    throw new think\exception\HttpResponseException($response);
+    header('Content-Type: application/json; charset=utf-8');
+    $json = json_encode(apidata($code, $msg, $data), JSON_UNESCAPED_UNICODE);
+    if ($json === false) {
+        $json = json_encode(apidata(10001,'JSON编码失败',$data), JSON_UNESCAPED_UNICODE);
+    }
+    echo $json;
+    exit;
 }
 
 /**

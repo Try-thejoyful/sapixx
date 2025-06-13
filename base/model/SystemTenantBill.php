@@ -32,6 +32,6 @@ class SystemTenantBill extends BaseModel
      */
     public function getTypesAttr($value, $data)
     {
-        return $data['money'] ? '充值' : '消费';
+        return $data['money'] > 0 ? '充值' : '消费';
     }
 }
