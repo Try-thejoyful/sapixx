@@ -67,7 +67,7 @@
             return false;
         }
         $(this).attr("disabled","disabled");
-        var options = $.extend({ confirm: true, post: false, param: {}, content: '确认操作', text: '此修改将不可逆' },options);
+        var options = $.extend({ confirm: true, post: false, param: {}, content: '确认操作', text: '点击确认执行此操作' },options);
         let uri = options.hasOwnProperty('uri')?options.uri:(!!$(this).attr("url")?$(this).attr("url"):$(this).attr("href"))
         if (uri == 'undefined') {
             $(this).removeAttr("disabled"); 
