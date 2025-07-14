@@ -21,8 +21,8 @@ class Wepay extends Service
     protected $api;
     protected $wechat_sp; //服务商配置
     protected $config; //商户号配置
-    protected $type       = 'tencent'; //支付终端(admin是平台充值,不走服务商)
-    protected $data       = [];
+    protected $type = 'tencent'; //支付终端(admin是平台充值,不走服务商)
+    protected $data = [];
 
     public const V3_URI_PREFIXES = [
         '/v3/',
@@ -33,86 +33,86 @@ class Wepay extends Service
 
     public function __construct(Request $request)
     {
-        $this->request  = $request;
+        $this->request = $request;
     }
 
     /**
-    * 读取配置
-    * @return void
-    */
+     * 读取配置
+     * @return $this
+     */
     private function getClient()
     {
         try {
             $this->wechat_sp = false;
-            if($this->type  == 'admin') {
-                $this->config = (object)Config::get('config.wechat_pay');
+            if ($this->type == 'admin') {
+                $this->config = (object) Config::get('config.wechat_pay');
                 $this->config->is_platform_psp = 0;
                 $this->config->is_psp = 0;
             } else {
                 //读取支付配置
-                $result  = SystemAppsConfig::where(['title' => 'wechatpay'])->field('config,title')->apps()->find();
-                if(empty($result)) {
+                $result = SystemAppsConfig::where(['title' => 'wechatpay'])->field('config,title')->apps()->find();
+                if (empty($result)) {
                     abort(11001, 'API微信接入配置有误');
                 }
-                $this->config = (object)$result->config;
+                $this->config = (object) $result->config;
                 //微信支付OPENID读取
-                if($this->request->user) {
+                if ($this->request->user) {
                     //默认赋值,V3不需要后面用unset删除
                     $this->data['openid'] = $this->request->user->client->login_id;
                     //判断直连还是服务商
-                    if($this->config->is_psp == 0 && $this->config->is_platform_psp == 0) {
+                    if ($this->config->is_psp == 0 && $this->config->is_platform_psp == 0) {
                         $this->data['payer']['openid'] = $this->data['openid'];  //直链
                     } else {
                         $this->data['payer']['sub_openid'] = $this->data['openid'];   //服务商
                     }
                 }
                 //平台服务商
-                if($this->config->is_platform_psp == 1) {
-                    $this->wechat_sp = (object)Config::get('config.wechat_sp');
+                if ($this->config->is_platform_psp == 1) {
+                    $this->wechat_sp = (object) Config::get('config.wechat_sp');
                 }
                 //自助服务商
-                if($this->config->is_psp == 1) {
+                if ($this->config->is_psp == 1) {
                     $wechatsp = SystemAppsConfig::where(['title' => 'wechatsp'])->field('config')->apps()->find();
-                    if(empty($wechatsp)) {
+                    if (empty($wechatsp)) {
                         abort(11001, '微信支付服务商配置错误');
                     }
-                    $this->wechat_sp = (object)$wechatsp->config;
+                    $this->wechat_sp = (object) $wechatsp->config;
                 }
             }
             return $this;
         } catch (\Exception $e) {
-            exitjson(10001, $e->getMessage());
+            abort(11001, $e->getMessage());
         }
     }
 
     /**
      * 实例化对象并写入配置
-     * @return void
+     * @return $this
      */
     private function setConfig()
     {
         //判断是否服务商
-        if($this->wechat_sp) {
+        if ($this->wechat_sp) {
             $wechatpay = $this->wechat_sp;
         } else {
             $wechatpay = $this->config;
         }
         $config = [
-            'mch_id'         => $wechatpay->mchid,
-            'v2_secret_key'  => $wechatpay->secret,  //V2
-            'secret_key'     => $wechatpay->secretv3 //V3
+            'mch_id' => $wechatpay->mchid,
+            'v2_secret_key' => $wechatpay->secret,  //V2
+            'secret_key' => $wechatpay->secretv3 //V3
         ];
         //在非系统下
-        $this->config->certkey        = $wechatpay->certkey ? PATH_STORAGE.$wechatpay->certkey : '';
-        $this->config->cert           = $wechatpay->cert ? PATH_STORAGE.$wechatpay->cert : '';
-        $this->config->platform_certs = $wechatpay->platform_certs ? PATH_STORAGE.$wechatpay->platform_certs : '';
-        if(file_exists($this->config->certkey)) {
+        $this->config->certkey = $wechatpay->certkey ? PATH_STORAGE . $wechatpay->certkey : '';
+        $this->config->cert = $wechatpay->cert ? PATH_STORAGE . $wechatpay->cert : '';
+        $this->config->platform_certs = $wechatpay->platform_certs ? PATH_STORAGE . $wechatpay->platform_certs : '';
+        if (file_exists($this->config->certkey)) {
             $config['private_key'] = $this->config->certkey;
         }
-        if(file_exists($this->config->cert)) {
+        if (file_exists($this->config->cert)) {
             $config['certificate'] = $this->config->cert;
         }
-        if(file_exists($this->config->platform_certs)) {
+        if (file_exists($this->config->platform_certs)) {
             $config['platform_certs'][] = $this->config->platform_certs;
         }
         $config['http']['throw'] = false;
@@ -122,7 +122,7 @@ class Wepay extends Service
 
     /**
      *  支付终端
-     * @return void
+     * @return $this
      */
     public function client($type = 'admin')
     {
@@ -132,7 +132,7 @@ class Wepay extends Service
 
     /**
      * 返回实例
-     * @return void
+     * @return \EasyWeChat\Pay\Application
      */
     public function new()
     {
@@ -142,9 +142,9 @@ class Wepay extends Service
     }
 
     /**
-    * 支付的数据
-    * @return void
-    */
+     * 支付的数据
+     * @return $this
+     */
     public function data(array $data = [])
     {
         $this->data = array_merge($this->data, $data);
@@ -153,7 +153,7 @@ class Wepay extends Service
 
     /**
      * 终止并查看请求数据
-     * @return void
+     * @return $this
      */
     public function debug()
     {
@@ -163,7 +163,7 @@ class Wepay extends Service
 
     /**
      * 删除分装中某列数组
-     * @return void
+     * @return $this
      */
     public function remove(array $array = [])
     {
@@ -173,7 +173,7 @@ class Wepay extends Service
 
     /**
      * 修改关键参数数组
-     * @return void
+     * @return $this
      */
     public function rename(array $array = [])
     {
@@ -183,17 +183,17 @@ class Wepay extends Service
 
     /**
      *  H5支付
-     * @return void
+     * @return $this
      */
     public function fee(float $fee)
     {
-        $this->data['total_fee'] = $fee*100;
+        $this->data['total_fee'] = $fee * 100;
         return $this;
     }
 
     /**
      *  产品描述
-     * @return void
+     * @return $this
      */
     public function name(string $title)
     {
@@ -203,17 +203,18 @@ class Wepay extends Service
 
     /**
      *  订单号
-     * @return void
+     * @return $this
      */
     public function orderid(string $orderid)
     {
-        $this->data['out_trade_no'] = (string)$orderid;
+        $this->data['out_trade_no'] = (string) $orderid;
         return $this;
     }
 
     /**
      * 公众号小程序
-       * @return void
+     * @return $this
+     * 
      */
     public function jsapi()
     {
@@ -223,6 +224,7 @@ class Wepay extends Service
 
     /**
      * APP支付
+     * @return $this
      */
     public function app()
     {
@@ -232,6 +234,7 @@ class Wepay extends Service
 
     /**
      * 扫一扫
+     * @return $this
      */
     public function scan()
     {
@@ -241,6 +244,7 @@ class Wepay extends Service
 
     /**
      *  H5支付
+     * @return $this
      */
     public function h5()
     {
@@ -250,7 +254,8 @@ class Wepay extends Service
 
     /**
      * 通知的网址
-     * @return void
+     * @param string $notify_url
+     * @return $this
      */
     public function notify(string $notify_url)
     {
@@ -261,42 +266,43 @@ class Wepay extends Service
     /**
      * POST接口xml快捷入口(v2)
      * @param string $uri
-     * @return void
      */
     public function postXml(string $uri)
     {
         $this->getClient();
         $this->setConfig();
-        if($this->wechat_sp) {
-            $this->data['appid']      = (string)$this->wechat_sp->appid;
-            $this->data['mch_id']     = (string)$this->wechat_sp->mchid;
-            $this->data['sub_appid']  = (string)$this->config->appid;
-            $this->data['sub_mch_id'] = (string)$this->config->mchid;
+        if ($this->wechat_sp) {
+            $this->data['appid'] = (string) $this->wechat_sp->appid;
+            $this->data['mch_id'] = (string) $this->wechat_sp->mchid;
+            $this->data['sub_appid'] = (string) $this->config->appid;
+            $this->data['sub_mch_id'] = (string) $this->config->mchid;
         } else {
-            $this->data['appid']  = (string)$this->config->appid;
-            $this->data['mch_id'] = (string)$this->config->mchid;
+            $this->data['appid'] = (string) $this->config->appid;
+            $this->data['mch_id'] = (string) $this->config->mchid;
         }
         //删除某列
-        if(isset($this->data['remove'])) {
+        if (isset($this->data['remove'])) {
             foreach ($this->data['remove'] as $value) {
-                if(!empty($this->data[$value])) {
+                if (!empty($this->data[$value])) {
                     unset($this->data[$value]);
                 }
             }
             unset($this->data['remove']);
         }
         //修改关键参数
-        if(isset($this->data['rename'])) {
+        if (isset($this->data['rename'])) {
             foreach ($this->data['rename'] as $key => $value) {
-                if(isset($this->data[$key])) {
+                if (isset($this->data[$key])) {
                     $this->data[$value] = $this->data[$key];
                     unset($this->data[$key]);
                 }
             }
             unset($this->data['rename']);
         }
-        if(isset($this->data['is_debug'])) {
+        //调试模式终止并查看请求数据
+        if (isset($this->data['is_debug'])) {
             unset($this->data['is_debug']);
+            halt($this->data);
         }
         $this->data = ['xml' => $this->data];
         return $this->post($uri);
@@ -305,56 +311,57 @@ class Wepay extends Service
     /**
      * POST接口Json快捷入口(v3)
      * @param string $uri
-     * @return void
      */
     public function postJson(string $uri, $is_post = true)
     {
         $this->getClient();
         $this->setConfig();
-        if($this->wechat_sp) {
-            $this->data['sp_appid']  = (string)$this->wechat_sp->appid;
-            $this->data['sp_mchid']  = (string)$this->wechat_sp->mchid;
-            $this->data['sub_appid'] = (string)$this->config->appid;
-            $this->data['sub_mchid'] = (string)$this->config->mchid;
+        if ($this->wechat_sp) {
+            $this->data['sp_appid'] = (string) $this->wechat_sp->appid;
+            $this->data['sp_mchid'] = (string) $this->wechat_sp->mchid;
+            $this->data['sub_appid'] = (string) $this->config->appid;
+            $this->data['sub_mchid'] = (string) $this->config->mchid;
         } else {
-            $this->data['appid']  = (string)$this->config->appid;
-            $this->data['mchid']  = (string)$this->config->mchid;
+            $this->data['appid'] = (string) $this->config->appid;
+            $this->data['mchid'] = (string) $this->config->mchid;
         }
         //兼容APIV3
-        if($this->isV3Request($uri)) {
-            if(isset($this->data['total_fee'])) {
-                $this->data['amount']['total'] = (int)$this->data['total_fee'];
+        if ($this->isV3Request($uri)) {
+            if (isset($this->data['total_fee'])) {
+                $this->data['amount']['total'] = (int) $this->data['total_fee'];
                 unset($this->data['total_fee']);
             }
-            if($this->request->user) { //v3不需要这个参数
+            if ($this->request->user) { //v3不需要这个参数
                 unset($this->data['openid']);
             }
         } else {
-            if($this->request->user) { //V2不需要这个参数
+            if ($this->request->user) { //V2不需要这个参数
                 unset($this->data['payer']);
             }
         }
         //删除某列
-        if(isset($this->data['remove'])) {
+        if (isset($this->data['remove'])) {
             foreach ($this->data['remove'] as $value) {
-                if(!empty($this->data[$value])) {
+                if (!empty($this->data[$value])) {
                     unset($this->data[$value]);
                 }
             }
             unset($this->data['remove']);
         }
         //修改关键参数
-        if(isset($this->data['rename'])) {
+        if (isset($this->data['rename'])) {
             foreach ($this->data['rename'] as $key => $value) {
-                if(isset($this->data[$key])) {
+                if (isset($this->data[$key])) {
                     $this->data[$value] = $this->data[$key];
                     unset($this->data[$key]);
                 }
             }
             unset($this->data['rename']);
         }
-        if(isset($this->data['is_debug'])) {
+        //调试模式终止并查看请求数据
+        if (isset($this->data['is_debug'])) {
             unset($this->data['is_debug']);
+            halt($this->data);
         }
         $this->data = $is_post ? ['json' => $this->data] : $this->data;
         return $this->post($uri, $is_post);
@@ -363,18 +370,19 @@ class Wepay extends Service
     /**
      * POST接口快捷入口
      * @param string $uri
-     * @return void
+     * @param boolean $is_post
+     * @param boolean $is_v3 是否V3接口
      */
     public function post(string $uri, $is_post = true)
     {
         $client = $this->api->getClient();
         $response = $is_post ? $client->post($uri, $this->data) : $client->get($uri, $this->data);
-        if($this->isV3Request($uri)) {
+        if ($this->isV3Request($uri)) {
             if ($response->isFailed() || isset($response['code'])) {
                 exitjson(10002, $response['message']);
             }
         } else {
-            if ($response->isFailed() || ($response['return_code']??'FAIL') != 'SUCCESS') {
+            if ($response->isFailed() || ($response['return_code'] ?? 'FAIL') != 'SUCCESS') {
                 exitjson(10002, $response['return_msg']);
             }
         }
@@ -390,7 +398,7 @@ class Wepay extends Service
     protected function isV3Request(string $url): bool
     {
         foreach (self::V3_URI_PREFIXES as $prefix) {
-            if (\str_starts_with('/'.ltrim($url, '/'), $prefix)) {
+            if (\str_starts_with('/' . ltrim($url, '/'), $prefix)) {
                 return true;
             }
         }
@@ -402,55 +410,51 @@ class Wepay extends Service
      * 编译WeixinJSBridge
      * @param boolean $prepayId
      * @param boolean $signType  默认RSA，v2要传MD5
-     * @return void
      */
     public function buildWeixinJs(string $prepayId, string $signType = 'RSA')
     {
         $this->getClient();
         $this->setConfig();
         $utils = $this->api->getUtils();
-        return $utils->buildBridgeConfig($prepayId, (string)$this->config->appid, $signType);
+        return $utils->buildBridgeConfig($prepayId, (string) $this->config->appid, $signType);
     }
+
 
     /**
      * 编译JSSDK
      * @param boolean $prepayId
      * @param boolean $signType  默认RSA，v2要传MD5
-     * @return void
      */
     public function buildjsdk(string $prepayId, string $signType = 'RSA')
     {
         $this->getClient();
         $this->setConfig();
         $utils = $this->api->getUtils();
-        return $utils->buildSdkConfig($prepayId, (string)$this->config->appid, $signType);
+        return $utils->buildSdkConfig($prepayId, (string) $this->config->appid, $signType);
     }
 
     /**
      * 编译小程序
      * @param boolean $prepayId
      * @param boolean $signType  默认RSA，v2要传MD5
-     * @return void
      */
     public function buildWeapp(string $prepayId, string $signType = 'RSA')
     {
         $this->getClient();
         $this->setConfig();
         $utils = $this->api->getUtils();
-        return $utils->buildMiniAppConfig($prepayId, (string)$this->config->appid, $signType);
+        return $utils->buildMiniAppConfig($prepayId, (string) $this->config->appid, $signType);
     }
 
     /**
      * 编译小程序
-     * @param boolean $prepayId
-     * @param boolean $signType  默认RSA，v2要传MD5
-     * @return void
+     * @param string $prepayId
      */
-    public function buildApp(string $prepayId, string $signType = 'RSA')
+    public function buildApp(string $prepayId)
     {
         $this->getClient();
         $this->setConfig();
         $utils = $this->api->getUtils();
-        return $utils->buildAppConfig($prepayId, (string)$this->config->appid, $signType);
+        return $utils->buildAppConfig($prepayId, (string) $this->config->appid);
     }
 }
