@@ -2,19 +2,25 @@
 branches: {
   }
 fileChange:
-  /public:
-    newFile: !uuid '253c748f1c6249adeebc75f394ef06caf634960c'
-    oldFile: !uuid '543b5e405f278384a6e36886c5d7ead3147973ca'
-  /public/common:
-    newFile: !uuid '8467cf1c9740a419e1b9edbe54b78c7864fe78cd'
-    oldFile: !uuid 'a4c48fd19cfc91a2466395a327f4d4afd1796dc9'
-  /public/common/lib:
-    newFile: !uuid 'ca78d09678abf30cb1010195be97f745c1f3effc'
-    oldFile: !uuid '493f6f8b687921be7ebeaf4ea16a214f44198af3'
-  /public/common/lib/common.js:
-    newFile: !uuid '1c54a410f2298e07173f78219e7222ef0e37f739'
-    oldFile: !uuid '3acf6e83fbe3ae4852721903bd15c8c6294f6e27'
-gitCommitId: !uuid 'a5bfdee5717703cbb562f9b822273fae83ffe1f4'
+  /base:
+    newFile: !uuid 'aaf20bf9bd10b024dfab6ebce0f7165ee1ab75c3'
+    oldFile: !uuid 'f8973ee1fb2bfc9078480437fe3310b9426dcc4e'
+  /base/logic:
+    newFile: !uuid '313f973d05a36d710a02e8359f5c6b0894ebd7c9'
+    oldFile: !uuid '92fc164fdcd97c6c8f92f2ff18162dc8ffa28c71'
+  /base/logic/Wepay.php:
+    newFile: !uuid '9c47207cb24a5b9a9f686f3d4690efb35951900f'
+    oldFile: !uuid '255f69ddf48db08124114a19d00d8558041cdf90'
+  /composer.lock:
+    newFile: !uuid 'd1fe630727ae499bc8f02b6274a9801b7d1bf502'
+    oldFile: !uuid '442e703f03f57b8f7b141a054c124e30786eb3f1'
+  /vendor:
+    newFile: !uuid 'a1a3d74739927b5d3a2a396f03c45969b0166040'
+    oldFile: !uuid 'bcab64aae8db93f319133a3725525b4a17b05425'
+  /vendor/services.php:
+    newFile: !uuid '8641f1e3a7656129c5513449ddd56e173467c52e'
+    oldFile: !uuid '6b753e2e91b79a90c789b3f2161f6b0768b46136'
+gitCommitId: !uuid '737bd4d3a3259348ee73a01b9c5bde383d1385e2'
 renames: {
   }
-revisionId: 478
+revisionId: 479
