@@ -11,20 +11,47 @@ namespace base\logic;
 
 use think\Request;
 use think\facade\Session;
-use think\api\Client;
 use base\model\SystemTenant;
 use base\model\SystemTenantBill;
+use Overtrue\EasySms\EasySms;
+use Overtrue\EasySms\Strategies\OrderStrategy;
+use Overtrue\EasySms\Exceptions\NoGatewayAvailableException;
 
 class Sms
 {
-    protected $sms_session_name  = 'sapixx#com/smscode';  //SESSION值
+    protected $sms_session_name = 'sapixx#com/smscode';  //SESSION值
     protected $request;
-    protected $expire  = 120;
+    protected $expire = 120;
 
     public function __construct(Request $request)
     {
         $this->request = $request;
-        $this->sms_session_name = uuid(5, false, $this->request->host(true)."sapixx#com/smscode");
+        $this->sms_session_name = uuid(5, false, $this->request->host(true) . "sapixx#com/smscode");
+    }
+    /**
+     * 发送短信
+     * @param bool $is_buy 是否购买短信
+     */
+    public function loadSmsService(bool $is_buy = false, $config = [])
+    {
+        if (empty($config) || empty($config['default']) || empty($config['gateways'])) {
+            exitjson(403, '短信服务网关未配置');
+        }
+        if ($is_buy && $this->request->tenant) {
+            if (money($this->request->tenant->money + $this->request->tenant->lock_money) < money($config['price'])) {
+                abort(403, '帐号余额不足,请联系应用服务商');
+            }
+            SystemTenantBill::create(['money' => -$config['price'], 'state' => 1, 'tenant_id' => $this->request->tenant->id, 'order_sn' => uuid(), 'message' => '发送短信']);
+            SystemTenant::moneyDec($this->request->tenant->id, $config['price']);
+        }
+        return new EasySms([
+            'timeout' => 5.0,
+            'default' => [
+                'strategy' => OrderStrategy::class,
+                'gateways' => $config['default']
+            ],
+            'gateways' => $config['gateways']
+        ]);
     }
 
     /**
@@ -32,34 +59,56 @@ class Sms
      * @param integer $phone_id  接受手机号
      * @param integer $tenant_id 用户ID
      * @param string  $tpl_name 签名
-     * @return void
+     * @return array
      */
     public function getCode(int $phone_id, int $is_buy = 0)
     {
         $data['phone_id'] = $phone_id;
-        $data['code']     = getcode(4);
+        $data['code'] = getcode(4);
         if (!IS_DEBUG) {
             try {
-                $config = config('config.topthink_api');
-                if ($is_buy && $this->request->tenant) {
-                    if (money($this->request->tenant->money+$this->request->tenant->lock_money) < money($config['price'])) {
-                        abort(403, '帐号余额不足,请联系应用服务商');
-                    }
-                    SystemTenantBill::create(['money' =>-$config['price'],'state' => 1,'tenant_id' => $this->request->tenant->id,'order_sn'=>uuid(),'message' => '发送短信']);
-                    SystemTenant::moneyDec($this->request->tenant->id, $config['price']);
+                $config = config('config.sms', []);
+                $this->loadSmsService($is_buy ? true : false, $config)->send($phone_id, [
+                    'content' => '您的验证码为:' . $data['code'],
+                    'template' => $config['templateId'] ?? '',
+                    'data' => [
+                        'code' => $data['code']
+                    ],
+                ]);
+            } catch (NoGatewayAvailableException $e) {
+                $errors = [];
+                foreach ($e->getExceptions() as $channel => $exception) {
+                    $errors[] = "短信通道 [{$channel}] 发送失败";
                 }
-                //短信发送请求
-                $client = new Client($config['appcode']);
-                $result = $client->smsSend()->withSignId($config['signId'])->withTemplateId($config['templateId'])->withPhone($phone_id)->withParams(json_encode(['code'=>$data['code']]))->request();
-                if (isset($result) && $result['code'] != 0) {
-                    abort(403, $result['message']);
-                }
+                abort(403, "短信通道 [" . implode(",", $errors) . "] 发送失败");
             } catch (\Exception $e) {
-                exitjson(403, $e->getMessage());
+                abort(403, $e->getMessage());
             }
         }
         self::setCode($data);
         return IS_DEBUG ? $data : [];
+    }
+
+    /**
+     * 发送短信
+     * @param int $phone 接受手机号
+     * @param array $data 短信内容 
+     * @param bool $is_buy 是否需要付费
+     */
+    public function sendSms(int $phone, array $data, bool $is_buy = false)
+    {
+        try {
+            $config = config('config.sms', []);
+            return $this->loadSmsService($is_buy ? true : false, $config)->send($phone, $data);
+        } catch (NoGatewayAvailableException $e) {
+            $errors = [];
+            foreach ($e->getExceptions() as $channel => $exception) {
+                $errors[] = "短信通道 [{$channel}] 发送失败";
+            }
+            abort(403, "短信通道 [".implode(",", $errors)."] 发送失败");
+        } catch (\Exception $e) {
+            abort(403, $e->getMessage());
+        }
     }
 
     /**

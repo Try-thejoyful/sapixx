@@ -1,4 +1,5 @@
 <?php
+
 return [
     /**
      * 站点信息根据需要自行扩展
@@ -79,31 +80,32 @@ return [
         'aes_key' => '', 
     ],
 
-   /**
-     * QQ地图定位服务
-     */
-    'wechat_lbs' => [
-        'key' => '',
-    ],
-
-    /**
-     * 阿里云市场接口服务
-     */
-    'aliyun_market_api' => [
-        'appkey' => '',
-        'appsecret' => '',
-        'appcode' => '',
-        'price'    => 0.45  //应用调用扣除价格
-    ],
-
     /**
      * API接入服务
      * topthink.com API市场https://market.topthink.com/api
      */
     'topthink_api' => [
-        'appcode'    => '',
-        'signId'     => 154,   //签名id，在我的服务->短信服务->签名管理里面查看
-        'templateId' => 2,     //模板id，在我的服务->短信服务->模板管理里面查看
-        'price'      => 0.05,  //每次请求扣除租户多少钱(最小到分)
+        'appcode' => '1c5e4799-2417-4566-bb26-bb22f5152474',
+    ],
+
+    /**
+     * 短信服务配置
+     * 使用开源的EasySms(https://github.com/overtrue/easy-sms)
+     * 腾讯云 SMS,Ucloud,七牛云,SendCloud,阿里云,云片,Submail,螺丝帽,容联云通讯,互亿无线,聚合数据,百度云,华信短信平台,253云通讯（创蓝）,创蓝云智,融云,天毅无线,华为云,网易云信,云之讯,凯信通,UE35.net,短信宝,Tiniyo,摩杜云,融合云（助通）,蜘蛛云,融合云信,天瑞云,时代互联,火山引擎,移动云MAS（黑名单模式）,电信天翼云,环境需求
+     */
+    'sms' => [
+        'price' => 0.04, //租户短信费用
+        'templateId' => 'SMS_115765347', //短信模板ID
+        // 默认网关
+        'default' => ['aliyun'],
+        //网关配置
+        'gateways' => [
+            //阿里云
+            'aliyun' => [
+                'access_key_id' => '',
+                'access_key_secret' => '',
+                'sign_name' => '阿里云短信测试专用',
+            ]
+        ]
     ]
 ];

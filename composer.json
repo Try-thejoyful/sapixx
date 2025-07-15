@@ -34,7 +34,8 @@
         "hashids/hashids": "^4.1",
         "yansongda/pay": "~3.2.0",
         "apixx/think-filesystem": "^1.0",
-        "psr/simple-cache": "2.0"
+        "psr/simple-cache": "2.0",
+        "overtrue/easy-sms": "^3.1"
     },
     "require-dev": {
         "symfony/var-dumper": "^4.2"
