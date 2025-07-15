@@ -172,7 +172,7 @@ class Wepay extends Service
     }
 
     /**
-     * 修改关键参数数组
+     * 修改关键参数
      * @return $this
      */
     public function rename(array $array = [])
@@ -272,13 +272,13 @@ class Wepay extends Service
         $this->getClient();
         $this->setConfig();
         if ($this->wechat_sp) {
-            $this->data['appid'] = (string) $this->wechat_sp->appid;
-            $this->data['mch_id'] = (string) $this->wechat_sp->mchid;
-            $this->data['sub_appid'] = (string) $this->config->appid;
-            $this->data['sub_mch_id'] = (string) $this->config->mchid;
+            $this->data['appid']      = (string) ($this->data['appid'] ?? $this->wechat_sp->appid);
+            $this->data['mch_id']     = (string) ($this->data['mch_id'] ?? $this->wechat_sp->mchid);
+            $this->data['sub_appid']  = (string) ($this->data['sub_appid'] ?? $this->config->appid);
+            $this->data['sub_mch_id'] = (string) ($this->data['sub_mch_id'] ?? $this->config->mchid);
         } else {
-            $this->data['appid'] = (string) $this->config->appid;
-            $this->data['mch_id'] = (string) $this->config->mchid;
+            $this->data['appid']  =  (string) ($this->data['appid'] ?? $this->config->appid);
+            $this->data['mch_id'] =  (string) ($this->data['mch_id'] ?? $this->config->mchid);
         }
         //删除某列
         if (isset($this->data['remove'])) {
@@ -317,13 +317,13 @@ class Wepay extends Service
         $this->getClient();
         $this->setConfig();
         if ($this->wechat_sp) {
-            $this->data['sp_appid'] = (string) $this->wechat_sp->appid;
-            $this->data['sp_mchid'] = (string) $this->wechat_sp->mchid;
-            $this->data['sub_appid'] = (string) $this->config->appid;
-            $this->data['sub_mchid'] = (string) $this->config->mchid;
+            $this->data['sp_appid']  = (string) ($this->data['sp_appid'] ?? $this->wechat_sp->appid);
+            $this->data['sp_mchid']  = (string) ($this->data['sp_mchid'] ?? $this->wechat_sp->mchid);
+            $this->data['sub_appid'] = (string) ($this->data['sub_appid'] ?? $this->config->appid);
+            $this->data['sub_mchid'] = (string) ($this->data['sub_mchid'] ?? $this->config->mchid);
         } else {
-            $this->data['appid'] = (string) $this->config->appid;
-            $this->data['mchid'] = (string) $this->config->mchid;
+            $this->data['appid'] = (string) ($this->data['appid'] ?? $this->config->appid);
+            $this->data['mchid'] = (string) ($this->data['mchid'] ?? $this->config->mchid);
         }
         //兼容APIV3
         if ($this->isV3Request($uri)) {

@@ -42,6 +42,7 @@ class Index extends BaseController
         $view['gmp']       = extension_loaded('gmp') ? 'check-lg' : 'x-lg';
         $view['bcmath']    = extension_loaded('bcmath') ? 'check-lg' : 'x-lg';
         $view['config']    = is_writable(PATH_TOOT.'config') ? 'check-lg' : 'x-lg';
+        $view['private']   = is_writable(PATH_STORAGE) ? 'check-lg' : 'x-lg';
         $view['runtime']   = is_writable(PATH_RUNTIME) ? 'check-lg' : 'x-lg';
         $view['res']       = is_writable(PATH_RES) ? 'check-lg' : 'x-lg';
         $view['static']    = is_writable(PATH_STATIC) ? 'check-lg' : 'x-lg';
@@ -105,7 +106,7 @@ class Index extends BaseController
                     }
                 }
                 $link->close();
-                @touch(PATH_STORAGE.'install.lock');
+                @touch(PATH_STORAGE.DS.'install.lock');
                 return enjson(302, ['url' => Request::domain()]);
             } catch (\Exception $e) {
                 return enjson(0, $e->getMessage());

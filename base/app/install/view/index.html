@@ -13,11 +13,12 @@
         <tr><td>bcmath</td><td><i class="icon icon-4x text-{$bcmath=='x-lg'?'error':'success'} bi-{$bcmath}"></i></td></tr>
         <tr><td></td><td>是否可写</td></tr>
         <tr><td>/config</td><td><i class="icon icon-4x text-{$config=='x-lg'?'error':'success'} bi-{$config}"></i></td></tr>
+        <tr><td>/private</td><td><i class="icon icon-4x text-{$private=='x-lg'?'error':'success'} bi-{$private}"></i></td></tr>
         <tr><td>/runtime</td><td><i class="icon icon-4x text-{$runtime=='x-lg'?'error':'success'} bi-{$runtime}"></i></td></tr>
         <tr><td>/public/res</td><td><i class="icon icon-4x text-{$res=='x-lg'?'error':'success'} bi-{$res}"></i></td></tr>
         <tr><td>/public/static</td><td><i class="icon icon-4x text-{$static=='x-lg'?'error':'success'} bi-{$static}"></i></td></tr>
         <tr><td>/.env</td><td><i class="icon icon-4x text-{$env=='x-lg'?'error':'success'} bi-{$env}"></i></td></tr>
-        <tr><td></td><td><div class="form-group"><label class="form-checkbox"><input type="checkbox" id="license"><i class="form-icon"></i> <a target="_blank" href="https://www.apixx.cn/license.html"> (智者)SAPI++开源许可协议</a></label></div></td></tr>
+        <tr><td></td><td><div class="form-group"><label class="form-checkbox"><input type="checkbox" id="license"><i class="form-icon"></i> <a target="_blank" href="https://www.apixx.cn"> (智者)SAPI++开源许可协议</a></label></div></td></tr>
         <tr><th colspan="2"><button id="install" type="button" class="btn btn-block" primary>同意《协议》下一步开始安装</button></th></tr>
 </tbody>
 </table>
@@ -25,7 +26,7 @@
 Do('base',function(){
     NProgress.set(0.3); 
     $('#install').click(()=>{
-        if($('.bi-check-lg').length != 15){
+        if($('.bi-check-lg').length != 16){
             layer.toast('您的配置或权限不符合要求',{skin:'warning'});
         }else{
             if ($("#license").is(":checked")) {
