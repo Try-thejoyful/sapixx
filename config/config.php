@@ -85,7 +85,7 @@ return [
      * topthink.com API市场https://market.topthink.com/api
      */
     'topthink_api' => [
-        'appcode' => '1c5e4799-2417-4566-bb26-bb22f5152474',
+        'appcode' => '',
     ],
 
     /**
