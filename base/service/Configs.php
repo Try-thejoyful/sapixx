@@ -40,7 +40,6 @@ class Configs
     /**
      * 应用配置
      * @param string $app
-     * @return void
      */
     protected static function config(string $app, string $files): array
     {
@@ -51,7 +50,6 @@ class Configs
 
     /**
      * 后台管理菜单
-     * @return json
      */
     public function admin(string $app = '')
     {
@@ -60,7 +58,6 @@ class Configs
 
     /**
      * 租户管理菜单
-     * @return json
      */
     public function tenant(string $app = '', string $menu = 'tenant')
     {
@@ -69,7 +66,6 @@ class Configs
 
     /**
      * 租户侧边栏
-     * @return json
      */
     public function siderbar(string $app = '')
     {
@@ -78,7 +74,6 @@ class Configs
 
     /**
      * 应用配置信息
-     * @return json
      */
     public function version(string $app = '')
     {
@@ -87,7 +82,6 @@ class Configs
 
     /**
      * 读取扩展配置
-     * @return json
      */
     public function plugin(string $app = '', string $menu = 'version')
     {
@@ -98,7 +92,6 @@ class Configs
     /**
       * 读取租户的应用配置
       * @param string $app
-      * @return void
       */
     public function getCfg(string $title)
     {
@@ -116,7 +109,6 @@ class Configs
     /**
       * 读取租户的应用配置
       * @param string $app
-      * @return void
       */
     public function client(string $title)
     {

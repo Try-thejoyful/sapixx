@@ -43,7 +43,6 @@ class App extends Common
 
     /**
      * 租户应用
-     * @return void
      */
     public function details(int $types = 0)
     {

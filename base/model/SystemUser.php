@@ -26,7 +26,6 @@ class SystemUser extends BaseModel
     /**
      * 新增更新服务ID邀请码
      * @param object $data
-     * @return void
      */
     public static function onAfterInsert($data)
     {
@@ -43,7 +42,6 @@ class SystemUser extends BaseModel
      * 搜索
      * @param object $query
      * @param string $value
-     * @return void
      */
     public function searchKeywordAttr($query, $value)
     {
@@ -92,6 +90,31 @@ class SystemUser extends BaseModel
     }
 
     /**
+     * 手机号创建账号或登录
+     * @param string  $phone 手机号
+     * @param string  $invite_code 邀请码
+     */
+    public static function addPhoneUser($phone, $invite_code = '')
+    {
+        $rel = self::apps()->where(['phone' => $phone, 'is_delete' => 0])->find();
+        if ($rel) {
+            if ($rel->is_lock) {
+                return;
+            }
+            $rel->update_time = time();
+            $rel->save();
+            return $rel;
+        } else {
+            $data['phone']  = $phone;
+            $data['invite'] = $invite_code;
+            $data['apps_id'] = request()->apps->id;
+            $data['create_time'] = time();
+            $data['update_time'] = time();
+            return self::createUser($data);
+        }
+    }
+
+    /**
      * 创建微信用户
      * @param string  $invite_code 邀请码
      */
@@ -125,7 +148,6 @@ class SystemUser extends BaseModel
      * 获取登录用户并更新
      * @param array $data
      * @param string $unionid
-     * @return void
      */
     public static function getCreateUser($data,$unionid = null){
         $ruid = SystemUserRuid::apps()->where(['client_id' => $data['client_id'],'login_id' => $data['openid'],'is_delete' => 0])->find();

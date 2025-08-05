@@ -21,7 +21,6 @@ class SystemAppsRelease extends BaseModel
                 return '待提审';
             case 2:
                 return $data['state'] ? '审核中' : '待发布';
-                break;
             case 3:
                 $version = app('configs')->version();
                 if(($version['open_wechat_tpl_id'] ?: 0) > $data['tpl_id']) {
@@ -29,10 +28,8 @@ class SystemAppsRelease extends BaseModel
                 } else {
                     return '已发布';
                 }
-                break;
             default:
                 return '待上传';
-                break;
         }
     }
 }

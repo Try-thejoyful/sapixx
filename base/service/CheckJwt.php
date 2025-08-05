@@ -34,7 +34,7 @@ class CheckJwt
 
     public function __construct(Request $request)
     {
-        self::$config  = Config::get('api');
+        self::$config = Config::get('api');
         $this->request = $request;
     }
 
@@ -48,9 +48,9 @@ class CheckJwt
         try {
             return Jwt::encode([
                 'data' => self::enToken($jwt),
-                'iat'  => time(),
-                'exp'  => time() + self::$config['jwt_logout_time']??604800,  //604800 = 7天
-                'nbf'  => time() - self::$config['jwt_logout_time']??604800
+                'iat' => time(),
+                'exp' => time() + self::$config['jwt_logout_time'] ?? 604800,  //604800 = 7天
+                'nbf' => time() - self::$config['jwt_logout_time'] ?? 604800
             ], self::$config['jwt_secret_key'], self::$config['jwt_algorithm']);
         } catch (\Exception $e) {
             return false;
@@ -65,7 +65,7 @@ class CheckJwt
     public static function deJwt($jwt)
     {
         try {
-            $jwt = (array)Jwt::decode($jwt, new Key(self::$config['jwt_secret_key'], self::$config['jwt_algorithm']));
+            $jwt = (array) Jwt::decode($jwt, new Key(self::$config['jwt_secret_key'], self::$config['jwt_algorithm']));
             return self::deToken($jwt['data']);
         } catch (\Exception $e) {
             return false;
@@ -76,22 +76,25 @@ class CheckJwt
      * 加密
      * @param  string  $string 加密字符串
      * @param  integer $expiry 失效时间
+     * @param  string  $jwt_salt jwt密钥
      * @return mixed
      */
-    public static function enToken($string)
+    public static function enToken($string, $expiry = 0, $jwt_salt = '')
     {
-        return Code::en($string, self::$config['jwt_salt'], 'ENCODE', self::$config['jwt_logout_time']);
+        $jwt_logout_time = $expiry ? $expiry : self::$config['jwt_logout_time'] ?? 604800; //604800 = 7天;
+        return Code::en($string, self::$config['jwt_salt'] . $jwt_salt, 'ENCODE', $jwt_logout_time);
     }
 
     /**
      * 解密
      * @param  string $string 加密字符串
+     * @param  string  $jwt_salt jwt密钥
      * @return mixed
      */
-    public static function deToken($string)
+    public static function deToken($string, $jwt_salt = '')
     {
         try {
-            return Code::de($string, self::$config['jwt_salt']);
+            return Code::de($string, self::$config['jwt_salt'] . $jwt_salt);
         } catch (\Exception $e) {
             return false;
         }
@@ -106,7 +109,7 @@ class CheckJwt
     public static function makeSign(array $data, $key, $signType = 'HMAC-SHA256')
     {
         ksort($data);
-        $string = self::toUrlParams($data)."&key=".$key;
+        $string = self::toUrlParams($data) . "&key=" . $key;
         if ($signType == 'md5') {
             $string = md5($string);
         } else {

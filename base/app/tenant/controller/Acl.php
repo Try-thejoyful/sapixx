@@ -37,7 +37,6 @@ class Acl extends Common
     /**
      * 编辑用户
      * @param integer $tenant_id
-     * @return void
      */
     public function edit(int $id = 0)
     {
@@ -358,7 +357,6 @@ class Acl extends Common
 
     /**
      * 获取指定手机短信
-     * @return void
      */
     public function getsms()
     {

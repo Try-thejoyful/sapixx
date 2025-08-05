@@ -58,9 +58,8 @@ class Wechat extends Service
      * 开放平台接入测试实例
      * @param boolean $is_officialAccess(是小程序还是公众号)
      * @param string|null $appid
-     * @return void
      */
-    public function testOpenPlatform($is_officialAccess = false, string $appid = null)
+    public function testOpenPlatform($is_officialAccess = false, ?string $appid = null)
     {
         try {
             $app = $this->openPlatform();
@@ -77,7 +76,6 @@ class Wechat extends Service
 
     /**
     * 读取配置
-    * @return void
     */
     private function getClient()
     {
@@ -129,7 +127,6 @@ class Wechat extends Service
 
     /**
      * 实例化对象并写入配置
-     * @return voidf
      */
     private function setConfig()
     {
@@ -163,7 +160,6 @@ class Wechat extends Service
 
     /**
      *  手动设置调用终端
-     * @return void
      */
     public function client($type = 'admin')
     {
@@ -173,7 +169,6 @@ class Wechat extends Service
 
     /**
      * 返回实例
-     * @return void
      */
     public function new()
     {
@@ -184,7 +179,6 @@ class Wechat extends Service
 
     /**
        * 小程序服务
-       * @return void
        */
     public function data(array $data = [], bool $is_secret = false)
     {
@@ -200,7 +194,6 @@ class Wechat extends Service
     /**
      * POST接口Body快捷入口
      * @param string $uri
-     * @return void
      */
     public function postBody(string $uri)
     {
@@ -211,7 +204,6 @@ class Wechat extends Service
     /**
      * POST接口Json快捷入口
      * @param string $uri
-     * @return void
      */
     public function postJson(string $uri)
     {
@@ -222,7 +214,6 @@ class Wechat extends Service
     /**
      * POST接口xml快捷入口
      * @param string $uri
-     * @return void
      */
     public function postXml(string $uri)
     {
@@ -232,7 +223,6 @@ class Wechat extends Service
 
     /**
      * POST接口
-     * @return void
      */
     public function post(string $uri)
     {
@@ -250,7 +240,6 @@ class Wechat extends Service
 
     /**
      * Get接口
-     * @return void
      */
     public function get(string $uri)
     {

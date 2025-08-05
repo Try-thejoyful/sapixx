@@ -126,7 +126,7 @@ class Paginator extends \think\Paginator
      */
     protected function getAvailablePageWrapper(string $url, string $text): string
     {
-        return '<li class="page-item"><a data-pjax href="' . htmlentities($url) . '">' . $text . '</a></li>';
+        return '<li class="page-item"><a href="' . htmlentities($url) . '">' . $text . '</a></li>';
     }
 
     /**
@@ -136,7 +136,7 @@ class Paginator extends \think\Paginator
      */
     protected function getDisabledTextWrapper(string $text): string
     {
-        return '<li class="page-item disabled"><a  href="###" aria-disabled="true">' . $text . '</a></li>';
+        return '<li class="page-item disabled"><a href="###" aria-disabled="true">' . $text . '</a></li>';
     }
 
     /**

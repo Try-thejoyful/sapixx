@@ -135,7 +135,6 @@ class Index extends Common
     /**
      * 读取插件菜单
      * @param boolean $plugin 插件名称
-     * @return void
      */
     protected function pluginMneu($plugin = ''){
         $plugin_menu = [];
@@ -310,7 +309,6 @@ class Index extends Common
 
     /**
      * 生成登录二维码
-     * @return void
      */
     public  function wechatQrcode(){
         if(IS_POST){
@@ -455,7 +453,6 @@ class Index extends Common
 
     /**
      * 获取指定手机短信
-     * @return void
      */
     public function getPhoneSms(){
         $phone_id = $this->request->param('phone_id/s');
@@ -469,7 +466,6 @@ class Index extends Common
 
     /**
      * 获取已绑定短信
-     * @return void
      */
     public function getSms(){
         $phone_id = $this->request->param('phone_id/s');

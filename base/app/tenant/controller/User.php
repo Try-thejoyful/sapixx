@@ -23,43 +23,42 @@ class User extends Common
     public function index()
     {
         $keyword = $this->request->param('keyword/s');
-        $types   = $this->request->param('types/d', 0);
+        $types = $this->request->param('types/d', 0);
         switch ($types) {
             case 1:
-                $condition['is_lock']   = 1;
+                $condition['is_lock'] = 1;
                 $condition['is_delete'] = 0;
                 break;
             case 2:
                 $condition['is_delete'] = 1;
                 break;
             default:
-                $condition['is_lock']   = 0;
+                $condition['is_lock'] = 0;
                 $condition['is_delete'] = 0;
                 break;
         }
-        $view['list']    = SystemUser::withSearch(['keyword'], ['keyword' => $keyword])->where($condition)->apps()->order('id desc')->paginate($this->pages);
-        $view['types']   = $types;
+        $view['list'] = SystemUser::withSearch(['keyword'], ['keyword' => $keyword])->where($condition)->apps()->order('id desc')->paginate($this->pages);
+        $view['types'] = $types;
         $view['keyword'] = $keyword;
         return view()->assign($view);
     }
 
     /**
      * 弹窗选择用户
-     * @return void
      */
     public function selectWin()
     {
-        if(IS_POST) {
+        if (IS_POST) {
             $ids = $this->request->param('ids/s');
-            if(empty($ids)) {
+            if (empty($ids)) {
                 return enjson(403, '没有选择任何用户');
             } else {
                 return enjson(204, ['uid' => $ids]);
             }
         } else {
             $keyword = $this->request->param('keyword/s');
-            $page    = $this->request->param('page/d', 1);
-            $view['list']    = SystemUser::apps()->withSearch(['keyword'], ['keyword' => $keyword])->where(['is_delete' => 0,'is_lock'=> 0])->append(['as_face','as_nickname','as_phone'])->page($page, 6)->select();
+            $page = $this->request->param('page/d', 1);
+            $view['list'] = SystemUser::apps()->withSearch(['keyword'], ['keyword' => $keyword])->where(['is_delete' => 0, 'is_lock' => 0])->append(['as_face', 'as_nickname', 'as_phone'])->page($page, 6)->select();
             $view['keyword'] = $keyword;
             return view()->assign($view);
         }
@@ -71,11 +70,11 @@ class User extends Common
      */
     public function edit()
     {
-        if(IS_AJAX) {
+        if (IS_AJAX) {
             $param = [
-                'id'           => $this->request->param('id/d'),
-                'phone'        => $this->request->param('phone/s'),
-                'password'     => $this->request->param('password/s'),
+                'id' => $this->request->param('id/d'),
+                'phone' => $this->request->param('phone/s'),
+                'password' => $this->request->param('password/s'),
                 'safepassword' => $this->request->param('safepassword/s'),
             ];
             $updata['phone'] = $param['phone'];
@@ -85,7 +84,7 @@ class User extends Common
                 $updata['safe_password'] = password_hash(md5($param['safepassword']), PASSWORD_DEFAULT);
             }
             //登录密码
-            if($param['password']) {
+            if ($param['password']) {
                 $this->validate($param, 'User.password');
                 $updata['password'] = password_hash(md5($param['password']), PASSWORD_DEFAULT);
             }
@@ -94,7 +93,7 @@ class User extends Common
             return enjson(200);
         } else {
             $id = $this->request->param('id/d');
-            $view['info'] = SystemUser::where(['id' => $id])->apps()->append(['as_face','as_nickname','as_phone'])->find();
+            $view['info'] = SystemUser::where(['id' => $id])->apps()->append(['as_face', 'as_nickname', 'as_phone'])->find();
             return view()->assign($view);
         }
     }
@@ -106,10 +105,10 @@ class User extends Common
     public function islock(int $id)
     {
         $result = SystemUser::where(['id' => $id])->apps()->find();
-        if(!$result) {
+        if (!$result) {
             return enjson(403);
         }
-        if($result->is_delete == 1) {
+        if ($result->is_delete == 1) {
             return enjson(403);
         }
         $result->is_lock = $result->is_lock ? 0 : 1;
@@ -117,7 +116,8 @@ class User extends Common
         //调用状态改变事件
         try {
             eventer('UserLockAfter', $this->request->app->appname, $result);
-        } catch (\Exception $e) {}
+        } catch (\Exception $e) {
+        }
         return enjson(200);
     }
 
@@ -128,20 +128,21 @@ class User extends Common
     public function delete(int $id)
     {
         $result = SystemUser::where(['id' => $id])->apps()->find();
-        if(!$result) {
+        if (!$result) {
             return enjson(403);
         }
         //删除主用户
         $result->is_delete = 1;
-        $result->is_lock   = 1;
-        $result->phone     = '';
+        $result->is_lock = 1;
+        $result->phone = '';
         $result->save();
         //批量删除终端用户
         SystemUserRuid::where(['uid' => $id])->update(['is_delete' => 1]);
         //调用删除事件
         try {
             eventer('UserDeleteAfter', $this->request->app->appname, $result);
-        } catch (\Exception $e) {}
+        } catch (\Exception $e) {
+        }
         return enjson(200);
     }
 
@@ -150,8 +151,8 @@ class User extends Common
      */
     public function source(int $id)
     {
-        $view['info'] = SystemUser::where(['id' => $id])->apps()->find();
-        if(!$view['info']) {
+        $view['info'] = SystemUser::where(['id' => $id])->apps()->append(['as_face','as_nickname',', as_phone'])->findOrEmpty();
+        if ($view['info']->isEmpty()) {
             $this->error('未找到用户');
         }
         $view['level'] = SystemUserRelation::source($id);
@@ -161,7 +162,6 @@ class User extends Common
     /**
      * 伞下
      * @param integer $uid
-     * @return void
      */
     public function pyramid(int $id)
     {
@@ -170,7 +170,7 @@ class User extends Common
             return json($info);
         } else {
             $view['info'] = SystemUser::where(['id' => $id])->apps()->find();
-            if(!$view['info']) {
+            if (!$view['info']) {
                 $this->error('未找到用户');
             }
             $view['people_num'] = SystemUserRelation::where(['parent_id' => $id])->count();
@@ -181,12 +181,11 @@ class User extends Common
     /**
      * 来源
      * @param integer $uid
-     * @return void
      */
     public function client(int $id)
     {
         $view['info'] = SystemUser::where(['id' => $id])->apps()->find();
-        if(!$view['info']) {
+        if (!$view['info']) {
             $this->error('未找到用户');
         }
         $view['lists'] = SystemUserRuid::uid($id)->apps()->select();
@@ -195,35 +194,35 @@ class User extends Common
 
 
     /**
-    * 重新梳理用户关系
-    */
+     * 重新梳理用户关系
+     */
     public function reset()
     {
         if (IS_POST) {
-            $uid    = $this->request->param('uid/d');
+            $uid = $this->request->param('uid/d');
             $invite = $this->request->param('invite/d');
             if (empty($invite) || empty($uid)) {
                 return enjson(403, '移动用户没有选择');
             }
-            if($uid == $invite) {
+            if ($uid == $invite) {
                 return enjson(403, '当前关系禁止改变');
             }
-            $rel  = SystemUser::where(['id' => $uid])->apps()->find();
-            if(!$rel) {
+            $rel = SystemUser::where(['id' => $uid])->apps()->find();
+            if (!$rel) {
                 return enjson(403, '未找到要操作的用户');
             }
-            $result  = SystemUserRelation::where(['uid' => $uid,'layer'=> 1])->find();
-            if($result && $invite == $result->parent_id) {
+            $result = SystemUserRelation::where(['uid' => $uid, 'layer' => 1])->find();
+            if ($result && $invite == $result->parent_id) {
                 return enjson(403, '关系相同,不用改变');
             }
             //重置全部伞下关系
             SystemUserRelation::where(['uid' => $uid])->delete();
-            if(SystemUserRelation::addLayer($uid, $invite)) {
-                $sub_layer  = SystemUserRelation::where(['parent_id' => $uid])->field('uid')->order('layer asc')->select();
-                if(!$sub_layer->isEmpty()) {
+            if (SystemUserRelation::addLayer($uid, $invite)) {
+                $sub_layer = SystemUserRelation::where(['parent_id' => $uid])->field('uid')->order('layer asc')->select();
+                if (!$sub_layer->isEmpty()) {
                     //读取原一级关系保存到变量
                     $sub_uid = array_column($sub_layer->toArray(), 'uid');
-                    $layer   = SystemUserRelation::where(['uid' => $sub_uid,'layer' => 1])->order('layer asc')->select();
+                    $layer = SystemUserRelation::where(['uid' => $sub_uid, 'layer' => 1])->order('layer asc')->select();
                     //删除所有子节点的关系
                     SystemUserRelation::where(['uid' => $sub_uid])->delete();
                     foreach ($layer as $value) {
@@ -236,7 +235,7 @@ class User extends Common
         } else {
             $id = $this->request->param('id/d');
             $view['info'] = SystemUser::where(['id' => $id])->apps()->find();
-            if(!$view['info']) {
+            if (!$view['info']) {
                 $this->error('未找到用户');
             }
             return view()->assign($view);

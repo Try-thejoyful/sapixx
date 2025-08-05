@@ -27,7 +27,7 @@ class BaseQuery extends  Query
 
     /**
      * 租户查询条件
-     * @param integer $apps_id
+     * @param integer $tenant_id
      * @return object
      */
     public function tenant(int $tenant_id = 0)
@@ -47,7 +47,7 @@ class BaseQuery extends  Query
 
     /**
      * 插件查询条件(请确保应用表中有plugin_id字段再使用)
-     * @param integer $uid
+     * @param integer $plugin_id
      * @return object
      */
     public function plugin(int $plugin_id)

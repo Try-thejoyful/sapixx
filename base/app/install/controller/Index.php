@@ -28,7 +28,6 @@ class Index extends BaseController
 
     /*
     * 默认首页
-    * @return void
     */
     public function index($i = '')
     {
@@ -67,7 +66,6 @@ class Index extends BaseController
 
     /*
     * 默认首页
-    * @return void
     */
     public function install()
     {

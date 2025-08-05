@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -32,18 +33,18 @@ class SystemPlugin extends BaseModel
     //应用状态
     public function getLockTextAttr($value, $data)
     {
-        $status = [0 => '上架',1 => '下架'];
+        $status = [0 => '上架', 1 => '下架'];
         return $status[$data['is_lock']];
     }
 
     //应用Logo
     public function getLogoAttr($value, $data)
     {
-        if(empty($value)) {
-            if(file_exists(PATH_STATIC.'plugin'.DS.$data['appname'].DS.'logo.png')) {
-                return DOMAIN.'static/plugin/'.$data['appname'].'/logo.png';
+        if (empty($value)) {
+            if (file_exists(PATH_STATIC . 'plugin' . DS . $data['appname'] . DS . 'logo.png')) {
+                return DOMAIN . 'static/plugin/' . $data['appname'] . '/logo.png';
             } else {
-                return DOMAIN.'common/img/error.png';
+                return DOMAIN . 'common/img/error.png';
             }
         } else {
             return $value;
@@ -53,7 +54,7 @@ class SystemPlugin extends BaseModel
     //应用数量
     public function getBindCountAttr($value, $data)
     {
-        return count(explode(',', $data['app_ids']??''));
+        return count(explode(',', $data['app_ids'] ?? ''));
     }
 
     /**
@@ -67,10 +68,10 @@ class SystemPlugin extends BaseModel
         $app = [];
         foreach ($install as $key => $value) {
             $config = app('configs')->plugin($value);
-            if(!empty($config)) {
+            if (!empty($config)) {
                 $app[$key] = $config;
                 $app[$key]['appname'] = $value;
-                $app[$key]['logo']    = DOMAIN.'common/img/offline.png';
+                $app[$key]['logo']    = DOMAIN . 'common/img/offline.png';
             }
         }
         return $app;
@@ -83,11 +84,11 @@ class SystemPlugin extends BaseModel
     public static function edit(array $param)
     {
         $data['title']         = $param['title'];
-        $data['logo']          = $param['logo']??'';
-        $data['about']         = $param['about']??'';
-        $data['price']         = $param['price']??0;
+        $data['logo']          = $param['logo'] ?? '';
+        $data['about']         = $param['about'] ?? '';
+        $data['price']         = $param['price'] ?? 0;
         $data['update_time']   = time();
-        if(isset($param['id']) && $param['id'] > 0) {
+        if (isset($param['id']) && $param['id'] > 0) {
             $data['id'] = $param['id'];
             return self::update($data);
         } else {

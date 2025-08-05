@@ -16,7 +16,6 @@ class Message extends ApiController
 {
     /**
      * 微信事件推送
-     * @return json
      */
     public function __call($appid, $args)
     {
@@ -92,7 +91,6 @@ class Message extends ApiController
     /**
      * 微信开放平台推送车票(1次/10分钟)
      * 有了车票要保存下来,获取授权时要用
-     * @return json
      */
     public function ticket()
     {

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -24,7 +25,7 @@ class SystemConfig extends BaseModel
     public static function configs(string $title)
     {
         $rel = self::where(['title' => $title])->find();
-        if(empty($rel)) {
+        if (empty($rel)) {
             return false;
         }
         return $rel->config;
@@ -34,8 +35,8 @@ class SystemConfig extends BaseModel
     public static function edit($title, array $config)
     {
         $rel = self::where(['title' => $title])->find();
-        if(empty($rel)) {
-            return self::create(['config' => $config,'title' => $title]);
+        if (empty($rel)) {
+            return self::create(['config' => $config, 'title' => $title]);
         } else {
             $rel->config = $config;
             return $rel->save();

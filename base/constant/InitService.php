@@ -35,7 +35,6 @@ class InitService extends Service
 
     /**
      * 注册服务到容器中
-     * @return void
      */
     public function register()
     {
@@ -44,7 +43,6 @@ class InitService extends Service
 
     /**
      * 启动服务
-     * @return void
      */
     public function boot(Request $request)
     {

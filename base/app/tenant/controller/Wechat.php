@@ -277,7 +277,6 @@ class Wechat extends Common
 
     /**
      * 查询审核状态
-     * @return void
      */
     public function auditstatus()
     {

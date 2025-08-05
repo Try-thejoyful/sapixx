@@ -15,7 +15,6 @@ class Tenant extends ApiController{
 
     /**
      * 租户充值-微信通知
-     * @return json
      */
     public function recharge(){
         try {
@@ -49,7 +48,6 @@ class Tenant extends ApiController{
 
     /**
      * 公众号/小程序-授权回调
-     * @return void
      */
     public function redirect(){
         $type = $this->request->param('type/d',3);

@@ -27,7 +27,7 @@ class ApiAcl
             if(IS_AJAX || IS_JSON){
                 return enjson(401, '帐号未登录,禁止访问');
             }else{
-                $this->loginUri($request->client->title);
+                return $this->loginUri($request->client->title);
             }
         }
         return $next($request);
@@ -44,7 +44,6 @@ class ApiAcl
      */
     protected function loginUri($client)
     {
-
         $data['get']      = $this->app->request->client->idcode;
         $data['invite']   = session('?invite') ? session('invite'): '';
         $data['callback'] = $this->app->request->param('callback/s')?:urlencode($this->app->request->domain().$this->app->request->url());

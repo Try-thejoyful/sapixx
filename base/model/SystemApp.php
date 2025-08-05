@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -36,7 +37,7 @@ class SystemApp extends BaseModel
     public function getConfigAttr($value, $data)
     {
         $config = app('configs')->version($data['appname']);
-        if(empty($config)) {
+        if (empty($config)) {
             return [];
         }
         return self::getAppConfig($config);
@@ -45,18 +46,18 @@ class SystemApp extends BaseModel
     //应用状态
     public function getLockTextAttr($value, $data)
     {
-        $status = [0 => '上架',1 => '下架'];
+        $status = [0 => '上架', 1 => '下架'];
         return $status[$data['is_lock']];
     }
 
     //应用Logo
     public function getLogoAttr($value, $data)
     {
-        if(empty($value)) {
-            if(file_exists(PATH_STATIC.$data['appname'].DS.'logo.png')) {
-                return DOMAIN.'static/'.$data['appname'].'/logo.png';
+        if (empty($value)) {
+            if (file_exists(PATH_STATIC . $data['appname'] . DS . 'logo.png')) {
+                return DOMAIN . 'static/' . $data['appname'] . '/logo.png';
             } else {
-                return DOMAIN.'common/img/error.png';
+                return DOMAIN . 'common/img/error.png';
             }
         } else {
             return $value;
@@ -69,22 +70,22 @@ class SystemApp extends BaseModel
         //应用类型
         $types = [];
         foreach (explode('|', $config['types']) as $value) {
-            $types[$value ?: 'none'] = self::$title[$value]??'无终端';
+            $types[$value ?: 'none'] = self::$title[$value] ?? '无终端';
         }
         $config['types']   = $types;
         //支付方式
         $config['payment'] = [];
-        if($config['is_wechatpay']) {
-            $config['payment'][]= '微信支付';
+        if ($config['is_wechatpay']) {
+            $config['payment'][] = '微信支付';
         }
-        if($config['is_alipay']) {
-            $config['payment'][]= '支付宝';
+        if ($config['is_alipay']) {
+            $config['payment'][] = '支付宝';
         }
-        if(empty($config['payment'])) {
-            $config['payment'][]= '无支付服务';
+        if (empty($config['payment'])) {
+            $config['payment'][] = '无支付服务';
         }
         //接入方式
-        $wechat_text = [0 => '自助配置',1 => '一键授权'];
+        $wechat_text = [0 => '自助配置', 1 => '一键授权'];
         $config['open_wechat_text'] = $wechat_text[$config['is_open_wechat']];
         return $config;
     }
@@ -97,15 +98,15 @@ class SystemApp extends BaseModel
     {
         $install_app = self::column('appname');
         $waiting_app = array_values(Ary::array_remove_empty(array_diff(Dir::getDir(PATH_APP, FORBIDEN), $install_app)));
-        $system_app  = array_values(Ary::array_remove_empty(array_diff(Dir::getDir(PATH_SYSAPP, ['admin','tenant','apis','install']), $install_app)));
+        $system_app  = array_values(Ary::array_remove_empty(array_diff(Dir::getDir(PATH_SYSAPP, ['admin', 'tenant', 'apis', 'install']), $install_app)));
         $install     = array_merge($waiting_app, $system_app);
         $app = [];
         foreach ($install as $key => $value) {
             $config = app('configs')->version($value);
-            if(!empty($config)) {
+            if (!empty($config)) {
                 $app[$key] = self::getAppConfig($config);
                 $app[$key]['appname'] = $value;
-                $app[$key]['logo']    = DOMAIN.'common/img/offline.png';
+                $app[$key]['logo']    = DOMAIN . 'common/img/offline.png';
             }
         }
         return $app;
@@ -118,23 +119,23 @@ class SystemApp extends BaseModel
     public static function edit(array $param)
     {
         $data['title']       = $param['title'];
-        $data['logo']        = $param['logo']??'';
-        $data['about']       = $param['about']??'';
-        $data['expire_day']  = $param['expire_day']??7;
-        $data['price']       = $param['price']??0;
-        $data['qrcode']      = $param['qrcode']??'';
-        $data['theme']       = $param['theme']??[];
-        $data['cloud_id']    = $param['cloud_id']??'';
-        $data['cloud_key']   = $param['cloud_key']??'';
-        $data['cloud_url']   = $param['cloud_url']??'';
+        $data['logo']        = $param['logo'] ?? '';
+        $data['about']       = $param['about'] ?? '';
+        $data['expire_day']  = $param['expire_day'] ?? 7;
+        $data['price']       = $param['price'] ?? 0;
+        $data['qrcode']      = $param['qrcode'] ?? '';
+        $data['theme']       = $param['theme'] ?? [];
+        $data['cloud_id']    = $param['cloud_id'] ?? '';
+        $data['cloud_key']   = $param['cloud_key'] ?? '';
+        $data['cloud_url']   = $param['cloud_url'] ?? '';
         $data['update_time'] = time();
-        if(isset($param['id']) && $param['id'] > 0) {
+        if (isset($param['id']) && $param['id'] > 0) {
             $data['id'] = $param['id'];
             return self::update($data);
         } else {
             $data['appname']     = strtolower($param['appname']);
             $data['create_time'] = time();
-            $data['is_cloud']    = $param['is_cloud']??0;
+            $data['is_cloud']    = $param['is_cloud'] ?? 0;
             return self::create($data);
         }
     }

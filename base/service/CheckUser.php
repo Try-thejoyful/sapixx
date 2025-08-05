@@ -10,8 +10,8 @@ declare(strict_types=1);
 
 namespace base\service;
 
-use think\facade\Session;
 use think\Request;
+use think\facade\Session;
 use base\model\SystemUser;
 use code\Code;
 
@@ -32,7 +32,6 @@ class CheckUser
     /**
      * 构造方法
      * @access public
-     * @param  App $app  应用对象
      */
     public function __construct(Request $request)
     {
@@ -47,7 +46,7 @@ class CheckUser
      * 判断是否登录
      * @access public
      */
-    public function getLogin(string $token = null)
+    public function getLogin(?string $token = null)
     {
         if (Session::has($this->user_session)) {
             $uid = Code::de(Session::get($this->user_session), $this->user_key);
@@ -62,7 +61,6 @@ class CheckUser
 
     /**
      * getLogin 别名
-     * @return void
      */
     public function getUser()
     {
@@ -95,9 +93,8 @@ class CheckUser
 
     /**
      * 通过token判断登录
-     * @return void
      */
-    protected function getToken(string $token = null)
+    protected function getToken(?string $token = null)
     {
         if(empty($token)) {
             $header = $this->request->header();

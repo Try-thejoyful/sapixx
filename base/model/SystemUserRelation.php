@@ -16,7 +16,6 @@ class SystemUserRelation extends BaseModel
 {
     /**
     * 用户信息关联
-    * @return void
     */
     public function user()
     {
@@ -25,7 +24,6 @@ class SystemUserRelation extends BaseModel
 
     /**
     * 用户信息关联
-    * @return void
     */
     public function parentUser()
     {
@@ -47,7 +45,6 @@ class SystemUserRelation extends BaseModel
             $layer = SystemUserRelation::where(['uid' => $parent_id])->field(['uid','parent_id','layer'])->order('layer desc')->select();
             $layer->filter(function ($value) use ($uid) {
                 $value->layer     = $value->layer+1;
-                $value->parent_id = $value->parent_id;
                 $value->uid       = $uid;
                 return $value;
             });
@@ -77,14 +74,14 @@ class SystemUserRelation extends BaseModel
         $parent_id = array_column($layer, 'parent_id');
         $data = [];
         if(!empty($layer)) {
-            $info = SystemUser::field('id,nickname,invite_code,face,phone,create_time')->whereIn('id', $parent_id)->select()->toArray();
+            $info = SystemUser::whereIn('id', $parent_id)->field('id,nickname,invite_code,face,phone,create_time')->append(['as_face', 'as_nickname', ', as_phone'])->select()->toArray();
             $key  = array_column($info, 'id');
             $arr  = array_combine($key, $info) ;
             foreach ($parent_id as $value) {
                 $data[] = $arr[$value];
             }
         }
-        $self = SystemUser::field('id,nickname,invite_code,face,phone,create_time')->where(['id' => $uid])->find()->toArray();
+        $self = SystemUser::where(['id' => $uid])->field('id,nickname,invite_code,face,phone,create_time')->append(['as_face', 'as_nickname', ', as_phone'])->find()->toArray();
         array_push($data, $self);
         return $data;
     }

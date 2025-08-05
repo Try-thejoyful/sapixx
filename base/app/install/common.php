@@ -2,7 +2,6 @@
 /**
  * 写入config文件
  * @param array $param
- * @return void
  */
 function write_config($param)
 {
@@ -35,7 +34,6 @@ default_lang = zh-cn";
 /**
  * 写入database文件
  * @param array $param
- * @return void
  */
 function write_database($param)
 {

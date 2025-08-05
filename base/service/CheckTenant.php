@@ -116,7 +116,6 @@ class CheckTenant
     /**
      * 管理的应用
      * @param string $param //字段名
-     * @return void
      */
     public function getApps($param = '')
     {

@@ -14,7 +14,6 @@ class Error
      * 空的控制器空方法
      * @param string $method
      * @param array  $args
-     * @return void
      */
     public function __call($method, $args)
     {

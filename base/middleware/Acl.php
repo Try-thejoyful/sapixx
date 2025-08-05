@@ -53,7 +53,6 @@ class Acl
 
     /**
      * 打印错误(兼容性代码)
-     * @return void
      */
     public function errorInfo(int $code, $message)
     {

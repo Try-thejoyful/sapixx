@@ -17,7 +17,7 @@
             {foreach $level as $key => $rs}
                 <li class="timeline-item">
                     <div class="timeline-item-line"></div>
-                    <div class="timeline-item-dot  timeline-item-dot-diy"><div class="avatar avatar-lg"><img src="{$rs.face}" class="img-responsive"></div></div>
+                    <div class="timeline-item-dot  timeline-item-dot-diy"><div class="avatar avatar-lg"><img src="{$rs.as_face}" class="img-responsive"></div></div>
                     <div class="timeline-item-content">
                         <div class="tile tile-centered">
                             <div class="tile-content">
@@ -36,9 +36,9 @@
 <div class="card mt-8">
     <div class="card-body">
         <div class="tile tile-centered">
-            <div class="tile-icon"><img class="w50 rounded img-responsive" src="{$info.face}"></div>
+            <div class="tile-icon"><img class="w50 rounded img-responsive" src="{$info.as_face}"></div>
             <div class="tile-content">
-                <div class="tile-title">{$info.nickname}</div>
+                <div class="tile-title">{$info.as_nickname}</div>
                 <small class="tile-subtitle">{if $info.phone}<span class="text-primary"><i class="icon bi-phone"></i>{$info.phone}</span>{/if}</small>
             </div>
             <div class="tile-icon"><i class="icon bi-sort-numeric-up icon-5x"></i></div>

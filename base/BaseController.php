@@ -96,7 +96,6 @@ abstract class BaseController
 
     /**
      * 初始化
-     * @return void
      */
     protected function initialize()
     {
@@ -105,7 +104,6 @@ abstract class BaseController
 
     /**
      * 设置控制器常用参数
-     * @return void
      */
     protected function initControllerParam()
     {
@@ -194,7 +192,6 @@ abstract class BaseController
 
     /**
      * 应用控制器中添加中间件(避免和middleware冲突)
-     * @return void
      */
     protected function middlewares()
     {
@@ -205,7 +202,6 @@ abstract class BaseController
 
     /**
       * 强制验证当前访问的控制器方法method
-      * @return void
       */
     private function checkMethodRules(): void
     {
@@ -245,10 +241,9 @@ abstract class BaseController
      * @param mixed  $data   返回的数据
      * @param int    $wait   跳转等待时间
      * @param array  $header 发送的 Header 信息
-     * @return void
      * @throws HttpResponseException
      */
-    protected function success(string $msg = '操作成功', string $title ='操作成功', string $url = null)
+    protected function success(string $msg = '操作成功', string $title ='操作成功', ?string $url = null)
     {
         if (empty($url)) {
             $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
@@ -272,10 +267,9 @@ abstract class BaseController
      * @param mixed  $data   返回的数据
      * @param int    $wait   跳转等待时间
      * @param array  $header 发送的 Header 信息
-     * @return void
      * @throws HttpResponseException
      */
-    protected function error($msg = '操作失败', string $title ='操作失败', string $url = null)
+    protected function error($msg = '操作失败', string $title ='操作失败', ?string $url = null)
     {
         if (empty($url)) {
             $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
@@ -299,10 +293,9 @@ abstract class BaseController
      * @param mixed  $data   返回的数据
      * @param int    $wait   跳转等待时间
      * @param array  $header 发送的 Header 信息
-     * @return void
      * @throws HttpResponseException
      */
-    protected function jump($msg = '操作失败', string $url = null, $data = [], $wait = 3)
+    protected function jump($msg = '操作失败', ?string $url = null, $data = [], $wait = 3)
     {
         if (empty($url)) {
             $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
@@ -365,7 +358,6 @@ abstract class BaseController
      * 空的控制器方法
      * @param string $method
      * @param array  $args
-     * @return void
      */
     public function __call($method, $args)
     {

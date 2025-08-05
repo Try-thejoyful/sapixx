@@ -473,7 +473,7 @@ input.disabled+.form-icon,input:disabled+.form-icon{background:var(--gray-2);col
 .step .step-item.active~.step-item a{color:var(--gray-6)}
 .step .step-item.active~.step-item a::before{background:var(--gray-6)}
 /*时间轴 */
-.timeline{margin:0;padding:8px;width:100%;list-style:none}
+.timeline{margin:0;padding:8px;list-style:none;}
 .timeline-item{position:relative;margin:0;padding:0 0 24px;list-style:none}
 .timeline-item-line{position:absolute;top:20px;left:4px;height:calc(100% - 20px);border-left:1px solid var(--gray-6)}
 .timeline-item-dot{position:absolute;top:5px;width:9px;height:9px;border-radius:50%}

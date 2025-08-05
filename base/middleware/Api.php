@@ -11,8 +11,8 @@ namespace base\middleware;
 
 use think\App;
 use think\facade\Request;
-use base\model\SystemAppsClient;
 use think\facade\Config;
+use base\model\SystemAppsClient;
 
 class Api
 {
@@ -82,7 +82,6 @@ class Api
 
     /**
      * 读取应用信息
-     * @return bool|object
      */
     protected function getApps($noSign)
     {

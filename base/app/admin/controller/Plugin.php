@@ -34,7 +34,6 @@ class Plugin extends Common
 
     /**
      * 扩展应用
-     * @return void
      */
     public function details()
     {

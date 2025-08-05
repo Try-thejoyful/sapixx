@@ -13,6 +13,7 @@ use base\model\SystemApps;
 use base\model\SystemTenantBill;
 use think\facade\Cookie;
 use think\exception\ValidateException;
+use think\response\Json;
 use time\Time;
 
 class Account extends Common{
@@ -98,7 +99,6 @@ class Account extends Common{
 
     /**
      * 绑定微信扫码登录
-     * @return void
      */
     public function bindWechat()
     {
@@ -246,7 +246,7 @@ class Account extends Common{
     /**
      * 设置为默认应用
      * @param integer $id
-     * @return void
+     * @return Json
      */
     public function setDefault(int $id){
         SystemApps::where(['tenant_id' =>$this->request->tenant->id])->update(['is_default' => 0]);
@@ -257,7 +257,7 @@ class Account extends Common{
     /**
      * 设置协管默认应用
      * @param integer $id
-     * @return void
+     * @return Json
      */
     public function setOtherDefault(int $id){
         SystemTenantApps::where(['tenant_id' =>$this->request->tenant->id])->update(['is_default' => 0]);
@@ -285,7 +285,6 @@ class Account extends Common{
     
     /**
      * 获取指定手机短信
-     * @return void
      */
     public function getPhoneSms(){
         $phone_id = $this->request->param('phone_id/s');
@@ -296,7 +295,6 @@ class Account extends Common{
 
     /**
      * 获取已绑定短信
-     * @return void
      */
     public function getSms(){
         $sms = app('sms')->getCode($this->request->tenant->phone_id);
@@ -356,7 +354,6 @@ class Account extends Common{
 
     /**
      * 生成绑定二维码
-     * @return void
      */
     public function bindWechatQrcode(){
         if(IS_POST){

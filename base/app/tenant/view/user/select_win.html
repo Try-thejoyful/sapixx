@@ -4,7 +4,7 @@
     <div class="card-header">
         <div class="cols">
             <div class="col space space-align-center text-bold">
-                <button primary class="btn action" url="{:url('user/selectWin',['issale'=>0])}">选择</button>
+                <button primary class="btn action" url="{:url('user/selectWin')}">选择</button>
             </div>
             <div class="col col-auto">
                 <form id="search" action="{:url('user/selectWin')}" class="input-group">
@@ -28,14 +28,14 @@
                     <td class="text-center"><input name="ids[]" type="checkbox" value="{$vo.id}"></td>
                     <td>
                         <div class="tile tile-centered">
-                            <div class="tile-icon"><img class="w40 rounded img-responsive" src="{$vo.face}"></div>
+                            <div class="tile-icon"><img class="w40 rounded img-responsive" src="{$vo.as_face}"></div>
                             <div class="tile-content">
-                                <div class="tile-title">{$vo.nickname} <span class="label label-sm label-rounded text-tiny">{$vo.sex}</span> </div>
-                                <small class="tile-subtitle">{$vo.phone}</small>
+                                <div class="tile-title">{$vo.as_nickname} <span class="label label-sm label-rounded text-tiny">{$vo.sex}</span> </div>
+                                <small class="tile-subtitle">{$vo.as_phone}</small>
                             </div>
                         </div>
                     </td>
-                    <td><a class="act status status-{$vo.is_lock?'':'success'}" href="{:url('user/islock',['id'=>$vo.id])}" title="锁定/解锁">{$vo.is_lock?'锁定':'正常'}</a></td>
+                    <td><span class="act status status-{$vo.is_lock?'':'success'}">{$vo.is_lock?'锁定':'正常'}</span></td>
                     <td><span class="link selectUID" uid="{$vo.id}">选择</span></td>
                 </tr>
                 {/foreach}

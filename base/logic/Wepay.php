@@ -81,7 +81,7 @@ class Wepay extends Service
             }
             return $this;
         } catch (\Exception $e) {
-            abort(11001, $e->getMessage());
+            dump(11001, $e->getMessage());
         }
     }
 
@@ -371,7 +371,6 @@ class Wepay extends Service
      * POST接口快捷入口
      * @param string $uri
      * @param boolean $is_post
-     * @param boolean $is_v3 是否V3接口
      */
     public function post(string $uri, $is_post = true)
     {
@@ -447,7 +446,7 @@ class Wepay extends Service
     }
 
     /**
-     * 编译小程序
+     * 编译APP端支付参数
      * @param string $prepayId
      */
     public function buildApp(string $prepayId)

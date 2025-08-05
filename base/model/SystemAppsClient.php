@@ -77,7 +77,6 @@ class SystemAppsClient extends BaseModel
      * 应用类型
      * @param string $value
      * @param array $data
-     * @return void
      */
     public static function getNameAttr($value, $data)
     {
@@ -99,7 +98,6 @@ class SystemAppsClient extends BaseModel
      * Logo
      * @param $value
      * @param array $data
-     * @return void
      */
     public static function getLogoAttr($value, $data)
     {

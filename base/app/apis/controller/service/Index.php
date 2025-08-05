@@ -13,8 +13,7 @@ class Index extends ApiController
 {
 
     /**
-     * 小程序登录接口
-     * @return void
+     * 登录接口
      */
     public function index(){
 

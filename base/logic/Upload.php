@@ -172,7 +172,6 @@ class Upload
                         break;
                     default:
                         return $this->config['default'];
-                        break;
                 }
                 //设置应用独立配置
                 Config::set(['disks' => [$config['driver'] => $appconfig]], 'filesystem');

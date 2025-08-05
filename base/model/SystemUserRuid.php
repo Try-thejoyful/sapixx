@@ -15,7 +15,6 @@ class SystemUserRuid extends BaseModel
 {
     /**
     * 用户信息
-    * @return void
     */
     public function user()
     {
@@ -24,7 +23,6 @@ class SystemUserRuid extends BaseModel
 
     /**
     * 客户端ID
-    * @return void
     */
     public function client()
     {

@@ -95,7 +95,6 @@ class Tenant extends Common
 
     /**
      * 用户账单
-     * @return void
      */
     public function details(int $id = 0, int $types = 0, int $money = 0)
     {
@@ -112,7 +111,6 @@ class Tenant extends Common
 
     /**
      * 开通的应用
-     * @return void
      */
     public function apps(int $id = 0, int $types = 2)
     {
@@ -126,7 +124,6 @@ class Tenant extends Common
 
     /**
      * 包含子帐号
-     * @return void
      */
     public function children(int $id = 0, int $types = 2)
     {
@@ -140,7 +137,6 @@ class Tenant extends Common
 
     /**
      * 帐号充值
-     * @return void
      */
     public function recharge()
     {

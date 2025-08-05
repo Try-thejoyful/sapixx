@@ -28,7 +28,6 @@ class Store extends Common
     /**
      * 购买应用
      * @param integer $id
-     * @return void
      */
     public function onbuy()
     {
@@ -85,7 +84,6 @@ class Store extends Common
     /**
      * 开通体验应用
      * @param integer $id
-     * @return void
      */
     public function tryout()
     {

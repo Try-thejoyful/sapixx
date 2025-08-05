@@ -92,7 +92,6 @@ class CheckAdmin
      * 以下是当前管理小程序
      * ########################################
      * 获取管理应用信息
-     * @return void
      */
     public function getApp($param = '')
     {

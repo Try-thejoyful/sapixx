@@ -32,7 +32,6 @@ class SystemTenant extends BaseModel
 
     /**
      * 代理身份
-     * @return void
      */
     public function agent()
     {
@@ -114,7 +113,6 @@ class SystemTenant extends BaseModel
      * 增加金额
      * @param int $tenant_id
      * @param float $money
-     * @return void
      */
     public static function moneyInc($tenant_id, $money)
     {
@@ -131,7 +129,6 @@ class SystemTenant extends BaseModel
      * 金额减少
      * @param int $tenant_id
      * @param float $money
-     * @return void
      */
     public static function moneyDec($tenant_id, $money)
     {

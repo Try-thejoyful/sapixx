@@ -16,7 +16,6 @@ class WechatPlatform
     /**
       *默认消息处理
       * @param string $param = ['message' =>[],'client' => []]
-      * @return void
      */
     public function onMessage($param)
     {
@@ -27,7 +26,6 @@ class WechatPlatform
      * 扫码打开公众号
      * 判断认证EventKey的token码是否超过了38位,超过了是登录否则就是绑定
      * @param string $param = ['message' =>[],'client' => []]
-     * @return void
     */
     public function onScan($param)
     {
@@ -68,7 +66,6 @@ class WechatPlatform
      * 关注公众号
      * 判断认证EventKey的token码是否超过了18位,超过了是登录否则就是绑定
      * @param array $param = ['message' =>[],'client' => []]
-     * @return void
      */
     public function onSubscribe($param)
     {
@@ -109,7 +106,6 @@ class WechatPlatform
     /**
      * 取消公众号
      * @param array $param = ['message' =>[],'client' => []]
-     * @return void
     */
     public function onUnsubscribe($param)
     {

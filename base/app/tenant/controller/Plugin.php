@@ -72,7 +72,6 @@ class Plugin extends Common
     /**
      * 购买扩展
      * @param integer $id
-     * @return void
      */
     public function onbuy(int $win = 0)
     {
