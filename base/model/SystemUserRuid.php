@@ -48,7 +48,7 @@ class SystemUserRuid extends BaseModel
         $data['client_id']   = $param['client_id'];
         $data['apps_id']     = $param['apps_id'];
         $data['login_id']    = $param['login_id'];
-        $data['secret']      = $param['secret'];
+        $data['secret']      = $param['secret']??'';
         $data['login_ip']    = request()->ip();
         $data['update_time'] = time();
         return self::create($data);

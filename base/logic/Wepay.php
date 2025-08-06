@@ -58,7 +58,7 @@ class Wepay extends Service
                 //微信支付OPENID读取
                 if ($this->request->user) {
                     //默认赋值,V3不需要后面用unset删除
-                    $this->data['openid'] = $this->request->user->client->login_id;
+                    $this->data['openid'] = $this->request->user->client->login_id??'';
                     //判断直连还是服务商
                     if ($this->config->is_psp == 0 && $this->config->is_platform_psp == 0) {
                         $this->data['payer']['openid'] = $this->data['openid'];  //直链

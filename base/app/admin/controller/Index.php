@@ -50,7 +50,6 @@ class Index extends Common
 
     /**
      * 管理菜单
-     * @return json
      */
     public function menu()
     {

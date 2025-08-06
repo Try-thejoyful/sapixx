@@ -19,8 +19,36 @@ class Login extends ApiController
     protected $method = [
         'weapp'    => 'post',
         'smslogin' => 'post',
+        'userlogin' => 'post'
     ];
 
+    /**
+     * 用账号和密码登录
+     */
+    public function userlogin()
+    {
+        $this->validate($this->param, 'Login.userlogin');
+        $phone = input('phone');
+        $password = input('password');
+        // 判断账号是否存在
+        $user = SystemUser::where(['phone' => $phone, 'is_delete' => 0, 'is_lock' => 0])->findOrEmpty();
+        if ($user->isEmpty()) {
+            return enjson(403, '账号不存在或被禁用');
+        }
+        // 验证密码
+        if (empty($user->password)) {
+            return enjson(403, '账号未设置密码，请使用其它登录方式');
+        }
+        if (!password_verify(md5($password), $user->password)) {
+            return enjson(403, '密码错误');
+        }
+        return enjson(200, [
+            'uid'        => $user->id,
+            'token'      => app('jwt')->enJwt($user->id),
+            'ucode'      => $user->invite_code,
+            'session_id' => app('session')->getId()
+        ]);
+    }
     /**
      * 短信验证码登录
      */
@@ -36,32 +64,11 @@ class Login extends ApiController
         $invite = input('invite/s', '');
         $openid = input('openid/s', '');
         //判断账号是否存在
-        $rel = SystemUser::addPhoneUser($phone, $invite);
+        $rel = SystemUser::addPhoneUser($phone, $openid, $invite);
         if (empty($rel)) {
             return enjson(11104, '账号认证失败或已被锁定');
         }
-        // //自动判断是登录还是注册
-        // $rel = SystemUser::addWechatUser([
-        //     'client_id' => $this->request->client->id,
-        //     'apps_id' => $this->request->apps->id,
-        //     'openid' => $response['openid'],
-        //     'unionid' => $response['unionid'] ?? '',
-        //     'invite' => $param['invite']
-        // ]);
-        // if (empty($rel)) {
-        //     return enjson(11104, '账号认证失败或已被锁定');
-        // }
-        // //获取(注册/登录)数据
-        // $result = SystemUserRuid::addWechatUserRuid([
-        //     'uid' => $rel->id,
-        //     'client_id' => $this->request->client->id,
-        //     'apps_id' => $this->request->apps->id,
-        //     'login_id' => $response['openid'],
-        //     'secret' => $response['session_key']
-        // ]);
-        // if (empty($result)) {
-        //     return enjson(403, '账号认证失败');
-        // }
+        //返回登录信息
         return enjson(200, [
             'uid'        => $rel->id,
             'token'      => app('jwt')->enJwt($rel->id),
@@ -105,21 +112,21 @@ class Login extends ApiController
         //自动判断是登录还是注册
         $rel = SystemUser::addWechatUser([
             'client_id' => $this->request->client->id,
-            'apps_id' => $this->request->apps->id,
-            'openid' => $response['openid'],
-            'unionid' => $response['unionid'] ?? '',
-            'invite' => $param['invite']
+            'apps_id'   => $this->request->apps->id,
+            'openid'    => $response['openid'],
+            'unionid'   => $response['unionid'] ?? '',
+            'invite'    => $param['invite']
         ]);
         if (empty($rel)) {
             return enjson(11104, '账号认证失败或已被锁定');
         }
         //获取(注册/登录)数据
         $result = SystemUserRuid::addWechatUserRuid([
-            'uid' => $rel->id,
+            'uid'       => $rel->id,
             'client_id' => $this->request->client->id,
-            'apps_id' => $this->request->apps->id,
-            'login_id' => $response['openid'],
-            'secret' => $response['session_key']
+            'apps_id'   => $this->request->apps->id,
+            'login_id'  => $response['openid'],
+            'secret'    => $response['session_key']
         ]);
         if (empty($result)) {
             return enjson(403, '账号认证失败');

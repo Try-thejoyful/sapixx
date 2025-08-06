@@ -25,7 +25,7 @@ class Index extends ApiController
      */
     public function getPhoneSms()
     {
-        $phone = input('phone/d', '', 'trim');
+        $phone = input('phone/d');
         if (empty($phone)) {
             return enjson(403,'手机号码不能为空');
         }
