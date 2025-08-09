@@ -18,27 +18,28 @@ class Weapp extends ApiController
     protected $acl = ['setUserProfile'];
     //请求方式
     protected $method = [
-        'getOpenid'      => 'post',
+        'getOpenid' => 'post',
         'setUserProfile' => 'post',
-        'bindPhone'      => 'post',
-        'getPhoneSms'    => 'post',
-        'getCode'        => 'post',
-        'getCodes'       => 'post',
-        'getQrcode'      => 'post'
+        'bindPhone' => 'post',
+        'getPhoneSms' => 'post',
+        'getCode' => 'post',
+        'getCodes' => 'post',
+        'getQrcode' => 'post'
     ];
     /**
      * 设置头像和昵称
      */
-    public function setUserProfile(){
-        $face     = $this->request->param('face/s');
+    public function setUserProfile()
+    {
+        $face = $this->request->param('face/s');
         $nickname = $this->request->param('nickname/s');
-        if(empty($face) && empty($nickname)){
-            return enjson(10002,'未更新头像或昵称');
+        if (empty($face) && empty($nickname)) {
+            return enjson(10002, '未更新头像或昵称');
         }
-        if(!empty($face)){
+        if (!empty($face)) {
             $data['face'] = $face;
         }
-        if(!empty($nickname)){
+        if (!empty($nickname)) {
             $data['nickname'] = $nickname;
         }
         SystemUser::apps()->cache(true)->where(['id' => $this->request->user->id])->update($data);
@@ -48,20 +49,21 @@ class Weapp extends ApiController
     /**
      * 获取微信用户OPENID
      */
-    public function getOpenid(){
+    public function getOpenid()
+    {
         if (!$this->request->client) {
             return enjson(11005);
         }
         $param['code'] = $this->request->param('code/s');
         $this->validate($param, 'Login.weapp');
         $data = [
-            'appid'      => $this->request->client->appid,
-            'js_code'    => $param['code'],
+            'appid' => $this->request->client->appid,
+            'js_code' => $param['code'],
             'grant_type' => 'authorization_code',
         ];
         $is_open_wechat = $this->request->app->config['is_open_wechat'] ?? false;
         if ($is_open_wechat) {
-            $app = app('wechat')->openPlatform();
+            $app = app()->wechat->openPlatform();
             $data['component_appid'] = $app->getAccount()->getAppId();
             $data['component_access_token'] = $app->getComponentAccessToken()->getToken();
             $response = $app->getClient()->get('sns/component/jscode2session', $data);
@@ -70,61 +72,64 @@ class Weapp extends ApiController
             }
         } else {
             $data['secret'] = $this->request->client->secret;
-            $response = app('wechat')->data($data)->get('sns/jscode2session');
+            $response = app()->wechat->data($data)->get('sns/jscode2session');
         }
         if (empty($response['openid'])) {
             return enjson(10001, '获取OPENID失败');
         }
         return enjson(200, ['openid' => $response['openid']]);
     }
-    
+
     /**
      * 绑定微信手机号
      */
-    public function bindPhone(){
+    public function bindPhone()
+    {
         $code = $this->request->param('code');
-        $response = app('wechat')->data(['code' =>$code])->postJson('wxa/business/getuserphonenumber');
+        $response = app()->wechat->data(['code' => $code])->postJson('wxa/business/getuserphonenumber');
         $phone = $response['phone_info']['phoneNumber'];
         if ($this->request->user->phone == $phone) {
-            return enjson(403,'手机号相同不用更换');
+            return enjson(403, '手机号相同不用更换');
         }
         $condition['phone'] = $phone;
         $rel = SystemUser::apps()->where($condition)->field('id')->find();
-        if($rel){
-            return enjson(403,'手机号已被占用');
+        if ($rel) {
+            return enjson(403, '手机号已被占用');
         }
-        $result  = SystemUser::where(['id' =>$this->request->user->id])->update(['phone' => $phone]);
+        $result = SystemUser::where(['id' => $this->request->user->id])->update(['phone' => $phone]);
         if ($result) {
-            return enjson(200,'手机号绑定成功',['phone' => $phone]);
+            return enjson(200, '手机号绑定成功', ['phone' => $phone]);
         }
-        return enjson(403,'手机号绑定失败');
+        return enjson(403, '手机号绑定失败');
     }
 
-     /**
+    /**
      * 获取绑定手机验证码
      */
-    public function getPhoneSms(){
-        if(empty($this->request->user->phone)){
-            return enjson(302,'请先绑定手机号');
+    public function getPhoneSms()
+    {
+        if (empty($this->request->user->phone)) {
+            return enjson(302, '请先绑定手机号');
         }
         $code = $this->request->param('code');
-        $response = app('wechat')->data(['code' =>$code])->postJson('wxa/business/getuserphonenumber');
-        $phone    = $response['phone_info']['phoneNumber'];
+        $response = app()->wechat->data(['code' => $code])->postJson('wxa/business/getuserphonenumber');
+        $phone = $response['phone_info']['phoneNumber'];
         if ($this->request->user->phone != $phone) {
-            return enjson(403,'手机号验证失败');
+            return enjson(403, '手机号验证失败');
         }
-        $sms = app('sms')->getCode($this->request->user->phone);
-        return enjson(200,'成功',['code' => $sms['code']]);
+        $sms = app()->sms->getCode($this->request->user->phone);
+        return enjson(200, '成功', ['code' => $sms['code']]);
     }
 
     /**
      * 获取二维码地址
      * @return string
      */
-    protected  function getQrcodePath(){
-        $appname = $this->request->app?$this->request->app->appname:'storage';
-        $apps_id = $this->request->apps?DS.idcode($this->request->apps->id,false):'';
-        return PATH_RES.$appname.$apps_id.DS.'qrcode';
+    protected function getQrcodePath()
+    {
+        $appname = $this->request->app ? $this->request->app->appname : 'storage';
+        $apps_id = $this->request->apps ? DS . idcode($this->request->apps->id, false) : '';
+        return PATH_RES . $appname . $apps_id . DS . 'qrcode';
     }
 
     /**
@@ -132,79 +137,82 @@ class Weapp extends ApiController
      * 适用于需要的码数量较少的业务场景。通过该接口生成的小程序码，永久有效，有数量限制
      * https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/qrcode-link/qr-code/getQRCode.html
      */
-    public function getCode(){
+    public function getCode()
+    {
         $scene = $this->request->param('scene/a');
-        $page  = $this->request->param('page/s','pages/index');
-        $param = $page.'?'.http_build_query($scene);
+        $page = $this->request->param('page/s', 'pages/index');
+        $param = $page . '?' . http_build_query($scene);
         //二维码路径与名称
         $rootpath = $this->getQrcodePath();
-        $filename = md5($param).'.jpg';
+        $filename = md5($param) . '.jpg';
         //判断路径是否存在,不存在创建路径
-        if(Dir::mkDirs($rootpath)){
-            $filepath = $rootpath.DS.$filename;
-            $configs  = Filesystem::getConfig();
-            $savepath = str_replace('\\','/', substr($filepath,strlen($configs['disks']['public']['root'])));
-            $url      = $configs['disks']['public']['url']??$this->request->root(true).'/res';
+        if (Dir::mkDirs($rootpath)) {
+            $filepath = $rootpath . DS . $filename;
+            $configs = Filesystem::getConfig();
+            $savepath = str_replace('\\', '/', substr($filepath, strlen($configs['disks']['public']['root'])));
+            $url = $configs['disks']['public']['url'] ?? $this->request->root(true) . '/res';
             //请求微信
-            $response = app('wechat')->data(['path' =>$param])->postJson('wxa/getwxacode');
+            $response = app()->wechat->data(['path' => $param])->postJson('wxa/getwxacode');
             $response->saveAs($filepath);
-            return enjson(200,['url' =>$url.$savepath]);
-        }else{
-            return enjson(403,'目录无权限');
+            return enjson(200, ['url' => $url . $savepath]);
+        } else {
+            return enjson(403, '目录无权限');
         }
-    } 
+    }
 
     /**
      * 获取不限制的小程序码
      * 适用于需要的码数量极多的业务场景。通过该接口生成的小程序码，永久有效，数量暂无限制
      * https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/qrcode-link/qr-code/getUnlimitedQRCode.html
      */
-    public function getCodes(){
+    public function getCodes()
+    {
         $scene = $this->request->param('scene/a');
-        $page  = $this->request->param('page/s','pages/index');
-        $param = $page.'?'.http_build_query($scene);
+        $page = $this->request->param('page/s', 'pages/index');
+        $param = $page . '?' . http_build_query($scene);
         //二维码路径与名称
         $rootpath = $this->getQrcodePath();
-        $filename = md5($param).'.jpg';
+        $filename = md5($param) . '.jpg';
         //判断路径是否存在,不存在创建路径
-        if(Dir::mkDirs($rootpath)){
-            $filepath = $rootpath.DS.$filename;
-            $configs  = Filesystem::getConfig();
-            $savepath = str_replace('\\','/', substr($filepath,strlen($configs['disks']['public']['root'])));
-            $url      = $configs['disks']['public']['url']??$this->request->root(true).'/res';
+        if (Dir::mkDirs($rootpath)) {
+            $filepath = $rootpath . DS . $filename;
+            $configs = Filesystem::getConfig();
+            $savepath = str_replace('\\', '/', substr($filepath, strlen($configs['disks']['public']['root'])));
+            $url = $configs['disks']['public']['url'] ?? $this->request->root(true) . '/res';
             //请求微信
-            $response = app('wechat')->data(['page' =>$page,'scene' => http_build_query($scene)])->postJson('wxa/getwxacodeunlimit');
+            $response = app()->wechat->data(['page' => $page, 'scene' => http_build_query($scene)])->postJson('wxa/getwxacodeunlimit');
             $response->saveAs($filepath);
-            return enjson(200,['url' =>$url.$savepath]);
-        }else{
-            return enjson(403,'目录无权限');
+            return enjson(200, ['url' => $url . $savepath]);
+        } else {
+            return enjson(403, '目录无权限');
         }
-    } 
+    }
 
     /**
      * 获取小程序二维码
      * 适用于需要的码数量较少的业务场景。通过该接口生成的小程序码，永久有效，有数量限制
      * https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/qrcode-link/qr-code/createQRCode.html
      */
-    public function getQrcode(){
+    public function getQrcode()
+    {
         $scene = $this->request->param('scene/a');
-        $page  = $this->request->param('page/s','pages/index');
-        $param = $page.'?'.http_build_query($scene);
+        $page = $this->request->param('page/s', 'pages/index');
+        $param = $page . '?' . http_build_query($scene);
         //二维码路径与名称
         $rootpath = $this->getQrcodePath();
-        $filename = md5($param).'.jpg';
+        $filename = md5($param) . '.jpg';
         //判断路径是否存在,不存在创建路径
-        if(Dir::mkDirs($rootpath)){
-            $filepath = $rootpath.DS.$filename;
-            $configs  = Filesystem::getConfig();
-            $savepath = str_replace('\\','/', substr($filepath,strlen($configs['disks']['public']['root'])));
-            $url      = $configs['disks']['public']['url']??$this->request->root(true).'/res';
+        if (Dir::mkDirs($rootpath)) {
+            $filepath = $rootpath . DS . $filename;
+            $configs = Filesystem::getConfig();
+            $savepath = str_replace('\\', '/', substr($filepath, strlen($configs['disks']['public']['root'])));
+            $url = $configs['disks']['public']['url'] ?? $this->request->root(true) . '/res';
             //请求微信
-            $response = app('wechat')->data(['path' => $param])->postJson('cgi-bin/wxaapp/createwxaqrcode');
+            $response = app()->wechat->data(['path' => $param])->postJson('cgi-bin/wxaapp/createwxaqrcode');
             $response->saveAs($filepath);
-            return enjson(200,['url' =>$url.$savepath]);
-        }else{
-            return enjson(403,'目录无权限');
+            return enjson(200, ['url' => $url . $savepath]);
+        } else {
+            return enjson(403, '目录无权限');
         }
     }
 }

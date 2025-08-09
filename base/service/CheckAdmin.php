@@ -34,7 +34,6 @@ class CheckAdmin
     /**
      * 构造方法
      * @access public
-     * @param  App  $app  应用对象
      */
     public function __construct()
     {

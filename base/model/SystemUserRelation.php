@@ -15,16 +15,16 @@ use think\Request;
 class SystemUserRelation extends BaseModel
 {
     /**
-    * 用户信息关联
-    */
+     * 用户信息关联
+     */
     public function user()
     {
         return $this->hasOne('SystemUser', 'id', 'uid');
     }
 
     /**
-    * 用户信息关联
-    */
+     * 用户信息关联
+     */
     public function parentUser()
     {
         return $this->hasOne('SystemUser', 'id', 'parent_id');
@@ -38,26 +38,28 @@ class SystemUserRelation extends BaseModel
     public static function addLayer(int $uid, int $parent_id)
     {
         try {
-            $result  = SystemUserRelation::where(['uid' => $uid])->find();
-            if($result) {
+            $result = SystemUserRelation::where(['uid' => $uid])->findOrEmpty();
+            if ($result->isEmpty() == false) {
                 return false;
             }
-            $layer = SystemUserRelation::where(['uid' => $parent_id])->field(['uid','parent_id','layer'])->order('layer desc')->select();
+            $layer = SystemUserRelation::where(['uid' => $parent_id])->field(['uid', 'parent_id', 'layer'])->order('layer desc')->select();
             $layer->filter(function ($value) use ($uid) {
-                $value->layer     = $value->layer+1;
-                $value->uid       = $uid;
+                $value->layer = $value->layer + 1;
+                $value->uid = $uid;
                 return $value;
             });
-            $data = array_merge($layer->toArray(), [['uid' => $uid,'parent_id' => $parent_id,'layer' => 1]]);
+            $data = array_merge($layer->toArray(), [['uid' => $uid, 'parent_id' => $parent_id, 'layer' => 1]]);
             SystemUserRelation::limit(100)->insertAll($data);
+            //创建邀请关系后事件
+            try {
+                invoke(fn(Request $request) => eventer('UserRelationAfter', empty($request->app->appname) ? 'tenant' : $request->app->appname, $data));
+            } catch (\Exception $e) {
+                 // 记录事件执行异常但不中断主流程
+            }
+            return true;
         } catch (\Exception $e) {
             return false;
         }
-        //创建邀请关系后事件
-        try {
-            invoke(fn (Request $request) => eventer('UserRelationAfter', empty($request->app->appname) ? 'tenant' : $request->app->appname, $data));
-        } catch (\Exception $e) {}
-        return true;
     }
 
     /**
@@ -68,21 +70,21 @@ class SystemUserRelation extends BaseModel
     public static function source(int $uid)
     {
         $layer = self::uid($uid)->where('parent_id', '>', 0)->field('parent_id,layer,uid')->order('layer desc')->select()->toArray();
-        if(empty($layer)) {
-            return [];
+        if (empty($layer)) {
+            $self = SystemUser::where(['id' => $uid])->field('id,nickname,invite_code,face,phone,create_time')->append(['as_face', 'as_nickname', 'as_phone'])->find()->toArray();
+            return [$self];
         }
         $parent_id = array_column($layer, 'parent_id');
+        $allIds = $parent_id;
+        $allIds[] = $uid;
+        $info = SystemUser::whereIn('id', $allIds)->field('id,nickname,invite_code,face,phone,create_time')->append(['as_face', 'as_nickname', 'as_phone'])->select()->toArray();
+        $key = array_column($info, 'id');
+        $arr = array_combine($key, $info);
         $data = [];
-        if(!empty($layer)) {
-            $info = SystemUser::whereIn('id', $parent_id)->field('id,nickname,invite_code,face,phone,create_time')->append(['as_face', 'as_nickname', ', as_phone'])->select()->toArray();
-            $key  = array_column($info, 'id');
-            $arr  = array_combine($key, $info) ;
-            foreach ($parent_id as $value) {
-                $data[] = $arr[$value];
-            }
+        foreach ($parent_id as $value) {
+            $data[] = $arr[$value];
         }
-        $self = SystemUser::where(['id' => $uid])->field('id,nickname,invite_code,face,phone,create_time')->append(['as_face', 'as_nickname', ', as_phone'])->find()->toArray();
-        array_push($data, $self);
+        $data[] = $arr[$uid];
         return $data;
     }
 
@@ -94,14 +96,14 @@ class SystemUserRelation extends BaseModel
      */
     public static function pyramid($uid)
     {
-        $layer = self::with(['user'])->where(['parent_id' => $uid,'layer' => 1])->select();
+        $layer = self::with(['user'])->where(['parent_id' => $uid, 'layer' => 1])->select();
         $data = [];
         $i = 0;
         foreach ($layer as $value) {
-            $data[$i]['name']       = $value->user->nickname.' ( '.($value->user->phone??'未绑定').' )';
-            $data[$i]['title']      = $value->user->invite_code;
-            $data[$i]['id']         = $value['uid'];
-            $data[$i]['isParent']   = self::where(['parent_id' => $value->uid,'layer' => 1])->count() ? true : false;
+            $data[$i]['name'] = $value->user->nickname . ' ( ' . ($value->user->phone ?? '未绑定') . ' )';
+            $data[$i]['title'] = $value->user->invite_code;
+            $data[$i]['id'] = $value['uid'];
+            $data[$i]['isParent'] = self::where(['parent_id' => $value->uid, 'layer' => 1])->count() ? true : false;
             ++$i;
         }
         return $data;

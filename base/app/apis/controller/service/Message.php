@@ -27,7 +27,7 @@ class Message extends ApiController
         $test_mp  = ['wx570bc396a51b8ff8','wx9252c5e0bb1836fc','wx8e1097c5bc82cde9','wx14550af28c71a144','wxa35b9c23cfe664eb'];
         try {
             if (in_array($appid, array_merge($test_app, $test_mp))) {
-                $server = app('wechat')->testOpenPlatform(in_array($appid, $test_mp) ?: false, $appid);
+                $server = app()->wechat->testOpenPlatform(in_array($appid, $test_mp) ?: false, $appid);
                 $server->addMessageListener('text', function ($message) {
                     if(count(explode(':', $message->Content)) > 1) {
                         return explode(':', $message->Content)[1]."_from_api";
@@ -60,7 +60,7 @@ class Message extends ApiController
                 //获取对应客户端
                 $client = $client ?? $this->request->client;
                 $this->request->client = $client;
-                $app = app('wechat')->client($client ? 'tenant' : 'admin')->data(['appid' => $appid])->new();
+                $app = app()->wechat->client($client ? 'tenant' : 'admin')->data(['appid' => $appid])->new();
                 $server = $app->getServer();
                 $server->addEventListener('subscribe', function ($message) use ($client) {
                     return Event::trigger('Subscribe', ['message' =>$message,'client' => $client])[0]??'订阅';
@@ -96,7 +96,7 @@ class Message extends ApiController
     {
         try {
             Event::subscribe('base\event\WechatTicket');  //动态注册订阅事件
-            $server = app('wechat')->openPlatform()->getServer();
+            $server = app()->wechat->openPlatform()->getServer();
             //处理授权成功事件
             $server->handleAuthorized(function ($message) {
                 Event::trigger('Authorize', $message);

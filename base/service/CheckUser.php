@@ -103,7 +103,7 @@ class CheckUser
             }
             $token = $header['sapixx-token'];
         }
-        $uid = app('jwt')->deJwt($token);
+        $uid = app()->jwt->deJwt($token);
         if(!$uid) {
             return false;
         }

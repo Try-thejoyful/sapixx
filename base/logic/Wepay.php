@@ -38,7 +38,6 @@ class Wepay extends Service
 
     /**
      * 读取配置
-     * @return $this
      */
     private function getClient()
     {

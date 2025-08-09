@@ -427,7 +427,7 @@ input.disabled+.form-icon,input:disabled+.form-icon{background:var(--gray-2);col
 .list.list-lg .list-item{padding: 8px 0px;}
 .list.list-xl .list-item{padding: 12px 0px;}
 /* 头像 */
-.avatar{border: 2px solid var(--color-white);background:var(--blue-6);border-radius:50%;color:var(--gray-3);display:inline-block;font-size:12px;font-weight:300;height:20px;width:20px;position:relative;vertical-align:middle;}
+.avatar{border: 2px solid var(--color-white);background:var(--blue-6);border-radius:50%;color:var(--gray-3);display:inline-block;font-size:12px;font-weight:300;height:20px;width:20px;position:relative;vertical-align:middle;overflow: hidden;}
 .avatar.offline{background:var(--gray-6);}
 .avatar.online{background:var(--green-6)}
 .avatar.busy{background:var(--red-6)}

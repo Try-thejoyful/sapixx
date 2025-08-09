@@ -163,9 +163,11 @@ class User extends Common
      * 伞下
      * @param integer $uid
      */
-    public function pyramid(int $id)
+    public function pyramid()
     {
+        $id = $this->request->param('id');
         if (IS_POST) {
+            $id = $id ?: $this->request->param('rootid',0);
             $info = SystemUserRelation::pyramid($id);
             return json($info);
         } else {

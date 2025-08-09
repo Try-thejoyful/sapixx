@@ -21,7 +21,7 @@
                     <div class="timeline-item-content">
                         <div class="tile tile-centered">
                             <div class="tile-content">
-                                <div class="tile-title"><span class="text-bold">{$rs.nickname}</span>{if $rs.phone}<span class="text-primary ml-8"><i class="icon bi-phone"></i>{$rs.phone}</span>{/if}</div>
+                                <div class="tile-title"><span class="text-bold">{$rs.as_nickname}</span><span class="text-primary ml-8"><i class="icon bi-phone"></i>{$rs.as_phone}</span></div>
                                 <small class="tile-subtitle text-gray">{$rs.create_time}</small>
                             </div>
                             <div class="tile-icon"><button class="btn" icon>{$key+1}</button></div>
@@ -36,7 +36,7 @@
 <div class="card mt-8">
     <div class="card-body">
         <div class="tile tile-centered">
-            <div class="tile-icon"><img class="w50 rounded img-responsive" src="{$info.as_face}"></div>
+            <div class="tile-icon"><img class="w50 h50 img-fit-cover rounded" src="{$info.as_face}"></div>
             <div class="tile-content">
                 <div class="tile-title">{$info.as_nickname}</div>
                 <small class="tile-subtitle">{if $info.phone}<span class="text-primary"><i class="icon bi-phone"></i>{$info.phone}</span>{/if}</small>

@@ -29,7 +29,7 @@ class Index extends ApiController
         if (empty($phone)) {
             return enjson(403,'手机号码不能为空');
         }
-        $sms = app('sms')->getCode($phone);
+        $sms = app()->sms->getCode($phone);
         return enjson(200,$sms);
     }
 
@@ -95,7 +95,7 @@ class Index extends ApiController
             ];
             $this->validate($param, 'User.setSafePassword');
             //判断验证码
-            if (!app('sms')->isCode($this->request->user->phone, $param['code'])) {
+            if (!app()->sms->isCode($this->request->user->phone, $param['code'])) {
                 return enjson(403, '验证码错误');
             }
             $data['safe_password'] = password_hash(md5($param['safepassword']), PASSWORD_DEFAULT);

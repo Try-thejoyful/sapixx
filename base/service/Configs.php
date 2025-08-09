@@ -33,7 +33,7 @@ class Configs
         if(isset($this->request->apps->app)) {
             $this->appname = $this->request->apps->app->appname;
         } else {
-            $this->appname = $this->request->app ? $this->request->app->appname : app('http')->getName();
+            $this->appname = $this->request->app ? $this->request->app->appname : app()->http->getName();
         }
     }
 

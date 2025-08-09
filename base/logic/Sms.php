@@ -132,7 +132,7 @@ class Sms
         Session::save();
         //设置验证token,3分钟有效期
         $phone_sms = implode('#', $data);
-        return app('jwt')->enToken($phone_sms, 60 * 3, $phone_sms);
+        return app()->jwt->enToken($phone_sms, 60 * 3, $phone_sms);
     }
 
     /**
@@ -161,7 +161,7 @@ class Sms
     public function isCodeToken($phone_id, $sms_code, $smskey)
     {
         $phone_sms = $phone_id . '#' . $sms_code;
-        $smscode = app('jwt')->deToken($smskey, $phone_sms);
+        $smscode = app()->jwt->deToken($smskey, $phone_sms);
         return $smscode === false ? false : true;
     }
 }

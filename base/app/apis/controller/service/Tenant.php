@@ -18,7 +18,7 @@ class Tenant extends ApiController{
      */
     public function recharge(){
         try {
-            $app = app('wepay')->client('admin')->new();
+            $app = app()->wepay->client('admin')->new();
             $server = $app->getServer();
             $server->with(function(Message $message) use ($app){
                 $api = $app->getClient();
