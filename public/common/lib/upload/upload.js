@@ -27,8 +27,8 @@
             private: false,
             accept: {
                 title:'application',
-                extensions: 'gif,jpg,jpeg,jpeg,bmp,png,mp3,pem,doc,docx,xls,xlsx,xlsx,pdf',
-                mimeTypes:'image/jpg,image/jpeg,image/png,image/gif,audio/mpeg,image/webp,text/plain,application/pdf,application/zip,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                extensions: 'gif,jpg,jpeg,jpeg,bmp,png,mp4,mp3,pem,doc,docx,xls,xlsx,xlsx,pdf',
+                mimeTypes:'image/jpg,image/jpeg,image/png,image/gif,video/mp4,video/mpeg,audio/mpeg,image/webp,text/plain,application/pdf,application/zip,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation'
             }
         };
         "function" != typeof options && (param = $.extend(param,options));

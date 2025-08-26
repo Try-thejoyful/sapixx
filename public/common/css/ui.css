@@ -664,7 +664,7 @@ h1,h2,h3,h4,h5,h6{color:inherit;font-weight:500!important;}
 .opacity-xl{opacity: 0.3;}
 .opacity-full{opacity: 0;}
 /* 插件 */
-.widget-price::before,.widget-money::after,.widget-coins::after,.widget-points::after,.widget-dot::after,.widget-star::after,.widget-ren::after,.widget-ci::after,.widget-ge::after,.widget-g::after,.widget-kg::after,.widget-hundred::after,.widget-thousand::after{font-size:12px;color:var(--gray-5);padding-right:2px;}
+.widget-price::before,.widget-money::after,.widget-coins::after,.widget-points::after,.widget-dot::after,.widget-star::after,.widget-ren::after,.widget-ci::after,.widget-ge::after,.widget-g::after,.widget-kg::after,.widget-hundred::after,.widget-thousand::after,.widget-order::after{font-size:12px;color:var(--gray-5);padding-right:2px;}
 .widget-price::before{content:'￥';}
 .widget-money::after{content:'元';}
 .widget-coins::after{content:'币';}
@@ -678,6 +678,7 @@ h1,h2,h3,h4,h5,h6{color:inherit;font-weight:500!important;}
 .widget-kg::after{content:'千克';}
 .widget-hundred::after{content:'%';}
 .widget-thousand::after{content:'‰';}
+.widget-order::after{content:'单';}
 /* 颜色定义 */
 .text-primary{color:var(--blue-6)!important;}
 a.text-primary:focus,a.text-primary:hover{color:var(--blue-6)!important;}

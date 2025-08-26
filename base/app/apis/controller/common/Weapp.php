@@ -26,6 +26,7 @@ class Weapp extends ApiController
         'getCodes' => 'post',
         'getQrcode' => 'post'
     ];
+    
     /**
      * 设置头像和昵称
      */

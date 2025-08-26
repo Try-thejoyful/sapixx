@@ -1,11 +1,14 @@
 <?php
+
 /**
  * @copyright Copyright (c) 2017-2030 SAPI++ All rights reserved.
  * @license https://www.sapixx.com/license.php
  * @link https://www.sapixx.com
  * @todo 用户登录
  */
+
 namespace base\app\apis\service;
+
 use base\model\SystemUser;
 use base\model\SystemUserRelation;
 use base\model\SystemUserRuid;
@@ -55,16 +58,18 @@ class LoginService
         if (!app()->sms->isCodeToken($phone, input('sms/d'), input('smskey/s'))) {
             return enjson(403, '验证码错误');
         }
+        $login_id = input('openid/s') ?: $phone;
         $rel = SystemUser::apps()->where(['phone' => $phone, 'is_delete' => 0])->findOrEmpty();
         if ($rel->isEmpty()) {
-            $openid = input('openid/s');
-            $rel = self::createUser(['phone' => $phone, 'login_id' => $openid ?: $phone, 'secret' => password_hash(md5($phone), PASSWORD_DEFAULT)], input('invite/s'));
+            $rel = self::createUser(['phone' => $phone, 'login_id' => $login_id, 'secret' => password_hash(md5($login_id), PASSWORD_DEFAULT)], input('invite/s'));
         } else {
             if ($rel->is_lock) {
                 return enjson(11104, '账号已被锁定');
             }
             $rel->update_time = time();
             $rel->save();
+            //判断是否需要创建端账号
+            self::hasUserRuid($rel->id, ['login_id' => $login_id, 'secret' => password_hash(md5($login_id), PASSWORD_DEFAULT)]);
         }
         return self::loginSuccess($rel);
     }
@@ -78,7 +83,7 @@ class LoginService
         if (empty($param['login_id'])) {
             return;
         }
-        $invite = $param['invite']?? null; //邀请码
+        $invite = $param['invite'] ?? null; //邀请码
         if (empty($param['unionid'])) { //微信登录openid登录
             $ruid = SystemUserRuid::apps()->where(['client_id' => request()->client->id, 'login_id' => $param['login_id'], 'is_delete' => 0])->findOrEmpty();
             if ($ruid->isEmpty()) {
@@ -115,6 +120,32 @@ class LoginService
             $user->update_time = time();
             $user->save();
             return $user;
+        }
+    }
+
+    /**
+     * 创建终端账号
+     * @param array $data = ['login_id' => '','secret' => ''];
+     */
+    public static function hasUserRuid($uid, $param)
+    {
+        $ruid = SystemUserRuid::apps()->where(['uid' => $uid, 'client_id' => request()->client->id])->findOrEmpty();
+        if ($ruid->isEmpty()) {
+            SystemUserRuid::create([
+                'uid'       => $uid,
+                'login_id'  => $param['login_id'],
+                'secret'    => $param['secret'],
+                'client_id' => request()->client->id,
+                'apps_id'   => request()->apps->id,
+                'login_ip'  => request()->ip(),
+                'update_time' => time(),
+            ]);
+        } else {
+            $ruid->login_id    = $param['login_id'];
+            $ruid->secret      = $param['secret'];
+            $ruid->login_ip    = request()->ip();
+            $ruid->update_time = time();
+            $ruid->save();
         }
     }
 

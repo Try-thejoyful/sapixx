@@ -29,7 +29,9 @@ class Account extends Common{
      * 个人信息
      * @return \think\response\View
      */
-    public function index(int $types = 0,int $money = 0){
+    public function index(){
+        $types = $this->request->param('types/d',0);
+        $money = $this->request->param('money/d',0);
         $whoapp = $this->request->param('whoapp/d',$this->request->tenant->parent_id);
         if($whoapp){
             $apps = SystemTenantApps::where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0])->order('is_default desc,id desc')->select();
@@ -137,6 +139,9 @@ class Account extends Common{
                 'repassword'     => $this->request->param('repassword/s'),
             ];
             $this->validate($param,'Account.password');
+            if(!password_verify(md5($param['login_password']),$this->request->tenant->password)){
+                return enjson(403,'旧密码错误');
+            }
             $data['password'] = password_hash(md5($param['password']), PASSWORD_DEFAULT);
             $data['id']       = $this->request->tenant->id;
             SystemTenant::update($data);
@@ -200,7 +205,8 @@ class Account extends Common{
      * 应用续期
      * @return \think\response\View
      */
-    public function appsRenewal(int $id = 0){
+    public function appsRenewal(){
+        $id = $this->request->param('id/d',0);
         if(IS_POST){
             $data = [
                 'apps_id'      => $this->request->param('apps_id/d'),
@@ -248,7 +254,8 @@ class Account extends Common{
      * @param integer $id
      * @return Json
      */
-    public function setDefault(int $id){
+    public function setDefault(){
+        $id = $this->request->param('id/d',0);
         SystemApps::where(['tenant_id' =>$this->request->tenant->id])->update(['is_default' => 0]);
         SystemApps::where(['id' => $id,'tenant_id' =>$this->request->tenant->id])->update(['is_default' => 1]);
         return enjson(200);
@@ -259,7 +266,8 @@ class Account extends Common{
      * @param integer $id
      * @return Json
      */
-    public function setOtherDefault(int $id){
+    public function setOtherDefault(){
+        $id = $this->request->param('id/d',0);
         SystemTenantApps::where(['tenant_id' =>$this->request->tenant->id])->update(['is_default' => 0]);
         SystemTenantApps::where(['tenant_id' =>$this->request->tenant->id,'id' => $id])->update(['is_default' => 1]);
         return enjson(200);
@@ -305,7 +313,8 @@ class Account extends Common{
      * 切换管理已开通的应用
      * @param integer $id 用户ID
      */
-    public function manage(int $id = 0){
+    public function manage(){
+        $id = $this->request->param('id/d',0);
         $weapp = SystemApps::where(['tenant_id' => $this->request->tenant->id,'id' => $id])->find();
         if($weapp){
             if($weapp->is_lock){

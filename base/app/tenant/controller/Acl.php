@@ -38,8 +38,9 @@ class Acl extends Common
      * 编辑用户
      * @param integer $tenant_id
      */
-    public function edit(int $id = 0)
+    public function edit()
     {
+        $id = $this->request->param('id/d', 0);
         if(IS_POST) {
             $data = [
                 'id'             => $id,
@@ -118,8 +119,9 @@ class Acl extends Common
     /**
      * 编辑绑定管理员
      */
-    public function bindEdit(int $id = 0)
+    public function bindEdit()
     {
+        $id = $this->request->param('id/d', 0);
         if(IS_POST) {
             $group_id = $this->request->post('group_id/d', 0);
             SystemTenantApps::where(['apps_id' => $this->request->apps->id,'tenant_id' => $id])->update(['group_id' => $group_id]);
@@ -146,8 +148,9 @@ class Acl extends Common
      * @access public
      * @return bool
      */
-    public function delete(int $id)
+    public function delete()
     {
+        $id = $this->request->param('id/d', 0);
         SystemTenantApps::where(['apps_id' => $this->request->apps->id,'id' => $id])->delete();
         $apps = SystemApps::where(['tenant_id' => $id])->count();
         $bill = SystemTenantBill::where(['tenant_id' => $id])->count();
@@ -161,8 +164,9 @@ class Acl extends Common
      * 锁定
      * @param integer $id 用户ID
      */
-    public function islock(int $id)
+    public function islock()
     {
+        $id = $this->request->param('id/d', 0);
         $result = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'id' => $id])->find();
         $result->is_lock = $result->is_lock ? 0 : 1;
         $result->save();
@@ -206,8 +210,9 @@ class Acl extends Common
     /**
      * 编辑权限
      */
-    public function groupEdit(int $id = 0)
+    public function groupEdit()
     {
+        $id = $this->request->param('id/d', 0);
         if(IS_POST) {
             $data = [
                 'id'      => $id,
@@ -241,8 +246,9 @@ class Acl extends Common
       * @access public
       * @return bool
       */
-    public function groupDel(int $id)
+    public function groupDel()
     {
+        $id = $this->request->param('id/d', 0);
         $tenant = SystemTenantApps::where(['group_id' => $id])->apps()->count();
         if($tenant) {
             return enjson(403, '角色使用中,禁止删除.');
@@ -254,8 +260,9 @@ class Acl extends Common
     /**
      * 读取权限表
      */
-    public function rules($id = 0)
+    public function rules()
     {
+        $id = $this->request->param('id/d', 0);
         $rules = [];
         if($id) {
             $info = SystemTenantGroup::where(['id' => $id])->apps()->find();
@@ -300,8 +307,9 @@ class Acl extends Common
     /**
      * 读取菜单中
      */
-    public function menus($id = 0)
+    public function menus()
     {
+        $id = $this->request->param('id/d', 0);
         $menu = [];
         if($id) {
             $info = SystemTenantGroup::where(['id' => $id])->apps()->find();
