@@ -143,6 +143,7 @@ class Wechat extends Service
                 $config['secret']  = $this->client->secret;
                 $config['token']   = $this->client->token;
                 $config['aes_key'] = $this->client->aes_key;
+                $config['use_stable_access_token'] = true; //使用稳定access_token
                 $config['http']['timeout'] = 5.0;
                 $config['http']['retry']   = true;
                 $config['http']['throw']   = false;

@@ -13,8 +13,8 @@ use invite\Invite;
 
 class Index extends ApiController
 {
-    //需要登录验证
-    protected $aclOff = ['getCodeUser','getPhoneSms'];
+    //不需要登录验证
+    protected $aclOff = ['getPhoneSms','getCodeUser'];
     //请求方式
     protected $method = [
         'getPhoneSms' => 'post',
@@ -42,8 +42,8 @@ class Index extends ApiController
         if (empty($uid)) {
             return enjson(204);
         }
-        $rel = SystemUser::apps()->where(['id' => $uid])->field('face,nickname,phone,invite_code')->find();
-        return enjson(empty($rel) ? 204 : 200, $rel);
+        $rel = SystemUser::apps()->where(['id' => $uid])->field('face,nickname,phone,invite_code')->append(['as_nickname','as_phone','as_face'])->findOrEmpty();
+        return enjson($rel->isEmpty() ? 204 : 200, $rel);
     }
 
     /**
@@ -51,8 +51,8 @@ class Index extends ApiController
      */
     public function getUserProfile()
     {
-        $rel = SystemUser::apps()->where(['id' => $this->request->user->id])->field('face,nickname,phone,invite_code')->find();
-        return enjson(200, $rel);
+        $rel = SystemUser::apps()->where(['id' => $this->request->user->id])->field('face,nickname,phone,invite_code')->append(['as_nickname','as_phone','as_face'])->findOrEmpty();
+        return enjson($rel->isEmpty() ? 204 : 200, $rel);
     }
 
     /**

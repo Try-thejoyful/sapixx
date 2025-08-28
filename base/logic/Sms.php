@@ -29,6 +29,7 @@ class Sms
         $this->request = $request;
         $this->sms_session_name = uuid(5, false, $this->request->host(true) . "sapixx#com/smscode");
     }
+
     /**
      * 发送短信
      * @param bool $is_buy 是否购买短信
@@ -86,8 +87,7 @@ class Sms
      */
     public function getCode(int $phone_id, int $is_buy = 0)
     {
-        $data['phone_id'] = $phone_id;
-        $data['code'] = getcode(4);
+        $smsCode = getcode(4);
         if (!IS_DEBUG) {
             try {
                 $config = config('config.sms', []);
@@ -96,10 +96,10 @@ class Sms
                 }
                 $sms = [];
                 if ($config['default'][0] == 'aliyun') {
-                    $sms['content'] = '您的验证码为:' . $data['code'];
-                    $sms['data'] =  ['code' => $data['code']];
+                    $sms['content'] = '您的验证码为:' . $smsCode;
+                    $sms['data'] =  ['code' => $smsCode];
                 } else if ($config['default'][0] == 'qcloud') {
-                    $sms['data'] =  [$data['code']];
+                    $sms['data'] =  [$smsCode];
                 } else {
                     abort(403, "默认验证码仅支持阿里云与腾讯云");
                 }
@@ -115,11 +115,11 @@ class Sms
                 exitjson(403, $e->getMessage());
             }
         }
-        $token = self::setCode($data);
-        $data['smskey'] = $token;
-        return IS_DEBUG ? $data : ['smskey' => $token];
+        $data['phone']  = $phone_id;
+        $data['code']   = getcode(4);
+        $data['smskey'] = self::setCode($data);
+        return IS_DEBUG ? $data : ['smskey' => $data['smskey']];
     }
-
 
     /**
      * 设置验证码,session模式

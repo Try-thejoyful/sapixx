@@ -1,11 +1,14 @@
 <?php
+
 /**
  * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
  * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
  * @link https://www.sapixx.com
  * 微信认证服务
  */
+
 namespace base\app\apis\controller\service;
+
 use base\ApiController;
 use base\app\apis\service\LoginService;
 
@@ -52,6 +55,7 @@ class Login extends ApiController
             return enjson(11005);
         }
         $this->validate($this->param, 'Login.weapp');
+        $data = [];
         $data['appid'] = $this->request->client->appid;
         $data['js_code'] = $this->param['code'];
         $data['grant_type'] = 'authorization_code';

@@ -16,6 +16,7 @@ class Login extends Validate
         'get' => 'require|length:6',
         'phone' => 'require|mobile',
         'password' => 'require|min:6',
+        're_password' => 'min:6|confirm:password',
         'sms' => 'require|number|length:4',
         'state' => 'require',
     ];
@@ -25,12 +26,13 @@ class Login extends Validate
         'get' => '应用认证码不正确',
         'phone' => '手机号格式不正确',
         'password' => '登录密码必须输入',
+        're_password' => '两次密码输入不一致',
         'sms' => '短信验证码不正确',
         'state' => 'STATE不能为空',
     ];
 
     protected $scene = [
-        'password' => ['phone', 'password'], //密码
+        'password' => ['phone', 'password', 're_password'], //密码
         'phone' => ['phone', 'sms'], //短信
         'weapp' => ['code'], //小程序
         'wemp' => ['get', 'code', 'state'],  //公众号

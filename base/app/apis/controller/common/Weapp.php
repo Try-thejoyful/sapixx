@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -6,7 +7,9 @@
  * @author pillar<ltmn@qq.com>
  * 小程序公共接口
  */
+
 namespace base\app\apis\controller\common;
+
 use base\ApiController;
 use base\model\SystemUser;
 use apixx\filesystem\facade\Filesystem;
@@ -15,10 +18,12 @@ use util\Dir;
 class Weapp extends ApiController
 {
     //需要登录验证
-    protected $acl = ['setUserProfile'];
+    protected $acl = ['setUserProfile', 'bindPhone', 'getPhoneSms'];
+
     //请求方式
     protected $method = [
         'getOpenid' => 'post',
+        'getPhone' => 'post',
         'setUserProfile' => 'post',
         'bindPhone' => 'post',
         'getPhoneSms' => 'post',
@@ -26,26 +31,6 @@ class Weapp extends ApiController
         'getCodes' => 'post',
         'getQrcode' => 'post'
     ];
-    
-    /**
-     * 设置头像和昵称
-     */
-    public function setUserProfile()
-    {
-        $face = $this->request->param('face/s');
-        $nickname = $this->request->param('nickname/s');
-        if (empty($face) && empty($nickname)) {
-            return enjson(10002, '未更新头像或昵称');
-        }
-        if (!empty($face)) {
-            $data['face'] = $face;
-        }
-        if (!empty($nickname)) {
-            $data['nickname'] = $nickname;
-        }
-        SystemUser::apps()->cache(true)->where(['id' => $this->request->user->id])->update($data);
-        return enjson(200);
-    }
 
     /**
      * 获取微信用户OPENID
@@ -82,6 +67,39 @@ class Weapp extends ApiController
     }
 
     /**
+     * 获取微信手机号(并增加验证码签证)
+     */
+    public function getPhone()
+    {
+        $code = $this->request->param('code');
+        $response = app()->wechat->data(['code' => $code])->postJson('wxa/business/getuserphonenumber');
+        $data['phone'] = $response['phone_info']['phoneNumber'];;
+        $data['code']  = getcode(4);
+        $data['smskey'] = app()->sms->setCode($data);
+        return enjson(200, $data);
+    }
+
+    /**
+     * 设置头像和昵称
+     */
+    public function setUserProfile()
+    {
+        $face = $this->request->param('face/s');
+        $nickname = $this->request->param('nickname/s');
+        if (empty($face) && empty($nickname)) {
+            return enjson(10002, '未更新头像或昵称');
+        }
+        if (!empty($face)) {
+            $data['face'] = $face;
+        }
+        if (!empty($nickname)) {
+            $data['nickname'] = $nickname;
+        }
+        SystemUser::apps()->cache(true)->where(['id' => $this->request->user->id])->update($data);
+        return enjson(200);
+    }
+
+    /**
      * 绑定微信手机号
      */
     public function bindPhone()
@@ -105,7 +123,7 @@ class Weapp extends ApiController
     }
 
     /**
-     * 获取绑定手机验证码
+     * 获取已绑定手机验证码
      */
     public function getPhoneSms()
     {
@@ -119,7 +137,7 @@ class Weapp extends ApiController
             return enjson(403, '手机号验证失败');
         }
         $sms = app()->sms->getCode($this->request->user->phone);
-        return enjson(200, '成功', ['code' => $sms['code']]);
+        return enjson(200, $sms);
     }
 
     /**
