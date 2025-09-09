@@ -28,9 +28,9 @@ return [
         'package/database/uninstall.sql'
     ],
     // 需要自动创建的控制器
-    'controller' => ['Admin','Tenant'],
+    'controller' => ['Admin', 'Tenant'],
     // 需要自动创建的模型
     'model'      => ['NameIndex'],
     // 需要自动创建的模板
-    'view'       => ['admin/index','tenant/index'],
+    'view'       => ['admin/index', 'tenant/index'],
 ];
