@@ -32,19 +32,19 @@ class WepayCertDownload extends Command
             $config = $name ? Config::get('config.wechat_sp') : Config::get('config.wechat_pay');
             if (strlen($config['secretv3']) != 32) {
                 $output->writeln("无效的ApiV3Key，长度应为32个字节");
-                die;
+                return;
             }
             if(!file_exists(PATH_STORAGE.$config['certkey'])) {
                 $output->writeln("支付证书秘钥必须配置");
-                die;
+                return;
             }
             if(!file_exists(PATH_STORAGE.$config['cert'])) {
                 $output->writeln("支付证书必须配置");
-                die;
+                return;
             }
             if(!Dir::isDirs(PATH_STORAGE)) {
                 $output->writeln("目录 Private 无写权限");
-                die;
+                return;
             }
             $storage = PATH_STORAGE.DS.'base'.DS.($name ? 'wechatsp' : 'wechatpay').DS;
             if(!Dir::isDirs($storage)) {
@@ -55,22 +55,21 @@ class WepayCertDownload extends Command
             $setting['private_key']   = PATH_STORAGE.$config['certkey'];
             $setting['certificate']   = PATH_STORAGE.$config['cert'];
             $setting['http']['throw'] = false;
-            $app = new Application($setting);
-            $response = $app->getClient()->get('v3/certificates');
+            $response = (new Application($setting))->getClient()->get('v3/certificates');
             if ($response->isFailed()) {
                 $output->writeln($response['message']);
-                die;
+                return;
             }
             if(empty($response['data'][0])) {
                 $output->writeln('平台证书下载失败');
-                die;
+                return;
             }
             $data = $response['data'][0];
             $ciphertext = Sign::decryptCiphertext($data, $setting['secret_key']);
             $cert = $storage.$data['serial_no'].'.pem';
             if(!Dir::fileBody($cert, $ciphertext)) {
                 $output->writeln("平台正式保存失败,请查看 Private 是否有写权限");
-                die;
+                return;
             }
             $output->writeln('证书名称：'.$data['serial_no'].'.pem');
             $output->writeln('开始日期：'.$data['effective_time']);

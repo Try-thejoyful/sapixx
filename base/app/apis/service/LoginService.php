@@ -155,6 +155,7 @@ class LoginService
             ]);
         } else {
             $ruid->login_ip    = request()->ip();
+            $ruid->login_id    = $param['login_id'];
             $ruid->update_time = time();
             $ruid->save();
         }

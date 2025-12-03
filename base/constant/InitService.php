@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -6,6 +7,7 @@
  * @author pillar<ltmn@qq.com>
  * 系统服务引入
  */
+
 declare(strict_types=1);
 
 namespace base\constant;
@@ -47,38 +49,38 @@ class InitService extends Service
     public function boot(Request $request)
     {
         if ($request->isCli()) {
-            $files = [];
-            //应用
-            $appPath = Dir::getDir(PATH_APP, FORBIDEN);
-            foreach ($appPath as $value) {
-                $file = PATH_APP.$value.DS.'console'.$this->app->getConfigExt();
-                if (file_exists($file)) {
-                    $files[] = require_once $file;
+            $commands = [];
+            $loadConfigFiles = function ($basePath) use (&$commands) {
+                try {
+                    $dirs = Dir::getDir($basePath, FORBIDEN);
+                    if (!is_array($dirs)) {
+                        $this->app->log->warning("Path[base/constant/InitService] Dir::getDir returned non-array for path: {$basePath}");
+                        return;
+                    }
+                    foreach ($dirs as $value) {
+                        $file = $basePath . $value . DS . 'console' . $this->app->getConfigExt();
+                        if (file_exists($file)) {
+                            $config = require_once $file;
+                            if (is_array($config)) {
+                                $commands = array_merge($commands, $config); // 合并配置数组
+                            } else {
+                                $this->app->log->error("Path[base/constant/InitService] Recording file error: {$file}");
+                            }
+                        }
+                    }
+                } catch (\Exception $e) {
+                    $this->app->log->error("Path[base/constant/InitService Error] loading {$basePath}: " . $e->getMessage());
                 }
+            };
+            // 应用
+            $loadConfigFiles(PATH_APP);
+            // 平台
+            $loadConfigFiles(PATH_SYSAPP);
+            // 扩展
+            $loadConfigFiles(PATH_PLUGIN);
+            if (!empty($commands)) {
+                $this->commands($commands);
             }
-            //平台
-            $platformPath = Dir::getDir(PATH_SYSAPP);
-            foreach ($platformPath as $value) {
-                $file = PATH_SYSAPP.$value.DS.'console'.$this->app->getConfigExt();
-                if (file_exists($file)) {
-                    $files[] = require_once $file;
-                }
-            }
-            //扩展
-            $pluginPath = Dir::getDir(PATH_PLUGIN);
-            foreach ($pluginPath as $value) {
-                $file = PATH_PLUGIN.$value.DS.'console'.$this->app->getConfigExt();
-                if (file_exists($file)) {
-                    $files[] = require_once $file;
-                }
-            }
-            $title = [];
-            $class = [];
-            array_walk_recursive($files, function ($value, $key) use (&$class, &$title) {
-                array_push($class, $value);
-                array_push($title, $key);
-            });
-            $this->commands(array_combine($title, $class));
         }
     }
 }

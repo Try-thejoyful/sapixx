@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -6,7 +7,8 @@
  * @author pillar<ltmn@qq.com>
  * 跨域支持
  */
-declare (strict_types=1);
+
+declare(strict_types=1);
 
 namespace base\constant;
 
@@ -58,7 +60,7 @@ class InitCross
         //跨域SESSION共享问题
         $cookie_id = $request->header('sapixx-cookie');
         if (isset($cookie_id)) {
-            if(preg_match('/^([a-zA-Z0-9]){18,32}$/', $cookie_id)) {
+            if (preg_match('/^([a-zA-Z0-9]){18,32}$/', $cookie_id)) {
                 Session::setId(md5($cookie_id));
             } else {
                 exitjson(403, '自定义Header参数sapixx-cookie仅支持18-32位字符串');
