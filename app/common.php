@@ -35,11 +35,11 @@ function eventer(string $event, string $appname, mixed $param = null): array
 /**
  * 接口参数返回
  * @param integer $code 状态码 200
- * @param array|string $msg 返回提示语,如果是数组就自动代替未返回的参数
+ * @param mixed $msg 返回提示语,如果是数组就自动代替未返回的参数
  * @param array $data
  * @return Json
  */
-function exitjson(int $code = 200, array|string $msg = '', array $data = []): Json
+function exitjson(int $code = 200, mixed $msg = '', array $data = []): Json
 {
     header('Content-Type: application/json; charset=utf-8');
     $json = json_encode(apidata($code, $msg, $data), JSON_UNESCAPED_UNICODE);
@@ -53,11 +53,11 @@ function exitjson(int $code = 200, array|string $msg = '', array $data = []): Js
 /**
  * 接口参数返回
  * @param integer $code 状态码 200
- * @param string|array $msg 返回提示语,如果是数组就自动代替未返回的参数
+ * @param mixed $msg 返回提示语,如果是数组就自动代替未返回的参数
  * @param array $data
  * @return Json
  */
-function enjson(int $code = 200, $msg = '', $data = []): Json
+function enjson(int $code = 200, mixed $msg = '', $data = []): Json
 {
     return Response::create(apidata($code, $msg, $data), 'json', 200);
 }
@@ -231,10 +231,11 @@ function idcode($id, bool $operation = true, int $length = 6): int|string
  * @param integer $code 状态码 200
  * @return array
  */
-function apidata(int $code = 200, string|array|object $msg = '', array $var = []): array
+function apidata(int $code = 200, mixed $msg = '', array $var = []): array
 {
     $message  = Config::get('code');
     $error = $message[$code] ?? $message[10001];
+    $data = [];
     if (is_array($msg) || is_object($msg)) {
         $var = $msg;
         $data['message'] = $error;

@@ -46,7 +46,7 @@ class Tree
 		$this->field['pid']       = isset($field['1']) ? $field['1'] : 'pid';
 		$this->field['title']     = isset($field['2']) ? $field['2'] : 'title';
 		$this->field['fulltitle'] = isset($field['3']) ? $field['3'] : 'fulltitle';
-		$this->field['children'] = isset($field['4']) ? $field['4'] : 'children';
+		$this->field['children']  = isset($field['4']) ? $field['4'] : 'children';
 	}
 
 	/**
@@ -89,9 +89,6 @@ class Tree
 
 	/**
 	 * 将一个平面的二维数组按照指定的字段转换为树状结构
-	 *
-	 * 用法：
-	 * @code php
 	 * $rows = [
 	 *     ['id' => 1, 'value' => '1-1', 'parent' => 0],
 	 *     ['id' => 2, 'value' => '2-1', 'parent' => 0],
@@ -101,8 +98,7 @@ class Tree
 	 *     ['id' => 9, 'value' => '3-1-1', 'parent' => 3],
 	 *     ['id' => 10, 'value' => '3-1-1-1', 'parent' => 9],
 	 * ];
-	 *
-	 * $tree = arraytotree($rows);
+	 * $tree = toTree($rows);
 	 * 输出结果为：
 	 * [
 	 *   ['id' => 1, ..., 'nodes' => []],
@@ -116,15 +112,13 @@ class Tree
 	 *        ],
 	 *   ],
 	 * ]
-	 * @endcode
 	 * 如果要获得任意节点为根的子树，可以使用 $refs 参数：
 	 * @code php
 	 * $refs = null;
-	 * $tree = arraytotree($rows, $refs);
+	 * $tree = toTree($rows, $refs);
 	 * 输出 id 为 3 的节点及其所有子节点
 	 * $id = 3;
-	 * dump($refs[$id]);
-	 * @endcode
+	 * code($refs[$id]);
 	 * @param $arr 数据源
 	 * @param null $refs 是否在返回结果中包含节点引用
 	 * @return array
