@@ -59,20 +59,21 @@ class Sms
     /**
      * 发送短信
      * @param int $phone 接受手机号
-     * @param array $data 短信内容 
+     * @param array $data 短信内容 .
+     * @param array $config 短信配置
      * @param bool $is_buy 是否需要付费
      */
-    public function sendSms(int $phone, array $data, bool $is_buy = false)
+    public function sendSms(int $phone, array $data, array $config = [], bool $is_buy = false)
     {
         try {
-            $config = config('config.sms', []);
+            $config = array_merge(config('config.sms', []), $config);
             return $this->loadSmsService($is_buy ? true : false, $config)->send($phone, $data);
         } catch (NoGatewayAvailableException $e) {
-            $errors = [];
+            $errorDetails = [];
             foreach ($e->getExceptions() as $channel => $exception) {
-                $errors[] = $channel;
+                $errorDetails[] = "[".$channel . "]: " . $exception->getMessage();
             }
-            abort(403, "短信通道 [" . implode(",", $errors) . "] 异常");
+            abort(403, "短信通道" . implode(",", $errorDetails));
         } catch (\Exception $e) {
             exitjson(403, $e->getMessage());
         }

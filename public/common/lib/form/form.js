@@ -85,7 +85,7 @@
     //时间2002-12-22 00:00:00
     $.fn.inputDateTime = function () {
         return this.each(function () {
-            laydate.render({elem:this,type:'datetime'});
+            laydate.render({ elem: this, type: "datetime", format: "yyyy-M-dd HH:mm" });
         });
     };
     //编辑器

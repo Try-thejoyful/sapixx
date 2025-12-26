@@ -157,16 +157,16 @@ body::-webkit-scrollbar-thumb:hover{background-color:var(--gray-5)}
 /* 群组 */
 .btn-group{display:-ms-inline-flexbox;display:inline-flex;-ms-flex-wrap:wrap;flex-wrap:wrap}
 .btn-group .btn{-ms-flex:1 0 auto;flex:1 0 auto}
-.btn-group [outline]:not(:first-child){margin-left:-1px}
+.btn-group [outline]:not(:first-child){margin-left:-1px;z-index: 0;}
 .btn-group .btn:first-child:not(:last-child){border-right:1px solid var(--gray-3);border-bottom-right-radius:0;border-top-right-radius:0;}
 .btn-group .btn:not(:first-child):not(:last-child){border-radius:0;}
 .btn-group .btn:last-child:not(:first-child){border-bottom-left-radius:0;border-top-left-radius:0;}
-.btn-group .btn:not(:last-child){border-right:1px solid var(--gray-3)}
-.btn-group .btn[primary]:not(:last-child){border-right:1px solid var(--blue-6)}
-.btn-group .btn[success]:not(:last-child){border-right:1px solid var(--green-6)}
-.btn-group .btn[warning]:not(:last-child){border-right:1px solid var(--orange-6)}
-.btn-group .btn[danger]:not(:last-child){border-right:1px solid var(--red-6)}
-.btn-group .btn[gray]:not(:last-child){border-right:1px solid var(--gray-2)}
+.btn-group .btn:not(:last-child){border-right:1px solid var(--gray-3);}
+.btn-group .btn[primary]:not(:last-child){border-right:1px solid var(--blue-6);position: relative;z-index: 1;}
+.btn-group .btn[success]:not(:last-child){border-right:1px solid var(--green-6);position: relative;z-index: 1;}
+.btn-group .btn[warning]:not(:last-child){border-right:1px solid var(--orange-6);position: relative;z-index: 1;}
+.btn-group .btn[danger]:not(:last-child){border-right:1px solid var(--red-6);position: relative;z-index: 1;}
+.btn-group .btn[gray]:not(:last-child){border-right:1px solid var(--gray-2);position: relative;z-index: 1;}
 .btn-group.btn-group-block{display:-ms-flexbox;display:flex}
 .btn-group.btn-group-block .btn{-ms-flex:1 0 0;flex:1 0 0}
 /* 大小\形状\样式 */
