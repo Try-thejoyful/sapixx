@@ -12,16 +12,19 @@ namespace base\model;
 
 use base\BaseModel;
 
-class SystemAppsConfig extends BaseModel
-{
-    protected $json      = ['config'];
-    protected $jsonAssoc = true;
-    protected $autoWriteTimestamp = true;
+class SystemAppsConfig extends BaseModel {
+
+    //模型配置
+    protected function getOptions(): array {
+        return [
+            'autoWriteTimestamp' => true,
+        ];
+    }
+    
     /**
      * 发布状态
      */
-    public function send()
-    {
+    public function send() {
         return $this->hasOne('SystemAppsRelease', 'client_id');
     }
 
@@ -29,8 +32,7 @@ class SystemAppsConfig extends BaseModel
      * 获取配置参数
      * @param  array 数据
      */
-    public static function configs(string $title, $is_config = false)
-    {
+    public static function configs(string $title, $is_config = false) {
         $rel = self::apps()->where(['title' => $title])->find();
         if (empty($rel)) {
             return false;

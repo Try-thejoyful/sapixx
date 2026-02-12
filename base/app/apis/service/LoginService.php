@@ -96,8 +96,9 @@ class LoginService
         if (empty($param['login_id'])) {
             return;
         }
-        $invite = $param['invite'] ?? null; //邀请码
-        if (empty($param['unionid'])) { //微信登录openid登录
+        $invite = input('invite/s', ''); //邀请码
+        if (empty($param['unionid'])) {
+            //微信登录openid登录
             $ruid = SystemUserRuid::apps()->where(['client_id' => request()->client->id, 'login_id' => $param['login_id'], 'is_delete' => 0])->findOrEmpty();
             if ($ruid->isEmpty()) {
                 return self::createUser(['login_id' => $param['login_id'], 'secret' => $param['secret']], $invite);
@@ -109,7 +110,8 @@ class LoginService
             $user->update_time = time();
             $user->save();
             return $user;
-        } else { //微信unionid登录(一般微信开放平台登录会有unionid)
+        } else {
+            //微信unionid登录(一般微信开放平台登录会有unionid)
             $rel = SystemUser::apps()->where(['unionid' => $param['unionid'], 'is_delete' => 0])->findOrEmpty();
             if ($rel->isEmpty() == false) {
                 if ($rel->is_lock) {

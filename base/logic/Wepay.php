@@ -6,7 +6,6 @@
  * @author pillar<ltmn@qq.com>
  * 微信支付服务
  */
-
 namespace base\logic;
 
 use base\model\SystemAppsConfig;
@@ -15,7 +14,8 @@ use think\facade\Config;
 use think\Request;
 use think\Service;
 
-class Wepay extends Service {
+class Wepay extends Service
+{
     protected $request;
     protected $api;
     protected $wechat_sp;           //服务商配置
@@ -31,7 +31,8 @@ class Wepay extends Service {
         '/global/v3/',
     ];
 
-    public function __construct(Request $request) {
+    public function __construct(Request $request)
+    {
         $this->request = $request;
     }
 
@@ -39,7 +40,8 @@ class Wepay extends Service {
      * 读取配置
      * @param array $this->config = [$name cert, appid, mchid, secret, certkey, secretv3, serial_no, platform_certs]
      */
-    private function getClient() {
+    private function getClient()
+    {
         try {
             $this->wechat_sp = false;
             if ($this->type == 'admin') {
@@ -87,7 +89,8 @@ class Wepay extends Service {
      * 实例化对象并写入配置
      * @return $this
      */
-    private function setConfig() {
+    private function setConfig()
+    {
         //判断是否服务商
         if ($this->wechat_sp) {
             $wechatpay = $this->wechat_sp;
@@ -109,7 +112,7 @@ class Wepay extends Service {
             $config['certificate'] = $this->config->cert;
         }
         if (file_exists($this->config->platform_certs)) {
-            $config['platform_certs'][] = $this->config->platform_certs;
+            $config['platform_certs'][$wechatpay->serial_no ?: ''] = $this->config->platform_certs;
         }
         $config['http']['throw'] = false;
         $this->api               = new Application($config);
@@ -120,7 +123,8 @@ class Wepay extends Service {
      *  支付终端
      * @return $this
      */
-    public function client($type = 'admin') {
+    public function client($type = 'admin')
+    {
         $this->type = $type;
         return $this;
     }
@@ -129,7 +133,8 @@ class Wepay extends Service {
      *  支付终端
      * @return $this
      */
-    public function config(array $config = []) {
+    public function config(array $config = [])
+    {
         $this->setting = $config;
         return $this;
     }
@@ -138,7 +143,8 @@ class Wepay extends Service {
      * 返回实例
      * @return \EasyWeChat\Pay\Application
      */
-    public function new () {
+    public function new()
+    {
         $this->getClient();
         $this->setConfig();
         return $this->api;
@@ -148,7 +154,8 @@ class Wepay extends Service {
      * 支付的数据
      * @return $this
      */
-    public function data(array $data = []) {
+    public function data(array $data = [])
+    {
         $this->data = array_merge($this->data, $data);
         return $this;
     }
@@ -157,7 +164,8 @@ class Wepay extends Service {
      * 终止并查看请求数据
      * @return $this
      */
-    public function debug() {
+    public function debug()
+    {
         $this->data['is_debug'] = true;
         return $this;
     }
@@ -166,7 +174,8 @@ class Wepay extends Service {
      * 删除分装中某列数组
      * @return $this
      */
-    public function remove(array $array = []) {
+    public function remove(array $array = [])
+    {
         $this->data['remove'] = $array;
         return $this;
     }
@@ -175,7 +184,8 @@ class Wepay extends Service {
      * 修改关键参数
      * @return $this
      */
-    public function rename(array $array = []) {
+    public function rename(array $array = [])
+    {
         $this->data['rename'] = $array;
         return $this;
     }
@@ -184,7 +194,8 @@ class Wepay extends Service {
      *  H5支付
      * @return $this
      */
-    public function fee(float $fee) {
+    public function fee(float $fee)
+    {
         $this->data['total_fee'] = $fee * 100;
         return $this;
     }
@@ -193,7 +204,8 @@ class Wepay extends Service {
      *  产品描述
      * @return $this
      */
-    public function name(string $title) {
+    public function name(string $title)
+    {
         $this->data['description'] = $title;
         return $this;
     }
@@ -202,7 +214,8 @@ class Wepay extends Service {
      *  订单号
      * @return $this
      */
-    public function orderid(string $orderid) {
+    public function orderid(string $orderid)
+    {
         $this->data['out_trade_no'] = (string) $orderid;
         return $this;
     }
@@ -212,7 +225,8 @@ class Wepay extends Service {
      * @return $this
      *
      */
-    public function jsapi() {
+    public function jsapi()
+    {
         $this->data['trade_type'] = 'JSAPI';
         return $this;
     }
@@ -221,7 +235,8 @@ class Wepay extends Service {
      * APP支付
      * @return $this
      */
-    public function app() {
+    public function app()
+    {
         $this->data['trade_type'] = 'APP';
         return $this;
     }
@@ -230,7 +245,8 @@ class Wepay extends Service {
      * 扫一扫
      * @return $this
      */
-    public function scan() {
+    public function scan()
+    {
         $this->data['trade_type'] = 'NATIVE';
         return $this;
     }
@@ -239,7 +255,8 @@ class Wepay extends Service {
      *  H5支付
      * @return $this
      */
-    public function h5() {
+    public function h5()
+    {
         $this->data['trade_type'] = 'MWEB';
         return $this;
     }
@@ -249,7 +266,8 @@ class Wepay extends Service {
      * @param string $notify_url
      * @return $this
      */
-    public function notify(string $notify_url) {
+    public function notify(string $notify_url)
+    {
         $this->data['notify_url'] = $notify_url;
         return $this;
     }
@@ -258,7 +276,8 @@ class Wepay extends Service {
      * POST接口xml快捷入口(v2)
      * @param string $uri
      */
-    public function postXml(string $uri) {
+    public function postXml(string $uri)
+    {
         $this->getClient();
         $this->setConfig();
         if ($this->wechat_sp) {
@@ -302,7 +321,8 @@ class Wepay extends Service {
      * POST接口Json快捷入口(v3)
      * @param string $uri
      */
-    public function postJson(string $uri, $is_post = true) {
+    public function postJson(string $uri, $is_post = true)
+    {
         $this->getClient();
         $this->setConfig();
         if ($this->wechat_sp) {
@@ -361,7 +381,8 @@ class Wepay extends Service {
      * @param string $uri
      * @param boolean $is_post
      */
-    public function post(string $uri, $is_post = true) {
+    public function post(string $uri, $is_post = true)
+    {
         $client   = $this->api->getClient();
         $response = $is_post ? $client->post($uri, $this->data) : $client->get($uri, $this->data);
         if ($this->isV3Request($uri)) {
@@ -382,7 +403,8 @@ class Wepay extends Service {
      * @param string $url
      * @return boolean
      */
-    protected function isV3Request(string $url): bool {
+    protected function isV3Request(string $url): bool
+    {
         foreach (self::V3_URI_PREFIXES as $prefix) {
             if (\str_starts_with('/' . ltrim($url, '/'), $prefix)) {
                 return true;
@@ -396,7 +418,8 @@ class Wepay extends Service {
      * @param boolean $prepayId
      * @param boolean $signType  默认RSA，v2要传MD5
      */
-    public function buildWeixinJs(string $prepayId, string $signType = 'RSA') {
+    public function buildWeixinJs(string $prepayId, string $signType = 'RSA')
+    {
         $this->getClient();
         $this->setConfig();
         $utils = $this->api->getUtils();
@@ -408,7 +431,8 @@ class Wepay extends Service {
      * @param boolean $prepayId
      * @param boolean $signType  默认RSA，v2要传MD5
      */
-    public function buildjsdk(string $prepayId, string $signType = 'RSA') {
+    public function buildjsdk(string $prepayId, string $signType = 'RSA')
+    {
         $this->getClient();
         $this->setConfig();
         $utils = $this->api->getUtils();
@@ -420,7 +444,8 @@ class Wepay extends Service {
      * @param boolean $prepayId
      * @param boolean $signType  默认RSA，v2要传MD5
      */
-    public function buildWeapp(string $prepayId, string $signType = 'RSA') {
+    public function buildWeapp(string $prepayId, string $signType = 'RSA')
+    {
         $this->getClient();
         $this->setConfig();
         $utils = $this->api->getUtils();
@@ -431,7 +456,8 @@ class Wepay extends Service {
      * 编译APP端支付参数
      * @param string $prepayId
      */
-    public function buildApp(string $prepayId) {
+    public function buildApp(string $prepayId)
+    {
         $this->getClient();
         $this->setConfig();
         $utils = $this->api->getUtils();

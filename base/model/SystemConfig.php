@@ -14,10 +14,14 @@ use base\BaseModel;
 
 class SystemConfig extends BaseModel
 {
-    protected $json = ['config'];
-    protected $jsonAssoc = true;
-    protected $autoWriteTimestamp = true;
 
+    //模型配置
+    protected function getOptions(): array {
+        return [
+            'autoWriteTimestamp' => true,
+        ];
+    }
+    
     /**
      * 获取配置参数
      * @param  array 数据

@@ -14,9 +14,6 @@ use base\BaseModel;
 class SystemAppsClient extends BaseModel
 {
 
-    protected $json      = ['config'];
-    protected $jsonAssoc = true;
-
     protected static $title  = [
         'web'       => 'Web',
         'app'       => 'APP',

@@ -16,8 +16,6 @@ use util\Dir;
 
 class SystemApp extends BaseModel
 {
-    protected $json          = ['theme'];
-    protected $jsonAssoc     = true;
     protected static $title  = [
         'web'       => 'Web',
         'app'       => 'APP',

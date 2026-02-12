@@ -19,8 +19,8 @@ class BaseModel extends \think\Model
     public function sort(int $id, int $sort = 0, $field = 'sort')
     {
         try {
-            $result = $this->apps()->field($field)->find($id);
-            if(!$result) {
+            $result = $this->apps()->findOrEmpty($id);
+            if ($result->isEmpty()) {
                 return enjson(10005);
             }
             $result->$field = $sort;
@@ -39,8 +39,8 @@ class BaseModel extends \think\Model
     public function state(int $id, string $field = 'state')
     {
         try {
-            $result = $this->apps()->field($field)->find($id);
-            if(!$result) {
+            $result = $this->apps()->findOrEmpty($id);
+            if($result->isEmpty()) {
                 return enjson(10005);
             }
             $result->$field = $result->$field ? 0 : 1;

@@ -1,0 +1,46 @@
+{extend name="./layout" /}
+{block name='main'}
+<div class="card" >
+    <div class="card-header">
+        <div class="tile">
+            <div class="tile-icon"><img class="w80 rounded img-responsive" src="{$apps.logo}"></div>
+            <div class="tile-content">
+                <div class="tile-title h5">{$apps.title}</div>
+                <div class="tile-subtitle mt-8">{$apps.about??''}</div>
+            </div>
+            <div class="tile-action">
+                <button class="btn win" url="{:url('tenant/apps/edit')}" outline primary icon><i class="icon bi-pencil icon-2x"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="card-header text-bold"><i class="icon bi-menu-app icon-2x mr-8"></i>基本信息</div>
+    <div class="card-body">
+        <ul class="list">
+            <li class="list-item">应用状态<span class="ml-8 tag {$apps.is_lock?'':'tag-success'}">{$apps.is_lock?'锁定':'正常'}</span></li>
+            <li class="list-item">创建时间<span class="ml-8 tag">{$apps.create_time|date='Y-m-d'}</span></li>
+            <li class="list-item">到期时间<span class="ml-8 tag {$apps->getData('end_time')<=time()?'tag-error text-bold':''}">{$apps.end_time}</span><a class="tag tag-primary" href="{:url('tenant/account/appsRenewal',['id' => $apps.id])}" outline primary>续期</a></li>
+            <li class="list-item">更新时间<span class="ml-8 tag">{$apps.update_time|date='Y-m-d'}</span></li>
+        </ul>
+    </div>
+    <div class="card-header text-bold"><i class="icon bi-menu-app icon-2x mr-8"></i>管理中心</div>
+    <div class="card-body"><button class="btn actapp" outline primary>进入应用管理中心</button></div>
+    {if isset($cloud.additional)}
+    <div class="card-header text-bold"><i class="icon bi-menu-app icon-2x mr-8"></i>扩展信息</div>
+    <div class="card-body">
+        <ul class="list">
+            {foreach $cloud.additional as $vo}<li class="list-item">{$vo.name??''}<span class="ml-8 tag">{$vo.value??''}</span></li>{/foreach}
+        </ul>
+    </div>
+    {/if} 
+</div> 
+{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('base',function(){
+    $('.win').win({reload:true})
+    $('.actapp').actUrl({text:'点击确认,管理当前应用',uri:"{:url('tenant/actApp')}"},(rel)=>{
+        204==rel.code&&parent.layer.confirm(rel.message,{btn:["去登录","关闭"]},()=>{parent.window.open(rel.url)});
+    })
+})
+</script>
+{/block}
