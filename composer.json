@@ -20,7 +20,7 @@
         }        
     ],
     "require": {
-        "php": ">=8.1.0",
+        "php": ">=8.2.0",
         "topthink/framework": "^8.1",
         "topthink/think-orm": "^4.0",
         "topthink/think-multi-app": "^1.1",
@@ -32,13 +32,13 @@
         "godruoyi/php-snowflake": "^2.0",
         "w7corp/easywechat": "^6.7",
         "hashids/hashids": "^4.1",
-        "yansongda/pay": "^v3.7.20",
+        "yansongda/pay": "^3.7.20",
         "apixx/think-filesystem": "^1.0",
-        "psr/simple-cache": "2.0",
+        "psr/simple-cache": "^3.0",
         "overtrue/easy-sms": "^3.1"
     },
     "require-dev": {
-        "symfony/var-dumper": "^4.2"
+        "symfony/var-dumper": "^6.0"
     },
     "autoload": {
         "psr-4": {
@@ -56,7 +56,7 @@
             "easywechat-composer/easywechat-composer": true
         },
         "platform": {
-            "php": "8.1.0"
+            "php": "8.2.0"
         }
     },
     "scripts": {
