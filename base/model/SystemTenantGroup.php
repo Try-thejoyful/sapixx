@@ -17,13 +17,21 @@ class SystemTenantGroup extends BaseModel
     //规则值
     public function getRulesTextAttr($value, $data)
     {
-        return implode('|', $data['rules']??[]);
+        $rules = $data['rules'] ?? [];
+        if ($rules instanceof \think\model\type\Json) {
+            $rules = $rules->value();
+        }
+        return implode('|', $rules);
     }
 
     //菜单组
     public function getMenuTextAttr($value, $data)
     {
-        return implode('|', $data['menu']??[]);
+        $menu = $data['menu'] ?? [];
+        if ($menu instanceof \think\model\type\Json) {
+            $menu = $menu->value();
+        }
+        return implode('|', $menu);
     }
 
     /**

@@ -18,6 +18,7 @@ class Wepay extends Service
 {
     protected $request;
     protected $api;
+    protected bool $is_wechat_sp = false; //是否服务商
     protected $wechat_sp;           //服务商配置
     protected $config;              //商户号配置
     protected $type    = 'tencent'; //支付终端(admin是平台充值,不走服务商)
@@ -43,7 +44,6 @@ class Wepay extends Service
     private function getClient()
     {
         try {
-            $this->wechat_sp = false;
             if ($this->type == 'admin') {
                 $this->config                  = (object) Config::get('config.wechat_pay');
                 $this->config->is_platform_psp = 0;
@@ -67,16 +67,18 @@ class Wepay extends Service
                     }
                 }
                 //平台服务商
-                if ($this->config->is_platform_psp == 1) {
+                if ($this->config->is_platform_psp == 1 && $this->config->is_psp == 0) {
                     $this->wechat_sp = (object) Config::get('config.wechat_sp');
+                    $this->is_wechat_sp = true;
                 }
                 //自助服务商
-                if ($this->config->is_psp == 1) {
+                if ($this->config->is_platform_psp == 0 && $this->config->is_psp == 1) {
                     $wechatsp = SystemAppsConfig::where(['title' => 'wechatsp'])->field('config')->apps()->find();
                     if (empty($wechatsp)) {
                         abort(11001, '微信支付服务商配置错误');
                     }
                     $this->wechat_sp = (object) $wechatsp->config;
+                    $this->is_wechat_sp = true;
                 }
             }
             return $this;
@@ -92,7 +94,7 @@ class Wepay extends Service
     private function setConfig()
     {
         //判断是否服务商
-        if ($this->wechat_sp) {
+        if ($this->is_wechat_sp) {
             $wechatpay = $this->wechat_sp;
         } else {
             $wechatpay = $this->config;
@@ -143,7 +145,7 @@ class Wepay extends Service
      * 返回实例
      * @return \EasyWeChat\Pay\Application
      */
-    public function new()
+    public function new ()
     {
         $this->getClient();
         $this->setConfig();
@@ -281,13 +283,13 @@ class Wepay extends Service
         $this->getClient();
         $this->setConfig();
         if ($this->wechat_sp) {
-            $this->data['appid']      = (string) ($this->data['appid'] ?? $this->wechat_sp->appid);
-            $this->data['mch_id']     = (string) ($this->data['mch_id'] ?? $this->wechat_sp->mchid);
-            $this->data['sub_appid']  = (string) ($this->data['sub_appid'] ?? $this->config->appid);
-            $this->data['sub_mch_id'] = (string) ($this->data['sub_mch_id'] ?? $this->config->mchid);
+            $this->data['sub_appid']  = (string) ($this->data['appid'] ?? $this->config->appid);
+            $this->data['sub_mch_id'] = (string) ($this->data['mchid'] ?? $this->config->mchid);
+            $this->data['appid']      = (string) ($this->data['sp_appid'] ?? $this->wechat_sp->appid);
+            $this->data['mch_id']     = (string) ($this->data['sp_mchid'] ?? $this->wechat_sp->mchid);
         } else {
             $this->data['appid']  = (string) ($this->data['appid'] ?? $this->config->appid);
-            $this->data['mch_id'] = (string) ($this->data['mch_id'] ?? $this->config->mchid);
+            $this->data['mch_id'] = (string) ($this->data['mchid'] ?? $this->config->mchid);
         }
         //删除某列
         if (isset($this->data['remove'])) {
@@ -415,8 +417,8 @@ class Wepay extends Service
 
     /**
      * 编译WeixinJSBridge
-     * @param boolean $prepayId
-     * @param boolean $signType  默认RSA，v2要传MD5
+     * @param string $prepayId
+     * @param string $signType  默认RSA，v2要传MD5
      */
     public function buildWeixinJs(string $prepayId, string $signType = 'RSA')
     {
@@ -428,8 +430,8 @@ class Wepay extends Service
 
     /**
      * 编译JSSDK
-     * @param boolean $prepayId
-     * @param boolean $signType  默认RSA，v2要传MD5
+     * @param string $prepayId
+     * @param string $signType  默认RSA，v2要传MD5
      */
     public function buildjsdk(string $prepayId, string $signType = 'RSA')
     {
@@ -441,8 +443,8 @@ class Wepay extends Service
 
     /**
      * 编译小程序
-     * @param boolean $prepayId
-     * @param boolean $signType  默认RSA，v2要传MD5
+     * @param string $prepayId
+     * @param string $signType  默认RSA，v2要传MD5
      */
     public function buildWeapp(string $prepayId, string $signType = 'RSA')
     {

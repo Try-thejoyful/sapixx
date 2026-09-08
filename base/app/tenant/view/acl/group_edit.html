@@ -22,7 +22,7 @@
                         <label class="form-label">角色等级</label>
                         <div class="input-group">
                             <select name="rank" class="form-select">
-                                {volist name="rank" id="vo"}<option value="{$vo.rank}" {:isset($info.rank) && $info.rank==$vo.rank?'selected':''}>{$vo.title}</option>{/volist}
+                                {volist name="rank" id="vo"}<option value="{$vo.rank}" {:isset($info.rank) && $info.rank == $vo.rank?'selected':''}>{$vo.title}</option>{/volist}
                             </select>
                         </div>
                     </div>
