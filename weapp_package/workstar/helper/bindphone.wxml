@@ -1,0 +1,11 @@
+
+    <view class="header-info">
+      <view class="phone">
+				<image width="180rpx" height="180rpx" src="img/phone.svg" />
+			</view>
+      <view class="phone_num">{{phone?'手机号:'+phone:'未绑定手机号'}}</view>
+      <view class="phone_tip">获取（手机号）仅用户账号验证和身份辨识</view>
+    </view>
+    <view class="buttons">
+      <button open-type="getPhoneNumber" bind:getphonenumber="getPhoneNumber" class="weui-btn weui-btn_default">{{phone? '更换手机号':'绑定手机号'}}</button>
+    </view>

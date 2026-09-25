@@ -1,0 +1,32 @@
+{extend name="layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-body">
+        <form id="form" action="{:url('items/save')}">
+            <input type="hidden" name="id" value="{$info.id??0}"/>
+            <div class="form-group">
+                <label class="form-label">服务项目</label>
+                <div class="input-group"><input class="form-input" data-rule="required" type="text" name="title" value="{$info.title??''}" /></div>
+            </div>  
+            <div class="form-group">
+                <label class="form-label">服务价格</label>
+                <div class="input-group"><input class="form-input" data-rule="required;npot" type="text" name="price" value="{$info.price??''}" placeholder="￥" /></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">排序</label>
+                <div class="input-group"><input class="form-input" type="number" name="sort" data-rule="required" value="{$info.sort??0}" /></div>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn" primary>确定信息</button>
+            </div>
+        </form>
+    </div>
+</div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('base','layer','form',function(){
+    $('#form').isForm();
+})
+</script> 
+{/block}

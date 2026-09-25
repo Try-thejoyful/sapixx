@@ -1,0 +1,7 @@
+.weui-panel:first-child {margin-top:20rpx}
+.form-button{padding:40rpx 80rpx;}
+.form-button .weui-btn{width: auto}
+
+.value-class {
+  flex: none !important;
+}

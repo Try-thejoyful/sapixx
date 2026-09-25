@@ -1,0 +1,14 @@
+.guest{padding:40rpx 20rpx;background-color: #333;background-color:rgba(0,0,0,.02);}
+.guest .item{padding:0px 20rpx;line-height:50rpx}
+.images{vertical-align: middle;}
+.van-uploader{margin:10rpx 10rpx 0rpx 10rpx;}
+.van-goods-action{z-index:50;}
+.value-class {flex:none!important;}
+.rate{text-align: center;padding:20rpx 0rpx 40rpx 0rpx;}
+.action-price{width:300rpx;padding-left:40rpx;font-size: 14px;}
+.action-price .price{font-size: 20px;color:#ee0a24;padding-left:10rpx;}
+
+.qrcode{display: flex;align-items: center;justify-content: center; height: 100%;}
+.qrcode_bg{text-align: center;}
+.qrcode_bg .code{background-color: #FFF;padding: 20rpx;border-radius:6px;margin-bottom:20px;}
+.qrcode_bg .code .qrcode-tip{padding-top:10rpx;font-size: 32rpx;}

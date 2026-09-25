@@ -1,0 +1,50 @@
+<view class="body">
+	<view class="card">
+		<view class="sup_tag l0" wx:if="{{data.type==0}}">{{data.statetext}}</view>
+		<view class="sup_tag l1" wx:elif="{{data.type==1}}">{{data.statetext}}</view>
+		<view class="sup_tag l3" wx:elif="{{data.type==2}}">{{data.statetext}}</view>
+		<view class="sup_tag l2" wx:elif="{{data.type==3}}">{{data.statetext}}</view>
+		<view class="sup_tag l3" wx:elif="{{data.type==4}}">{{data.statetext}}</view>
+		<view class="sup_tag" wx:elif="{{data.type==5}}">{{data.statetext}}</view>
+		<view class="item"><view class="title">{{data.order_no}}</view></view>
+		<van-steps steps="{{[{text: '待接单'},{text: '已接单'},{text: '待结算'},{text: '待评价'},{text: '已完成'}]}}" active-color="#00b387" active="{{data.type}}" />
+	</view>
+	<view class="card">
+		<view class="item card-title"><view class="title">服务周期</view></view>
+		<view class="item"><view class="name">创建方式</view><view class="value">{{data.reporttext}}</view></view>
+		<view class="item"><view class="name">创建时间</view><view class="value">{{data.create_time}}</view></view>
+		<block wx:if="{{data.type >= 1}}">
+			<view class="item">
+				<view class="name">接单方式</view><view class="value">{{data.accept_type==1?'被动接单':'主动接单'}}</view>
+			</view>
+			<view class="item">
+				<view class="name">接单时间</view><view class="value">{{data.accept_time}}</view>
+			</view>		
+		</block>
+		<block wx:if="{{data.method_id}}">
+			<view class="item"><view class="name">服务方式</view><view class="value">{{data.method.title}}</view></view>
+		</block>
+		<view class="item" wx:if="{{!filter.isNull(data.service_time)}}">
+			<view class="name">预约时间</view><view class="value">{{data.service_time}}</view>
+		</view>
+		<view class="item" wx:if="{{data.is_sign}}">
+			<view class="name">签到时间</view>
+			<view class="value">{{data.sign_time}}</view>
+			<icons name="location-o" size="20" bindtap="openlocation" data-lat="{{data.sign_latitude}}" data-lng="{{data.sign_longitude}}"	/>
+		</view>
+		<block wx:if="{{data.type >= 2}}">
+			<view class="item"><view class="name">结束时间</view><view class="value">{{data.finish_time}}</view></view>
+			<view class="item"><view class="name">服务用时</view><view class="value">{{data.minute}}分钟</view></view>
+		</block>
+		<block wx:if="{{data.pay_type}}">
+			<view class="item"><view class="name">付款方式</view><view class="value">{{data.paytext}}</view></view>	
+		</block>
+		<view class="rate" wx:if="{{data.rate}}">
+			<van-rate value="{{ data.rate }}" color="#00b387" size="30" readonly/>
+		</view>
+	</view>
+	<view class="card">
+		<view class="item card-title"><view class="title">服务日志</view></view>
+		<van-steps steps="{{ process }}" direction="vertical" active-color="#00b387" />
+	</view>
+</view>

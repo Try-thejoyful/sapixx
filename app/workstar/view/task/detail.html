@@ -1,0 +1,169 @@
+{extend name="layout" /}
+{block name='main'}
+    <div class="card mb-8">
+        <div class="card-header cols text-bold">
+            <div class="col col-sm-12 col-auto">联系人：{$info.name}</div>
+            <div class="col col-sm-12 col-auto">电话：{$info.phone}</div>
+            <div class="col col-sm-12">地址：{$info.address}<span url="{:url('common/lbs',['longitude' =>$info.longitude,'latitude' => $info.latitude])}" class="btn btn-sm lib ml-8" icon primary outline><i class="icon bi-geo-alt icon-2x"></i></span></div>
+            <div class="col col-sm-12 col-auto"><span class="status {$info.is_lock?'status-error':'status-success'}">{$info.state_text}</span></div>
+        </div>
+    </div>
+    <div class="cols"  x-data="{ tab:0}">
+        <div class="col col-8 col-sm-12">
+            <div class="card">
+                <div class="card-header tab">
+                    <div :class="{'active':tab == 0}" @click="tab = 0" class="tab-item active"><a href="#tab0">工单详情</a></div>
+                    <div :class="{'active':tab == 1}" @click="tab = 1" class="tab-item"><a href="#tab0">价格体系</a></div>
+                    <div :class="{'active':tab == 2}" @click="tab = 2" class="tab-item"><a href="#tab1">工单进程</a></div>
+                    <div :class="{'active':tab == 3}" @click="tab = 3" class="tab-item"><a href="#tab2">产品信息</a></div>
+                    <div :class="{'active':tab == 4}" @click="tab = 4" class="tab-item"><a href="#tab3">客户信息</a></div>
+                </div>
+                <div class="card-body h400" x-show.transition="tab == 0">
+                    <table class="table table-onborder">
+                        <tbody>
+                            <tr><td class="w80">产品名称:</td><td>{$info.product_name}</td></tr>
+                            <tr><td>产品型号:</td><td>{$info.product_model}</td></tr>
+                            <tr><td>产品型号:</td><td>{$info.engineer.title ?? ''}</td></tr>
+                            <tr><td>问题等级:</td><td>{$info.level}</td></tr>
+                            <tr><td>服务内容:</td><td>{$info.question}</td></tr>
+                            {notempty name='$info.images'}
+                            <tr>
+                                <td></td>
+                                <td class="cols">
+                                    {foreach $info.images as $img}
+                                        <div class="col-auto card"><div class="card-image"><image src="{$img}" class="img-fit-cover w100 h100"></div></div>
+                                    {/foreach}
+                                </td>
+                            </tr>
+                            {/notempty}
+                        </tbody>
+                    </table>
+                    {if ($info.type ==1 && $info.is_solve) || $info.type >=2}
+                    <table class="table table-onborder">
+                        <tbody>
+                            {if $info.is_solve}<tr><td class="w80">是否解决:</td><td><span class="tag tag-error">未解决</span></td></tr>{/if}
+                            <tr><td class="w80">真实问题:</td><td>{$info.real_question}</td></tr>
+                            <tr><td>解决方案:</td><td>{$info.solution}</td></tr>
+                        </tbody>
+                    </table>
+                    {/if}
+                </div>
+                <div class="card-body" x-show.transition="tab == 1">
+                    {notempty name='$info.items'}
+                        <table class="table table-border table-hover">
+                        <thead><tr><th>项目</th><th class="w100">价格</th></tr></thead>
+                        <tbody>{foreach $info.items as $rs}<tr><td>{$rs.title}</td><td class="widget-price text-error">{$rs.price}</td></tr>{/foreach}</tbody>
+                        </table>
+                    {/notempty}
+                    {notempty name='$info.fitting'}
+                        <table class="table table-border table-hover mt-16">
+                            <thead><tr><th>备件</th><th class="w40">数量</th><th class="w100">单格</th><th class="w100">价格</th></tr></thead>
+                            <tbody>{foreach $info.fitting as $rs}<tr><td>{$rs.name}</td><td>{$rs.num}</td><td>{$rs.price}</td><td class="widget-price text-error">{:money($rs.price*$rs.num)}</td></tr>{/foreach}</tbody>
+                        </table>
+                    {/notempty}
+                    <table class="table table-border mt-16">
+                        <tbody>
+                            <tr><td >服务项目:</td><td class="w100 widget-price text-error">{$info.fitting_price}</td></tr>
+                            <tr><td>备件价格:</td><td class="widget-price text-error">{$info.items_price}</td></tr>
+                            <tr><td>优化金额:</td><td class="widget-price text-error">{$info.discount_price}</td></tr>
+                            <tr><td>应付金额:</td><td class="widget-price text-error">{$info.price}</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-body" x-show.transition="tab == 2">
+                    <table class="table table-border  table-hover">
+                        <tbody>
+                            <tr><td class="w100">创建方式:</td><td>{$info.reporttext}</td></tr>
+                            <tr><td>创建时间:</td><td>{$info.create_time}</td></tr>
+                            {if $info.type>=1}
+                            <tr><td>接单方式:</td><td>{$info.accept_type == 1?'被动接单':'主动接单'}</td></tr>
+                            <tr><td>接单时间:</td><td>{$info.accept_time}</td></tr>
+                            {/if}
+                            {if $info.method_id}
+                            <tr><td>服务方式:</td><td>{$info.method.title}</td></tr>
+                            {/if}
+                            {if $info.service_time}
+                            <tr><td>预约时间:</td><td>{$info.service_time}</td></tr>
+                            {/if}
+                            {if $info.is_sign}
+                            <tr><td>签到时间:</td><td>{$info.sign_time}<button url="{:url('common/lbs',['longitude' =>$info.sign_longitude,'latitude' => $info.sign_latitude])}" class="btn btn-sm lib f-right" icon primary outline><i class="icon bi-geo-alt icon-2x"></i></button></td></tr>
+                            {/if}
+                            {if $info.type>=1}
+                            <tr><td>结束时间:</td><td>{$info.finish_time}</td></tr>
+                            <tr><td>服务用时:</td><td>{$info.minute}分钟</td></tr>
+                            {/if}
+                            {if $info.pay_type}
+                            <tr><td>付款方式:</td><td>{$info.paytext}</td></tr>
+                            {/if}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-body" x-show.transition="tab == 3">
+                    {if empty($info.sale)}
+                    <div class="empty">
+                        <div class="empty-icon"><i class="icon icon-4x bi-emoji-frown"></i></div>
+                        <div class="empty-title h5">产品不存在</div >
+                        <div class="empty-subtitle">当前工单产品非客户产品</div >
+                    </div>
+                    {else}
+                    <table class="table table-border  table-hover">
+                        <tbody>
+                            <tr><td class="w100">一物一码:</td><td>{$info.code}</td></tr>
+                            <tr><td>产品分类:</td><td>{$info.sale.category.title??''}</td></tr>
+                            <tr><td>产品品牌:</td><td>{$info.sale.brand.title ?? ''}</td></tr>
+                            <tr><td>产品名称:</td><td>{$info.sale.title}</td></tr>
+                            <tr><td>产品型号:</td><td>{$info.sale.model}</td></tr>
+                            <tr><td>购买时间:</td><td>{$info.sale.sale_date|date='Y-m-d'}</td></tr>
+                            <tr><td>过保时间:</td><td>{$info.sale.exp_date|date='Y-m-d'}</td></tr>
+                            <tr><td>备注说明:</td><td>{$info.sale.note}</td></tr>
+                        </tbody>
+                    </table>
+                    {/if}
+                </div>
+                <div class="card-body" x-show.transition="tab == 4">
+                    {if empty($info.guest)}
+                    <div class="empty">
+                        <div class="empty-icon"><i class="icon icon-4x bi-emoji-frown"></i></div>
+                        <div class="empty-title h5">客户不存在</div >
+                        <div class="empty-subtitle">未找到工单所属客户</div >
+                    </div>
+                    {else}
+                    <table class="table table-border table-hover">
+                        <tbody>
+                            <tr><td class="w100">客户编号:</td><td>{$info.guest.number}</td></tr>
+                            <tr><td>签约日期:</td><td>{$info.guest.sign_date}</td></tr>
+                            <tr><td>客户级别:</td><td>{$info.guest.level}</td></tr>
+                            <tr><td>客户名称:</td><td>{$info.guest.title}</td></tr>
+                            <tr><td>联系人:</td><td>{$info.guest.liaison}</td></tr>
+                            <tr><td>联系电话:</td><td>{$info.guest.telphone}</td></tr>
+                            <tr><td>联系地址:</td><td>{$info.guest.address}<button url="{:url('common/lbs',['longitude' =>$info.guest.longitude,'latitude' => $info.guest.latitude])}" class="btn btn-sm lib f-right" primary icon outline><i class="icon bi-geo-alt icon-2x"></i></button></td></tr>
+                        </tbody>
+                    </table>
+                    {/if}
+                </div>
+            </div>
+        </div>
+        <div class="col col-4 col-sm-12">
+            <div class="card">
+                <div class="card-header tab"><div class="tab-item text-bold active"><a href="###">服务流程</a></div></div>
+                <div class="card-body timeline">
+                    {foreach $info.process as $rs}
+                    <div class="timeline-item">
+                        <div class="timeline-item-line"></div><div class="timeline-item-dot timeline-item-dot-ongoing"></div>
+                        <div class="timeline-item-content tile">
+                            <div class="tile-content"><div class="tile-title">{$rs.create_time}</div><div class="tile-subtitle text-gray">{$rs.remarks}</div></div>
+                        </div>
+                    </div>
+                    {/foreach}
+                </div>
+            </div>     
+        </div>
+    </div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('base',()=>{
+    $(".lib").win({area:['60%','450px'],title:'查看位置'});
+})
+</script>  
+{/block}

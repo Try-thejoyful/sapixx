@@ -1,0 +1,25 @@
+<view class="body">
+  <view class="card">
+		<view class="cols guest"  wx:if="{{!filter.is_object_empty(guest_info.user)}}">
+			<images custom-class="images" width="90rpx" height="90rpx" src="{{guest_info.user.face}}" lazy-load radius="6" />
+			<view class="col"><view class="item"><view class="title">{{guest_info.user.nickname}}</view></view></view>
+		</view>	
+		<view class="cols guest" wx:else>
+			<images custom-class="images" width="90rpx" height="90rpx" src="/tab/img/nickname.png" lazy-load />
+			<view class="col"><view class="item"><view class="title">未绑定微信</view></view></view>
+		</view>	
+    <view class="item"><view class="title">客户信息</view></view>
+    <view class="item"><view class="name">客户编号</view><view class="value">{{guest_info.number}}</view></view>
+    <view class="item"><view class="name">客户名称</view><view class="value">{{guest_info.title}}</view></view>
+    <view class="item"><view class="name">联系人</view><view class="value">{{guest_info.liaison}}</view></view>
+    <view class="item" bindtap="callPhone" data-phone="{{guest_info.telphone}}"><view class="name">联系电话</view><view class="value">{{guest_info.telphone}}</view><icons name="phone-o" custom-class="ml10" size="16px"/></view>
+    <view class="item" bindtap="openlocation"><view class="name">通讯地址</view><view class="value">{{guest_info.address}}</view><icons name="location-o" custom-class="ml10" size="16px" /></view>
+  </view>
+  <view class="card">
+    <view class="item"><view class="title">商务信息</view></view>
+	  <view class="item"><view class="name">客户类型</view><view class="value">{{guest_info.typestext}}</view></view>
+	  <view class="item"><view class="name">客户级别</view><view class="value">{{guest_info.level}}</view></view>
+    <view class="item"><view class="name">签约日期</view><view class="value">{{filter.formatDate(guest_info.sign_date,'Y/M/D')}}</view></view>
+    <view class="item" wx:if="{{!filter.isNull(guest_info.notes)}}"><view class="name">备注</view><view class="value">{{guest_info.notes}}</view></view>
+  </view>
+</view>

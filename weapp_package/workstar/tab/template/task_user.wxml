@@ -1,0 +1,16 @@
+<view class="card level2 header">
+	<view class="weui-flex">
+		<view class="weui-flex__item" >
+			<view class="amount">{{userCount.type_1?userCount.type_1:0}}</view>
+			<view class="title">进行中</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{userCount.type_2?userCount.type_2:0}}</view>
+			<view class="title">待结算</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{userCount.all?userCount.all:0}}</view>
+			<view class="title">全部工单</view>
+		</view>
+	</view>
+</view>

@@ -1,0 +1,10 @@
+.weui-msg__icon-area{padding-top: 120rpx;}
+.weui-msg__text-area {padding:0rpx 50rpx}
+.weui-msg__opr-area {padding: 0 100rpx;}
+.avatar{padding: 0;width: 250rpx;height: 250rpx;border: 2px solid var(--weui-BG-5);border-radius: 50%;overflow: hidden;}
+.avatar::after{border:none;background: none;}
+.avatar image{display: block;width: 250rpx;height: 250rpx;}
+.nickname{font-size:42rpx;font-weight: 600;margin-top:30rpx;padding:0px 50rpx;}
+.weui-flex__item{padding: 0rpx 10rpx;}
+.weui-msg__title{font-size:34rpx;}
+

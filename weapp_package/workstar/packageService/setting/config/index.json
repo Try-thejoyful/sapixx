@@ -1,0 +1,9 @@
+{
+  "navigationBarBackgroundColor": "#ededed",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "打印机",
+  "usingComponents": {
+		"van-uploader": "/vant/uploader/index",
+		"van-notice-bar": "/vant/notice-bar/index"
+	}
+}

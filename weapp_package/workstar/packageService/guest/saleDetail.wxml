@@ -1,0 +1,34 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{show}}" />
+<view class="body">
+  <view class="card">
+    <view class="item"><view class="title">产品信息</view></view>
+    <view class="item">
+			<view class="name">一物一码</view>
+			<view class="value">{{item.code}}</view>
+			<buttons color="#00b387" icon="qr" size="small" bind:click="print" plain>打印</buttons>
+		</view>
+    <view class="item"><view class="name">产品分类</view><view class="value">{{item.category.title}}</view></view>
+    <view class="item"><view class="name">产品品牌</view><view class="value">{{item.brand.title}}</view></view>
+    <view class="item"><view class="name">产品名称</view><view class="value">{{item.title}}</view></view>
+    <view class="item"><view class="name">产品型号</view><view class="value">{{item.model}}</view></view>
+    <view class="item"><view class="name">购买时间</view><view class="value">{{filter.formatDate(item.sale_date,'Y年M月D日')}}</view></view>
+    <view class="item"><view class="name">过保时间</view><view class="value">{{filter.formatDate(item.exp_date,'Y年M月D日')}}</view></view>
+    <view class="item"><view class="name">备注说明</view><view class="value">{{item.note}}</view></view>
+  </view>
+  <view class="card">
+    <view class="item"><view class="title">客户信息</view></view>
+    <view class="item"><view class="name">客户编号</view><view class="value">{{item.guest.number}}</view></view>
+    <view class="item"><view class="name">签约日期</view><view class="value">{{filter.formatDate(guest_info.sign_date,'Y/M/D')}}</view></view>
+    <view class="item"><view class="name">客户名称</view><view class="value">{{item.guest.title}}</view></view>
+    <view class="item"><view class="name">联系人</view><view class="value">{{item.guest.liaison}}</view></view>
+		<view class="item" bindtap="onCall" data-phone="{{item.guest.telphone}}"><view class="name">联系电话</view><view class="value">{{item.guest.telphone}}</view><icons name="phone-o" custom-class="ml10" size="16px"/></view>
+    <view class="item none" bindtap="openlocation"><view class="name">通讯地址</view><view class="value">{{item.guest.address}}</view><icons name="location-o" custom-class="ml10" size="16px" /></view>
+  </view>
+	<loading bottom="{{ 40 }}" />
+</view>
+<van-goods-action custom-class="van-goods-action">
+  <van-goods-action-button plain color="#00b387" bind:click="editSale" text="编辑修改" />
+  <van-goods-action-button color="#00b387" bind:click="storeCreate" text="到店工单" />
+  <van-goods-action-button plain color="#00b387" bind:click="sceneCreate" text="现场工单" />
+</van-goods-action>

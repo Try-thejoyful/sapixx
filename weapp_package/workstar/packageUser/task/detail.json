@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "工单详情",
+  "navigationBarBackgroundColor": "#FFFFFF",
+	"navigationBarTextStyle": "black",
+	"usingComponents": {
+		"van-steps": "/vant/steps/index",
+		"van-uploader": "/vant/uploader/index",
+		"van-goods-action": "/vant/goods-action/index",
+		"van-goods-action-icon": "/vant/goods-action-icon/index",
+		"van-goods-action-button": "/vant/goods-action-button/index",
+		"van-overlay": "/vant/overlay/index",
+		"van-rate": "/vant/rate/index"
+  }
+}

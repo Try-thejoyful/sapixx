@@ -1,0 +1,7 @@
+.nickname{padding-left: 20rpx;}
+.header{border-top: 1px #f7f7f7 solid;margin-bottom: 0rpx;}
+.weui-flex{text-align: center;}
+.weui-flex .weui-flex__item{padding: 20rpx 0rpx;line-height:50rpx;}
+.weui-flex .amount{color:var(--weui-BRAND);font-size: 32 rpx;font-weight: 700;}
+.weui-flex .title{color:var(--weui-FG-1);font-size: 28rpx;}
+.gray{opacity:0.5;}

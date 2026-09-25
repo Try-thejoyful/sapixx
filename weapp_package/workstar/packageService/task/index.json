@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "工单池",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+		"search": "/component/search/index"
+  }
+}

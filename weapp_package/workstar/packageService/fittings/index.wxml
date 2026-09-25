@@ -1,0 +1,45 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{show}}" />
+<!-- 搜索 -->
+<van-sticky>
+	<search bind:search="onSearch">
+		<icons custom-class="ml10" name="apps-o" color="#00b387" size="30" catchtap="showFilter"/>
+		<navigator class="ml10" hover-class="none" url="./edit"><van-icon name="add-o" color="#00b387" size="26" /></navigator>
+	</search>
+</van-sticky>
+<view class="body" wx:if="{{list.length > 0}}">
+  <navigator url="detail?id={{item.id}}" class="card" wx:for="{{list}}" wx:key="index">
+    <view class="item">
+      <view class="title">{{item.title}}</view><view class="value"></view>
+      <view><van-icon name="arrow" size="16px" color="#707070" /></view>
+    </view>
+    <view class="item"><view class="name">产品型号</view><view class="value">{{item.model}}</view></view>
+    <view class="item"><view class="name">产品编号</view><view class="value">{{item.number}}</view></view>
+    <view class="item">
+			<view class="name">备件价格</view>
+			<view class="value"><text class="price fn-f16 red">{{item.price}}</text></view>
+		</view>
+  </navigator>
+</view>
+<empty description="暂无备件内容" wx:else />
+<loading />
+<!-- 筛选 -->
+<van-popup show="{{ filterShow }}" position="top" bind:click-overlay="filterClose">
+	<!-- 产品类型 -->
+	<view class="title mt10 flex"><text>产品类型</text><icons name="arrow-down" size="14" /></view>
+	<view class="content flex">
+		<block wx:for="{{cate_list}}" wx:key="index" >
+			<view bindtap="cate_selected" data-index="{{index}}" class="content_item {{cate_index == index ? 'selected' : ''}}" data-id="{{item.id}}">{{item.title}}</view>
+		</block>
+	</view>
+	<!-- 产品品牌 -->
+    <view class="title mt10 flex"><text>产品品牌</text><icons name="arrow-down" size="14" /></view>
+    <view class="content flex">
+			<block wx:for="{{brand_list}}" wx:key="index" >
+				<view bindtap="brand_selected" data-index="{{index}}" class="content_item {{brand_index == index ? 'selected' : ''}}" data-id="{{item.id}}">{{item.title}}</view>
+			</block>
+    </view>
+  <view class="btn_box" wx:if="{{filterShow}}">
+    <button bindtap="reset">重置</button><button bindtap="filter">确定</button>
+  </view>
+</van-popup>

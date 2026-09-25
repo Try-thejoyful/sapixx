@@ -1,0 +1,17 @@
+SET FOREIGN_KEY_CHECKS=0;
+DROP TABLE IF EXISTS `ai_workstar_brand`;
+DROP TABLE IF EXISTS `ai_workstar_category`;
+DROP TABLE IF EXISTS `ai_workstar_code`;
+DROP TABLE IF EXISTS `ai_workstar_config`;
+DROP TABLE IF EXISTS `ai_workstar_engineer`;
+DROP TABLE IF EXISTS `ai_workstar_fittings`;
+DROP TABLE IF EXISTS `ai_workstar_fittings_bill`;
+DROP TABLE IF EXISTS `ai_workstar_guest`;
+DROP TABLE IF EXISTS `ai_workstar_items`;
+DROP TABLE IF EXISTS `ai_workstar_method`;
+DROP TABLE IF EXISTS `ai_workstar_process`;
+DROP TABLE IF EXISTS `ai_workstar_product`;
+DROP TABLE IF EXISTS `ai_workstar_sale`;
+DROP TABLE IF EXISTS `ai_workstar_task`;
+DROP TABLE IF EXISTS `ai_workstar_setting`;
+SET FOREIGN_KEY_CHECKS=1;

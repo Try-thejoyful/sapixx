@@ -1,0 +1,84 @@
+{extend name="layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-header text-bold">一物一码打印机配置</div>
+    <div class="toast toast-primary">
+        1、目前打印机仅支持佳博CH-421D一个型号打印机<br />
+        2、注册云打印账号,注册网址：https://cp.poscom.cn<br />
+        3、获取商户编号、API秘钥复制粘贴到系统后台<br />
+    </div>
+    <div class="card-body">
+        <form id="form" action="{:url('config/index')}">
+            <input type="hidden" name="select" value="{$info.select??0}">
+            <div class="form-group">
+                <label class="form-label">商户编号:</label>
+                <input class="form-input" type="text" name="memberCode" data-rule="required" value="{$info.memberCode??''}"/>
+            </div>  
+            <div class="form-group">
+                <label class="form-label">API密钥:	</label>
+                <input class="form-input" type="text" name="apiKey" data-rule="required" value="{$info.apiKey??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">终端编号:	</label>
+                <input class="form-input" type="text" name="deviceNo" data-rule="required" value="{$info.deviceNo??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">纸张尺寸:	</label>
+                <select id="brand" name="size" class="form-select" data-placeholder="产品品牌">
+                {foreach $printer as $key => $vo}<option value="{$key}" {if isset($info.select) && $key == $info.select}selected{/if}>{$vo.title}</option>{/foreach}
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">打印规格: <span class="text-warning text-tiny">纸张宽高大小设置毫米的10倍数</span></label>
+                <div class="input-group">
+                    <span class="input-addon">纸张宽度</span>
+                    <input class="form-input" type="number" name="printer[width]" data-rule="required;digits" value="{$info.printer.width??''}"/>
+                    <span class="input-addon">纸张高度</span>
+                    <input class="form-input" type="number" name="printer[height]" data-rule="required;digits" value="{$info.printer.height??''}"/>
+                    <span class="input-addon">位置X轴</span>
+                    <input class="form-input" type="number" name="printer[mx]" data-rule="required;digits" value="{$info.printer.mx??''}"/>
+                    <span class="input-addon">位置Y轴</span>
+                    <input class="form-input" type="number" name="printer[my]" data-rule="required;digits" value="{$info.printer.my??''}"/>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="input-group">
+                    <span class="input-addon">打印旋转</span>
+                    <input class="form-input" type="number" name="printer[degree]" data-rule="required;digits" value="{$info.printer.degree??''}"/>
+                    <span class="input-addon">度</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="input-group">
+                    <span class="input-addon">背景图片</span>
+                    <input id="qrcodebg" readonly class="form-input" type="text" name="printer[qrcodebg]" value="{$info.printer.qrcodebg??''}">
+                    <button id="upload" type="button" class="btn input-group" primary>上传</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">二维码位置 <span class="text-warning text-tiny">二维码在背景图上的XY轴坐标位置</span></label>
+                <div class="input-group">
+                    <span class="input-addon">二维码X轴</span>
+                    <input class="form-input" type="number" name="printer[x]" data-rule="required;digits" value="{$info.printer.x??''}"/>
+                    <span class="input-addon">图片Y轴</span>
+                    <input class="form-input" type="number" name="printer[y]" data-rule="required;digits" value="{$info.printer.y??''}"/>
+                </div>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn" primary/>确定信息</button>
+            </div>
+        </form>
+    </div>
+</div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('form','select','upload', function () {
+    $('#form').isForm();
+    $('select[name=size]').select2({language:{noResults:()=>{return"未找到结果"}}})
+    $('#upload').upload({multiple:false},(rel)=>{
+        $("#qrcodebg").val(rel.url)
+    });
+});
+</script> 
+{/block}

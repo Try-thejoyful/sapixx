@@ -1,0 +1,4 @@
+@import 'login.wxss';
+.weui-msg__opr-area {padding: 0 150rpx;}
+.weui-msg{background-color:var(--weui-BG-1);}
+.nickname{background-color:var(--weui-BG-2);font-size:14px}

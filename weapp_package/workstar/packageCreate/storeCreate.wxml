@@ -1,0 +1,54 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}" />
+<form bindsubmit="formSubmit">
+<view class="body">
+	<view class="card level2" wx:if="{{is_sale}}">
+		<van-cell required size="large" title="工单客户" label="需提供服务的客户联系信息" />
+		<van-field required label="联系人" value="{{guest_detail.liaison}}" name="name" type="text" />
+		<van-field required label="联系地址" value="{{guest_detail.address}}" name="address" type="textarea" autosize />
+		<van-field required label="手机号" value="{{guest_detail.telphone}}" name="phone" type="number" maxlength="11" />
+		<van-cell clickable required size="large" title="产品信息" label="需要提供服务的客户产品" />
+		<van-field disabled label="产品型号" value="{{sale_detail.model}}" />
+		<van-field disabled label="产品名称" value="{{sale_detail.title}}" />
+		<van-field disabled label="保内期限" value="{{filter.formatDate(sale_detail.sale_date,'Y-M-D')}} - {{filter.formatDate(sale_detail.exp_date,'Y-M-D')}}" border="{{false}}"/>
+	</view>
+	<view class="card level2" wx:else>
+		<van-cell required size="large" title="选择客户" label="请选择你要提供服务的客户" url="/packageIndex/selectGuest" is-link	/>
+		<block wx:if="{{filter.is_object_empty(guest_detail) == false}}">
+			<van-field required label="联系人" value="{{guest_detail.liaison}}" name="name" type="text" />
+			<van-field required label="联系地址" value="{{guest_detail.address}}" name="address" type="textarea" autosize />
+			<van-field required label="手机号" value="{{guest_detail.telphone}}" name="phone" type="number" maxlength="11" />
+		</block>
+		<block wx:if="{{filter.is_object_empty(guest_detail) == false}}">
+			<van-cell clickable required size="large" title="选择产品" label="请选择提供服务的客户产品" url="/packageIndex/selectSale?guest_id={{guest_detail.id}}" is-link />
+			<block wx:if="{{filter.is_object_empty(sale_detail) == false}}">
+				<van-field disabled label="名称/型号" value="{{sale_detail.title}}/{{sale_detail.model}}" />
+				<van-field disabled label="销售日期" value="{{filter.formatDate(sale_detail.sale_date,'Y-M-D')}}" />
+				<van-field disabled label="过保日期" value="{{filter.formatDate(sale_detail.exp_date,'Y-M-D')}}" border="{{false}}"/>
+			</block>
+		</block>
+	</view>
+	<view class="card level2">
+		<van-cell required size="large" title="选择工程师" label="选择提供服务的工程师" url="/packageIndex/selectEngineer?type=0" is-link	 />
+		<block wx:if="{{filter.is_object_empty(engineer_detail) == false}}">
+			<van-field disabled label="工程师" value="{{engineer_detail.title}}" type="text" />
+			<van-field disabled label="联系电话" value="{{engineer_detail.phone}}" maxlength="11" type="number" />
+			<van-field disabled label="技能" value="{{engineer_detail.about}}" type="text" />
+		</block>
+	</view>
+	<view class="card">
+		<picker mode="selector" range="{{['常规','加急','紧急','特急']}}" value="{{index}}" bindchange="selectLevel">
+			<van-cell required title="紧急程度" value="{{filter.isNull(level_title)?'选择紧急程度':level_title}}" is-link />
+		</picker>
+		<van-cell required size="large" title="问题描述" label="图片与视频(限60秒)" />
+		<view class="textarea">
+		<textarea show-confirm-bar="{{false}}" name="question" model:value="{{question}}" class="weui-textarea" placeholder="请输入故障描述" placeholder-class="weui-input__placeholder" />
+		</view>
+		<view class="van-uploader">
+			<van-uploader accept="media" max-duration="60" file-list="{{ fileList }}" max-count="3" multiple="{{true}}" bind:after-read="afterRead"  bind:delete="deleteItem" max-size="{{6000000}}" bind:oversize="oversize" />
+		</view>
+	</view>
+</view>
+	<button form-type="submit" class="weui-btn weui-btn_primary" disabled="{{disabled}}">提交工单</button>
+</form>
+<loading />

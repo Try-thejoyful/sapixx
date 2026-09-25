@@ -1,0 +1,8 @@
+{
+	"navigationBarTitleText": "我的产品",
+  "navigationBarBackgroundColor": "#FFF",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "search": "/component/search/index"
+  }
+}

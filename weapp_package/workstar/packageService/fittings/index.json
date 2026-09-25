@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "search": "/component/search/index"
+  },
+  "navigationBarTitleText": "备件管理",
+  "enablePullDownRefresh": true
+}

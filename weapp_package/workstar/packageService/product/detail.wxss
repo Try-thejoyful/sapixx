@@ -1,0 +1,2 @@
+.item{border-bottom: 1px #f7f7f7 solid;padding:20rpx;}
+.item.none{border-bottom:none;}

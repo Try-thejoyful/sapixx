@@ -1,0 +1,2 @@
+@import 'create.wxss';
+.card-popup{margin:0rpx 20rpx 60px 20rpx;}

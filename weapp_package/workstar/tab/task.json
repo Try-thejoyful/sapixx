@@ -1,0 +1,14 @@
+{
+	"navigationBarTitleText": "控制台",
+	"navigationBarBackgroundColor": "#00b387",
+	"backgroundColor": "#FFFFFF",
+	"enablePullDownRefresh": true,
+	"backgroundTextStyle":"dark",
+  "navigationBarTextStyle": "white",
+	"usingComponents": {
+		"van-grid": "/vant/grid/index",
+		"van-grid-item": "/vant/grid-item/index",
+		"search": "/component/search/index",
+		"van-sticky": "/vant/sticky/index"
+	}
+}

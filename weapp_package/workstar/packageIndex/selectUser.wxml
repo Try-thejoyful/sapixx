@@ -1,0 +1,21 @@
+<wxs src="../utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}" />
+<!-- 搜索 -->
+<search bind:search="keyword" bind:input="keyword" tip="昵称或手机号"></search>
+<!-- 列表 -->
+<view class="body" wx:if="{{list.length > 0}}">
+  <view class="card">
+		<block  wx:for="{{list}}" wx:key="index" >
+			<view bind:touchstart="touchstart" catchtap="selectGuest" class="cols" data-index="{{index}}">
+				<images width="80rpx" height="80rpx" src="{{item.face}}" lazy-load round/>
+				<view class="col">
+					<view class="item none"><view class="title">{{item.nickname}}</view></view>
+					<view class="item"><van-icon name="phone-circle-o" size="16px" />{{filter.isNull(item.phone)?'未绑定':item.phone}}</view>
+				</view>
+				<van-icon name="{{index==touchIndex?'checked':'passed'}}" size="22px" />
+			</view>
+		</block>
+  </view>
+</view>
+<empty description="暂无找到用户" wx:else />
+<loading />

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "一物一码",
+  "usingComponents": {
+		"van-uploader": "/vant/uploader/index",
+		"van-submit-bar": "/vant/submit-bar/index"
+  }
+}

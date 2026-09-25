@@ -1,0 +1,18 @@
+<view class="weui-msg">
+	<view class="weui-msg__icon-area">
+		<button class="avatar bs3" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+			<image src="{{avatarUrl}}" />
+		</button>
+	</view>
+	<view class="weui-msg__text-area">
+		<van-field input-class="nickname" label="我的昵称" model:value="{{nickname}}" border="{{ false }}" />
+	</view>
+	<view class="weui-msg__tips-area">
+		<view class="weui-msg__tips">获取（头像、昵称）仅用于身份辨识</view>
+	</view>
+  <view class="weui-msg__opr-area">
+		<view class="weui-btn-area">
+			<button plain type="primary" class="weui-btn" bindtap="setUserInfo" loading="{{loading}}">保存头像或昵称</button>
+		</view>
+	</view>
+</view>

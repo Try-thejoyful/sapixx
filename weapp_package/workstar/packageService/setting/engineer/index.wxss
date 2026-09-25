@@ -1,0 +1,2 @@
+.guest{padding:30rpx;background-color: #333;background-color:rgba(0,0,0,.02);}
+.images{vertical-align: middle;}

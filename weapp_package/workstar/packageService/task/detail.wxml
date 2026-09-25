@@ -1,0 +1,157 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<page-meta page-style="{{ showFinish ? 'overflow: hidden;' : '' }}" />
+<skeleton show="{{skeleton}}" />
+<van-tabs nav-class="tabs" active="{{ active }}" color="#00b387" line-height="3px" line-width="30px" bind:change="actionTabs" animated="{{true}}" sticky="{{true}}" z-index="50">
+		<van-tab title="工单信息"><include src="tpl/task.wxml"/></van-tab>
+		<van-tab title="工单进程"><include src="tpl/process.wxml"/></van-tab>
+		<van-tab title="产品信息"><include src="tpl/sale.wxml"/></van-tab>
+		<van-tab title="客户信息"><include src="tpl/info.wxml"/></van-tab>
+</van-tabs>
+<loading bottom="{{10}}" />
+<block wx:if="{{data.is_lock == 0}}">
+<van-goods-action wx:if="{{data.type == 0}}">
+	<van-goods-action-button disabled="{{disabled}}" plain color="#00b387" bind:click="print" text="打印产品码" />
+	<van-goods-action-button disabled="{{disabled}}" color="#00b387" bind:click="showTransfer" text="指派工单" wx:if="{{engineer.level>=1}}"/>
+	<van-goods-action-button disabled="{{disabled}}" color="#00b387" bind:click="showGetTask" text="立即接单" wx:if="{{engineer.level==0}}"/>
+</van-goods-action>
+<van-goods-action wx:if="{{data.type == 1 && engineer.id == data.engineer_id}}">
+	<van-goods-action-button disabled="{{disabled}}" plain color="#00b387" bind:click="showCancel" text="取消工单" />
+	<block wx:if="{{data.is_sign}}">
+		<van-goods-action-button disabled="{{disabled}}" color="#00b387" bind:click="showFinish" text="完成服务" />
+	</block>
+	<block wx:else>
+		<van-goods-action-button disabled="{{disabled}}" color="#00b387" bind:click="clickSign" text="工作签到" />
+	</block>
+	<van-goods-action-button disabled="{{disabled}}" plain color="#00b387" bind:click="showTransfer" text="转移工单" />
+</van-goods-action>
+<!-- 待结算工单 -->
+<block wx:if="{{data.type == 2 && data.price > 0}}">
+	<van-action-sheet show="{{ clickShowPay }}" description="选择付款方式" cancel-text="取消" actions="{{[{name:'线上支付',subname:'通过工单线上支付收款款',index:0,color:'#00b387'},{name:'线下转账',subname:'支付宝/微信等转账方式收款',index:1},{name:'现金代收',subname:'服务人员暂代收到个人帐号',index:2}]}}" bind:select="clickDoPay"	 bind:cancel="clickShowPay" z-index="110" />
+	<van-action-sheet show="{{ clickShopVerify }}" description="选择欠款处理方式" cancel-text="取消" actions="{{[{name:'记账',subname:'欠费,可创建新的工单',index:0},{name:'免单',subname:'完结工单,不收费用',index:1},{name:'欠款',subname:'欠费,禁止创建新工单',index:2},{name:'坏账',subname:'坏账,禁止创建新工单',index:3}]}}" bind:select="clickVerify" bind:cancel="clickShopVerify" z-index="110" />
+	<van-goods-action>
+		<view class="action-price">合计<text class="price">{{filter.money(data.price)}}</text></view>
+		<van-goods-action-button text="结算审核" type="warning" bind:click="clickShopVerify" disabled="{{engineer.level>=2?false:true}}"/>
+		<van-goods-action-button text="付款方式" bind:click="clickShowPay" />
+	</van-goods-action>
+</block>
+<!-- 支付二维码 -->
+<van-overlay show="{{ showPay }}" bind:click="clickDoPayHide" z-index="300">
+  <view class="qrcode">
+		<view class="qrcode_bg">
+			<view class="code">
+				<images width="250" height="250" src="{{wxcode}}" radius="6" />
+				<view class="qrcode-tip">微信扫一扫付款</view>
+			</view>
+			<van-icon name="cross" size="30" color="#fff" />
+		</view>
+	</view>
+</van-overlay>
+<!-- 时间筛选器 -->
+<van-popup z-index="200" show="{{ serviceTimeShow }}" bind:close="serviceTimeShow" position="bottom" round>
+	<van-datetime-picker type="datetime" value="{{ currentDate }}" min-date="{{ minDate }}" max-date="{{ maxDate }}" bind:confirm="serviceTime" bind:cancel="serviceTimeShow" />
+</van-popup>
+<!-- 服务项目筛选器 -->
+<van-popup z-index="199" show="{{ showItems }}" bind:close="closeItems" position="bottom" round>
+	<view class="title mt10"><text>服务项目</text></view>
+	<view class="content flex">
+		<block wx:for="{{items}}" wx:key="index" >
+			<view bindtap="selectItems" class="content_item {{filter.inArray(itemsIndex,index)?'selected':''}}" data-id="{{item.id}}" data-index="{{index}}">{{item.title}}
+			<text class="price">{{item.price}}</text></view>
+		</block>
+	</view>
+  <view class="btn_box">
+    <button bindtap="closeItems">关闭</button>
+    <button bindtap="closeItems">确定</button>
+  </view>
+</van-popup>
+<!-- 立即接单 -->
+<van-popup show="{{ showGetTask }}" bind:close="showGetTask" position="bottom" round closeable>
+	<view class="card-popup">
+		<van-cell size="large" title="主动接单" label="签到位置为你当前提供服务的位置" />
+		<picker mode="selector" range="{{method}}" value="{{index}}" range-key="{{'title'}}" bindchange="selectMethod">
+			<van-cell required title="服务方式" value="{{filter.isNull(method_title)?'选择服务方式':method_title}}" is-link />
+		</picker>
+		<van-cell title="计划服务时间" value="{{filter.isNull(serviceTime)?'请选择服务时间':filter.formatDate(serviceTime,'Y/M/D h:m')}}" bind:click="serviceTimeShow" is-link/>
+	</view>
+  <view class="btn_box">
+    <button bindtap="showGetTask">取消</button>
+    <button disabled="{{disabled}}" bindtap="getTask">确定</button>
+  </view>
+</van-popup>
+<!-- 转派工单 -->
+<van-popup show="{{ showTransfer }}" bind:close="showTransfer" position="bottom" round closeable>
+	<view class="card-popup">
+			
+		<van-cell required title="工程师" value="{{filter.is_object_empty(engineer_detail)?'选择工程师':engineer_detail.title}}" url="/packageIndex/selectEngineer" is-link/>
+		<picker mode="selector" range="{{['常规','加急','紧急','特急']}}" value="{{index}}" bindchange="selectLevel">
+			<van-cell required title="紧急程度" value="{{filter.isNull(level_title)?'选择服紧急程度':level_title}}" is-link />
+		</picker>
+		<picker mode="selector" range="{{method}}" value="{{index}}" range-key="{{'title'}}" bindchange="selectMethod">
+			<van-cell required title="服务方式" value="{{filter.isNull(method_title)?'选择服务方式':method_title}}" is-link />
+		</picker>
+		<van-cell title="服务时间" value="{{filter.isNull(serviceTime)?'请选择服务时间':filter.formatDate(serviceTime,'Y/M/D h:m')}}" bind:click="serviceTimeShow" is-link/>
+		<van-field label="转派原因" model:value="{{ reason }}" placeholder="请输入转派原因" />
+	</view>
+  <view class="btn_box">
+    <button bindtap="showTransfer">取消</button>
+    <button disabled="{{disabled}}" bindtap="transferTask">确定</button>
+  </view>
+</van-popup>
+<!-- 取消工单 -->
+<van-popup show="{{ showCancel }}" bind:close="showCancel" position="bottom" round closeable>
+	<view class="card-popup">
+		<van-cell size="large" title="取消工单" label="结束当前工单的服务" />
+		<van-field label="取消原因" model:value="{{ reason }}" placeholder="请输入取消原因" />
+	</view>
+  <view class="btn_box">
+    <button bindtap="showCancel">取消</button>
+    <button disabled="{{disabled}}" bindtap="cancelTask">确定</button>
+  </view>
+</van-popup>
+<!-- 完成工单 -->
+<van-popup show="{{ showFinish }}" bind:close="showFinish" position="bottom" z-index="99" round closeable>
+	<view class="popup-title">解决方案</view>
+	<view class="card-popup showFinish">
+		<van-cell required title="是否解决" value-class="value-class" >
+			<switch checked="{{is_solve}}" bindchange="onChangeSolve" />
+		</van-cell>
+		<van-field required label="真实问题" model:value="{{ real_question }}" placeholder="请输入真实问题" />
+		<van-field required label="{{ is_solve?'解决方案':'说明原因' }}" model:value="{{ solution }}" placeholder="请输入{{ is_solve?'解决方案':'未解决原因' }}" />
+		<van-transition show="{{ is_solve }}" name="fade-up">
+			<picker mode="selector" range="{{method}}" value="{{index}}" range-key="{{'title'}}" bindchange="selectMethod">
+				<van-cell required title="服务方式" value="{{filter.isNull(method_title)?'选择服务方式':method_title}}" is-link />
+			</picker>
+			<van-cell icon="notes-o" required title="服务项目" bind:click="showItems" is-link />
+			<block wx:for="{{itemsIndex}}" wx:key="index">
+				<van-cell title="{{items[item].title}}" value="￥{{items[item].price}}">
+					<van-icon slot="right-icon" name="delete-o" class="ml10" size="20" bind:click="deleteItems" data-index="{{item}}"/>
+				</van-cell>
+			</block>
+			<van-cell icon="cart-o" title="使用备件" bind:click="selectSpare"	is-link />
+			<block wx:for="{{fittings_detail}}" wx:key="index">
+				<van-cell title="{{item.name}}" use-label-slot>
+					<view class="cols">
+						<view class="col">
+							<van-stepper disable-input="{{true}}" integer="{{true}}" max="6" value="{{item.num}}" data-index="{{index}}" bind:change="stepperChange" />
+						</view>
+						<van-icon bind:click="deleteFittings"	data-index="{{index}}" custom-class="ml10"	slot="right-icon" name="delete-o" size="20" />
+					</view>
+					<view slot="label" class="tag2">
+						<view class="tag2_title">单价</view><view class="tag2_price price">{{filter.money(item.price)}}</view>
+					</view>
+				</van-cell>
+			</block>
+			<van-field label="优惠金额￥" type="digit" value="{{discount_price}}" name="discount_price" bind:input	="getDiscount" bind:blur="blurDiscount" />
+			<van-cell title="协同工程师" value="{{filter.is_object_empty(engineer_detail)?'选择协同工程师':engineer_detail.title}}" url="/packageIndex/selectEngineer" is-link/>
+			<van-cell required value="现在去签名" url="/packageService/signature" >
+			<view slot="title" class="cols">
+				<view class="van-cell-text">客户签名</view>
+			</view>
+			<van-icon slot="right-icon" name="checked" color="#07C160" size="20" class="ml10" wx:if="{{is_signature}}"/>
+			<van-icon slot="right-icon" name="edit" size="20" class="ml10" wx:else/>
+		</van-cell>
+		</van-transition>
+	</view>
+	<van-submit-bar disabled="{{disabled}}" button-type="primary" price="{{ price*100 }}" button-text="确认提交" bind:submit="finishTask" />
+</van-popup>
+</block>

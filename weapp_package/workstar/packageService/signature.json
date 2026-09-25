@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "客户签名",
+	"navigationBarBackgroundColor": "#ededed",
+	"navigationBarTextStyle": "black",
+	"pageOrientation":"landscape",
+  "usingComponents": {}
+}

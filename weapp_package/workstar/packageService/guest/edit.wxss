@@ -1,0 +1,4 @@
+.card .cols{padding:20rpx;margin-bottom:10rpx;}
+.card .cols:last-child{border-bottom:none;}
+.images{vertical-align: middle;}
+.guest{background-color:rgba(0,0,0,.02);}

@@ -1,0 +1,4 @@
+<view class="loading" style="margin-bottom:{{bottom}}px">
+	<van-loading type="spinner" wx:if="{{show}}" />
+	<view class="copyright" wx:else>— 由SAPI++提供计算服务 —</view>
+</view>

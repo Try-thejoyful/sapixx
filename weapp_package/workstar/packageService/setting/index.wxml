@@ -1,0 +1,13 @@
+<view class="body">
+	<view class="card bs0">
+		<van-cell icon="notes-o" size="large" title="类型管理" label="产品和备件的分类管理" url="category/index" is-link/>
+		<van-cell icon="notes-o" size="large" title="品牌管理" label="产品和备件的品牌管理" url="brand/index" is-link/>
+		<van-cell icon="diamond-o" size="large" title="服务项目" label="提供服务的项目和金额" url="items/index" is-link/>
+		<van-cell icon="notes-o" size="large" title="服务方式" label="提供工单服务的方式方法" url="method/index" is-link/>
+		<van-cell icon="manager-o" size="large" title="员工设置" label="提供工单服务的工作人员" url="engineer/index" is-link/>
+		<van-cell icon="setting-o" size="large" title="打印配置" label="一物一码小票打印机配置" url="config/index" is-link/>
+	</view>
+</view>
+<view class="weui-footer weui-footer_fixed-bottom">
+	<loading />
+</view>

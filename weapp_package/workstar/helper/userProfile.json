@@ -1,0 +1,10 @@
+{
+	"navigationBarTitleText": "头像与昵称",
+	"navigationBarBackgroundColor": "#F7F7F7",
+	"backgroundColor": "#F7F7F7",
+	"navigationBarTextStyle": "black",
+	"backgroundTextStyle": "dark",
+	"usingComponents": {
+		"van-field": "/vant/field/index"
+	}
+}

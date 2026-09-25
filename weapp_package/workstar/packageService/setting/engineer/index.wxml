@@ -1,0 +1,54 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}" />
+<van-sticky>
+	<search bind:search="onSearch" bind:input="onSearch" tip="工程师名字或电话" />
+</van-sticky>
+<view class="body" wx:if="{{lists.length}}">
+	<block wx:for="{{lists}}" wx:key="index" >
+		<view class="card {{item.is_delete?'ban':''}}" data-index="{{index}}" data-id="{{item.id}}" is-link catchtap="onShowAction">
+			<view class="item cols">
+				<images custom-class="images" width="80rpx" height="80rpx" src="{{item.user.face}}" lazy-load round/>
+				<view class="col ml10">{{item.title}}</view>
+				<view><van-icon name="arrow" size="20px"/></view>
+			</view>
+			<view class="item"><view class="name">等级</view><view class="value">{{item.leveltext}}</view></view>
+			<view class="item"><view class="name">电话</view><view class="value">{{item.phone}}</view></view>
+			<view class="item"><view class="name">职位</view><view class="value">{{item.occupation}}</view></view>
+			<view class="item"><view class="name">技能</view><view class="value">{{item.about}}</view></view>
+		</view>
+	</block>
+</view>
+<empty description="暂无工程师" wx:else />
+<loading show="{{loading}}" />
+<send name="添加" icon="plus" catchtap="onShowEdit" />
+<van-action-sheet show="{{ show }}" actions="{{[{name: '编辑',subname:'所有工单工程师信息同步修改',color:'#00b387',index:0},{name: '删除',subname:'已有工单在使用的,仅锁定',index:1},{name: '恢复',subname:'未删除的工程师操作无效',index:2}]}}" 	cancel-text="取消" bind:click-overlay="onCloseAction"  bind:cancel="onCloseAction"  bind:select="onSelect" />
+<van-popup show="{{ onShowEdit }}" bind:close="onShowEdit" position="bottom" z-index="99" round>
+	<form bindsubmit="onSaveEdit">
+	<view class="card-popup">
+		<navigator class="cols guest" url="/packageIndex/selectUser">
+			<block wx:if="{{filter.is_object_empty(user_detail)}}">
+				<images custom-class="images" width="80rpx" height="80rpx" src="/tab/img/nickname.png" lazy-load radius="6" />
+				<view class="col"><view class="item"><view class="name">请选择要绑定的微信ID</view></view></view>
+				<van-icon name="arrow" size="22px" color="#00b387"/>
+			</block>
+			<block wx:else>
+				<images custom-class="images" width="80rpx" height="80rpx" src="{{user_detail.face}}" lazy-load radius="6" />
+				<view class="col ml10">{{user_detail.nickname}}</view>
+				<van-icon name="arrow" size="22px" color="#00b387"/>
+			</block>
+		</navigator>
+		<picker mode="selector" range="{{['工程师','派单员','审单员','管理员']}}" value="{{index}}" bindchange="selectLevel">
+			<van-cell required title="等级" value="{{filter.isNull(level_title)?'选择工程师等级':level_title}}" is-link />
+		</picker>
+		<van-field required name="title" label="姓名" value="{{ item.title }}" placeholder="请输入工程师姓名" />
+		<van-field required name="phone" label="联系电话" value="{{ item.phone }}" placeholder="请输入联系电话" />
+		<van-field required name="occupation" label="职位" value="{{ item.occupation }}" placeholder="请输入工程师职位" />
+		<van-field required name="about" label="专业能力" value="{{ item.about }}" placeholder="请输入专业能力" />
+		<van-field required name="sort" label="排序" type="number" value ="{{ item.sort }}" placeholder="属于越大越在前" />
+	</view>
+  <view class="btn_box">
+    <button bindtap="onShowEdit">取消</button>
+    <button form-type="submit">确定</button>
+  </view>
+	</form>
+</van-popup>

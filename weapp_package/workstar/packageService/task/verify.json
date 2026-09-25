@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "工单审核",
+  "enablePullDownRefresh": true ,
+  "onReachBottomDistance": 100,
+  "usingComponents": {
+    "search": "/component/search/index"
+  }
+}

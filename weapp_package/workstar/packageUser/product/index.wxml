@@ -1,0 +1,32 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}" />
+<van-sticky>
+  <search bind:search="onSearch" bind:input="onSearch" tip="请输入产品名称" />
+</van-sticky>
+<view class="body" wx:if="{{list.length > 0}}">
+  <navigator class="card" wx:for="{{list}}" wx:key="this" url="detail?sale_id={{item.id}}">
+    <view class="item">
+      <view class="title">{{item.title}}</view>
+			<view class="value"></view>
+      <van-icon name="arrow" size="16px" />
+    </view>
+    <view class="item">
+      <view class="name">产品编码</view>
+      <view class="value">{{item.code}}</view>
+    </view>
+    <view class="item">
+      <view class="name">产品型号</view>
+      <view class="value">{{item.model}}</view>
+    </view>
+    <view class="item">
+      <view class="name">购买时间</view>
+      <view class="value">{{filter.formatDate(item.sale_date,'Y-M-D')}}</view>
+    </view>
+    <view class="item">
+      <view class="name">过保日期</view>
+      <view class="value">{{filter.formatDate(item.exp_date,'Y-M-D')}}</view>
+    </view>
+  </navigator>
+</view>
+<empty description="暂无产品内容" wx:else />
+<loading show="{{ loading }}"/>

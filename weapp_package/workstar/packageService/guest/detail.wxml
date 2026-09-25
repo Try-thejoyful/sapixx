@@ -1,0 +1,23 @@
+<wxs module="filter" src="/utils/filter.wxs" />
+<skeleton show="{{skeleton}}" />
+<van-tabs active="{{ active }}" bind:change="actionTabs" color="#FFF" custom-class="tabs" z-index="2"	animated sticky>
+  <van-tab title="客户信息">
+    <include src="tpl/info.wxml"/>
+  </van-tab>
+  <van-tab title="客户数据">
+    <include src="tpl/count.wxml"/>
+  </van-tab>
+  <van-tab title="产品列表">
+    <include src="tpl/sale.wxml"/>
+  </van-tab>
+  <van-tab title="工单列表">
+    <include src="tpl/task.wxml"/>
+  </van-tab>
+</van-tabs>
+<loading />
+<van-transition show="{{active == 2 ? true: false}}" duration="600">
+  <send icon="plus" name="新增" url="saleEdit?guest_id={{guest_id}}"/>
+</van-transition>
+<van-transition show="{{active == 0 ? true: false}}" duration="600">
+  <send icon="edit" name="修改" url="edit?guest_id={{guest_id}}"/>
+</van-transition>

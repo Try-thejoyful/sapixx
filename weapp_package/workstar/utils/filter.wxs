@@ -1,0 +1,104 @@
+var formatNumber = function (n) {
+  n = n.toString()
+  return n[1] ? n : '0' + n
+}
+//将时间戳(1570550400)格式转为 yyyy-MM-dd格式
+var formatDate = function (datetime,format) {
+  if (datetime == null || datetime == undefined){
+    var number = getDate().getTime();
+  }else{
+    var number = datetime+'000';
+  }
+  var formateArr = ['Y', 'M', 'D', 'h', 'm', 's'];
+  var returnArr = [];
+  var date = getDate(parseInt(number));
+  returnArr.push(date.getFullYear());
+  returnArr.push(formatNumber(date.getMonth() + 1));
+  returnArr.push(formatNumber(date.getDate()));
+  returnArr.push(formatNumber(date.getHours()));
+  returnArr.push(formatNumber(date.getMinutes()));
+  returnArr.push(formatNumber(date.getSeconds()));
+  for (var i = 0; i <= returnArr.length; ++i) {
+    format = format.replace(formateArr[i],returnArr[i]);
+  }
+  return format;
+}
+//自动判断类型并判断类型是否为空
+var isNull = function(value) { 
+	if((value == null || value == undefined) || (!value && typeof value == 'undefined')){
+		return true
+	}
+	switch (value.constructor) {
+		case 'String':
+			if (value.trim().length) return false
+			break;
+		case 'Number':
+			if (!isNaN(value)) return false
+			break;
+		case 'Array':
+			if (value.length) return false
+			break;
+		case 'Object':
+			if (JSON.stringify(value) !== '{}') return false
+			break;
+	}
+	return true
+}
+//对象是否为空
+var is_object_empty = function (param) {
+	if((param == null || param == undefined) || (!param && typeof param == 'undefined')){
+		return true
+	}
+	if(param.constructor === 'Object' && JSON.stringify(param) === '{}'){
+		return true
+	}
+	return false
+}
+//判断是否有某个值
+var inArray = function (arr,value) {
+  if (arr.indexOf && typeof (arr.indexOf) == 'function') {
+    var index = arr.indexOf(value);
+    if (index >= 0) {
+      return true;
+    }
+  }
+  return false;
+}
+//保留两位小数点
+var money = function (amount) {
+  var amount = parseFloat(amount);
+  return amount.toFixed(2);
+}
+//转整形
+var toInt = function (amount) {
+  return parseInt(amount);
+}
+//转浮点
+var toFloat = function (amount) {
+  return parseFloat(amount);
+}
+//计算加法
+var addition = function (num,add) {
+  if(typeof num !== 'number' && isNaN(num) && typeof add !== 'number' && isNaN(add)){
+    return 0;
+  }
+  return (parseFloat(num)-parseFloat(plus)).toFixed(2)
+}
+//计算减法
+var minus = function (minuend,subtrahend) {
+  if(typeof minuend !== 'number' && isNaN(minuend) && typeof subtrahend !== 'number' && isNaN(subtrahend)){
+    return 0;
+  }
+  return (parseFloat(minuend)-parseFloat(subtrahend)).toFixed(2)
+}
+module.exports = {
+	formatDate: formatDate,
+	isNull:isNull,
+  is_object_empty:is_object_empty,
+	inArray: inArray,
+  money: money,
+  toInt: toInt,
+  addition:addition,
+  minus: minus,
+  toFloat: toFloat,
+}

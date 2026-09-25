@@ -1,0 +1,13 @@
+<view class="card">
+	<van-cell size="large" title="头像" custom-class="face" url="userProfile" is-link >
+		<view class="avatar"><image src="{{user.face}}" /></view> 
+	</van-cell>
+	<van-cell size="large" title="昵称" value="{{user.nickname}}" url="userProfile" is-link />
+	<van-cell size="large" title="已绑手机" value="{{user.phone?user.phone:'未绑定手机'}}" is-link url="bindphone" />
+</view>
+<view class="card">
+	<button open-type="openSetting"><van-cell size="large" title="微信权限" is-link /></button>
+	<button open-type="contact"><van-cell size="large" title="客服中心" is-link /></button>
+	<button open-type="feedback"><van-cell size="large" title="意见反馈" is-link /></button>
+	<van-cell size="large" title="退出登录" bind:click="clearStorage" border="{{false}}" is-link />
+</view>

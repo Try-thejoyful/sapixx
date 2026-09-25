@@ -1,0 +1,14 @@
+<view class="body">
+  <canvas class="handWriting" disable-scroll="true" bindtouchstart="uploadScaleStart" bindtouchmove="uploadScaleMove" bindtouchend="uploadScaleEnd" canvas-id="handWriting">
+  </canvas>
+  <view class="weui-msg__opr-area mt10">
+		<view class="weui-flex">
+				<view class="weui-flex__item">
+          <button type="primary" bindtap="retDraw" plain>清除</button>
+				</view>
+				<view class="weui-flex__item">
+          <button type="primary" bindtap="saveImage">提交</button>
+				</view>
+		</view>
+  </view>
+</view>

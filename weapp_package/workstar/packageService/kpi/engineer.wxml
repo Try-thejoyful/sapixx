@@ -1,0 +1,115 @@
+<skeleton show="{{skeleton}}" />
+<view class="header">
+	<view class="rate">
+		<view class="cols">
+			<view class="col"></view>
+			<view class="tag2"><view class="tag2_title">时效</view><view class="tag2_price">{{item.minute}}%</view></view>
+			<view class="tag2"><view class="tag2_title">评率</view><view class="tag2_price">{{item.rate}}%</view></view>
+			<view class="col"></view>
+		</view>
+	</view>
+	<van-sticky>
+	<view class="cols sticky">
+		<view class="col cols">
+			<view class="{{mon_active==1?'mon_active':''}} mon" data-num="1" bindtap="mon_active">上月</view>
+			<view class="{{mon_active==2?'mon_active':''}} mon" data-num="2" bindtap="mon_active">本月</view>
+		</view>
+		<picker mode="date" fields="month"  bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
+			<view class="cols">{{date}}<van-icon name="calendar-o" custom-class="ml10" size="30" /></view>
+		</picker>	
+	</view>
+	</van-sticky>
+</view>
+<view class="body">
+	<view class="card">
+		<view class="item"><view class="card-title">我的工单</view></view>
+		<view class="weui-panel__bd">
+			<view class="weui-flex">
+				<view class="weui-flex__item">
+					<view class="amount">{{item.count}}</view>
+					<view class="title">总工单</view>
+				</view>
+				<view class="weui-flex__item">
+					<view class="amount">{{item.type_1}}</view>
+					<view class="title">待处理</view>
+				</view>
+			</view>
+			<view class="weui-flex">
+				<view class="weui-flex__item">
+					<view class="amount">{{item.type_2}}</view>
+					<view class="title">待付款</view>
+				</view>
+				<view class="weui-flex__item">
+					<view class="amount">{{item.type_3}}</view>
+					<view class="title">已解决</view>
+				</view>
+			</view>
+		</view>
+	</view>	
+	<view class="card">
+		<view class="item"><view class="card-title">接单方式</view></view>
+		<view class="weui-panel__bd">
+			<view class="weui-flex">
+				<view class="weui-flex__item">
+					<view class="amount">{{item.accept_2}}</view>
+					<view class="title">主动接单</view>
+				</view>
+				<view class="weui-flex__item">
+					<view class="amount">{{item.accept_1}}</view>
+					<view class="title">被动接单</view>
+				</view>
+			</view>
+  	</view>
+	</view>
+	<view class="card">
+		<view class="item"><view class="card-title">工单金额</view></view>
+		<view class="weui-panel__bd">
+			<view class="weui-flex">
+				<view class="weui-flex__item">
+					<view class="amount">{{item.price.price}}</view>
+					<view class="title">服务费</view>
+				</view>
+				<view class="weui-flex__item">
+					<view class="amount">{{item.price.non_price}}</view>
+					<view class="title">待付款</view>
+				</view>
+			</view>
+			<view class="weui-flex">
+				<view class="weui-flex__item">
+					<view class="amount">{{item.price.discount_price}}</view>
+					<view class="title">优惠金</view>
+				</view>
+				<view class="weui-flex__item">
+					<view class="amount">{{item.price.fitting_price}}</view>
+					<view class="title">备件费</view>
+				</view>
+			</view>
+  	</view>
+	</view>
+	<view class="card">
+		<view class="item"><view class="card-title">欠款与坏账</view></view>
+		<view class="weui-panel__bd">
+			<view class="weui-flex">
+				<view class="weui-flex__item">
+					<view class="amount">{{item.keep.keep0}}</view>
+					<view class="title">记账</view>
+				</view>
+				<view class="weui-flex__item">
+					<view class="amount">{{item.keep.keep2}}</view>
+					<view class="title">欠款</view>
+				</view>		
+			</view>
+			<view class="weui-flex">
+				<view class="weui-flex__item">
+					<view class="amount">{{item.keep.keep3}}</view>
+					<view class="title">坏账</view>
+				</view>
+				<view class="weui-flex__item">
+					<view class="amount">{{item.keep.keep1}}</view>
+					<view class="title">免单</view>
+				</view>		
+			</view>
+		</view>
+	</view>
+</view>
+<loading show="{{loading}}" />

@@ -1,0 +1,54 @@
+
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}" />
+<form bindsubmit="formSubmit">
+	<view class="body">
+		<view class="card level0">
+			<van-cell title="请选择需提供服务的产品" border="{{false}}"/>
+			<van-grid direction="horizontal" clickable column-num="2">
+				<van-grid-item icon="bag-o" text="我的产品" url="/packageIndex/selectSale"/>
+				<van-grid-item icon="shop-o" text="其它产品" url="/packageIndex/selectProduct" wx:if="{{is_any}}"/>
+				<van-grid-item content-class="gray"	text-class="gray"	icon="shop-o" text="其它产品" wx:else/>
+			</van-grid>
+		</view>
+		<block wx:if="{{filter.is_object_empty(sale_detail) == false}}">
+			<view class="card">
+				<van-cell required title="产品信息" />
+				<view class="item"><view class="name">产品名称</view><view class="value">{{sale_detail.title}}</view></view>
+				<view class="item"><view class="name">产品型号</view><view class="value">{{sale_detail.model}}</view></view>
+				<view class="item"><view class="name">销售日期</view><view class="value">{{filter.formatDate(sale_detail.sale_date,'Y-M-D')}}</view></view>
+				<view class="item"><view class="name">过保日期</view><view class="value">{{filter.formatDate(sale_detail.exp_date,'Y-M-D')}}</view></view>
+			</view>
+		</block>
+		<block wx:if="{{filter.is_object_empty(product_detail) == false}}">
+			<view class="card">
+				<van-cell required title="产品信息" />
+				<view class="item"><view class="name">产品类型</view><view class="value">{{product_detail.category.title}}</view></view>
+				<view class="item"><view class="name">产品品牌</view><view class="value">{{product_detail.brand.title}}</view></view>
+				<view class="item"><view class="name">产品名称</view><view class="value">{{product_detail.title}}</view></view>
+				<view class="item"><view class="name">产品型号</view><view class="value">{{product_detail.model}}</view></view>
+			</view>
+		</block>
+		<view class="card">
+			<van-cell icon="location-o" title="位置选择" label="默认定位你当前所在位置" bind:click="getMapsAddress" is-link />
+			<van-field disabled label="服务位置" value="{{longitude}}/{{latitude}}" type="text"/>
+			<van-field required label="联系地址" value="{{guest_detail.address}}" name="address" type="textarea" autosize placeholder="请输入地址" />
+			<van-field required label="联系人" name="name" value="{{guest_detail.liaison}}" type="text" placeholder="请输入联系人" />
+			<van-field required label="手机号" name="phone" value="{{user_detail.is_bindphone?user_detail.phone:''}}" type="number" placeholder="请输入联系电话" />
+		</view>
+		<view class="card">
+			<picker mode="selector" range="{{['常规','加急','紧急','特急']}}" value="{{index}}" bindchange="selectLevel">
+				<van-cell required title="紧急程度" value="{{filter.isNull(level_title)?'选择紧急程度':level_title}}" is-link />
+			</picker>
+			<van-cell required title="问题描述" label="图片与视频(限60秒)" />
+			<view class="textarea">
+				<textarea show-confirm-bar="{{false}}" name="question" class="weui-textarea" placeholder="请输入故障描述" placeholder-class="weui-input__placeholder" />
+			</view>
+			<view class="van-uploader">
+				<van-uploader accept="media" max-duration="60" file-list="{{ fileList }}" max-count="3" multiple="{{true}}" bind:after-read="afterRead" bind:delete="deleteItem" max-size="{{6000000}}" bind:oversize="oversize" />
+			</view>
+		</view>
+	</view>
+	<button form-type="submit" class="weui-btn weui-btn_primary" disabled="{{disabled}}">提交工单</button>
+</form>
+<loading />

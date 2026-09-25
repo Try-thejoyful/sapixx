@@ -1,0 +1,23 @@
+<view class="body" wx:if="{{list.length > 0}}">
+	<view class="card bs0">
+		<block wx:for="{{list}}" wx:key="index">
+			<van-cell custom-class="{{item.is_delete?'ban':''}}" title="{{item.title}}" value="{{item.update_time}}" data-id="{{item.id}}" is-link bind:click="onShowAction">
+				<view slot="icon" class="cols"><view class="tag5 mr10">{{item.sort}}</view></view>
+			</van-cell>
+		</block>
+	</view>
+	<loading />
+</view>
+<empty description="没有创建服务方式" wx:else />
+<send name="创建" icon="plus" catchtap="onShowEdit" />
+<van-action-sheet show="{{ show }}" actions="{{[{name: '编辑',subname:'同步修改所有工单的服务方式',color:'#00b387',index:0},{name: '删除',subname:'已有工单在使用的只能锁定',index:1},{name: '恢复',subname:'仅允许恢复已删除的',index:2}]}}" 	cancel-text="取消" bind:click-overlay="onCloseAction"  bind:cancel="onCloseAction"  bind:select="onSelect" />
+<van-popup show="{{ onShowEdit }}" bind:close="onShowEdit" position="top" z-index="99" round>
+	<view class="card-popup">
+		<van-field label="服务方式" model:value="{{ title }}" placeholder="请输入服务方式" />
+		<van-field label="使用排序" type="number" model:value="{{ sort }}" placeholder="属于越大越在前" />
+	</view>
+  <view class="btn_box">
+    <button bindtap="onShowEdit">取消</button>
+    <button bindtap="onSaveEdit">确定</button>
+  </view>
+</van-popup>

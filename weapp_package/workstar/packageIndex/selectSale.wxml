@@ -1,0 +1,45 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}" />
+<van-sticky>
+  <search bind:search="keyword" bind:input="keyword" tip="请输入产品名称">
+		<icons custom-class="ml10" name="apps-o" color="#00b387" size="28" catchtap="showFilter"/>
+    <navigator class="ml10" hover-class="none" url="/packageService/guest/saleEdit?guest_id={{guest_id}}" wx:if="{{is_engineer && guest_id}}">
+			<van-icon name="add-o" color="#00b387" size="26" />
+		</navigator>
+  </search>
+</van-sticky>
+<view class="body" wx:if="{{list.length > 0}}">
+  <view bind:touchstart="touchstart" bindtap="selectProduct" data-index="{{index}}" class="card" wx:for="{{list}}" wx:key="index">
+    <view class="item">
+			<view class="value title">{{item.title}}</view>
+			<van-icon name="{{index==touchIndex?'checked':'passed'}}" size="22px" />
+		</view>
+    <view class="item"><view class="name">品牌/类型</view><view class="value">{{item.brand.title}}/{{item.category.title}}</view></view>
+    <view class="item"><view class="name">产品型号</view><view class="value">{{item.model}}</view></view>
+    <view class="item"><view class="name">签约时间</view><view class="value">{{filter.formatDate(item.sale_date,'Y年M月D日')}}</view></view>
+    <view class="item"><view class="name">过保时间</view><view class="value">{{filter.formatDate(item.exp_date,'Y年M月D日')}}</view></view>
+  </view>
+</view>
+<empty description="未找到产品" wx:else />
+<loading show="{{ loading }}"/>
+<!-- 筛选 -->
+<van-popup show="{{ filterShow }}" position="top" bind:click-overlay="type_search" bind:close="filterClose">
+	<!-- 产品类型 -->
+	<view class="title mt10 flex"><text>产品类型</text><icons name="arrow-down" size="20" /></view>
+	<view class="content flex">
+		<block wx:for="{{category}}" wx:key="index" >
+			<view bindtap="cate_selected" data-index="{{index}}" class="content_item {{cate_index == index ? 'selected' : ''}}" data-id="{{item.id}}">{{item.title}}</view>
+		</block>
+	</view>
+	<!-- 产品品牌 -->
+    <view class="title mt10 flex"><text>产品品牌</text><icons name="arrow-down" size="20" /></view>
+    <view class="content flex">
+			<block wx:for="{{brand}}" wx:key="index" >
+				<view bindtap="brand_selected" data-index="{{index}}" class="content_item {{brand_index == index ? 'selected' : ''}}" data-id="{{item.id}}">{{item.title}}</view>
+			</block>
+    </view>
+  <view class="btn_box" wx:if="{{filterShow}}">
+    <button bindtap="reset">重置</button>
+    <button bindtap="type_search">确定</button>
+  </view>
+</van-popup>

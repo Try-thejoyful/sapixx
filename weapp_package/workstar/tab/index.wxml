@@ -1,0 +1,45 @@
+<login loginstate="{{loginstate}}" bind:onState="onLoginState"/>
+<search bind:search="onSearch" tip="输入工单号或手机试试" scan="{{true}}" />
+<view class="page__hd">
+  <view class="page__title">创建工单</view>
+  <view class="page__desc">您的工单,我们会安排专业服务团队为你提供服务.</view>
+</view>
+<view class="body">
+  <view class="weui-flex">
+    <view class="weui-flex__item">
+			<view class="weui-flex__item {{loginstate?'':'gray'}}" wx:if="{{is_any}}">
+        <view class="placeholder bs2" bindtap="onUrl" data-url="/packageCreate/create">
+          <view><images width="40" height="40" src="/tab/img/task1.png" /></view><view>快速报修</view>
+        </view>
+      </view>
+      <view class="weui-flex__item {{is_guest?'':'gray'}}" wx:else>
+        <view class="placeholder bs2" bindtap="onUrl" data-url="/packageCreate/create">
+          <view><images width="40" height="40" src="/tab/img/task1.png" /></view><view>快速报修</view>
+        </view>
+      </view>
+    </view>
+    <view class="weui-flex__item {{loginstate?'':'gray'}}">
+      <view class="placeholder bs2" bindtap="scanCode">
+        <view><images width="40" height="40" src="/tab/img/scan1.png" /></view><view>扫码速报</view>
+      </view>
+    </view>
+  </view>
+	<!-- 工程师 -->
+  <view class="weui-flex">
+    <view class="weui-flex__item {{is_engineer?'':'gray'}}">
+      <view class="weui-flex__item">
+        <view class="placeholder bs2" bindtap="onEngineer" data-url="/packageCreate/sceneCreate">
+          <view><images width="40" height="40" src="/tab/img/home.png" /></view><view>现场工单</view>
+        </view>
+      </view>
+    </view>
+    <view class="weui-flex__item {{is_engineer?'':'gray'}}">
+      <view class="weui-flex__item">
+        <view class="placeholder bs2" bindtap="onEngineer" data-url="/packageCreate/storeCreate">
+          <view><images width="40" height="40" src="/tab/img/kefu.png" /></view><view>到店工单</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+<loading />

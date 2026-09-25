@@ -1,0 +1,24 @@
+<wxs module="filter" src="../utils/filter.wxs" />
+<skeleton show="{{skeleton}}"/>
+<login loginstate="{{loginstate}}" bind:onState="onLoginState"/>
+<van-sticky>
+	<search bind:search="onSearch" tip="输入工单号试试"  scan="{{true}}" />
+</van-sticky>
+<include src="template/task_user.wxml" wx:if="{{!is_engineer}}"/>
+<view class="body" wx:if="{{loginstate}}">
+	<include src="template/task_engineer.wxml" wx:if="{{is_engineer}}"/>
+	<block wx:else>
+		<block wx:if="{{list.length > 50}}">
+			<view wx:for="{{list}}" wx:key="this" catchtap="onUrl" data-url="/packageUser/task/detail?id={{item.id}}">
+				<include src="/template/taskUserList.wxml" />
+			</view>
+		</block>
+		<empty description="我还没有任何创建工单" wx:else>
+			<button catchtap="createUrl" data-url="../packageCreate/create" round plain type="primary" class="weui-btn weui-btn_default">创建工单</button>
+		</empty>
+	</block>
+	<loading />
+</view>
+<empty description="我还没有任何创建工单" wx:else >
+	<button catchtap="onLogin" round plain type="primary" class="weui-btn weui-btn_default">创建工单</button>
+</empty>

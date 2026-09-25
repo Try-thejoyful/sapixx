@@ -1,0 +1,63 @@
+{extend name="layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-header cols">
+        <div class="col"><a primary href="{:url('sale/add',['guest_id' => $Request.param.guest_id?:0])}" class="btn">新增产品</a></div>
+        <div class="col col-auto">
+            <form id="search" action="{:url('sale/index')}" class="input-group">
+                <input name="keyword" value="{$Request.param.keyword}" type="text" class="form-input" placeholder="请输入关键词">
+                <button type="submit" class="btn">搜索</button>
+            </form>
+        </div>
+    </div>
+    <div class="card-body">
+        <table class="table table-auto table-hover">
+            <thead><tr><th>所属客户</th><th class="w200">一物一码(点击打印)</th><th>类型</th><th>品牌</th><th>产品</th><th class="w180">售后日期</th><th class="w60">操作</th></tr></thead>
+            <tbody>
+            {foreach $lists as $vo}
+            <tr>
+                <td class="tile">
+                    <div class="tile-icon">
+                        <figure class="avatar none avatar-xl"><img src="{$vo.guest.user.face?:'__PUBLIC__/img/avatar-'.($vo.guest.types+1).'.png'}" />
+                            <i class="avatar-presence {$vo.guest.user?'online':''}"></i>
+                        </figure>
+                    </div>
+                    <div class="tile-content">
+                        <div class="tile-title"><span class="tag tag-primary mr-4">{$vo.guest.typestext}</span><span class="tag tag-warning mr-4">{$vo.guest.level}</span>{$vo.guest.title}</div>
+                        <div class="tile-subtitle text-gray">{$vo.guest.address}</div>
+                    </div>
+                </td>
+                <td><span class="act c-hand text-primary" url="{:url('sale/print',['id' => $vo.id])}"><i class="icon icon-3x bi-printer mr-4"></i>{$vo.code}</span></td>
+                <td>{$vo.category.title??''}</td>
+                <td>{$vo.brand.title??''}</td>
+                <td>
+                    <div class="tile">
+                        <div class="tile-icon"><i class="icon icon-3x bi-plugin"></i></div>
+                        <div class="tile-content">
+                            <div class="tile-title">{$vo.title}</div>
+                            <div class="tile-subtitle text-gray">{$vo.model}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>{:date('Y-m-d',$vo.sale_date)}至{:date('Y-m-d',$vo.exp_date)}</td>
+                <td>
+                    <a class="link win" href="{:url('sale/edit',['id'=>$vo.id])}">编辑</a>
+                    <a class="link isDel" href="{:url('sale/delete',['id' => $vo.id])}">{$vo.is_del?'恢复':'删除'}</a>
+                </td>
+            </tr>
+            {/foreach}
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer">{$lists|raw}</div>
+</div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('base',function () {
+    $('.win').win({reload:1});
+    $('.act').actUrl({text:'确认要打印销售产品码',content:'确认打印',post:true});
+    $('.isDel').actUrl({is_delete:true});
+})
+</script>
+{/block}

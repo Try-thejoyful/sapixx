@@ -1,0 +1,53 @@
+<skeleton show="{{show}}" />
+<view class="body">
+<form bindsubmit="formSubmit">
+	<view class="card">
+	<view class="item"><view class="title">注意事项</view></view>
+	<view class="weui-panel__bd">
+		<view class="weui-media-box weui-media-box_text">
+			<view class="weui-media-box__desc">1、目前打印机仅支持佳博CH-421D一个型号打印机</view>
+			<view class="weui-media-box__desc">2、注册云打印账号,注册网址：https://cp.poscom.cn</view>
+			<view class="weui-media-box__desc">3、获取商户编号、API秘钥复制粘贴到系统后台</view>
+		</view>
+	</view>
+</view>
+	<view class="card">
+		<view class="item"><view class="title">通信秘钥</view></view>
+		<van-field label="商户编号" value="{{config.memberCode}}" name="member" type="text" placeholder="请填写商户编号" />
+		<van-field label="API密钥" value="{{config.apiKey}}" name="apikey" type="text" placeholder="请填写API密钥" />
+		<van-field label="终端编号" value="{{config.deviceNo}}" name="deviceno" type="text" placeholder="请填写终端编号" />
+	</view>
+	<view class="card">
+		<view class="item"><view class="title">打印规格</view></view>
+		<van-field label="纸张宽度" value="{{config.printer.width}}" name="width" type="number" placeholder="请填写纸张宽度" use-button-slot>
+			<view slot="button">mm</view>
+		</van-field>
+		<van-field label="纸张高度" value="{{config.printer.height}}" name="height" type="number" placeholder="请填写纸张高度" use-button-slot>
+			<view slot="button">mm</view>
+		</van-field>
+		<van-cell title="背景图片">
+			<van-uploader max-count="1" file-list="{{ qrcodebg }}" bind:delete="deleteImg" bind:after-read="afterRead" max-size="{{6000000}}" bind:oversize="oversize"/>
+		</van-cell>
+		<van-field label="X轴(向右)" value="{{config.printer.mx}}" name="mx" type="number" placeholder="请填写X轴(向右)" use-button-slot>
+			<view slot="button">px</view>
+		</van-field>
+		<van-field label="Y轴(向下)" value="{{config.printer.my}}" name="my" type="number" placeholder="请填写Y轴(向下)" use-button-slot>
+			<view slot="button">px</view>
+		</van-field>
+		<van-field label="旋转角度" value="{{config.printer.degree}}" name="degree" type="number" placeholder="请填写旋转角度" use-button-slot>
+			<view slot="button">度</view>
+		</van-field>
+	</view>
+	<view class="card">
+		<view class="item"><view class="title">二维码位置</view></view>
+		<van-field label="X轴(向右)" value="{{config.printer.x}}" name="x" type="number" placeholder="请填写X轴(向右)" use-button-slot>
+			<view slot="button">px</view>
+		</van-field>
+		<van-field label="Y轴(向下)" value="{{config.printer.y}}" name="y" type="number" placeholder="请填写Y轴(向下)" use-button-slot>
+			<view slot="button">px</view>
+		</van-field>
+	</view>
+	<view class="form-button"><button class="weui-btn weui-btn_primary" formType="submit">提交保存</button></view>
+</form>
+</view>
+<loading />

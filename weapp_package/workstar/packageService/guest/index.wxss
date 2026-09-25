@@ -1,0 +1,14 @@
+/* tabs */
+.tabs{display: block;background-color: #fff;padding-left: 20rpx;box-sizing: border-box;padding-right: 55%;box-sizing: border-box;}
+.van-dropdown-menu__title{--dropdown-menu-title-font-size:30rpx !important;--dropdown-menu-title-text-color:#707070;}
+.drop_item2{margin-left: 50rpx !important;}
+
+/* 名片 */
+.card{
+	position: relative;
+	overflow: hidden;
+	border-radius: 10rpx;
+	margin-bottom: 20rpx;
+	background-color: #FFF;
+	border-radius: 20rpx;
+}

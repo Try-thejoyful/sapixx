@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "客户管理",
+  "navigationBarBackgroundColor": "#00b387",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "search": "/component/search/index"
+  }
+}

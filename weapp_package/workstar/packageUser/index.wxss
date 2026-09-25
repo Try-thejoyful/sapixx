@@ -1,0 +1,11 @@
+page{padding: 20rpx;}
+button{padding: 0px;background: none;text-align: left;border-radius: 0px}
+button::after{border:none;background: none;}
+.nickname{padding:0px 10px;}
+.nickname .title{margin-bottom:4px;}
+.guest{padding:20rpx 20rpx;background-color: #333;background-color:rgba(0,0,0,.04);}
+.images{vertical-align: middle;}
+.face .van-cell__title{padding: 8px 0px;}
+.face .van-icon{padding-top: 15px;}
+.face .avatar{width:80rpx;height: 80rpx;float: right;}
+.face .avatar image{border-radius:10rpx;width: 80rpx;height: 80rpx;}

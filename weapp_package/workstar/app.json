@@ -1,0 +1,151 @@
+{
+	"entryPagePath": "tab/index",
+	"pages": [
+		"tab/index",
+		"tab/user",
+		"tab/task",
+		"tab/search"
+	],
+	"subpackages": [
+		{
+			"root": "helper",
+			"pages": [
+				"index",
+				"login",
+				"userProfile",
+				"bindphone"
+			]
+		},
+		{
+			"root": "packageCreate/",
+			"pages": [
+				"create",
+				"sceneCreate",
+				"storeCreate",
+				"qrcodeCreate"
+			]
+		},
+		{
+			"root": "packageIndex/",
+			"pages": [
+				"jump",
+				"selectProduct",
+				"selectFittings",
+				"selectSale",
+				"selectGuest",
+				"selectEngineer",
+				"selectUser"
+			]
+		},
+		{
+			"root": "packageUser/",
+			"pages": [
+				"product/index",
+				"product/detail",
+				"task/detail",
+				"dopay",
+				"index"
+			]
+		},
+		{
+			"root": "packageService/",
+			"pages": [
+				"product/index",
+				"product/edit",
+				"product/detail",
+				"guest/index",
+				"guest/detail",
+				"guest/edit",
+				"guest/saleDetail",
+				"guest/saleEdit",
+				"fittings/index",
+				"fittings/edit",
+				"fittings/detail",
+				"task/index",
+				"task/detail",
+				"task/verify",
+				"task/myself",
+				"kpi/index",
+				"kpi/engineer",
+				"setting/index",
+				"setting/category/index",
+				"setting/config/index",
+				"signature",
+				"setting/brand/index",
+				"setting/method/index",
+				"setting/items/index",
+				"setting/engineer/index"
+			]
+		}
+	],
+	"window": {
+		"backgroundTextStyle": "light",
+		"navigationBarBackgroundColor": "#00b387",
+		"navigationBarTitleText": "工单宝",
+		"navigationBarTextStyle": "white"
+	},
+	"lazyCodeLoading": "requiredComponents",
+	"debug": false,
+	"tabBar": {
+		"color": "#6e6d6b",
+		"selectedColor": "#00b387",
+		"borderStyle": "black",
+		"backgroundColor": "#fff",
+		"list": [
+			{
+				"pagePath": "tab/task",
+				"iconPath": "/tab/tabbar/repair.png",
+				"selectedIconPath": "/tab/tabbar/repair-active.png",
+				"text": "工作台"
+			},
+			{
+				"pagePath": "tab/index",
+				"iconPath": "/tab/tabbar/index.png",
+				"selectedIconPath": "/tab/tabbar/index-active.png",
+				"text": "创建工单"
+			},
+			{
+				"pagePath": "tab/user",
+				"iconPath": "/tab/tabbar/mine.png",
+				"selectedIconPath": "/tab/tabbar/mine-active.png",
+				"text": "我的工单"
+			}
+		],
+		"position": "bottom"
+	},
+	"requiredPrivateInfos": [
+		"getLocation",
+		"chooseLocation",
+		"chooseAddress"
+	],
+	"permission": {
+		"scope.userLocation": {
+			"desc": "你的位置信息将用于提交工单时的位置服务"
+		}
+	},
+	"useExtendedLib": {
+		"weui": true
+	},
+	"usingComponents": {
+		"send": "./component/send/index",
+		"login": "./component/login/index",
+		"skeleton": "./component/skeleton/index",
+		"loading": "./component/loading/index",
+		"van-config-provider": "./vant/config-provider/index",
+		"van-loading": "./vant/loading/index",
+		"empty": "./vant/empty/index",
+		"icons": "./vant/icon/index",
+		"images": "./vant/image/index",
+		"buttons": "./vant/button/index",
+		"van-icon": "./vant/icon/index",
+		"van-cell": "./vant/cell/index",
+		"van-cell-group": "./vant/cell-group/index",
+		"van-field": "./vant/field/index",
+		"van-popup": "./vant/popup/index",
+		"van-tab": "./vant/tab/index",
+		"van-tabs": "./vant/tabs/index",
+		"van-transition": "./vant/transition/index",
+		"van-sticky": "./vant/sticky/index"
+	},
+	"sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "绩效管理",
+  "backgroundColor": "#00B387",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "search": "/component/search/index"
+  }
+}

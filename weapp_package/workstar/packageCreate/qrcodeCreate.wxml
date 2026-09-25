@@ -1,0 +1,36 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}" />
+<form bindsubmit="formSubmit">
+	<view class="body">
+		<view class="card level2 ban">
+			<van-cell required size="large" title="报修产品" />
+			<view class="item"><view class="name">产品名称</view><view class="value">{{sale_detail.title}}</view></view>
+			<view class="item"><view class="name">产品型号</view><view class="value">{{sale_detail.model}}</view></view>
+			<view class="item"><view class="name">销售日期</view><view class="value">{{filter.formatDate(sale_detail.sale_date,'Y-M-D')}}</view></view>
+			<view class="item"><view class="name">过保日期</view><view class="value">{{filter.formatDate(sale_detail.exp_date,'Y-M-D')}}</view></view>
+		</view>
+		<view class="card">
+			<van-cell size="large" required title="位置选择" label="默认定位你当前所在位置" bind:click="getMapsAddress">
+				<van-icon slot="right-icon" name="location-o" class="custom-icon" />
+			</van-cell>
+			<van-field disabled label="服务位置" value="{{guest.longitude}}/{{guest.latitude}}" type="text" />
+			<van-field required label="联系地址" value="{{guest.address}}" name="address" type="textarea" autosize placeholder="请输入地址" />
+			<van-field required label="联系人" name="name" value="{{guest.liaison}}" type="text" placeholder="请输入联系人" />
+			<van-field required label="手机号" name="phone" value="{{guest.telphone}}" type="number" placeholder="请输入联系电话" maxlength="11"/>
+		</view>
+		<view class="card">
+			<picker mode="selector" range="{{['常规','加急','紧急','特急']}}" value="{{index}}" bindchange="selectLevel">
+				<van-cell required title="紧急程度" value="{{filter.isNull(level_title)?'选择紧急程度':level_title}}" is-link />
+			</picker>
+			<van-cell required size="large" title="问题描述" label="图片与视频(限60秒)" />
+			<view class="textarea">
+				<textarea show-confirm-bar="{{false}}" name="question" class="weui-textarea" placeholder="请输入故障描述" placeholder-class="weui-input__placeholder" />
+			</view>
+			<view class="van-uploader">
+				<van-uploader accept="media" max-duration="60" file-list="{{ fileList }}" max-count="3" multiple="{{true}}" bind:after-read="afterRead"  bind:delete="deleteItem" max-size="{{6000000}}" bind:oversize="oversize" />
+			</view>
+		</view>
+	</view>
+	<button form-type="submit" class="weui-btn weui-btn_primary" disabled="{{disabled}}">提交工单</button>
+</form>
+<loading />

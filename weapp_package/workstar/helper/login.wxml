@@ -1,0 +1,20 @@
+<view class="weui-msg">
+  <view class="weui-msg__icon-area wechatapp">
+    <view class="header"><image class="avatar bs3" src="/tab/img/nickname.png"></image></view>
+    <view class="nickname">登录发现精彩</view>
+  </view>
+  <view class="weui-msg__text-area"></view>
+	<view class="weui-msg__tips-area">
+		<view class="weui-msg__tips">首次登录成功将自动创建帐号</view>
+	</view>
+  <view class="weui-msg__opr-area">
+		<view class="weui-flex">
+				<view class="weui-flex__item">
+          <buttons color="#FF4444" bindtap="loginback" block plain>取消登录</buttons>
+				</view>
+				<view class="weui-flex__item">
+          <buttons color="#FF4444" open-type="getUserInfo" bind:getuserinfo="getuserinfo" block>授权登录</buttons>
+				</view>
+		</view>
+  </view>
+</view>

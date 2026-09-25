@@ -1,0 +1,15 @@
+.flex,.row{display: flex;box-sizing: border-box;position: relative;}
+.row{flex-wrap: wrap;align-items:center;justify-content:center;flex-direction: row;justify-content: flex-start;}
+.col{flex:1;box-sizing: border-box;position: relative;}
+/* 搜索工具栏 */
+.search_bar{padding:20rpx;box-sizing: border-box;height:110rpx;background-color: #fff;}
+.search_bar .search_box{width: 100%;height:70rpx;line-height: 70rpx;color: #dfdddd;box-sizing: border-box;position: relative;display: flex;
+  justify-content: space-between;align-items: center;border-radius: 40rpx;border: 1px solid #00b387;}
+.search_bar .search_box .search_icon{margin:0rpx 20rpx;}
+.search_bar .search_box .search_input{height:70rpx;}
+.search_bar .search_box .search_submit{position: relative;}
+.search_bar .search_box .search_submit .search_btn{color: #fff;padding:0rpx 40rpx;height:68rpx;border-radius: 40rpx;background: linear-gradient(to right,#54DAB9,#00b387);box-sizing: border-box;text-align: center;}
+.search_bar .search_box .search_text{width:100%;height:64rpx;color: #707070;line-height:68rpx;margin:2rpx;}
+.search_bar .search_box .place_class{color: #dfdddd;}
+.search_bar .search_slot{text-align: center;align-items:center;justify-content:center;height:70rpx;}
+.search_bar .sand{padding:0rpx 20rpx;height:70rpx;text-align: center;align-items:center;justify-content:center;}

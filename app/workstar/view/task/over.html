@@ -1,0 +1,79 @@
+{extend name="layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-header cols">
+        <div class="col">
+            <div class=" btn-group">
+                <a {if $Request.param.type == 0}primary{/if} class="btn" href="{:url('task/over',['type' => 0,'starttime' => $Request.param.starttime,'endtime' => $Request.param.endtime,'keyword' => $Request.param.keyword])}">全部归档</a>
+                <a {if $Request.param.type == 1}primary{/if} class="btn" href="{:url('task/over',['type' => 1,'starttime' => $Request.param.starttime,'endtime' => $Request.param.endtime,'keyword' => $Request.param.keyword])}">待评价</a>
+                <a {if $Request.param.type == 2}primary{/if} class="btn" href="{:url('task/over',['type' => 2,'starttime' => $Request.param.starttime,'endtime' => $Request.param.endtime,'keyword' => $Request.param.keyword])}">已完成</a>
+                <a {if $Request.param.type == 3}primary{/if} class="btn" href="{:url('task/over',['type' => 3,'starttime' => $Request.param.starttime,'endtime' => $Request.param.endtime,'keyword' => $Request.param.keyword])}">已终止</a>
+            </div>
+        </div> 
+        <form id="search" action="{:url('task/over')}" class="col col-auto input-group">
+            <input  class="form-input w300" type="text" value="{$Request.param.keyword}" name="keyword" placeholder="工单号/一物一码/手机号">
+            <input readonly class="form-input ui-date" type="text" name="starttime"  value="{$Request.param.starttime}" placeholder="开始时间"/>
+            <input readonly class="form-input ui-date" type="text" name="endtime"  value="{$Request.param.endtime}" placeholder="结束时间"/>
+            <button type="submit" class="btn" primary>搜索</button>
+        </form> 
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th class="w240">工单</th><th>所属客户</th><th class="w80">紧急程度</th><th class="w80">报修方式</th><th class="w80">接单方式</th><th class="w80">进度</th><th class="w80">结算</th><th class="w120">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+            {foreach $lists as $vo}
+            <tr>
+                <td>
+                    <a class="tile tile-centered" href="{:url('task/detail',['id' =>$vo.id])}">
+                        <div class="tile-content">
+                            <div class="tile-title text-bold">{$vo.order_no}</div>
+                            <div class="text-gray">{$vo.create_time} - {$vo.update_time}</div>
+                        </div>
+                    </a>
+                </td> 
+                <td>
+                    <div class="tile tile-centered">
+                        <div class="tile-icon"><figure class="avatar none avatar-lg"><img src="{$vo.guest.user.face?:'__PUBLIC__/img/nickname.png'}" /><i class="avatar-presence {$vo.guest?'online':''}"></i></figure></div>
+                        <div class="tile-content">
+                            <div class="tile-title">{$vo.name}<i class="icon bi-phone ml-4"></i>{$vo.phone}</div>
+                            <div class="tile-subtitle text-gray">{$vo.address}</div>
+                        </div>
+                    </div>
+                </td>
+                <td><span class="tag tag-warning mr-4">{$vo.level}</span></td>
+                <td><span class="tag tag-success">{$vo.report_text}</span></td>
+                <td><span class="tag tag-success">{$vo.accept_type?($vo.accept_type==1?'被动派单':'主动接单'):'待接工单'}</span></td>
+                <td><span class="status {if $vo.is_lock}status-error{/if}">{$vo.state_text}</span></td>
+                <td><span class="status {if $vo.is_lock}status-error{/if}">{$vo.pay_text}</span></td>
+                <td>
+                    {if $vo.type == 5}
+                    <a class="link link-disabled" href="###"><span class="icon bi-power"></span>终止</a>
+                    {else}
+                    <a class="act link" href="{:url('task/end',['id'=>$vo.id])}"><span class="icon bi-power"></span>终止</a>
+                    {/if}
+                    {if $vo.is_lock}
+                    <a class="link link-disabled" href="###"><span class="icon bi-trash"></span>删除</a>
+                    {else}
+                    <a class="act link" href="{:url('task/delete',['id'=>$vo.id])}"><span class="icon bi-trash"></span>删除</a>
+                    {/if}
+                </td>
+            </tr>
+            {/foreach}
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer">{$lists|raw}</div>
+</div>
+{/block}
+{block name="js"}
+<script type="text/javascript">
+Do('base','form','date',function () {
+    $('#search').isForm({type:'get'});
+    $('.act').actUrl({is_delete:true})
+})
+</script>
+{/block}

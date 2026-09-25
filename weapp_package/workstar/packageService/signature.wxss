@@ -1,0 +1,3 @@
+.handWriting{background-color: #FFF;height:73vh;width:710rpx;border-radius:3px;}
+.body{padding:10rpx 20rpx 0rpx 20rpx;}
+.weui-flex__item{padding:0rpx 10rpx;}

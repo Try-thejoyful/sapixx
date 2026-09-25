@@ -1,0 +1,50 @@
+{extend name="layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+            <tr>
+                <th class="w200">所属工单</th>
+                <th>所属客户</th>
+                <th>使用备件</th>
+                <th class="w100">单价/数量</th>
+                <th class="w100">价格</th>
+                <th class="w120">出库工程师</th>
+                <th class="w120">出库时间</th>
+            </tr>
+            </thead>
+            <tbody>
+            {foreach $lists as $vo}
+            <tr>
+                <td>{$vo.task.order_no}</td>
+                <td>
+                    <div class="tile">
+                        <div class="tile-icon"><i class="icon icon-3x bi-person-vcard"></i></div>
+                        <div class="tile-content">
+                            <div class="tile-title">{$vo.guest.title}【<i class="icon bi-phone"></i>{$vo.guest.liaison}/{$vo.guest.telphone}】</div>
+                            <div class="tile-subtitle">{$vo.guest.address}</div>
+                        </div>
+                    </div> 
+                </td>
+                <td>
+                    <div class="tile">
+                        <div class="tile-icon"><i class="icon icon-3x bi-plugin"></i></div>
+                        <div class="tile-content">
+                            <div class="tile-title">{$vo.order_cache.title}</div>
+                            <div class="tile-subtitle"> {$vo.order_cache.model}</div>
+                        </div>
+                    </div> 
+                </td>
+                <td class="w80 widget-price text-error">{$vo.price}*{$vo.num}</td>
+                <td class="w80 widget-price text-error">{$vo.amount}</td>
+                <td>{$vo.engineer.title}</td>
+                <td>{$vo.create_time}</td>
+            </tr>
+            {/foreach}
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer">{$lists|raw}</div>  
+</div>
+{/block}

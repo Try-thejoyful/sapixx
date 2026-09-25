@@ -1,0 +1,17 @@
+<view hidden="{{active==3?false:true}}">
+	<van-sticky offset-top="{{ 44 }}">
+		<van-tabs id="tasktabs" active="{{ taskindex }}" bind:change="tabsChange" color="#00b387" custom-class="task-tabs" color="#00b387" line-height="3px">
+			<van-tab title="待接单" />
+			<van-tab title="进行中" />
+			<van-tab title="待结算" />
+			<van-tab title="待评价" />
+			<van-tab title="已完成" />
+		</van-tabs>	
+	</van-sticky>
+</view>
+<view class="body tasklist" wx:if="{{order.length > 0}}">
+	<navigator wx:for="{{order}}" wx:key="this" url="/packageService/task/detail?id={{item.id}}">
+		<include src="/template/taskUserList.wxml"/>
+	</navigator>
+</view>
+<empty description="暂无工单数据" wx:else/>

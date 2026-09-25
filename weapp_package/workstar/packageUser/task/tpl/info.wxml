@@ -1,0 +1,40 @@
+<view class="body" >
+	<!-- 联系信息 -->
+	<view class="card">
+		<view class="item"><view class="title">联系方式</view></view>
+		<view class="item"><view class="name">客户名称</view><view class="value">{{data.name}}</view></view>
+    <view class="item" bindtap="openlocation" data-lat="{{data.latitude}}" data-lng="{{data.longitude}}">
+			<view class="name">通讯地址</view>
+			<view class="value">{{data.address}}</view>
+			<icons name="location-o" custom-class="ml10" size="16px" />
+		</view>
+    <view class="item" bindtap="onCall" data-phone="{{data.phone}}">
+				<view class="name">联系电话</view><view class="value">{{data.phone}}</view>
+				<icons name="phone-o" custom-class="ml10" size="16px"/>
+		</view>
+	</view>
+	<view class="card">
+		<view class="sup_tag l3" wx:if="{{guest.types}}">{{guest.typestext}}</view>
+		<view class="sup_tag l2" wx:else>{{guest.typestext}}</view>
+		<block wx:if="{{!filter.is_object_empty(guest.user)}}">
+		<view class="cols guest">
+			<images custom-class="images" width="90rpx" height="90rpx" src="{{guest.user.face}}" lazy-load radius="6" />
+			<view class="col">
+				<view class="item none"><view class="title">{{guest.user.nickname}}</view></view>
+				<view class="item" wx:if="{{!filter.isNull(guest.user.phone)}}">
+					<van-icon name="phone-circle-o" size="16px" />{{guest.user.phone}}
+				</view>
+			</view>
+		</view>	
+		</block>
+    <view class="item"><view class="title">客户信息</view></view>
+    <view class="item"><view class="name">客户编号</view><view class="value">{{guest.number}}</view></view>
+    <view class="item"><view class="name">签约日期</view><view class="value">{{filter.formatDate(guest.sign_date,'Y/M/D')}}</view></view>
+    <view class="item"><view class="name">客户名称</view><view class="value">{{guest.title}}</view></view>
+    <view class="item"><view class="name">联系人</view><view class="value">{{guest.liaison}}</view></view>
+    <view class="item" bindtap="onCall" data-phone="{{guest.telphone}}"><view class="name">联系电话</view><view class="value">{{guest.telphone}}</view><icons name="phone-o" custom-class="ml10" size="16px"/></view>
+    <view class="item" bindtap="openlocation" data-lat="{{guest.latitude}}" data-lng="{{guest.longitude}}"><view class="name">通讯地址</view><view class="value">{{guest.address}}</view><icons name="location-o" custom-class="ml10" size="16px" /></view>
+    <view class="item" wx:if="{{!filter.isNull(guest.notes)}}"><view class="name">备注</view><view class="value">{{guest.notes}}</view></view>
+  </view>
+</view>
+

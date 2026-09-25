@@ -1,0 +1,69 @@
+{extend name="layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-header cols">
+        <div class="col"><a href="{:url('guest/edit')}" class="btn" primary><i class="icon icon-plus"></i> 新建客户</a></div>
+        <div class="col col-auto">
+            <div class="btn-group">
+                <a {$Request.param.types == 0?'primary':''} href="{:url('guest/index',['types'=>0])}" class="btn">全部</a>
+                <a {$Request.param.types == 1?'primary':''} href="{:url('guest/index',['types'=>1])}" class="btn">个人</a>
+                <a {$Request.param.types == 2?'primary':''} href="{:url('guest/index',['types'=>2])}" class="btn">企业</a>
+                <a {$Request.param.types == 3?'primary':''} href="{:url('guest/index',['types'=>3])}" class="btn">政府</a>
+                <a {$Request.param.types == 4?'primary':''} href="{:url('guest/index',['types'=>4])}" class="btn">回收站</a>
+            </div>
+        </div> 
+        <div class="col col-auto">
+            <form id="search" action="{:url('guest/index')}" class="input-group">
+                <input value="{$Request.param.keyword}" name="keyword" type="text" class="form-input" placeholder="客户名称">
+                <button type="submit" class="btn">搜索</button>
+            </form>
+        </div>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover table-auto">
+            <thead>
+                <tr>
+                    <th>客户</th>
+                    <th>联系人</th>
+                    <th>电话</th>
+                    <th class="w160">客户编号</th>
+                    <th class="w100">签订时间</th>
+                    <th class="w80">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {foreach $lists as $vo}
+                <tr>
+                    <td class="tile">
+                        <div class="tile-icon">
+                            <figure class="avatar none avatar-xl"><img src="{$vo.user.face?:'__PUBLIC__/img/avatar-'.($vo.types+1).'.png'}" />
+                                <i class="avatar-presence {$vo.user?'online':''}"></i>
+                            </figure>
+                        </div>
+                        <div class="tile-content">
+                            <div class="tile-title"><span class="tag tag-primary mr-4">{$vo.typestext}</span><span class="tag tag-warning mr-4">{$vo.level}</span>{$vo.title} </div>
+                            <div class="tile-subtitle text-gray">{$vo.address}</div>
+                        </div>
+                    </td>
+                    <td>{$vo.liaison}</td>
+                    <td>{$vo.telphone}</td>
+                    <td>{$vo.number}</td>
+                    <td>{:date('Y-m-d',$vo.sign_date)}</td>
+                    <td>
+                        <a class="link {$vo.is_del?'text-gray link-disabled':''}" href="{$vo.is_del?'###':url('guest/edit',['id'=>$vo.id])}">编辑</a>
+                        <a class="link isDel" href="{:url('guest/delete',['id' => $vo.id])}">{$vo.is_del?'恢复':'删除'}</a>
+                    </td>
+                </tr>
+                {/foreach}
+            </tbody>
+        </table> 
+    </div>
+    <div class="card-footer">{$lists|raw}</div>
+</div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+    Do('base',()=>{$('.isDel').actUrl()})
+</script>
+{/block}
+

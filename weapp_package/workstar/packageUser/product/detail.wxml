@@ -1,0 +1,34 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<send icon="add-o" name="报修" url="/packageCreate/create?sale_id={{item.id}}"/>
+<skeleton show="{{show}}" />
+<view class="body">
+  <view class="card">
+    <view class="item"><view class="title">产品信息</view></view>
+    <view class="item"><view class="name">一物一码</view><view class="value">{{item.code}}</view></view>
+    <view class="item"><view class="name">产品分类</view><view class="value">{{item.category.title}}</view></view>
+    <view class="item"><view class="name">产品品牌</view><view class="value">{{item.brand.title}}</view></view>
+    <view class="item"><view class="name">产品名称</view><view class="value">{{item.title}}</view></view>
+    <view class="item"><view class="name">产品型号</view><view class="value">{{item.model}}</view></view>
+    <view class="item" wx:if="{{!filter.isNull(item.sale_date)}}">
+			<view class="name">购买时间</view><view class="value">{{filter.formatDate(item.sale_date,'Y年M月D日')}}</view>
+		</view>
+    <view class="item" wx:if="{{!filter.isNull(item.exp_date)}}">
+			<view class="name">过保时间</view><view class="value">{{filter.formatDate(item.exp_date,'Y年M月D日')}}</view>
+		</view>
+    <view class="item" wx:if="{{!filter.isNull(item.note)}}">
+			<view class="name">备注说明</view><view class="value">{{item.note}}</view>
+		</view>
+  </view>
+  <view class="card">
+    <view class="item"><view class="title">客户信息</view></view>
+    <view class="item"><view class="name">客户编号</view><view class="value">{{item.guest.number}}</view></view>
+    <view class="item" wx:if="{{!filter.isNull(guest_info.sign_date)}}">
+			<view class="name">签约日期</view><view class="value">{{filter.formatDate(guest_info.sign_date,'Y/M/D')}}</view>
+		</view>
+    <view class="item"><view class="name">客户名称</view><view class="value">{{item.guest.title}}</view></view>
+    <view class="item"><view class="name">联系人</view><view class="value">{{item.guest.liaison}}</view></view>
+		<view class="item"><view class="name">联系电话</view><view class="value">{{item.guest.telphone}}</view></view>
+    <view class="item none" bindtap="openlocation"><view class="name">通讯地址</view><view class="value">{{item.guest.address}}</view><icons name="location-o" custom-class="ml10" size="16px" /></view>
+  </view>
+	<loading />
+</view>

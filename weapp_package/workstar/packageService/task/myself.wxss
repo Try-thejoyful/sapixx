@@ -1,0 +1,31 @@
+.sticky{position: sticky;top: 0;z-index: 98;}
+/* search */
+.nav{padding: 30rpx;box-sizing: border-box;background-color: #fff;display: flex;justify-content: space-between;align-items: center;border-bottom: 1px solid #ddd;}
+.search_box{width: 85%;height: 68rpx;line-height: 70rpx;color: #dfdddd;box-sizing: border-box;position: relative;display: flex;
+justify-content: space-between;align-items: center;border-radius: 40rpx;border: 1px solid #00b387;}
+.search_left > text{margin-left: 70rpx;}
+.search_icon{position: absolute;left: 20rpx;top: 10rpx;}
+.search_right{color: #fff;position: absolute;right: 0;top: -2rpx;width: 140rpx;border-radius: 40rpx;background: linear-gradient(to right,#54DAB9,#00b387);
+  height: 68rpx;line-height: 70rpx;box-sizing: border-box;text-align: center;}
+.nav_right{width: 20%;text-align: center;line-height: 10rpx;}
+.nav image{width: 60rpx;}
+/* 筛选 */
+.choose{width: 100%;padding-right: 30%;box-sizing: border-box;}
+.choose_box{width: 100%;background-color: #fff;}
+.van-dropdown-menu__title{--dropdown-menu-title-font-size:28rpx !important;--dropdown-menu-title-text-color:#707070;}
+
+/* 工单列表 */
+.list{width: 750rpx;padding: 0 20rpx;box-sizing: border-box;overflow: hidden;}
+.order_item{box-sizing: border-box;margin-top: 20rpx;border-radius: 30rpx;position: relative;overflow: hidden;}
+.status{color: #14bc93;margin-right: 60rpx;font-size: 26rpx;}
+.van-cell__title{color: #707070 !important;}
+/* 角标 */
+.tag{width: 150rpx;height: 150rpx;background-color: #14bc93;position: absolute;top: -90rpx;right: -90rpx;z-index: 96;transform: rotate(45deg);}
+.tag_text{color: #fff;font-size: 22rpx;position: absolute;right: 10rpx;top: 10rpx;transform: rotate(45deg);z-index: 97;}
+/* 弹层 */
+.prop_class{width: 750rpx;height: 500rpx;z-index: 99;}
+.cate_list{padding: 0 35rpx;box-sizing: border-box;}
+.cate_list>view{padding: 20rpx 0;}
+.arrow_icon{margin-left: 10rpx;}
+.select{color: #14bc14;}
+.van-dropdown-item__option{background-color: #000 !important;}

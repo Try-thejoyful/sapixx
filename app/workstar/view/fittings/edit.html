@@ -1,0 +1,54 @@
+{extend name="layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-body">
+<form id="form" action="{:url('fittings/save')}" class="form-horizontal">
+    <input type="hidden" name="id" value="{$info.id??0}">
+    <div class="form-group">
+        <label class="form-label">备件类型:</label>
+        <select id="category" name="category_id" class="form-select" data-placeholder="产品类型">
+            {foreach $category as $vo}<option value="{$vo.id}" {if isset($info.category_id) && $vo.id == $info.category_id}selected{/if}>{$vo.title}</option>{/foreach}
+        </select>
+    </div>
+    <div class="form-group">
+        <label class="form-label">备件品牌:</label>
+        <select id="brand" name="brand_id" class="form-select" data-placeholder="产品品牌">
+            {foreach $brand as $vo}<option value="{$vo.id}" {if isset($info.brand_id) && $vo.id == $info.brand_id}selected{/if}>{$vo.title}</option>{/foreach}
+        </select>
+    </div>
+    <div class="form-group">
+        <label class="form-label">备件编号:</label>
+        <input name="number" class="form-input" type="text" data-rule="required" value="{$info.number?:''}"/>
+    </div> 
+    <div class="form-group">
+        <label class="form-label">备件型号:</label>
+        <input autocomplete="off" class="form-input" type="text" name="model" data-rule="required" value="{$info.model??''}"/>
+    </div>
+    <div class="form-group">
+        <label class="form-label">备件名称:</label>
+        <input autocomplete="off" class="form-input" type="text" name="title" data-rule="required" value="{$info.title??''}"/>
+    </div>
+    <div class="form-group">
+        <label class="form-label">销售价格:</label>
+        <input autocomplete="off" class="form-input" type="text" name="price" data-rule="required;npot" value="{$info.price??''}" />
+    </div>
+    <div class="form-group">
+       <label class="form-label">备件备注:</label>
+       <textarea autocomplete="off" class="form-input" type="text" name="note" data-rule="required">{$info.note??''}</textarea>
+    </div>
+    <div class="form-group">
+        <button type="submit" class="btn" primary>确定信息</button>
+    </div>
+</form>
+</div>
+</div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('form','select',function () {
+    $('#form').isForm();
+    $('#category').select2({language:{noResults:()=>{return"未找到结果"}}})
+    $('#brand').select2({language:{noResults:()=>{return"未找到结果"}}})
+})
+</script>  
+{/block}

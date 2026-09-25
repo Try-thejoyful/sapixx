@@ -1,0 +1,50 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{show}}" />
+<form bindsubmit="formSubmit">
+  <view class="body">
+		<view class="card level0 ban" wx:if="{{!filter.is_object_empty(guest)}}">
+			<view class="sup_tag l{{guest.types}}">{{guest.typestext}}</view>
+		  <van-cell title="所属客户" size="large" />
+			<view class="item"><view class="name">客户名称</view><view class="value">{{guest.title}}</view></view>
+			<view class="item"><view class="name">联系电话</view><view class="value">{{guest.telphone}}</view></view>
+			<view class="item"><view class="name">客户地址</view><view class="value">{{guest.address}}</view></view>
+			<view class="item"><view class="name">签约时间</view><view class="value">{{filter.formatDate(guest.sign_date,'Y年M月D日')}}</view></view>
+		</view>
+		<view class="card ban" wx:if="{{is_edit}}">
+		  <van-cell title="销售产品" label="与产品库关联的产品" size="large" />
+			<van-field readonly label="产品分类" value="{{item.category.title}}" type="text" />
+			<van-field readonly label="产品品牌" value="{{item.brand.title}}" type="text" />
+			<van-field readonly label="产品编号" value="{{item.product.number}}" type="text" />
+			<van-field readonly label="产品名称" value="{{item.product.title}}" type="text" />
+			<van-field readonly label="产品型号	" value="{{item.product.model}}" type="text" />
+		</view>
+		<view class="card" wx:else>
+		  <van-cell title="销售产品" label="选择要销售出库的产品" url="/packageIndex/selectProduct" size="large" is-link/>
+			<block wx:if="{{!filter.is_object_empty(product_detail)}}">
+				<van-field readonly label="产品分类" value="{{product_detail.category.title}}" type="text" />
+				<van-field readonly label="产品品牌" value="{{product_detail.brand.title}}" type="text" />
+				<van-field readonly label="产品编号" value="{{product_detail.number}}" type="text" />
+			</block>
+		</view>
+		<view class="card">
+		  <van-cell title="产品信息" size="large" />
+			<van-field required label="产品名称" value="{{is_edit?item.title:product_detail.title}}" name="title" type="text" placeholder="请输入产品名称" />
+			<van-field required label="产品型号" value="{{is_edit?item.model:product_detail.model}}" name="model" type="text" placeholder="请填写产品型号"/>
+			<van-cell required title="销售日期" is-link>
+				<picker mode="date" value="{{date}}" start="2010-01-01" end="2030-12-31" bindchange="onSale_input">
+					<block wx:if="{{sale_date}}">{{sale_date}}</block>
+					<block wx:else><view class="weui-input__placeholder">请选择签约日期</view></block>
+				</picker>
+			</van-cell>
+			<van-cell required title="过保日期" is-link>
+				<picker mode="date" value="{{date}}" start="2010-01-01" end="2030-12-31" bindchange="onExp_input">
+					<block wx:if="{{exp_date}}">{{exp_date}}</block>
+					<block wx:else><view class="weui-input__placeholder">请选择签约日期</view></block>
+				</picker>
+			</van-cell>
+		  <van-cell title="产品备注" />
+			<view class="textarea"><textarea show-confirm-bar="{{false}}" name="note" class="weui-textarea" placeholder="请输入客户产品备注" rows="2" placeholder-class="weui-input__placeholder" value="{{item.note}}" /></view>
+		</view>
+  </view>
+  <button type="primary" plain class="weui-btn" disabled="{{disabled}}" plain block formType="submit">提交保存</button>
+</form>

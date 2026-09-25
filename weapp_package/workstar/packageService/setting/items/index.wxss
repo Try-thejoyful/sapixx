@@ -1,0 +1,2 @@
+.card-popup{padding-top:40rpx;width:700rpx;}
+.value-class {flex:none!important;}

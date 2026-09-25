@@ -1,0 +1,20 @@
+{
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "packageIndex"
+    },
+    {
+      "action": "disallow",
+      "page": "packageUser"
+    },
+    {
+      "action": "disallow",
+      "page": "packageService"
+		},
+    {
+      "action": "disallow",
+      "page": "helper"
+		}
+  ]
+}

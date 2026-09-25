@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "创建工单",
+	"navigationBarBackgroundColor": "#00b387",
+	"backgroundColor": "#FFFFFF",
+	"enablePullDownRefresh": true,
+	"backgroundTextStyle":"dark",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "search": "/component/search/index"
+  }
+}

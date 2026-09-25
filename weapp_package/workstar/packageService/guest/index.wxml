@@ -1,0 +1,30 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}" />
+<!-- 搜索 -->
+<van-sticky>
+	<search bind:search="search" bind:input="keyword">
+		<navigator class="ml10" hover-class="none" url="edit">
+			<van-icon name="add-o" color="#00b387" size="30" />
+		</navigator>
+	</search>
+</van-sticky>
+<!-- 列表 -->
+<view class="body" wx:if="{{list.length > 0}}">
+  <navigator class="card" wx:for="{{list}}" wx:key="index" url="detail?id={{item.id}}">
+		<view class="sup_tag l{{item.types}}">{{item.typestext}}</view>
+		<view class="item">
+			<view class="title">{{item.title}}</view>
+		</view>
+		<view class="item">
+			<view class="name">联系电话</view><view class="value">{{item.telphone}}</view>
+		</view>
+		<view class="item">
+			<view class="name">客户地址</view><view class="value">{{item.address}}</view>
+		</view>
+		<view class="item">
+			<view class="name">签约时间</view><view class="value">{{filter.formatDate(item.sign_date,'Y年M月D日')}}</view>
+		</view>
+  </navigator>   
+</view>
+<empty description="暂无内容" wx:else />
+<loading show="{{loading}}" />

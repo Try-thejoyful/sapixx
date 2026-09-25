@@ -1,0 +1,84 @@
+{extend name="layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-body">
+        <form id="form" action="{:url('guest/save')}">
+            <input type="hidden" name="id" value="{$info.id??0}">
+            <div class="form-group">
+                <label class="form-label">绑定用户</label>
+                <select id="uid" name="uid" class="form-select" data-placeholder="请选择要绑定的用户">
+                    {if !empty($info->uid)}<option value="{$info->uid??''}" selected>{$info->user->nickname??''}</option>{/if}
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">主体类型:</label>
+                <div class="input-group">
+                    <label class="form-radio"><input value="0" type="radio" name="types" {if !isset($info.types) || $info.types == 0}checked{/if}><i class="form-icon"></i> 个人</label>
+                    <label class="form-radio"><input value="1" type="radio" name="types" {if isset($info.types) && $info.types == 1}checked{/if}><i class="form-icon"></i> 单位</label>
+                    <label class="form-radio"><input value="2" type="radio" name="types" {if isset($info.types) && $info.types == 2}checked{/if}><i class="form-icon"></i> 政府</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">签订日期:</label>
+                <input readonly autocomplete="off" class="form-input ui-date" type="text" name="sign_date" data-rule="required;date" value="{$info.sign_date?date('Y-m-d',$info.sign_date):''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">客户名称:</label>
+                <input autocomplete="off" class="form-input" type="text" name="title" data-rule="required" value="{$info.title??''}" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">联系人:</label>
+                <input autocomplete="off" class="form-input" type="text" name="liaison" data-rule="required" value="{$info.liaison??''}" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">联系电话:</label>
+                <input autocomplete="off" class="form-input" type="number" name="telphone" data-rule="required" value="{$info.telphone??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">联系地址:</label>
+                <input autocomplete="off" class="form-input" type="text" name="address" data-rule="required" value="{$info.address??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">位置坐标:</label>
+                <div class="input-group">
+                    <span class="input-addon">经度</span><input data-rule="required" class="form-input" type="text" name="longitude" value="{$info.longitude??''}" />
+                    <span class="input-addon">纬度</span><input data-rule="required" class="form-input" type="text" name="latitude" value="{$info.latitude??''}" />
+                    <button id="lib" outline primary type="button" class="btn" url="{:url('common/lbs',['longitude' => $info.longitude??'','latitude' => $info.latitude??''])}">读取经纬</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">客户级别:</label>
+                <select class="form-select" name="level" data-rule="required">
+                    <option value="初级客户" {if isset($info.level) && $info.level=='初级客户'}selected{/if}>初级客户</option>
+                    <option value="中级客户" {if isset($info.level) && $info.level=='中级客户'}selected{/if}>中级客户</option>
+                    <option value="高级客户" {if isset($info.level) && $info.level=='高级客户'}selected{/if}>高级客户</option>
+                    <option value="核心客户" {if isset($info.level) && $info.level=='核心客户'}selected{/if}>核心客户</option>
+                    <option value="战略客户" {if isset($info.level) && $info.level=='战略客户'}selected{/if}>战略客户</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">备注信息:</label>
+                <input autocomplete="off" class="form-input" type="text" name="notes" value="{$info.notes??''}" />
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn" primary >确定信息</button>
+            </div>
+        </form>
+    </div>
+</div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+var user = {$info->user?$info->user|raw:'new Array()'};
+Do('base','form','date','select',()=>{
+    $('#form').isForm();
+    $('#uid').selectUser({val:user});
+    $("#lib").win({area:['60%','450px'],title:'腾讯位置服务(拖动位置标选择)'});
+})
+//设置经纬度
+function setPoint(point){
+    $("input[name='longitude']").val(point.lng);
+    $("input[name='latitude']").val(point.lat);
+}
+</script>  
+{/block}

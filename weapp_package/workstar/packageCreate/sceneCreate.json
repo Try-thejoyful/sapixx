@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "现场工单",
+  "usingComponents": {
+		"van-uploader": "/vant/uploader/index",
+		"van-notice-bar": "/vant/notice-bar/index"
+  }
+}

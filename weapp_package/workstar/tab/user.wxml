@@ -1,0 +1,31 @@
+<wxs module="filter" src="../utils/filter.wxs" />
+<skeleton show="{{skeleton}}"/>
+<login loginstate="{{loginstate}}" bind:onState="onLoginState"/>
+<!-- Tab导航 -->
+<van-sticky>
+	<search bind:search="onSearch" tip="输入工单号或手机试试" scan="{{true}}">
+		<view class="nickname" wx:if="{{loginstate}}"  catchtap="onUrl" data-url="/packageUser/index">
+			<images width="70rpx" height="70rpx" src="{{userface}}" round />
+		</view>
+		<view class="nickname" catchtap="onLogin" wx:else>
+			<icons name="/tab/img/nickname.png" size="36"/>
+		</view>
+	</search>
+	<van-tabs active="{{ active }}" color="#00b387" line-height="3px" line-width="30px" bind:change="tabsChange">
+		<van-tab title="全部" />
+		<van-tab title="待接单" />
+		<van-tab title="已接单" />
+		<van-tab title="待结算" />
+		<van-tab title="待评价" />
+		<van-tab title="已完成" />
+	</van-tabs>
+</van-sticky>
+<view class="body" wx:if="{{list.length > 0}}">
+	<view wx:for="{{list}}" wx:key="this" catchtap="onUrl" data-url="/packageUser/task/detail?id={{item.id}}">
+		<include src="/template/taskUserList.wxml" />
+	</view>
+</view>
+<empty description="暂无工单数据" wx:else >
+  <button catchtap="onUrl"  data-url="../packageCreate/create" round plain type="primary" class="weui-btn weui-btn_default">创建工单</button>
+</empty>
+<loading show="{{loading}}"/>

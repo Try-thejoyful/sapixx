@@ -1,0 +1,81 @@
+<view class="body">
+	<view class="card level{{data.level}}">
+		<view class="sup_tag l0" wx:if="{{data.type==0}}">{{data.statetext}}</view>
+		<view class="sup_tag l1" wx:elif="{{data.type==1}}">{{data.statetext}}</view>
+		<view class="sup_tag l3" wx:elif="{{data.type==2}}">{{data.statetext}}</view>
+		<view class="sup_tag l2" wx:elif="{{data.type==3}}">{{data.statetext}}</view>
+		<view class="sup_tag l3" wx:elif="{{data.type==4}}">{{data.statetext}}</view>
+		<view class="sup_tag" wx:elif="{{data.type==5}}">{{data.statetext}}</view>
+		<view class="item"><view class="title">{{data.order_no}}</view></view>
+		<van-steps steps="{{[{text: '待接单'},{text: '已接单'},{text: '待结算'},{text: '待评价'},{text: '已完成'}]}}" active-color="#00b387" active="{{data.type}}" />
+	</view>
+	<!-- 工单信息 -->
+	<view class="card">
+		<view class="item card-title"><view class="title">问题描述</view></view>
+    <view class="item"><view class="name">产品名称</view><view class="value">{{data.product_name}}</view></view>
+		<view class="item"><view class="name">产品型号</view><view class="value">{{data.product_model}}</view></view>
+		<view class="item cols" wx:if="{{!filter.isNull(data.level)}}">
+			<view class="name">问题等级</view><view class="tag8">{{data.level}}</view><view class="value"></view>
+		</view>
+    <view class="item"><view class="name">故障描述</view><view class="value">{{data.question}}</view></view>
+		<view class="van-uploader" wx:if="{{data.images.length}}">
+			<van-uploader file-list="{{ data.images }}" max-count="{{ data.images.length }}" disabled="{{true}}" deletable="{{false}}"/>
+		</view>
+	</view>
+	<!-- 解决方案 -->
+	<block wx:if="{{data.type == 1 && data.is_solve}}">
+		<view class="card">
+			<view class="item card-title"><view class="title">未解决问题</view></view>
+			<view class="item"><view class="name">真实问题</view><view class="value">{{data.real_question}}</view></view>
+			<view class="item"><view class="name">原因描述</view><view class="value">{{data.solution}}</view></view>
+		</view>	
+	</block>
+	<block wx:if="{{data.type >= 2}}">
+		<view class="card">
+			<view class="item card-title"><view class="title">解决方案</view></view>
+			<view class="item"><view class="name">真实问题</view><view class="value">{{data.real_question}}</view></view>
+			<view class="item"><view class="name">解决方案</view><view class="value">{{data.solution}}</view></view>
+			<block wx:if="{{data.fitting.length > 0}}">
+				<view class="item card-title"><view class="title">备件列表</view></view>
+				<van-cell title="{{rs.name}}" value-class="value-class" wx:for="{{data.fitting}}" wx:key="index" wx:for-item="rs">
+					<view class="tag4 price">{{filter.money(rs.price)}}×{{rs.num}}</view>
+				</van-cell>
+			</block>
+			<block wx:if="{{data.items.length > 0}}">
+				<view class="item card-title"><view class="title">服务项目</view></view>
+				<van-cell title="{{rs.title}}" value-class="value-class" wx:for="{{data.items}}" wx:key="index" wx:for-item="rs">
+					<view class="tag4 price">{{filter.money(rs.price)}}</view>
+				</van-cell>
+			</block>
+		</view>
+		<view class="card">
+			<view class="item card-title"><view class="title">工单费用</view></view>
+			<van-cell icon="cart-o" title="备件价格"  custom-class="cols" value-class="value-class">
+				<view class="tag2">
+					<view class="tag2_title">￥</view><view class="tag2_price">{{filter.money(data.fitting_price)}}</view>
+				</view>
+			</van-cell>
+			<van-cell icon="notes-o" title="服务项目" custom-class="cols" value-class="value-class">
+				<view class="tag2">
+					<view class="tag2_title">￥</view><view class="tag2_price">{{filter.money(data.items_price)}}</view>
+				</view>
+			</van-cell>
+			<van-cell icon="discount" title="优惠金额" custom-class="cols" value-class="value-class">
+				<view class="tag2">
+					<view class="tag2_title">￥</view><view class="tag2_price">{{filter.money(data.discount_price)}}</view>
+				</view>
+			</van-cell>
+			<van-cell icon="after-sale" title="应付金额" custom-class="cols" value-class="value-class" border="{{false}}">
+				<view class="tag1">
+					<view class="tag1_title">￥</view><view class="tag1_price">{{filter.money(data.price)}}</view>
+				</view>
+			</van-cell>
+		</view>
+		<view class="card" wx:if="{{data.finish_image.length}}">
+			<view class="item card-title"><view class="title">结单确认</view></view>
+			<view class="van-uploader">
+				<images fit="widthFix" width="690rpx" src="{{item}}"  wx:for="{{data.finish_image}}" wx:key="this"/>
+			</view>
+		</view>
+	</block>
+</view>

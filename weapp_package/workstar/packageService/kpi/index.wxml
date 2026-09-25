@@ -1,0 +1,49 @@
+<skeleton show="{{skeleton}}" />
+<van-sticky>
+	<view class="header">
+		<view class="cols sticky">
+			<view class="col cols">
+			<view class="{{mon_active==1?'mon_active':''}} mon" data-num="1" bindtap="mon_active">上月</view>
+			<view class="{{mon_active==2?'mon_active':''}} mon" data-num="2" bindtap="mon_active">本月</view>
+		</view>
+		<view class="cols">
+			<picker mode="date" fields="month"  bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
+				<view class="cols">{{date}}<van-icon name="calendar-o" custom-class="ml10" size="30" /></view>
+			</picker>
+			<view class="ml10 cols"><van-icon name="search" size="30" bindtap="searchShow" /></view>
+		</view>
+		</view>
+	</view>
+</van-sticky>
+<!-- 搜索 -->
+<van-transition name="slide-right" show="{{ searchShow }}">
+  <search bind:search="onSearch" tip="请输入工程师名称" />
+</van-transition>
+<!-- 列表 -->
+<view class="body">
+	<navigator class="card" wx:for="{{list}}" wx:key="index" url="./engineer?id={{item.id}}">
+    <van-cell value-class="value-class cols" title="{{item.title}}">
+			<view class="cols">
+				<view class="tag2"><view class="tag2_title">时效</view><view class="tag2_price">{{item.minute}}%</view></view>
+				<view class="tag2"><view class="tag2_title">评率</view><view class="tag2_price">{{item.rate}}%</view></view>
+			</view>
+    </van-cell>
+    <view class="weui-panel__bd">
+      <view class="weui-flex">
+        <view class="weui-flex__item">
+          <view class="amount">{{item.type_1}}</view>
+          <view class="title">未完成</view>
+        </view>
+        <view class="weui-flex__item">
+          <view class="amount">{{item.type_2}}</view>
+          <view class="title">待付款</view>
+        </view>
+        <view class="weui-flex__item">
+          <view class="amount">{{item.type_3}}</view>
+          <view class="title">已完成</view>
+        </view>
+      </view>
+    </view>
+  </navigator>
+</view>
+<loading show="{{ loading }}"/>

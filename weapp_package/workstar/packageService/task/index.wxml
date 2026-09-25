@@ -1,0 +1,24 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}"/>
+<search bind:search="onSearch" tip="单号或联系电话">
+	<picker mode="date" start="2023-01-01" end="{{end}}" bindchange="bindPickerChange" bindcancel="bindPickerCancel">
+		<icons custom-class="ml10" bindtap="showCalendar" name="calendar-o" color="#00b387" size="30" />
+	</picker>
+</search>
+<van-sticky>
+  <van-tabs active="{{ active }}" nav-class="tabs" color="#00b387" line-height="3px" line-width="30px" bind:change="tabChange">
+    <van-tab title="待接单"></van-tab>
+    <van-tab title="已接单"></van-tab>
+    <van-tab title="待结算"></van-tab>
+		<van-tab title="工单库"></van-tab>
+  </van-tabs>
+</van-sticky>
+<view class="body" wx:if="{{list.length > 0}}">
+	<navigator wx:for="{{list}}" wx:key="this" url="detail?id={{item.id}}">
+		<include src="/template/taskList.wxml"/>
+	</navigator>
+</view>
+<block wx:else >
+  <empty description="暂无工单数据" wx:if="{{!loading}}" />
+</block>
+<loading show="{{loading}}" />

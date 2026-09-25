@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "工单搜索",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+		"search": "/component/search/index"
+  }
+}

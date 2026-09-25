@@ -1,0 +1,8 @@
+{
+	"navigationBarTitleText": "选择工程师",
+  "navigationBarBackgroundColor": "#FFF",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "search": "/component/search/index"
+  }
+}

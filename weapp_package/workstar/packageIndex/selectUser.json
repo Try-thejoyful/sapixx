@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "选择用户",
+  "navigationBarBackgroundColor": "#FFF",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "search": "/component/search/index"
+  }
+}

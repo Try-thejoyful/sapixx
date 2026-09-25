@@ -1,0 +1,3 @@
+/*浮动按钮*/
+.loading{width: 65%;margin:20rpx auto;text-align: center;position: relative;z-index: 0;clear: both;}
+.copyright {padding:20rpx;font-size:26rpx;color: #b9b9b9;}

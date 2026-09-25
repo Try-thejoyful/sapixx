@@ -1,0 +1,11 @@
+<view class="skeleton" catchtouchmove="touchmove" style="width: {{systemInfo.width}}px;height:100vh" wx:if="{{!loginstate}}">
+	<view class="login_popup">
+		<image class="image" mode="heightFix" src="login.svg" />
+		<view class="login_text">你还未登录</view>
+		<view class="login_time">需要先登录之后再进行操作</view>
+		<view class="login_button">
+			<button type="primary" class="button" bind:getuserinfo="authorLogin" open-type="getUserInfo" loading="{{loading}}">立即登录</button>
+			<button type="default" class="button plain" catchtap="onHideOrder" >我在看看</button>
+		</view>
+		</view>
+</view>

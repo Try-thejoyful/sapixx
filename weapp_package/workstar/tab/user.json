@@ -1,0 +1,14 @@
+{  
+  "navigationBarTitleText": "我的工单",
+  "navigationBarBackgroundColor": "#00b387",
+	"backgroundColor": "#FFFFFF",
+	"enablePullDownRefresh": true,
+	"backgroundTextStyle":"dark",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+		"search": "/component/search/index",
+		"van-sticky": "/vant/sticky/index",
+		"van-tab": "/vant/tab/index",
+		"van-tabs": "/vant/tabs/index"
+  }
+}

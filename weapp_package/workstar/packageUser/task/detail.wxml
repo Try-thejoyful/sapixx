@@ -1,0 +1,31 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<page-meta page-style="{{ showFinish ? 'overflow: hidden;' : '' }}" />
+<skeleton show="{{skeleton}}" />
+<van-tabs nav-class="tabs" active="{{ active }}" color="#00b387" line-height="3px" line-width="30px" bind:change="actionTabs" animated="{{true}}" sticky="{{true}}" z-index="50">
+		<van-tab title="工单信息"><include src="tpl/task.wxml"/></van-tab>
+		<van-tab title="工单进程"><include src="tpl/process.wxml"/></van-tab>
+		<van-tab title="产品信息"><include src="tpl/sale.wxml"/></van-tab>
+		<van-tab title="客户信息"><include src="tpl/info.wxml"/></van-tab>
+</van-tabs>
+<loading bottom="{{10}}" />
+<block wx:if="{{data.is_lock == 0}}">
+<block wx:if="{{data.type == 2 && data.price > 0}}">
+	<van-goods-action>
+		<view class="action-price">合计<text class="price">{{filter.money(data.price)}}</text></view>
+		<van-goods-action-button text="朋友代付" type="warning" bind:click="clickShowPay" />
+		<van-goods-action-button text="立即结算" bind:click="clickPay" />
+	</van-goods-action>
+</block>
+</block>
+<!-- 支付二维码 -->
+<van-overlay show="{{ clickShowPay }}" bind:click="clickClosePay" z-index="300">
+  <view class="qrcode">
+		<view class="qrcode_bg">
+			<view class="code">
+				<images width="250" height="250" src="{{wxcode}}" radius="6" />
+				<view class="qrcode-tip">微信扫一扫</view>
+			</view>
+			<van-icon name="cross" size="30" color="#fff" />
+		</view>
+	</view>
+</van-overlay>

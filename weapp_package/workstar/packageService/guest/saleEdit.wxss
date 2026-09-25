@@ -1,0 +1,3 @@
+.van-cell{--cell-background-color:none;--cell-background-color:none}
+.van-field__input--textarea{--field-text-area-min-height:50px}
+.textarea{padding: 20rpx 30rpx;}

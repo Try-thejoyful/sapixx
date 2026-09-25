@@ -1,0 +1,50 @@
+<view class="body">
+	<view class="card">
+		<view class="item"><view class="name black">产品/备件</view></view>
+		<view class="weui-flex">
+			<view class="weui-flex__item">
+				<view class="amount">{{guest_count.product}}</view>
+				<view class="title">产品数量</view>
+			</view> 
+			<view class="weui-flex__item">
+				<view class="amount">{{guest_count.fittings}}</view>
+				<view class="title">使用备件</view>
+			</view>
+			<view class="weui-flex__item">
+				<view class="amount">{{guest_count.price}}</view>
+				<view class="title">应收欠款</view>
+			</view>
+		</view>
+	</view>
+	<view class="card">
+		<view class="item"><view class="name black">工单统计</view></view>
+		<view class="weui-flex">
+			<view class="weui-flex__item">
+				<view class="amount">{{guest_count.all}}</view>
+				<view class="title">总工单</view>
+			</view> 
+			<view class="weui-flex__item">
+				<view class="amount">{{guest_count.type0}}</view>
+				<view class="title">待接单</view>
+			</view>
+			<view class="weui-flex__item">
+				<view class="amount">{{guest_count.type1}}</view>
+				<view class="title">已接单</view>
+			</view>
+		</view>
+		<view class="weui-flex analysis">
+			<view class="weui-flex__item">
+				<view class="amount">{{guest_count.type2}}</view>
+				<view class="title">待结算</view>
+			</view>
+			<view class="weui-flex__item">
+				<view class="amount">{{guest_count.type3}}</view>
+				<view class="title">待评价</view>
+			</view>
+			<view class="weui-flex__item">
+				<view class="amount">{{guest_count.type4}}</view>
+				<view class="title">已完成</view>
+			</view>
+		</view>
+	</view>
+</view>

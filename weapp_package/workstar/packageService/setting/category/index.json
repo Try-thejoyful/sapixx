@@ -1,0 +1,11 @@
+{
+	"navigationBarTitleText": "类型管理",
+  "navigationBarTextStyle": "black",
+	"enablePullDownRefresh": true,
+	"backgroundTextStyle":"dark",
+	"navigationBarBackgroundColor": "#ededed",
+	"backgroundColor": "#ededed",
+  "usingComponents": {
+		"van-action-sheet": "/vant/action-sheet/index"
+	}
+}

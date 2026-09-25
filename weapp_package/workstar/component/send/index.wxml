@@ -1,0 +1,4 @@
+<navigator class="send" hover-class="none" url="{{url}}" open-type="{{linkType}}">
+  <icons name="{{icon}}" size="60rpx" color="#FFF"/>
+  <view class="send-title">{{name}}</view>
+</navigator>

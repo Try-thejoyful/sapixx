@@ -1,0 +1,116 @@
+<view class="card">
+	<van-grid clickable="{{true}}" icon-size="30">
+		<van-grid-item url="/packageService/task/index" icon="/tab/img/1.svg" text="工单池" badge="{{taskCount.type0}}"/>
+		<van-grid-item url="/packageService/task/myself" icon="/tab/img/5.svg" text="我的接单" badge="{{userCount.type1}}"/>
+		<block wx:if="{{level >= 1}}">
+			<van-grid-item url="/packageService/task/verify" icon="/tab/img/6.svg" text="工单审核"  />
+			<van-grid-item url="/packageService/kpi/index" icon="/tab/img/7.svg" text="绩效统计" />
+		</block>
+		<block wx:else>
+			<van-grid-item url="/packageService/kpi/engineer?id={{engineer_id}}" icon="/tab/img/7.svg" text="我的绩效" />
+			<van-grid-item content-class="gray" icon="/tab/img/6.svg" text="工单审核" />
+		</block>
+		<block wx:if="{{level >= 2}}">
+			<van-grid-item url="/packageService/guest/index" icon="/tab/img/2.svg" text="客户管理"  />
+			<van-grid-item url="/packageService/product/index" icon="/tab/img/3.svg" text="产品管理" />
+			<van-grid-item url="/packageService/fittings/index" icon="/tab/img/4.svg" text="备件管理" />
+		</block>
+		<block wx:else>
+			<van-grid-item content-class="gray" icon="/tab/img/2.svg" text="客户管理" />
+			<van-grid-item content-class="gray" icon="/tab/img/3.svg" text="产品管理" />
+			<van-grid-item content-class="gray" icon="/tab/img/4.svg" text="备件管理" />
+		</block>
+		<van-grid-item url="/packageService/setting/index" icon="/tab/img/8.svg" text="应用配置" wx:if="{{level >= 3}}"/>
+		<van-grid-item content-class="gray" icon="/tab/img/8.svg" text="应用配置" wx:else/>
+	</van-grid>
+</view>
+<view class="card">
+	<navigator class="card-title item" url="/packageService/task/index">
+		<view class="title">工单池</view><view class="value"></view><icons name="arrow" size="18px" />
+	</navigator>
+	<view class="weui-flex">
+		<view class="weui-flex__item">
+			<view class="amount">{{taskCount.type0}}</view>
+			<view class="title">待分配</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{taskCount.type1}}</view>
+			<view class="title">进行中</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{taskCount.type2}}</view>
+			<view class="title">待结算</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{taskCount.all}}</view>
+			<view class="title">总工单</view>
+		</view>
+	</view>
+</view>
+<view class="card">
+	<navigator class="card-title item" url="/packageService/task/myself">
+		<view class="title">我的工单</view><view class="value"></view><icons name="arrow" size="18px" />
+	</navigator>
+	<view class="weui-flex">
+		<view class="weui-flex__item">
+			<view class="amount">{{userCount.type1}}</view>
+			<view class="title">进行中</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{userCount.type2}}</view>
+			<view class="title">待结算</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{userCount.type3}}</view>
+			<view class="title">已完成</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{userCount.all}}</view>
+			<view class="title">总工单</view>
+		</view>
+	</view>
+</view>
+<view class="card">
+	<navigator class="card-title item" url="/packageService/task/verify" wx:if="{{level >= 2}}">
+		<view class="title">异常工单</view><view class="value"></view><icons name="arrow" size="18px" />
+	</navigator>
+	<view class="card-title item" wx:else><view class="title">异常工单</view></view>
+	<view class="weui-flex">
+		<view class="weui-flex__item">
+			<view class="amount">{{keepCount.keep0}}</view>
+			<view class="title">记账</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{keepCount.keep1}}</view>
+			<view class="title">免单</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{keepCount.keep2}}</view>
+			<view class="title">欠款</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{keepCount.keep3}}</view>
+			<view class="title">坏账</view>
+		</view>
+	</view>
+</view>
+<view class="card">
+	<navigator class="card-title item" url="/packageService/fittings/index" wx:if="{{level >= 2}}">
+		<view class="title">备件数据</view><view class="value"></view><icons name="arrow" size="18px" />
+	</navigator>
+	<view class="card-title item" wx:else><view class="title">备件数据</view></view>
+	<view class="weui-flex">
+		<view class="weui-flex__item">
+			<view class="amount">{{fittingCount.count ? fittingCount.count: 0}}</view>
+			<view class="title">剩余库存</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{fittingCount.use ? fittingCount.use : 0}}</view>
+			<view class="title">已用备件</view>
+		</view>
+		<view class="weui-flex__item">
+			<view class="amount">{{fittingCount.my_use ? fittingCount.my_use:0}}</view>
+			<view class="title">我已使用</view>
+		</view>
+	</view>
+</view>

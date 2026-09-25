@@ -1,0 +1,17 @@
+.guest{padding:20rpx 20rpx;background-color: #333;background-color:rgba(0,0,0,.02);}
+.images{vertical-align: middle;}
+.van-uploader{margin:10rpx 10rpx 0rpx 10rpx;}
+.van-goods-action{z-index:50;}
+.showFinish{margin-bottom:60px;padding: 0rpx 10rpx;max-height:80vh;overflow-y: auto;}
+.showFinish::-webkit-scrollbar{display:block;width:10px;background:transparent}
+.showFinish::-webkit-scrollbar-thumb{background:var(--weui-BG-0) content-box;border:2px solid transparent;border-radius:6px}
+.showFinish::-webkit-scrollbar-thumb:hover{background-color:var(---weui-BG-4)}
+.value-class {flex:none!important;}
+.qrcode{display: flex;align-items: center;justify-content: center; height: 100%;}
+.qrcode_bg{text-align: center;}
+.qrcode_bg .code{background-color: #FFF;padding: 20rpx;border-radius:6px;margin-bottom:20px;}
+.qrcode_bg .code .qrcode-tip{padding-top:10rpx;font-size: 32rpx;}
+.rate{text-align: center;padding:20rpx 0rpx 40rpx 0rpx;}
+.action-price{width:300rpx;padding-left:40rpx;font-size: 14px;}
+.action-price .price{font-size: 20px;color:#ee0a24;padding-left:10rpx;}
+switch{zoom:.8;}

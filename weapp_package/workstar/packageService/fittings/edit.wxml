@@ -1,0 +1,35 @@
+<skeleton show="{{show}}" />
+<view class="body">
+  <form bindsubmit="formSubmit">
+    <view class="card">
+			<view class="item"><view class="title">产品信息</view></view>
+			<van-field required label="备件分类" value="{{cate_title}}" name="cate_title" type="text" placeholder="请选择产品分类" bindtap="cateShow" readonly is-link	/>
+			<van-field required label="备件品牌" value="{{brand_title}}" name="brand_title" type="text" placeholder="请选择产品品牌" bindtap="brandShow" readonly is-link	/>
+      <van-field label="备件名称" value="{{item.title}}" name="title" type="text" placeholder="备件名称" />
+      <van-field label="备件编号" value="{{item.number}}" name="number" type="text" placeholder="请填写备件编号" />
+      <van-field label="备件型号" value="{{item.model}}" name="model" type="text" placeholder="请填写备件型号" />
+      <van-field label="备件价格" value="{{item.price}}" name="price" type="number" placeholder="请填写备件价格" />
+			<van-cell title="产品备注" />
+			<view class="textarea"><textarea show-confirm-bar="{{false}}" name="note" class="weui-textarea" placeholder="请输入产品备注" rows="2" placeholder-class="weui-input__placeholder" value="{{item.note}}" /></view>
+    </view>
+		<button type="primary" class="weui-btn" plain block formType="submit">提交保存</button>
+  </form>
+</view>
+<!-- 产品类型 -->
+<van-popup show="{{ cateShow }}" position="top" bind:click-overlay="cateShow">
+	<view class="title flex"><text>选项类型</text><icons name="arrow-down" size="14" /></view>
+	<view class="content flex">
+		<block wx:for="{{category}}" wx:key="index" >
+			<view bindtap="cate_selected" data-index="{{index}}" class="content_item {{cate_index == index ? 'selected' : ''}}" data-id="{{item.id}}">{{item.title}}</view>
+		</block>
+	</view>
+</van-popup>
+<!-- 产品品牌 -->
+<van-popup show="{{ brandShow }}" position="top" bind:click-overlay="brandShow">
+    <view class="title flex"><text>选择品牌</text><icons name="arrow-down" size="14" /></view>
+    <view class="content flex">
+			<block wx:for="{{brand}}" wx:key="index" >
+				<view bindtap="brand_selected" data-index="{{index}}" class="content_item {{brand_index == index ? 'selected' : ''}}" data-id="{{item.id}}">{{item.title}}</view>
+			</block>
+    </view>
+</van-popup>

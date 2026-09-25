@@ -1,0 +1,15 @@
+<view class="body">
+	<view class="card" wx:if="{{!filter.is_object_empty(sale)}}">
+    <view class="item"><view class="title">产品信息</view></view>
+    <view class="item"><view class="name">一物一码</view><view class="value">{{sale.code}}</view></view>
+    <view class="item"><view class="name">产品分类</view><view class="value">{{sale.category.title}}</view></view>
+    <view class="item"><view class="name">产品品牌</view><view class="value">{{sale.brand.title}}</view></view>
+    <view class="item"><view class="name">产品名称</view><view class="value">{{sale.title}}</view></view>
+    <view class="item"><view class="name">产品型号</view><view class="value">{{sale.model}}</view></view>
+    <view class="item"><view class="name">购买时间</view><view class="value">{{filter.formatDate(sale.sale_date,'Y年M月D日')}}</view></view>
+    <view class="item"><view class="name">过保时间</view><view class="value">{{filter.formatDate(sale.exp_date,'Y年M月D日')}}</view></view>
+    <view class="item" wx:if="{{!filter.isNull(sale.note)}}"><view class="name">备注说明</view><view class="value">{{sale.note}}</view></view>
+	</view>
+	<empty description="未找到关联的产品信息" wx:else/>
+</view>
+

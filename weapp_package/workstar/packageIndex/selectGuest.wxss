@@ -1,0 +1,2 @@
+@import 'selectProduct.wxss';
+.images{vertical-align: middle;}

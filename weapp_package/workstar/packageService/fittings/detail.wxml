@@ -1,0 +1,19 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{show}}" />
+<view class="body">
+  <view class="card">
+		<view class="item"><view class="title">{{item.title}}</view></view>
+    <view class="item"><view class="name">产品分类</view><view class="value">{{item.category.title}}</view></view>
+    <view class="item"><view class="name">产品品牌</view><view class="value">{{item.brand.title}}</view></view>
+    <view class="item"><view class="name">产品型号</view><view class="value">{{item.model}}</view></view>
+    <view class="item"><view class="name">产品编号</view><view class="value">{{item.number}}</view></view>
+    <view class="item"><view class="name">备件价格</view><view class="value"><text class="price">{{item.price}}</text></view></view>
+    <view class="item"><view class="name">添加时间</view><view class="value">{{item.create_time}}</view></view>
+    <view class="item"><view class="name">更新时间</view><view class="value">{{item.update_time}}</view></view>
+    <view class="item" wx:if="{{!filter.isNull(item.note)}}"><view class="name">备注说明</view><view class="value">{{item.note}}</view></view>
+  </view>
+</view>
+<loading />
+<van-transition duration="600">
+  <send icon="edit" name="修改" url="edit?id={{item.id}}"/>
+</van-transition>

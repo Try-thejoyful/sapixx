@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "到店工单",
+  "usingComponents": {
+		"van-uploader": "/vant/uploader/index"
+  }
+}

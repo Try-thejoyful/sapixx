@@ -1,0 +1,11 @@
+.header{background-color: #00b387;color: #fff;box-sizing: border-box;padding:30rpx 0rpx;font-size: 32rpx;}
+.header .mon{margin-right: 20rpx;padding: 5rpx 15rpx;}
+.header .mon_active{background-color: rgb(255, 255, 255,0.2);border-radius: 10rpx;}
+.sticky{background-color: #00b387;padding:20rpx;}
+.header{padding-bottom: 0px;}
+/* 时效 */
+.weui-flex{text-align: center;}
+.weui-flex .weui-flex__item{padding: 20rpx 0rpx;line-height:60rpx;}
+.weui-flex .amount{color:var(--weui-BRAND);font-size:40rpx;font-weight: 700;}
+.weui-flex .title{color:var(--weui-FG-1);font-size:30rpx;}
+.value-class{flex: none !important;}

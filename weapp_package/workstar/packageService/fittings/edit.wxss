@@ -1,0 +1,4 @@
+@import 'index.wxss';
+.textarea{margin:20rpx 30rpx;background: #FFF;border-radius: 10px;z-index: 2;}
+.textarea .van-cell{border-radius: 10px;--cell-vertical-padding:28rpx}
+.van-field__input--textarea{--field-text-area-min-height:50px}

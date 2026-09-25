@@ -1,0 +1,58 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}" />
+<view class="body">
+	<view class="header bs3">
+		<view class="money-titel">支付金额</view>
+		<view class="money">{{item.price}}</view>
+		<view class="money-list">
+			<view class="item none cols">
+				<view class="name"><icons name="cart-o" size="20" custom-class="icons"/>备件价格</view>
+				<view class="value price fn-f16">{{item.fitting_price}}</view>
+			</view>
+		<view class="item none cols">
+			<view class="name"><icons name="notes-o" size="20" custom-class="icons"/>服务项目</view>
+			<view class="value price fn-f16">{{item.items_price}}</view>
+		</view>
+			<view class="item cols">
+				<view class="name"><icons name="discount" size="20" custom-class="icons"/>优惠金额</view>
+					<view class="value price fn-f16">{{item.discount_price}}</view>
+			</view>
+		</view>
+	</view>
+	<view class="card">
+		<view class="sup_tag l0" wx:if="{{item.type==2}}">{{item.statetext}}</view>
+		<view class="sup_tag l1" wx:if="{{item.type==3}}">{{item.statetext}}</view>
+		<view class="sup_tag" wx:elif="{{item.type==4}}">{{item.statetext}}</view>
+		<view class="item"><view class="title">工单信息</view></view>
+		<view class="item"><view class="name">单号</view><view class="value">{{item.order_no}}</view></view>
+		<view class="item"><view class="name">工单产品</view><view class="value">{{item.product_name}}</view></view>
+		<block wx:if="{{item.fitting.length > 0}}">
+		<view class="item"><view class="title">备件列表</view></view>
+		<van-cell title="{{rs.name}}" value-class="value-class" wx:for="{{item.fitting}}" wx:key="index" wx:for-item="rs">
+			<view class="tag2">
+				<view class="tag2_title">单价</view><view class="tag2_price price">{{filter.money(rs.price)}}×{{rs.num}}</view>
+			</view>
+		</van-cell>
+		</block>
+		<block wx:if="{{item.items.length > 0}}">
+			<view class="item"><view class="title">服务项目</view></view>
+			<van-cell title="{{rs.title}}" value-class="value-class" wx:for="{{item.items}}" wx:key="index" wx:for-item="rs">
+				<view class="price red">{{filter.money(rs.price)}}</view>
+			</van-cell>
+		</block>
+	</view>
+	<view class="paybtn" wx:if="{{item.type == 2}}">
+		<button disabled="{{disabled}}" catchtap="dopay" class="weui-btn weui-btn_primary">{{disabled?'锁定支付':'立即付款'}}</button>
+	</view>
+</view>
+<van-popup show="{{ showRate }}"round="{{ true }}" position="bottom">
+	<view class="rates">
+		<view class="rate-title">请给我的服务打个分</view>
+		<view class="rate">
+			<van-rate value="{{ rate }}" bind:change="onRateChange" color="#00b387" size="40"/>
+		</view>
+		<view class="ratebtn">
+			<button catchtap="onClickRate" class="weui-btn weui-btn_primary">确 定</button>
+		</view>	
+	</view>
+</van-popup>

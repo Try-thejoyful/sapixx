@@ -1,0 +1,14 @@
+<view class="search_bar flex">
+	<view class="row search_slot"><slot name="left"></slot></view>
+  <view class="search_box col">
+    <view class="search_icon row"><icons name="search" size="22" /></view>
+    <view class="search_input col">
+      <input class="search_text" placeholder-class="place_class" placeholder="{{tip}}" model:value="{{keyword}}"  bindinput="onInput" bindconfirm="onSearch" />
+    </view>
+		<view class="row sand search_slot" catchtap="onScan" hidden="{{!scan}}">
+			<van-icon name="scan" size="28" color="rgba(0,0,0,.6)" />
+		</view>
+    <view class="search_submit row"><view class="search_btn" catchtap="onSearch">搜索</view></view>
+  </view>
+  <view class="row search_slot"><slot></slot></view>
+</view>

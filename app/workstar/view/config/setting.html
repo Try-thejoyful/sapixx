@@ -1,0 +1,72 @@
+{extend name="layout" /}
+{block name='main'}
+<div class="card">
+    <form id="form" action="{:url('config/setting')}">
+        <div class="card-header text-bold">应用配置</div>
+        <div class="card-body">
+            <div class="form-group">
+                <label class="form-label">我的工单<span class="text-tiny text-gray ml-4">小程序【我的工单】显示工单列表方式。</span></label>
+                <div class="input-group">
+                    <label class="form-radio"><input type="radio" name="show_type" value="0" {$setting.show_type?'':'checked'}><i class="form-icon"></i>客户</label>
+                    <label class="form-radio"><input type="radio" name="show_type" value="1" {$setting.show_type?'checked':''}><i class="form-icon"></i>创建人</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">匿名工单<span class="text-tiny text-gray ml-4">任何人【非客户】创建【快速保修】工单。</span></label>
+                <div class="form-group"><label class="form-switch"><input type="checkbox" name="is_any" value="1" {$setting.is_any?'checked':''}><i class="form-icon"></i></label></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">重复创建<span class="text-tiny text-gray ml-4">同一产品以外,还有未完成的【待结算、欠款、坏账】工单,再次创建。</span></label>
+                <div class="form-group"><label class="form-switch"><input type="checkbox" name="is_multiple" value="1" {$setting.is_multiple?'checked':''}><i class="form-icon"></i></label></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">超时工单<span class="text-tiny text-gray ml-4">新工单超时【未领取】或自动【待评价】完成工单。</span></label>
+                <div class="input-group">
+                    <input class="form-input" type="number" name="overtime" data-rule="required;digits" value="{$setting.overtime??0}"/>
+                    <span class="input-addon">小时</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">服务超时<span class="text-tiny text-gray ml-4">领取工单后,多长时间未完成服务</span></label>
+                <div class="input-group">
+                    <input class="form-input" type="number" name="timespan" data-rule="required;digits" value="{$setting.timespan??0}"/>
+                    <span class="input-addon">小时</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-header text-bold">工单通知</div>
+        <div class="card-body">
+            <div class="form-group">
+                <label class="form-label">通知方式</label>
+                <label class="form-checkbox form-inline"><input name="notice_type[]" value="email" type="checkbox" {:isset($setting.notice_type) && in_array('email',$setting.notice_type)?'checked':''}><i class="form-icon"></i> 邮箱</label>
+                <label class="form-checkbox form-inline"><input name="notice_type[]" value="sms" type="checkbox" {:isset($setting.notice_type) && in_array('sms',$setting.notice_type)?'checked':''}><i class="form-icon"></i> 短信</label>
+                <label class="form-checkbox form-inline"><input name="notice_type[]" value="wechat" type="checkbox" {:isset($setting.notice_type) && in_array('wechat',$setting.notice_type)?'checked':''}><i class="form-icon"></i> 公众号</label>
+                <label class="form-checkbox form-inline"><input name="notice_type[]" value="wecom" type="checkbox" {:isset($setting.notice_type) && in_array('wecom',$setting.notice_type)?'checked':''}><i class="form-icon"></i> 企微</label>
+            </div>
+            <div class="form-group">
+                <label class="form-label">通知[发布人]</label>
+                <label class="form-switch form-inline"><input name="notice[]" value="success" type="checkbox" {:isset($setting.notice) && in_array('success',$setting.notice)?'checked':''}><i class="form-icon"></i> 新工单</label>
+                <label class="form-switch form-inline"><input name="notice[]" value="finish" type="checkbox" {:isset($setting.notice) && in_array('finish',$setting.notice)?'checked':''}><i class="form-icon"></i> 工单结束</label>
+                <label class="form-switch form-inline"><input name="notice[]" value="change" type="checkbox" {:isset($setting.notice) && in_array('change',$setting.notice)?'checked':''}><i class="form-icon"></i> 状态改变</label>
+                <label class="form-switch form-inline"><input name="notice[]" value="arrear_uid" type="checkbox" {:isset($setting.notice) && in_array('arrear_uid',$setting.notice)?'checked':''}><i class="form-icon"></i> 欠费通知【发布人】</label>
+                <label class="form-switch form-inline"><input name="notice[]" value="arrear_guest" type="checkbox" {:isset($setting.notice) && in_array('arrear_guest',$setting.notice)?'checked':''}><i class="form-icon"></i> 欠费通知【客户】</label>
+            </div> 
+            <div class="form-group">
+                <label class="form-label">通知[工程师]</label>
+                <label class="form-switch form-inline"><input  name="notice[]" value="engineer_new" type="checkbox" {:isset($setting.notice) && in_array('engineer_new',$setting.notice)?'checked':''}><i class="form-icon"></i> 新工单</label>
+                <label class="form-switch form-inline"><input  name="notice[]" value="engineer_self" type="checkbox" {:isset($setting.notice) && in_array('engineer_self',$setting.notice)?'checked':''}><i class="form-icon"></i> 派单/接单</label>
+                <label class="form-switch form-inline"><input  name="notice[]" value="engineer_syn" type="checkbox" {:isset($setting.notice) && in_array('engineer_syn',$setting.notice)?'checked':''}><i class="form-icon"></i> 协作工单</label>
+                <label class="form-switch form-inline"><input  name="notice[]" value="engineer_exp" type="checkbox" {:isset($setting.notice) && in_array('engineer_exp',$setting.notice)?'checked':''}><i class="form-icon"></i> 服务超时</label>
+            </div>  
+            <div class="form-group"><button type="submit" class="btn" primary/>确定信息</button></div>
+        </div>
+    </form>
+</div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+    Do('form',function () {
+        $('#form').isForm();
+    });
+</script> 
+{/block}

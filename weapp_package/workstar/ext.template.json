@@ -1,0 +1,22 @@
+{
+  "extEnable": true,
+  "directCommit": false,
+  "extAppid": "wx91a6d37ac423a4b6",
+  "ext": {
+    "name": "工单宝",
+    "attr": {
+      "host": "http://api.com",
+      "api_id": "api_id",
+      "api_secret": "api_secret"
+    }
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black"
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  }
+}

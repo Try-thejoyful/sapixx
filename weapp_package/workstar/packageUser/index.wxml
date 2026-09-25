@@ -1,0 +1,49 @@
+<wxs module="filter" src="/utils/filter.wxs" />
+<block wx:if="{{is_guest}}">
+	<view class="card">
+		<view class="cols guest" >
+			<navigator url="/helper/userProfile">
+				<images custom-class="images" width="90rpx" height="90rpx" src="{{user.face}}" lazy-load radius="6" />
+			</navigator>
+			<view class="col nickname">
+					<navigator hover-class="none" class="title" url="/helper/userProfile">{{user.nickname}}</navigator>
+					<navigator hover-class="none" class="tag2" url="/helper/bindphone">
+						<view class="tag2_title"><van-icon name="phone-o" /></view>
+						<view class="tag2_price">{{user.phone?user.phone:'未绑定手机'}}</view>
+					</navigator>
+			</view>
+			<navigator hover-class="none"  url="/helper/index" class="value">
+				<van-icon color="#4c4c4c" size="22" name="setting-o" />
+			</navigator>
+		</view>	
+		<navigator class="item" url="product/index"><view class="title">我的产品</view><view class="value"></view><van-icon name="arrow" /></navigator>
+		<view class="item"><view class="title">客户信息</view></view>
+		<view class="item"><view class="name">客户编号</view><view class="value">{{guest_info.number}}</view></view>
+		<view class="item"><view class="name">客户名称</view><view class="value">{{guest_info.title}}</view></view>
+		<view class="item"><view class="name">联系人</view><view class="value">{{guest_info.liaison}}</view></view>
+		<view class="item" bindtap="callPhone" data-phone="{{guest_info.telphone}}"><view class="name">联系电话</view><view class="value">{{guest_info.telphone}}</view><icons name="phone-o" custom-class="ml10" size="16px"/></view>
+		<view class="item" bindtap="openlocation"><view class="name">通讯地址</view><view class="value">{{guest_info.address}}</view><icons name="location-o" custom-class="ml10" size="16px" /></view>
+	</view>
+	<view class="card">
+		<view class="item"><view class="title">商务信息</view></view>
+		<view class="item"><view class="name">客户类型</view><view class="value">{{guest_info.typestext}}</view></view>
+		<view class="item"><view class="name">客户级别</view><view class="value">{{guest_info.level}}</view></view>
+		<view class="item"><view class="name">签约日期</view><view class="value">{{filter.formatDate(guest_info.sign_date,'Y/M/D')}}</view></view>
+		<view class="item" wx:if="{{!filter.isNull(guest_info.notes)}}"><view class="name">备注</view><view class="value">{{guest_info.notes}}</view></view>
+	</view>
+</block>
+<block wx:else>
+	<view class="card">
+		<van-cell size="large" title="头像" custom-class="face" url="/helper/userProfile" is-link >
+			<view class="avatar"><image src="{{user.face}}" /></view> 
+		</van-cell>
+		<van-cell size="large" title="昵称" value="{{user.nickname}}" url="/helper/userProfile" is-link />
+		<van-cell size="large" title="已绑手机" value="{{user.phone?user.phone:'未绑定手机'}}" is-link url="/helper/bindphone" />
+	</view>
+	<view class="card">
+		<button open-type="openSetting"><van-cell size="large" title="微信权限" is-link /></button>
+		<button open-type="contact"><van-cell size="large" title="客服中心" is-link /></button>
+		<button open-type="feedback"><van-cell size="large" title="意见反馈" is-link /></button>
+		<van-cell size="large" title="退出登录" bind:click="clearStorage" border="{{false}}" is-link />
+	</view>
+</block>

@@ -1,0 +1,18 @@
+<view class="card level{{item.level=='紧急'?2:(item.level=='特急'?3:'')}}">
+	<view class="sup_tag l0" wx:if="{{item.type==0}}">{{item.statetext}}</view>
+	<view class="sup_tag l1" wx:elif="{{item.type==1}}">{{item.statetext}}</view>
+	<view class="sup_tag l3" wx:elif="{{item.type==2}}">{{item.statetext}}</view>
+	<view class="sup_tag l2" wx:elif="{{item.type==3}}">{{item.statetext}}</view>
+	<view class="sup_tag l3" wx:elif="{{item.type==4}}">{{item.statetext}}</view>
+	<view class="sup_tag" wx:elif="{{item.type==5}}">{{item.statetext}}</view>
+	<view class="item"><view class="title">{{item.create_time}}</view></view>
+	<view class="item"><view class="name">工单编号</view><view class="value">{{item.order_no}}</view></view>
+	<view class="item"><view class="name">产品名称</view><view class="value">{{item.product_name}}</view></view>
+	<view class="item"><view class="name">产品型号</view><view class="value">{{item.product_model}}</view></view>
+	<view class="item" wx:if="{{item.accept_time}}">
+		<view class="name">接单时间</view><view class="value">{{item.accept_time}}</view>
+	</view>
+	<view class="item" wx:if="{{item.sign_time}}">
+		<view class="name">服务时间</view><view class="value">{{item.sign_time}}</view>
+	</view>
+</view>

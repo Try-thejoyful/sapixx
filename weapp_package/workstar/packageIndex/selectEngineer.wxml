@@ -1,0 +1,36 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}" />
+<!-- 搜索 -->
+<van-sticky>
+	<search bind:search="onSearch" bind:input="onSearch" tip="工程师名字或电话" />
+</van-sticky>
+<view class="body" wx:if="{{lists.length>0}}">
+	<block wx:for="{{lists}}" wx:key="index" >
+		<block wx:if="{{uid == item.uid && type}}">
+			<view class="card ban">
+				<view class="item cols">
+					<images custom-class="images" width="80rpx" height="80rpx" src="{{item.user.face}}" lazy-load round/>
+					<view class="col ml10">{{item.title}}</view>
+					<view><van-icon color="rgba(0,0,0,.3)" name="passed" size="22px" /></view>
+				</view>
+				<view class="item"><view class="name">电话</view><view class="value">{{item.phone}}</view></view>
+				<view class="item"><view class="name">职位</view><view class="value">{{item.occupation}}</view></view>
+				<view class="item"><view class="name">技能</view><view class="value">{{item.about}}</view></view>
+			</view>
+		</block>
+		<block wx:else>
+			<view class="card" catchtap="selectEngineers" capture-bind:touchstart="touchstart" data-index="{{index}}">
+				<view class="item cols">
+					<images custom-class="images" width="80rpx" height="80rpx" src="{{item.user.face}}" lazy-load round/>
+					<view class="col ml10">{{item.title}}</view>
+					<view><van-icon name="{{index==touchIndex?'checked':'passed'}}" size="22px" /></view>
+				</view>
+				<view class="item"><view class="name">电话</view><view class="value">{{item.phone}}</view></view>
+				<view class="item"><view class="name">职位</view><view class="value">{{item.occupation}}</view></view>
+				<view class="item"><view class="name">技能</view><view class="value">{{item.about}}</view></view>
+			</view>
+		</block>
+	</block>
+</view>
+<empty description="暂无内容" wx:else />
+<loading show="{{loading}}" />

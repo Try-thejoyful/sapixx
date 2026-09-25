@@ -1,0 +1,25 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}"/>
+<van-sticky>
+	<search bind:search="onSearch" bind:input="onSearch" tip="输入工单号或手机试试" scan="{{true}}">
+		<picker mode="date" start="2023-01-01" end="{{end}}" bindchange="bindPickerChange" bindcancel="bindPickerCancel">
+			<icons custom-class="ml10" bindtap="showCalendar" name="calendar-o" color="#00b387" size="36" />
+		</picker>
+	</search>
+</van-sticky>
+<view class="body" wx:if="{{list.length > 0}}">
+	<block wx:if="{{is_engineer}}">
+		<navigator wx:for="{{list}}" wx:key="this" url="/packageService/task/detail?id={{item.id}}">
+			<include src="/template/taskList.wxml"/>
+		</navigator>
+	</block>
+	<block wx:else>
+		<navigator wx:for="{{list}}" wx:key="this" url="/packageUser/task/detail?id={{item.id}}">
+			<include src="/template/taskList.wxml"/>
+		</navigator>
+	</block>
+</view>
+<block wx:else >
+  <empty description="暂无工单数据" wx:if="{{!loading}}" />
+</block>
+<loading show="{{loading}}" />

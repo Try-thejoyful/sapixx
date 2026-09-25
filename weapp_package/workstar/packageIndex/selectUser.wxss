@@ -1,0 +1,4 @@
+.card{padding:0rpx 20rpx;}
+.card .cols{padding:20rpx 0rpx;border-bottom: 1px var(--weui-BG-0) solid;}
+.card .cols:last-child{border-bottom:none;}
+.card .item{padding:0px 20rpx;}

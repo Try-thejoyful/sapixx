@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "客户选择",
+  "navigationBarBackgroundColor": "#FFF",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "search": "/component/search/index"
+  }
+}

@@ -1,0 +1,40 @@
+{extend name="layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-body">
+        <form id="form" action="{:url('sale/update')}">
+            <input type="hidden" name="id" value="{$info.id}">
+            <div class="form-group">
+                <label class="form-label"><label class="form-label">销售日期:</label>
+                <input readonly class="form-input ui-date" type="text" name="sale_date" data-rule="required;date" value="{:date('Y-m-d',$info.sale_date)}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label"><label class="form-label">过保日期:</label>
+                <input readonly class="form-input ui-date" type="text" name="exp_date" data-rule="required;date" value="{:date('Y-m-d',$info.exp_date)}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">产品别名:</label>
+                <input autocomplete="off" class="form-input" type="text" name="title" data-rule="required" value="{$info.title??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">产品型号:</label>
+                <input autocomplete="off" class="form-input" type="text" name="model" data-rule="required" value="{$info.model??''}"/>
+            </div>
+            <div class="form-group">
+                <label class="form-label">产品备注:</label>
+                <textarea autocomplete="off" class="form-input h100" type="text" name="note" data-rule="required">{$info.note}</textarea>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn" primary >确定信息</button>
+            </div>
+        </form>
+    </div>
+</div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+    Do('base','form','date',()=>{
+        $('#form').isForm();
+    })
+</script>  
+{/block}

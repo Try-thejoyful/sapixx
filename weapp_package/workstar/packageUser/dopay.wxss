@@ -1,0 +1,14 @@
+.header{padding:20rpx;background:#00b387;border-radius:20rpx;margin-bottom: 20rpx;}
+.money-titel{color:#aefdd0;padding-top:20rpx;padding-left: 20rpx;}
+.money{font-size:60rpx;color: #fff;padding-left: 20rpx;padding-bottom: 20rpx;}
+.money::before{content:'￥';font-size:32rpx;}
+.money-list .name{color:#333;color: #fff;}
+.money-list .value{text-align: right;color: #fff;}
+.value-class {flex: none !important;}
+.icons{margin-top:10rpx;padding-right: 20rpx;}
+.paybtn{padding:40rpx 0rpx;}
+/* 评分 */
+.rate{height:300rpx;}
+.rate-title{text-align: center;padding:40rpx;font-size:32rpx;font-weight: 700;color:#00b387;}
+.rate{text-align: center;padding:40rpx 0rpx;}
+.ratebtn{position: absolute;bottom:40rpx;left: 40rpx;right: 40rpx;}

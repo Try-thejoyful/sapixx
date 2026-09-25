@@ -1,0 +1,53 @@
+{extend name="layout" /}
+{block name='main'}
+<div class="card">
+    <div class="card-body">
+    <form id="form" action="{:url('engineer/save')}">
+            <input type="hidden" name="id" value="{$info.id??0}" />
+            <div class="form-group">
+                <label class="form-label">绑定会员</label>
+                <div class="input-group">
+                    <select name="uid" id="uid" class="form-select h60">{if isset($info.uid)}<option value="{$info.uid}" selected>工程师</option>{/if}</select>
+                </div>
+            </div> 
+            <div class="form-group">
+                <label class="form-label">身份权限</label>
+                <select class="form-input" name="level" class="select" data-rule="required">
+                    <option value="0" {if isset($info.level) && $info.level==0}selected{/if}>工程师</option>
+                    <option value="1" {if isset($info.level) && $info.level==1}selected{/if}>派单员</option>
+                    <option value="2" {if isset($info.level) && $info.level==2}selected{/if}>审单员</option>
+                    <option value="3" {if isset($info.level) && $info.level==3}selected{/if}>管理员</option>
+                </select>
+            </div> 
+            <div class="form-group">
+                <label class="form-label">姓名</label>
+                <div class="input-group"><input class="form-input" type="text" name="title" data-rule="required" value="{$info.title??''}"/></div>
+            </div>  
+            <div class="form-group">
+                <label class="form-label">电话</label>
+                <div class="input-group"><input class="form-input" type="text" name="phone" data-rule="required|mobile" value="{$info.phone??''}"/></div>
+            </div>  
+            <div class="form-group">
+                <label class="form-label">职位:	</label>
+                <div class="input-group"><input class="form-input" type="text" name="occupation" data-rule="required" value="{$info.occupation??''}"/></div>
+            </div>  
+            <div class="form-group">
+                <label class="form-label">专业技能</label>
+                <div class="input-group"><input class="form-input" type="text" name="about" data-rule="required" value="{$info.about??''}"/></div>
+            </div>  
+            <div class="form-group">
+                <button type="submit" class="btn" primary/>确定信息</button>
+            </div>
+        </form>
+    </div>
+ </div>
+{/block}
+{block name='js'}
+<script type="text/javascript">
+Do('form','select',() => {
+    var val = {$info.uid?$placeholder|raw:'"请选择员工绑定的会员"'};
+    $('#uid').selectUser({val:val,uri:"{:url('engineer/selectUser')}"})
+    $('#form').isForm();
+});
+</script> 
+{/block}

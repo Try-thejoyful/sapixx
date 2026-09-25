@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "工单费支付",
+  "navigationBarBackgroundColor": "#ededed",
+	"navigationBarTextStyle": "black",
+  "usingComponents": {
+		"van-rate": "/vant/rate/index"
+	}
+}

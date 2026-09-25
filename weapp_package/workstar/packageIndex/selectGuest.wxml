@@ -1,0 +1,35 @@
+<wxs src="/utils/filter.wxs" module="filter" />
+<skeleton show="{{skeleton}}" />
+<!-- 搜索 -->
+<van-sticky>
+	<search bind:search="keyword" bind:input="keyword">
+		<navigator class="ml10" hover-class="none" url="/packageService/guest/edit" wx:if="{{is_engineer && level >= 1}}">
+			<van-icon name="add-o" color="#00b387" size="28" />
+		</navigator>
+	</search>
+</van-sticky>
+<!-- 列表 -->
+<view class="body" wx:if="{{list.length>0}}">
+  <view catchtap="selectGuest" capture-bind:touchstart="touchstart" class="card" wx:for="{{list}}" wx:key="index" data-index="{{index}}">
+		<view class="item cols">
+		  <images custom-class="images" width="80rpx" height="80rpx" src="{{item.user.face}}" lazy-load round/>
+			<view class="col ml10">{{item.title}}</view>
+			<view><van-icon name="{{index==touchIndex?'checked':'passed'}}" size="22px" /></view>
+		</view>
+		<view class="item"><view class="name">联系人</view><view class="value">{{item.liaison}}</view></view>
+		<view class="item">
+			<view class="name">电话</view>
+			<view class="value">{{item.telphone}}</view>
+			<icons name="phone-o" custom-class="ml10" size="16px" catchtap="callPhone" data-phone="{{item.telphone}}"	/>
+		</view>
+		<view class="item" >
+			<view class="name">地址</view>
+			<view class="value">{{item.address}}</view>
+			<icons name="location-o" custom-class="ml10" size="16px" catchtap="openlocation" data-index="{{index}}"/>
+		</view>
+		<view class="item"><view class="name">等级</view><view class="value">{{item.level}}</view></view>
+		<view class="item"><view class="name">类型</view><view class="value">{{item.typestext}}</view></view>
+  </view>
+</view>
+<empty description="暂无内容" wx:else />
+<loading show="{{loading}}" />

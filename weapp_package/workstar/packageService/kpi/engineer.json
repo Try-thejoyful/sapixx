@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "绩效管理",
+  "usingComponents": {
+		"van-sticky": "/vant/sticky/index"
+	}
+}

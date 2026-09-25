@@ -1,0 +1,9 @@
+.tabs{--tabs-nav-background-color:#00b387;--tab-text-color:#fff;--tab-active-text-color:#FFF}
+.task-tabs{--tabs-nav-background-color:#fff;--tab-text-color:#00b387;--tab-active-text-color:#00b387;}
+.weui-flex{text-align: center;}
+.weui-flex .weui-flex__item{padding: 20rpx 0rpx;line-height:50rpx;}
+.weui-flex .amount{color:var(--weui-BRAND);font-size: 32 rpx;font-weight: 700;}
+.weui-flex .title{color:var(--weui-FG-1);font-size: 28rpx;}
+.tasklist{margin-top: 44px;}
+.guest{padding:20rpx 20rpx;background-color: #333;background-color:rgba(0,0,0,.02);}
+.images{vertical-align: middle;}
