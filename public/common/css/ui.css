@@ -81,7 +81,7 @@ body::-webkit-scrollbar-thumb:hover{background-color:var(--gray-5)}
 .table.table-auto{table-layout: auto;}
 .table.table-hover tbody tr:hover{background:var(--gray-1);}
 .table td,.table th{border-bottom:1px solid var(--gray-2);padding:8px;position:relative;overflow: hidden;word-break:break-all;word-wrap:break-word;white-space: nowrap;text-overflow: ellipsis;vertical-align: middle;}
-.table.table-space td,.table.table-space th{white-space: normal;}
+.table.table-space td,.table.table-space th,.table td.td-space,.table th.td-space{white-space: normal;}
 .table thead th{background-color: var(--gray-1);font-weight:600;line-height: 1.5715;text-align: left;border-bottom-width:1px}
 .table.table-striped tbody tr:nth-of-type(odd){background:var(--gray-1)}
 .table.table-border{border-bottom: 0px;}
@@ -427,7 +427,7 @@ input.disabled+.form-icon,input:disabled+.form-icon{background:var(--gray-2);col
 .list.list-lg .list-item{padding: 8px 0px;}
 .list.list-xl .list-item{padding: 12px 0px;}
 /* 头像 */
-.avatar{border: 2px solid var(--color-white);background:var(--blue-6);border-radius:50%;color:var(--gray-3);display:inline-block;font-size:12px;font-weight:300;height:20px;width:20px;position:relative;vertical-align:middle;overflow: hidden;}
+.avatar{border: 2px solid var(--color-white);background:var(--blue-6);border-radius:50%;color:var(--gray-3);display:inline-block;font-size:12px;font-weight:300;height:20px;width:20px;position:relative;vertical-align:middle;overflow: visible;}
 .avatar.offline{background:var(--gray-6);}
 .avatar.online{background:var(--green-6)}
 .avatar.busy{background:var(--red-6)}
@@ -436,8 +436,8 @@ input.disabled+.form-icon,input:disabled+.form-icon{background:var(--gray-2);col
 .avatar.avatar-sm{font-size:12px;height:16px;width:16px}
 .avatar.avatar-lg{font-size:16px;height:32px;width:32px}
 .avatar.avatar-xl{font-size:18px;height:44px;width:44px}
-.avatar img{border-radius:50%;height:100%;position:relative;width:100%;overflow:visible;z-index:1;}
-.avatar .avatar-icon,.avatar .avatar-presence{background:#fff;bottom:14.64%;height:50%;position:absolute;right:14.64%;transform:translate(50%,50%);width:50%;z-index:2}
+.avatar img{border-radius:50%;height:100%;position:relative;width:100%;overflow:hidden;z-index:1;}
+.avatar .avatar-icon,.avatar .avatar-presence{background:#fff;bottom:14.64%;height:50%;position:absolute;right:14.64%;transform:translate(50%,50%);width:50%;z-index:2;o}
 .avatar .avatar-presence{background:var(--gray-4);border-radius:50%;box-shadow:0 0 0 2px #fff;height:.5em;width:.5em}
 .avatar .avatar-presence.online{background:var(--green-4)}
 .avatar .avatar-presence.busy{background:var(--red-6)}
@@ -664,7 +664,7 @@ h1,h2,h3,h4,h5,h6{color:inherit;font-weight:500!important;}
 .opacity-xl{opacity: 0.3;}
 .opacity-full{opacity: 0;}
 /* 插件 */
-.widget-price::before,.widget-money::after,.widget-coins::after,.widget-points::after,.widget-dot::after,.widget-star::after,.widget-ren::after,.widget-ci::after,.widget-ge::after,.widget-g::after,.widget-kg::after,.widget-hundred::after,.widget-thousand::after,.widget-order::after{font-size:12px;color:var(--gray-5);padding-right:2px;}
+.widget-price::before,.widget-money::after,.widget-coins::after,.widget-points::after,.widget-dot::after,.widget-star::after,.widget-ren::after,.widget-ci::after,.widget-ge::after,.widget-g::after,.widget-kg::after,.widget-hundred::after,.widget-thousand::after,.widget-order::after{font-size:12px;color:var(--gray-5);padding:0px 2px;}
 .widget-price::before{content:'￥';}
 .widget-money::after{content:'元';}
 .widget-coins::after{content:'币';}

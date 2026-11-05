@@ -6,7 +6,7 @@
       format: function (data) {
         if (!data.id) return data.text;
         return '<div class="tile tile-centered">'
-        +'<div class="tile-icon"><img class="w40 rounded img-responsive" src="' + data.as_face + '"></div>'
+        +'<div class="tile-icon"><div class="avatar none avatar-xl"><img class="img-fit-cover" src="' + data.as_face + '"></div></div>'
         +'<div class="tile-content"><div class="tile-title">' + data.as_nickname + ' </div><div class="tile-subtitle text-tiny"><i class="icon bi-phone"></i>' + data.as_phone + '</div></div>'
         +'</div>'
       }
