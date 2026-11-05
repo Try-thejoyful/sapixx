@@ -6,14 +6,14 @@
  * @author pillar<ltmn@qq.com>
  * 后台管理切换Session事件
  */
+
 declare(strict_types=1);
 
 namespace base\service;
-
-use think\facade\Session;
-use think\facade\Request;
 use base\model\SystemApp;
 use code\Code;
+use think\facade\Request;
+use think\facade\Session;
 
 class CheckAdmin
 {
@@ -59,10 +59,10 @@ class CheckAdmin
         return false;
     }
 
-
     /**
      * 登录后台管理Session
-     * @access public
+     * @param object $param 管理员对象
+     * @return void
      */
     public function setLogin($param)
     {
@@ -70,7 +70,7 @@ class CheckAdmin
             'username'        => $param->username,
             'last_login_time' => $param->last_login_time,
             'last_login_ip'   => $param->last_login_ip,
-            'id'              => $param->id
+            'id'              => $param->id,
         ];
         Session::set($this->admin_session, Code::en(json_encode($data), $this->admin_key));
         Session::save();
@@ -97,9 +97,9 @@ class CheckAdmin
         if (Session::has($this->app_session)) {
             $app = Code::de(Session::get($this->app_session), $this->app_session_key);
             if ($app) {
-                $app  = json_decode($app);
+                $app = json_decode($app);
                 $rel = SystemApp::where(['id' => $app->appid])->find();
-                if($rel && $param) {
+                if ($rel && $param) {
                     return $rel->getAttr($param);
                 }
                 return $rel;
@@ -110,7 +110,8 @@ class CheckAdmin
 
     /**
      * 设置管理应用信息
-     * @access public
+     * @param object $param 应用对象
+     * @return void
      */
     public function setApp($param)
     {
@@ -120,7 +121,7 @@ class CheckAdmin
 
     /**
      * 退出后台管理Session
-     * @access public
+     * @return void
      */
     public function clearApp()
     {

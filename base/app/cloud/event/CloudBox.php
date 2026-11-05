@@ -7,6 +7,8 @@
  * @link https://www.sapixx.com
  * 应用事件
  */
+declare(strict_types=1);
+
 
 namespace base\app\cloud\event;
 

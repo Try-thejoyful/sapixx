@@ -16,6 +16,7 @@ use Overtrue\EasySms\Contracts\PhoneNumberInterface;
 use Overtrue\EasySms\Exceptions\GatewayErrorException;
 use Overtrue\EasySms\Support\Config;
 use Overtrue\EasySms\Traits\HasHttpRequest;
+use Psr\Http\Message\ResponseInterface;
 
 /**
  * Class YidongmasblackGateway.
@@ -34,7 +35,7 @@ class YidongmasblackGateway extends Gateway
     public const ENDPOINT_METHOD = 'send';
 
     /**
-     * @return \Psr\Http\Message\ResponseInterface|array|string
+     * @return ResponseInterface|array|string
      *
      * @throws GatewayErrorException
      */
@@ -48,7 +49,7 @@ class YidongmasblackGateway extends Gateway
         $params['content'] = $message->getContent();
         $result = $this->postJson(self::ENDPOINT_URL, $this->generateContent($params));
 
-        if ('true' != $result['success']) {
+        if ($result['success'] != 'true') {
             throw new GatewayErrorException($result['success'], $result['rspcod'], $result);
         }
 
@@ -58,8 +59,7 @@ class YidongmasblackGateway extends Gateway
     /**
      * Generate Content.
      *
-     * @param array $params
-     *
+     * @param  array  $params
      * @return string
      */
     protected function generateContent($params)

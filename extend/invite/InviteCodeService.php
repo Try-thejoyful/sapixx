@@ -10,7 +10,8 @@ namespace invite;
 
 class InviteCodeService{
 
-    protected $key,$num;
+    protected string $key;
+    protected int $num;
 
     public function __construct()
     {

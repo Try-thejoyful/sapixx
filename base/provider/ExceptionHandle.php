@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -7,6 +8,8 @@
  *
  * 异常接管
  */
+
+declare(strict_types=1);
 
 namespace base\provider;
 
@@ -70,7 +73,7 @@ class ExceptionHandle extends Handle
             return enjson(403, $e->getMessage());
         }
 
-        View::assign(['message' => $e->getMessage(),'title' => '友情提示', 'code' => self::HTTP_SUCCESS]);
+        View::assign(['message' => $e->getMessage(), 'title' => '友情提示', 'code' => self::HTTP_SUCCESS]);
         return parent::render($request, $e);
     }
 }

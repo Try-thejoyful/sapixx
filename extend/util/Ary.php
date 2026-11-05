@@ -63,6 +63,8 @@ class Ary
     
     /**
      * 重建多维数组的索引
+     * @param array $array 要处理的数组
+     * @return array
      */
     public static function reform_keys($array){
         if(!is_array($array)){
@@ -78,7 +80,8 @@ class Ary
 
     /**
      * 删除数组中指定键值
-     * @param  array $arr  要删除的数组
+     * @param  string $values 要删除的键值
+     * @param  array $ary  要删除的数组 
      * @return array
      */
     public static function array_values_unset(string $values, array $ary)
@@ -158,11 +161,11 @@ class Ary
     
     /**
      * array_int 参数强制转换为整形
-     * @param  string|array $array  要强制转换的参数是字符串1,2,3还是数组[1,2,3]
+     * @param  string|array $ids  要强制转换的参数是字符串1,2,3还是数组[1,2,3]
      * @param  bool         $is_ary 返回是字符串1,2,3还是数组[1,2,3]
      * @return string|array
      */
-    public static function array_int($ids, $is_ary = false)
+    public static function array_int(string|array $ids, $is_ary = false)
     {
         if (empty($ids)) {
             return $is_ary ? [] : '';

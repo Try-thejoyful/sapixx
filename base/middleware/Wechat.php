@@ -6,28 +6,31 @@
  * @author pillar<ltmn@qq.com>
  * 微信公众号中间件
  */
+declare (strict_types = 1);
 
 namespace base\middleware;
-
+use base\model\SystemAppsClient;
 use think\App;
 use think\facade\View;
-use base\model\SystemAppsClient;
 
-class Wechat
-{
+class Wechat {
     /** @var App */
     protected $app;
 
-    public function __construct(App $app)
-    {
-        $this->app  = $app;
+    public function __construct(App $app) {
+        $this->app = $app;
     }
 
-    public function handle($request, \Closure $next)
-    {
+    /**
+     * 微信公众号权限判断
+     * @param \think\Request $request 请求
+     * @param \Closure $next 下一个中间件
+     * @return mixed
+     */
+    public function handle($request, \Closure $next) {
         //读取站点信息
         $client = $request->client ?: self::getApps();
-        if(empty($client)) {
+        if (empty($client)) {
             abort(404, '访问应用不存在或未开通服务');
         }
 
@@ -35,10 +38,10 @@ class Wechat
         $request->client  = $client;
         $request->apps    = $client->apps;
         $request->app     = $client->app;
-        $request->config  = (object)$this->app->config->get('config');
-        $request->configs = (object)$this->app->config->get('version');
+        $request->config  = (object) $this->app->config->get('config');
+        $request->configs = (object) $this->app->config->get('version');
         $request->web     = $request->config->site;
-        $request->user    = self::getUser();  //登录用户
+        $request->user    = self::getUser(); //登录用户
 
         //赋值到模版使用
         View::assign([
@@ -46,7 +49,7 @@ class Wechat
             'user'    => $request->user,
             'apps'    => $request->apps,
             'app'     => $request->app,
-            'configs' => (array)$request->configs
+            'configs' => (array) $request->configs,
         ]);
 
         return $next($request);
@@ -56,32 +59,29 @@ class Wechat
      * 读取登录用户
      * @return bool|object
      */
-    protected function getUser()
-    {
+    protected function getUser() {
         //记录邀请码
-        $invite = $this->app->request->param('invite/s',null);
-        if($invite){
-            session('invite',$invite);
+        $invite = $this->app->request->param('invite/s', null);
+        if ($invite) {
+            session('invite', $invite);
         }
         //获取登录用户信息
-        return $this->app->user->getLogin($this->app->request->param('token/s',''));
+        return $this->app->user->getLogin($this->app->request->param('token/s', ''));
     }
 
     /**
      * 读取应用信息
      * @return bool|object
      */
-    protected function getApps()
-    {
+    protected function getApps() {
         $client_id = $this->app->request->param('get/s');
-        if (empty($client_id) || !preg_match('/^([a-zA-Z0-9]){6}$/', $client_id)) {
+        if (empty($client_id) || ! preg_match('/^([a-zA-Z0-9]){6}$/', $client_id)) {
             return false;
         }
         return SystemAppsClient::where(['id' => idcode($client_id)])->cache(true)->find();
     }
 
-    public function end(\think\Response $response)
-    {
+    public function end(\think\Response $response) {
         // 回调行为
     }
 }

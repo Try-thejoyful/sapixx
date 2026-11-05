@@ -6,6 +6,8 @@
  * @link https://www.sapixx.com
  * @todo 用户登录
  */
+declare(strict_types=1);
+
 
 namespace base\app\apis\service;
 

@@ -5,6 +5,8 @@
  * @link https://www.sapixx.com
  * 小程序公共验证
  */
+declare(strict_types=1);
+
 namespace base\app\apis\validate;
 use think\Validate;
 

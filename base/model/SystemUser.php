@@ -6,18 +6,18 @@
  * @author pillar<ltmn@qq.com>
  * 用户表
  */
+declare (strict_types = 1);
+
 namespace base\model;
 use base\BaseModel;
 use invite\Invite;
 use think\Request;
 
-class SystemUser extends BaseModel
-{
+class SystemUser extends BaseModel {
     /**
      * 关联多端帐号
      */
-    public function client()
-    {
+    public function client() {
         return $this->hasOne('SystemUserRuid', 'uid');
     }
 
@@ -25,8 +25,7 @@ class SystemUser extends BaseModel
      * 更新服务ID邀请码
      * @param object $data
      */
-    public static function onAfterInsert($data)
-    {
+    public static function onAfterInsert($data) {
         $data->invite_code = Invite::enCode($data->id);
         $data->save();
         try {
@@ -41,9 +40,8 @@ class SystemUser extends BaseModel
      * @param object $query
      * @param string $value
      */
-    public function searchKeywordAttr($query, $value)
-    {
-        if (!empty($value)) {
+    public function searchKeywordAttr($query, $value) {
+        if (! empty($value)) {
             if (validate()->isMobile($value)) {
                 $query->where('phone', '=', $value);
             } else {
@@ -52,21 +50,33 @@ class SystemUser extends BaseModel
         }
     }
 
-    //用户头像
-    public function getAsFaceAttr($value, $data)
-    {
+    /**
+     * 获取后转换用户头像
+     * @param string $value 头像
+     * @param array $data 数据
+     * @return string 头像
+     */
+    public function getAsFaceAttr($value, $data) {
         return $data['face'] ?: DOMAIN . 'common/img/nickname.png';
     }
 
-    //用户昵称
-    public function getAsNicknameAttr($value, $data)
-    {
+    /**
+     * 获取后转换用户昵称
+     * @param string $value 昵称
+     * @param array $data 数据  
+     * @return string 昵称
+     */
+    public function getAsNicknameAttr($value, $data) {
         return $data['nickname'] ?: '匿名';
     }
 
-    //绑定手机号别名
-    public function getAsPhoneAttr($value, $data)
-    {
+    /**
+     * 获取后转换用户绑定手机号别名
+     * @param string $value 手机号
+     * @param array $data 数据  
+     * @return string 手机号
+     */
+    public function getAsPhoneAttr($value, $data) {
         return $data['phone'] ?: '未绑定';
     }
 }

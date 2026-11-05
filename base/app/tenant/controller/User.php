@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 会员管理
  */
+declare(strict_types=1);
+
 
 namespace base\app\tenant\controller;
 
@@ -209,6 +211,10 @@ class User extends Common
             if ($uid == $invite) {
                 return enjson(403, '当前关系禁止改变');
             }
+            //不能移动到自己的下级(会造成关系链成环,进而出现"自己给自己发佣金")
+            if (SystemUserRelation::where(['uid' => $invite, 'parent_id' => $uid])->count() > 0) {
+                return enjson(403, '不能移动到自己的下级,请重新选择上级');
+            }
             $rel = SystemUser::where(['id' => $uid])->apps()->find();
             if (!$rel) {
                 return enjson(403, '未找到要操作的用户');
@@ -219,6 +225,7 @@ class User extends Common
             }
             //重置全部伞下关系
             SystemUserRelation::where(['uid' => $uid])->delete();
+            $sub_uid = [];
             if (SystemUserRelation::addLayer($uid, $invite)) {
                 $sub_layer = SystemUserRelation::where(['parent_id' => $uid])->field('uid')->order('layer asc')->select();
                 if (!$sub_layer->isEmpty()) {
@@ -231,6 +238,8 @@ class User extends Common
                         SystemUserRelation::addLayer($value->uid, $value->parent_id);
                     }
                 }
+                //移动完成后清理历史遗留的脏数据,并重建连续层级
+                SystemUserRelation::clearDirty(array_merge([$uid], $sub_uid));
                 return enjson(200);
             }
             return enjson(403, '关系重排失败');

@@ -6,15 +6,15 @@
  * @author pillar<ltmn@qq.com>
  * jwt认证与加密解密工具
  */
+
 declare(strict_types=1);
 
 namespace base\service;
-
-use think\Request;
-use think\facade\Config;
-use Firebase\JWT\JWT;
-use Firebase\JWT\Key;
 use code\Code;
+use Firebase\JWT\JWT as JwtClass;
+use Firebase\JWT\Key;
+use think\facade\Config;
+use think\Request;
 
 /**
  * jwt加解密
@@ -34,23 +34,23 @@ class CheckJwt
 
     public function __construct(Request $request)
     {
-        self::$config = Config::get('api');
+        self::$config  = Config::get('api');
         $this->request = $request;
     }
 
     /** 加密
-     * @param $jwt object|array 要加密的Data对象
+     * @param mixed $jwt 要加密的Data对象
      * @return mixed 已编码的json token字符串
      * @throws \think\Exception 读取配置失败时
      */
     public static function enJwt($jwt)
     {
         try {
-            return Jwt::encode([
+            return JwtClass::encode([
                 'data' => self::enToken($jwt),
-                'iat' => time(),
-                'exp' => time() + self::$config['jwt_logout_time'] ?? 604800,  //604800 = 7天
-                'nbf' => time() - self::$config['jwt_logout_time'] ?? 604800
+                'iat'  => time(),
+                'exp'  => time() + self::$config['jwt_logout_time'] ?? 604800, //604800 = 7天
+                'nbf'  => time() - self::$config['jwt_logout_time'] ?? 604800,
             ], self::$config['jwt_secret_key'], self::$config['jwt_algorithm']);
         } catch (\Exception $e) {
             return false;
@@ -58,14 +58,14 @@ class CheckJwt
     }
 
     /**
-     * @param $jwt 已编码的json web token字符串
-     * @return bool object|boolean 签名认证通过时，代表JWT加密的Data的对象;解码或签名认证失败时false
+     * @param mixed $jwt 已编码的json web token字符串
+     * @return mixed 签名认证通过时，代表JWT加密的Data的对象;解码或签名认证失败时false
      * @throws \think\Exception 读取配置失败时
      */
     public static function deJwt($jwt)
     {
         try {
-            $jwt = (array) Jwt::decode($jwt, new Key(self::$config['jwt_secret_key'], self::$config['jwt_algorithm']));
+            $jwt = (array) JwtClass::decode($jwt, new Key(self::$config['jwt_secret_key'], self::$config['jwt_algorithm']));
             return self::deToken($jwt['data']);
         } catch (\Exception $e) {
             return false;
@@ -102,8 +102,9 @@ class CheckJwt
 
     /**
      * makeSign 生成签名
-     * @param $data
-     * @param string $signType
+     * @param array $data 数据数组
+     * @param string $signType 签名类型
+     * @param string $key 密钥
      * @return string
      */
     public static function makeSign(array $data, $key, $signType = 'HMAC-SHA256')
@@ -127,7 +128,7 @@ class CheckJwt
     {
         $buff = "";
         foreach ($data as $k => $v) {
-            if ($k != "sign" && $v !== "null" && $v !== "" && !is_null($v) && !is_array($v)) {
+            if ($k != "sign" && $v !== "null" && $v !== "" && ! is_null($v) && ! is_array($v)) {
                 $buff .= $k . "=" . $v . "&";
             }
         }

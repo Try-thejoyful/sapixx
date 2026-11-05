@@ -1,5 +1,4 @@
 <?php
-
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -8,21 +7,19 @@
  * API访问全局入口控制
  */
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 namespace base\constant;
-
-use think\App;
-use think\facade\Config;
-use filter\Filter;
 use base\model\SystemAppsClient;
 use base\model\SystemPlugin;
+use filter\Filter;
+use think\App;
+use think\facade\Config;
 
 /**
  * API解析到指定的应用
  */
-class InitRoute
-{
+class InitRoute {
     /** @var App */
     protected $app;
 
@@ -56,14 +53,13 @@ class InitRoute
      */
     protected $version;
 
-    public function __construct(App $app)
-    {
-        $this->app     = $app;
-        $this->path    = $this->app->request->pathinfo();
-        $pathinfo      = explode('/', $this->path);
-        $this->import  = trim(strtolower(current($pathinfo)));
-        $this->version = trim(strtolower(next($pathinfo) ?: ''));
-        $this->name    = trim(strtolower(next($pathinfo) ?: ''));
+    public function __construct(App $app) {
+        $this->app                  = $app;
+        $this->path                 = $this->app->request->pathinfo();
+        $pathinfo                   = explode('/', $this->path);
+        $this->import               = trim(strtolower(current($pathinfo)));
+        $this->version              = trim(strtolower(next($pathinfo) ?: ''));
+        $this->name                 = trim(strtolower(next($pathinfo) ?: ''));
         $this->app->request->import = $this->import;
     }
 
@@ -71,23 +67,22 @@ class InitRoute
      * 多应用解析
      * @access public
      */
-    public function handle()
-    {
+    public function handle() {
         $this->checkSystem();
         switch ($this->import) {
-            case 'api':
-                $this->setApi();
-                break;
-            case 'plugin':
-                $this->setPlugin();
-                break;
-            case 'web':
-                $this->setWeb();
-                break;
-            default:
-                $this->setDomain();
-                $this->setSystem();
-                break;
+        case 'api':
+            $this->setApi();
+            break;
+        case 'plugin':
+            $this->setPlugin();
+            break;
+        case 'web':
+            $this->setWeb();
+            break;
+        default:
+            $this->setDomain();
+            $this->setSystem();
+            break;
         }
         $this->LoadAppComposer();
     }
@@ -95,13 +90,12 @@ class InitRoute
     /**
      * 租户应用独立域名解析
      */
-    private function setDomain()
-    {
+    private function setDomain() {
         if ($this->import == 'install') {
             return;
         }
         $subDomain = Filter::filter_str($this->app->request->host(true));
-        $client = SystemAppsClient::where(['domain' => $subDomain])->cache(180)->find();
+        $client    = SystemAppsClient::where(['domain' => $subDomain])->cache(180)->find();
         if (empty($client)) {
             return;
         }
@@ -115,16 +109,15 @@ class InitRoute
      * 解析多应用API
      * @return bool
      */
-    protected function setApi(): bool
-    {
+    protected function setApi(): bool {
         //是否为应用API配置独立的访问域名
         $api_sub_domain = Config::get('api.api_sub_domain');
-        if (!empty($api_sub_domain) && $api_sub_domain != $this->app->request->domain()) {
+        if (! empty($api_sub_domain) && $api_sub_domain != $this->app->request->domain()) {
             exitjson(403, 'APIDomain Error');
         }
         $this->checkApi();
         //检查API路径
-        if (empty($this->name) || !is_dir($this->app->getBasePath() . $this->name . DS)) {
+        if (empty($this->name) || ! is_dir($this->app->getBasePath() . $this->name . DS)) {
             exitjson(404, '没有找到应用');
         }
         Config::set(['controller_layer' => 'api\\' . str_replace('.', '_', $this->version)], 'route');
@@ -136,9 +129,8 @@ class InitRoute
     /**
      * 解析WEB路径
      */
-    protected function setWeb()
-    {
-        if (empty($this->version) || !preg_match('/^([a-zA-Z0-9]){6}$/', $this->version)) {
+    protected function setWeb() {
+        if (empty($this->version) || ! preg_match('/^([a-zA-Z0-9]){6}$/', $this->version)) {
             abort(404, 'WEB路径访问错误');
         }
         $client = SystemAppsClient::where(['id' => idcode($this->version)])->cache(180)->find();
@@ -146,11 +138,11 @@ class InitRoute
             abort(404, '你访问的URL不存在');
         }
         //是否独立租户域名
-        if (!empty($client->domain)) {
+        if (! empty($client->domain)) {
             redirect('//' . $client->domain)->send() or die;
         }
         $path = PATH_APP . $client->app->appname . DS;
-        if (!is_dir($path)) {
+        if (! is_dir($path)) {
             abort(404, '未找到访问的应用');
         }
         //动态修改配置
@@ -159,7 +151,7 @@ class InitRoute
         //修改系统默认配置
         $this->app->request->setPathinfo($client->app->appname . '/' . ltrim(substr($this->path, strlen($this->import . '/' . $this->version)), '/'));
         $this->app->request->client = $client;
-        $this->composer = $client->app->appname . DS;
+        $this->composer             = $client->app->appname . DS;
         return true;
     }
 
@@ -167,11 +159,10 @@ class InitRoute
      * 解析系统API
      * @return bool
      */
-    protected function setSystem(): bool
-    {
+    protected function setSystem(): bool {
         //为每个独立应用解析独立域名
         $bind = $this->app->config->get('app.domain_bind', []);
-        if (!empty($bind)) {
+        if (! empty($bind)) {
             $subDomain = $this->app->request->subDomain();
             $domain    = $this->app->request->host(true);
             if (isset($bind[$domain])) {
@@ -188,7 +179,7 @@ class InitRoute
         //判断是否系统应用(如果是系统应用则走SAPI++系统应用目录)
         if (isset(array_flip(SYSAPP)[$appname])) {
             $appPath = PATH_SYSAPP . $appname . DS;
-            if (!is_dir($appPath)) {
+            if (! is_dir($appPath)) {
                 return true;
             }
             $this->app->http->path($appPath);
@@ -212,14 +203,13 @@ class InitRoute
      * 解析插件路径
      * @return bool
      */
-    protected function setPlugin(): bool
-    {
+    protected function setPlugin(): bool {
         $plugName = $this->version;
-        if (empty($plugName) || !preg_match('/^[a-z]+$/', $plugName)) {
+        if (empty($plugName) || ! preg_match('/^[a-z]+$/', $plugName)) {
             abort(404, '扩展请求 /' . $plugName . ' 路径不正确');
         }
         $plugPath = PATH_TOOT . 'plugin' . DS . $plugName . DS;
-        if (!is_dir($plugPath)) {
+        if (! is_dir($plugPath)) {
             abort(404, '扩展 ' . $plugName . ' 未找到');
         }
         $plugin = SystemPlugin::where(['appname' => $plugName])->cache(true)->find();
@@ -241,14 +231,12 @@ class InitRoute
         return true;
     }
 
-
     /**
      * 检查API版本规则
      * @return bool
      */
-    protected function checkApi(): bool
-    {
-        if (empty($this->version) || !preg_match('/((^([a-zA-Z]*)$)|(^v\d(\.(0|[1-9]\d?)){1,2})$)/', $this->version)) {
+    protected function checkApi(): bool {
+        if (empty($this->version) || ! preg_match('/((^([a-zA-Z]*)$)|(^v\d(\.(0|[1-9]\d?)){1,2})$)/', $this->version)) {
             exitjson(403, 'APIVersion Rules Error');
         }
         return true;
@@ -258,16 +246,15 @@ class InitRoute
      * 1、检查是否已经正常安装系统
      * 2、检查API是否配置独立域名
      */
-    private function checkSystem(): void
-    {
+    private function checkSystem(): void {
         //检查是否已经正常安装系统
-        if (!file_exists(PATH_STORAGE . DS . "install.lock")) {
+        if (! file_exists(PATH_STORAGE . DS . "install.lock")) {
             Config::set(['default_app' => 'install'], 'app');
             $this->import = 'install';
         } else {
             //检查API是否配置独立域名(如果访问)
             $api_sub_domain = Config::get('api.api_sub_domain');
-            if (!empty($api_sub_domain) && $api_sub_domain == $this->app->request->domain()) {
+            if (! empty($api_sub_domain) && $api_sub_domain == $this->app->request->domain()) {
                 if (empty($this->import) || $this->import != 'api' && $this->import != 'apis') {
                     exitjson(404, 'API is not found');
                 }
@@ -278,8 +265,7 @@ class InitRoute
     /**
      * 载入应用独立资源包
      */
-    private function LoadAppComposer(): void
-    {
+    private function LoadAppComposer(): void {
         $autoLoadFile = $this->app->getAppPath() . $this->composer . 'vendor' . DS . 'autoload.php';
         if (file_exists($autoLoadFile)) {
             require_once $autoLoadFile;

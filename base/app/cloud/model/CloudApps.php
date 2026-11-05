@@ -7,6 +7,8 @@
  * @link https://www.sapixx.com
  * @todo 应用盒子应用
  */
+declare(strict_types=1);
+
 namespace base\app\cloud\model;
 
 use base\BaseModel;

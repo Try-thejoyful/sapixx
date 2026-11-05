@@ -7,6 +7,8 @@
  * @link https://www.sapixx.com
  * 租户端
  */
+declare(strict_types=1);
+
 
 namespace base\app\cloud\controller;
 

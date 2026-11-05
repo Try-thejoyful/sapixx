@@ -16,8 +16,8 @@ class Sign {
      * sodium_crypto_aead_aes256gcm_decrypt >=7.2版本 
      * 去php.ini里面开启下libsodium扩展就可以，之前版本需要安装libsodium扩展，具体查看php.net
      * （ps.使用这个函数对扩展的版本也有要求哦，扩展版本 >=1.08）
-     * @param $data
-     * @param $key
+     * @param array $data 数据
+     * @param string $aesKey 加密密钥
      * @return string
      */
     public static function decryptCiphertext(array $data,string $aesKey){

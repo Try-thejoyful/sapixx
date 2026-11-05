@@ -6,10 +6,10 @@
  * @author pillar<ltmn@qq.com>
  * 用户登录支持token模式和Session两种方式
  */
+
 declare(strict_types=1);
 
 namespace base\service;
-
 use think\Request;
 use think\facade\Session;
 use base\model\SystemUser;
@@ -23,9 +23,9 @@ class CheckUser
     protected $request;
 
     /**
-    * 用户登录应用
-    * @var string
-    */
+     * 用户登录应用
+     * @var string
+     */
     protected $user_session = 'sapixx_user';
     protected $user_key     = 'sapixx_user_key';
 
@@ -36,9 +36,9 @@ class CheckUser
     public function __construct(Request $request)
     {
         $this->request  = $request;
-        if(isset($this->request->apps)) {
-            $this->user_session = uuid(4, false, $request->host(true)."user_apps_id_".$request->apps->id);
-            $this->user_key     = uuid(4, false, $request->host(true)."user_key_apps_id_".$request->apps->id);
+        if (isset($this->request->apps)) {
+            $this->user_session = uuid(4, false, $request->host(true) . "user_apps_id_" . $request->apps->id);
+            $this->user_key     = uuid(4, false, $request->host(true) . "user_key_apps_id_" . $request->apps->id);
         }
     }
 
@@ -51,7 +51,7 @@ class CheckUser
         if (Session::has($this->user_session)) {
             $uid = Code::de(Session::get($this->user_session), $this->user_key);
             if ($uid) {
-                return SystemUser::with(['client' => fn ($query) => $query->where(['client_id'=> $this->request->client->id])])->where(['id' => $uid, 'is_lock' => 0,'is_delete' => 0])->hidden(['password','safe_password'])->find();
+                return SystemUser::with(['client' => fn($query) => $query->where(['client_id' => $this->request->client->id])])->where(['id' => $uid, 'is_lock' => 0, 'is_delete' => 0])->hidden(['password', 'safe_password'])->find();
             }
         } else {
             return $this->getToken($token);
@@ -65,7 +65,7 @@ class CheckUser
     public function getUser()
     {
         $user = $this->getLogin();
-        if(!$user) {
+        if (!$user) {
             exitjson(11102);
         }
         return $user;
@@ -73,7 +73,8 @@ class CheckUser
 
     /**
      * 登录后台管理Session
-     * @access public
+     * @param mixed $id 用户ID
+     * @return void
      */
     public function setLogin($id)
     {
@@ -83,7 +84,7 @@ class CheckUser
 
     /**
      * 退出后台管理Session
-     * @access public
+     * @return void
      */
     public function clearLogin()
     {
@@ -93,10 +94,12 @@ class CheckUser
 
     /**
      * 通过token判断登录
+     * @param string $token token
+     * @return mixed 用户信息
      */
     protected function getToken(?string $token = null)
     {
-        if(empty($token)) {
+        if (empty($token)) {
             $header = $this->request->header();
             if (empty($header['sapixx-token'])) {
                 return false;
@@ -104,9 +107,9 @@ class CheckUser
             $token = $header['sapixx-token'];
         }
         $uid = app()->jwt->deJwt($token);
-        if(!$uid) {
+        if (!$uid) {
             return false;
         }
-        return SystemUser::with(['client' => fn ($query) => $query->where(['client_id'=> $this->request->client->id])])->where(['id' => $uid, 'is_lock' => 0,'is_delete' => 0])->hidden(['password','safe_password'])->find();
+        return SystemUser::with(['client' => fn($query) => $query->where(['client_id' => $this->request->client->id])])->where(['id' => $uid, 'is_lock' => 0, 'is_delete' => 0])->hidden(['password', 'safe_password'])->find();
     }
 }

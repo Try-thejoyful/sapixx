@@ -7,6 +7,8 @@
  * @author pillar<ltmn@qq.com>
  * 小程序公共接口
  */
+declare(strict_types=1);
+
 
 namespace base\app\apis\controller\common;
 

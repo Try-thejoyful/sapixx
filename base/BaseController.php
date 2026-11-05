@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -6,18 +7,19 @@
  * @author pillar<ltmn@qq.com>
  * 控制器基类
  **/
+
 declare(strict_types=1);
 
 namespace base;
 
 use think\App;
-use think\Validate;
-use think\Response;
-use think\exception\ValidateException;
 use think\exception\HttpResponseException;
+use think\exception\ValidateException;
 use think\facade\Config;
 use think\facade\Request;
 use think\facade\View;
+use think\Response;
+use think\Validate;
 
 /**
  * 控制器基础类
@@ -52,7 +54,7 @@ abstract class BaseController
      * 当前页面
      * @var integer
      */
-    protected $page  = 0;
+    protected $page = 0;
 
     /**
      * 请求的参数
@@ -61,9 +63,9 @@ abstract class BaseController
     protected $param;
 
     /**
-    * 中间件定义
-    * @var array
-    */
+     * 中间件定义
+     * @var array
+     */
     protected $middleware = [];
 
     /**
@@ -76,12 +78,12 @@ abstract class BaseController
      * 设置方法的请求类型
      * @var array
      */
-    protected $method     = [];
+    protected $method = [];
 
     /**
      * 构造方法
      * @access public
-     * @param  App
+     * @param  App $app 应用实例
      */
     public function __construct(App $app)
     {
@@ -117,7 +119,7 @@ abstract class BaseController
      */
     protected function initRequestConfig()
     {
-        $json = false!==stripos($this->request->header('content-type', ''), 'application/json');
+        $json = false !== stripos($this->request->header('content-type', ''), 'application/json');
         // 定义是否GET请求
         defined('IS_GET') or define('IS_GET', $this->request->isGet());
         // 定义是否POST请求
@@ -152,7 +154,6 @@ abstract class BaseController
         defined('URL') or define('URL', APP_NAME . '/' . strtolower($this->request->controller() . '/' . $this->request->action()));
     }
 
-
     /**
      * 控制器中添加中间件
      * ————————————————————————————
@@ -162,26 +163,36 @@ abstract class BaseController
      * only('生效控制器方法1','生效控制器方法2')或->except('不生效制器方法1','不生效制器方法2');
      * ————————————————————————————
      * @param string|object $middleware
-     * @param ...$params
+     * @param array ...$params
      */
     protected function middleware($middleware, ...$params)
     {
-        $options = [];
+        $options            = [];
         $this->middleware[] = [
             'middleware' => [$middleware, $params],
             'options'    => &$options,
         ];
-        return new class ($options) {
-            protected $options;
+        return new class($options) {
+            protected array $options;
             public function __construct(array &$options)
             {
                 $this->options = &$options;
             }
+            /**
+             * 仅生效指定方法
+             * @param string|array $methods
+             * @return $this
+             */
             public function only($methods)
             {
                 $this->options['only'] = is_array($methods) ? $methods : func_get_args();
                 return $this;
             }
+            /**
+             * 排除指定方法
+             * @param string|array $methods
+             * @return $this
+             */
             public function except($methods)
             {
                 $this->options['except'] = is_array($methods) ? $methods : func_get_args();
@@ -195,21 +206,21 @@ abstract class BaseController
      */
     protected function middlewares()
     {
-        if(!empty($this->middlewares)) {
+        if (! empty($this->middlewares)) {
             $this->middleware = array_merge($this->middleware, $this->middlewares);
         }
     }
 
     /**
-      * 强制验证当前访问的控制器方法method
-      */
+     * 强制验证当前访问的控制器方法method
+     */
     private function checkMethodRules(): void
     {
-        if(empty($this->method) && !is_array($this->method)) {
+        if (empty($this->method) && ! is_array($this->method)) {
             return;
         }
         $action = strtolower($this->request->action());
-        if (!isset($this->method[$action])) {
+        if (! isset($this->method[$action])) {
             return;
         }
         $method = strtoupper($this->method[$action]);
@@ -238,20 +249,18 @@ abstract class BaseController
      * @access protected
      * @param mixed  $msg    提示信息
      * @param string $url    跳转的 URL 地址
-     * @param mixed  $data   返回的数据
-     * @param int    $wait   跳转等待时间
-     * @param array  $header 发送的 Header 信息
+     * @param mixed  $title  标题
      * @throws HttpResponseException
      */
-    protected function success(string $msg = '操作成功', string $title ='操作成功', ?string $url = null)
+    protected function success(string $msg = '操作成功', string $title = '操作成功', ?string $url = null)
     {
         if (empty($url)) {
             $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
-        } elseif (!str_contains($url, '://') && !str_starts_with($url, '/')) {
-            $url = (string)url($url);
+        } elseif (! str_contains($url, '://') && ! str_starts_with($url, '/')) {
+            $url = (string) url($url);
         }
-        $type = $this->getResponseType();
-        $result = ['code' => 200, 'message'  => $msg, 'msg'  => $msg,'title'  => $title,'url'  => $url];
+        $type   = $this->getResponseType();
+        $result = ['code' => 200, 'message' => $msg, 'msg' => $msg, 'title' => $title, 'url' => $url];
         if ('html' == strtolower($type)) {
             $result = View::layout(false)->fetch(Config::get('app.return_tmpl'), $result);
         }
@@ -263,21 +272,19 @@ abstract class BaseController
      * 操作错误跳转的快捷方法
      * @access protected
      * @param mixed  $msg    提示信息
+     * @param mixed  $title  标题
      * @param string $url    跳转的 URL 地址
-     * @param mixed  $data   返回的数据
-     * @param int    $wait   跳转等待时间
-     * @param array  $header 发送的 Header 信息
      * @throws HttpResponseException
      */
-    protected function error($msg = '操作失败', string $title ='操作失败', ?string $url = null)
+    protected function error($msg = '操作失败', string $title = '操作失败', ?string $url = null)
     {
         if (empty($url)) {
             $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
-        } elseif (!str_contains($url, '://') && !str_starts_with($url, '/')) {
-            $url = (string)url($url);
+        } elseif (! str_contains($url, '://') && ! str_starts_with($url, '/')) {
+            $url = (string) url($url);
         }
-        $type = $this->getResponseType();
-        $result = ['code' => 404, 'message'  => $msg, 'msg'  => $msg,'title'  => $title,'url'  => $url];
+        $type   = $this->getResponseType();
+        $result = ['code' => 404, 'message' => $msg, 'msg' => $msg, 'title' => $title, 'url' => $url];
         if ('html' == strtolower($type)) {
             $result = View::layout(false)->fetch(Config::get('app.return_tmpl'), $result);
         }
@@ -292,18 +299,17 @@ abstract class BaseController
      * @param string $url    跳转的 URL 地址
      * @param mixed  $data   返回的数据
      * @param int    $wait   跳转等待时间
-     * @param array  $header 发送的 Header 信息
      * @throws HttpResponseException
      */
     protected function jump($msg = '操作失败', ?string $url = null, $data = [], $wait = 3)
     {
         if (empty($url)) {
             $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
-        } elseif (!str_contains($url, '://') && !str_starts_with($url, '/')) {
-            $url = (string)url($url);
+        } elseif (! str_contains($url, '://') && ! str_starts_with($url, '/')) {
+            $url = (string) url($url);
         }
         $type   = $this->getResponseType();
-        $result = ['code' => 302,'message' => $msg,'msg'  => $msg,'data' => $data,'url'  => $url,'wait' => $wait];
+        $result = ['code' => 302, 'message' => $msg, 'msg' => $msg, 'data' => $data, 'url' => $url, 'wait' => $wait];
         if ('html' == strtolower($type)) {
             $result = View::layout(false)->fetch(Config::get('app.jump_tmpl'), $result);
         }
@@ -328,11 +334,11 @@ abstract class BaseController
             $validates->rule($validate);
         } else {
             if (str_contains($validate, '.')) {
-                [$validate,$scene] = explode('.', $validate);
+                [$validate, $scene] = explode('.', $validate);
             }
-            $class = str_contains($validate, '\\') ? $validate : $this->app->parseClass('validate', $validate);
+            $class     = str_contains($validate, '\\') ? $validate : $this->app->parseClass('validate', $validate);
             $validates = new $class();
-            if (!empty($scene)) {
+            if (! empty($scene)) {
                 $validates->scene($scene);
             }
         }
@@ -361,6 +367,6 @@ abstract class BaseController
      */
     public function __call($method, $args)
     {
-        abort(404, '未找到你请求的URL "'.$method.'" 页面资源');
+        abort(404, '未找到你请求的URL "' . $method . '" 页面资源');
     }
 }

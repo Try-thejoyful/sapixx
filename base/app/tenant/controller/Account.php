@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 帐号管理
  */
+declare(strict_types=1);
+
 namespace base\app\tenant\controller;
 use base\model\SystemTenant;
 use base\model\SystemTenantApps;

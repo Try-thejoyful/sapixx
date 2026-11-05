@@ -1,5 +1,4 @@
 <?php
-
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -8,52 +7,48 @@
  * 系统服务引入
  */
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 namespace base\constant;
-
-use think\Service;
-use think\Request;
-use base\service\Configs;
 use base\service\CheckAdmin;
+use base\service\CheckJwt;
 use base\service\CheckTenant;
 use base\service\CheckUser;
-use base\service\CheckJwt;
+use base\service\Configs;
+use think\Request;
+use think\Service;
 use util\Dir;
 
 /**
  * 微信应用基础服务
  */
-class InitService extends Service
-{
+class InitService extends Service {
     //快速绑定
     public $bind = [
         'admin'   => CheckAdmin::class,
         'tenant'  => CheckTenant::class,
         'user'    => CheckUser::class,
         'jwt'     => CheckJwt::class,
-        'configs' => Configs::class
+        'configs' => Configs::class,
     ];
 
     /**
      * 注册服务到容器中
      */
-    public function register()
-    {
+    public function register() {
         //$this->app->bind('系统服务名称',类名::class);
     }
 
     /**
      * 启动服务
      */
-    public function boot(Request $request)
-    {
+    public function boot(Request $request) {
         if ($request->isCli()) {
-            $commands = [];
+            $commands        = [];
             $loadConfigFiles = function ($basePath) use (&$commands) {
                 try {
                     $dirs = Dir::getDir($basePath, FORBIDEN);
-                    if (!is_array($dirs)) {
+                    if (! is_array($dirs)) {
                         $this->app->log->warning("Path[base/constant/InitService] Dir::getDir returned non-array for path: {$basePath}");
                         return;
                     }
@@ -78,7 +73,7 @@ class InitService extends Service
             $loadConfigFiles(PATH_SYSAPP);
             // 扩展
             $loadConfigFiles(PATH_PLUGIN);
-            if (!empty($commands)) {
+            if (! empty($commands)) {
                 $this->commands($commands);
             }
         }

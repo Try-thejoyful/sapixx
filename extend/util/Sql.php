@@ -37,11 +37,11 @@ class Sql {
 
     /**
      * 读取sql文件为数组
-     * @param $sqlFile sql 文件路径
+     * @param string $sqlFile sql 文件路径
      * @param string $prefix 添加表前缀
      * @return array|bool
      */
-    public static function sqlAarray($sqlFile,$prefix = ''){
+    public static function sqlAarray(string $sqlFile,string $prefix = ''){
         if (file_exists($sqlFile)) {
             $sql = file_get_contents($sqlFile);
             $str = preg_replace('/(--.*)|(\/\*(.|\s)*?\*\/)|(\n)/', '',$sql);

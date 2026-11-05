@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 小程序统一接管
  */
+declare(strict_types=1);
+
 
 namespace base\app\admin\validate;
 

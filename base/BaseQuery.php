@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -7,6 +8,8 @@
  * 数据库查询
  */
 
+declare(strict_types=1);
+
 namespace base;
 
 use think\db\Query;
@@ -14,7 +17,7 @@ use think\Request;
 
 class BaseQuery extends  Query
 {
-   
+
     /**
      * 小程序查询条件
      * @param integer $apps_id
@@ -22,7 +25,7 @@ class BaseQuery extends  Query
      */
     public function apps(int $apps_id = 0)
     {
-      return invoke(fn (Request $request) => $this->where('apps_id', $apps_id ?: ($request->apps->id ?? 0)));
+        return invoke(fn(Request $request) => $this->where('apps_id', $apps_id ?: ($request->apps->id ?? 0)));
     }
 
     /**
@@ -32,7 +35,7 @@ class BaseQuery extends  Query
      */
     public function tenant(int $tenant_id = 0)
     {
-        return invoke(fn (Request $request) => $this->where('tenant_id', $tenant_id ?: ($request->tenant->id ?? 0)));
+        return invoke(fn(Request $request) => $this->where('tenant_id', $tenant_id ?: ($request->tenant->id ?? 0)));
     }
 
     /**
@@ -42,7 +45,7 @@ class BaseQuery extends  Query
      */
     public function uid(int $uid = 0)
     {
-        return invoke(fn (Request $request) => $this->where('uid', $uid ?: ($request->user->id ?? 0)));
+        return invoke(fn(Request $request) => $this->where('uid', $uid ?: ($request->user->id ?? 0)));
     }
 
     /**
@@ -65,7 +68,6 @@ class BaseQuery extends  Query
      */
     public function lbs($lng = 0, $lat = 0, $km = 2)
     {
-        return $this->whereRaw('latitude > '.$lat.'-'.$km.' and latitude < '.$lat.'+'.$km.' and longitude > '.$lng.'-'.$km.' and longitude < '.$lng.'+'.$km)->orderRaw('ACOS(SIN(('.$lat.' * 3.1415) / 180 ) *SIN((latitude * 3.1415) / 180 ) +COS(('.$lat.' * 3.1415) / 180 ) * COS((latitude * 3.1415) / 180 ) *COS(('.$lng.'* 3.1415) / 180 - (longitude * 3.1415) / 180 ) ) * 6380 asc');
+        return $this->whereRaw('latitude > ' . $lat . '-' . $km . ' and latitude < ' . $lat . '+' . $km . ' and longitude > ' . $lng . '-' . $km . ' and longitude < ' . $lng . '+' . $km)->orderRaw('ACOS(SIN((' . $lat . ' * 3.1415) / 180 ) *SIN((latitude * 3.1415) / 180 ) +COS((' . $lat . ' * 3.1415) / 180 ) * COS((latitude * 3.1415) / 180 ) *COS((' . $lng . '* 3.1415) / 180 - (longitude * 3.1415) / 180 ) ) * 6380 asc');
     }
-
 }

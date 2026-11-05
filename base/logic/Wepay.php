@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -6,6 +7,9 @@
  * @author pillar<ltmn@qq.com>
  * 微信支付服务
  */
+
+declare(strict_types=1);
+
 namespace base\logic;
 
 use base\model\SystemAppsConfig;
@@ -16,14 +20,15 @@ use think\Service;
 
 class Wepay extends Service
 {
-    protected $request;
-    protected $api;
+
+    protected Request $request;
+    protected object $api;
     protected bool $is_wechat_sp = false; //是否服务商
-    protected $wechat_sp;           //服务商配置
-    protected $config;              //商户号配置
-    protected $type    = 'tencent'; //支付终端(admin是平台充值,不走服务商)
-    protected $data    = [];
-    protected $setting = [];
+    protected object $wechat_sp;          //服务商配置
+    protected object $config;             //商户号配置 [$name cert, appid, mchid, secret, certkey, secretv3, serial_no, platform_certs]
+    protected string $type   = 'tencent'; //支付终端(admin是平台充值,不走服务商)
+    protected array $data    = [];
+    protected array $setting = [];
 
     public const V3_URI_PREFIXES = [
         '/v3/',
@@ -39,7 +44,6 @@ class Wepay extends Service
 
     /**
      * 读取配置
-     * @param array $this->config = [$name cert, appid, mchid, secret, certkey, secretv3, serial_no, platform_certs]
      */
     private function getClient()
     {
@@ -68,7 +72,7 @@ class Wepay extends Service
                 }
                 //平台服务商
                 if ($this->config->is_platform_psp == 1 && $this->config->is_psp == 0) {
-                    $this->wechat_sp = (object) Config::get('config.wechat_sp');
+                    $this->wechat_sp    = (object) Config::get('config.wechat_sp');
                     $this->is_wechat_sp = true;
                 }
                 //自助服务商
@@ -77,13 +81,13 @@ class Wepay extends Service
                     if (empty($wechatsp)) {
                         abort(11001, '微信支付服务商配置错误');
                     }
-                    $this->wechat_sp = (object) $wechatsp->config;
+                    $this->wechat_sp    = (object) $wechatsp->config;
                     $this->is_wechat_sp = true;
                 }
             }
             return $this;
         } catch (\Exception $e) {
-            dd(11001, $e->getMessage());
+            abort(11001, $e->getMessage());
         }
     }
 
@@ -145,7 +149,7 @@ class Wepay extends Service
      * 返回实例
      * @return \EasyWeChat\Pay\Application
      */
-    public function new ()
+    public function new()
     {
         $this->getClient();
         $this->setConfig();

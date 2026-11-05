@@ -8,147 +8,282 @@
  */
 namespace poster;
 
+use GdImage;
+use InvalidArgumentException;
+use RuntimeException;
+
 class Poster
 {
-    
-    public $bg; // 背景图
+    /** @var GdImage 背景图（画布） */
+    public GdImage $bg;
+
+    /** @var string 默认字体文件 */
+    protected string $fontFile;
 
     /**
      * 构造函数
-     * @param $w int 宽度(px)
-     * @param $w int 高度(px)
-     * @param $bg_color array RGB color value
+     * @param int $w 宽度(px)
+     * @param int $h 高度(px)
+     * @param array $bg_color RGB color value
      */
-    public function __construct(int $w, int $h, $bg_color = [100, 150, 150])
+    public function __construct(int $w, int $h, array $bg_color = [100, 150, 150])
     {
+        if (!extension_loaded('gd')) {
+            throw new RuntimeException('海报生成失败：未安装 GD 扩展');
+        }
+        $this->fontFile = __DIR__ . DIRECTORY_SEPARATOR . 'poster.otf';
         $this->createBg($w, $h, $bg_color);
     }
 
     /**
      * 填充画布背景
-     * @param $w int 宽度(px)
-     * @param $w int 高度(px)
-     * @param $bg_color array [R,G,B] color value
+     * @param int $w 宽度(px)
+     * @param int $h 高度(px)
+     * @param array $bg_color [R,G,B] color value
      */
-    protected function createBg($w, $h, $bg_color)
+    protected function createBg(int $w, int $h, array $bg_color): void
     {
-        $this->bg = imagecreatetruecolor($w, $h);
-        $c = imagecolorallocate($this->bg, $bg_color[0], $bg_color[1], $bg_color[2]);
-        imagefill($this->bg, 0, 0, $c);
+        if ($w <= 0 || $h <= 0) {
+            throw new InvalidArgumentException('海报尺寸必须为正整数：' . $w . 'x' . $h);
+        }
+        $bg = imagecreatetruecolor($w, $h);
+        if (!$bg instanceof GdImage) {
+            throw new RuntimeException('海报画布创建失败：' . $w . 'x' . $h);
+        }
+        $this->bg = $bg;
+        $rgb = $this->normalizeColor($bg_color);
+        $color = imagecolorallocate($this->bg, $rgb[0], $rgb[1], $rgb[2]);
+        if ($color === false) {
+            throw new RuntimeException('海报背景色分配失败');
+        }
+        imagefill($this->bg, 0, 0, $color);
     }
 
     /**
      * 添加图片
-     * @param $img_path string 图片路径
-     * @param $xy array 坐标[x坐标，y坐标]
-     * @param $size_wh array 尺寸[width, height]
-     * @param $degrees 选择角度
+     * @param string $img_path 图片路径（本地或网络）
+     * @param array $xy 坐标[x坐标，y坐标]
+     * @param array $size 尺寸[width, height]
+     * @param int $degrees 旋转角度
+     * @return $this
      */
-    public function addImg($img_path, $xy = [0, 0], $size = [100, 100],$degrees=0)
+    public function addImg(string $img_path, array $xy = [0, 0], array $size = [100, 100], int $degrees = 0)
     {
-        list($l_w, $l_h) = getimagesize($img_path);
         $img = $this->createImageFromFile($img_path);
-        if($degrees > 0){
-            $img = imagerotate($img, $degrees, 0);
+        if (!$img instanceof GdImage) {
+            throw new RuntimeException('海报图片加载失败：' . $img_path);
         }
-        imagecopyresized($this->bg, $img, $xy[0], $xy[1], 0, 0, $size[0], $size[1], $l_w, $l_h);
-        imagedestroy($img);
+
+        if ($degrees % 360 !== 0) {
+            $transparent = imagecolorallocatealpha($img, 0, 0, 0, 127);
+            $rotated = imagerotate($img, (float) $degrees, (int) $transparent);
+            if (!$rotated instanceof GdImage) {
+                throw new RuntimeException('海报图片旋转失败：' . $img_path);
+            }
+            $img = $rotated;
+            imagealphablending($img, false);
+            imagesavealpha($img, true);
+        }
+
+        // 旋转后尺寸会变化，必须按实际资源尺寸取样，避免透明区域错位
+        $l_w = imagesx($img);
+        $l_h = imagesy($img);
+        $dstW = (int) ($size[0] ?? $l_w);
+        $dstH = (int) ($size[1] ?? $l_h);
+        if ($dstW <= 0 || $dstH <= 0) {
+            throw new InvalidArgumentException('海报图片目标尺寸无效：' . $dstW . 'x' . $dstH);
+        }
+
+        imagecopyresized($this->bg, $img, (int) $xy[0], (int) $xy[1], 0, 0, $dstW, $dstH, $l_w, $l_h);
         return $this;
     }
 
     /**
      * 添加文字
-     * @param $text string 文字
-     * @param $size int 文字大小
-     * @param $xy array 坐标[x坐标，y坐标]
-     * @param $color array [R,G,B] color value
-     * @param $font_ file string 字体路径
-     * @param $degrees int 文字旋转角度
+     * @param string $text 文字
+     * @param int $size 文字大小
+     * @param array $xy 坐标[x坐标，y坐标]
+     * @param array $color [R,G,B] color value
+     * @param int $degrees 文字旋转角度
+     * @param string $font_file 字体路径
+     * @return $this
      */
-    public function addText($text, $size = 14, $xy = [0, 0], $color = [0, 0, 0],$degrees = 0,$font_file = '')
+    public function addText(string $text, int $size = 14, array $xy = [0, 0], array $color = [0, 0, 0], int $degrees = 0, string $font_file = '')
     {
-        if($font_file == '') $font_file = __DIR__ . DIRECTORY_SEPARATOR . 'poster.otf';
-        $font_color = ImageColorAllocate($this->bg, $color[0], $color[1], $color[2]);
-        imagettftext($this->bg, $size, $degrees, $xy[0], $xy[1], $font_color, $font_file, $text);
+        $font = $font_file !== '' ? $font_file : $this->fontFile;
+        if (!is_file($font)) {
+            throw new RuntimeException('海报字体文件不存在：' . $font);
+        }
+        if ($size <= 0) {
+            throw new InvalidArgumentException('海报文字大小必须大于 0');
+        }
+        $rgb = $this->normalizeColor($color);
+        $font_color = imagecolorallocate($this->bg, $rgb[0], $rgb[1], $rgb[2]);
+        if ($font_color === false) {
+            throw new RuntimeException('海报文字颜色分配失败');
+        }
+        $result = imagettftext($this->bg, $size, (float) $degrees, (int) $xy[0], (int) $xy[1], $font_color, $font, $text);
+        if ($result === false) {
+            throw new RuntimeException('海报文字写入失败：' . $text);
+        }
         return $this;
     }
-    
+
     /**
-    * 输出图片
-    * @param $file_name string 最后保存海报的路径，留空表示直接向浏览器输出图片
-    * @param $degrees 选择角度
-    */
-    public function render($file_name='',$degrees = 0)
-    {
-        $img = imagerotate($this->bg,$degrees, 0);
-        if ($file_name != '') {
-            imagepng($img,$file_name);
-        } else {
-            Header("Content-Type: image/png");
-            imagepng($img);
-        }
-        imagedestroy($img);
-        imagedestroy($this->bg);
-    }
-    
-    /**
-     * 从图片文件创建Image资源
-     * @param $file 图片文件，支持url
-     * @return bool|resource   成功返回图片image资源，失败返回false
+     * 输出图片
+     * @param string $file_name 保存路径，留空表示直接向浏览器输出
+     * @param int $degrees 旋转角度
+     * @return bool 保存模式下返回是否保存成功
      */
-    public function createImageFromFile($file)
+    public function render(string $file_name = '', int $degrees = 0): bool
     {
-        if (preg_match('/http(s)?:\/\//', $file)) {
-            $fileSuffix = $this->getNetworkImgType($file);
-        } else {
-            $fileSuffix = pathinfo($file, PATHINFO_EXTENSION);
+        $img = $this->bg;
+        if ($degrees % 360 !== 0) {
+            $transparent = imagecolorallocatealpha($this->bg, 0, 0, 0, 127);
+            $rotated = imagerotate($this->bg, (float) $degrees, (int) $transparent);
+            if (!$rotated instanceof GdImage) {
+                throw new RuntimeException('海报旋转失败');
+            }
+            $img = $rotated;
         }
-        if (!$fileSuffix) return false;
-        switch ($fileSuffix) {
-            case 'jpeg':
-                $theImage = @imagecreatefromjpeg($file);
-                break;
-            case 'jpg':
-                $theImage = @imagecreatefromjpeg($file);
-                break;
-            case 'png':
-                $theImage = @imagecreatefrompng($file);
-                break;
-            case 'gif':
-                $theImage = @imagecreatefromgif($file);
-                break;
-            default:
-                $theImage = @imagecreatefromstring(file_get_contents($file));
-                break;
+
+        if ($file_name !== '') {
+            $dir = dirname($file_name);
+            if (!is_dir($dir)) {
+                // 部分框架会把警告转异常，这里兜底后再统一抛业务异常
+                try {
+                    @mkdir($dir, 0755, true);
+                } catch (\Throwable) {
+                }
+            }
+            if (!is_dir($dir) || !is_writable($dir)) {
+                throw new RuntimeException('海报保存目录不可写：' . $dir);
+            }
+            return imagepng($img, $file_name);
         }
-        return $theImage;
+
+        if (headers_sent($file, $line)) {
+            throw new RuntimeException('海报输出失败：响应头已输出（' . $file . ':' . $line . '）');
+        }
+        header('Content-Type: image/png');
+        imagepng($img);
+        return true;
     }
-    
+
     /**
-     * 获取网络图片类型
-     * @param $url  网络图片url,支持不带后缀名url
-     * @return bool
+     * 从图片文件创建 Image 资源（支持本地路径与网络地址）
+     * @param string $file 图片文件，支持 url
+     * @return GdImage|false 成功返回图片资源，失败返回 false
      */
-    public function getNetworkImgType($url)
+    public function createImageFromFile(string $file): GdImage|false
     {
-        $ch = curl_init(); //初始化curl
-        curl_setopt($ch, CURLOPT_URL, $url); //设置需要获取的URL
-        curl_setopt($ch, CURLOPT_NOBODY, 1);
-        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3); //设置超时
-        curl_setopt($ch, CURLOPT_TIMEOUT, 3);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); //支持https
-        curl_exec($ch); // 执行curl会话
-        $http_code = curl_getinfo($ch); //获取curl连接资源句柄信息
-        curl_close($ch); // 关闭资源连接
-        if ($http_code['http_code'] == 200) {
-            $theImgType = explode('/', $http_code['content_type']);
-            if ($theImgType[0] == 'image') {
-                return $theImgType[1];
-            } else {
+        if (preg_match('/^http(s)?:\/\//i', $file)) {
+            // 网络图片先下载字节，避免依赖 allow_url_fopen 与远程 getimagesize 探测
+            $content = $this->fetchRemote($file);
+            if ($content === false) {
                 return false;
             }
-        } else {
+            return @imagecreatefromstring($content) ?: false;
+        }
+
+        if (!is_file($file) || !is_readable($file)) {
             return false;
         }
+
+        $info = @getimagesize($file);
+        $fileSuffix = strtolower((string) pathinfo($file, PATHINFO_EXTENSION));
+        if (!$info) {
+            // 后缀不可靠时按内容探测，避免误判导致的警告
+            $content = @file_get_contents($file);
+            return $content === false ? false : (@imagecreatefromstring($content) ?: false);
+        }
+
+        $theImage = match ($fileSuffix) {
+            'jpeg', 'jpg' => @imagecreatefromjpeg($file),
+            'png'        => @imagecreatefrompng($file),
+            'gif'        => @imagecreatefromgif($file),
+            'webp'       => function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($file) : false,
+            'bmp'        => function_exists('imagecreatefrombmp') ? @imagecreatefrombmp($file) : false,
+            default      => false,
+        };
+        if (!$theImage instanceof GdImage) {
+            // 后缀与实际内容不符时按内容兜底解析
+            $content = @file_get_contents($file);
+            $theImage = $content === false ? false : (@imagecreatefromstring($content) ?: false);
+        }
+        return $theImage instanceof GdImage ? $theImage : false;
+    }
+
+    /**
+     * 获取网络图片类型
+     * @param string $url 网络图片url，支持不带后缀名url
+     * @return string|false
+     */
+    public function getNetworkImgType(string $url): string|false
+    {
+        $ch = curl_init();
+        if ($ch === false) {
+            return false;
+        }
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_NOBODY, true);
+        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 3);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_exec($ch);
+        $contentType = (string) (curl_getinfo($ch, CURLINFO_CONTENT_TYPE) ?? '');
+        $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($ch);
+        } else {
+            unset($ch);
+        }
+        if ($httpCode !== 200 || $contentType === '') {
+            return false;
+        }
+        $type = explode('/', $contentType);
+        return ($type[0] ?? '') === 'image' ? strtolower($type[1] ?? '') ?: false : false;
+    }
+
+    /**
+     * 下载网络图片内容
+     * @param string $url
+     * @return string|false
+     */
+    protected function fetchRemote(string $url): string|false
+    {
+        $ch = curl_init();
+        if ($ch === false) {
+            return false;
+        }
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        $content = curl_exec($ch);
+        $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($ch);
+        } else {
+            unset($ch);
+        }
+        return ($httpCode === 200 && is_string($content)) ? $content : false;
+    }
+
+    /**
+     * 颜色数组归一化，避免越界值触发 warning
+     * @param array $color
+     * @return array{0:int,1:int,2:int}
+     */
+    protected function normalizeColor(array $color): array
+    {
+        return [
+            max(0, min(255, (int) ($color[0] ?? 0))),
+            max(0, min(255, (int) ($color[1] ?? 0))),
+            max(0, min(255, (int) ($color[2] ?? 0))),
+        ];
     }
 }

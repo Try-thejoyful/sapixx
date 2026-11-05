@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 验证当前访问是否应用的主管理员
  */
+declare(strict_types=1);
+
 namespace base\app\tenant\middleware;
 
 class Manage

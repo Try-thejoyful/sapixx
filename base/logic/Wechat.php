@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -7,30 +8,32 @@
  * 微信公众号和小程序服务
  */
 
+declare(strict_types=1);
+
 namespace base\logic;
 
 use base\model\SystemAppsClient;
+use EasyWeChat\MiniApp\Application as MiniApp;
+use EasyWeChat\OfficialAccount\Application as Official;
+use EasyWeChat\OpenPlatform\Application as OpenPlatform;
+use EasyWeChat\OpenPlatform\AuthorizerAccessToken;
+use think\facade\Config;
 use think\Request;
 use think\Service;
-use think\facade\Config;
-use EasyWeChat\OpenPlatform\AuthorizerAccessToken;
-use EasyWeChat\OpenPlatform\Application as OpenPlatform;
-use EasyWeChat\OfficialAccount\Application as Official;
-use EasyWeChat\MiniApp\Application as MiniApp;
 
 class Wechat extends Service
 {
-    protected $request;
-    protected $api;
-    protected $config; //开发平台配置
-    protected $client; //租户应用配置
-    protected $openPlatform = false;
-    protected $type         = 'api';
-    protected $data         = [];
+    protected Request $request;
+    protected object $api;
+    protected object $config; //开发平台配置
+    protected object $client; //租户应用配置
+    protected bool $openPlatform = false;
+    protected string $type       = 'api';
+    protected array $data        = [];
 
     public function __construct(Request $request)
     {
-        $this->request  = $request;
+        $this->request = $request;
     }
 
     /**
@@ -40,11 +43,11 @@ class Wechat extends Service
     public function openPlatform()
     {
         try {
-            $wechat_open = Config::get('config.wechat_open');
-            $config['app_id']  = $wechat_open['app_id'];
-            $config['secret']  = $wechat_open['secret'];
-            $config['token']   = $wechat_open['token'];
-            $config['aes_key'] = $wechat_open['aes_key'];
+            $wechat_open               = Config::get('config.wechat_open');
+            $config['app_id']          = $wechat_open['app_id'];
+            $config['secret']          = $wechat_open['secret'];
+            $config['token']           = $wechat_open['token'];
+            $config['aes_key']         = $wechat_open['aes_key'];
             $config['http']['timeout'] = 5.0;
             $config['http']['retry']   = true;
             $config['http']['throw']   = false;
@@ -62,8 +65,8 @@ class Wechat extends Service
     public function testOpenPlatform($is_officialAccess = false, ?string $appid = null)
     {
         try {
-            $app = $this->openPlatform();
-            $authorizerAccessToken =  new AuthorizerAccessToken($appid, $app->getComponentAccessToken()->getToken());
+            $app                   = $this->openPlatform();
+            $authorizerAccessToken = new AuthorizerAccessToken($appid, $app->getComponentAccessToken()->getToken());
             if ($is_officialAccess) {
                 return $app->getOfficialAccountWithAccessToken($appid, $authorizerAccessToken)->getServer();
             } else {
@@ -88,7 +91,7 @@ class Wechat extends Service
                     $this->client = SystemAppsClient::where(['title' => 'wechatmp'])->apps()->find();
                     break;
                 case 'admin':
-                    $this->client = (object)Config::get('config.wechat_account');
+                    $this->client        = (object) Config::get('config.wechat_account');
                     $this->client->title = 'admin';
                     break;
                 default:
@@ -105,13 +108,13 @@ class Wechat extends Service
                 }
                 //判断是否更新authorizer_access_token
                 if (time() - $this->client->update_time >= 7000) {
-                    $response = $this->openPlatform()->refreshAuthorizerToken($this->client->appid, $this->client->config['authorizer_refresh_token']);
-                    $authorizer = $this->client->config;
+                    $response                               = $this->openPlatform()->refreshAuthorizerToken($this->client->appid, $this->client->config['authorizer_refresh_token']);
+                    $authorizer                             = $this->client->config;
                     $authorizer['expires_in']               = $response['expires_in'];
                     $authorizer['authorizer_access_token']  = $response['authorizer_access_token'];
                     $authorizer['authorizer_refresh_token'] = $response['authorizer_refresh_token'];
-                    $this->client->update_time  = time();
-                    $this->client->config       = $authorizer;
+                    $this->client->update_time              = time();
+                    $this->client->config                   = $authorizer;
                     $this->client->save();
                 }
             } else {
@@ -141,14 +144,14 @@ class Wechat extends Service
                     $this->api = $app->getOfficialAccountWithAccessToken($this->client->appid, $this->client->config['authorizer_access_token']);
                 }
             } else {
-                $config['app_id']  = $this->client->appid;
-                $config['secret']  = $this->client->secret;
-                $config['token']   = $this->client->token;
-                $config['aes_key'] = $this->client->aes_key;
+                $config['app_id']                  = $this->client->appid;
+                $config['secret']                  = $this->client->secret;
+                $config['token']                   = $this->client->token;
+                $config['aes_key']                 = $this->client->aes_key;
                 $config['use_stable_access_token'] = true; //使用稳定access_token
-                $config['http']['timeout'] = 5.0;
-                $config['http']['retry']   = true;
-                $config['http']['throw']   = false;
+                $config['http']['timeout']         = 5.0;
+                $config['http']['retry']           = true;
+                $config['http']['throw']           = false;
                 if ($this->client->title == 'wechatapp') {
                     $this->api = new MiniApp($config);
                 } else {
@@ -169,7 +172,7 @@ class Wechat extends Service
         $this->type = $type;
         return $this;
     }
-  
+
     /**
      * 返回实例
      */
@@ -181,12 +184,12 @@ class Wechat extends Service
     }
 
     /**
-       * 小程序服务
-       */
+     * 小程序服务
+     */
     public function data(array $data = [], bool $is_secret = false)
     {
         $this->data = $data;
-        if($is_secret) {
+        if ($is_secret) {
             $this->data['appid']  = $this->client->appid;
             $this->data['secret'] = $this->client->secret;
         }
@@ -247,7 +250,7 @@ class Wechat extends Service
     {
         try {
             $this->setConfig();
-            $response = $this->api->getClient()->get($uri, ['query'=>$this->data]);
+            $response = $this->api->getClient()->get($uri, ['query' => $this->data]);
             if ($response->isFailed()) {
                 abort(10001, $response['errmsg']);
             }

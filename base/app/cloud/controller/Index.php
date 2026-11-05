@@ -8,6 +8,8 @@
  * @link https://www.sapixx.com
  * Web端
  */
+declare(strict_types=1);
+
 
 namespace base\app\cloud\controller;
 

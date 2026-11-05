@@ -1,4 +1,6 @@
 <?php
+
+declare(strict_types=1);
 return [
     //应用名称
     'name'               => '应用盒子',

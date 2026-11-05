@@ -7,16 +7,19 @@
  * @author pillar<ltmn@qq.com>
  * 租户应用
  */
+declare(strict_types=1);
 
 namespace base\model;
-
-use base\model\SystemTenant;
 use base\BaseModel;
+use base\model\SystemTenant;
 
 class SystemApps extends BaseModel
 {
+
     /**
      * 获取后转换日期格式
+     * @param integer $value 日期
+     * @return string 日期
      */
     public function getEndTimeAttr($value)
     {
@@ -61,7 +64,7 @@ class SystemApps extends BaseModel
      */
     public static function lock(int $id)
     {
-        $result = self::where(['id' => $id])->find();
+        $result          = self::where(['id' => $id])->find();
         $result->is_lock = $result->is_lock ? 0 : 1;
         if ($result->is_lock == 0) {
             $tenant = SystemTenant::where(['id' => $result->tenant_id])->field('is_lock')->find();

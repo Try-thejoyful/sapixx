@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 应用设置
  */
+declare(strict_types=1);
+
 
 namespace base\app\tenant\controller;
 

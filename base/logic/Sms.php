@@ -8,25 +8,27 @@
  * 短信验证码服务
  */
 
+declare(strict_types=1);
+
 namespace base\logic;
 
-use think\Request;
-use think\facade\Session;
 use base\model\SystemTenant;
 use base\model\SystemTenantBill;
 use Overtrue\EasySms\EasySms;
-use Overtrue\EasySms\Strategies\OrderStrategy;
 use Overtrue\EasySms\Exceptions\NoGatewayAvailableException;
+use Overtrue\EasySms\Strategies\OrderStrategy;
+use think\facade\Session;
+use think\Request;
 
 class Sms
 {
-    protected $sms_session_name = 'sapixx#com/smscode';  //SESSION值
-    protected $request;
-    protected $expire = 120;
+    protected string $sms_session_name = 'sapixx#com/smscode'; //SESSION值
+    protected Request $request;
+    protected int $expire = 120;
 
     public function __construct(Request $request)
     {
-        $this->request = $request;
+        $this->request          = $request;
         $this->sms_session_name = uuid(5, false, $this->request->host(true) . "sapixx#com/smscode");
     }
 
@@ -47,23 +49,23 @@ class Sms
             SystemTenant::moneyDec($this->request->tenant->id, $config['price']);
         }
         return new EasySms([
-            'timeout' => 5.0,
-            'default' => [
+            'timeout'  => 5.0,
+            'default'  => [
                 'strategy' => OrderStrategy::class,
-                'gateways' => $config['default']
+                'gateways' => $config['default'],
             ],
-            'gateways' => $config['gateways']
+            'gateways' => $config['gateways'],
         ]);
     }
 
     /**
      * 发送短信
-     * @param int $phone 接受手机号
+     * @param string $phone 接受手机号
      * @param array $data 短信内容 .
      * @param array $config 短信配置
      * @param bool $is_buy 是否需要付费
      */
-    public function sendSms(int $phone, array $data, array $config = [], bool $is_buy = false)
+    public function sendSms(string $phone, array $data, array $config = [], bool $is_buy = false)
     {
         try {
             $config = array_merge(config('config.sms', []), $config);
@@ -71,7 +73,7 @@ class Sms
         } catch (NoGatewayAvailableException $e) {
             $errorDetails = [];
             foreach ($e->getExceptions() as $channel => $exception) {
-                $errorDetails[] = "[".$channel . "]: " . $exception->getMessage();
+                $errorDetails[] = "[" . $channel . "]: " . $exception->getMessage();
             }
             abort(403, "短信通道" . implode(",", $errorDetails));
         } catch (\Exception $e) {
@@ -81,15 +83,14 @@ class Sms
 
     /**
      * 短信验证码发送
-     * @param integer $phone_id  接受手机号
-     * @param integer $tenant_id 用户ID
-     * @param string  $tpl_name 签名
+     * @param bool $is_buy 是否需要付费
+     * @param string $phone_id  接受手机号
      * @return array
      */
-    public function getCode(int $phone_id, int $is_buy = 0)
+    public function getCode(string $phone_id, bool $is_buy = false)
     {
         $smsCode = getcode(4);
-        if (!IS_DEBUG) {
+        if (! IS_DEBUG) {
             try {
                 $config = config('config.sms', []);
                 if (isset($config['default'][0]) == false) {
@@ -98,9 +99,9 @@ class Sms
                 $sms = [];
                 if ($config['default'][0] == 'aliyun') {
                     $sms['content'] = '您的验证码为:' . $smsCode;
-                    $sms['data'] =  ['code' => $smsCode];
+                    $sms['data']    = ['code' => $smsCode];
                 } else if ($config['default'][0] == 'qcloud') {
-                    $sms['data'] =  [$smsCode];
+                    $sms['data'] = [$smsCode];
                 } else {
                     abort(403, "默认验证码仅支持阿里云与腾讯云");
                 }
@@ -124,8 +125,7 @@ class Sms
 
     /**
      * 设置验证码,session模式
-     * @param  string $phone_id 验证手机号
-     * @param  string $sms_code 验证码验证码
+     * @param  array $data 验证码验证码数组
      */
     public function setCode(array $data)
     {
@@ -143,7 +143,7 @@ class Sms
      */
     public function isCode($phone_id, $sms_code)
     {
-        if (!Session::has($this->sms_session_name)) {
+        if (! Session::has($this->sms_session_name)) {
             return false;
         }
         $smscode = Session::pull($this->sms_session_name);
@@ -162,7 +162,7 @@ class Sms
     public function isCodeToken($phone_id, $sms_code, $smskey)
     {
         $phone_sms = $phone_id . '#' . $sms_code;
-        $smscode = app()->jwt->deToken($smskey, $phone_sms);
+        $smscode   = app()->jwt->deToken($smskey, $phone_sms);
         return $smscode === false ? false : true;
     }
 }

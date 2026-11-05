@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 默认路由配置
  */
+declare(strict_types=1);
+
 use think\facade\Route;
 Route::rule('index', 'index/index');
 Route::rule('login', 'index/login');

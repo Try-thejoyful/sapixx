@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 默认路由配置
  */
+declare(strict_types=1);
+
 
 use think\facade\Route;
 //控制台

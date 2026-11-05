@@ -6,6 +6,8 @@
  * @link https://www.sapixx.com
  * 微信认证服务
  */
+declare(strict_types=1);
+
 
 namespace base\app\apis\controller\service;
 

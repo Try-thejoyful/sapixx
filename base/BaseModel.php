@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -6,6 +7,9 @@
  * @author pillar<ltmn@qq.com>
  * 基础模型
  */
+
+declare(strict_types=1);
+
 namespace base;
 
 class BaseModel extends \think\Model
@@ -40,7 +44,7 @@ class BaseModel extends \think\Model
     {
         try {
             $result = $this->apps()->findOrEmpty($id);
-            if($result->isEmpty()) {
+            if ($result->isEmpty()) {
                 return enjson(10005);
             }
             $result->$field = $result->$field ? 0 : 1;
@@ -58,6 +62,6 @@ class BaseModel extends \think\Model
      */
     public function user()
     {
-        return $this->hasOne('base\model\SystemUser', 'id', 'uid')->field(['id','apps_id','invite_code','phone','nickname','face'])->append(['as_face','as_nickname','as_phone']);
+        return $this->hasOne('base\model\SystemUser', 'id', 'uid')->field(['id', 'apps_id', 'invite_code', 'phone', 'nickname', 'face'])->append(['as_face', 'as_nickname', 'as_phone']);
     }
 }

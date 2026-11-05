@@ -1,5 +1,4 @@
 <?php
-
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -8,21 +7,19 @@
  * 跨域支持
  */
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 namespace base\constant;
-
 use Closure;
 use think\Config;
+use think\facade\Session;
 use think\Request;
 use think\Response;
-use think\facade\Session;
 
 /**
  * 跨域请求支持
  */
-class InitCross
-{
+class InitCross {
     protected mixed $cookieDomain;
 
     protected array $header = [
@@ -32,8 +29,7 @@ class InitCross
         'Access-Control-Allow-Headers'     => 'Authorization,Content-Type,If-Match, If-Modified-Since, If-None-Match, If-Unmodified-Since, X-CSRF-TOKEN, X-Requested-With,sapixx-apiid, sapixx-token, sapixx-cookie',
     ];
 
-    public function __construct(Config $config)
-    {
+    public function __construct(Config $config) {
         $this->cookieDomain = $config->get('cookie.domain', '');
     }
 
@@ -45,11 +41,10 @@ class InitCross
      * @param array|null $header
      * @return Response
      */
-    public function handle(Request $request, Closure $next, ?array $header = []): Response
-    {
-        $header = !empty($header) ? array_merge($this->header, $header) : $this->header;
+    public function handle(Request $request, Closure $next, ?array $header = []): Response {
+        $header = ! empty($header) ? array_merge($this->header, $header) : $this->header;
         //跨域问题
-        if (!isset($header['Access-Control-Allow-Origin'])) {
+        if (! isset($header['Access-Control-Allow-Origin'])) {
             $origin = $request->header('origin');
             if ($origin && ('' == $this->cookieDomain || str_contains($origin, $this->cookieDomain))) {
                 $header['Access-Control-Allow-Origin'] = $origin;

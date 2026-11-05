@@ -2,6 +2,8 @@
 /**
  * 租户端管理菜单
  */
+declare(strict_types=1);
+
 return [
     [
         'name' => '关于应用',

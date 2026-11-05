@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 空控制器
  */
+declare(strict_types=1);
+
 namespace base\app\install\controller;
 
 class Error

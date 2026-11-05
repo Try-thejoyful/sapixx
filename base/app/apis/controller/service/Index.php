@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 全端公共接口(默认主接口)
  */
+declare(strict_types=1);
+
 namespace base\app\apis\controller\service;
 use base\ApiController;
 

@@ -7,6 +7,8 @@
  * @link https://www.sapixx.com
  * @todo 应用盒子-授权管理
  */
+declare(strict_types=1);
+
 
 namespace base\app\cloud\model;
 

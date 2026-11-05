@@ -26,9 +26,10 @@ class Code
 
     /**
      * 加密函数
-     * @param  mixed   $data   加密数据
-     * @param  string  $key    密匙
-     * @param  integer $expire 失效时间
+     * @param string $string 加密字符串
+     * @param string $key 密匙
+     * @param string $operation 加密操作
+     * @param integer $expiry 失效时间
      * @return string
      */
     public static function en($string, $key = '', $operation = 'ENCODE', $expiry = 0)

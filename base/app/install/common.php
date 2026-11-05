@@ -3,6 +3,8 @@
  * 写入config文件
  * @param array $param
  */
+declare(strict_types=1);
+
 function write_config($param)
 {
     try{

@@ -195,11 +195,8 @@ class IpUtils
      * @param int<0, 4>  $v4Bytes
      * @param int<0, 16> $v6Bytes
      */
-    public static function anonymize(string $ip/* , int $v4Bytes = 1, int $v6Bytes = 8 */): string
+    public static function anonymize(string $ip, int $v4Bytes = 1, int $v6Bytes = 8): string
     {
-        $v4Bytes = 1 < \func_num_args() ? func_get_arg(1) : 1;
-        $v6Bytes = 2 < \func_num_args() ? func_get_arg(2) : 8;
-
         if ($v4Bytes < 0 || $v6Bytes < 0) {
             throw new \InvalidArgumentException('Cannot anonymize less than 0 bytes.');
         }
@@ -234,9 +231,9 @@ class IpUtils
         $packedAddress = inet_pton($ip);
         if (4 === \strlen($packedAddress)) {
             $mask = rtrim(str_repeat('255.', 4 - $v4Bytes).str_repeat('0.', $v4Bytes), '.');
-        } elseif ($ip === inet_ntop($packedAddress & inet_pton('::ffff:ffff:ffff'))) {
+        } elseif (str_starts_with($packedAddress, str_repeat("\0", 10)."\xff\xff")) {
             $mask = $mappedIpV4MaskGenerator('ffff', $v4Bytes);
-        } elseif ($ip === inet_ntop($packedAddress & inet_pton('::ffff:ffff'))) {
+        } elseif (str_starts_with($packedAddress, str_repeat("\0", 12))) {
             $mask = $mappedIpV4MaskGenerator('', $v4Bytes);
         } else {
             $mask = str_repeat('ff', 16 - $v6Bytes).str_repeat('00', $v6Bytes);

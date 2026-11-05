@@ -93,30 +93,28 @@ class Util
 
     /**
      * html转换字符串
-     * @param  string $field 字段名/HTML内容
-     * @param  type   $type 字段类型
+     * @param  string $data HTML内容
      * @return string
      */
-    public static function htmlEncode($data)
+    public static function htmlEncode(string $data)
     {
         return htmlspecialchars($data, ENT_QUOTES, 'UTF-8');
     }
 
     /**
      * 字符串转换html
-     * @param  string $field 字段名/HTML内容
-     * @param  type   $type 字段类型
+     * @param  string $data HTML内容
      * @return string
      */
-    public static function htmlDecode($data)
+    public static function htmlDecode(string $data)
     {
         return htmlspecialchars_decode(html_entity_decode($data, ENT_QUOTES, 'UTF-8'));
     }
 
     /**
      * 函数通过千位分组来格式化数字。
-     * @param [type] $str
-     * @return void
+     * @param string $str 数字
+     * @return string
      */
     public static function priceFormat(string $str)
     {
@@ -164,8 +162,10 @@ class Util
 
     /**
      * 隐藏字符串中一部分
-     * @param string $phone
-     * @return 从第三个字符隐藏4个字符
+     * @param string $str 字符串
+     * @param int $start 开始位置
+     * @param int $length 隐藏长度
+     * @return string
      */
     public static function hideStr(string $str, $start = 3, $length = 4)
     {

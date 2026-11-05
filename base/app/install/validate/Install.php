@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 链接验证
  */
+declare(strict_types=1);
+
 namespace base\app\install\validate;
 use think\Validate;
 

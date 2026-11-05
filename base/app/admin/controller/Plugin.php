@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 扩展管理
  */
+declare(strict_types=1);
+
 
 namespace base\app\admin\controller;
 

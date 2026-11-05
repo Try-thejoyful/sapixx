@@ -6,17 +6,15 @@
  * @author pillar<ltmn@qq.com>
  * 访问控制
  */
+declare (strict_types = 1);
 
 namespace base\model;
-
 use base\BaseModel;
 
-class SystemTenantGroup extends BaseModel
-{
+class SystemTenantGroup extends BaseModel {
 
     //规则值
-    public function getRulesTextAttr($value, $data)
-    {
+    public function getRulesTextAttr($value, $data) {
         $rules = $data['rules'] ?? [];
         if ($rules instanceof \think\model\type\Json) {
             $rules = $rules->value();
@@ -25,8 +23,7 @@ class SystemTenantGroup extends BaseModel
     }
 
     //菜单组
-    public function getMenuTextAttr($value, $data)
-    {
+    public function getMenuTextAttr($value, $data) {
         $menu = $data['menu'] ?? [];
         if ($menu instanceof \think\model\type\Json) {
             $menu = $menu->value();
@@ -38,16 +35,15 @@ class SystemTenantGroup extends BaseModel
      * 编辑修改
      * @param  array $param
      */
-    public static function edit(array $param)
-    {
-        $data['title']         = $param['title'];
-        $data['remark']        = $param['remark'];
-        $data['rank']          = intval($param['rank']);
-        $data['rank_text']     = $param['rank_text'];
-        $data['rules']         = $param['rules'] ? explode('|', $param['rules']) : [];
-        $data['menu']          = $param['menu'] ? explode('|', $param['menu']) : [];
-        $data['update_time']   = time();
-        if(isset($param['id']) && $param['id'] > 0) {
+    public static function edit(array $param) {
+        $data['title']       = $param['title'];
+        $data['remark']      = $param['remark'];
+        $data['rank']        = intval($param['rank']);
+        $data['rank_text']   = $param['rank_text'];
+        $data['rules']       = $param['rules'] ? explode('|', $param['rules']) : [];
+        $data['menu']        = $param['menu'] ? explode('|', $param['menu']) : [];
+        $data['update_time'] = time();
+        if (isset($param['id']) && $param['id'] > 0) {
             $data['id'] = $param['id'];
             return self::update($data);
         } else {

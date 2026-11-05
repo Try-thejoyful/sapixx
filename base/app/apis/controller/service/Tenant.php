@@ -5,6 +5,8 @@
  * @link https://www.sapixx.com
  * 租户端通知
  */
+declare(strict_types=1);
+
 namespace base\app\apis\controller\service;
 use base\ApiController;
 use base\model\SystemTenantBill;

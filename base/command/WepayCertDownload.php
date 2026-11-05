@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright  Copyright (c) 2022 https://www.sapixx.com All rights reserved.
  * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
@@ -7,14 +8,16 @@
  * 微信支付平台证书下载
  */
 
+declare(strict_types=1);
+
 namespace base\command;
 
+use EasyWeChat\Pay\Application;
 use think\console\Command;
 use think\console\Input;
 use think\console\input\Argument;
 use think\console\Output;
 use think\facade\Config;
-use EasyWeChat\Pay\Application;
 use util\Dir;
 use util\Sign;
 
@@ -28,52 +31,53 @@ class WepayCertDownload extends Command
     protected function execute(Input $input, Output $output)
     {
         try {
-            $name = trim($input->getArgument('name')??'');
+            $name   = trim($input->getArgument('name') ?? '');
             $config = $name ? Config::get('config.wechat_sp') : Config::get('config.wechat_pay');
             if (strlen($config['secretv3']) != 32) {
                 $output->writeln("无效的ApiV3Key，长度应为32个字节");
                 return;
             }
-            if(!file_exists(PATH_STORAGE.$config['certkey'])) {
+            if (! file_exists(PATH_STORAGE . $config['certkey'])) {
                 $output->writeln("支付证书秘钥必须配置");
                 return;
             }
-            if(!file_exists(PATH_STORAGE.$config['cert'])) {
+            if (! file_exists(PATH_STORAGE . $config['cert'])) {
                 $output->writeln("支付证书必须配置");
                 return;
             }
-            if(!Dir::isDirs(PATH_STORAGE)) {
+            if (! Dir::isDirs(PATH_STORAGE)) {
                 $output->writeln("目录 Private 无写权限");
                 return;
             }
-            $storage = PATH_STORAGE.DS.'base'.DS.($name ? 'wechatsp' : 'wechatpay').DS;
-            if(!Dir::isDirs($storage)) {
+            $storage = PATH_STORAGE . DS . 'base' . DS . ($name ? 'wechatsp' : 'wechatpay') . DS;
+            if (! Dir::isDirs($storage)) {
                 Dir::mkDirs($storage);
             }
             $setting['mch_id']        = $config['mchid'];
             $setting['secret_key']    = $config['secretv3'];
-            $setting['private_key']   = PATH_STORAGE.$config['certkey'];
-            $setting['certificate']   = PATH_STORAGE.$config['cert'];
+            $setting['private_key']   = PATH_STORAGE . $config['certkey'];
+            $setting['certificate']   = PATH_STORAGE . $config['cert'];
             $setting['http']['throw'] = false;
-            $response = (new Application($setting))->getClient()->get('v3/certificates');
+            $response                 = (new Application($setting))->getClient()->get('v3/certificates');
+            /** @var \EasyWeChat\Kernel\HttpClient\Response $response */
             if ($response->isFailed()) {
                 $output->writeln($response['message']);
                 return;
             }
-            if(empty($response['data'][0])) {
+            if (empty($response['data'][0])) {
                 $output->writeln('平台证书下载失败');
                 return;
             }
-            $data = $response['data'][0];
+            $data       = $response['data'][0];
             $ciphertext = Sign::decryptCiphertext($data, $setting['secret_key']);
-            $cert = $storage.$data['serial_no'].'.pem';
-            if(!Dir::fileBody($cert, $ciphertext)) {
+            $cert       = $storage . $data['serial_no'] . '.pem';
+            if (! Dir::fileBody($cert, $ciphertext)) {
                 $output->writeln("平台正式保存失败,请查看 Private 是否有写权限");
                 return;
             }
-            $output->writeln('证书名称：'.$data['serial_no'].'.pem');
-            $output->writeln('开始日期：'.$data['effective_time']);
-            $output->writeln('结束日期：'.$data['expire_time']);
+            $output->writeln('证书名称：' . $data['serial_no'] . '.pem');
+            $output->writeln('开始日期：' . $data['effective_time']);
+            $output->writeln('结束日期：' . $data['expire_time']);
             $output->writeln("微信支付3.0平台证书 -- 同步成功");
         } catch (\Exception $e) {
             $output->writeln($e->getMessage());

@@ -2,6 +2,8 @@
 /**
  * 管理端管理菜单
  */
+declare(strict_types=1);
+
 return [
     [
         'name' => '租户管理',

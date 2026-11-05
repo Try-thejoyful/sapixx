@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 租户调用模块
  */
+declare(strict_types=1);
+
 namespace base\app\tenant\controller;
 use base\TenantController;
 

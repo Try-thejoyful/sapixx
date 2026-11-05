@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright 2022 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
@@ -7,6 +8,8 @@
  *
  * 重新定义分页方式
  */
+
+declare(strict_types=1);
 
 namespace base\provider;
 
@@ -33,7 +36,7 @@ class Paginator extends \think\Paginator
      */
     protected function getNextButton(string $text = '下一页'): string
     {
-        if (!$this->hasMore) {
+        if (! $this->hasMore) {
             return $this->getDisabledTextWrapper($text);
         }
 

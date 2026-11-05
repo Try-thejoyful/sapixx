@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 扩展商店
  */
+declare(strict_types=1);
+
 
 namespace base\app\tenant\controller;
 

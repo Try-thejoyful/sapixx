@@ -6,6 +6,8 @@
  * @author pillar<ltmn@qq.com>
  * 用户验证
  */
+declare(strict_types=1);
+
 
 namespace base\app\admin\validate;
 

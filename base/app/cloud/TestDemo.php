@@ -8,6 +8,8 @@
  * @author: pillar <ltmn@qq.com>
  * 第三方应用接入SAPI++认证实例代码
  */
+declare(strict_types=1);
+
 $token = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST['token'] : $_GETT['token'];
 /**
  * $data['cloud_id']       = 应用唯一ID;
