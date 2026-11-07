@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -112,6 +112,26 @@ abstract class BaseController
         $this->param = $this->request->param();
         $this->pages = $this->setPage();
         $this->page  = $this->request->param('page/d', 1);
+    }
+
+    /**
+     * 读取整型请求参数
+     * 路由参数直接声明为 int 形参时,非数字入参会抛 TypeError 变成 500,此处统一校验
+     * @param string $name 参数名
+     * @param integer $default 缺省值
+     * @return integer
+     * @throws HttpResponseException
+     */
+    protected function paramInt(string $name, int $default = 0)
+    {
+        $value = $this->request->param($name, '');
+        if ($value === '' || $value === null) {
+            return $default;
+        }
+        if (! is_scalar($value) || ! ctype_digit((string) $value)) {
+            $this->error('参数错误: ' . $name . ' 必须为整数');
+        }
+        return (int) $value;
     }
 
     /**

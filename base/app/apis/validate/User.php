@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright   Copyright (c) 2021 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license     Licensed (http://www.apache.org/licenses/LICENSE-2.0).
  * @author      pillar<ltmn@qq.com>
  * 用户验证

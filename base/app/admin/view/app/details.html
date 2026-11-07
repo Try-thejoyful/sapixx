@@ -7,7 +7,7 @@
                 <div class="tile tile-centered">
                     <div class="tile-icon"><img src="{$info.logo}" class="w70 w70 rounded img-responsive"></div>
                     <div class="tile-content">
-                        <div class="text-dark">{$info.title} <span class="text-tiny">v{$info.config.var}</span></div>
+                        <div class="text-dark">{$info.title} <span class="text-tiny">v{$info.config.var??'1.0.0'}</span></div>
                         <div class="text-gray">{$info.about}</div>
                     </div>
                     {if isset($info.config.is_admin) && $info.config.is_admin == 1}
@@ -24,15 +24,15 @@
             <div class="card-body box-visible cols">
                 <div class="col">
                     <ul class="list">
-                        <li class="list-item">应用类型{foreach $info.config.types as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
-                        <li class="list-item">支付方式{foreach $info.config.payment as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
-                        <li class="list-item">应用接入<span class="ml-16 status status-{$apps.app.config.is_open_wechat?'success':'error'}">{$info.config.open_wechat_text}</span></li>
+                        <li class="list-item">应用类型{if !empty($info.config.types)}{foreach $info.config.types as $title}<span class="ml-8 tag">{$title}</span>{/foreach}{/if}</li>
+                        <li class="list-item">支付方式{if !empty($info.config.payment)}{foreach $info.config.payment as $title}<span class="ml-8 tag">{$title}</span>{/foreach}{/if}</li>
+                        <li class="list-item">应用接入<span class="ml-16 status {if !empty($apps.app.config.is_open_wechat)}status-success{else}status-error{/if}">{$info.config.open_wechat_text??'应用异常'}</span></li>
                     </ul>
                 </div>
                 <div class="col">
                     <ul class="list">
                         <li class="list-item">当前版本
-                            <span class="ml-16 text-gray">v{$info.config.var}</span>
+                            <span class="ml-16 text-gray">v{$info.config.var??'1.0.0'}</span>
                             {notempty name="$info.config.check_var"}
                             <sapn class="ml-8 c-hand tag tag-error checkVar">检查</sapn>
                             {/notempty}
@@ -78,8 +78,8 @@
                     <td>
                         <a class="tile" href="{:url('tenant/details',['id' => $rs->tenant_id])}">
                             <div class="tile-content">
-                                <p>{$rs.tenant.username}</p>
-                                <p><i class="bi bi-phone"></i> {$rs.tenant.phone_id}</p>
+                                <p>{$rs.tenant.username??'数据已失效'}</p>
+                                <p><i class="bi bi-phone"></i> {$rs.tenant.phone_id??'数据已失效'}</p>
                             </div>
                         </a>
                     </td>

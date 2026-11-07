@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -31,6 +31,10 @@ class Acl extends Common
      */
     public function index()
     {
+        //缺少应用上下文(未从租户应用入口进入)时给出可读提示,避免在false上取属性
+        if (empty($this->request->apps)) {
+            $this->error('请从应用管理入口进入');
+        }
         $list = SystemTenantApps::where(['apps_id' => $this->request->apps->id])->order('id desc')->paginate($this->pages);
         $view['list'] = $list;
         return view()->assign($view);
@@ -42,6 +46,10 @@ class Acl extends Common
      */
     public function edit()
     {
+        //缺少应用上下文时给出可读提示(提交入口同样需要,避免在false上取属性)
+        if (empty($this->request->apps)) {
+            $this->error('请从应用管理入口进入');
+        }
         $id = $this->request->param('id/d', 0);
         if(IS_POST) {
             $data = [
@@ -170,6 +178,9 @@ class Acl extends Common
     {
         $id = $this->request->param('id/d', 0);
         $result = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'id' => $id])->find();
+        if (empty($result)) {
+            return enjson(404, '数据不存在或已删除');
+        }
         $result->is_lock = $result->is_lock ? 0 : 1;
         $result->save();
         return enjson(200);
@@ -264,6 +275,10 @@ class Acl extends Common
      */
     public function rules()
     {
+        //缺少应用上下文时返回JSON错误,避免读取 $request->app->appname 崩溃
+        if (empty($this->request->apps) || empty($this->request->app)) {
+            return enjson(403, '请从应用管理入口进入');
+        }
         $id = $this->request->param('id/d', 0);
         $rules = [];
         if($id) {

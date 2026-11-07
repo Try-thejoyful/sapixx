@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -55,7 +55,7 @@ class Apps extends Common
      */
     public function add()
     {
-        if (IS_AJAX) {
+        if (IS_AJAX && IS_POST) {
             $param = [
                 'id' => $this->request->param('id/d', 0),
                 'tenant_id' => $this->request->param('tenant_id/d'),
@@ -87,7 +87,7 @@ class Apps extends Common
      */
     public function edit()
     {
-        if (IS_AJAX) {
+        if (IS_AJAX && IS_POST) {
             $data['id'] = $this->request->param('id/d', 0);
             $data['title'] = $this->request->param('title/s');
             $data['about'] = $this->request->param('about/s');
@@ -99,7 +99,7 @@ class Apps extends Common
         } else {
             $info = SystemApps::where(['id' => $this->request->param('id/d')])->find();
             if (empty($info)) {
-                $this->error(404, "页面不存在");
+                $this->error('授权记录不存在或已删除');
             }
             $info->logo = $info->logo ?: DOMAIN . "static/{$info->app->appname}/logo.png";
             $view['info'] = $info;
@@ -111,13 +111,17 @@ class Apps extends Common
      * 锁定授权
      * @param integer $id 用户ID
      */
-    public function islock(int $id)
+    public function islock()
     {
-        $result = SystemApps::lock($id);
-        if ($result) {
-            return enjson(302);
+        $id     = $this->paramInt('id');
+        $result = SystemApps::where(['id' => $id])->find();
+        if (empty($result)) {
+            return enjson(404, '授权记录不存在或已删除');
         }
-        return enjson(403, '应用解锁失败,租户已禁用');
+        if (! SystemApps::lock($id)) {
+            return enjson(403, '租户已被禁用,请先解除租户锁定');
+        }
+        return enjson(302);
     }
 
     /**
@@ -175,8 +179,9 @@ class Apps extends Common
      * 进入租户管理中心
      * @param integer $id 用户ID
      */
-    public function toTanent(int $id = 0)
+    public function toTanent()
     {
+        $id = $this->paramInt('id');
         $this->app->tenant->clearLogin();
         $rel = SystemApps::where(['is_lock' => 0, 'id' => $id])->find();
         if (empty($rel)) {

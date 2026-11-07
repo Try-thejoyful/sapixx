@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -78,7 +78,7 @@ class Account extends Common{
      */
     public function phone()
     {
-        if (IS_AJAX) {
+        if (IS_AJAX && IS_POST) {
             $param = [
                 'sms_code' => $this->request->param('sms_code/d'),
                 'phone_id' => $this->request->param('phone_id/d'),
@@ -106,7 +106,7 @@ class Account extends Common{
      */
     public function bindWechat()
     {
-        if (IS_AJAX) {
+        if (IS_AJAX && IS_POST) {
             $param = [
                 'sms_code' => $this->request->param('sms_code/d'),
                 'phone_id' => $this->request->param('phone_id/d'),
@@ -134,7 +134,7 @@ class Account extends Common{
      */
     public function password()
     {
-        if (IS_AJAX) {
+        if (IS_AJAX && IS_POST) {
             $param = [
                 'login_password' => $this->request->param('login_password/s'),
                 'password'       => $this->request->param('password/s'),
@@ -159,7 +159,7 @@ class Account extends Common{
      */
     public function safePassword()
     {
-        if (IS_AJAX) {
+        if (IS_AJAX && IS_POST) {
             $param = [
                 'sms_code'              => $this->request->param('sms_code/d'),
                 'safe_password'         => $this->request->param('safe_password/d'),
@@ -224,6 +224,9 @@ class Account extends Common{
             if (empty($apps)) {
                 return enjson(403,'未找到你开通的应用');
             }
+            if (empty($apps->app)) {
+                return enjson(403,'应用数据已失效,请返回列表刷新后重试');
+            }
             //判断帐号额度,如果价格<=0,就不在查询数据库
             if ($apps->app->price > 0) {
                 $price = $apps->app->price;
@@ -245,6 +248,9 @@ class Account extends Common{
             $view['info'] = SystemApps::where(['tenant_id' => $this->request->tenant->id,'id' => $id])->find();
             if(empty($view['info'])){
                 $this->error('未找到续期应用');
+            }
+            if (empty($view['info']->app)) {
+                $this->error('应用数据已失效,请返回列表刷新后重试');
             }
             $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'应用续期']];
             return view()->assign($view);

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright Copyright (c) 2017-2030 SAPI++ All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.sapixx.com/license.php
  * @link https://www.sapixx.com
  * @todo 用户登录

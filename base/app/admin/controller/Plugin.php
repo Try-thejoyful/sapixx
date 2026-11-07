@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -26,8 +26,9 @@ class Plugin extends Common
      * 扩展列表
      * @access public
      */
-    public function index(int $lock = 0)
+    public function index()
     {
+        $lock = $this->paramInt('lock');
         $view['list']   = SystemPlugin::withCount(['plugins'])->where(['is_lock' => $lock])->append(['bind_count'])->order('sort desc,id desc')->paginate($this->pages);
         $view['offapp'] = SystemPlugin::offPlugin();
         $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用扩展','url'=> (string)url('plugin/index')]];
@@ -55,10 +56,11 @@ class Plugin extends Common
      */
     public function edit()
     {
-        if(IS_AJAX) {
+        if(IS_AJAX && IS_POST) {
             $data = [
                 'id'         => $this->request->param('id/d', 0),
-                'appname'    => $this->request->param('appname/s'),
+                //与 App 控制器同源:appname 缺省时给字符串,避免 null 作为数组下标(PHP8.5弃用)
+                'appname'    => $this->request->param('appname/s', ''),
                 'title'      => $this->request->param('title/s'),
                 'logo'       => $this->request->param('logo', ''),
                 'about'      => $this->request->param('about'),
@@ -73,6 +75,9 @@ class Plugin extends Common
         } else {
             $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用扩展','url' => (string)url('plugin/index')],['name' =>'扩展编辑']];
             $view['info'] = SystemPlugin::where(['id' => $this->request->param('id/d')])->find();
+            if (empty($view['info'])) {
+                $this->error('扩展不存在或已删除');
+            }
             return view()->assign($view);
         }
     }
@@ -81,12 +86,15 @@ class Plugin extends Common
      * 锁定
      * @param integer $id 用户ID
      */
-    public function islock(int $id)
+    public function islock()
     {
-        $result = SystemPlugin::where(['id' => $id])->find();
+        $result = SystemPlugin::where(['id' => $this->paramInt('id')])->find();
+        if (empty($result)) {
+            return enjson(404, '扩展不存在或已删除');
+        }
         $result->is_lock  = $result->is_lock == 1 ? 0 : 1;
         $result->save();
-        return enjson(204);
+        return enjson(302);
     }
 
     /**
@@ -94,8 +102,9 @@ class Plugin extends Common
      * @access public
      * @return bool
      */
-    public function delete(int $id)
+    public function delete()
     {
+        $id     = $this->paramInt('id');
         $tenant = SystemPlugins::where(['plugin_id' => $id])->count();
         if($tenant) {
             return enjson(0, '当前扩展已产生数据,禁止删除,请禁用');
@@ -103,7 +112,7 @@ class Plugin extends Common
         //卸载扩展的SQL文件
         $result = SystemPlugin::where(['id' => $id])->find();
         if(!$result) {
-            return enjson(0, '未找到扩展');
+            return enjson(404, '扩展不存在或已删除');
         }
         //删除数据库卸载脚本
         $file = PATH_PLUGIN.$result->appname.DS.'package'.DS.'database'.DS.'uninstall.sql';
@@ -219,11 +228,11 @@ class Plugin extends Common
     /**
      * 切换应用管理
      * */
-    public function manage(int $id = 0)
+    public function manage()
     {
-        $info = SystemPlugin::where(['id' => $id])->field('appname')->find();
+        $info = SystemPlugin::where(['id' => $this->paramInt('id')])->field('appname')->find();
         if(empty($info)) {
-            abort('未找到安装扩展');
+            abort(403, '未找到安装扩展');
         }
         return redirect(plugurl($info->appname.'/admin/index'));
     }

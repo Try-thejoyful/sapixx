@@ -1,17 +1,13 @@
 <?php
-
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
  * 租户础控制器
  */
-
 declare(strict_types=1);
-
 namespace base;
-
 use base\model\SystemUser;
 use think\facade\View;
 

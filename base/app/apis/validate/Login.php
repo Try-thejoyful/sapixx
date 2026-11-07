@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license (http://www.apache.org/licenses/LICENSE-2.0).
  * @link https://www.sapixx.com
  * 小程序公共验证

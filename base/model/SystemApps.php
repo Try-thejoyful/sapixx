@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -64,11 +64,14 @@ class SystemApps extends BaseModel
      */
     public static function lock(int $id)
     {
-        $result          = self::where(['id' => $id])->find();
+        $result = self::where(['id' => $id])->find();
+        if (empty($result)) {
+            return false;
+        }
         $result->is_lock = $result->is_lock ? 0 : 1;
         if ($result->is_lock == 0) {
             $tenant = SystemTenant::where(['id' => $result->tenant_id])->field('is_lock')->find();
-            if ($tenant->is_lock == 1) {
+            if (empty($tenant) || $tenant->is_lock == 1) {
                 return false;
             }
         }

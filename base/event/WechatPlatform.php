@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
  * @link https://www.sapixx.com
  * 平台应用消息事件
@@ -67,11 +67,12 @@ class WechatPlatform {
     public function onSubscribe($param) {
         try {
             $text    = config('config.wechat_account.text');
-            $message = $param['message'];
-            if (empty($param['message']['EventKey'])) {
+            $message = $param['message'] ?? [];
+            $event_key = $message['EventKey'] ?? '';
+            if ($event_key === '') {
                 return $text;
             }
-            $eventey    = substr($message['EventKey'], 8);
+            $eventey    = substr($event_key, 8);
             $tencent_id = app('code')->de($eventey);
             if (! $tencent_id) {
                 return $text;

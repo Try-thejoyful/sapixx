@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
  * @link https://www.sapixx.com
  * 微信开放平台授权事件

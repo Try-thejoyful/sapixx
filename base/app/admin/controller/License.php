@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -90,7 +90,7 @@ class License extends Common
                 abort(403, '秘钥参数丢失');
             }
             $rel = SystemConfig::where(['title' => 'license'])->find();
-            if (empty($rel->config['id'])) {
+            if (empty($rel) || empty($rel->config['id'])) {
                 abort(403, '未找到Client_id,请重新点击"中台->关于应用->授权中心->创建秘钥"');
             }
             $jwt = (array) Jwt::decode($client_key, new Key($rel->config['id'], 'HS256'));

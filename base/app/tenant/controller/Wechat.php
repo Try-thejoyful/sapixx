@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -349,8 +349,9 @@ class Wechat extends Common
     /**
      * 微信开放平台授权
      */
-    public function authorize(int $type = 1)
+    public function authorize()
     {
+        $type = $this->paramInt('type', 1);
         try {
             $app = app('wechat')->openPlatform();
             $queries = [
@@ -368,8 +369,9 @@ class Wechat extends Common
     /**
      * 授权回调处理
      */
-    public function getAuth(int $type = 1)
+    public function getAuth()
     {
+        $type = $this->paramInt('type', 1);
         try {
             switch ($type) {
                 case 1:

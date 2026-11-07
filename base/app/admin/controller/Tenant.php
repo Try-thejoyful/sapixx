@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -50,7 +50,7 @@ class Tenant extends Common
      */
     public function edit()
     {
-        if(IS_AJAX) {
+        if(IS_AJAX && IS_POST) {
             $data = [
                 'id'            => $this->request->param('id/d', 0),
                 'agent_id'      => $this->request->param('agent_id/d', 0),
@@ -83,8 +83,13 @@ class Tenant extends Common
      * @access public
      * @return bool
      */
-    public function delete(int $id)
+    public function delete()
     {
+        $id   = $this->paramInt('id');
+        $info = SystemTenant::where(['id' => $id])->find();
+        if (empty($info)) {
+            return enjson(404, '租户不存在或已删除');
+        }
         $apps = SystemApps::where(['tenant_id' => $id])->find();
         $bill = SystemTenantBill::where(['tenant_id' => $id])->find();
         if(!empty($apps) || !empty($bill)) {
@@ -98,9 +103,15 @@ class Tenant extends Common
     /**
      * 用户账单
      */
-    public function details(int $id = 0, int $types = 0, int $money = 0)
+    public function details()
     {
+        $id    = $this->paramInt('id');
+        $types = $this->paramInt('types');
+        $money = $this->paramInt('money');
         $view['tenant'] = SystemTenant::withCount(['apps','subTenant'])->where(['id' => $id])->find();
+        if (empty($view['tenant'])) {
+            $this->error('租户数据已失效,请返回列表刷新后重试');
+        }
         $view['apps']   = SystemApps::where(['tenant_id'=>$id,'is_lock'=>$types])->order('id desc')->select();
         $condition[] = ['tenant_id','=',$id];
         if($money) {
@@ -114,8 +125,10 @@ class Tenant extends Common
     /**
      * 开通的应用
      */
-    public function apps(int $id = 0, int $types = 2)
+    public function apps()
     {
+        $id    = $this->paramInt('id');
+        $types = $this->paramInt('types', 2);
         $condition[] = ['tenant_id','=',$id];
         if($types != 2) {
             $condition[] = ['is_lock','=',$types ? 1 : 0];
@@ -127,8 +140,10 @@ class Tenant extends Common
     /**
      * 包含子帐号
      */
-    public function children(int $id = 0, int $types = 2)
+    public function children()
     {
+        $id    = $this->paramInt('id');
+        $types = $this->paramInt('types', 2);
         $condition[] = ['parent_id','=',$id];
         if($types != 2) {
             $condition[] = ['is_lock','=',$types ? 1 : 0];
@@ -142,7 +157,7 @@ class Tenant extends Common
      */
     public function recharge()
     {
-        if(IS_AJAX) {
+        if(IS_AJAX && IS_POST) {
             $data = [
                 'id'         => $this->request->param('id/d', 0),
                 'money'      => $this->request->param('money/d', 0),
@@ -154,9 +169,8 @@ class Tenant extends Common
             if(empty($info)) {
                 return enjson(0);
             }
-            $info->money      = ['inc',$data['money']];
-            $info->lock_money = ['inc',$data['lock_money']];
-            $info->save();
+            // 余额递增需使用ORM表达式,直接赋数组会被字段类型转换强制转字符串
+            $info->inc('money', $data['money'])->inc('lock_money', $data['lock_money'])->save();
             if($data['money'] > 0) {
                 SystemTenantBill::create(['state' => 1,'money' => $data['money'],'tenant_id'=>$info->id,'message' =>'平台充值到账户余额']);
             }
@@ -193,20 +207,25 @@ class Tenant extends Common
      * 锁定
      * @param integer $id 用户ID
      */
-    public function islock(int $id)
+    public function islock()
     {
-        SystemTenant::lock($id);
-        return enjson(204);
+        //统一状态切换返回码:302 由前端公共请求库处理为刷新当前页
+        if (! SystemTenant::lock($this->paramInt('id'))) {
+            return enjson(404, '租户不存在或已删除');
+        }
+        return enjson(302);
     }
 
     /**
      * 锁定配置
      * @param integer $id 用户ID
      */
-    public function lockConfig(int $id)
+    public function lockConfig()
     {
-        SystemTenant::lockConfig($id);
-        return enjson(200);
+        if (! SystemTenant::lockConfig($this->paramInt('id'))) {
+            return enjson(404, '租户不存在或已删除');
+        }
+        return enjson(302);
     }
 
     /**
@@ -215,15 +234,16 @@ class Tenant extends Common
      */
     public function multiAction()
     {
-        if(IS_POST) {
-            $ids  = $this->request->param('ids/s');
-            $ids = Ary::array_int($ids, true);
-            if(empty($ids)) {
-                return;
-            }
-            SystemTenantBill::where(['id' =>$ids])->delete();
-            return enjson();
+        if (! IS_POST) {
+            return enjson(403, '请求方式错误');
         }
+        $ids = $this->request->param('ids/s');
+        $ids = array_values(array_filter(Ary::array_int($ids, true), fn ($id) => $id > 0));
+        if (empty($ids)) {
+            return enjson(403, '没有选择要删除的账单');
+        }
+        SystemTenantBill::where(['id' =>$ids])->delete();
+        return enjson(204);
     }
 
     /**
@@ -232,9 +252,10 @@ class Tenant extends Common
      */
     public function multiDelete()
     {
-        if(IS_POST) {
-            SystemTenantBill::where(['state' => 0])->delete();
-            return enjson();
+        if (! IS_POST) {
+            return enjson(403, '请求方式错误');
         }
+        SystemTenantBill::where(['state' => 0])->delete();
+        return enjson(204);
     }
 }

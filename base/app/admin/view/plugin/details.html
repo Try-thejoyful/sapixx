@@ -66,31 +66,33 @@
                 <tr>
                     <td>
                         <div class="tile tile-centered">
-                            <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$rs.apps.logo}"></div>
+                            <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$rs.apps.logo??''}"></div>
                             <div class="tile-content">
-                                <div class="text-dark">{$rs.apps.title}</div>
+                                <div class="text-dark">{$rs.apps.title??'数据已失效'}</div>
                                 <div class="text-gray">{$rs.apps.about??''}</div>
                             </div>
+                            {if $rs.apps}
                             <div class="tile-action">
                                 <a href="{:url('apps/toTanent',['id' => $rs->apps->id])}" target="_blank" class="btn tips tips-left" data-tips="租户中心" outline primary icon>
                                     <i class="icon bi-arrows-angle-expand"></i>
                                 </a>
                             </div>
+                            {/if}
                         </div>
                     </td>
                     <td>
                         <a class="tile" href="{:url('tenant/details',['id' => $rs->tenant_id])}">
                             <div class="tile-content">
-                                <p>{$rs.tenant.username}</p>
-                                <p><i class="bi bi-phone"></i> {$rs.tenant.phone_id}</p>
+                                <p>{$rs.tenant.username??'数据已失效'}</p>
+                                <p><i class="bi bi-phone"></i> {$rs.tenant.phone_id??'数据已失效'}</p>
                             </div>
                         </a>
                     </td>
-                    <td><a class="act status status-{$rs->apps->is_lock?'':'success'}" href="{:url('apps/islock',['id'=>$rs->apps->id])}" title="锁定/解锁">{$rs->apps->is_lock?'锁定':'正常'}</a></td>
+                    {if $rs.apps}<td><a class="act status status-{$rs->apps->is_lock?'':'success'}" href="{:url('apps/islock',['id'=>$rs->apps->id])}" title="锁定/解锁">{$rs->apps->is_lock?'锁定':'正常'}</a></td>{else}<td><span class="status">数据已失效</span></td>{/if}
                     <td>{$rs.end_time}</td>
                     <td>{$rs.create_time|date='Y-m-d H:i'}</td>
                     <td>{$rs.update_time|date='Y-m-d H:i'}</td>
-                    <td><a class="link win" href="{:url('apps/edit',['id'=>$rs->apps->id])}">编辑</a></td> 
+                    <td>{if $rs.apps}<a class="link win" href="{:url('apps/edit',['id'=>$rs->apps->id])}">编辑</a>{/if}</td> 
                 </tr>
                 {/foreach}
             </tbody>

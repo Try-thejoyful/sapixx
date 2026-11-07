@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -28,6 +28,10 @@ class Plugin extends Common
      */
     public function index()
     {
+        //缺少应用上下文(未从租户应用入口进入)时给出可读提示,避免在false上取属性
+        if (empty($this->request->apps)) {
+            $this->error('请从应用管理入口进入');
+        }
         $view['list']     = SystemPlugins::where(['apps_id' => $this->request->apps->id,'tenant_id' => $this->request->tenant->id])->order('id desc')->paginate($this->pages);
         $view['is_group'] = SystemTenantGroup::apps()->count();
         $this->bread([['name' =>'扩展中心'],['name' =>'我的扩展']]);
@@ -40,6 +44,10 @@ class Plugin extends Common
      */
     public function store()
     {
+        //缺少应用上下文时给出可读提示,避免在false上取属性
+        if (empty($this->request->apps) || empty($this->request->app)) {
+            $this->error('请从应用管理入口进入');
+        }
         $plugin_id    = SystemPlugins::where(['apps_id' => $this->request->apps->id,'tenant_id' => $this->request->tenant->id])->column('plugin_id');
         $view['list'] = SystemPlugin::where(['is_lock' => 0])->whereNotIn('id', $plugin_id)->whereFindInSet('app_ids', $this->request->app->id)->order('sort desc,id desc')->paginate($this->pages);
         $this->bread([['name' =>'扩展中心'],['name' =>'扩展商店']]);
@@ -50,9 +58,9 @@ class Plugin extends Common
      * 权限组
      * @access public
      */
-    public function group(int $id)
+    public function group()
     {
-        $info = SystemPlugins::where(['id' => $id])->apps()->find();
+        $info = SystemPlugins::where(['id' => $this->paramInt('id')])->apps()->find();
         if(!$info) {
             $this->error('未找到扩展');
         }
@@ -75,8 +83,9 @@ class Plugin extends Common
      * 购买扩展
      * @param integer $id
      */
-    public function onbuy(int $win = 0)
+    public function onbuy()
     {
+        $win = $this->paramInt('win');
         if (request()->isPost()) {
             $data = [
                 'plugin_id'    => $this->request->param('plugin_id/d'),

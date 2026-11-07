@@ -23,9 +23,9 @@
                 <tr>
                     <td>
                         <div class="tile tile-centered">
-                            <div class="tile-icon"><img class="w50 h50 img-fit-cover rounded" src="{$rs.client.logo}"></div>
+                            <div class="tile-icon"><img class="w50 h50 img-fit-cover rounded" src="{$rs.client.logo??''}"></div>
                             <div class="tile-content">
-                                <div class="tile-title">{$rs.client.name}</div>
+                                <div class="tile-title">{$rs.client.name??'数据已失效'}</div>
                                 <div class="tile-subtitle">{$rs.login_id}</div>
                             </div>
                         </div>

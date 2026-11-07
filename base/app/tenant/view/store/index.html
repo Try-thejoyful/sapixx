@@ -34,9 +34,9 @@
                     <li class="list-item">支付方式<span class="ml-8 tag">服务商应用内设置</span></li>
                     <li class="list-item">应用接入<span class="ml-16 status status-error">自助配置</span></li>
                     {else}
-                    <li class="list-item">应用类型{foreach $vo.config.types as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
-                    <li class="list-item">支付方式{foreach $vo.config.payment as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
-                    <li class="list-item">应用接入<span class="ml-16 status status-{$vo.config.is_open_wechat?'success':'error'}">{$vo.config.open_wechat_text}</span></li>
+                    <li class="list-item">应用类型{if !empty($vo.config.types)}{foreach $vo.config.types as $title}<span class="ml-8 tag">{$title}</span>{/foreach}{/if}</li>
+                    <li class="list-item">支付方式{if !empty($vo.config.payment)}{foreach $vo.config.payment as $title}<span class="ml-8 tag">{$title}</span>{/foreach}{/if}</li>
+                    <li class="list-item">应用接入<span class="ml-16 status {if !empty($vo.config.is_open_wechat)}status-success{else}status-error{/if}">{$vo.config.open_wechat_text??'应用异常'}</span></li>
                     {/if}
                     <li class="list-item">体验天数<span class="ml-16 text-gray">{$vo.expire_day}</span>天</li>
                 </ul>

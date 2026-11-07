@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -101,7 +101,7 @@ class Wechat extends Service
             if (empty($this->client) || empty($this->client->appid)) {
                 abort(11001, 'API微信接入配置有误');
             }
-            $this->openPlatform = $this->client->app->config['is_open_wechat'] ?? false;
+            $this->openPlatform = !empty($this->client->app) && !empty($this->client->app->config['is_open_wechat']);
             if ($this->openPlatform) {
                 if (empty($this->client->config)) {
                     abort(11001, '应用未授权,请先授权');

@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -30,8 +30,14 @@ class Index extends Common
     /**
      * 后台控制台
      */
-    public function console(int $money = 0)
+    public function console()
     {
+        //非数字入参不能交给强类型形参(会抛 TypeError 变成 500),先取字符串再校验
+        $money = $this->request->param('money/s', '');
+        if ($money !== '' && ! ctype_digit($money)) {
+            return enjson(10002, '参数错误: money 必须为数字');
+        }
+        $money = (int) $money;
         $month = Time::month();
         $view['money']         = SystemTenantBill::where([['create_time','>=',$month[0]],['state','=',1],['money','>',0]])->sum('money');
         $view['consume']       = SystemTenantBill::where([['create_time','>=',$month[0]],['state','=',1],['money','<',0]])->sum('money');
@@ -65,7 +71,7 @@ class Index extends Common
      */
     public function login()
     {
-        if (IS_AJAX) {
+        if (IS_AJAX && IS_POST) {
             $data = [
                 'captcha'        => $this->request->param('captcha/s'),
                 'login_id'       => $this->request->param('login_id/s'),
@@ -89,7 +95,7 @@ class Index extends Common
      */
     public function password()
     {
-        if (IS_AJAX) {
+        if (IS_AJAX && IS_POST) {
             $param = [
                 'password'         => $this->request->param('password/s'),
                 'password_confirm' => $this->request->param('repassword/s'),

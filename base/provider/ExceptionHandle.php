@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -66,6 +66,13 @@ class ExceptionHandle extends Handle
         // 参数验证错误
         if ($e instanceof ValidateException) {
             return enjson(403, $e->getError());
+        }
+
+        //API应用(/api、/apis)的错误出口统一返回JSON,避免客户端拿到HTML异常页
+        $import = strtolower((string) ($request->import ?? ''));
+        if ($import === 'api' || $import === 'apis') {
+            $code = $e instanceof HttpException ? $e->getStatusCode() : 10001;
+            return enjson($code, $e->getMessage() ?: 'API请求错误');
         }
 
         //请求异常

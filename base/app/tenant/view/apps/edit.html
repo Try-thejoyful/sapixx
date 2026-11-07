@@ -10,12 +10,12 @@
     <div class="card-header">
         <div class="tile">
             <div class="tile-icon w70 h70">
-                <img class="w70 rounded img-responsive logo" src="{$apps.logo}">
+                <img class="w70 rounded img-responsive logo" src="{$apps.logo??''}">
                 <button type="button" class="btn btn-sm" id="logo" gray icon><i class="icon bi-pencil"></i></button>
             </div>
             <div class="tile-content">
-                <div class="tile-title" x-text="title">{$apps.title}</div>
-                <div class="tile-subtitle text-gray" x-text="about">{$apps.about}</div>
+                <div class="tile-title" x-text="title">{$apps.title??'数据已失效'}</div>
+                <div class="tile-subtitle text-gray" x-text="about">{$apps.about??''}</div>
             </div>
         </div>
     </div>
@@ -24,11 +24,11 @@
             <input type="hidden" name="logo" value=""/>
             <div class="form-group">
                 <label class="form-label">应用名称</label>
-                <input autocomplete="off" data-rule="required" class="form-input" type="text" name="title" value="{$apps.title}" x-model="title"/>
+                <input autocomplete="off" data-rule="required" class="form-input" type="text" name="title" value="{$apps.title??''}" x-model="title"/>
             </div>
             <div class="form-group">
                 <label class="form-label">应用简述</label>
-                <textarea autocomplete="off" data-rule="required;length(~80)" class="form-input h60" type="text" name="about" x-model="about"/>{$apps.about}</textarea>
+                <textarea autocomplete="off" data-rule="required;length(~80)" class="form-input h60" type="text" name="about" x-model="about"/>{$apps.about??''}</textarea>
             </div>
             <div class="form-group">
                 <button type="submit" class="btn btn-block" primary outline>确定</button>

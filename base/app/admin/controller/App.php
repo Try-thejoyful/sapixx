@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -27,8 +27,9 @@ class App extends Common
      * 应用列表
      * @access public
      */
-    public function index(int $lock = 0)
+    public function index()
     {
+        $lock = $this->paramInt('lock');
         $condition = [];
         if($lock <= 1) {
             $condition[] = ['is_lock','=',$lock ? 1 : 0];
@@ -46,8 +47,9 @@ class App extends Common
     /**
      * 租户应用
      */
-    public function details(int $types = 0)
+    public function details()
     {
+        $types = $this->paramInt('types');
         $id = $this->request->param('id/d', 0);
         $info = SystemApp::where(['id' => $id])->find();
         if(empty($info)) {
@@ -64,14 +66,15 @@ class App extends Common
      */
     public function edit()
     {
-        if(IS_AJAX) {
+        if(IS_AJAX && IS_POST) {
             $data = [
                 'id'         => $this->request->param('id/d', 0),
                 'is_cloud'   => $this->request->param('is_cloud/d', 0),
                 'cloud_url'  => $this->request->param('cloud_url/s'),
                 'cloud_id'   => $this->request->param('cloud_id/s'),
                 'cloud_key'  => $this->request->param('cloud_key/s'),
-                'appname'    => $this->request->param('appname/s'),
+                //编辑时表单的 appname 为 disabled 不会提交,必须给字符串默认值,否则 null 作为数组下标(PHP8.5弃用)
+                'appname'    => $this->request->param('appname/s', ''),
                 'title'      => $this->request->param('title/s'),
                 'logo'       => $this->request->param('logo', ''),
                 'about'      => $this->request->param('about'),
@@ -115,7 +118,10 @@ class App extends Common
         } else {
             $view['path'] = 'app';
             $info = SystemApp::where(['id' => $this->request->param('id/d')])->find();
-            if($info && isset(array_flip(SYSAPP)[$info->appname])) {
+            if (empty($info)) {
+                $this->error('应用不存在或已删除');
+            }
+            if(isset(array_flip(SYSAPP)[$info->appname])) {
                 $view['path'] = 'base/app';
             }
             $view['info']    = $info;
@@ -129,16 +135,16 @@ class App extends Common
      * 锁定
      * @param integer $id 用户ID
      */
-    public function islock(int $id)
+    public function islock()
     {
-        $result = SystemApp::where(['id' => $id])->find();
+        $result = SystemApp::where(['id' => $this->paramInt('id')])->find();
         if(!$result) {
-            return enjson(403, '未找到应用');
+            return enjson(404, '应用不存在或已删除');
         }
         $data['id']      = $result->id;
         $data['is_lock'] = $result->is_lock ? 0 : 1;
         $rel = SystemApp::update($data);
-        return enjson($rel ? 204 : 403);
+        return enjson($rel ? 302 : 403);
     }
 
     /**
@@ -146,15 +152,16 @@ class App extends Common
      * @access public
      * @return bool
      */
-    public function delete(int $id)
+    public function delete()
     {
+        $id     = $this->paramInt('id');
         $tenant = SystemApps::where(['app_id' => $id])->count();
         if($tenant) {
             return enjson(0, '当前应用已产生数据,禁止删除,请禁用');
         }
         $result = SystemApp::where(['id' => $id])->find();
         if(!$result) {
-            return enjson(0, '未找到应用');
+            return enjson(404, '应用不存在或已删除');
         }
         //云应用卸载(如果云应用超过1个以上,仅删除数据)
         if($result->is_cloud) {
@@ -197,15 +204,15 @@ class App extends Common
     /**
      * 切换应用管理
      * */
-    public function manage(int $id = 0)
+    public function manage()
     {
-        $info = SystemApp::where(['id' => $id])->find();
+        $info = SystemApp::where(['id' => $this->paramInt('id')])->find();
         if(!$info) {
             return enjson(0, '未找到管理的应用');
         }
         $config = $this->app->configs->version($info->appname);
         if(empty($config)) {
-            return [];
+            return enjson(0, '应用配置信息缺失,请重新安装');
         }
         if(!$config['is_admin']) {
             return enjson(0, '当前应用没有独立管理中心');

@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -83,7 +83,10 @@ class SystemTenant extends BaseModel {
      * @param integer $id
      */
     public static function lock(int $id) {
-        $result          = self::where(['id' => $id])->find();
+        $result = self::where(['id' => $id])->find();
+        if (empty($result)) {
+            return false;
+        }
         $result->is_lock = $result->is_lock ? 0 : 1;
         if ($result->is_lock) {
             SystemApps::where(['tenant_id' => $id])->update(['is_lock' => 1]);
@@ -96,7 +99,10 @@ class SystemTenant extends BaseModel {
      * @param integer $id
      */
     public static function lockConfig(int $id) {
-        $result              = self::where(['id' => $id])->find();
+        $result = self::where(['id' => $id])->find();
+        if (empty($result)) {
+            return false;
+        }
         $result->lock_config = $result->lock_config ? 0 : 1;
         return $result->save();
     }
@@ -109,7 +115,7 @@ class SystemTenant extends BaseModel {
     public static function moneyInc($tenant_id, $money) {
         $bank = self::where(['id' => $tenant_id])->find();
         if ($bank) {
-            $bank->money       = ['inc', $money];
+            $bank->inc('money', $money);
             $bank->update_time = time();
             return $bank->save();
         }
@@ -130,10 +136,11 @@ class SystemTenant extends BaseModel {
             }
             //减少余额
             if ($bank->money >= $money) {
-                $bank->money = ['dec', $money];
+                $bank->dec('money', $money);
             } else {
-                $bank->lock_money = ['dec', money($money - $bank->money)];
-                $bank->money      = 0;
+                //余额不足部分从赠送账户扣减,显式转float后计算,避免字符串隐式转换
+                $bank->dec('lock_money', money((float)$money - (float)$bank->money));
+                $bank->money = 0;
             }
             $bank->update_time = time();
             return $bank->save();

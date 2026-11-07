@@ -37,7 +37,7 @@
             <div class="card-body">
                 <div class="list">
                     <li class="list-item">有效期限<span class="ml-16 mr-8 tag">{$rs.create_time|date='Y-m-d'}</span> - <span class="tag ml-8">{$rs.end_time|date='Y-m-d'}</span></li>
-                    <li class="list-item">所属租户<a class="ml-16" href="{:url('tenant/details',['id' => $rs->tenant_id])}"><i class="icon bi-person"></i>{$rs.tenant.phone_id}</a></li>
+                    <li class="list-item">所属租户<a class="ml-16" href="{:url('tenant/details',['id' => $rs->tenant_id])}"><i class="icon bi-person"></i>{$rs.tenant.phone_id??'数据已失效'}</a></li>
                     <li class="list-item">应用状态<a class="ml-16 act status status-{$rs.is_lock?'':'success'}" href="{:url('apps/islock',['id'=>$rs.id])}" title="过期/解锁">{$rs.is_lock?'锁定':'正常'}</a></li>
                 </div>
             </div>

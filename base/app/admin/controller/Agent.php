@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -31,9 +31,10 @@ class Agent extends Common
     /**
      * 添加和编辑
      */
-    public function edit($id = 0)
+    public function edit()
     {
-        if(IS_AJAX) {
+        $id = $this->paramInt('id');
+        if(IS_AJAX && IS_POST) {
             $data = [
                 'id'                  => $id,
                 'title'               => $this->request->param('title/s'),
@@ -57,9 +58,12 @@ class Agent extends Common
      * 锁定授权
      * @param integer $id 用户ID
      */
-    public function status(int $id)
+    public function status()
     {
-        $result = SystemAgent::where(['id' => $id])->find();
+        $result = SystemAgent::where(['id' => $this->paramInt('id')])->find();
+        if (empty($result)) {
+            return enjson(404, '代理数据不存在或已删除');
+        }
         $result->is_enabled = $result->is_enabled ? 0 : 1;
         $result->save();
         return enjson(302);
@@ -70,8 +74,13 @@ class Agent extends Common
      * @access public
      * @return bool
      */
-    public function delete(int $id)
+    public function delete()
     {
+        $id   = $this->paramInt('id');
+        $info = SystemAgent::where(['id' => $id])->find();
+        if (empty($info)) {
+            return enjson(404, '代理数据不存在或已删除');
+        }
         $result = SystemTenant::where(['agent_id' => $id])->find();
         if($result) {
             return enjson(403, '本代理级别已有代理,禁止删除');

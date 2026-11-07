@@ -22,9 +22,9 @@
             <div class="card-body cols">
                 <div class="col">
                     <ul class="list">
-                        <li class="list-item">应用类型{foreach $apps.app.config.types as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
-                        <li class="list-item">支付方式{foreach $apps.app.config.payment as $title}<span class="ml-8 tag">{$title}</span>{/foreach}</li>
-                        <li class="list-item">应用接入<span class="ml-16 status status-{$apps.app.config.is_open_wechat?'success':'error'}">{$apps.app.config.open_wechat_text}</span></li>
+                        <li class="list-item">应用类型{if !empty($apps.app.config.types)}{foreach $apps.app.config.types as $title}<span class="ml-8 tag">{$title}</span>{/foreach}{/if}</li>
+                        <li class="list-item">支付方式{if !empty($apps.app.config.payment)}{foreach $apps.app.config.payment as $title}<span class="ml-8 tag">{$title}</span>{/foreach}{/if}</li>
+                        <li class="list-item">应用接入<span class="ml-16 status {if !empty($apps.app.config.is_open_wechat)}status-success{else}status-error{/if}">{$apps.app.config.open_wechat_text??'应用异常'}</span></li>
                     </ul>
                 </div>
                 <div class="col">

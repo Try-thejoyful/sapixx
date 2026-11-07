@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -32,7 +32,7 @@ class Admin extends Common
      */
     public function edit()
     {
-        if(IS_AJAX) {
+        if(IS_AJAX && IS_POST) {
             $data = [
                 'id'               => $this->request->param('id/d', 0),
                 'username'         => $this->request->param('username/s'),
@@ -49,6 +49,9 @@ class Admin extends Common
             return enjson(0);
         } else {
             $view['info']       = SystemAdmin::where(['id' => $this->request->param('id/d', 0)])->find();
+            if (empty($view['info'])) {
+                $this->error('管理员不存在或已删除');
+            }
             $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'帐号管理','url' => (string)url('admin/index')],['name' =>'创建编辑']];
             return view()->assign($view);
         }
@@ -60,10 +63,14 @@ class Admin extends Common
      * @access public
      * @return bool
      */
-    public function delete(int $id)
+    public function delete()
     {
+        $id = $this->paramInt('id');
         if($id == 1) {
             return enjson(403);
+        }
+        if (! SystemAdmin::where(['id' => $id])->find()) {
+            return enjson(404, '管理员不存在或已删除');
         }
         SystemAdmin::destroy($id);
         return enjson(204);

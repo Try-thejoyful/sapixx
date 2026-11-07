@@ -74,7 +74,7 @@
                 {if $rs.is_cloud}
                     <span class="tag tag-error">盒子授权</span>
                 {else}
-                    <span class="tag {$rs.config.is_open_wechat?'tag-success':''}">{$rs.config.open_wechat_text??'应用异常'}</span>
+                    <span class="tag {if !empty($rs.config.is_open_wechat)}tag-success{/if}">{$rs.config.open_wechat_text??'应用异常'}</span>
                 {/if}
             </td>
             <td class="text-right">{$rs.expire_day}天</td>

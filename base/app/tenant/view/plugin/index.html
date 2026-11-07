@@ -14,9 +14,9 @@
                 <tr>
                     <td>
                         <div class="tile tile-centered">
-                            <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$rs.plugin.logo}"></div>
+                            <div class="tile-icon"><img class="w60 rounded img-responsive" src="{$rs.plugin.logo??''}"></div>
                             <div class="tile-content">
-                                <div class="tile-title h5">{$rs.plugin.title}</div>
+                                <div class="tile-title h5">{$rs.plugin.title??'数据已失效'}</div>
                                 <div class="tile-subtitle mt-4">{$rs.plugin.about??''}</div>
                             </div>
                             {if $is_group}

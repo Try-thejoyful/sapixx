@@ -3,10 +3,10 @@
 <div class="card mb-8">
     <div class="card-body">
         <div class="tile tile-centered">
-            <div class="tile-icon"><img class="w50 rounded img-responsive" src="{$info.as_face}"></div>
+            <div class="tile-icon"><img class="w50 rounded img-responsive" src="{$info.as_face??''}"></div>
             <div class="tile-content">
-                <div class="tile-title">{$info.nickname}</div>
-                <small class="tile-subtitle"><span class="text-primary"><i class="icon bi-phone"></i>{$info.as_phone}</span></small>
+                <div class="tile-title">{$info.nickname??'数据已失效'}</div>
+                <small class="tile-subtitle"><span class="text-primary"><i class="icon bi-phone"></i>{$info.as_phone??''}</span></small>
             </div>
         </div>
     </div>
@@ -14,10 +14,10 @@
 <div class="card">
     <div class="card-body">
         <form class="form-horizontal" id="form" action="{:url('user/edit')}">
-            <input type="hidden" name="id" value="{$info.id}" />
+            <input type="hidden" name="id" value="{$info.id??''}" />
             <div class="form-group">
                 <label class="form-label">手机号</label>
-                <input class="form-input" data-rule="required:mobile" type="number" name="phone" value="{$info.phone}" />
+                <input class="form-input" data-rule="required:mobile" type="number" name="phone" value="{$info.phone??''}" />
             </div>
             <div class="form-group">
                 <label class="form-label">登录密码</label>

@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -27,6 +27,10 @@ class Apps extends Common
      */
     public function index()
     {
+        //缺少应用上下文(未从租户应用入口进入)时给出可读提示,避免模板/服务层取空属性
+        if (empty($this->request->apps)) {
+            $this->error('请从应用管理入口进入');
+        }
         $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')]]);
         $view['lists']     = SystemAppsClient::order('id desc')->apps()->select();
         $view['configs']   = $this->app->configs->version();
@@ -39,7 +43,11 @@ class Apps extends Common
      */
     public function edit()
     {
-        if(IS_AJAX) {
+        //缺少应用上下文时给出可读提示,避免模板取空属性导致白屏
+        if (empty($this->request->apps)) {
+            $this->error('请从应用管理入口进入');
+        }
+        if(IS_AJAX && IS_POST) {
             $data = [
                 'id'    => $this->request->apps->id,
                 'logo'  => $this->request->param('logo/s'),
@@ -53,7 +61,8 @@ class Apps extends Common
             SystemApps::update($data);
             return enjson(200, ['url' => (string)url('apps/index')]);
         } else {
-            return view();
+            $view['apps'] = $this->request->apps;
+            return view()->assign($view);
         }
     }
 

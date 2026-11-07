@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
@@ -136,7 +136,7 @@ class Configs
             abort(403, '应用配置仅支持storage|wechatsp|wechatpay|alipay');
         }
         $wechatsp = SystemAppsConfig::where(['title' => $title])->field('config')->apps()->find();
-        if (empty($wechatsp->config)) {
+        if (empty($wechatsp) || empty($wechatsp->config)) {
             abort(403, '未找到配置信息');
         }
         return (object)$wechatsp->config;
