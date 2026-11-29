@@ -50,23 +50,24 @@
         },
         {
             "name": "apixx/flysystem-cos",
-            "version": "1.0",
-            "version_normalized": "1.0.0.0",
+            "version": "v1.0.1",
+            "version_normalized": "1.0.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/LeePillar/flysystem-cos.git",
-                "reference": "baaf4dc8e25c67fa709833b08dd015b99731437d"
+                "reference": "a7e270f7ee39909db14222090f8b0c4853d08f6f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LeePillar/flysystem-cos/zipball/baaf4dc8e25c67fa709833b08dd015b99731437d",
-                "reference": "baaf4dc8e25c67fa709833b08dd015b99731437d",
+                "url": "https://api.github.com/repos/LeePillar/flysystem-cos/zipball/a7e270f7ee39909db14222090f8b0c4853d08f6f",
+                "reference": "a7e270f7ee39909db14222090f8b0c4853d08f6f",
                 "shasum": ""
             },
             "require": {
                 "league/flysystem": "^3.0",
                 "overtrue/qcloud-cos-client": "^2.0",
-                "php": ">=8.0.2"
+                "php": ">=8.0",
+                "topthink/framework": "^6.1 || ^8.0"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.0",
@@ -74,20 +75,8 @@
                 "mockery/mockery": "^1.0",
                 "phpunit/phpunit": "^9.5"
             },
-            "time": "2022-11-15T11:54:57+00:00",
+            "time": "2026-11-13T11:05:48+00:00",
             "type": "library",
-            "extra": {
-                "hooks": {
-                    "pre-commit": [
-                        "composer test",
-                        "composer check-style"
-                    ],
-                    "pre-push": [
-                        "composer test",
-                        "composer check-style"
-                    ]
-                }
-            },
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
@@ -104,40 +93,42 @@
                     "email": "i@overtrue.me"
                 }
             ],
-            "description": "Flysystem adapter for the QCloud COS storage.",
+            "description": "Flysystem adapter for QCloud COS storage, PHP 8.0 - 8.5 compatible",
+            "keywords": [
+                "Flysystem",
+                "cos",
+                "qcloud",
+                "thinkphp",
+                "腾讯云"
+            ],
             "support": {
                 "issues": "https://github.com/LeePillar/flysystem-cos/issues",
-                "source": "https://github.com/LeePillar/flysystem-cos/tree/1.0"
+                "source": "https://github.com/LeePillar/flysystem-cos/tree/v1.0.1"
             },
-            "funding": [
-                {
-                    "url": "https://github.com/overtrue",
-                    "type": "github"
-                }
-            ],
             "install-path": "../apixx/flysystem-cos"
         },
         {
             "name": "apixx/flysystem-obs",
-            "version": "1.0",
-            "version_normalized": "1.0.0.0",
+            "version": "v1.0.1",
+            "version_normalized": "1.0.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/LeePillar/flysystem-obs.git",
-                "reference": "d5dc6def9757b88e704c023bbe882bd62bf69dc0"
+                "reference": "d50ea2d34cc4cef3cc52c49965f725da9d48478e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LeePillar/flysystem-obs/zipball/d5dc6def9757b88e704c023bbe882bd62bf69dc0",
-                "reference": "d5dc6def9757b88e704c023bbe882bd62bf69dc0",
+                "url": "https://api.github.com/repos/LeePillar/flysystem-obs/zipball/d50ea2d34cc4cef3cc52c49965f725da9d48478e",
+                "reference": "d50ea2d34cc4cef3cc52c49965f725da9d48478e",
                 "shasum": ""
             },
             "require": {
                 "league/flysystem": "^2.0|^3.0",
                 "php": "^7.2|^8.0",
+                "topthink/framework": "^6.1 || ^8.0",
                 "zing/esdk-obs-php": "^3.2"
             },
-            "time": "2022-11-15T11:54:45+00:00",
+            "time": "2026-11-13T11:06:28+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -157,34 +148,36 @@
                     "role": "Developer"
                 }
             ],
-            "description": "Flysystem adapter for the obs storage.",
+            "description": "Flysystem adapter for Huawei OBS storage, PHP 7.2 / 8.0 - 8.5 compatible",
             "homepage": "https://github.com/yzh52521/flysystem-obs",
             "keywords": [
                 "Flysystem",
-                "flysystem-obs",
-                "obs-oss"
+                "OBS",
+                "obs-oss",
+                "thinkphp",
+                "华为云"
             ],
             "support": {
                 "email": "yzh52521@gmail.com",
                 "issues": "https://github.com/LeePillar/flysystem-obs/issues",
-                "source": "https://github.com/LeePillar/flysystem-obs/tree/1.0",
+                "source": "https://github.com/LeePillar/flysystem-obs/tree/v1.0.1",
                 "wiki": "https://github.com/yzh52521"
             },
             "install-path": "../apixx/flysystem-obs"
         },
         {
             "name": "apixx/flysystem-oss",
-            "version": "1.0.1",
-            "version_normalized": "1.0.1.0",
+            "version": "v1.0.2",
+            "version_normalized": "1.0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/LeePillar/flysystem-oss.git",
-                "reference": "b5af5b59afe05f8642cde9727ccebfa6e5a8a5e2"
+                "reference": "6b3a8d33d4426646fd7a8ac0f42066713d1ed180"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LeePillar/flysystem-oss/zipball/b5af5b59afe05f8642cde9727ccebfa6e5a8a5e2",
-                "reference": "b5af5b59afe05f8642cde9727ccebfa6e5a8a5e2",
+                "url": "https://api.github.com/repos/LeePillar/flysystem-oss/zipball/6b3a8d33d4426646fd7a8ac0f42066713d1ed180",
+                "reference": "6b3a8d33d4426646fd7a8ac0f42066713d1ed180",
                 "shasum": ""
             },
             "require": {
@@ -193,14 +186,15 @@
                 "ext-json": "*",
                 "ext-openssl": "*",
                 "league/flysystem": "^3.0",
-                "php": "^8.0.2"
+                "php": ">=8.0",
+                "topthink/framework": "^6.1 || ^8.0"
             },
             "require-dev": {
                 "mockery/mockery": "^1.5",
                 "phpunit/phpunit": "^9.5",
                 "symfony/var-dumper": "^3.4"
             },
-            "time": "2023-03-21T08:43:42+00:00",
+            "time": "2026-11-13T11:06:52+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -218,56 +212,48 @@
                     "email": "iidestiny@vip.qq.com"
                 }
             ],
-            "description": "Flysystem adapter for the Oss storage.",
+            "description": "Flysystem adapter for Aliyun OSS storage, PHP 8.0 - 8.5 compatible",
             "keywords": [
+                "Flysystem",
                 "alioss",
-                "laravel",
+                "aliyun",
                 "oss",
+                "thinkphp",
                 "阿里oss"
             ],
             "support": {
                 "issues": "https://github.com/LeePillar/flysystem-oss/issues",
-                "source": "https://github.com/LeePillar/flysystem-oss/tree/1.0.1"
+                "source": "https://github.com/LeePillar/flysystem-oss/tree/v1.0.2"
             },
             "install-path": "../apixx/flysystem-oss"
         },
         {
             "name": "apixx/flysystem-qiniu",
-            "version": "1.0",
-            "version_normalized": "1.0.0.0",
+            "version": "v1.0.1",
+            "version_normalized": "1.0.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/LeePillar/flysystem-qiniu.git",
-                "reference": "3ec90522d86ab61768782e6fc231f1b089a9739e"
+                "reference": "d0eb1600bf86c73013287246d1ada25633abd8bb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LeePillar/flysystem-qiniu/zipball/3ec90522d86ab61768782e6fc231f1b089a9739e",
-                "reference": "3ec90522d86ab61768782e6fc231f1b089a9739e",
+                "url": "https://api.github.com/repos/LeePillar/flysystem-qiniu/zipball/d0eb1600bf86c73013287246d1ada25633abd8bb",
+                "reference": "d0eb1600bf86c73013287246d1ada25633abd8bb",
                 "shasum": ""
             },
             "require": {
                 "league/flysystem": "^3.0",
-                "qiniu/php-sdk": "^7.2"
+                "php": ">=8.0",
+                "qiniu/php-sdk": "^7.2",
+                "topthink/framework": "^6.1 || ^8.0"
             },
             "require-dev": {
                 "mockery/mockery": "^1.4",
                 "phpunit/phpunit": "^9.5"
             },
-            "time": "2022-11-15T11:50:37+00:00",
+            "time": "2026-11-13T11:07:40+00:00",
             "type": "library",
-            "extra": {
-                "hooks": {
-                    "pre-commit": [
-                        "composer test",
-                        "composer check-style"
-                    ],
-                    "pre-push": [
-                        "composer test",
-                        "composer check-style"
-                    ]
-                }
-            },
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
@@ -284,26 +270,32 @@
                     "email": "i@overtrue.me"
                 }
             ],
-            "description": "Flysystem adapter for the Qiniu storage.",
+            "description": "Flysystem adapter for Qiniu storage, PHP 8.0 - 8.5 compatible",
+            "keywords": [
+                "Flysystem",
+                "qiniu",
+                "thinkphp",
+                "七牛"
+            ],
             "support": {
                 "issues": "https://github.com/LeePillar/flysystem-qiniu/issues",
-                "source": "https://github.com/LeePillar/flysystem-qiniu/tree/1.0"
+                "source": "https://github.com/LeePillar/flysystem-qiniu/tree/v1.0.1"
             },
             "install-path": "../apixx/flysystem-qiniu"
         },
         {
             "name": "apixx/think-filesystem",
-            "version": "1.0.3",
-            "version_normalized": "1.0.3.0",
+            "version": "v1.0.4",
+            "version_normalized": "1.0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/LeePillar/think-filesystem.git",
-                "reference": "004d942eafaf1401e0f38f8d4c506284a17312ff"
+                "reference": "c276ce98c540ab738d6e7167b4c542ada29fe4a3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LeePillar/think-filesystem/zipball/004d942eafaf1401e0f38f8d4c506284a17312ff",
-                "reference": "004d942eafaf1401e0f38f8d4c506284a17312ff",
+                "url": "https://api.github.com/repos/LeePillar/think-filesystem/zipball/c276ce98c540ab738d6e7167b4c542ada29fe4a3",
+                "reference": "c276ce98c540ab738d6e7167b4c542ada29fe4a3",
                 "shasum": ""
             },
             "require": {
@@ -311,9 +303,11 @@
                 "apixx/flysystem-obs": "^1.0",
                 "apixx/flysystem-oss": "^1.0",
                 "apixx/flysystem-qiniu": "^1.0",
-                "guzzlehttp/guzzle": "^7.0"
+                "guzzlehttp/guzzle": "^7.0",
+                "php": ">=8.0",
+                "topthink/framework": "^6.1 || ^8.0"
             },
-            "time": "2023-11-20T11:34:29+00:00",
+            "time": "2026-11-13T11:09:04+00:00",
             "type": "library",
             "extra": {
                 "think": {
@@ -338,10 +332,17 @@
                     "email": "ltmn@qq.com"
                 }
             ],
-            "description": "flysystem for thinkphp6.1",
+            "description": "Flysystem storage manager for ThinkPHP, supports local / aliyun / qcloud / huawei / qiniu disks",
+            "keywords": [
+                "Flysystem",
+                "filesystem",
+                "oss",
+                "storage",
+                "thinkphp"
+            ],
             "support": {
                 "issues": "https://github.com/LeePillar/think-filesystem/issues",
-                "source": "https://github.com/LeePillar/think-filesystem/tree/1.0.3"
+                "source": "https://github.com/LeePillar/think-filesystem/tree/v1.0.4"
             },
             "install-path": "../apixx/think-filesystem"
         },
@@ -410,17 +411,17 @@
         },
         {
             "name": "firebase/php-jwt",
-            "version": "v7.2.1",
-            "version_normalized": "7.2.1.0",
+            "version": "v7.2.2",
+            "version_normalized": "7.2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/php-jwt.git",
-                "reference": "0501f5729b9e2448516674aff07c7d1727869b8e"
+                "reference": "99efeb17d6def8c0295777f2d45b07ff4fdb4e40"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/0501f5729b9e2448516674aff07c7d1727869b8e",
-                "reference": "0501f5729b9e2448516674aff07c7d1727869b8e",
+                "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/99efeb17d6def8c0295777f2d45b07ff4fdb4e40",
+                "reference": "99efeb17d6def8c0295777f2d45b07ff4fdb4e40",
                 "shasum": ""
             },
             "require": {
@@ -441,7 +442,7 @@
                 "paragonie/sodium_compat": "Support EdDSA (Ed25519) signatures when libsodium is not present",
                 "phpseclib/phpseclib": "Support PS256 (RSASSA-PSS) signatures"
             },
-            "time": "2026-09-28T17:51:46+00:00",
+            "time": "2026-11-17T00:25:19+00:00",
             "type": "library",
             "extra": {
                 "component": {
@@ -481,23 +482,23 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/php-jwt/issues",
-                "source": "https://github.com/googleapis/php-jwt/tree/v7.2.1"
+                "source": "https://github.com/googleapis/php-jwt/tree/v7.2.2"
             },
             "install-path": "../firebase/php-jwt"
         },
         {
             "name": "giggsey/libphonenumber-for-php",
-            "version": "9.0.42",
-            "version_normalized": "9.0.42.0",
+            "version": "9.0.44",
+            "version_normalized": "9.0.44.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/giggsey/libphonenumber-for-php.git",
-                "reference": "bd4266d1d6f4585055cc241cdbcd4aced0e24b18"
+                "reference": "fd4063b9954c6ac452832573ab41d91c49ac799c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/giggsey/libphonenumber-for-php/zipball/bd4266d1d6f4585055cc241cdbcd4aced0e24b18",
-                "reference": "bd4266d1d6f4585055cc241cdbcd4aced0e24b18",
+                "url": "https://api.github.com/repos/giggsey/libphonenumber-for-php/zipball/fd4063b9954c6ac452832573ab41d91c49ac799c",
+                "reference": "fd4063b9954c6ac452832573ab41d91c49ac799c",
                 "shasum": ""
             },
             "require": {
@@ -524,7 +525,7 @@
                 "symfony/filesystem": "^6.4",
                 "symfony/process": "^6.4"
             },
-            "time": "2026-10-28T12:32:21+00:00",
+            "time": "2026-11-23T08:41:24+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -689,23 +690,23 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.16.1",
-            "version_normalized": "7.16.1.0",
+            "version": "7.17.0",
+            "version_normalized": "7.17.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "81755d989b3007ca7f88a069857553cd08e7dc2e"
+                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/81755d989b3007ca7f88a069857553cd08e7dc2e",
-                "reference": "81755d989b3007ca7f88a069857553cd08e7dc2e",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/f61ba5ea0a55032a55ddbb72cab7d307c1043654",
+                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "guzzlehttp/promises": "^2.6",
-                "guzzlehttp/psr7": "^2.13.2",
+                "guzzlehttp/promises": "^2.6.2",
+                "guzzlehttp/psr7": "^2.13.6",
                 "php": "^7.2.5 || ^8.0",
                 "psr/http-client": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -728,7 +729,7 @@
                 "ext-intl": "Required for Internationalized Domain Name (IDN) support",
                 "psr/log": "Required for using the Log middleware"
             },
-            "time": "2026-10-25T21:35:21+00:00",
+            "time": "2026-11-22T16:49:11+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -800,7 +801,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.16.1"
+                "source": "https://github.com/guzzle/guzzle/tree/7.17.0"
             },
             "funding": [
                 {
@@ -820,17 +821,17 @@
         },
         {
             "name": "guzzlehttp/promises",
-            "version": "2.6.0",
-            "version_normalized": "2.6.0.0",
+            "version": "2.6.2",
+            "version_normalized": "2.6.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/promises.git",
-                "reference": "3d88c829bd5f13d13847b39067dbf09a60af2154"
+                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/promises/zipball/3d88c829bd5f13d13847b39067dbf09a60af2154",
-                "reference": "3d88c829bd5f13d13847b39067dbf09a60af2154",
+                "url": "https://api.github.com/repos/guzzle/promises/zipball/72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
+                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
                 "shasum": ""
             },
             "require": {
@@ -841,7 +842,7 @@
                 "bamarni/composer-bin-plugin": "^1.8.2",
                 "phpunit/phpunit": "^8.5.52 || ^9.6.34"
             },
-            "time": "2026-10-18T12:46:59+00:00",
+            "time": "2026-11-21T03:45:23+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -887,7 +888,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/promises/issues",
-                "source": "https://github.com/guzzle/promises/tree/2.6.0"
+                "source": "https://github.com/guzzle/promises/tree/2.6.2"
             },
             "funding": [
                 {
@@ -907,17 +908,17 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.2",
-            "version_normalized": "2.13.2.0",
+            "version": "2.13.6",
+            "version_normalized": "2.13.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "adee536f95101929f262b8c59e8a61472f347d58"
+                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/adee536f95101929f262b8c59e8a61472f347d58",
-                "reference": "adee536f95101929f262b8c59e8a61472f347d58",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
+                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
                 "shasum": ""
             },
             "require": {
@@ -941,7 +942,7 @@
             "suggest": {
                 "laminas/laminas-httphandlerrunner": "Emit PSR-7 responses"
             },
-            "time": "2026-10-17T23:49:46+00:00",
+            "time": "2026-11-21T23:48:40+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -1009,7 +1010,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.2"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.6"
             },
             "funding": [
                 {
@@ -1299,17 +1300,17 @@
         },
         {
             "name": "monolog/monolog",
-            "version": "3.12.1",
-            "version_normalized": "3.12.1.0",
+            "version": "3.13.0",
+            "version_normalized": "3.13.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Seldaek/monolog.git",
-                "reference": "d7059e4c691d05ea1222b5124bed0f961be46e15"
+                "reference": "1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Seldaek/monolog/zipball/d7059e4c691d05ea1222b5124bed0f961be46e15",
-                "reference": "d7059e4c691d05ea1222b5124bed0f961be46e15",
+                "url": "https://api.github.com/repos/Seldaek/monolog/zipball/1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac",
+                "reference": "1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac",
                 "shasum": ""
             },
             "require": {
@@ -1358,7 +1359,7 @@
                 "rollbar/rollbar": "Allow sending log messages to Rollbar",
                 "ruflin/elastica": "Allow sending log messages to an Elastic Search server"
             },
-            "time": "2026-09-29T19:21:12+00:00",
+            "time": "2026-11-16T10:43:05+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -1391,7 +1392,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Seldaek/monolog/issues",
-                "source": "https://github.com/Seldaek/monolog/tree/3.12.1"
+                "source": "https://github.com/Seldaek/monolog/tree/3.13.0"
             },
             "funding": [
                 {
@@ -1473,17 +1474,17 @@
         },
         {
             "name": "nyholm/psr7",
-            "version": "1.8.2",
-            "version_normalized": "1.8.2.0",
+            "version": "1.8.3",
+            "version_normalized": "1.8.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Nyholm/psr7.git",
-                "reference": "a71f2b11690f4b24d099d6b16690a90ae14fc6f3"
+                "reference": "26c1581611614447a5ff753a450390a23f3e323e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Nyholm/psr7/zipball/a71f2b11690f4b24d099d6b16690a90ae14fc6f3",
-                "reference": "a71f2b11690f4b24d099d6b16690a90ae14fc6f3",
+                "url": "https://api.github.com/repos/Nyholm/psr7/zipball/26c1581611614447a5ff753a450390a23f3e323e",
+                "reference": "26c1581611614447a5ff753a450390a23f3e323e",
                 "shasum": ""
             },
             "require": {
@@ -1503,7 +1504,7 @@
                 "phpunit/phpunit": "^7.5 || ^8.5 || ^9.4",
                 "symfony/error-handler": "^4.4"
             },
-            "time": "2024-09-09T07:06:30+00:00",
+            "time": "2026-11-26T08:19:16+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -1538,7 +1539,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Nyholm/psr7/issues",
-                "source": "https://github.com/Nyholm/psr7/tree/1.8.2"
+                "source": "https://github.com/Nyholm/psr7/tree/1.8.3"
             },
             "funding": [
                 {
@@ -2457,17 +2458,17 @@
         },
         {
             "name": "ramsey/uuid",
-            "version": "4.9.4",
-            "version_normalized": "4.9.4.0",
+            "version": "4.10.0",
+            "version_normalized": "4.10.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ramsey/uuid.git",
-                "reference": "75d73f48d02797c2c285a7e9f348fadc0102ffe2"
+                "reference": "f9aa3efc8015fcbc013d84d699583b268ccb593a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ramsey/uuid/zipball/75d73f48d02797c2c285a7e9f348fadc0102ffe2",
-                "reference": "75d73f48d02797c2c285a7e9f348fadc0102ffe2",
+                "url": "https://api.github.com/repos/ramsey/uuid/zipball/f9aa3efc8015fcbc013d84d699583b268ccb593a",
+                "reference": "f9aa3efc8015fcbc013d84d699583b268ccb593a",
                 "shasum": ""
             },
             "require": {
@@ -2479,23 +2480,22 @@
                 "rhumsaa/uuid": "self.version"
             },
             "require-dev": {
-                "captainhook/captainhook": "^5.25",
-                "captainhook/plugin-composer": "^5.3",
-                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-                "ergebnis/composer-normalize": "^2.47",
-                "mockery/mockery": "^1.6",
-                "paragonie/random-lib": "^2",
-                "php-mock/php-mock": "^2.6",
-                "php-mock/php-mock-mockery": "^1.5",
+                "captainhook/captainhook": "^5.29.3",
+                "captainhook/plugin-composer": "^5.3.3",
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
+                "mockery/mockery": "^1.6.15",
+                "paragonie/random-lib": "^2.0.3",
+                "php-mock/php-mock": "^2.7.0",
+                "php-mock/php-mock-mockery": "^1.5.0",
                 "php-parallel-lint/php-parallel-lint": "^1.4.0",
                 "phpbench/phpbench": "^1.2.14",
-                "phpstan/extension-installer": "^1.4",
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-mockery": "^2.0",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpunit/phpunit": "^9.6",
-                "slevomat/coding-standard": "^8.18",
-                "squizlabs/php_codesniffer": "^3.13"
+                "phpstan/extension-installer": "^1.4.3",
+                "phpstan/phpstan": "^2.3.5",
+                "phpstan/phpstan-mockery": "^2.0.0",
+                "phpstan/phpstan-phpunit": "^2.1.2",
+                "phpunit/phpunit": "^9.6.39",
+                "slevomat/coding-standard": "^8.31.3",
+                "squizlabs/php_codesniffer": "^4.0.4"
             },
             "suggest": {
                 "ext-bcmath": "Enables faster math with arbitrary-precision integers using BCMath.",
@@ -2504,7 +2504,7 @@
                 "paragonie/random-lib": "Provides RandomLib for use with the RandomLibAdapter",
                 "ramsey/uuid-doctrine": "Allows the use of Ramsey\\Uuid\\Uuid as Doctrine field type."
             },
-            "time": "2026-09-16T11:39:30+00:00",
+            "time": "2026-11-14T23:23:20+00:00",
             "type": "library",
             "extra": {
                 "captainhook": {
@@ -2532,36 +2532,40 @@
             ],
             "support": {
                 "issues": "https://github.com/ramsey/uuid/issues",
-                "source": "https://github.com/ramsey/uuid/tree/4.9.4"
+                "source": "https://github.com/ramsey/uuid/tree/4.10.0"
             },
             "install-path": "../ramsey/uuid"
         },
         {
             "name": "symfony/cache",
-            "version": "v8.1.10",
-            "version_normalized": "8.1.10.0",
+            "version": "v8.2.0",
+            "version_normalized": "8.2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/cache.git",
-                "reference": "385f37a95296a9d4bc0204c9c49ee4765d4fe989"
+                "reference": "b11f6d367bf69cd717f7a9ad276ce732820d24a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/cache/zipball/385f37a95296a9d4bc0204c9c49ee4765d4fe989",
-                "reference": "385f37a95296a9d4bc0204c9c49ee4765d4fe989",
+                "url": "https://api.github.com/repos/symfony/cache/zipball/b11f6d367bf69cd717f7a9ad276ce732820d24a6",
+                "reference": "b11f6d367bf69cd717f7a9ad276ce732820d24a6",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4.1",
                 "psr/cache": "^2.0|^3.0",
                 "psr/log": "^1.1|^2|^3",
-                "symfony/cache-contracts": "^3.6",
+                "symfony/cache-contracts": "^3.8.1",
                 "symfony/service-contracts": "^2.5|^3",
                 "symfony/var-exporter": "^8.1.1"
             },
             "conflict": {
                 "ext-redis": "<6.1",
-                "ext-relay": "<0.12.1"
+                "ext-relay": "<0.12.1",
+                "symfony/config": "<8.2",
+                "symfony/console": "<8.2",
+                "symfony/dependency-injection": "<8.2",
+                "symfony/framework-bundle": "<8.2"
             },
             "provide": {
                 "psr/cache-implementation": "2.0|3.0",
@@ -2569,19 +2573,21 @@
                 "symfony/cache-implementation": "1.1|2.0|3.0"
             },
             "require-dev": {
-                "cache/integration-tests": "^1.0.3",
+                "cache/integration-tests": "^1.0.5",
                 "doctrine/dbal": "^4.3",
                 "predis/predis": "^1.1|^2.0",
+                "psr/clock": "^1.0",
                 "psr/simple-cache": "^1.0|^2.0|^3.0",
                 "symfony/clock": "^7.4|^8.0",
-                "symfony/config": "^7.4|^8.0",
-                "symfony/dependency-injection": "^7.4|^8.0",
+                "symfony/config": "^8.2",
+                "symfony/console": "^8.2",
+                "symfony/dependency-injection": "^8.2",
                 "symfony/filesystem": "^7.4|^8.0",
                 "symfony/http-kernel": "^7.4|^8.0",
                 "symfony/messenger": "^7.4|^8.0",
                 "symfony/var-dumper": "^7.4|^8.0"
             },
-            "time": "2026-10-28T10:55:21+00:00",
+            "time": "2026-11-27T14:09:33+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -2616,7 +2622,7 @@
                 "psr6"
             ],
             "support": {
-                "source": "https://github.com/symfony/cache/tree/v8.1.10"
+                "source": "https://github.com/symfony/cache/tree/v8.2.0"
             },
             "funding": [
                 {
@@ -2640,24 +2646,24 @@
         },
         {
             "name": "symfony/cache-contracts",
-            "version": "v3.7.1",
-            "version_normalized": "3.7.1.0",
+            "version": "v3.8.1",
+            "version_normalized": "3.8.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/cache-contracts.git",
-                "reference": "9789738bc19af1106dc54d6afba9a0b467516cf2"
+                "reference": "af26a91232085b7edd4e04be62f75e7c25159ece"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/cache-contracts/zipball/9789738bc19af1106dc54d6afba9a0b467516cf2",
-                "reference": "9789738bc19af1106dc54d6afba9a0b467516cf2",
+                "url": "https://api.github.com/repos/symfony/cache-contracts/zipball/af26a91232085b7edd4e04be62f75e7c25159ece",
+                "reference": "af26a91232085b7edd4e04be62f75e7c25159ece",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.1",
                 "psr/cache": "^3.0"
             },
-            "time": "2026-06-05T06:23:12+00:00",
+            "time": "2026-09-26T07:05:14+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -2665,7 +2671,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.7-dev"
+                    "dev-main": "3.8-dev"
                 }
             },
             "installation-source": "dist",
@@ -2699,7 +2705,7 @@
                 "standards"
             ],
             "support": {
-                "source": "https://github.com/symfony/cache-contracts/tree/v3.7.1"
+                "source": "https://github.com/symfony/cache-contracts/tree/v3.8.1"
             },
             "funding": [
                 {
@@ -2723,23 +2729,23 @@
         },
         {
             "name": "symfony/deprecation-contracts",
-            "version": "v3.7.1",
-            "version_normalized": "3.7.1.0",
+            "version": "v3.8.1",
+            "version_normalized": "3.8.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/deprecation-contracts.git",
-                "reference": "f3202fa1b5097b0af062dc978b32ecf63404e31d"
+                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/f3202fa1b5097b0af062dc978b32ecf63404e31d",
-                "reference": "f3202fa1b5097b0af062dc978b32ecf63404e31d",
+                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/feb1edf4e546af3b85c5caebe8359a20db230ca3",
+                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.1"
             },
-            "time": "2026-06-05T06:23:12+00:00",
+            "time": "2026-09-16T14:15:10+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -2747,7 +2753,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.7-dev"
+                    "dev-main": "3.8-dev"
                 }
             },
             "installation-source": "dist",
@@ -2773,7 +2779,7 @@
             "description": "A generic function and convention to trigger deprecation notices",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.7.1"
+                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.8.1"
             },
             "funding": [
                 {
@@ -2797,17 +2803,17 @@
         },
         {
             "name": "symfony/http-client",
-            "version": "v8.1.10",
-            "version_normalized": "8.1.10.0",
+            "version": "v8.2.0",
+            "version_normalized": "8.2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-client.git",
-                "reference": "1f6bd9bb0dddbbb1b88823e26c6d05fc3ba89219"
+                "reference": "88dbd3f478bd5ceca3d177e53a428eb80f3f612f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-client/zipball/1f6bd9bb0dddbbb1b88823e26c6d05fc3ba89219",
-                "reference": "1f6bd9bb0dddbbb1b88823e26c6d05fc3ba89219",
+                "url": "https://api.github.com/repos/symfony/http-client/zipball/88dbd3f478bd5ceca3d177e53a428eb80f3f612f",
+                "reference": "88dbd3f478bd5ceca3d177e53a428eb80f3f612f",
                 "shasum": ""
             },
             "require": {
@@ -2815,11 +2821,13 @@
                 "psr/log": "^1|^2|^3",
                 "symfony/deprecation-contracts": "^2.5|^3.0",
                 "symfony/http-client-contracts": "^3.7",
-                "symfony/service-contracts": "^2.5|^3"
+                "symfony/service-contracts": "^3.8.1"
             },
             "conflict": {
-                "amphp/amp": "<3",
-                "php-http/discovery": "<1.15"
+                "amphp/amp": "<3.0.1",
+                "php-http/discovery": "<1.15",
+                "symfony/config": "<8.2",
+                "symfony/dependency-injection": "<8.2"
             },
             "provide": {
                 "php-http/async-client-implementation": "*",
@@ -2828,21 +2836,26 @@
                 "symfony/http-client-implementation": "3.0"
             },
             "require-dev": {
+                "amphp/dns": "^2.1.2",
                 "amphp/http-client": "^5.3.2",
                 "amphp/http-tunnel": "^2.0",
+                "amphp/socket": "^2.3.1",
                 "guzzlehttp/guzzle": "^7.10|^8.0",
                 "nyholm/psr7": "^1.0",
                 "php-http/httplug": "^1.0|^2.0",
                 "psr/http-client": "^1.0",
                 "symfony/cache": "^7.4|^8.0",
-                "symfony/dependency-injection": "^7.4|^8.0",
+                "symfony/clock": "^7.4|^8.0",
+                "symfony/config": "^8.2",
+                "symfony/dependency-injection": "^8.2",
+                "symfony/http-foundation": "^7.4.23|^8.1.11",
                 "symfony/http-kernel": "^7.4|^8.0",
                 "symfony/messenger": "^7.4|^8.0",
                 "symfony/process": "^7.4|^8.0",
                 "symfony/rate-limiter": "^7.4|^8.0",
                 "symfony/stopwatch": "^7.4|^8.0"
             },
-            "time": "2026-10-26T21:55:04+00:00",
+            "time": "2026-11-28T11:47:39+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -2873,7 +2886,7 @@
                 "http"
             ],
             "support": {
-                "source": "https://github.com/symfony/http-client/tree/v8.1.10"
+                "source": "https://github.com/symfony/http-client/tree/v8.2.0"
             },
             "funding": [
                 {
@@ -2897,23 +2910,23 @@
         },
         {
             "name": "symfony/http-client-contracts",
-            "version": "v3.7.3",
-            "version_normalized": "3.7.3.0",
+            "version": "v3.8.1",
+            "version_normalized": "3.8.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-client-contracts.git",
-                "reference": "35be0019e2c2c9fba80f9dc033290a5240f7b44f"
+                "reference": "f9f94260f787446c6fd430b2ae1969fe41ae1ba8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-client-contracts/zipball/35be0019e2c2c9fba80f9dc033290a5240f7b44f",
-                "reference": "35be0019e2c2c9fba80f9dc033290a5240f7b44f",
+                "url": "https://api.github.com/repos/symfony/http-client-contracts/zipball/f9f94260f787446c6fd430b2ae1969fe41ae1ba8",
+                "reference": "f9f94260f787446c6fd430b2ae1969fe41ae1ba8",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.1"
             },
-            "time": "2026-08-04T08:41:16+00:00",
+            "time": "2026-10-04T15:04:25+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -2921,7 +2934,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.7-dev"
+                    "dev-main": "3.8-dev"
                 }
             },
             "installation-source": "dist",
@@ -2958,7 +2971,7 @@
                 "standards"
             ],
             "support": {
-                "source": "https://github.com/symfony/http-client-contracts/tree/v3.7.3"
+                "source": "https://github.com/symfony/http-client-contracts/tree/v3.8.1"
             },
             "funding": [
                 {
@@ -2982,22 +2995,23 @@
         },
         {
             "name": "symfony/http-foundation",
-            "version": "v8.1.10",
-            "version_normalized": "8.1.10.0",
+            "version": "v8.2.0",
+            "version_normalized": "8.2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-foundation.git",
-                "reference": "79325f87c3a2acc7564ddce9f457046e980e7255"
+                "reference": "1685f3e33f16f0114c3232f470da627090d9ce48"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/79325f87c3a2acc7564ddce9f457046e980e7255",
-                "reference": "79325f87c3a2acc7564ddce9f457046e980e7255",
+                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/1685f3e33f16f0114c3232f470da627090d9ce48",
+                "reference": "1685f3e33f16f0114c3232f470da627090d9ce48",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4.1",
                 "symfony/deprecation-contracts": "^2.5|^3",
+                "symfony/polyfill-deepclone": "^1.43.1",
                 "symfony/polyfill-mbstring": "^1.1"
             },
             "conflict": {
@@ -3014,7 +3028,7 @@
                 "symfony/mime": "^7.4|^8.0",
                 "symfony/rate-limiter": "^7.4|^8.0"
             },
-            "time": "2026-10-27T12:24:10+00:00",
+            "time": "2026-11-27T14:09:33+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -3042,7 +3056,7 @@
             "description": "Defines an object-oriented layer for the HTTP specification",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/http-foundation/tree/v8.1.10"
+                "source": "https://github.com/symfony/http-foundation/tree/v8.2.0"
             },
             "funding": [
                 {
@@ -3066,17 +3080,17 @@
         },
         {
             "name": "symfony/mime",
-            "version": "v8.1.10",
-            "version_normalized": "8.1.10.0",
+            "version": "v8.2.0",
+            "version_normalized": "8.2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/mime.git",
-                "reference": "8d1232052c9cdef170ed9608b3147bca4f61ff69"
+                "reference": "e25af849162db5d5a8cfc54f26c9294546ddef50"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/mime/zipball/8d1232052c9cdef170ed9608b3147bca4f61ff69",
-                "reference": "8d1232052c9cdef170ed9608b3147bca4f61ff69",
+                "url": "https://api.github.com/repos/symfony/mime/zipball/e25af849162db5d5a8cfc54f26c9294546ddef50",
+                "reference": "e25af849162db5d5a8cfc54f26c9294546ddef50",
                 "shasum": ""
             },
             "require": {
@@ -3087,19 +3101,26 @@
             "conflict": {
                 "egulias/email-validator": "~3.0.0",
                 "phpdocumentor/reflection-docblock": "<5.2|>=7",
-                "phpdocumentor/type-resolver": "<1.5.1"
+                "phpdocumentor/type-resolver": "<1.5.1",
+                "symfony/dependency-injection": "<8.1"
             },
             "require-dev": {
                 "egulias/email-validator": "^2.1.10|^3.1|^4",
                 "league/html-to-markdown": "^5.0",
                 "phpdocumentor/reflection-docblock": "^5.2|^6.0",
-                "symfony/dependency-injection": "^7.4|^8.0",
+                "symfony/clock": "^7.4|^8.0",
+                "symfony/config": "^7.4|^8.0",
+                "symfony/dependency-injection": "^8.1",
+                "symfony/filesystem": "^7.4|^8.0",
                 "symfony/process": "^7.4|^8.0",
                 "symfony/property-access": "^7.4|^8.0",
                 "symfony/property-info": "^7.4|^8.0",
                 "symfony/serializer": "^7.4.17|^8.1.5"
             },
-            "time": "2026-10-28T17:58:38+00:00",
+            "suggest": {
+                "symfony/process": "For PGP/MIME signing and encryption support"
+            },
+            "time": "2026-11-27T14:25:25+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -3131,7 +3152,7 @@
                 "mime-type"
             ],
             "support": {
-                "source": "https://github.com/symfony/mime/tree/v8.1.10"
+                "source": "https://github.com/symfony/mime/tree/v8.2.0"
             },
             "funding": [
                 {
@@ -3681,17 +3702,17 @@
         },
         {
             "name": "symfony/psr-http-message-bridge",
-            "version": "v8.1.9",
-            "version_normalized": "8.1.9.0",
+            "version": "v8.2.0",
+            "version_normalized": "8.2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/psr-http-message-bridge.git",
-                "reference": "cfa8f3ac693fec234a91d8745b45ed9a81a0b799"
+                "reference": "3d6c3785ee0aa498f6d912f1af7cf48fd978705b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/psr-http-message-bridge/zipball/cfa8f3ac693fec234a91d8745b45ed9a81a0b799",
-                "reference": "cfa8f3ac693fec234a91d8745b45ed9a81a0b799",
+                "url": "https://api.github.com/repos/symfony/psr-http-message-bridge/zipball/3d6c3785ee0aa498f6d912f1af7cf48fd978705b",
+                "reference": "3d6c3785ee0aa498f6d912f1af7cf48fd978705b",
                 "shasum": ""
             },
             "require": {
@@ -3713,7 +3734,7 @@
                 "symfony/http-kernel": "^7.4|^8.0",
                 "symfony/runtime": "^7.4|^8.0"
             },
-            "time": "2026-10-07T08:21:34+00:00",
+            "time": "2026-11-24T14:12:36+00:00",
             "type": "symfony-bridge",
             "installation-source": "dist",
             "autoload": {
@@ -3747,7 +3768,7 @@
                 "psr-7"
             ],
             "support": {
-                "source": "https://github.com/symfony/psr-http-message-bridge/tree/v8.1.9"
+                "source": "https://github.com/symfony/psr-http-message-bridge/tree/v8.2.0"
             },
             "funding": [
                 {
@@ -3771,17 +3792,17 @@
         },
         {
             "name": "symfony/service-contracts",
-            "version": "v3.7.3",
-            "version_normalized": "3.7.3.0",
+            "version": "v3.8.1",
+            "version_normalized": "3.8.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/service-contracts.git",
-                "reference": "15e6a07ec2a2c75ceb1b21dd98105ee8456d2257"
+                "reference": "052852a96fd5e5ebdb617dba22031e41a3300fb5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/service-contracts/zipball/15e6a07ec2a2c75ceb1b21dd98105ee8456d2257",
-                "reference": "15e6a07ec2a2c75ceb1b21dd98105ee8456d2257",
+                "url": "https://api.github.com/repos/symfony/service-contracts/zipball/052852a96fd5e5ebdb617dba22031e41a3300fb5",
+                "reference": "052852a96fd5e5ebdb617dba22031e41a3300fb5",
                 "shasum": ""
             },
             "require": {
@@ -3792,7 +3813,7 @@
             "conflict": {
                 "ext-psr": "<1.1|>=2"
             },
-            "time": "2026-07-27T15:39:01+00:00",
+            "time": "2026-10-20T17:38:25+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -3800,7 +3821,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.7-dev"
+                    "dev-main": "3.8-dev"
                 }
             },
             "installation-source": "dist",
@@ -3837,7 +3858,7 @@
                 "standards"
             ],
             "support": {
-                "source": "https://github.com/symfony/service-contracts/tree/v3.7.3"
+                "source": "https://github.com/symfony/service-contracts/tree/v3.8.1"
             },
             "funding": [
                 {
@@ -3861,17 +3882,17 @@
         },
         {
             "name": "symfony/var-dumper",
-            "version": "v6.4.49",
-            "version_normalized": "6.4.49.0",
+            "version": "v6.4.51",
+            "version_normalized": "6.4.51.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/var-dumper.git",
-                "reference": "b9c2cb635886601b2a31988890ae550f5955b60d"
+                "reference": "008807cb75146f720b09e62502e3df051a6f594a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/var-dumper/zipball/b9c2cb635886601b2a31988890ae550f5955b60d",
-                "reference": "b9c2cb635886601b2a31988890ae550f5955b60d",
+                "url": "https://api.github.com/repos/symfony/var-dumper/zipball/008807cb75146f720b09e62502e3df051a6f594a",
+                "reference": "008807cb75146f720b09e62502e3df051a6f594a",
                 "shasum": ""
             },
             "require": {
@@ -3890,7 +3911,7 @@
                 "symfony/uid": "^5.4|^6.0|^7.0",
                 "twig/twig": "^2.13|^3.0.4|^4.0"
             },
-            "time": "2026-10-23T15:27:52+00:00",
+            "time": "2026-11-12T10:11:17+00:00",
             "bin": [
                 "Resources/bin/var-dump-server"
             ],
@@ -3928,7 +3949,7 @@
                 "dump"
             ],
             "support": {
-                "source": "https://github.com/symfony/var-dumper/tree/v6.4.49"
+                "source": "https://github.com/symfony/var-dumper/tree/v6.4.51"
             },
             "funding": [
                 {
@@ -3952,17 +3973,17 @@
         },
         {
             "name": "symfony/var-exporter",
-            "version": "v8.1.10",
-            "version_normalized": "8.1.10.0",
+            "version": "v8.2.0",
+            "version_normalized": "8.2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/var-exporter.git",
-                "reference": "e94442cdefc1df995528d26acb40d25c2d50504d"
+                "reference": "928c131f248af2221532d33c389d06b4575e9b38"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/var-exporter/zipball/e94442cdefc1df995528d26acb40d25c2d50504d",
-                "reference": "e94442cdefc1df995528d26acb40d25c2d50504d",
+                "url": "https://api.github.com/repos/symfony/var-exporter/zipball/928c131f248af2221532d33c389d06b4575e9b38",
+                "reference": "928c131f248af2221532d33c389d06b4575e9b38",
                 "shasum": ""
             },
             "require": {
@@ -3975,7 +3996,7 @@
                 "symfony/serializer": "^7.4|^8.0",
                 "symfony/var-dumper": "^7.4|^8.0"
             },
-            "time": "2026-10-22T14:30:01+00:00",
+            "time": "2026-10-22T14:35:59+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -4014,7 +4035,7 @@
                 "serialize"
             ],
             "support": {
-                "source": "https://github.com/symfony/var-exporter/tree/v8.1.10"
+                "source": "https://github.com/symfony/var-exporter/tree/v8.2.0"
             },
             "funding": [
                 {

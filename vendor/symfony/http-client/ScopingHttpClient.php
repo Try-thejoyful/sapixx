@@ -16,6 +16,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 use Symfony\Contracts\HttpClient\ResponseStreamInterface;
 use Symfony\Contracts\Service\ResetInterface;
+use Symfony\Contracts\Service\ShutdownInterface;
 
 /**
  * Auto-configure the default options based on the requested URL.
@@ -26,6 +27,11 @@ class ScopingHttpClient implements HttpClientInterface, ResetInterface
 {
     use HttpClientTrait;
 
+    /**
+     * @param array $defaultOptionsByRegexp The default options, indexed by the regexp that the URL of a request must match.
+     *                                      A regexp should end with a "/", for example "https://api\.github\.com/",
+     *                                      so that it doesn't match other hosts.
+     */
     public function __construct(
         private HttpClientInterface $client,
         private array $defaultOptionsByRegexp,
@@ -38,9 +44,33 @@ class ScopingHttpClient implements HttpClientInterface, ResetInterface
 
     public static function forBaseUri(HttpClientInterface $client, string $baseUri, array $defaultOptions = [], ?string $regexp = null): self
     {
-        $regexp ??= preg_quote(implode('', self::resolveUrl(self::parseUrl('.'), self::parseUrl($baseUri))));
+        $regexp ??= preg_quote(self::removeUserinfo(implode('', self::resolveUrl(self::parseUrl('.'), self::parseUrl($baseUri)))));
 
         $defaultOptions['base_uri'] = $baseUri;
+
+        return new self($client, [$regexp => $defaultOptions], $regexp);
+    }
+
+    /**
+     * Builds a client scoped to several base URIs, the first one being the default.
+     *
+     * The scope matches all of them, so the options keep applying whichever one a request
+     * is resolved against, for instance when RetryableHttpClient rotates them.
+     *
+     * @param non-empty-list<string> $baseUris
+     */
+    public static function forBaseUris(HttpClientInterface $client, array $baseUris, array $defaultOptions = [], ?string $regexp = null): self
+    {
+        if (!$baseUris) {
+            throw new InvalidArgumentException('At least one base URI must be provided.');
+        }
+
+        $regexp ??= implode('|', array_map(
+            static fn (string $baseUri) => preg_quote(self::removeUserinfo(implode('', self::resolveUrl(self::parseUrl('.'), self::parseUrl($baseUri))))),
+            $baseUris,
+        ));
+
+        $defaultOptions['base_uri'] = $baseUris[0];
 
         return new self($client, [$regexp => $defaultOptions], $regexp);
     }
@@ -63,6 +93,7 @@ class ScopingHttpClient implements HttpClientInterface, ResetInterface
                 throw $e;
             }
 
+            $requestOptions = $options;
             $defaultOptions = $this->defaultOptionsByRegexp[$this->defaultRegexp];
             $options = self::mergeDefaultOptions($options, $defaultOptions, true);
             if (\is_string($options['base_uri'] ?? null)) {
@@ -70,6 +101,13 @@ class ScopingHttpClient implements HttpClientInterface, ResetInterface
                 $resolved = true;
             }
             $url = implode('', self::resolveUrl($url, $options['base_uri'] ?? null, $defaultOptions['query'] ?? []));
+
+            // A network-path reference can point outside of the base URI's authority: the options of the default scope must not follow it
+            $resolvedUrl = self::parseUrl($url);
+            if ($resolvedUrl['scheme'].$resolvedUrl['authority'] !== $options['base_uri']['scheme'].$options['base_uri']['authority']) {
+                $options = $requestOptions;
+                $e = null;
+            }
         }
 
         if ($resolved) {
@@ -77,7 +115,7 @@ class ScopingHttpClient implements HttpClientInterface, ResetInterface
         }
 
         foreach ($this->defaultOptionsByRegexp as $regexp => $defaultOptions) {
-            if (preg_match("{{$regexp}}A", $url)) {
+            if (preg_match("{{$regexp}}A", self::removeUserinfo($url))) {
                 if (null === $e || $regexp !== $this->defaultRegexp) {
                     $options = self::mergeDefaultOptions($options, $defaultOptions, true);
                 }
@@ -93,9 +131,14 @@ class ScopingHttpClient implements HttpClientInterface, ResetInterface
         return $this->client->stream($responses, $timeout);
     }
 
-    public function reset(): void
+    /**
+     * @param bool $shutdown Whether the client is being shut down
+     */
+    public function reset(/* bool $shutdown = false */): void
     {
-        if ($this->client instanceof ResetInterface) {
+        if ($this->client instanceof ShutdownInterface) {
+            $this->client->reset(...\func_get_args());
+        } elseif ($this->client instanceof ResetInterface) {
             $this->client->reset();
         }
     }
@@ -106,5 +149,10 @@ class ScopingHttpClient implements HttpClientInterface, ResetInterface
         $clone->client = $this->client->withOptions($options);
 
         return $clone;
+    }
+
+    private static function removeUserinfo(string $url): string
+    {
+        return preg_replace('{^([^:/?#]++://)[^/?#]*@}', '$1', $url);
     }
 }
