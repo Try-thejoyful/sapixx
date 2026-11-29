@@ -74,8 +74,9 @@ class Plugin extends Common
             return enjson(200, ['url' => (string)url('plugin/index')]);
         } else {
             $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用扩展','url' => (string)url('plugin/index')],['name' =>'扩展编辑']];
-            $view['info'] = SystemPlugin::where(['id' => $this->request->param('id/d')])->find();
-            if (empty($view['info'])) {
+            $id = $this->request->param('id/d', 0);
+            $view['info'] = $id ? SystemPlugin::where(['id' => $id])->findOrEmpty() : null;
+            if ($id && $view['info']->isEmpty()) {
                 $this->error('扩展不存在或已删除');
             }
             return view()->assign($view);

@@ -117,11 +117,13 @@ class App extends Common
             return enjson(200, ['url' => (string)url('app/index')]);
         } else {
             $view['path'] = 'app';
-            $info = SystemApp::where(['id' => $this->request->param('id/d')])->find();
-            if (empty($info)) {
+            //不带 id 参数是创建,不查库;带 id 且查不到才报错
+            $id = $this->request->param('id/d', 0);
+            $info = $id ? SystemApp::where(['id' => $id])->findOrEmpty() : null;
+            if ($id && $info->isEmpty()) {
                 $this->error('应用不存在或已删除');
             }
-            if(isset(array_flip(SYSAPP)[$info->appname])) {
+            if($info && isset(array_flip(SYSAPP)[$info->appname])) {
                 $view['path'] = 'base/app';
             }
             $view['info']    = $info;
