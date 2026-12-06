@@ -5,7 +5,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 小程序公共接口
+ * Mini Program公共接口
  */
 declare(strict_types=1);
 
@@ -63,7 +63,7 @@ class Weapp extends ApiController
             $response = app()->wechat->data($data)->get('sns/jscode2session');
         }
         if (empty($response['openid'])) {
-            return enjson(10001, '获取OPENID失败');
+            return enjson(10001, 'Failed to get OPENID');
         }
         return enjson(200, ['openid' => $response['openid']]);
     }
@@ -89,7 +89,7 @@ class Weapp extends ApiController
         $face = $this->request->param('face/s');
         $nickname = $this->request->param('nickname/s');
         if (empty($face) && empty($nickname)) {
-            return enjson(10002, '未更新头像或昵称');
+            return enjson(10002, 'Avatar or nickname was not updated');
         }
         if (!empty($face)) {
             $data['face'] = $face;
@@ -102,7 +102,7 @@ class Weapp extends ApiController
     }
 
     /**
-     * 绑定微信手机号
+     * Bind WeChat手机号
      */
     public function bindPhone()
     {
@@ -110,33 +110,33 @@ class Weapp extends ApiController
         $response = app()->wechat->data(['code' => $code])->postJson('wxa/business/getuserphonenumber');
         $phone = $response['phone_info']['phoneNumber'];
         if ($this->request->user->phone == $phone) {
-            return enjson(403, '手机号相同不用更换');
+            return enjson(403, 'Phone number is unchanged');
         }
         $condition['phone'] = $phone;
         $rel = SystemUser::apps()->where($condition)->field('id')->find();
         if ($rel) {
-            return enjson(403, '手机号已被占用');
+            return enjson(403, 'Phone number already in use');
         }
         $result = SystemUser::where(['id' => $this->request->user->id])->update(['phone' => $phone]);
         if ($result) {
-            return enjson(200, '手机号绑定成功', ['phone' => $phone]);
+            return enjson(200, 'Phone bound successfully', ['phone' => $phone]);
         }
-        return enjson(403, '手机号绑定失败');
+        return enjson(403, 'Phone binding failed');
     }
 
     /**
-     * 获取已绑定手机验证码
+     * 获取已Bind phone验证码
      */
     public function getPhoneSms()
     {
         if (empty($this->request->user->phone)) {
-            return enjson(302, '请先绑定手机号');
+            return enjson(302, 'Please bind a phone number first');
         }
         $code = $this->request->param('code');
         $response = app()->wechat->data(['code' => $code])->postJson('wxa/business/getuserphonenumber');
         $phone = $response['phone_info']['phoneNumber'];
         if ($this->request->user->phone != $phone) {
-            return enjson(403, '手机号验证失败');
+            return enjson(403, 'Phone verification failed');
         }
         $sms = app()->sms->getCode($this->request->user->phone);
         return enjson(200, $sms);
@@ -154,8 +154,8 @@ class Weapp extends ApiController
     }
 
     /**
-     * 获取小程序码
-     * 适用于需要的码数量较少的业务场景。通过该接口生成的小程序码，永久有效，有数量限制
+     * 获取Mini Program码
+     * 适用于需要的码数量较少的业务场景。通过该接口生成的Mini Program码，永久有效，有数量限制
      * https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/qrcode-link/qr-code/getQRCode.html
      */
     public function getCode()
@@ -163,7 +163,7 @@ class Weapp extends ApiController
         $scene = $this->request->param('scene/a');
         $page = $this->request->param('page/s', 'pages/index');
         $param = $page . '?' . http_build_query($scene);
-        //二维码路径与名称
+        //二维码路径与name
         $rootpath = $this->getQrcodePath();
         $filename = md5($param) . '.jpg';
         //判断路径是否存在,不存在创建路径
@@ -177,13 +177,13 @@ class Weapp extends ApiController
             $response->saveAs($filepath);
             return enjson(200, ['url' => $url . $savepath]);
         } else {
-            return enjson(403, '目录无权限');
+            return enjson(403, 'Directory permission denied');
         }
     }
 
     /**
-     * 获取不限制的小程序码
-     * 适用于需要的码数量极多的业务场景。通过该接口生成的小程序码，永久有效，数量暂无限制
+     * 获取不限制的Mini Program码
+     * 适用于需要的码数量极多的业务场景。通过该接口生成的Mini Program码，永久有效，数量暂无限制
      * https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/qrcode-link/qr-code/getUnlimitedQRCode.html
      */
     public function getCodes()
@@ -191,7 +191,7 @@ class Weapp extends ApiController
         $scene = $this->request->param('scene/a');
         $page = $this->request->param('page/s', 'pages/index');
         $param = $page . '?' . http_build_query($scene);
-        //二维码路径与名称
+        //二维码路径与name
         $rootpath = $this->getQrcodePath();
         $filename = md5($param) . '.jpg';
         //判断路径是否存在,不存在创建路径
@@ -205,13 +205,13 @@ class Weapp extends ApiController
             $response->saveAs($filepath);
             return enjson(200, ['url' => $url . $savepath]);
         } else {
-            return enjson(403, '目录无权限');
+            return enjson(403, 'Directory permission denied');
         }
     }
 
     /**
-     * 获取小程序二维码
-     * 适用于需要的码数量较少的业务场景。通过该接口生成的小程序码，永久有效，有数量限制
+     * 获取Mini Program二维码
+     * 适用于需要的码数量较少的业务场景。通过该接口生成的Mini Program码，永久有效，有数量限制
      * https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/qrcode-link/qr-code/createQRCode.html
      */
     public function getQrcode()
@@ -219,7 +219,7 @@ class Weapp extends ApiController
         $scene = $this->request->param('scene/a');
         $page = $this->request->param('page/s', 'pages/index');
         $param = $page . '?' . http_build_query($scene);
-        //二维码路径与名称
+        //二维码路径与name
         $rootpath = $this->getQrcodePath();
         $filename = md5($param) . '.jpg';
         //判断路径是否存在,不存在创建路径
@@ -233,7 +233,7 @@ class Weapp extends ApiController
             $response->saveAs($filepath);
             return enjson(200, ['url' => $url . $savepath]);
         } else {
-            return enjson(403, '目录无权限');
+            return enjson(403, 'Directory permission denied');
         }
     }
 }

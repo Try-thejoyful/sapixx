@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 扩展商店
+ * Plugin store
  */
 declare(strict_types=1);
 
@@ -23,34 +23,34 @@ class Plugin extends Common
     protected $middlewares = ['base\app\tenant\middleware\Manage'];
 
     /**
-     * 扩展商店
+     * Plugin store
      * @access public
      */
     public function index()
     {
-        //缺少应用上下文(未从租户应用入口进入)时给出可读提示,避免在false上取属性
+        //缺少App上下文(未从Tenant apps入口进入)时给出可读Notice,避免在false上取属性
         if (empty($this->request->apps)) {
-            $this->error('请从应用管理入口进入');
+            $this->error('Please enter from the application management portal');
         }
         $view['list']     = SystemPlugins::where(['apps_id' => $this->request->apps->id,'tenant_id' => $this->request->tenant->id])->order('id desc')->paginate($this->pages);
         $view['is_group'] = SystemTenantGroup::apps()->count();
-        $this->bread([['name' =>'扩展中心'],['name' =>'我的扩展']]);
+        $this->bread([['name' =>'Plugin center'],['name' =>'My plugins']]);
         return view()->assign($view);
     }
 
     /**
-     * 扩展商店
+     * Plugin store
      * @access public
      */
     public function store()
     {
-        //缺少应用上下文时给出可读提示,避免在false上取属性
+        //缺少App上下文时给出可读Notice,避免在false上取属性
         if (empty($this->request->apps) || empty($this->request->app)) {
-            $this->error('请从应用管理入口进入');
+            $this->error('Please enter from the application management portal');
         }
         $plugin_id    = SystemPlugins::where(['apps_id' => $this->request->apps->id,'tenant_id' => $this->request->tenant->id])->column('plugin_id');
         $view['list'] = SystemPlugin::where(['is_lock' => 0])->whereNotIn('id', $plugin_id)->whereFindInSet('app_ids', $this->request->app->id)->order('sort desc,id desc')->paginate($this->pages);
-        $this->bread([['name' =>'扩展中心'],['name' =>'扩展商店']]);
+        $this->bread([['name' =>'Plugin center'],['name' =>'Plugin store']]);
         return view()->assign($view);
     }
 
@@ -62,12 +62,12 @@ class Plugin extends Common
     {
         $info = SystemPlugins::where(['id' => $this->paramInt('id')])->apps()->find();
         if(!$info) {
-            $this->error('未找到扩展');
+            $this->error('Plugin not found');
         }
         if (IS_POST) {
             $group = $this->request->param('group/a');
             if (empty($group)) {
-                return enjson(403, '最少要选择一个组');
+                return enjson(403, 'Select at least one group');
             }
             $info->group_ids = Ary::array_int($group);
             $info->save();
@@ -80,7 +80,7 @@ class Plugin extends Common
     }
 
     /**
-     * 购买扩展
+     * 购买Plugin
      * @param integer $id
      */
     public function onbuy()
@@ -93,47 +93,47 @@ class Plugin extends Common
                 'agree'        => $this->request->param('agree/d', 0)
             ];
             $this->validate($data, 'Apps.plugin');
-            //判断安全密码是否正确
+            //判断Security password是否正确
             if(!password_verify(md5($data['safepassword']), $this->request->tenant->safe_password)) {
-                return enjson(403, '你输入的安全密码不正确');
+                return enjson(403, 'Incorrect security password');
             }
-            //读取应用
+            //读取App
             $plugin  = SystemPlugin::where(['id' => $data['plugin_id']])->find();
             if (empty($plugin)) {
-                return enjson(403, '未找到要开通的扩展');
+                return enjson(403, 'Plugin to activate was not found');
             }
-            //判断关联扩展是否开通
+            //判断关联Plugin是否开通
             $together = $plugin->config['together']??[];
             if(!empty($together)) {
                 $plugins = SystemPlugin::where(['is_lock' => 0,'appname' => $together])->order('sort desc,id desc')->select();
                 $appname = array_column($plugins->toArray(), 'appname');
                 if(count($together) != count($appname)) {
-                    return enjson(403, '关联的扩展未找到');
+                    return enjson(403, 'Related plugin not found');
                 }
                 foreach ($appname as $value) {
                     if(!is_plugin($value, true)) {
-                        return enjson(403, '请先安装关联扩展,再启用此扩展');
+                        return enjson(403, 'Install related plugins before enabling this one');
                     };
                 }
             }
             //判断关联插件是否开通
             if(SystemPlugins::where(['apps_id' => $this->request->apps->id,'plugin_id' => $plugin->id,'tenant_id' => $this->request->tenant->id])->count()) {
-                return enjson(403, $this->request->apps->title.'应用下此扩展已启用过');
+                return enjson(403, $this->request->apps->title.'This plugin was already enabled for the app');
             }
             //判断帐号额度,如果价格<=0,就不在查询数据库
             if ($plugin->price > 0) {
                 if (!SystemTenant::moneyDec($this->request->tenant->id, $plugin->price)) {
-                    return enjson(403, '余额不足,请充值。');
+                    return enjson(403, 'Insufficient balance; please top up.');
                 }
                 SystemTenantBill::create([
                     'tenant_id' => $this->request->tenant->id,
                     'state'     => 1,
                     'money'     => -$plugin->price,
-                    'message'   => '应用「'.$this->request->apps->title.'」启用「'.$plugin->title.'」扩展',
+                    'message'   => 'App "'.$this->request->apps->title.'" enable "'.$plugin->title.'" plugin',
                     'order_sn'  => uuid()
                 ]);
             }
-            //创建开通扩展
+            //创建开通Plugin
             SystemPlugins::create([
                 'plugin_id' => $plugin->id,
                 'apps_id'   => $this->request->apps->id,
@@ -144,27 +144,27 @@ class Plugin extends Common
             $id   =  $this->request->param('id/d', 0);
             $info = SystemPlugin::where(['id' => $id])->find();
             if(!$info) {
-                $this->error('未找到扩展');
+                $this->error('Plugin not found');
             }
             $plugins = SystemPlugins::where(['apps_id' => $this->request->apps->id,'plugin_id' => $id])->find();
             if($plugins) {
-                $this->error('此扩展不需要重复开启');
+                $this->error('This plugin is already enabled');
             }
-            //读取关联插件
+            //读Unfollow联插件
             $view['plugin'] = [];
             $together = $info->config['together']??[];
             if(!empty($together)) {
                 $plugin = SystemPlugin::where(['is_lock' => 0,'appname' => $together])->order('sort desc,id desc')->select();
                 $appname = array_column($plugin->toArray(), 'appname');
                 if(count($together) != count($appname)) {
-                    $this->error('关联的扩展功能未找到,已禁止启用.');
+                    $this->error('Related plugin feature not found; enable is blocked.');
                 }
                 $view['plugin'] = $plugin;
             }
             $view['info'] = $info;
             $view['win']  = $win;
             if(!$win) {
-                $this->bread([['name' =>'扩展中心'],['name' =>'扩展启用']]);
+                $this->bread([['name' =>'Plugin center'],['name' =>'Enable plugin']]);
             }
             return view()->assign($view);
         }

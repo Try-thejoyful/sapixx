@@ -17,7 +17,7 @@ use think\response\Json;
 /**
  * 注册并监听事件
  * @param string $event 注册事件名称
- * @param string $appname 要执行事件的应用
+ * @param string $appname 要执行事件的App
  * @param mixed|null $param 参数
  * @return array
  */
@@ -126,7 +126,7 @@ function web(string $url = '', array $vars = [], bool|string $domain = false, st
 }
 
 /**
- * 扩展Url生成
+ * PluginUrl生成
  * @param string      $url    路由地址
  * @param array       $vars   变量
  * @param bool $domain 域名
@@ -138,7 +138,7 @@ function plugurl(string $url = '', array $vars = [], bool $domain = true): strin
 }
 
 /**
- * 扩展Url生成
+ * PluginUrl生成
  * @param string  $plugin     插件名称
  * @param bool    $only_reg   仅判断是否开通(子帐号也忽略权限)
  */

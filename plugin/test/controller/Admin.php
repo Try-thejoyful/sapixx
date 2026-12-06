@@ -16,6 +16,6 @@ class Admin extends AdminController
      */
     public function index()
     {
-       $this->success('后台管理中心默认首页','中台首页');
+       $this->success('Admin console default home','Platform home');
     }
 }

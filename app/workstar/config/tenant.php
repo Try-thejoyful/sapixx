@@ -37,13 +37,13 @@ return [
         ]
     ],
     [
-        'name' => '应用配置',
+        'name' => 'App配置',
         'icon' => 'hdd-stack',
         'menu' => [
             ['name' => '服务项目','url'  => (string)url('workstar/items/index')],
             ['name' => '服务方式','url'  => (string)url('workstar/method/index')],
             ['name' => '员工管理', 'url' => (string)url('workstar/engineer/index')],
-            ['name' => '应用配置', 'url' => (string)url('workstar/config/setting')],
+            ['name' => 'App配置', 'url' => (string)url('workstar/config/setting')],
             ['name' => '打印配置', 'url' => (string)url('workstar/config/index')],
         ]
     ]

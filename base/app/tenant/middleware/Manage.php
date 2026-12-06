@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 验证当前访问是否应用的主管理员
+ * 验证当前访问是否App的主管理员
  */
 declare(strict_types=1);
 
@@ -17,17 +17,17 @@ class Manage
     {
         //判断是否有高级权限
         if($request->tenant->lock_config || !$request->tenant->is_manage){
-            abort(403,'帐号没有管理权限');
+            abort(403,'No account management permission');
         }
-        //控制器SaaS是微信一键授权页面(关闭配置的阻止进入)
+        //控制器SaaS是微信One-click auth页面(关闭配置的阻止进入)
         $controller = strtolower(trim($request->controller()));
         if($controller == 'wechat'){
-            //缺少应用上下文时直接返回可读提示,不抛异常(否则命中框架兜底变成空响应)
+            //缺少App上下文时直接返回可读Notice,不抛异常(否则命中框架兜底变成空响应)
             if(empty($request->apps) || empty($request->app) || empty($request->app->config)){
-                return $this->message($request, '请从应用管理入口进入');
+                return $this->message($request, 'Please enter from the application management portal');
             }
             if(!$request->app->config['is_open_wechat']){
-                abort(403,'当前应用,需手动配置接入,不支持一键授权');
+                abort(403,'This app requires manual integration config; one-click auth is not supported');
             }
             //把客户端的配置传到控制器
             $client = $request->apps->client->toArray();
@@ -37,11 +37,11 @@ class Manage
     }
 
     /**
-     * 返回可读提示(HTML走项目统一提示模板,ajax返回JSON)
+     * 返回可读Notice(HTML走项目统一Notice模板,ajax返回JSON)
      */
     protected function message($request, string $message)
     {
-        $result = ['code' => 404, 'message' => $message, 'msg' => $message, 'title' => '操作失败', 'url' => ''];
+        $result = ['code' => 404, 'message' => $message, 'msg' => $message, 'title' => 'Failed', 'url' => ''];
         if ($request->isAjax()) {
             return json($result);
         }

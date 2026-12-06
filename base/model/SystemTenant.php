@@ -37,7 +37,7 @@ class SystemTenant extends BaseModel {
     }
 
     /**
-     * 一对多关联租户开通的所有应用
+     * 一对多关联租户开通的所有App
      */
     public function apps() {
         return $this->hasMany(SystemApps::class, 'tenant_id');
@@ -79,7 +79,7 @@ class SystemTenant extends BaseModel {
     }
 
     /**
-     * 锁定用户
+     * Locked用户
      * @param integer $id
      */
     public static function lock(int $id) {
@@ -95,7 +95,7 @@ class SystemTenant extends BaseModel {
     }
 
     /**
-     * 锁定用户
+     * Locked用户
      * @param integer $id
      */
     public static function lockConfig(int $id) {

@@ -5,7 +5,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 租户应用
+ * Tenant apps
  */
 declare(strict_types=1);
 
@@ -27,7 +27,7 @@ class SystemApps extends BaseModel
     }
 
     /**
-     * 关联应用
+     * 关联App
      */
     public function app()
     {
@@ -35,7 +35,7 @@ class SystemApps extends BaseModel
     }
 
     /**
-     * 读取应用配置信息
+     * 读取App配置Message
      */
     public function client()
     {
@@ -43,7 +43,7 @@ class SystemApps extends BaseModel
     }
 
     /**
-     * 应用后台所属管理员
+     * App后台所属管理员
      */
     public function tenant()
     {
@@ -51,7 +51,7 @@ class SystemApps extends BaseModel
     }
 
     /**
-     * 应用绑定的用户端口创始人
+     * App绑定的用户端口创始人
      */
     public function user()
     {
@@ -59,7 +59,7 @@ class SystemApps extends BaseModel
     }
 
     /**
-     * 锁定用户
+     * Locked用户
      * @param integer $id
      */
     public static function lock(int $id)

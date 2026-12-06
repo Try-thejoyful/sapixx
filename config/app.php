@@ -1,27 +1,27 @@
 <?php
 // +----------------------------------------------------------------------
-// | 应用设置
+// | App设置
 // +----------------------------------------------------------------------
 return [
-    // 应用地址
+    // App地址
     'app_host'         => env('app.host', ''),
-    // 应用的命名空间
+    // App的命名空间
     'app_namespace'    => '',
     // 是否启用路由
     'with_route'       => true,
     // 是否启用事件
     'with_event'       => true,
-    //应用不存在的时候，直接访问默认应用的路由
+    //App不存在的时候，直接访问默认App的路由
     'app_express'     =>  false,
-    // 默认应用
+    // 默认App
     'default_app'     => 'tenant',
     // 默认时区
     'default_timezone' => 'Asia/Shanghai',
-    // 应用映射（自动多应用模式有效）
+    // App映射（自动多App模式有效）
     'app_map'          => [],
-    // 域名绑定（自动多应用模式有效）
+    // 域名绑定（自动多App模式有效）
     'domain_bind'      => [],
-    // 禁止URL访问的应用列表（自动多应用模式有效）
+    // 禁止URL访问的App list（自动多App模式有效）
     'deny_app_list'    => [],
     //AJAX默认类型
     'default_ajax_return'  => 'json',
@@ -38,8 +38,8 @@ return [
         404 =>  app()->getRootPath() . 'base/view/404.html',
         403 =>  app()->getRootPath() . 'base/view/jump.html',
     ],
-    // 显示错误信息
+    // 显示错误Message
     'show_error_msg'   => true,
-    // 错误显示信息,非调试模式有效
-    'error_message'    => '未找到请求的URL地址',
+    // Error message shown when debug is off
+    'error_message'    => 'The requested URL was not found',
 ];

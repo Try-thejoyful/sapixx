@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 小程序统一接管
+ * Mini Program统一接管
  */
 declare(strict_types=1);
 
@@ -28,16 +28,16 @@ class App extends Validate
         'price'      => 'require|float',
     ];
     protected $message = [
-        'id'         => 'ID丢失',
-        'sort'       => '排序必须填写',
-        'is_cloud'   => '应用类型不正确',
-        'cloud_url'  => '通信地址输入不正确',
-        'appname'    => '目录只能填写字母',
-        'title'      => '名称必须填写',
-        'logo'       => 'Logo必须设置',
-        'about'      => '简述必须填写',
-        'expire_day' => '体验天数必须填写,且必须是整数',
-        'price'      => '购买价格必须填写'
+        'id'         => 'Missing ID',
+        'sort'       => 'Sort order is required',
+        'is_cloud'   => 'Invalid application type',
+        'cloud_url'  => 'Invalid callback URL',
+        'appname'    => 'Directory name may only contain letters',
+        'title'      => 'Name is required',
+        'logo'       => 'Logo is required',
+        'about'      => 'Summary is required',
+        'expire_day' => 'Trial days are required and must be an integer',
+        'price'      => 'Purchase price is required'
     ];
 
     protected $scene = [

@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 微信公众号中间件
+ * WeChat Official Account中间件
  */
 declare (strict_types = 1);
 
@@ -22,19 +22,19 @@ class Wechat {
     }
 
     /**
-     * 微信公众号权限判断
+     * WeChat Official Account权限判断
      * @param \think\Request $request 请求
      * @param \Closure $next 下一个中间件
      * @return mixed
      */
     public function handle($request, \Closure $next) {
-        //读取站点信息
+        //读取站点Message
         $client = $request->client ?: self::getApps();
         if (empty($client)) {
-            abort(404, '访问应用不存在或未开通服务');
+            abort(404, 'Application does not exist or service is not enabled');
         }
 
-        //应用信息
+        //AppMessage
         $request->client  = $client;
         $request->apps    = $client->apps;
         $request->app     = $client->app;
@@ -65,12 +65,12 @@ class Wechat {
         if ($invite) {
             session('invite', $invite);
         }
-        //获取登录用户信息
+        //获取登录用户Message
         return $this->app->user->getLogin($this->app->request->param('token/s', ''));
     }
 
     /**
-     * 读取应用信息
+     * 读取AppMessage
      * @return bool|object
      */
     protected function getApps() {

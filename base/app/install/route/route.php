@@ -9,5 +9,5 @@
 declare(strict_types=1);
 
 use think\facade\Route;
-//控制台
+//Console
 Route::rule('index','index/index');

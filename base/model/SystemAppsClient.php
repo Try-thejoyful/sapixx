@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 租户应用ID管理
+ * Tenant appsID管理
  */
 declare (strict_types = 1);
 
@@ -16,10 +16,10 @@ class SystemAppsClient extends BaseModel {
     protected static $title = [
         'web'       => 'Web',
         'app'       => 'APP',
-        'wechatmp'  => '公众号',
-        'wechatapp' => '小程序',
-        'alipayapp' => '支付宝',
-        'douyinapp' => '字节跳动',
+        'wechatmp'  => 'Official Account',
+        'wechatapp' => 'Mini Program',
+        'alipayapp' => 'Alipay',
+        'douyinapp' => 'Douyin / ByteDance',
     ];
 
     protected static $logo = [
@@ -32,14 +32,14 @@ class SystemAppsClient extends BaseModel {
     ];
 
     /**
-     * 关联系统应用
+     * 关联系统App
      */
     public function app() {
         return $this->hasOne('SystemApp', 'id', 'app_id')->cache(true);
     }
 
     /**
-     * 关联租户应用
+     * 关联Tenant apps
      */
     public function apps() {
         return $this->hasOne('SystemApps', 'id', 'apps_id')->cache(true);
@@ -53,46 +53,46 @@ class SystemAppsClient extends BaseModel {
     }
 
     /**
-     * 判断租户应用状态
+     * 判断Tenant apps状态
      */
     public function release() {
         return $this->hasOne('SystemAppsRelease', 'client_id', 'id');
     }
 
     /**
-     * 获取后转换应用ID格式
-     * @param integer $value 应用ID
+     * 获取后转换AppID格式
+     * @param integer $value AppID
      * @param array $data 数据
-     * @return string 应用ID
+     * @return string AppID
      */
     public function getIdCodeAttr($value, $data) {
         return idcode($data['id'], false);
     }
 
     /**
-     * 应用类型
-     * @param string $value 应用类型
+     * App类型
+     * @param string $value App类型
      * @param array $data 数据
-     * @return string 应用类型
+     * @return string App类型
      */
     public static function getNameAttr($value, $data) {
-        return self::$title[$data['title'] ?? 'web'] ?? '异常应用';
+        return self::$title[$data['title'] ?? 'web'] ?? 'Invalid app';
     }
 
     /**
-     * 判断应用配置类型和名称
-     * @param string $value 应用类型
-     * @return array 应用类型和名称
+     * 判断App配置类型和name
+     * @param string $value App类型
+     * @return array App类型和name
      */
     public static function getTypes($value): array {
-        return ['logo' => self::$logo[$value], 'title' => self::$title[$value ?? 'web'] ?? '异常应用'];
+        return ['logo' => self::$logo[$value], 'title' => self::$title[$value ?? 'web'] ?? 'Invalid app'];
     }
 
     /**
      * Logo
-     * @param string $value 应用类型
+     * @param string $value App类型
      * @param array $data 数据
-     * @return string 应用Logo
+     * @return string AppLogo
      */
     public static function getLogoAttr($value, $data) {
         $title = $data['title'] ?? 'web';
@@ -101,8 +101,8 @@ class SystemAppsClient extends BaseModel {
 
     /**
      * 获取配置参数
-     * @param  string $title 应用类型
-     * @return object 应用配置参数
+     * @param  string $title App类型
+     * @return object App配置参数
      */
     public static function configs(string $title) {
         return self::where(['title' => $title])->apps()->find();
@@ -111,7 +111,7 @@ class SystemAppsClient extends BaseModel {
     /**
      * 编辑修改
      * @param  array $param 参数
-     * @return object 应用配置参数
+     * @return object App配置参数
      */
     public static function edit($param) {
         $data['appid'] = $param['appid'];

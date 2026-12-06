@@ -35,7 +35,7 @@ class AdminController extends BaseController
 
     /**
      * 面包屑导航
-     * 在控制器方法使用 $this->bread([['name'=>'名称',url=>'连接']]);
+     * 在控制器方法使用 $this->bread([['name'=>'name',url=>'url']]);
      */
     protected function bread(array $bread = [])
     {

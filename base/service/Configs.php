@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 跨应用读取配置
+ * 跨App读取配置
  */
 
 declare(strict_types=1);
@@ -22,7 +22,7 @@ class Configs
     protected $request;
 
     /**
-     * 当前应用名称
+     * 当前Appname
      * @var string
      */
     protected $appname;
@@ -48,10 +48,10 @@ class Configs
     }
 
     /**
-     * 应用配置
-     * @param string $app 应用名称
-     * @param string $files 配置文件名称
-     * @return array 应用配置
+     * App配置
+     * @param string $app Appname
+     * @param string $files 配置文件name
+     * @return array App配置
      */
     protected static function config(string $app, string $files): array
     {
@@ -68,7 +68,7 @@ class Configs
 
     /**
      * 后台管理菜单
-     * @param string $app 应用名称
+     * @param string $app Appname
      * @return array 后台管理菜单
      */
     public function admin(string $app = '')
@@ -77,10 +77,10 @@ class Configs
     }
 
     /**
-     * 租户管理菜单
-     * @param string $app 应用名称
-     * @param string $menu 配置文件名称
-     * @return array 租户管理菜单
+     * Tenant management菜单
+     * @param string $app Appname
+     * @param string $menu 配置文件name
+     * @return array Tenant management菜单
      */
     public function tenant(string $app = '', string $menu = 'tenant')
     {
@@ -89,7 +89,7 @@ class Configs
 
     /**
      * 租户侧边栏
-     * @param string $app 应用名称
+     * @param string $app Appname
      * @return array 租户侧边栏配置
      */
     public function siderbar(string $app = '')
@@ -98,9 +98,9 @@ class Configs
     }
 
     /**
-     * 应用配置信息
-     * @param string $app 应用名称
-     * @return array 应用配置信息
+     * App配置Message
+     * @param string $app Appname
+     * @return array App配置Message
      */
     public function version(string $app = '')
     {
@@ -108,10 +108,10 @@ class Configs
     }
 
     /**
-     * 读取扩展配置
-     * @param string $app 应用名称
-     * @param string $menu 配置文件名称
-     * @return array 扩展配置
+     * 读取Plugin配置
+     * @param string $app Appname
+     * @param string $menu 配置文件name
+     * @return array Plugin配置
      */
     public function plugin(string $app = '', string $menu = 'version')
     {
@@ -126,35 +126,35 @@ class Configs
     }
 
     /**
-     * 读取租户的应用配置
-     * @param string $title 应用配置标题
+     * 读取租户的App配置
+     * @param string $title App配置标题
      */
     public function getCfg(string $title)
     {
         $config = ['storage', 'wechatsp', 'wechatpay', 'alipay'];
         if (!in_array($title, $config, true)) {
-            abort(403, '应用配置仅支持storage|wechatsp|wechatpay|alipay');
+            abort(403, 'App config only supports storage|wechatsp|wechatpay|alipay');
         }
         $wechatsp = SystemAppsConfig::where(['title' => $title])->field('config')->apps()->find();
         if (empty($wechatsp) || empty($wechatsp->config)) {
-            abort(403, '未找到配置信息');
+            abort(403, 'Configuration not found');
         }
         return (object)$wechatsp->config;
     }
 
     /**
-     * 读取租户的应用配置
+     * 读取租户的App配置
      * @param string $title
      */
     public function client(string $title)
     {
         $client = ['web', 'app', 'wechatmp', 'wechatapp', 'alipayapp', 'douyinapp'];
         if (!in_array($title, $client, true)) {
-            abort(403, '接入终端仅支持web|app|wechatmp|wechatapp|alipayapp|douyinapp');
+            abort(403, 'Client type only supports web|app|wechatmp|wechatapp|alipayapp|douyinapp');
         }
         $wechatsp = SystemAppsClient::where(['title' => $title])->apps()->find();
         if (empty($wechatsp)) {
-            abort(403, '未找到接入终端配置');
+            abort(403, 'Client configuration not found');
         }
         return $wechatsp;
     }

@@ -18,7 +18,7 @@ class Bank extends TenantController
     protected $aclOff = ['account'];
 
     /**
-     * 首页
+     * Home
      */
     public function index()
     {

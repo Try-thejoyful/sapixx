@@ -48,7 +48,7 @@ class Login extends ApiController
     }
 
     /**
-     * 小程序登录接口
+     * Mini Program登录接口
      * @return \think\response\Json
      */
     public function weapp()
@@ -76,19 +76,19 @@ class Login extends ApiController
         }
         $rel = LoginService::wechatLogin(['unionid' => $response['unionid'] ?? '', 'login_id' => $response['openid'], 'secret' => $response['session_key']]);
         if (empty($rel)) {
-            return enjson(10001, '账号认证失败');
+            return enjson(10001, 'Account authentication failed');
         }
         return LoginService::loginSuccess($rel);
     }
 
     /**
-     * 公众号接口
+     * Official Account接口
      */
     public function official()
     {
-        //开始获取登录信息
+        //开始获取登录Message
         if (!$this->request->client) {
-            $this->error('应用未找到或禁用');
+            $this->error('Application not found or disabled');
         }
         $this->validate($this->param, 'Login.wemp');
         try {
@@ -99,7 +99,7 @@ class Login extends ApiController
             }
             $openid = $response->getId();
             if (empty($openid)) {
-                abort(403, '微信账号授权失败');
+                abort(403, 'WeChat account authorization failed');
             }
             //获取unionid
             if (empty($data['unionid'])) {
@@ -113,7 +113,7 @@ class Login extends ApiController
         }
         $rel = LoginService::wechatLogin(['unionid' => $unionid, 'login_id' => $openid, 'secret' => input('state/s')]);
         if (empty($rel)) {
-            $this->error('账号认证失败或已被锁定');
+            $this->error('Account authentication failed or account is locked');
         }
         $this->app->user->setLogin($rel->id);
         $callback = input('callback/s');

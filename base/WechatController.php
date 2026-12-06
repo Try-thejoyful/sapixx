@@ -5,7 +5,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 微信公众号基础控制器
+ * WeChat Official Account基础控制器
  */
 
 declare(strict_types=1);

@@ -24,11 +24,11 @@ class User extends Validate
     ];
 
     protected $message = [
-        'safepassword' => '密码只能输入6位数字',
-        'password'     => '密码必须大于6-18位字符',
-        'phone'        => '手机号错误',
-        'code'         => '验证码错误',
-        'invite'       => '请属于正确的邀请码',
+        'safepassword' => 'Password must be 6 digits',
+        'password'     => 'Password must be 6-18 characters',
+        'phone'        => 'Invalid phone number',
+        'code'         => 'Invalid verification code',
+        'invite'       => 'Please enter a valid invite code',
     ];
 
     protected $scene = [

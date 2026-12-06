@@ -20,7 +20,7 @@ use think\Service;
 use util\Dir;
 
 /**
- * 微信应用基础服务
+ * 微信App基础服务
  */
 class InitService extends Service {
     //快速绑定
@@ -36,7 +36,7 @@ class InitService extends Service {
      * 注册服务到容器中
      */
     public function register() {
-        //$this->app->bind('系统服务名称',类名::class);
+        //$this->app->bind('系统服务name',类名::class);
     }
 
     /**
@@ -67,11 +67,11 @@ class InitService extends Service {
                     $this->app->log->error("Path[base/constant/InitService Error] loading {$basePath}: " . $e->getMessage());
                 }
             };
-            // 应用
+            // App
             $loadConfigFiles(PATH_APP);
             // 平台
             $loadConfigFiles(PATH_SYSAPP);
-            // 扩展
+            // Plugin
             $loadConfigFiles(PATH_PLUGIN);
             if (! empty($commands)) {
                 $this->commands($commands);

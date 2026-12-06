@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 应用管理
+ * App management
  */
 declare(strict_types=1);
 
@@ -45,7 +45,7 @@ class Apps extends Common
             return $value;
         });
         $view['list'] = $list;
-        $view['breadcrumb'] = [['name' => '控制面板', 'icon' => 'window'], ['name' => '租户应用']];
+        $view['breadcrumb'] = [['name' => 'Dashboard', 'icon' => 'window'], ['name' => 'Tenant apps']];
         return view()->assign($view);
     }
 
@@ -67,7 +67,7 @@ class Apps extends Common
             $this->validate($param, 'Apps.add');
             $app = SystemApp::where(['id' => $param['app_id']])->field('id,appname,logo')->find();
             if (!$app) {
-                return enjson(0, '未找到应用');
+                return enjson(0, 'Application not found');
             }
             $data['tenant_id'] = $param['tenant_id'];
             $data['app_id'] = $param['app_id'];
@@ -99,7 +99,7 @@ class Apps extends Common
         } else {
             $info = SystemApps::where(['id' => $this->request->param('id/d')])->find();
             if (empty($info)) {
-                $this->error('授权记录不存在或已删除');
+                $this->error('Authorization record does not exist or was deleted');
             }
             $info->logo = $info->logo ?: DOMAIN . "static/{$info->app->appname}/logo.png";
             $view['info'] = $info;
@@ -108,7 +108,7 @@ class Apps extends Common
     }
 
     /**
-     * 锁定授权
+     * Locked授权
      * @param integer $id 用户ID
      */
     public function islock()
@@ -116,10 +116,10 @@ class Apps extends Common
         $id     = $this->paramInt('id');
         $result = SystemApps::where(['id' => $id])->find();
         if (empty($result)) {
-            return enjson(404, '授权记录不存在或已删除');
+            return enjson(404, 'Authorization record does not exist or was deleted');
         }
         if (! SystemApps::lock($id)) {
-            return enjson(403, '租户已被禁用,请先解除租户锁定');
+            return enjson(403, 'Tenant is disabled; unlock the tenant first');
         }
         return enjson(302);
     }
@@ -152,7 +152,7 @@ class Apps extends Common
     }
 
     /**
-     * 搜索应用
+     * 搜索App
      * @param integer $title 用户ID
      */
     public function app()
@@ -176,7 +176,7 @@ class Apps extends Common
     }
 
     /**
-     * 进入租户管理中心
+     * 进入Tenant management中心
      * @param integer $id 用户ID
      */
     public function toTanent()
@@ -185,7 +185,7 @@ class Apps extends Common
         $this->app->tenant->clearLogin();
         $rel = SystemApps::where(['is_lock' => 0, 'id' => $id])->find();
         if (empty($rel)) {
-            $this->jump('对不起,此应用已被禁止访问');
+            $this->jump('Sorry, this app is blocked');
         }
         $this->app->tenant->setApps($rel->id);
         $this->app->tenant->setLogin($rel->tenant_id);

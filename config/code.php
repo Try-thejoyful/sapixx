@@ -1,35 +1,35 @@
 <?php
 // +----------------------------------------------------------------------
-// | 错误码定义
+// | Error code definitions (English-first)
 // +----------------------------------------------------------------------
 return [
-    //错误码定义
-    200 => '成功(Success)',
-    202 => '成功(Success)',
-    204 => '成功(Success)',
-    302 => '重定向(Redirect)',
-    401 => '未授权(Unauthorized)',
-    403 => '拒绝访问(Forbidden)',
-    404 => '页面不存在(Not Found)',
-    //10001-10999  系统相关错误
-    10000 => '无错误',
-    10001 => '系统错误',
-    10002 => '参数缺少',
-    10003 => '配置缺少',
-    10004 => '未找到内容',
-    10005 => '保存失败',
-    10006 => '删除失败！',
+    200 => 'Success',
+    202 => 'Success',
+    204 => 'Success',
+    302 => 'Redirect',
+    401 => 'Unauthorized',
+    403 => 'Forbidden',
+    404 => 'Not Found',
 
-    //11001-11999 接口验证相关
-    11001 => 'AppID不存在或未接入',
-    11002 => 'AppID参数缺失',
-    11003 => '签名参数缺失',
-    11004 => '接口签名验证失败',
-    11005 => '应用未找到或禁用',
+    // 10001-10999 system errors
+    10000 => 'No error',
+    10001 => 'System error',
+    10002 => 'Missing parameter',
+    10003 => 'Missing configuration',
+    10004 => 'Content not found',
+    10005 => 'Save failed',
+    10006 => 'Delete failed',
 
-    11101 => '未找到登录信息',
-    11102 => '用户登录已失效,请重新登录',
-    11103 => '其它设备登录',
-    11104 => '用户不存在',
-    11105 => '帐号或密码错误',
+    // 11001-11999 API auth / app validation
+    11001 => 'AppID does not exist or is not connected',
+    11002 => 'Missing AppID parameter',
+    11003 => 'Missing signature parameter',
+    11004 => 'API signature verification failed',
+    11005 => 'Application not found or disabled',
+
+    11101 => 'Login information not found',
+    11102 => 'Login session expired, please sign in again',
+    11103 => 'Signed in on another device',
+    11104 => 'User does not exist',
+    11105 => 'Incorrect account or password',
 ];

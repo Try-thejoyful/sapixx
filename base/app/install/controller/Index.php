@@ -24,12 +24,12 @@ class Index extends BaseController
         if (file_exists(PATH_STORAGE.DS."install.lock")) {
             header('HTTP/1.1 301 Moved Permanently');
             header('Location:'.Request::domain());
-            exit('请删除install.lock文件后再运行SAPI++安装器!');
+            exit('Delete install.lock before running the SAPI++ installer!');
         }
     }
 
     /*
-    * 默认首页
+    * 默认Home
     */
     public function index($i = '')
     {
@@ -67,7 +67,7 @@ class Index extends BaseController
     }
 
     /*
-    * 默认首页
+    * 默认Home
     */
     public function install()
     {
@@ -79,24 +79,24 @@ class Index extends BaseController
                 $install_sql = PATH_SYSAPP.'install'.DS.'data'.DS.'install.sql';
                 $sql = file_get_contents($install_sql);
                 if (!$sql) {
-                    return enjson(0, '数据库文件无法打开');
+                    return enjson(0, 'Cannot open database file');
                 }
-                //连接数据库
+                //url数据库
                 $link = @new \mysqli("{$param['DB_HOST']}:{$param['DB_PORT']}", $param['DB_USER'], $param['DB_PWD']);
                 if (!is_null($link->connect_error)) {
-                    return enjson(0, '输入信息有误,链接不成功');
+                    return enjson(0, 'Invalid input; link failed');
                 }
                 $link->query("SET NAMES'utf8'");
-                $link->server_info > 5.5 or enjson(0, '请将您的mysql升级到5.5以上');
+                $link->server_info > 5.5 or enjson(0, 'Please upgrade MySQL to 5.5 or later');
                 // 创建数据库并选中
                 if(!$link->select_db($param['DB_NAME'])) {
                     $create_sql = 'CREATE DATABASE IF NOT EXISTS '.$param['DB_NAME'].' DEFAULT CHARACTER SET utf8mb4;';
-                    $link->query($create_sql) or enjson(0, '创建数据库失败');
+                    $link->query($create_sql) or enjson(0, 'Failed to create database');
                 }
                 $link->select_db($param['DB_NAME']);
                 $param['DB_PREFIX'] = 'ai_';
                 if(!write_config($param) && !write_database($param)) {
-                    return enjson(0, '配置文件写入错误');
+                    return enjson(0, 'Failed to write configuration file');
                 }
                 //开始安装
                 $array = Sql::sqlAarray($install_sql, DB_PREFIX);
@@ -112,7 +112,7 @@ class Index extends BaseController
                 return enjson(0, $e->getMessage());
             }
         } else {
-            return enjson(0, 'SAPI++安装器执行路径错误');
+            return enjson(0, 'SAPI++ installer path is invalid');
         }
     }
 }

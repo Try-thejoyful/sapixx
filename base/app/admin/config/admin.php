@@ -6,28 +6,28 @@ declare(strict_types=1);
 
 return [
     [
-        'name' => '租户管理',
+        'name' => 'Tenant management',
         'icon' => 'inboxes',
         'menu' => [
-            ['name' => '租户列表', 'url' => (string)url('tenant/index')],
-            ['name' => '租户应用', 'url' => (string)url('apps/index')],
+            ['name' => 'Tenant list', 'url' => (string)url('tenant/index')],
+            ['name' => 'Tenant apps', 'url' => (string)url('apps/index')],
         ]
     ],
     [
-        'name' => '控制面板',
+        'name' => 'Dashboard',
         'icon' => 'x-diamond',
         'menu' => [
-            ['name' => '应用商店', 'url' => (string)url('app/index')],
-            ['name' => '应用扩展', 'url' => (string)url('plugin/index')],
-            ['name' => '代理管理', 'url' => (string)url('agent/index')],
-            ['name' => '帐号管理', 'url' => (string)url('admin/index')],
+            ['name' => 'App store', 'url' => (string)url('app/index')],
+            ['name' => 'App plugins', 'url' => (string)url('plugin/index')],
+            ['name' => 'Agent management', 'url' => (string)url('agent/index')],
+            ['name' => 'Account management', 'url' => (string)url('admin/index')],
         ]
     ],
     [
-        'name' => '系统管理',
+        'name' => 'System admin',
         'icon' => 'info-square',
         'menu' => [
-            ['name' => '关于应用', 'url' => (string)url('license/index')],
+            ['name' => 'About app', 'url' => (string)url('license/index')],
         ]
     ]
 ];

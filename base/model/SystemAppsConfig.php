@@ -29,9 +29,9 @@ class SystemAppsConfig extends BaseModel {
 
     /**
      * 获取配置参数
-     * @param  string $title 应用类型
+     * @param  string $title App类型
      * @param  boolean $is_config 是否返回配置参数
-     * @return object 应用配置参数
+     * @return object App配置参数
      */
     public static function configs(string $title, $is_config = false) {
         $rel = self::apps()->where(['title' => $title])->find();

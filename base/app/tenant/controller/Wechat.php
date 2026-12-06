@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 微信应用配置
+ * 微信App配置
  */
 declare(strict_types=1);
 
@@ -22,7 +22,7 @@ class Wechat extends Common
     protected $middlewares = ['base\app\tenant\middleware\Manage'];
 
     /**
-     * 微信小程序
+     * 微信Mini Program
      */
     public function wechatapp()
     {
@@ -31,28 +31,28 @@ class Wechat extends Common
         if(isset($this->request->client['wechatapp'])) {
             $view['send'] = SystemAppsRelease::where(['client_id' => $this->request->client['wechatapp']['id']])->apps()->find();
         }
-        $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'小程序']]);
+        $this->bread([['name' =>'About app','url'=>(string)url('apps/index')],['name' =>'Mini Program']]);
         return view()->assign($view);
     }
 
     /**
-     * 微信公众号
+     * WeChat Official Account
      */
     public function wechatmp()
     {
         $view['info'] = $this->request->client['wechatmp']??[];
-        $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'公众号']]);
+        $this->bread([['name' =>'About app','url'=>(string)url('apps/index')],['name' =>'Official Account']]);
         return view()->assign($view);
     }
 
     /**
-     * 同步小程序信息
+     * Sync Mini Program messages
      */
     public function updateSetting()
     {
         if(IS_POST) {
             if(empty($this->request->client['wechatapp']) || empty($this->request->client['wechatapp']['appid'])) {
-                return enjson(0, '未授权,禁止设置同步小程序信息');
+                return enjson(0, 'Unauthorized; cannot sync Mini Program messages');
             }
             try {
                 $app = app('wechat')->openPlatform();
@@ -75,19 +75,19 @@ class Wechat extends Common
                 'qrcode_url' => $response['authorizer_info']['qrcode_url'],
                 'about'      => $response['authorizer_info']['signature']]
             );
-            return enjson(200, '同步小程序信息成功');
+            return enjson(200, 'Mini Program message sync succeeded');
         }
         return enjson(10004);
     }
 
     /**
-     * 设置小程序安全域名
+     * 设置Mini Program安全域名
      */
     public function setDomain()
     {
         if(IS_POST) {
             if(empty($this->request->client['wechatapp'])) {
-                return enjson(0, '未找到小程序客户端信息');
+                return enjson(0, 'Mini Program client info not found');
             }
             $app = app('wechat')->client('wechatapp');
             $app->data(array_merge(['action' => 'set'], config('config.wechat_open.domain')))->postJson('wxa/modify_domain');
@@ -103,27 +103,27 @@ class Wechat extends Common
                 $data['state']     = 0;
                 SystemAppsRelease::create($data);
             }
-            return enjson(200, '服务器域名设置成功');
+            return enjson(200, 'Server domain settings saved');
         }
         return enjson(10004);
     }
 
     /**
-     * 上传小程序代码
+     * 上传Mini Program代码
      */
     public function updataCode()
     {
         if(IS_POST) {
             if(empty($this->request->client['wechatapp'])) {
-                return enjson(0, '未找到小程序客户端信息');
+                return enjson(0, 'Mini Program client info not found');
             }
             $rel = SystemAppsRelease::where(['client_id' => $this->request->client['wechatapp']['id']])->apps()->find();
             if(empty($rel)) {
-                return enjson(403, '请先[设置域名]');
+                return enjson(403, 'Please set domains first');
             }
             $data['template_id']  = (string)$this->request->app['config']['open_wechat_tpl_id'];
             $data['user_version'] = (string)$this->request->app['config']['var'];
-            $data['user_desc']    = '应用发布或升级';
+            $data['user_desc']    = 'App publish or upgrade';
             $data['ext_json']     = json_encode([
                 'extAppid' => (string)$this->request->client['wechatapp']['appid'],
                 'ext' => [
@@ -140,46 +140,46 @@ class Wechat extends Common
             if(($response['errcode']??0) != 0) {
                 return enjson(0, $response['errmsg']);
             }
-            //有审核中的小程序,不修正状态
+            //有Under review的Mini Program,不修正状态
             if($rel->is_commit < 2) {
                 $rel->is_commit = 1;
                 $rel->save();
             }
-            return enjson(200, '最新代码上传成功');
+            return enjson(200, 'Latest code uploaded successfully');
         }
         return enjson(10004);
     }
 
     /**
-     * 获取小程序体验码
+     * 获取Mini Program体验码
      */
     public function getQrcode()
     {
         if(empty($this->request->client['wechatapp'])) {
-            return enjson(403, '未找到小程序客户端信息');
+            return enjson(403, 'Mini Program client info not found');
         }
         $rel = SystemAppsRelease::where(['client_id' => $this->request->client['wechatapp']['id']])->apps()->find();
         if(empty($rel)) {
-            return enjson(403, '请先[设置域名]');
+            return enjson(403, 'Please set domains first');
         }
         $response = app('wechat')->client('wechatapp')->data()->get('wxa/get_qrcode');
         return response($response->getContent())->contentType('image/jpg');
     }
 
     /**
-    * 提交小程序微信审核
+    * 提交Mini Program微信审核
     */
     public function submitWechat()
     {
         if(empty($this->request->client['wechatapp'])) {
-            $this->error('未找到小程序客户端信息');
+            $this->error('Mini Program client info not found');
         }
         $release  = SystemAppsRelease::where(['client_id' => $this->request->client['wechatapp']['id']])->apps()->find();
         if(empty($release)) {
-            $this->error('请先[设置域名]');
+            $this->error('Please set domains first');
         }
         if($release->is_commit >= 2 && $release->state == 1) {
-            $this->error('禁止重复提交审核');
+            $this->error('Do not submit review repeatedly');
         }
         if(IS_POST) {
             $param = [
@@ -193,7 +193,7 @@ class Wechat extends Common
             ];
             $this->validate($param, 'wechat.submitWechat');
             if($param['scene'][0] == 0 && ($param['scene'][1]??0) >=1) {
-                return enjson(0, 'UGC场景“不涉及”禁止和其它同时选择');
+                return enjson(0, 'UGC scene "Not involved" cannot be selected with others');
             }
             $app = app('wechat')->client('wechatapp');
             $data = [];
@@ -207,7 +207,7 @@ class Wechat extends Common
                 $data['ugc_declare']['method']         = $param['method'];
                 $data['ugc_declare']['has_audit_team'] = $param['has_audit_team'];
                 if(empty($param['audit_desc'])) {
-                    return enjson(0, '说明对UGC内容的审核机制必须填写');
+                    return enjson(0, 'UGC content moderation description is required');
                 }
                 $data['ugc_declare']['audit_desc']     = $param['audit_desc'];
             }
@@ -215,7 +215,7 @@ class Wechat extends Common
             if(!empty($release->reason) && !empty($param['feedback_info'])) {
                 $data['feedback_info'] = $param['feedback_info'];
             }
-            //小程序截图
+            //Mini Program截图
             if(!empty($release->reason) && !empty($param['feedback_stuff'])) {
                 $feedback_stuff = [];
                 foreach ($param['feedback_stuff'] as $value) {
@@ -232,7 +232,7 @@ class Wechat extends Common
                     $data['feedback_stuff'] = implode('|', $feedback_stuff);
                 }
             }
-            //提交成功
+            //Submitted successfully
             $response = app('wechat')->client('wechatapp')->data($data)->postJson('wxa/submit_audit');
             if(($response['errcode']??null) != 0) {
                 return enjson(0, $response['errmsg']);
@@ -241,7 +241,7 @@ class Wechat extends Common
             $release->is_commit = 2;
             $release->state     = 1;
             $release->save();
-            return enjson(200, '提交审核成功');
+            return enjson(200, 'Submitted for review successfully');
         } else {
             $app = app('wechat')->client('wechatapp');
             $response = $app->data()->get('wxa/get_category');
@@ -257,13 +257,13 @@ class Wechat extends Common
     }
 
     /**
-    * 撤销审核成功
+    * 撤销审核 succeeded
     */
     public function undocodeaudit()
     {
         if(IS_POST) {
             if(empty($this->request->client['wechatapp'])) {
-                return enjson(403, '未找到小程序客户端信息');
+                return enjson(403, 'Mini Program client info not found');
             }
             $response = app('wechat')->client('wechatapp')->data()->get('wxa/undocodeaudit');
             if(($response['errcode']??null) != 0) {
@@ -273,7 +273,7 @@ class Wechat extends Common
             $rel->is_commit = 0;
             $rel->state     = 0;
             $rel->save();
-            return enjson(200, '成功撤销小程序审核');
+            return enjson(200, 'Mini Program review canceled successfully');
         }
     }
 
@@ -284,15 +284,15 @@ class Wechat extends Common
     {
         if(IS_POST) {
             if(empty($this->request->client['wechatapp'])) {
-                return enjson(403, '未找到小程序客户端信息');
+                return enjson(403, 'Mini Program client info not found');
             }
             $release = SystemAppsRelease::where(['client_id' => $this->request->client['wechatapp']['id']])->apps()->find();
             if(empty($release)) {
-                return enjson(403, '未找到小程序审核信息');
+                return enjson(403, 'Mini Program review info not found');
             }
             if($release->is_commit == 2) {
                 if(empty($release->auditid)) {
-                    return enjson(403, '未找到提交审核时获得的审核Auditid');
+                    return enjson(403, 'Review audit id from submission was not found');
                 }
                 $response = app('wechat')->client('wechatapp')->data(['auditid' => $release->auditid])->postJson('wxa/get_auditstatus');
                 if(($response['errcode']??null) != 0) {
@@ -313,24 +313,24 @@ class Wechat extends Common
                         break;
                 }
                 $release->save();
-                return enjson(200, $response['status'] ? '审核中' : '审核通过');
+                return enjson(200, $response['status'] ? 'Under review' : 'Approved');
             }
-            return enjson(200, '请先提交审核再查询');
+            return enjson(200, 'Submit for review before querying');
         }
     }
 
     /**
-     * 发布审核通过的小程序
+     * 发布Approved的Mini Program
      */
     public function release()
     {
         if(IS_POST) {
             if(empty($this->request->client['wechatapp'])) {
-                return enjson(403, '未找到小程序客户端信息');
+                return enjson(403, 'Mini Program client info not found');
             }
             $rel = SystemAppsRelease::where(['client_id' => $this->request->client['wechatapp']['id']])->apps()->find();
             if(empty($rel)) {
-                return enjson(403, '请先点击[服务器域名]');
+                return enjson(403, 'Please click [Server Domain] first');
             }
             if($rel->is_commit == 2 && $rel->state == 0) {
                 $response = app('wechat')->client('wechatapp')->data()->postJson('wxa/release');
@@ -341,7 +341,7 @@ class Wechat extends Common
                 $rel->state     = 0;
                 $rel->save();
             } else {
-                return enjson(403, '审核未通过,禁止发布');
+                return enjson(403, 'Review not approved; publishing is blocked');
             }
         }
     }
@@ -381,12 +381,12 @@ class Wechat extends Common
                     $title = 'wechatapp';
                     break;
                 default:
-                    $this->error('授权应用失败');
+                    $this->error('App authorization failed');
                     break;
             }
             $auth_code = $this->request->param('auth_code');
             if(empty($auth_code)) {
-                $this->error('授权码,获取不成功,请重新授权!');
+                $this->error('Failed to get auth code; please authorize again!');
             }
             $response = app('wechat')->openPlatform()->getAuthorization($auth_code);
             $param = [

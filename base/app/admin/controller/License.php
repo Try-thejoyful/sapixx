@@ -21,7 +21,7 @@ use think\facade\Validate;
 class License extends Common
 {
     /**
-     * 关于应用
+     * About app
      */
     public function index()
     {
@@ -32,8 +32,8 @@ class License extends Common
         }
         $view['info'] = $info;
         $view['logo'] = DOMAIN . 'common/img/logo.png';
-        $view['about'] = 'SAPI++多应用多租户SaaS应用引擎,支持（微信/抖音/支付宝/百度/轻应用）等平台。集成强大的RBAC权限、API鉴权与应用扩展等特性，简单、高效、易扩展的快速完成SaaS应用开发。';
-        $view['breadcrumb'] = [['name' => '控制面板', 'icon' => 'window'], ['name' => '关于应用', 'url' => (string) url('license/index')]];
+        $view['about'] = 'SAPI++ is a multi-app, multi-tenant SaaS engine supporting WeChat / Douyin / Alipay / Baidu / lightweight apps, with RBAC, API auth, and plugins for fast SaaS development.';
+        $view['breadcrumb'] = [['name' => 'Dashboard', 'icon' => 'window'], ['name' => 'About app', 'url' => (string) url('license/index')]];
         return view()->assign($view);
     }
 
@@ -44,7 +44,7 @@ class License extends Common
     {
         $info = SystemConfig::configs('license');
         if (empty($info)) {
-            $this->error('你先获取应用密钥');
+            $this->error('Please obtain the app secret first');
         }
         if (IS_POST) {
             $info['cloudhost'] = $this->request->param('cloudhost/s');
@@ -87,11 +87,11 @@ class License extends Common
         try {
             $client_key = $this->request->param('client_key/s');
             if (empty($client_key)) {
-                abort(403, '秘钥参数丢失');
+                abort(403, 'Secret parameter missing');
             }
             $rel = SystemConfig::where(['title' => 'license'])->find();
             if (empty($rel) || empty($rel->config['id'])) {
-                abort(403, '未找到Client_id,请重新点击"中台->关于应用->授权中心->创建秘钥"');
+                abort(403, 'Client_id not found. Open "Platform -> About App -> Auth Center -> Create Secret" again');
             }
             $jwt = (array) Jwt::decode($client_key, new Key($rel->config['id'], 'HS256'));
             $config['id'] = $rel->config['id'];
@@ -100,7 +100,7 @@ class License extends Common
             $config['cloudkey'] = $rel->config['cloudkey'] ?? '';
             $rel->config = $config;
             $rel->save();
-            abort(200, '应用秘钥创建成功');
+            abort(200, 'App secret created successfully');
         } catch (\Exception $e) {
             $this->jump($e->getMessage(), (string) url('index/index'));
         }
@@ -114,6 +114,6 @@ class License extends Common
         $client = new Client(['base_uri' => BASEURI, 'timeout' => 2.0]);
         $response = $client->get('/apis/service/index/checkvar');
         $body = json_decode($response->getBody()->getContents());
-        return enjson(202, '最新版本为' . $body->message);
+        return enjson(202, 'Latest version is ' . $body->message);
     }
 }

@@ -17,13 +17,13 @@ use base\logic\Wepay;
 use think\Service;
 
 /**
- * 微信应用基础服务
+ * 微信App基础服务
  */
 class InitLogic extends Service {
     //快速绑定
     public array $bind = [
         'wechat' => Wechat::class, //微信服务
-        'wepay'  => Wepay::class,  //微信支付
+        'wepay'  => Wepay::class,  //WeChat Pay
         'sms'    => Sms::class,    //短信服务
         'upload' => Upload::class, //上传服务
     ];

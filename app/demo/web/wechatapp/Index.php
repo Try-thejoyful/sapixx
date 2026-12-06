@@ -12,7 +12,7 @@ class Index extends WebController
 {
 
     /**
-     * 首页
+     * Home
      */
     public function index()
     {

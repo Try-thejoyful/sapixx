@@ -23,7 +23,7 @@ class CheckUser
     protected $request;
 
     /**
-     * 用户登录应用
+     * 用户登录App
      * @var string
      */
     protected $user_session = 'sapixx_user';
@@ -95,7 +95,7 @@ class CheckUser
     /**
      * 通过token判断登录
      * @param string $token token
-     * @return mixed 用户信息
+     * @return mixed 用户Message
      */
     protected function getToken(?string $token = null)
     {

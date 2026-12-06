@@ -19,7 +19,7 @@ class BaseQuery extends  Query
 {
 
     /**
-     * 小程序查询条件
+     * Mini Program查询条件
      * @param integer $apps_id
      * @return object
      */
@@ -39,7 +39,7 @@ class BaseQuery extends  Query
     }
 
     /**
-     * 注册用户查询条件(请确保应用表中有UID字段再使用)
+     * 注册用户查询条件(请确保App表中有UID字段再使用)
      * @param integer $uid
      * @return object
      */
@@ -49,7 +49,7 @@ class BaseQuery extends  Query
     }
 
     /**
-     * 插件查询条件(请确保应用表中有plugin_id字段再使用)
+     * 插件查询条件(请确保App表中有plugin_id字段再使用)
      * @param integer $plugin_id
      * @return object
      */

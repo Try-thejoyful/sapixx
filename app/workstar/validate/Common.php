@@ -20,7 +20,7 @@ class Common extends Validate{
 
     protected $message = [
         'id'    => 'ID丢失',
-        'sort'  => '排序必须填写',
+        'sort'  => 'Sort order is required',
         'title' => '标题必须填写',
     ];
 

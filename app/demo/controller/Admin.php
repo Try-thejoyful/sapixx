@@ -13,7 +13,7 @@ class Admin extends AdminController
 {
 
     /**
-     * 首页
+     * Home
      */
     public function index()
     {

@@ -30,7 +30,7 @@ return [
     'cache_time'    => 0,
     //模板标签过滤函数
     'default_filter' => 'htmlentities_view',
-    //扩展模板标签库
+    //Plugin模板标签库
     'taglib_pre_load' =>  'base\taglib\Tag', 
     // 静态资源
     'tpl_replace_string'  =>  [

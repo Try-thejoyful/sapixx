@@ -34,19 +34,19 @@ class Acl {
         /**
          * 1、确定是子帐号
          * 2、确定有权限组
-         * 3、确定帐号是当前应用的子帐号
+         * 3、确定帐号是当前App的子帐号
          */
         $request->acl  = false;
         $request->rank = 0;
         if (! $request->tenant->is_manage && $request->tenant->group_id) {
             $info = SystemTenantGroup::where(['id' => $request->tenant->group_id])->apps()->field('title,apps_id,rank,rules')->find();
             if (empty($info->rules)) {
-                $this->errorInfo(403, '你没有任何权限,请联系管理增加');
+                $this->errorInfo(403, 'You have no permissions; contact an administrator');
             }
             $info->rules = $info ? array_flip($info->rules) : [];
             $acl_path    = md5($controller . '.' . $action); //当前访问的路由值
             if (! isset($info->rules[$acl_path])) {
-                $this->errorInfo(403, '你无权访问当前路径');
+                $this->errorInfo(403, 'You are not allowed to access this path');
             }
             $request->acl  = $info;
             $request->rank = $info->rank;
@@ -58,7 +58,7 @@ class Acl {
     /**
      * 打印错误(兼容性代码)
      * @param int $code 错误码
-     * @param string $message 错误信息
+     * @param string $message 错误Message
      * @return void
      */
     public function errorInfo(int $code, $message) {

@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 应用设置
+ * App设置
  */
 declare(strict_types=1);
 
@@ -23,15 +23,15 @@ class Apps extends Common
     protected $middlewares = ['base\app\tenant\middleware\Manage'];
 
     /**
-     * 关于应用
+     * About app
      */
     public function index()
     {
-        //缺少应用上下文(未从租户应用入口进入)时给出可读提示,避免模板/服务层取空属性
+        //缺少App上下文(未从Tenant apps入口进入)时给出可读Notice,避免模板/服务层取空属性
         if (empty($this->request->apps)) {
-            $this->error('请从应用管理入口进入');
+            $this->error('Please enter from the application management portal');
         }
-        $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')]]);
+        $this->bread([['name' =>'About app','url'=>(string)url('apps/index')]]);
         $view['lists']     = SystemAppsClient::order('id desc')->apps()->select();
         $view['configs']   = $this->app->configs->version();
         $view['wechatpay'] = SystemAppsConfig::configs('wechatpay', true);
@@ -39,13 +39,13 @@ class Apps extends Common
     }
 
     /**
-     * 修改信息信息
+     * 修改MessageMessage
      */
     public function edit()
     {
-        //缺少应用上下文时给出可读提示,避免模板取空属性导致白屏
+        //缺少App上下文时给出可读Notice,避免模板取空属性导致白屏
         if (empty($this->request->apps)) {
-            $this->error('请从应用管理入口进入');
+            $this->error('Please enter from the application management portal');
         }
         if(IS_AJAX && IS_POST) {
             $data = [
@@ -73,7 +73,7 @@ class Apps extends Common
     {
         $title = $this->request->param('type/s', 'web');
         if(!isset($this->request->app->config['types'][$title])) {
-            $this->error('当前应用,不支持接入终端类型');
+            $this->error('Current app does not support this client type');
         }
         $is_open_wechat = $this->request->app->config['is_open_wechat'] ?: 0;
         if(IS_POST) {
@@ -96,14 +96,14 @@ class Apps extends Common
                     return redirect((string)url('wechat/'.$title));
                 }
             }
-            $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'微信公众号']]);
+            $this->bread([['name' =>'About app','url'=>(string)url('apps/index')],['name' =>'WeChat Official Account']]);
             $view['info']   = $info;
             $view['logo']   = SystemAppsClient::getTypes($title);
-            $view['domain'] = '应用未提供Web服务';
+            $view['domain'] = 'App does not provide Web service';
             $view['is_web'] = false;
             if(is_dir(PATH_APP.$this->request->app->appname.DS.'web'.DS.$title)) {
                 if(empty($info)) {
-                    $view['domain'] = 'Web服务保存配置后开启';
+                    $view['domain'] = 'Enable Web service after saving configuration';
                 } else {
                     $view['is_web'] = true;
                     $view['domain'] = $info->domain ? '//'.$info->domain : (DOMAIN.'web/'.$info->id_code);
@@ -114,7 +114,7 @@ class Apps extends Common
     }
 
     /**
-    * 微信支付配置
+    * WeChat Pay配置
     */
     public function configWechatPay()
     {
@@ -133,7 +133,7 @@ class Apps extends Common
             ];
             $this->validate($param, 'Apps.wechatpay');
             if($param['is_platform_psp'] && $param['is_psp']) {
-                return enjson(403, '服务商模式仅能启用一个');
+                return enjson(403, 'Only one service-provider mode can be enabled');
             }
             $rel = SystemAppsConfig::configs('wechatpay');
             if($rel) {
@@ -150,13 +150,13 @@ class Apps extends Common
         } else {
             $view['type'] = 'wechatpay';
             $view['info'] = SystemAppsConfig::configs('wechatpay', true);
-            $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'微信支付']]);
+            $this->bread([['name' =>'About app','url'=>(string)url('apps/index')],['name' =>'WeChat Pay']]);
             return view()->assign($view);
         }
     }
 
     /**
-     * 微信服务商配置
+     * WeChat service provider配置
      */
     public function configWechatSp()
     {
@@ -187,13 +187,13 @@ class Apps extends Common
         } else {
             $view['info'] = SystemAppsConfig::configs('wechatsp', true);
             $view['type'] = 'wechatsp';
-            $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'微信服务商']]);
+            $this->bread([['name' =>'About app','url'=>(string)url('apps/index')],['name' =>'WeChat service provider']]);
             return view()->assign($view);
         }
     }
 
     /**
-     * 支付宝配置
+     * Alipay配置
      */
     public function configAlipay()
     {
@@ -220,13 +220,13 @@ class Apps extends Common
             return enjson(200);
         } else {
             $view['info'] = SystemAppsConfig::configs('alipay', true);
-            $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'支付宝']]);
+            $this->bread([['name' =>'About app','url'=>(string)url('apps/index')],['name' =>'Alipay']]);
             return view()->assign($view);
         }
     }
 
     /**
-     * 对象储存
+     * Object storage
      */
     public function configStorage()
     {
@@ -255,7 +255,7 @@ class Apps extends Common
             return enjson(200);
         } else {
             $view['info'] = SystemAppsConfig::configs('storage', true);
-            $this->bread([['name' =>'关于应用','url'=>(string)url('apps/index')],['name' =>'对象储存']]);
+            $this->bread([['name' =>'About app','url'=>(string)url('apps/index')],['name' =>'Object storage']]);
             return view()->assign($view);
         }
     }
@@ -267,26 +267,26 @@ class Apps extends Common
     {
         $title = $this->request->param('type/s');
         if($title !='wechatsp' && $title != 'wechatpay') {
-            return enjson(0, '仅支持微信支付同步证书');
+            return enjson(0, 'Only WeChat Pay certificate sync is supported');
         }
         $rel = SystemAppsConfig::configs($title);
         if(empty($rel)|| empty($rel->config)) {
-            return enjson(0, '未保存配置禁止同步证书');
+            return enjson(0, 'Save configuration before syncing certificates');
         }
         $config = $rel->config;
         if (strlen($config['secretv3']??null) != 32) {
-            return enjson(0, '无效的APIv3密钥,长度应为32个字节');
+            return enjson(0, 'Invalid APIv3 key; length must be 32 bytes');
         }
         if(empty($config['certkey']) || !file_exists(PATH_STORAGE.$config['certkey'])) {
-            return enjson(0, '支付证书秘钥必须上传');
+            return enjson(0, 'Payment certificate private key must be uploaded');
         }
         if(empty($config['cert']) || !file_exists(PATH_STORAGE.$config['cert'])) {
-            return enjson(0, '支付证书必须上传');
+            return enjson(0, 'Payment certificate must be uploaded');
         }
         if(!Dir::isDirs(PATH_STORAGE)) {
-            return enjson(0, '目录Private无写权限,请联系你的服务商');
+            return enjson(0, 'Private directory is not writable; contact your provider');
         }
-        //应用ID
+        //AppID
         $client_id = idcode($this->request->apps->id,false).DS;
         //证书目录(如果没有权限自动创建)
         $storage = PATH_STORAGE.DS.$this->request->app->appname.DS.$client_id; 
@@ -305,19 +305,19 @@ class Apps extends Common
             return enjson(0, $response['message']);
         }
         if(empty($response['data'][0])) {
-            return enjson(0, '平台证书下载失败');
+            return enjson(0, 'Failed to download platform certificate');
         }
         $data = $response['data'][0];
         $ciphertext = Sign::decryptCiphertext($data, $setting['secret_key']);
         //保存证书
         $serial_no = $data['serial_no'].'.pem';
         if(!Dir::fileBody($storage.$serial_no, $ciphertext)) {
-            return enjson(0, '平台正式保存失败,请查看Private是否有写权限');
+            return enjson(0, 'Failed to save platform certificate; check Private write permission');
         }
         $config['platform_certs'] = DS.$this->request->app->appname.DS.$client_id.$serial_no;
         $config['serial_no']      = $data['serial_no'];
         $rel->config = $config;
         $rel->save();
-        return enjson(200, '微信支付3.0平台证书同步成功');
+        return enjson(200, 'WeChat Pay 3.0 platform certificate synced successfully');
     }
 }

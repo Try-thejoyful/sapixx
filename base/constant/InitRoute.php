@@ -17,26 +17,26 @@ use think\App;
 use think\facade\Config;
 
 /**
- * API解析到指定的应用
+ * API解析到指定的App
  */
 class InitRoute {
     /** @var App */
     protected $app;
 
     /**
-     * 应用名称
+     * Appname
      * @var string
      */
     protected $name;
 
     /**
-     * 应用三方库
+     * App三方库
      * @var string
      */
     protected $composer;
 
     /**
-     * 应用路径
+     * App路径
      * @var string
      */
     protected $path;
@@ -64,7 +64,7 @@ class InitRoute {
     }
 
     /**
-     * 多应用解析
+     * 多App解析
      * @access public
      */
     public function handle() {
@@ -88,7 +88,7 @@ class InitRoute {
     }
 
     /**
-     * 租户应用独立域名解析
+     * Tenant apps独立域名解析
      */
     private function setDomain() {
         if ($this->import == 'install') {
@@ -106,11 +106,11 @@ class InitRoute {
     }
 
     /**
-     * 解析多应用API
+     * 解析多AppAPI
      * @return bool
      */
     protected function setApi(): bool {
-        //是否为应用API配置独立的访问域名
+        //是否为AppAPI配置独立的访问域名
         $api_sub_domain = Config::get('api.api_sub_domain');
         if (! empty($api_sub_domain) && $api_sub_domain != $this->app->request->domain()) {
             exitjson(403, 'APIDomain Error');
@@ -118,7 +118,7 @@ class InitRoute {
         $this->checkApi();
         //检查API路径
         if (empty($this->name) || ! is_dir($this->app->getBasePath() . $this->name . DS)) {
-            exitjson(404, '没有找到应用');
+            exitjson(404, 'Application not found');
         }
         Config::set(['controller_layer' => 'api\\' . str_replace('.', '_', $this->version)], 'route');
         $this->app->request->setPathinfo(ltrim(substr($this->path, strlen($this->import . '/' . $this->version)), '/'));
@@ -131,11 +131,11 @@ class InitRoute {
      */
     protected function setWeb() {
         if (empty($this->version) || ! preg_match('/^([a-zA-Z0-9]){6}$/', $this->version)) {
-            abort(404, 'WEB路径访问错误');
+            abort(404, 'Invalid WEB path');
         }
         $client = SystemAppsClient::where(['id' => idcode($this->version)])->cache(180)->find();
         if (empty($client)) {
-            abort(404, '你访问的URL不存在');
+            abort(404, 'The requested URL does not exist');
         }
         //是否独立租户域名
         if (! empty($client->domain)) {
@@ -143,7 +143,7 @@ class InitRoute {
         }
         $path = PATH_APP . $client->app->appname . DS;
         if (! is_dir($path)) {
-            abort(404, '未找到访问的应用');
+            abort(404, 'Target application not found');
         }
         //动态修改配置
         Config::set(['controller_layer' => 'web\\' . $client->title], 'route');
@@ -160,7 +160,7 @@ class InitRoute {
      * @return bool
      */
     protected function setSystem(): bool {
-        //为每个独立应用解析独立域名
+        //为每个独立App解析独立域名
         $bind = $this->app->config->get('app.domain_bind', []);
         if (! empty($bind)) {
             $subDomain = $this->app->request->subDomain();
@@ -170,13 +170,13 @@ class InitRoute {
             } elseif (isset($bind[$subDomain])) {
                 $appname = $bind[$subDomain];
             } else {
-                abort(404, '未找到域名解析应用');
+                abort(404, 'No application found for this domain');
             }
             $appname = $this->import == 'apis' ? 'apis' : $appname;
         } else {
             $appname = $this->import ?: Config::get('app.default_app');
         }
-        //判断是否系统应用(如果是系统应用则走SAPI++系统应用目录)
+        //判断是否系统App(如果是系统App则走SAPI++系统App目录)
         if (isset(array_flip(SYSAPP)[$appname])) {
             $appPath = PATH_SYSAPP . $appname . DS;
             if (! is_dir($appPath)) {
@@ -206,23 +206,23 @@ class InitRoute {
     protected function setPlugin(): bool {
         $plugName = $this->version;
         if (empty($plugName) || ! preg_match('/^[a-z]+$/', $plugName)) {
-            abort(404, '扩展请求 /' . $plugName . ' 路径不正确');
+            abort(404, 'Plugin request /' . $plugName . ' path is invalid');
         }
         $plugPath = PATH_TOOT . 'plugin' . DS . $plugName . DS;
         if (! is_dir($plugPath)) {
-            abort(404, '扩展 ' . $plugName . ' 未找到');
+            abort(404, 'Plugin ' . $plugName . ' not found');
         }
         $plugin = SystemPlugin::where(['appname' => $plugName])->cache(true)->find();
         if (empty($plugin)) {
-            abort(404, '扩展 ' . $plugName . ' 未安装');
+            abort(404, 'Plugin ' . $plugName . ' is not installed');
         }
         $this->app->request->plugin = $plugin;
-        //重定义扩展目录
+        //重定义Plugin目录
         $this->app->http->path($plugPath);
         $this->app->setAppPath($plugPath);
         $this->app->setNamespace('plugin\\' . $plugName);
         $this->app->request->setPathinfo(ltrim(substr($this->path, strlen('plugin')), '/'));
-        //加载扩展的全局函数
+        //加载Plugin的全局函数
         if (is_file($plugPath . 'common.php')) {
             include_once $plugPath . 'common.php';
         }
@@ -243,11 +243,11 @@ class InitRoute {
     }
 
     /**
-     * 1、检查是否已经正常安装系统
+     * 1、检查是否已经Normal安装系统
      * 2、检查API是否配置独立域名
      */
     private function checkSystem(): void {
-        //检查是否已经正常安装系统
+        //检查是否已经Normal安装系统
         if (! file_exists(PATH_STORAGE . DS . "install.lock")) {
             Config::set(['default_app' => 'install'], 'app');
             $this->import = 'install';
@@ -263,7 +263,7 @@ class InitRoute {
     }
 
     /**
-     * 载入应用独立资源包
+     * 载入App独立资源包
      */
     private function LoadAppComposer(): void {
         $autoLoadFile = $this->app->getAppPath() . $this->composer . 'vendor' . DS . 'autoload.php';

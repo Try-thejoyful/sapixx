@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 初始化应用,并设置常用常量
+ * 初始化App,并设置常用常量
  */
 
 declare(strict_types=1);
@@ -23,25 +23,25 @@ class InitApp
     protected string $version = 'v2.8.0';
 
     /**
-     * 应用名称
+     * Appname
      * @var string
      */
     protected string $sysname = 'SAPI++';
 
     /**
-     * SAPI++服务中心与应用互联(改变后将没办法检查版本、升级和跨平台应用互联服务)
+     * SAPI++服务中心与App互联(改变后将没办法检查版本、升级和跨平台App互联服务)
      * @var string
      */
     protected string $baseuri = 'https://www.apixx.cn';
 
     /**
-     * 系统应用
+     * 系统App
      * @var array
      */
     protected array $sysapp    = ['admin', 'tenant', 'apis', 'install', 'index', 'cloud'];
 
     /**
-     * 禁止应用名称
+     * 禁止Appname
      * @var array
      */
     protected array $forbidden = ['admin', 'tenant', 'apis', 'install', 'web', 'api', 'plugin'];

@@ -23,7 +23,7 @@ class Index extends Common
 {
 
     /**
-     * 租户首页
+     * 租户Home
      */
     public function index()
     {
@@ -53,7 +53,7 @@ class Index extends Common
     }
 
     /**
-     * 应用控制台跳转
+     * AppConsole跳转
      */
     public function welcome()
     {
@@ -82,15 +82,15 @@ class Index extends Common
                 }
                 $version = $this->app->configs->version($this->request->app->appname);
                 if(empty($version['is_setting']) && $this->request->tenant->is_manage){
-                    if($menu == 'tenant_plugin'){ //扩展
+                    if($menu == 'tenant_plugin'){ //Plugin
                         $menus = array_merge($this->pluginMneu($plugin_name),$plugin_name?[]:config('tenant_plugin'));
                     }else{
                         $menus = $this->app->configs->tenant($this->request->app->appname,$menu);
-                        if($menu == 'tenant' && !$this->request->tenant->lock_config){ //关于应用
+                        if($menu == 'tenant' && !$this->request->tenant->lock_config){ //About app
                             $isPlugin = SystemPlugin::whereFindInSet('app_ids',$this->request->app->id)->count();
                             if($isPlugin){
                                 $about = config('tenant');
-                                array_unshift($about[0]['menu'],['name' =>'我的扩展','url'=> (string)url('plugin/index')]);
+                                array_unshift($about[0]['menu'],['name' =>'My plugins','url'=> (string)url('plugin/index')]);
                                 $menus = array_merge($menus,$about);
                             }else{
                                 $menus = array_merge($menus,config('tenant'));
@@ -98,7 +98,7 @@ class Index extends Common
                         }
                     }
                 }else{
-                    if($menu == 'tenant_plugin'){ //扩展
+                    if($menu == 'tenant_plugin'){ //Plugin
                         $menus = $this->pluginMneu($plugin_name);
                     }else{
                         $menus = $this->app->configs->tenant($this->request->app->appname,$menu);   //全部菜单
@@ -136,7 +136,7 @@ class Index extends Common
 
     /**
      * 读取插件菜单
-     * @param boolean $plugin 插件名称
+     * @param boolean $plugin 插件name
      */
     protected function pluginMneu($plugin = ''){
         $plugin_menu = [];
@@ -231,8 +231,8 @@ class Index extends Common
                     }
                 }
             }
-            $plugin_home = [['name' =>'首页','icon' =>'house','anchor' =>'tenant']];
-            $plugin_base = [['name' =>'扩展','icon' =>'x-diamond','anchor' =>'plugin']];
+            $plugin_home = [['name' =>'Home','icon' =>'house','anchor' =>'tenant']];
+            $plugin_base = [['name' =>'Plugin','icon' =>'x-diamond','anchor' =>'plugin']];
             if($min_plugin){
                 $siderbar = empty($siderbar)?array_merge($plugin_home,$plugin_sider,$plugin_base):array_merge($siderbar,$plugin_sider,$plugin_base);
             }else{
@@ -245,7 +245,7 @@ class Index extends Common
     }
     
     /**
-     * 会员首页
+     * 会员Home
      */
     public function login()
     {
@@ -259,10 +259,10 @@ class Index extends Common
             $this->validate($param, 'Account.login');
             $rel = SystemTenant::where(['phone_id' => $param['phone_id']])->find();
             if (!$rel || !password_verify(md5($param['login_password']),$rel->password)) {
-                return enjson(403,'登录失败或密码错误');
+                return enjson(403,'Login failed or incorrect password');
             }
             if($rel->is_lock){
-                return enjson(403,'帐号已被锁定,请联系管理员解锁');
+                return enjson(403,'Account is locked; contact an administrator');
             }
             $rel->login_time = time();
             $rel->login_ip   = request()->ip();
@@ -331,7 +331,7 @@ class Index extends Common
     }
 
     /**
-     *检查绑定是否成功
+     *检查绑定是否 succeeded
      */
     public  function checkWechatQrcode(){
         if(IS_POST){
@@ -339,7 +339,7 @@ class Index extends Common
                 $ticket = Cookie::get('login_ticket');
                 $access_code = app('code')->de($ticket);
                 if(!$access_code){
-                    return enjson(403,'二维码已过期');
+                    return enjson(403,'QR code expired');
                 }
                 $tenant = SystemTenant::where(['ticket' => $access_code,'is_lock' => 0])->hidden(['safe_password,password,phone_id'])->find();
                 if ($tenant) {
@@ -348,12 +348,12 @@ class Index extends Common
                     $tenant->ticket     = null;
                     $tenant->save();
                     $this->app->tenant->clearLogin();
-                    //批量处理锁定应用
+                    //批量处理LockedApp
                     $apps_ids = SystemApps::where(['tenant_id' => $tenant->id,'is_lock' => 0])->whereTime('end_time','<=',time())->column('id');
                     if(!empty($apps_ids)){
                         SystemApps::where(['id' => $apps_ids])->update(['is_lock' => 1]);
                     }
-                    //读取默认应用
+                    //读取默认App
                     $weapp = SystemApps::where(['tenant_id' => $tenant->id,'is_lock' => 0])->field('id')->order('is_default desc,id desc')->limit(2)->select();
                     if(!$weapp->isEmpty()){
                         $this->app->tenant->setApps($weapp->toArray()[0]['id']);
@@ -363,7 +363,7 @@ class Index extends Common
                 }
             }
         }
-        return enjson(204,'检测中'); 
+        return enjson(204,'Checking'); 
     }
 
     /**
@@ -380,15 +380,15 @@ class Index extends Common
             ];
             $this->validate($param, 'Account.register');
             if (!app('sms')->isCode($param['phone_id'],$param['sms_code'])) {
-                return enjson(403, '验证码错误');
+                return enjson(403, 'Invalid verification code');
             }
             //判断手机号是否重复
             $info = SystemTenant::where(['phone_id' => $param['phone_id']])->count();
             if ($info) {
-                return enjson(403, '手机号重复');
+                return enjson(403, 'Phone number already used');
             }
             //验证码通过
-            $data['username']   = '用户_'.getcode(6);
+            $data['username']   = 'user_'.getcode(6);
             $data['phone_id']   = $param['phone_id'];
             $data['login_time'] = time();
             $data['login_ip']   = request()->ip();
@@ -424,11 +424,11 @@ class Index extends Common
             ];
             $this->validate($param, 'Account.register');
             if (!app('sms')->isCode($param['phone_id'],$param['sms_code'])) {
-                return enjson(403, '验证码错误');
+                return enjson(403, 'Invalid verification code');
             }
             $rel = SystemTenant::where(['phone_id' => $param['phone_id']])->find();
             if (!$rel) {
-                return enjson(403, '找回密码失败');
+                return enjson(403, 'Password recovery failed');
             }
             $rel->login_time = time();
             $rel->login_ip   = request()->ip();
@@ -461,7 +461,7 @@ class Index extends Common
         $this->validate(['phone_id' => $phone_id],'Account.getsms');
         $rel = app('sms')->getCode($phone_id);
         if(IS_DEBUG){
-            return enjson(202,'Debug验证码:'.$rel['code']);
+            return enjson(202,'Debug code:'.$rel['code']);
         }
         return enjson(204);
     }
@@ -474,11 +474,11 @@ class Index extends Common
         $this->validate(['phone_id' => $phone_id],'Account.getsms');
         $info = SystemTenant::where(['phone_id' => $phone_id])->find();
         if (!$info) {
-            return enjson(403,'手机号未注册');
+            return enjson(403,'Phone number is not registered');
         }
         $rel = app('sms')->getCode($info->phone_id);
         if(IS_DEBUG){
-            return enjson(202,'Debug验证码:'.$rel['code']);
+            return enjson(202,'Debug code:'.$rel['code']);
         }
         return enjson(204);
     }

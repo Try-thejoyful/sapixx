@@ -5,7 +5,7 @@
  * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.apixx.cn/apixx/article/apps.html
  * @link https://www.sapixx.com
- * 应用事件
+ * AppEvent
  */
 declare(strict_types=1);
 
@@ -28,7 +28,7 @@ class CloudBox
         $this->request = $request;
     }
 
-    //事件监听
+    //Event监听
     public function handle($apps)
     {
         $this->apps = $apps;
@@ -36,7 +36,7 @@ class CloudBox
     }
 
     /**
-     * 应用同步(不返回数据,遇错跳过不处理)
+     * App同步(不返回数据,遇错跳过不处理)
      * @return array
      */
     public function sync()

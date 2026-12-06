@@ -3,7 +3,7 @@
  * @copyright   Copyright (c) 2017-2030  https://www.sapixx.com All rights reserved.
  * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
  * @link https://www.sapixx.com
- * 应用自定义微信消息事件
+ * App自定义微信消息事件
  */
 declare (strict_types = 1);
 namespace app\demo\event;

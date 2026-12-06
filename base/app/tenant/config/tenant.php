@@ -6,12 +6,12 @@ declare(strict_types=1);
 
 return [
     [
-        'name' => '关于应用',
+        'name' => 'About app',
         'icon' => 'info-square',
         'menu' => [
-            ['name' =>'帐号权限','url'=> (string)url('acl/index')],
-            ['name' =>'会员管理','url'=> (string)url('user/index')],
-            ['name' =>'关于应用','url'=> (string)url('apps/index')],
+            ['name' =>'Account permissions','url'=> (string)url('acl/index')],
+            ['name' =>'Member management','url'=> (string)url('user/index')],
+            ['name' =>'About app','url'=> (string)url('apps/index')],
         ]
     ] 
 ];

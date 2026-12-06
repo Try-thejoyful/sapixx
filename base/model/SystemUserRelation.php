@@ -14,14 +14,14 @@ use think\Request;
 
 class SystemUserRelation extends BaseModel {
     /**
-     * 用户信息关联
+     * 用户Message关联
      */
     public function user() {
         return $this->hasOne('SystemUser', 'id', 'uid');
     }
 
     /**
-     * 用户信息关联
+     * 用户Message关联
      */
     public function parentUser() {
         return $this->hasOne('SystemUser', 'id', 'parent_id');
@@ -60,11 +60,11 @@ class SystemUserRelation extends BaseModel {
                 ++$index;
             }
             SystemUserRelation::limit(100)->insertAll($data);
-            //创建邀请关系后事件
+            //创建邀请关系后Event
             try {
                 invoke(fn(Request $request) => eventer('UserRelationAfter', empty($request->app->appname) ? 'tenant' : $request->app->appname, $data));
             } catch (\Exception $e) {
-                // 记录事件执行异常但不中断主流程
+                // 记录Event执行异常但不中断主流程
             }
             return true;
         } catch (\Exception $e) {
@@ -133,7 +133,7 @@ class SystemUserRelation extends BaseModel {
         $data  = [];
         $i     = 0;
         foreach ($layer as $value) {
-            $data[$i]['name']     = $value->user->nickname . ' ( ' . ($value->user->phone ?? '未绑定') . ' )';
+            $data[$i]['name']     = $value->user->nickname . ' ( ' . ($value->user->phone ?? 'Not bound') . ' )';
             $data[$i]['title']    = $value->user->invite_code;
             $data[$i]['id']       = $value['uid'];
             $data[$i]['isParent'] = self::where(['parent_id' => $value->uid, 'layer' => 1])->count() ? true : false;

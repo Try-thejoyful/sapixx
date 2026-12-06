@@ -22,7 +22,7 @@ class Admin extends Common
     public function index()
     {
         $view['list']  = SystemAdmin::order('id desc')->select();
-        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'帐号管理','url' => (string)url('admin/index')]];
+        $view['breadcrumb'] = [['name' =>'Dashboard','icon' =>'window'],['name' =>'Account management','url' => (string)url('admin/index')]];
         return view()->assign($view);
     }
 
@@ -50,9 +50,9 @@ class Admin extends Common
         } else {
             $view['info']       = SystemAdmin::where(['id' => $this->request->param('id/d', 0)])->find();
             if (empty($view['info'])) {
-                $this->error('管理员不存在或已删除');
+                $this->error('Administrator does not exist or was deleted');
             }
-            $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'帐号管理','url' => (string)url('admin/index')],['name' =>'创建编辑']];
+            $view['breadcrumb'] = [['name' =>'Dashboard','icon' =>'window'],['name' =>'Account management','url' => (string)url('admin/index')],['name' =>'Create / edit']];
             return view()->assign($view);
         }
     }
@@ -70,7 +70,7 @@ class Admin extends Common
             return enjson(403);
         }
         if (! SystemAdmin::where(['id' => $id])->find()) {
-            return enjson(404, '管理员不存在或已删除');
+            return enjson(404, 'Administrator does not exist or was deleted');
         }
         SystemAdmin::destroy($id);
         return enjson(204);
@@ -89,9 +89,9 @@ class Admin extends Common
             $result = SystemAdmin::where(['username' => $username])->find();
         }
         if($result) {
-            return json(['error'=>'用户名已存在']);
+            return json(['error'=>'Username already exists']);
         } else {
-            return json(['ok'=>'可以使用']);
+            return json(['ok'=>'Available']);
         }
     }
 }

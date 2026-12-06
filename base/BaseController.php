@@ -33,7 +33,7 @@ abstract class BaseController
     protected $request;
 
     /**
-     * 应用实例
+     * App实例
      * @var \think\App
      */
     protected $app;
@@ -83,7 +83,7 @@ abstract class BaseController
     /**
      * 构造方法
      * @access public
-     * @param  App $app 应用实例
+     * @param  App $app App实例
      */
     public function __construct(App $app)
     {
@@ -129,7 +129,7 @@ abstract class BaseController
             return $default;
         }
         if (! is_scalar($value) || ! ctype_digit((string) $value)) {
-            $this->error('参数错误: ' . $name . ' 必须为整数');
+            $this->error('Invalid parameter: ' . $name . ' must be an integer');
         }
         return (int) $value;
     }
@@ -164,7 +164,7 @@ abstract class BaseController
         defined('IS_CLI') or define('IS_CLI', $this->request->isCli());
         // 定义是否为cgi
         defined('IS_CGI') or define('IS_CGI', $this->request->isCgi());
-        // 控制器名称
+        // 控制器name
         defined('APP_NAME') or define('APP_NAME', $this->app->http->getName());
         // 定义控制器名
         defined('CTRL_NAME') or define('CTRL_NAME', $this->request->controller());
@@ -178,9 +178,9 @@ abstract class BaseController
      * 控制器中添加中间件
      * ————————————————————————————
      * 可以向中间件传参数,是否需要可以根据中间件方法handle中第三个参数决定
-     * $this->middleware('base\middleware\Acl::class','参数1','参数2','参数3')
-     * $this->middleware('base\middleware\Acl::class')->only('fn1','fn2')或->except('fn3','fn4');
-     * only('生效控制器方法1','生效控制器方法2')或->except('不生效制器方法1','不生效制器方法2');
+     * $this->middleware('base\middleware\Acl::class','arg1','arg2','arg3')
+     * $this->middleware('base\middleware\Acl::class')->only('fn1','fn2') or ->except('fn3','fn4');
+     * only('includeAction1','includeAction2') or ->except('excludeAction1','excludeAction2');
      * ————————————————————————————
      * @param string|object $middleware
      * @param array ...$params
@@ -222,7 +222,7 @@ abstract class BaseController
     }
 
     /**
-     * 应用控制器中添加中间件(避免和middleware冲突)
+     * App控制器中添加中间件(避免和middleware冲突)
      */
     protected function middlewares()
     {
@@ -265,14 +265,14 @@ abstract class BaseController
     }
 
     /**
-     * 操作成功跳转的快捷方法
+     * Success跳转的快捷方法
      * @access protected
-     * @param mixed  $msg    提示信息
+     * @param mixed  $msg    message
      * @param string $url    跳转的 URL 地址
      * @param mixed  $title  标题
      * @throws HttpResponseException
      */
-    protected function success(string $msg = '操作成功', string $title = '操作成功', ?string $url = null)
+    protected function success(string $msg = 'Success', string $title = 'Success', ?string $url = null)
     {
         if (empty($url)) {
             $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
@@ -291,12 +291,12 @@ abstract class BaseController
     /**
      * 操作错误跳转的快捷方法
      * @access protected
-     * @param mixed  $msg    提示信息
+     * @param mixed  $msg    message
      * @param mixed  $title  标题
      * @param string $url    跳转的 URL 地址
      * @throws HttpResponseException
      */
-    protected function error($msg = '操作失败', string $title = '操作失败', ?string $url = null)
+    protected function error($msg = 'Failed', string $title = 'Failed', ?string $url = null)
     {
         if (empty($url)) {
             $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
@@ -315,13 +315,13 @@ abstract class BaseController
     /**
      * 操作跳转的快捷方法
      * @access protected
-     * @param mixed  $msg    提示信息
+     * @param mixed  $msg    message
      * @param string $url    跳转的 URL 地址
      * @param mixed  $data   返回的数据
      * @param int    $wait   跳转等待时间
      * @throws HttpResponseException
      */
-    protected function jump($msg = '操作失败', ?string $url = null, $data = [], $wait = 3)
+    protected function jump($msg = 'Failed', ?string $url = null, $data = [], $wait = 3)
     {
         if (empty($url)) {
             $url = Request::isAjax() ? '' : 'javascript:history.back(-1);';
@@ -342,7 +342,7 @@ abstract class BaseController
      * @access protected
      * @param  array        $data     数据
      * @param  string|array $validate 验证器名或者验证规则数组
-     * @param  array        $message  提示信息
+     * @param  array        $message  message
      * @param  bool         $batch    是否批量验证
      * @return array|string|true
      * @throws ValidateException
@@ -370,7 +370,7 @@ abstract class BaseController
     }
 
     /**
-     * 设置分页信息
+     * Set pagination data
      * @param integer $num
      * @param array $query
      * @return array
@@ -387,6 +387,6 @@ abstract class BaseController
      */
     public function __call($method, $args)
     {
-        abort(404, '未找到你请求的URL "' . $method . '" 页面资源');
+        abort(404, 'Requested URL not found "' . $method . '" resource');
     }
 }

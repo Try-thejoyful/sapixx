@@ -6,12 +6,12 @@ declare(strict_types=1);
 
 return [
     [
-        'name' => '应用开通',
+        'name' => 'Activate app',
         'icon' => 'info-square',
         'menu' => [
-            ['name' =>'应用商店','url'=> (string)url('store/index')],
-            ['name' =>'帐号充值','url'=> (string)url('account/recharge')],
-            ['name' =>'我的帐号','url'=> (string)url('account/index')],
+            ['name' =>'App store','url'=> (string)url('store/index')],
+            ['name' =>'Account top-up','url'=> (string)url('account/recharge')],
+            ['name' =>'My account','url'=> (string)url('account/index')],
         ]
     ]
 ];

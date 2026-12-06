@@ -27,7 +27,7 @@ class CheckJwt
     protected $request;
 
     /**
-     * JWT的配置信息
+     * JWT的配置Message
      * @var array
      */
     protected static $config;
@@ -41,7 +41,7 @@ class CheckJwt
     /** 加密
      * @param mixed $jwt 要加密的Data对象
      * @return mixed 已编码的json token字符串
-     * @throws \think\Exception 读取配置失败时
+     * @throws \think\Exception 读取配置Failed时
      */
     public static function enJwt($jwt)
     {
@@ -59,8 +59,8 @@ class CheckJwt
 
     /**
      * @param mixed $jwt 已编码的json web token字符串
-     * @return mixed 签名认证通过时，代表JWT加密的Data的对象;解码或签名认证失败时false
-     * @throws \think\Exception 读取配置失败时
+     * @return mixed 签名认证通过时，代表JWT加密的Data的对象;解码或签名Authentication failed时false
+     * @throws \think\Exception 读取配置Failed时
      */
     public static function deJwt($jwt)
     {

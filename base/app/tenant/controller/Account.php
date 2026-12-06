@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 帐号管理
+ * Account management
  */
 declare(strict_types=1);
 
@@ -28,7 +28,7 @@ class Account extends Common{
     ];
 
     /**
-     * 个人信息
+     * 个人Message
      * @return \think\response\View
      */
     public function index(){
@@ -52,7 +52,7 @@ class Account extends Common{
         }
         $view['bill']       = SystemTenantBill::where($condition)->order('id desc')->paginate($this->pages);
         $view['whoapp']     = $whoapp;
-        $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')]];
+        $view['breadcrumb'] = [['name' =>'Console','icon' => 'house'],['name' =>'My account','url' => (string)url('account/index')]];
         return view()->assign($view);
     }
 
@@ -68,13 +68,13 @@ class Account extends Common{
             SystemTenant::update($data);
             return enjson(200,['url' => (string)url('account/index')]);
         }else{
-            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'基本信息']];
+            $view['breadcrumb'] = [['name' =>'Console','icon' => 'house'],['name' =>'My account','url' => (string)url('account/index')],['name' =>'Basic info']];
             return view()->assign($view);
         }
     }
 
    /**
-     *修改绑定手机号
+     *修改Bind phone号
      */
     public function phone()
     {
@@ -85,24 +85,24 @@ class Account extends Common{
             ];
             $this->validate($param,'Account.phone');
             if(!app('sms')->isCode($param['phone_id'],$param['sms_code'])){
-                return enjson(403,'验证码错误');
+                return enjson(403,'Invalid verification code');
             }
             $rel = SystemTenant::where(['phone_id' => $param['phone_id']])->find();
             if($rel){
-                return enjson(403,'手机号重复');
+                return enjson(403,'Phone number already used');
             }
             $data['phone_id'] = $param['phone_id'];
             $data['id']       = $this->request->tenant->id;
             SystemTenant::update($data);
             return enjson(200,['url' => (string)url('account/index')]);
         } else {
-            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'绑定手机']];
+            $view['breadcrumb'] = [['name' =>'Console','icon' => 'house'],['name' =>'My account','url' => (string)url('account/index')],['name' =>'Bind phone']];
             return view()->assign($view);
         }
     }
 
     /**
-     * 绑定微信扫码登录
+     * Bind WeChatScan登录
      */
     public function bindWechat()
     {
@@ -113,24 +113,24 @@ class Account extends Common{
             ];
             $this->validate($param,'Account.phone');
             if(!app('sms')->isCode($param['phone_id'],$param['sms_code'])){
-                return enjson(403,'验证码错误');
+                return enjson(403,'Invalid verification code');
             }
             $rel = SystemTenant::where(['phone_id' => $param['phone_id']])->find();
             if($rel){
-                return enjson(403,'手机号重复');
+                return enjson(403,'Phone number already used');
             }
             $data['phone_id'] = $param['phone_id'];
             $data['id']       = $this->request->tenant->id;
             SystemTenant::update($data);
             return enjson(200,['url' => (string)url('account/index')]);
         } else {
-            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'绑定微信']];
+            $view['breadcrumb'] = [['name' =>'Console','icon' => 'house'],['name' =>'My account','url' => (string)url('account/index')],['name' =>'Bind WeChat']];
             return view()->assign($view);
         }
     }
 
     /**
-     * 修改密码
+     * Change password
      */
     public function password()
     {
@@ -142,20 +142,20 @@ class Account extends Common{
             ];
             $this->validate($param,'Account.password');
             if(!password_verify(md5($param['login_password']),$this->request->tenant->password)){
-                return enjson(403,'旧密码错误');
+                return enjson(403,'Incorrect old password');
             }
             $data['password'] = password_hash(md5($param['password']), PASSWORD_DEFAULT);
             $data['id']       = $this->request->tenant->id;
             SystemTenant::update($data);
             return enjson(200,['is_parent' => true,'url' => (string)url('index/logout')]);
         } else {
-            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'修改密码']];
+            $view['breadcrumb'] = [['name' =>'Console','icon' => 'house'],['name' =>'My account','url' => (string)url('account/index')],['name' =>'Change password']];
             return view()->assign($view);
         }
     }
 
     /**
-     *安全密码
+     *Security password
      */
     public function safePassword()
     {
@@ -168,20 +168,20 @@ class Account extends Common{
             $this->validate($param,'Account.safepassword');
             //判断验证码
             if(!app('sms')->isCode($this->request->tenant->phone_id,$param['sms_code'])){
-                return enjson(403,'验证码错误');
+                return enjson(403,'Invalid verification code');
             }
             $data['safe_password'] = password_hash(md5($param['safe_password']),PASSWORD_DEFAULT);
             $data['id']            = $this->request->tenant->id;
             SystemTenant::update($data);
             return enjson(200,['url' => (string)url('account/index')]);
         } else {
-            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'安全密码']];
+            $view['breadcrumb'] = [['name' =>'Console','icon' => 'house'],['name' =>'My account','url' => (string)url('account/index')],['name' =>'Security password']];
             return view()->assign($view);
         }
     }
 
     /**
-     * 账户充值
+     * 账户Top-up
      * @return \think\response\View
      */
     public function recharge(){
@@ -191,20 +191,20 @@ class Account extends Common{
                 'agree' => $this->request->param('agree/d',0)
             ];
             $this->validate($param,'Account.recharge');
-            $data['description']  = '租户微信充值';
+            $data['description']  = 'Tenant WeChat top-up';
             $data['out_trade_no'] = uuid();
             $rel = app('wepay')->client('admin')->data($data)->fee($param['money'])->notify(apis('service/tenant/recharge'))->postJson('v3/pay/transactions/native');
             $data['code_url'] = $rel['code_url'];
             SystemTenantBill::create(['tenant_id' => $this->request->tenant->id,'state' => 0,'money' => $param['money'],'order_sn' => $data['out_trade_no']]);
             return enjson(204,$data);
         }else{
-            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'帐号充值']];
+            $view['breadcrumb'] = [['name' =>'Console','icon' => 'house'],['name' =>'My account','url' => (string)url('account/index')],['name' =>'Account top-up']];
             return view()->assign($view);
         }
     } 
     
     /**
-     * 应用续期
+     * Renew app
      * @return \think\response\View
      */
     public function appsRenewal(){
@@ -217,15 +217,15 @@ class Account extends Common{
             ];
             $this->validate($data,'Apps.renewal');
             if(!password_verify(md5($data['safepassword']),$this->request->tenant->safe_password)) {
-                return enjson(403,'你输入的安全密码不正确');
+                return enjson(403,'Incorrect security password');
             }
-            //读取应用
+            //读取App
             $apps = SystemApps::where(['id' => $data['apps_id']])->find();
             if (empty($apps)) {
-                return enjson(403,'未找到你开通的应用');
+                return enjson(403,'Activated app not found');
             }
             if (empty($apps->app)) {
-                return enjson(403,'应用数据已失效,请返回列表刷新后重试');
+                return enjson(403,'App data expired; refresh the list and retry');
             }
             //判断帐号额度,如果价格<=0,就不在查询数据库
             if ($apps->app->price > 0) {
@@ -234,31 +234,31 @@ class Account extends Common{
                     $price = money($apps->app->price*$this->request->tenant->agent->discount/10);
                 }
                 if (!SystemTenant::moneyDec($this->request->tenant->id,$price)) {
-                    return enjson(403,'续期余额不足,请先充值');
+                    return enjson(403,'Insufficient balance for renewal; please top up first');
                 }
                 //增加账单
-                SystemTenantBill::create(['tenant_id' => $this->request->tenant->id,'state' => 1,'money' => -$price,'message' => '续期'.$apps->title.'应用','order_sn' => uuid()]);
+                SystemTenantBill::create(['tenant_id' => $this->request->tenant->id,'state' => 1,'money' => -$price,'message' => 'Renew'.$apps->title.'App','order_sn' => uuid()]);
             }
             $apps->end_time = Time::daysAfter(365,$apps->getData('end_time'));
             $apps->is_lock  = 0;
             $apps->save();
-            eventer('CloudBox','cloud',$apps); //应用事件
-            return enjson(200,'成功续期一年',['url' => (string)url('account/index')]);
+            eventer('CloudBox','cloud',$apps); //AppEvent
+            return enjson(200,'Renewed for one year successfully',['url' => (string)url('account/index')]);
         }else{
             $view['info'] = SystemApps::where(['tenant_id' => $this->request->tenant->id,'id' => $id])->find();
             if(empty($view['info'])){
-                $this->error('未找到续期应用');
+                $this->error('Renewal application not found');
             }
             if (empty($view['info']->app)) {
-                $this->error('应用数据已失效,请返回列表刷新后重试');
+                $this->error('App data expired; refresh the list and retry');
             }
-            $view['breadcrumb'] = [['name' =>'控制台','icon' => 'house'],['name' =>'我的帐号','url' => (string)url('account/index')],['name' =>'应用续期']];
+            $view['breadcrumb'] = [['name' =>'Console','icon' => 'house'],['name' =>'My account','url' => (string)url('account/index')],['name' =>'Renew app']];
             return view()->assign($view);
         }
     } 
 
     /**
-     * 设置为默认应用
+     * 设置为默认App
      * @param integer $id
      * @return Json
      */
@@ -270,7 +270,7 @@ class Account extends Common{
     }
 
     /**
-     * 设置协管默认应用
+     * 设置协管默认App
      * @param integer $id
      * @return Json
      */
@@ -289,13 +289,13 @@ class Account extends Common{
         try {
             validate(['phone_id' => 'require|mobile'])->check(['phone_id'  => $phone_id]);
         } catch (ValidateException $e) {
-            return json(['error'=>'手机号不正确']);
+            return json(['error'=>'Invalid phone number']);
         }
         $result = SystemTenant::where(['phone_id' => $phone_id])->find();
         if($result){
-            return json(['error'=>'手机号已绑定其它帐号']);
+            return json(['error'=>'Phone number is bound to another account']);
         }else{
-            return json(['ok'=>'手机号可用']);
+            return json(['ok'=>'Phone number is available']);
         }
     }
     
@@ -318,7 +318,7 @@ class Account extends Common{
     }
 
     /**
-     * 切换管理已开通的应用
+     * 切换管理Activated的App
      * @param integer $id 用户ID
      */
     public function manage(){
@@ -326,39 +326,39 @@ class Account extends Common{
         $weapp = SystemApps::where(['tenant_id' => $this->request->tenant->id,'id' => $id])->find();
         if($weapp){
             if($weapp->is_lock){
-                return enjson(403,'管理应用已到期或锁定,请先续费.');
+                return enjson(403,'Managed app expired or locked; renew first.');
             }
             $apps_id = $weapp->id;
         }else{
             $weapp = SystemTenantApps::where(['tenant_id' => $this->request->tenant->id,'apps_id' => $id,'is_lock' => 0])->find();
             if(!$weapp){
-                return enjson(403,'协管权限已被关闭,请联系管理员开启.');
+                return enjson(403,'Co-management is disabled; contact an administrator.');
             }
             if(empty($weapp->apps)){
-                return enjson(403,'未找到协管应用');
+                return enjson(403,'Co-managed application not found');
             }
             if($weapp->apps->is_lock){
-                return enjson(403,'协管应用已到期或锁定,请先续费.');
+                return enjson(403,'Co-managed app expired or locked; renew first.');
             }
             $apps_id = $weapp->apps_id;
         }
-        eventer('CloudBox','cloud',$weapp); //应用事件
+        eventer('CloudBox','cloud',$weapp); //AppEvent
         $this->app->tenant->clearApps();
         $this->app->tenant->setApps($apps_id);
         return enjson(200);
     }
 
     /**
-     * 读取租户应用并返回JSON
+     * 读取Tenant apps并返回JSON
      * @param integer $title 用户ID
      */
     public function apps(){
-        //主应用
+        //主App
         $apps = SystemApps::where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0])
         ->field('id,app_id,title,logo')
         ->order('is_default desc,id desc')
         ->select()->toArray();
-        //子应用
+        //子App
         $otherApps = SystemTenantApps::with(['apps' => fn($query) => $query->field('id,app_id,title,logo')])
         ->where(['tenant_id' => $this->request->tenant->id,'is_lock' => 0])
         ->order('is_default desc,id desc')
@@ -391,13 +391,13 @@ class Account extends Common{
     }
 
     /**
-     *检查充值是否成功
+     *检查Top-up是否 succeeded
      */
     public function checkRecharge(){
         if(IS_POST){
             $ordersn = $this->request->param('ordersn/s');
             if(empty($ordersn)){
-                return enjson(403,'订单号不能为空');
+                return enjson(403,'Order number is required');
             }
             $rel = SystemTenantBill::where(['order_sn' => $ordersn,'tenant_id' => $this->request->tenant->id,'state' => 1])->find();
             if(!empty($rel)){
@@ -408,7 +408,7 @@ class Account extends Common{
     }
 
     /**
-     *检查绑定是否成功
+     *检查绑定是否 succeeded
      */
     public function checkWechatQrcode(){
         if(IS_POST){
@@ -416,7 +416,7 @@ class Account extends Common{
                 $ticket = Cookie::get('login_ticket');
                 $access_code = app('code')->de($ticket);
                 if(!$access_code){
-                    return enjson(403,'二维码已过期');
+                    return enjson(403,'QR code expired');
                 }
                 $tenant = $this->request->tenant;
                 if(strcmp($ticket,$tenant->ticket) == 0){

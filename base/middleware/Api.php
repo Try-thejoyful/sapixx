@@ -29,21 +29,21 @@ class Api {
      * @return mixed
      */
     public function handle($request, \Closure $next) {
-        //判断免绑定应用的公共路由
+        //判断免绑定App的公共路由
         $noSign = Config('route.controller_layer');
         $client = self::getApps($noSign);
-        //必须读取到应用信息
+        //必须读取到AppMessage
         if ($noSign != 'controller\service' && (empty($client) || ! empty($client->apps->is_lock))) {
-            return enjson(11005, 'API请求应用未找到');
+            return enjson(11005, 'API application not found');
         }
-        //应用信息,赋值给请求器并传值给控制器
+        //AppMessage,赋值给请求器并传值给控制器
         if (! empty($client)) {
             $request->client = $client;
             $request->apps   = $client->apps;
             $request->app    = $client->app;
             $module          = strtolower(trim($this->app->http->getName()));
             if ($module != $request->app->appname && $module != 'apis') {
-                return enjson(404, '请求API资源被拒绝');
+                return enjson(404, 'API resource access denied');
             }
         }
         //API签名验证
@@ -58,7 +58,7 @@ class Api {
 
     /**
      * 接口验证
-     * @param SystemAppsClient $client 应用信息
+     * @param SystemAppsClient $client AppMessage
      * @return bool|array 验证结果
      */
     public static function checkSign($client) {
@@ -85,7 +85,7 @@ class Api {
 
     /**
      * @param string $noSign 免共路由
-     * @return SystemAppsClient|bool 应用信息
+     * @return SystemAppsClient|bool AppMessage
      */
     protected function getApps($noSign) {
         $client_id = Request::param('get/s');

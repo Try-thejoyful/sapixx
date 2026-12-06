@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 应用商店
+ * App store
  */
 declare(strict_types=1);
 
@@ -18,17 +18,17 @@ use time\Time;
 class Store extends Common
 {
     /**
-     * 应用商店
+     * App store
      */
     public function index()
     {
-        $view['breadcrumb'] = [['name'=>'应用商店','icon' => 'bag-plus','url' => (string)url('store/index')],['name' => '应用列表']];
+        $view['breadcrumb'] = [['name'=>'App store','icon' => 'bag-plus','url' => (string)url('store/index')],['name' => 'App list']];
         $view['list'] = SystemApp::where(['is_lock' => 0])->append(['config'])->order('sort asc,id desc')->paginate($this->setPage(9));
         return view()->assign($view);
     }
 
     /**
-     * 购买应用
+     * 购买App
      * @param integer $id
      */
     public function onbuy()
@@ -42,14 +42,14 @@ class Store extends Common
                 'agree'        => $this->request->param('agree/d', 0)
             ];
             $this->validate($data, 'Apps.onbuy');
-            //判断安全密码是否正确
+            //判断Security password是否正确
             if (!password_verify(md5($data['safepassword']), $this->request->tenant->safe_password)) {
-                return enjson(403, '你输入的安全密码不正确');
+                return enjson(403, 'Incorrect security password');
             }
-            //读取应用
+            //读取App
             $buyapp  = SystemApp::where(['id' => $data['app_id'],'is_lock' => 0])->find();
             if (empty($buyapp)) {
-                return enjson(403, '未找到要开通的应用');
+                return enjson(403, 'Application to activate was not found');
             }
             //判断帐号额度,如果价格<=0,就不在查询数据库
             if ($buyapp->price > 0) {
@@ -58,10 +58,10 @@ class Store extends Common
                     $price = money($buyapp->price*$this->request->tenant->agent->discount/10);
                 }
                 if (!SystemTenant::moneyDec($this->request->tenant->id, $price)) {
-                    return enjson(403, '余额不足,请充值。');
+                    return enjson(403, 'Insufficient balance; please top up.');
                 }
                 //增加账单
-                SystemTenantBill::create(['tenant_id' => $this->request->tenant->id,'state' => 1,'money' => -$price,'message' => '下单'.$buyapp->title.'应用','order_sn' => uuid()]);
+                SystemTenantBill::create(['tenant_id' => $this->request->tenant->id,'state' => 1,'money' => -$price,'message' => 'Place order'.$buyapp->title.'App','order_sn' => uuid()]);
             }
             //新增购买列表
             $order['app_id']    = $buyapp->id;
@@ -75,16 +75,16 @@ class Store extends Common
         } else {
             $view['info'] = SystemApp::where(['id' => $this->request->param('id/d')])->find();
             if (!$view['info']) {
-                $this->error('未找到应用');
+                $this->error('Application not found');
             }
-            $view['breadcrumb'] = [['name'=>'应用商店','icon' => 'bag-plus','url' => (string)url('store/index')],['name' => '应用开通']];
+            $view['breadcrumb'] = [['name'=>'App store','icon' => 'bag-plus','url' => (string)url('store/index')],['name' => 'Activate app']];
             return view()->assign($view);
         }
     }
 
 
     /**
-     * 开通体验应用
+     * 开通Trial app
      * @param integer $id
      */
     public function tryout()
@@ -98,21 +98,21 @@ class Store extends Common
                 'agree'        => $this->request->param('agree/d', 0)
             ];
             $this->validate($data, 'Apps.onbuy');
-            //判断安全密码是否正确
+            //判断Security password是否正确
             if (!password_verify(md5($data['safepassword']), $this->request->tenant->safe_password)) {
-                return enjson(403, '你输入的安全密码不正确');
+                return enjson(403, 'Incorrect security password');
             }
-            //读取应用
+            //读取App
             $buyapp  = SystemApp::where(['id' => $data['app_id'],'is_lock' => 0])->find();
             if (empty($buyapp)) {
-                return enjson(403, '未找到要开通的应用');
+                return enjson(403, 'Application to activate was not found');
             }
             if ($buyapp->expire_day <= 0) {
-                return enjson(403, '当前应用,没有开通体验权限');
+                return enjson(403, 'This app does not have trial permission enabled');
             }
             $rel = SystemApps::where(['app_id' => $buyapp->id,'tenant_id' => $this->request->tenant->id])->find();
             if ($rel) {
-                return enjson(403, '这个应用你已体验过一次');
+                return enjson(403, 'You have already tried this app once');
             }
             //新增购买列表
             $order['app_id']    = $buyapp->id;
@@ -122,13 +122,13 @@ class Store extends Common
             $order['about']     = $data['about'];
             $order['end_time']  = Time::daysAfter($buyapp->expire_day);
             $rel = SystemApps::create($order);
-            return enjson(204,'已开通'.$buyapp->expire_day.'天体验', $rel);
+            return enjson(204,'Activated'.$buyapp->expire_day.'-day trial', $rel);
         } else {
             $view['info'] = SystemApp::where(['id' => $this->request->param('id/d')])->find();
             if (!$view['info']) {
-                $this->error('未找到应用');
+                $this->error('Application not found');
             }
-            $view['breadcrumb'] = [['name'=>'应用商店','icon' => 'bag-plus','url' => (string)url('store/index')],['name' => '体验应用']];
+            $view['breadcrumb'] = [['name'=>'App store','icon' => 'bag-plus','url' => (string)url('store/index')],['name' => 'Trial app']];
             return view()->assign($view);
         }
     }

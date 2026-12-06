@@ -64,16 +64,16 @@ class Upload
         }
         $uploadConfig = $this->config['disks'][$uploadDriver];
         if (empty($uploadConfig)) {
-            exitjson(403, '未找到配置参数');
+            exitjson(403, 'Configuration parameter not found');
         }
         try {
             $files = $this->request->file($file);
             if (empty($files)) {
-                abort(403, '未找到上传资源');
+                abort(403, 'Upload resource not found');
             }
             validate(['file' => ['fileSize' => $this->config['filesize'] * 1024 * 1024, 'fileExt' => $this->config['fileext'], 'fileMime' => $this->config['filemime']]])->check(['file' => $files]);
             $result = Filesystem::disk($uploadDriver)->putFile($bucket, $files);
-            //返回上传信息
+            //返回上传Message
             $fileinfo          = pathinfo($result);
             $data['full_path'] = str_replace('\\', '/', $result);
             $data['name']      = $_FILES[$file]['name'];
@@ -103,12 +103,12 @@ class Upload
         $bucket       = $appname . $apps_id;
         $uploadConfig = $this->config['disks']['public'];
         if (empty($uploadConfig)) {
-            exitjson(403, '未找到配置参数');
+            exitjson(403, 'Configuration parameter not found');
         }
         try {
             $files = $this->request->file($file);
             if (empty($files)) {
-                abort(403, '未找到上传资源');
+                abort(403, 'Upload resource not found');
             }
             validate(['file' => ['fileSize' => $this->config['filesize'] * 1024 * 1024, 'fileExt' => $this->config['fileext'], 'fileMime' => $this->config['filemime']]])->check(['file' => $files]);
             $result            = Filesystem::disk('public')->putFile($bucket, $files);
@@ -130,7 +130,7 @@ class Upload
     }
 
     /**
-     * 读取应用的独立上传配置
+     * 读取App的独立上传配置
      **/
     public function getAppsConfig()
     {
@@ -173,15 +173,15 @@ class Upload
                     default:
                         return $this->config['default'];
                 }
-                //设置应用独立配置
+                //设置App独立配置
                 Config::set(['disks' => [$config['driver'] => $appconfig]], 'filesystem');
-                //获取应用独立配置,并重写函数
+                //获取App独立配置,并重写函数
                 $this->config = Filesystem::getConfig();
                 return $config['driver'];
             }
             return $this->config['default'];
         } catch (\Exception $e) {
-            exitjson(403, '自助储存配置出错');
+            exitjson(403, 'Self-managed storage configuration error');
         }
     }
 }

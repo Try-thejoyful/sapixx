@@ -41,7 +41,7 @@ class Tenant extends Common
             $condition[] = ['phone_id','=',$keyword];
         }
         $view['list'] = SystemTenant::withCount(['apps','subTenant'])->where($condition)->order('id desc')->paginate($this->pages);
-        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'租户管理','url' => (string)url('tenant/index')]];
+        $view['breadcrumb'] = [['name' =>'Dashboard','icon' =>'window'],['name' =>'Tenant management','url' => (string)url('tenant/index')]];
         return view()->assign($view);
     }
 
@@ -67,7 +67,7 @@ class Tenant extends Common
             $condition[] = ['phone_id','=',$data['phone_id']];
             $info = SystemTenant::where($condition)->find();
             if(!empty($info)) {
-                return enjson(0, '手机账号已存在');
+                return enjson(0, 'Phone account already exists');
             }
             SystemTenant::edit($data);
             return enjson(200, ['url' =>(string)url('tenant/index')]);
@@ -88,12 +88,12 @@ class Tenant extends Common
         $id   = $this->paramInt('id');
         $info = SystemTenant::where(['id' => $id])->find();
         if (empty($info)) {
-            return enjson(404, '租户不存在或已删除');
+            return enjson(404, 'Tenant does not exist or was deleted');
         }
         $apps = SystemApps::where(['tenant_id' => $id])->find();
         $bill = SystemTenantBill::where(['tenant_id' => $id])->find();
         if(!empty($apps) || !empty($bill)) {
-            return enjson(403, '租户已产生数据,禁止删除.');
+            return enjson(403, 'Tenant already has data; deletion is blocked.');
         }
         SystemTenantApps::where(['tenant_id' => $id])->delete();
         SystemTenant::destroy($id);
@@ -110,7 +110,7 @@ class Tenant extends Common
         $money = $this->paramInt('money');
         $view['tenant'] = SystemTenant::withCount(['apps','subTenant'])->where(['id' => $id])->find();
         if (empty($view['tenant'])) {
-            $this->error('租户数据已失效,请返回列表刷新后重试');
+            $this->error('Tenant data expired; refresh the list and retry');
         }
         $view['apps']   = SystemApps::where(['tenant_id'=>$id,'is_lock'=>$types])->order('id desc')->select();
         $condition[] = ['tenant_id','=',$id];
@@ -118,12 +118,12 @@ class Tenant extends Common
             $condition[] = ['money',$money == 1 ? '>' : '<',0];
         }
         $view['bill'] = SystemTenantBill::where($condition)->order('id desc')->paginate($this->pages);
-        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'租户管理','url' => (string)url('tenant/index')],['name' =>'租户详情']];
+        $view['breadcrumb'] = [['name' =>'Dashboard','icon' =>'window'],['name' =>'Tenant management','url' => (string)url('tenant/index')],['name' =>'Tenant details']];
         return view()->assign($view);
     }
 
     /**
-     * 开通的应用
+     * 开通的App
      */
     public function apps()
     {
@@ -153,7 +153,7 @@ class Tenant extends Common
     }
 
     /**
-     * 帐号充值
+     * Account top-up
      */
     public function recharge()
     {
@@ -172,10 +172,10 @@ class Tenant extends Common
             // 余额递增需使用ORM表达式,直接赋数组会被字段类型转换强制转字符串
             $info->inc('money', $data['money'])->inc('lock_money', $data['lock_money'])->save();
             if($data['money'] > 0) {
-                SystemTenantBill::create(['state' => 1,'money' => $data['money'],'tenant_id'=>$info->id,'message' =>'平台充值到账户余额']);
+                SystemTenantBill::create(['state' => 1,'money' => $data['money'],'tenant_id'=>$info->id,'message' =>'Platform top-up to account balance']);
             }
             if($data['lock_money'] > 0) {
-                SystemTenantBill::create(['state' => 1,'money' => $data['lock_money'],'tenant_id'=>$info->id,'message' =>'平台赠送到赠送账户']);
+                SystemTenantBill::create(['state' => 1,'money' => $data['lock_money'],'tenant_id'=>$info->id,'message' =>'Platform credit to gift account']);
             }
             return enjson(200);
         } else {
@@ -197,33 +197,33 @@ class Tenant extends Common
             $result = SystemTenant::where(['phone_id' => $phone])->find();
         }
         if($result) {
-            return json(['error'=>'手机号重复']);
+            return json(['error'=>'Phone number already used']);
         } else {
-            return json(['ok'=>'手机号可用']);
+            return json(['ok'=>'Phone number is available']);
         }
     }
 
     /**
-     * 锁定
+     * Locked
      * @param integer $id 用户ID
      */
     public function islock()
     {
         //统一状态切换返回码:302 由前端公共请求库处理为刷新当前页
         if (! SystemTenant::lock($this->paramInt('id'))) {
-            return enjson(404, '租户不存在或已删除');
+            return enjson(404, 'Tenant does not exist or was deleted');
         }
         return enjson(302);
     }
 
     /**
-     * 锁定配置
+     * Locked配置
      * @param integer $id 用户ID
      */
     public function lockConfig()
     {
         if (! SystemTenant::lockConfig($this->paramInt('id'))) {
-            return enjson(404, '租户不存在或已删除');
+            return enjson(404, 'Tenant does not exist or was deleted');
         }
         return enjson(302);
     }
@@ -235,25 +235,25 @@ class Tenant extends Common
     public function multiAction()
     {
         if (! IS_POST) {
-            return enjson(403, '请求方式错误');
+            return enjson(403, 'Invalid request method');
         }
         $ids = $this->request->param('ids/s');
         $ids = array_values(array_filter(Ary::array_int($ids, true), fn ($id) => $id > 0));
         if (empty($ids)) {
-            return enjson(403, '没有选择要删除的账单');
+            return enjson(403, 'No bill selected for deletion');
         }
         SystemTenantBill::where(['id' =>$ids])->delete();
         return enjson(204);
     }
 
     /**
-     * 批量清空失败账单
+     * 批量清空Failed账单
      * @param integer $id 用户ID
      */
     public function multiDelete()
     {
         if (! IS_POST) {
-            return enjson(403, '请求方式错误');
+            return enjson(403, 'Invalid request method');
         }
         SystemTenantBill::where(['state' => 0])->delete();
         return enjson(204);

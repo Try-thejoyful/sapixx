@@ -28,7 +28,7 @@ class ApiAcl {
     public function handle($request, \Closure $next) {
         if (! $request->user) {
             if (IS_AJAX || IS_JSON) {
-                return enjson(401, '帐号未登录,禁止访问');
+                return enjson(401, 'Not signed in; access denied');
             } else {
                 return $this->loginUri($request->client->title);
             }
@@ -41,7 +41,7 @@ class ApiAcl {
     }
 
     /**
-     * @param string $client 应用类型
+     * @param string $client App类型
      * @return bool|object 登录URL
      */
     protected function loginUri($client) {
@@ -49,7 +49,7 @@ class ApiAcl {
         $data['invite']   = session('?invite') ? session('invite') : '';
         $data['callback'] = $this->app->request->param('callback/s') ?: urlencode($this->app->request->domain() . $this->app->request->url());
         switch ($client) {
-        case 'wechatmp': //公众号授权
+        case 'wechatmp': //Official Account授权
             $url = app('wechat')->new()->getOauth()->scopes(['snsapi_userinfo'])->redirect(apis('service/login/official', $data));
             break;
         default: //预留授权(如企业微信等)

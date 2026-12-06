@@ -37,7 +37,7 @@ class SystemConfig extends BaseModel {
      * 编辑和创建配置参数
      * @param  string $title 配置标题
      * @param  array $config 配置参数
-     * @return bool 是否成功
+     * @return bool 是否 succeeded
      */
     public static function edit(string $title, array $config) {
         $rel = self::where(['title' => $title])->find();

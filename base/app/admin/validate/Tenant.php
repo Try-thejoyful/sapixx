@@ -27,21 +27,21 @@ class Tenant extends Validate
     ];
 
     protected $message = [
-        'id'                    => '用户未找到',
-        'app_id'                => '您的应用没有选择',
-        'phone_id.require'      => '手机号不能空',
-        'phone_id.mobile'       => '手机号不正确',
-        'username'              => '用户名必须填写',
-        'password'              => '密码不能少于 6 个字符',
-        'safe_password'         => '安全密码只能输入 6 位数字',
-        //充值余额
-        'money.require'         => '充值金额必须填写',
-        'money.integer'         => '充值金额必须是整数',
-        'money.>='              => '充值金额必须大于00元',
+        'id'                    => 'User not found',
+        'app_id'                => 'No application selected',
+        'phone_id.require'      => 'Phone number is required',
+        'phone_id.mobile'       => 'Invalid phone number',
+        'username'              => 'Username is required',
+        'password'              => 'Password must be at least 6 characters',
+        'safe_password'         => 'Security password must be exactly 6 digits',
+        //Top-up余额
+        'money.require'         => 'Top-up amount is required',
+        'money.integer'         => 'Top-up amount must be an integer',
+        'money.>='              => 'Top-up amount must be greater than 0',
         //赠送金额
-        'lock_money.require'    => '充值金额必须填写',
-        'lock_money.integer'    => '充值金额必须是整数',
-        'lock_money.>='         => '充值金额必须大于00元',
+        'lock_money.require'    => 'Top-up amount is required',
+        'lock_money.integer'    => 'Top-up amount must be an integer',
+        'lock_money.>='         => 'Top-up amount must be greater than 0',
     ];
 
     protected $scene = [

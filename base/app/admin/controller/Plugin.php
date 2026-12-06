@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 扩展管理
+ * Plugin管理
  */
 declare(strict_types=1);
 
@@ -23,7 +23,7 @@ use Exception;
 class Plugin extends Common
 {
     /**
-     * 扩展列表
+     * Plugin列表
      * @access public
      */
     public function index()
@@ -31,23 +31,23 @@ class Plugin extends Common
         $lock = $this->paramInt('lock');
         $view['list']   = SystemPlugin::withCount(['plugins'])->where(['is_lock' => $lock])->append(['bind_count'])->order('sort desc,id desc')->paginate($this->pages);
         $view['offapp'] = SystemPlugin::offPlugin();
-        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用扩展','url'=> (string)url('plugin/index')]];
+        $view['breadcrumb'] = [['name' =>'Dashboard','icon' =>'window'],['name' =>'App plugins','url'=> (string)url('plugin/index')]];
         return view()->assign($view);
     }
 
     /**
-     * 扩展应用
+     * PluginApp
      */
     public function details()
     {
         $id = $this->request->param('id/d', 0);
         $view['info'] = SystemPlugin::where(['id' => $id])->find();
         if(empty($view['info'])) {
-            $this->error('系统中未找到安装的此扩展', '友情提示');
+            $this->error('Installed plugin not found in the system', 'Notice');
         }
         $view['applist']    = SystemApp::where(['is_lock' => 0])->whereIn('id', $view['info']->app_ids)->order('sort desc,id desc')->select();
         $view['apps']       = SystemPlugins::where(['plugin_id' => $id])->order('id desc')->paginate($this->pages);
-        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用扩展','url'=> (string)url('plugin/index')],['name' =>'租户应用']];
+        $view['breadcrumb'] = [['name' =>'Dashboard','icon' =>'window'],['name' =>'App plugins','url'=> (string)url('plugin/index')],['name' =>'Tenant apps']];
         return view()->assign($view);
     }
 
@@ -68,29 +68,29 @@ class Plugin extends Common
             ];
             $this->validate($data, 'App.plugin');
             if(isset(array_flip(FORBIDEN)[$data['appname']])) {
-                return enjson(403, $data['appname'].'扩展名禁止用');
+                return enjson(403, $data['appname'].'Plugin name is not allowed');
             }
             SystemPlugin::edit($data);
             return enjson(200, ['url' => (string)url('plugin/index')]);
         } else {
-            $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'应用扩展','url' => (string)url('plugin/index')],['name' =>'扩展编辑']];
+            $view['breadcrumb'] = [['name' =>'Dashboard','icon' =>'window'],['name' =>'App plugins','url' => (string)url('plugin/index')],['name' =>'Edit plugin']];
             $view['info'] = SystemPlugin::where(['id' => $this->request->param('id/d')])->find();
             if (empty($view['info'])) {
-                $this->error('扩展不存在或已删除');
+                $this->error('Plugin does not exist or was deleted');
             }
             return view()->assign($view);
         }
     }
 
     /**
-     * 锁定
+     * Locked
      * @param integer $id 用户ID
      */
     public function islock()
     {
         $result = SystemPlugin::where(['id' => $this->paramInt('id')])->find();
         if (empty($result)) {
-            return enjson(404, '扩展不存在或已删除');
+            return enjson(404, 'Plugin does not exist or was deleted');
         }
         $result->is_lock  = $result->is_lock == 1 ? 0 : 1;
         $result->save();
@@ -98,7 +98,7 @@ class Plugin extends Common
     }
 
     /**
-     * 卸载扩展
+     * 卸载Plugin
      * @access public
      * @return bool
      */
@@ -107,12 +107,12 @@ class Plugin extends Common
         $id     = $this->paramInt('id');
         $tenant = SystemPlugins::where(['plugin_id' => $id])->count();
         if($tenant) {
-            return enjson(0, '当前扩展已产生数据,禁止删除,请禁用');
+            return enjson(0, 'Plugin already has data; disable it instead of deleting');
         }
-        //卸载扩展的SQL文件
+        //卸载Plugin的SQL文件
         $result = SystemPlugin::where(['id' => $id])->find();
         if(!$result) {
-            return enjson(404, '扩展不存在或已删除');
+            return enjson(404, 'Plugin does not exist or was deleted');
         }
         //删除数据库卸载脚本
         $file = PATH_PLUGIN.$result->appname.DS.'package'.DS.'database'.DS.'uninstall.sql';
@@ -155,26 +155,26 @@ class Plugin extends Common
         try {
             $appname  = $this->request->param('appname');
             if(empty($appname)) {
-                return enjson(0, '安装扩展未找到');
+                return enjson(0, 'Installed plugin not found');
             }
             if(isset(array_flip(FORBIDEN)[$appname])) {
-                return enjson(403, $appname.'为系统目录禁止安装扩展');
+                return enjson(403, $appname.'Installing plugins into system directories is forbidden');
             }
-            $app_path = PATH_PLUGIN.$appname.DS; //扩展路径
+            $app_path = PATH_PLUGIN.$appname.DS; //Plugin路径
             if(!is_dir($app_path)) {
-                return enjson(0, '未找到安装扩展路径');
+                return enjson(0, 'Installed plugin path not found');
             }
             $param = $this->app->configs->plugin($appname);
             if(empty($param)) {
-                return enjson(0, '未找到扩展配置信息');
+                return enjson(0, 'Plugin configuration info not found');
             }
             //检测目录权限
             if (!Dir::isDirs(PATH_STORAGE)) {
-                return enjson(0, '私有资源 private 目录权限不足');
+                return enjson(0, 'Insufficient permission on private resource directory');
             }
             //静态资源路径
             if (!Dir::isDirs(PATH_STATIC)) {
-                return enjson(0, '静态资源 static 目录权限不足');
+                return enjson(0, 'Insufficient permission on static resource directory');
             }
             //路径与锁文件
             $static_dir   = PATH_STATIC.'plugin'.DS.$appname.DS;
@@ -182,11 +182,11 @@ class Plugin extends Common
             $install_lock = 'plugin_'.$appname.'.lock';
             //检测是否安装
             if (file_exists($private_dir.$install_lock)) {
-                return enjson(0, '请删除[private/install/'.$install_lock.']文件锁');
+                return enjson(0, 'Please delete [private/install/'.$install_lock.'] file lock');
             }
             $app = SystemPlugin::column('appname');
             if(in_array($appname, $app)) {
-                return enjson(0, '扩展已安装,禁止重复安装');
+                return enjson(0, 'Plugin is already installed');
             }
             //插入数据
             $data = [
@@ -201,14 +201,14 @@ class Plugin extends Common
             if (file_exists($install_sql)) {
                 //创建静态资源
                 if(!Dir::mkdirs($static_dir)) {
-                    return enjson(0, '静态资源目录创建失败');
+                    return enjson(0, 'Failed to create static resource directory');
                 }
                 //复制资源到静态目录
                 $static = $app_path.'package'.DS.'static';
                 if (file_exists($static)) {
                     Dir::copyDirs($static, $static_dir);
                 }
-                //创建扩展锁
+                //创建Plugin锁
                 @touch($private_dir.$install_lock);
                 //执行安装
                 $array = Sql::sqlAarray($install_sql, DB_PREFIX);
@@ -216,9 +216,9 @@ class Plugin extends Common
                     Db::query($sql);
                 }
                 SystemPlugin::edit($data);
-                return enjson(200, '扩展安装成功');
+                return enjson(200, 'PluginInstalled successfully');
             } else {
-                return enjson(0, '未找到数据库脚本');
+                return enjson(0, 'Database script not found');
             }
         } catch (Exception $e) {
             return enjson(0, $e->getMessage());
@@ -226,30 +226,30 @@ class Plugin extends Common
     }
 
     /**
-     * 切换应用管理
+     * 切换App management
      * */
     public function manage()
     {
         $info = SystemPlugin::where(['id' => $this->paramInt('id')])->field('appname')->find();
         if(empty($info)) {
-            abort(403, '未找到安装扩展');
+            abort(403, 'Installed plugin not found');
         }
         return redirect(plugurl($info->appname.'/admin/index'));
     }
 
     /**
-     * 解除应用于扩展的绑定
+     * 解除App于Plugin的绑定
      * */
     public function delBind()
     {
         $app_id    = $this->request->param('app_id/d');
         $plugin_id = $this->request->param('plugin_id/d');
         if(empty($app_id) || empty($plugin_id)) {
-            return enjson(403, '没有选择任何商品');
+            return enjson(403, 'No product selected');
         }
         $info = SystemPlugin::where(['id' => $plugin_id])->field('id,app_ids')->find();
         if(empty($info)) {
-            return enjson(403, '未找到安装扩展');
+            return enjson(403, 'Installed plugin not found');
         }
         $info->app_ids = implode(',', Ary::reform_keys(Ary::array_values_unset($app_id, Ary::array_int($info->app_ids, true))));
         $info->save();
@@ -265,11 +265,11 @@ class Plugin extends Common
             $ids = $this->request->param('ids/d');
             $id  = $this->request->param('id/d');
             if(empty($ids) || empty($id)) {
-                return enjson(403, '没有选择任何商品');
+                return enjson(403, 'No product selected');
             }
             $info = SystemPlugin::where(['id' => $id])->field('id,app_ids')->find();
             if(empty($info)) {
-                return enjson(403, '未找到安装扩展');
+                return enjson(403, 'Installed plugin not found');
             }
             $info->app_ids = implode(',', Ary::reform_keys(array_unique(array_merge([$ids], Ary::array_int($info->app_ids, true)))));
             $info->save();
@@ -281,12 +281,12 @@ class Plugin extends Common
             if(!empty($keyword)) {
                 $condition[] = ['title','like','%'.$keyword.'%'];
             }
-            //排除以绑定应用
+            //排除以绑定App
             $id  = $this->request->param('id/d');
             $plugin = SystemPlugin::where(['id' => $id])->field('app_ids')->find();
             $app_ids = $plugin ? Ary::array_int($plugin->app_ids, true) : [];
 
-            //应用列表
+            //App list
             $view['list'] = SystemApp::where($condition)->whereNotIn('id', $app_ids)->order('sort desc,id desc')->paginate($this->pages);
             return view()->assign($view);
         }

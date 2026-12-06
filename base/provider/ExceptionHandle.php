@@ -24,14 +24,14 @@ use think\Response;
 use Throwable;
 
 /**
- * 应用异常处理类
+ * App异常处理类
  */
 class ExceptionHandle extends Handle
 {
     protected const HTTP_SUCCESS = 200;
 
     /**
-     * 不需要记录信息（日志）的异常类列表
+     * 不需要记录Message（日志）的异常类列表
      * @var array
      */
     protected $ignoreReport = [
@@ -43,7 +43,7 @@ class ExceptionHandle extends Handle
     ];
 
     /**
-     * 记录异常信息（包括日志或者其它方式记录）
+     * 记录异常Message（包括日志或者其它方式记录）
      *
      * @access public
      * @param  Throwable $exception
@@ -68,11 +68,11 @@ class ExceptionHandle extends Handle
             return enjson(403, $e->getError());
         }
 
-        //API应用(/api、/apis)的错误出口统一返回JSON,避免客户端拿到HTML异常页
+        //APIApp(/api、/apis)的错误出口统一返回JSON,避免客户端拿到HTML异常页
         $import = strtolower((string) ($request->import ?? ''));
         if ($import === 'api' || $import === 'apis') {
             $code = $e instanceof HttpException ? $e->getStatusCode() : 10001;
-            return enjson($code, $e->getMessage() ?: 'API请求错误');
+            return enjson($code, $e->getMessage() ?: 'API request error');
         }
 
         //请求异常
@@ -80,7 +80,7 @@ class ExceptionHandle extends Handle
             return enjson(403, $e->getMessage());
         }
 
-        View::assign(['message' => $e->getMessage(), 'title' => '友情提示', 'code' => self::HTTP_SUCCESS]);
+        View::assign(['message' => $e->getMessage(), 'title' => 'Notice', 'code' => self::HTTP_SUCCESS]);
         return parent::render($request, $e);
     }
 }

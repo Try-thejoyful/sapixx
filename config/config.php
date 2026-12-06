@@ -2,16 +2,16 @@
 
 return [
     /**
-     * 站点信息根据需要自行扩展
+     * 站点Message根据需要自行Plugin
      */
     'site' => [
-        'title'    => '撒皮|SAPI++', //站点名称
-        'subtitle' => '简约的SaaS应用管理引擎', //站点副标题
-        'logo'     => '/common/img/logo.png', //站点Logo,基于public目录
-        'url'      => 'https://www.sapixx.com', //网址
-        'copyright'=> '© 2017-2022 布朗斯通', //版权声明
-        'safe_ip'  => '127.0.0.1',  ///安全IP,设置后只有指定IP可以进入后台（无授权的不提示默认跳转的首页）
-        'icp'      => '豫ICP备00000000号', //站点ICP备案号
+        'title'    => 'SAPI++', // Site name
+        'subtitle' => 'A minimalist SaaS application engine', // Site subtitle
+        'logo'     => '/common/img/logo.png', // Site logo under public/
+        'url'      => 'https://www.sapixx.com', // Site URL
+        'copyright'=> '© 2017-2022 BrownStone', // Copyright
+        'safe_ip'  => '127.0.0.1',  // Safe IP allow-list for admin access
+        'icp'      => '', // ICP filing number (China)
     ],
     
     /**
@@ -40,7 +40,7 @@ return [
      * 证书根路径 private
      */
     'wechat_sp' => [
-        'appid'          => '',  //发起微信支付的APPID
+        'appid'          => '',  //发起WeChat Pay的APPID
         'mchid'          => '',  //收款商户号
         'secret'         => '',  //API密钥
         'cert'           => '/private/apiclient_cert.pem',  //支付证书,"/" 开始
@@ -52,11 +52,11 @@ return [
 
     /**
      * 
-     * 微信支付商户号
+     * WeChat Pay商户号
      * 证书根路径 private
      */
     'wechat_pay' => [
-        'appid'          => '',  //发起微信支付的APPID
+        'appid'          => '',  //发起WeChat Pay的APPID
         'mchid'          => '',  //收款商户号
         'secret'         => '',  //API密钥
         'cert'           => '/private/apiclient_cert.pem',  //支付证书,"/" 开始
@@ -68,12 +68,12 @@ return [
 
     /**
      * 管理端认证服务号（需要在安全模式下）
-     * 用户扫码关注并登录租户端(限服务号)
+     * 用户ScanFollow并登录租户端(限服务号)
      * 消息与事件接收 https://*.com/apis/service/message/$APPID$
      */
     'wechat_account' => [
-        'account' => false,//是否开启扫码关注登录
-        'text'    => '欢迎使用『SAPI++』SaaS引擎', //扫码登录/绑定后默认回复文本
+        'account' => false,//是否开启ScanFollow登录
+        'text'    => 'Welcome to SAPI++ SaaS Engine', // Default reply after scan login/bind
         'appid'   => '', //APPID
         'secret'  => '',
         'token'   => '',  //如不填写则默认为“TOKEN”
@@ -104,7 +104,7 @@ return [
             'aliyun' => [
                 'access_key_id' => '',
                 'access_key_secret' => '',
-                'sign_name' => '阿里云短信测试专用',
+                'sign_name' => 'Aliyun SMS test only',
             ]
         ]
     ]

@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 应用管理
+ * App management
  */
 declare(strict_types=1);
 
@@ -24,7 +24,7 @@ class Agent extends Common
     public function index()
     {
         $view['list'] = SystemAgent::withCount('tenant')->order('id desc')->paginate($this->pages);
-        $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'代理管理','url' => (string)url('agent/index')]];
+        $view['breadcrumb'] = [['name' =>'Dashboard','icon' =>'window'],['name' =>'Agent management','url' => (string)url('agent/index')]];
         return view()->assign($view);
     }
 
@@ -49,20 +49,20 @@ class Agent extends Common
             return enjson(200, ['url' => (string)url('agent/index')]);
         } else {
             $view['info'] = SystemAgent::where(['id' => $id])->find();
-            $view['breadcrumb'] = [['name' =>'控制面板','icon' =>'window'],['name' =>'代理管理','url' => (string)url('agent/index')],['name' =>'创建编辑']];
+            $view['breadcrumb'] = [['name' =>'Dashboard','icon' =>'window'],['name' =>'Agent management','url' => (string)url('agent/index')],['name' =>'Create / edit']];
             return view()->assign($view);
         }
     }
 
     /**
-     * 锁定授权
+     * Locked授权
      * @param integer $id 用户ID
      */
     public function status()
     {
         $result = SystemAgent::where(['id' => $this->paramInt('id')])->find();
         if (empty($result)) {
-            return enjson(404, '代理数据不存在或已删除');
+            return enjson(404, 'Agent data does not exist or was deleted');
         }
         $result->is_enabled = $result->is_enabled ? 0 : 1;
         $result->save();
@@ -79,11 +79,11 @@ class Agent extends Common
         $id   = $this->paramInt('id');
         $info = SystemAgent::where(['id' => $id])->find();
         if (empty($info)) {
-            return enjson(404, '代理数据不存在或已删除');
+            return enjson(404, 'Agent data does not exist or was deleted');
         }
         $result = SystemTenant::where(['agent_id' => $id])->find();
         if($result) {
-            return enjson(403, '本代理级别已有代理,禁止删除');
+            return enjson(403, 'Agents exist under this level; deletion is blocked');
         }
         SystemAgent::destroy($id);
         return enjson(204);

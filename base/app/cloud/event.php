@@ -8,7 +8,7 @@ declare (strict_types=1);
  * @license https://www.apixx.cn/apixx/article/apps.html
  * @link https://www.sapixx.com
  * @author: pillar <ltmn@qq.com>
- * 应用同步事件
+ * App同步Event
  */
 return [
     'listen' => [

@@ -6,35 +6,35 @@
  * ###########################开启siderBar,
  * return [
  *     [
- *         'name' => '扩展实例', //组名称
+ *         'name' => 'Plugin demo', //组名称
  *         'icon' => 'house',   //组ICON
  *         'menu' => [
- *                 ['name' =>'扩展开发','url'=> (string)plugurl('test/index/index')],
+ *                 ['name' =>'Plugin development','url'=> (string)plugurl('test/index/index')],
  *          ]
  *     ],
  *     [
- *         'name' => '扩展实例', //组名称
+ *         'name' => 'Plugin demo', //组名称
  *         'icon' => 'house',   //组ICON
  *         'menu' => [
- *                 ['name' =>'扩展开发','url'=> (string)plugurl('test/index/index')],
+ *                 ['name' =>'Plugin development','url'=> (string)plugurl('test/index/index')],
  *          ]
  *     ]
  * ];
  * ###########################关闭siderBar,
  * return [
- *   'name' => '扩展实例', //组名称
+ *   'name' => 'Plugin demo', //组名称
  *   'icon' => 'house',   //组ICON
  *   'menu' => [
- *       ['name' =>'扩展开发','url'=> (string)plugurl('test/index/index')],
+ *       ['name' =>'Plugin development','url'=> (string)plugurl('test/index/index')],
  *    ]
  * ];
  */
 return [
     [
-    'name' => '扩展实例', //组名称
+    'name' => 'Plugin demo', //组名称
     'icon' => 'house',   //组ICON
     'menu' => [
-            ['name' =>'扩展开发','url'=> (string)plugurl('test/index/index')],
+            ['name' =>'Plugin development','url'=> (string)plugurl('test/index/index')],
         ]
     ]
 ];

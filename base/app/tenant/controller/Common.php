@@ -14,7 +14,7 @@ use base\TenantController;
 class Common extends TenantController{
     
     /**
-     * 中台转入租户管理
+     * 中台转入Tenant management
      */
     public function index(){
         return redirect((string)url('index/index'),302);

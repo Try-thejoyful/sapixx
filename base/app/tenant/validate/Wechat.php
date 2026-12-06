@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 小程序统一接管
+ * Mini Program统一接管
  */
 declare(strict_types=1);
 
@@ -21,10 +21,10 @@ class Wechat extends Validate{
     ];
     
     protected $message = [
-        'category'       => '小程序类目必须填写',
-        'scene'          => 'UGC场景必须选择必须填写',
-        'method'         => 'UGC安全机制必须填写',
-        'has_audit_team' => 'UGC审核团队必须填写',  
+        'category'       => 'Mini Program category is required',
+        'scene'          => 'UGC scene selection is required',
+        'method'         => 'UGC security mechanism is required',
+        'has_audit_team' => 'UGC review team is required',  
     ];
 
     protected $scene = [

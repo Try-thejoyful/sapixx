@@ -5,7 +5,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 扩展基础模型
+ * Plugin基础模型
  */
 
 declare(strict_types=1);

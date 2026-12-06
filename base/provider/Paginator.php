@@ -16,11 +16,11 @@ namespace base\provider;
 class Paginator extends \think\Paginator
 {
     /**
-     * 上一页按钮
+     * Previous按钮
      * @param string $text 按钮文字
      * @return string
      */
-    protected function getPreviousButton(string $text = "上一页"): string
+    protected function getPreviousButton(string $text = "Previous"): string
     {
         if ($this->currentPage() <= 1) {
             return $this->getDisabledTextWrapper($text);
@@ -30,11 +30,11 @@ class Paginator extends \think\Paginator
     }
 
     /**
-     * 下一页按钮
+     * Next按钮
      * @param string $text 按钮文字
      * @return string
      */
-    protected function getNextButton(string $text = '下一页'): string
+    protected function getNextButton(string $text = 'Next'): string
     {
         if (! $this->hasMore) {
             return $this->getDisabledTextWrapper($text);

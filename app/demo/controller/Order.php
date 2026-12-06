@@ -18,7 +18,7 @@ class Order extends TenantController
     protected $aclOff = ['service'];
 
     /**
-     * 首页
+     * Home
      */
     public function index()
     {

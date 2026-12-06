@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 扩展管理
+ * Plugin管理
  */
 declare (strict_types = 1);
 
@@ -15,14 +15,14 @@ use util\Dir;
 
 class SystemPlugin extends BaseModel {
     /**
-     * 开通的扩展
+     * 开通的Plugin
      */
     public function plugins() {
         return $this->hasMany(SystemPlugins::class, 'plugin_id');
     }
 
     /**
-     * 获取扩展配置参数
+     * 获取Plugin配置参数
      * @param  string $value 配置参数
      * @param  array $data 数据数组
      * @return string 配置参数
@@ -32,18 +32,18 @@ class SystemPlugin extends BaseModel {
     }
 
     /**
-     * 获取扩展状态文本
+     * 获取Plugin状态文本
      * @param int $value 状态值
      * @param array $data 数据数组
      * @return string 状态文本
      */
     public function getLockTextAttr($value, array $data) {
-        $status = [0 => '上架', 1 => '下架'];
-        return $status[$data['is_lock']] ?? '未知';
+        $status = [0 => 'Listed', 1 => 'Unlisted'];
+        return $status[$data['is_lock']] ?? 'Unknown';
     }
 
     /**
-     * 获取扩展Logo路径
+     * 获取PluginLogo路径
      * @param  string $value Logo路径
      * @param  array $data 数据数组
      * @return string Logo路径
@@ -61,7 +61,7 @@ class SystemPlugin extends BaseModel {
     }
 
     /**
-     * 获取扩展绑定小程序数量
+     * 获取Plugin绑定Mini Program数量
      * @param int $value 绑定数量
      * @param array $data 数据数组
      * @return int 绑定数量
@@ -90,7 +90,7 @@ class SystemPlugin extends BaseModel {
     }
 
     /**
-     * 管理小程序
+     * 管理Mini Program
      * @param  array $param
      */
     public static function edit(array $param) {

@@ -3,7 +3,7 @@
  * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
  * @link https://www.sapixx.com
- * 微信开放平台授权事件
+ * 微信开放平台授权Event
  */
 
 declare (strict_types = 1);
@@ -14,7 +14,7 @@ use util\Dir;
 
 class WechatTicket {
     /**
-     * 微信开放平台推送事件
+     * 微信开放平台推送Event
      * @param mixed $message 开放平台推送的消息对象
      * @return void
      */
@@ -35,28 +35,28 @@ class WechatTicket {
     }
 
     /**
-     *处理授权成功事件
+     *处理授权 succeededEvent
      * @param mixed $message 开放平台推送的消息对象
      * @return void
      */
     public function onAuthorize($message) {}
 
     /**
-     *处理授权更新事件
+     *处理授权更新Event
      * @param mixed $message 开放平台推送的消息对象
      * @return void
      */
     public function onAuthorizeUpdated($message) {}
 
     /**
-     *处理授权取消事件
+     *处理授权取消Event
      * @param mixed $message 开放平台推送的消息对象
      * @return void
      */
     public function onUnauthorized($message) {}
 
     /**
-     *处理 VerifyTicket 推送事件
+     *处理 VerifyTicket 推送Event
      * @param mixed $message 开放平台推送的消息对象
      * @return void
      */

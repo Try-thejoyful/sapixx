@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 应用商店
+ * App store
  */
 declare (strict_types = 1);
 
@@ -17,22 +17,22 @@ class SystemApp extends BaseModel {
     protected static $title = [
         'web'       => 'Web',
         'app'       => 'APP',
-        'wechatmp'  => '公众号',
-        'wechatapp' => '小程序',
-        'alipayapp' => '支付宝',
-        'douyinapp' => '字节跳动',
+        'wechatmp'  => 'Official Account',
+        'wechatapp' => 'Mini Program',
+        'alipayapp' => 'Alipay',
+        'douyinapp' => 'Douyin / ByteDance',
     ];
 
-    //租户应用
+    //Tenant apps
     public function apps() {
         return $this->hasMany('SystemApps', 'app_id');
     }
 
     /**
-     * 获取后转换应用类型
-     * @param string $value 应用类型
+     * 获取后转换App类型
+     * @param string $value App类型
      * @param array $data 数据
-     * @return array 应用类型
+     * @return array App类型
      */
     public function getConfigAttr($value, $data) {
         $config = app('configs')->version($data['appname']);
@@ -43,21 +43,21 @@ class SystemApp extends BaseModel {
     }
 
     /**
-     * 获取后转换应用状态
-     * @param string $value 应用状态
+     * 获取后转换App状态
+     * @param string $value App状态
      * @param array $data 数据
-     * @return string 应用状态
+     * @return string App状态
      */
     public function getLockTextAttr($value, $data) {
-        $status = [0 => '上架', 1 => '下架'];
-        return $status[$data['is_lock']] ?? '未知';
+        $status = [0 => 'Listed', 1 => 'Unlisted'];
+        return $status[$data['is_lock']] ?? 'Unknown';
     }
 
     /**
-     * 获取后转换应用Logo
-     * @param string $value 应用Logo
+     * 获取后转换AppLogo
+     * @param string $value AppLogo
      * @param array $data 数据
-     * @return string 应用Logo
+     * @return string AppLogo
      */
     public function getLogoAttr($value, $data) {
         if (empty($value)) {
@@ -72,30 +72,30 @@ class SystemApp extends BaseModel {
     }
 
     /**
-     * 处理应用配置内容
-     * @param array $config 应用配置内容
-     * @return array 应用配置内容
+     * 处理App配置内容
+     * @param array $config App配置内容
+     * @return array App配置内容
      */
     public static function getAppConfig($config): array {
-        //应用类型
+        //App类型
         $types = [];
         foreach (explode('|', $config['types']) as $value) {
-            $types[$value ?: 'none'] = self::$title[$value] ?? '无终端';
+            $types[$value ?: 'none'] = self::$title[$value] ?? 'No client';
         }
         $config['types'] = $types;
         //支付方式
         $config['payment'] = [];
         if ($config['is_wechatpay']) {
-            $config['payment'][] = '微信支付';
+            $config['payment'][] = 'WeChat Pay';
         }
         if ($config['is_alipay']) {
-            $config['payment'][] = '支付宝';
+            $config['payment'][] = 'Alipay';
         }
         if (empty($config['payment'])) {
-            $config['payment'][] = '无支付服务';
+            $config['payment'][] = 'No payment service';
         }
         //接入方式
-        $wechat_text                = [0 => '自助配置', 1 => '一键授权'];
+        $wechat_text                = [0 => 'Manual config', 1 => 'One-click auth'];
         $config['open_wechat_text'] = $wechat_text[$config['is_open_wechat']];
         return $config;
     }
@@ -122,7 +122,7 @@ class SystemApp extends BaseModel {
     }
 
     /**
-     * 管理小程序
+     * 管理Mini Program
      * @param  array $param
      */
     public static function edit(array $param) {

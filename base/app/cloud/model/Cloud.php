@@ -5,7 +5,7 @@
  * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license https://www.apixx.cn/apixx/article/apps.html
  * @link https://www.sapixx.com
- * @todo 应用盒子-授权管理
+ * @todo App Box-授权管理
  */
 declare(strict_types=1);
 

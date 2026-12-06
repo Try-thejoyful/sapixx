@@ -3,7 +3,7 @@
  * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
  * @link https://www.sapixx.com
- * 平台应用消息事件
+ * 平台App消息Event
  */
 
 declare (strict_types = 1);
@@ -21,7 +21,7 @@ class WechatPlatform {
     }
 
     /**
-     * 扫码打开公众号
+     * Scan打开Official Account
      * 判断认证EventKey的token码是否超过了38位,超过了是登录否则就是绑定
      * @param array $param = ['message' =>[],'client' => []]
      */
@@ -55,12 +55,12 @@ class WechatPlatform {
             $tenant->save();
             return $text;
         } catch (\Exception $e) {
-            return '扫码成功,但帐号认证失败';
+            return 'QR scan succeeded, but account auth failed';
         }
     }
 
     /**
-     * 关注公众号
+     * FollowOfficial Account
      * 判断认证EventKey的token码是否超过了18位,超过了是登录否则就是绑定
      * @param array $param = ['message' =>[],'client' => []]
      */
@@ -96,12 +96,12 @@ class WechatPlatform {
             $tenant->save();
             return config('config.wechat_account.text');
         } catch (\Exception $e) {
-            return '关注成功,但帐号认证失败';
+            return 'Follow succeeded, but account auth failed';
         }
     }
 
     /**
-     * 取消公众号
+     * 取消Official Account
      * @param array $param = ['message' =>[],'client' => []]
      */
     public function onUnsubscribe($param) {
@@ -119,7 +119,7 @@ class WechatPlatform {
             $tenant->save();
             return $text;
         } catch (\Exception $e) {
-            return '取消订阅';
+            return 'Unsubscribed';
         }
     }
 }

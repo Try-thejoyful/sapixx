@@ -16,7 +16,7 @@ class Index extends TenantController
      */
     public function index()
     {
-        $this->bread([['name' =>'扩展首页']]);
+        $this->bread([['name' =>'Plugin home']]);
         return view();
     }
     
@@ -25,6 +25,6 @@ class Index extends TenantController
      */
     public function act()
     {
-       return IS_JSON?exitjson(200,'通过应用操作实例(JSON模板)'):view();
+       return IS_JSON?exitjson(200,'App operation demo (JSON template)'):view();
     }
 }

@@ -33,19 +33,19 @@ class Sms
     }
 
     /**
-     * 发送短信
+     * Send SMS
      * @param bool $is_buy 是否购买短信
      */
     public function loadSmsService(bool $is_buy = false, $config = [])
     {
         if (empty($config) || empty($config['default']) || empty($config['gateways'])) {
-            exitjson(403, '短信服务网关未配置');
+            exitjson(403, 'SMS gateway is not configured');
         }
         if ($is_buy && $this->request->tenant) {
             if (money($this->request->tenant->money + $this->request->tenant->lock_money) < money($config['price'])) {
-                exitjson(403, '帐号余额不足,请联系应用服务商');
+                exitjson(403, 'Insufficient balance; contact your service provider');
             }
-            SystemTenantBill::create(['money' => -$config['price'], 'state' => 1, 'tenant_id' => $this->request->tenant->id, 'order_sn' => uuid(), 'message' => '发送短信']);
+            SystemTenantBill::create(['money' => -$config['price'], 'state' => 1, 'tenant_id' => $this->request->tenant->id, 'order_sn' => uuid(), 'message' => 'Send SMS']);
             SystemTenant::moneyDec($this->request->tenant->id, $config['price']);
         }
         return new EasySms([
@@ -59,7 +59,7 @@ class Sms
     }
 
     /**
-     * 发送短信
+     * Send SMS
      * @param string $phone 接受手机号
      * @param array $data 短信内容 .
      * @param array $config 短信配置
@@ -75,7 +75,7 @@ class Sms
             foreach ($e->getExceptions() as $channel => $exception) {
                 $errorDetails[] = "[" . $channel . "]: " . $exception->getMessage();
             }
-            abort(403, "短信通道" . implode(",", $errorDetails));
+            abort(403, "SMS channel " . implode(",", $errorDetails));
         } catch (\Exception $e) {
             exitjson(403, $e->getMessage());
         }
@@ -94,16 +94,16 @@ class Sms
             try {
                 $config = config('config.sms', []);
                 if (isset($config['default'][0]) == false) {
-                    abort(403, "未配置短信服务");
+                    abort(403, "SMS service is not configured");
                 }
                 $sms = [];
                 if ($config['default'][0] == 'aliyun') {
-                    $sms['content'] = '您的验证码为:' . $smsCode;
+                    $sms['content'] = 'Your verification code is: ' . $smsCode;
                     $sms['data']    = ['code' => $smsCode];
                 } else if ($config['default'][0] == 'qcloud') {
                     $sms['data'] = [$smsCode];
                 } else {
-                    abort(403, "默认验证码仅支持阿里云与腾讯云");
+                    abort(403, "Default verification codes only support Aliyun and Tencent Cloud");
                 }
                 $sms['template'] = $config['templateId'] ?? '';
                 $this->loadSmsService($is_buy ? true : false, $config)->send($phone_id, $sms);
@@ -112,7 +112,7 @@ class Sms
                 foreach ($e->getExceptions() as $channel => $exception) {
                     $errors[] = $channel . ': ' . $exception->getMessage();
                 }
-                exitjson(403, "短信通道 [" . implode(",", $errors) . "] 异常");
+                exitjson(403, "SMS channel [" . implode(",", $errors) . "] error");
             } catch (\Exception $e) {
                 exitjson(403, $e->getMessage());
             }

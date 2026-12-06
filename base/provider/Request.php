@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 namespace base\provider;
 
-// 应用请求对象类
+// App请求对象类
 class Request extends \think\Request
 {
     protected $filter = ['htmlentities_request'];

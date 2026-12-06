@@ -23,11 +23,11 @@ class Install extends Validate
     ];
 
     protected $message = [
-        'DB_HOST' => '数据库主机必须填写',
-        'DB_PORT' => '数据库端口必须填写',
-        'DB_NAME' => '数据库名称必须填写',
-        'DB_USER' => '用户名必须填写',
-        'DB_PWD'  => '密码必须填写',
+        'DB_HOST' => 'Database host is required',
+        'DB_PORT' => 'Database port is required',
+        'DB_NAME' => 'Database name is required',
+        'DB_USER' => 'Username is required',
+        'DB_PWD'  => 'Password is required',
     ];
 
     protected $scene = [

@@ -5,7 +5,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 微信支付服务
+ * WeChat Pay服务
  */
 
 declare(strict_types=1);
@@ -26,7 +26,7 @@ class Wepay extends Service
     protected bool $is_wechat_sp = false; //是否服务商
     protected object $wechat_sp;          //服务商配置
     protected object $config;             //商户号配置 [$name cert, appid, mchid, secret, certkey, secretv3, serial_no, platform_certs]
-    protected string $type   = 'tencent'; //支付终端(admin是平台充值,不走服务商)
+    protected string $type   = 'tencent'; //支付终端(admin是平台Top-up,不走服务商)
     protected array $data    = [];
     protected array $setting = [];
 
@@ -56,10 +56,10 @@ class Wepay extends Service
                 //读取支付配置
                 $result = SystemAppsConfig::where(['title' => 'wechatpay'])->field('config,title')->apps()->find();
                 if (empty($result)) {
-                    abort(11001, 'API微信接入配置有误');
+                    abort(11001, 'WeChat API integration config is invalid');
                 }
                 $this->config = empty($this->setting) ? (object) $result->config : (object) array_merge($result->config, $this->setting);
-                //微信支付OPENID读取
+                //WeChat PayOPENID读取
                 if ($this->request->user) {
                     //默认赋值,V3不需要后面用unset删除
                     $this->data['openid'] = $this->request->user->client->login_id ?? '';
@@ -79,7 +79,7 @@ class Wepay extends Service
                 if ($this->config->is_platform_psp == 0 && $this->config->is_psp == 1) {
                     $wechatsp = SystemAppsConfig::where(['title' => 'wechatsp'])->field('config')->apps()->find();
                     if (empty($wechatsp)) {
-                        abort(11001, '微信支付服务商配置错误');
+                        abort(11001, 'WeChat Pay service-provider configuration error');
                     }
                     $this->wechat_sp    = (object) $wechatsp->config;
                     $this->is_wechat_sp = true;
@@ -227,7 +227,7 @@ class Wepay extends Service
     }
 
     /**
-     * 公众号小程序
+     * Official AccountMini Program
      * @return $this
      *
      */
@@ -446,7 +446,7 @@ class Wepay extends Service
     }
 
     /**
-     * 编译小程序
+     * 编译Mini Program
      * @param string $prepayId
      * @param string $signType  默认RSA，v2要传MD5
      */

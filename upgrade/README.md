@@ -1,14 +1,14 @@
-## 升级规则
+# Upgrade rules
 
-1. 请勿跨版本升级更新
-2. 升级前请先检查你安装的基础版本
-3. 下载对应版本升级包直接根目录覆盖即可
-4. 请先开发测试通过后再进行正式的发布升级
+1. Do not skip major version lines when upgrading.
+2. Confirm the base version currently installed before you upgrade.
+3. Download the matching upgrade package and extract/overwrite it onto the project root.
+4. Validate the upgrade in a development / staging environment before production rollout.
 
-## 免责申明
+## Disclaimer
 
-##### 你升级造成的损失和SAPI++无关，请自助决定是否升级
+Any loss caused by an upgrade is unrelated to SAPI++. Decide whether to upgrade at your own risk.
 
-## 友情提示
+## Note
 
-##### upgrade 仅是更新包目录，对SAPI++无效,部署可自行删除
+The `upgrade/` directory only stores upgrade packages. It is not required for SAPI++ runtime and can be removed after deployment if you do not need it.

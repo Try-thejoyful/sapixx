@@ -57,7 +57,7 @@ class BaseModel extends \think\Model
 
     /**
      * 一对一关联
-     * 管理查询前台登录用户信息(请确保应用表中有UID字段再使用)
+     * 管理查询前台登录用户Message(请确保App表中有UID字段再使用)
      * @return object
      */
     public function user()

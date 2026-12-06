@@ -5,7 +5,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 微信公众号和小程序服务
+ * WeChat Official Account和Mini Program服务
  */
 
 declare(strict_types=1);
@@ -26,7 +26,7 @@ class Wechat extends Service
     protected Request $request;
     protected object $api;
     protected object $config; //开发平台配置
-    protected object $client; //租户应用配置
+    protected object $client; //Tenant apps配置
     protected bool $openPlatform = false;
     protected string $type       = 'api';
     protected array $data        = [];
@@ -59,7 +59,7 @@ class Wechat extends Service
 
     /**
      * 开放平台接入测试实例
-     * @param boolean $is_officialAccess(是小程序还是公众号)
+     * @param boolean $is_officialAccess(是Mini Program还是Official Account)
      * @param string|null $appid
      */
     public function testOpenPlatform($is_officialAccess = false, ?string $appid = null)
@@ -99,12 +99,12 @@ class Wechat extends Service
                     break;
             }
             if (empty($this->client) || empty($this->client->appid)) {
-                abort(11001, 'API微信接入配置有误');
+                abort(11001, 'WeChat API integration config is invalid');
             }
             $this->openPlatform = !empty($this->client->app) && !empty($this->client->app->config['is_open_wechat']);
             if ($this->openPlatform) {
                 if (empty($this->client->config)) {
-                    abort(11001, '应用未授权,请先授权');
+                    abort(11001, 'App is not authorized; please authorize first');
                 }
                 //判断是否更新authorizer_access_token
                 if (time() - $this->client->update_time >= 7000) {
@@ -119,7 +119,7 @@ class Wechat extends Service
                 }
             } else {
                 if (empty($this->client->secret)) {
-                    abort(11001, 'app_secret未配置');
+                    abort(11001, 'app_secret is not configured');
                 }
             }
             return $this;
@@ -184,7 +184,7 @@ class Wechat extends Service
     }
 
     /**
-     * 小程序服务
+     * Mini Program服务
      */
     public function data(array $data = [], bool $is_secret = false)
     {

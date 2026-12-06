@@ -20,11 +20,11 @@ class Tenant extends TenantController
     protected $method = ['actApp' => 'post'];
 
     /**
-     * 首页
+     * Home
      */
     public function index()
     {
-        $this->bread([['name' => '应用面板']]);
+        $this->bread([['name' => 'App dashboard']]);
         $view['cloud'] = Cloud::apps()->find();
         return view()->assign($view);
     }
@@ -38,7 +38,7 @@ class Tenant extends TenantController
             $rel = event('CloudSync')[0];
             return enjson($rel['code'], $rel['message'], $rel['data']);
         } catch (\Exception $e) {
-            return enjson(403, '云应用配置不正确');
+            return enjson(403, 'Cloud app configuration is invalid');
         }
     }
 }

@@ -27,13 +27,13 @@ class Acl extends Common
     protected $method      = ['getsms' => 'post'];
 
     /**
-     * 帐号管理
+     * Account management
      */
     public function index()
     {
-        //缺少应用上下文(未从租户应用入口进入)时给出可读提示,避免在false上取属性
+        //缺少App上下文(未从Tenant apps入口进入)时给出可读Notice,避免在false上取属性
         if (empty($this->request->apps)) {
-            $this->error('请从应用管理入口进入');
+            $this->error('Please enter from the application management portal');
         }
         $list = SystemTenantApps::where(['apps_id' => $this->request->apps->id])->order('id desc')->paginate($this->pages);
         $view['list'] = $list;
@@ -46,9 +46,9 @@ class Acl extends Common
      */
     public function edit()
     {
-        //缺少应用上下文时给出可读提示(提交入口同样需要,避免在false上取属性)
+        //缺少App上下文时给出可读Notice(提交入口同样需要,避免在false上取属性)
         if (empty($this->request->apps)) {
-            $this->error('请从应用管理入口进入');
+            $this->error('Please enter from the application management portal');
         }
         $id = $this->request->param('id/d', 0);
         if(IS_POST) {
@@ -63,13 +63,13 @@ class Acl extends Common
             if($id) {
                 $result = SystemTenant::where(['parent_id' =>  $this->request->tenant->id,'id' => $id])->find();
                 if(empty($result)) {
-                    return enjson(403, '你无权修改非所属帐号信息');
+                    return enjson(403, 'You cannot modify another account's info');
                 }
                 $condition[] = ['id','<>',$id];
             }
             $condition[] = ['phone_id','=',$data['phone_id']];
             if(SystemTenant::where($condition)->count()) {
-                return enjson(403, '绑定手机账号ID已存在');
+                return enjson(403, 'Bound phone account ID already exists');
             }
             $data['parent_id'] = $this->request->tenant->id;
             $data['password']  = $data['edit_password'];
@@ -84,12 +84,12 @@ class Acl extends Common
             if($id) {
                 $result = SystemTenant::where(['parent_id' =>  $this->request->tenant->id,'id' => $id])->find();
                 if(empty($result)) {
-                    abort(403, '非所属子帐号,你无权限修改');
+                    abort(403, 'Not your sub-account; you cannot modify it');
                 }
             }
             $view['info']  = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'tenant_id'=> $id])->find();
             $view['group'] = SystemTenantGroup::apps()->order('id desc')->select();
-            $this->bread([['name'=>'关于应用'],['name'=>'帐号管理','url' => (string)url('acl/index')],['name'=>'子帐号设置']]);
+            $this->bread([['name'=>'About app'],['name'=>'Account management','url' => (string)url('acl/index')],['name'=>'Sub-account settings']]);
             return view()->assign($view);
         }
     }
@@ -107,27 +107,27 @@ class Acl extends Common
             ];
             $this->validate($data, 'Account.phone');
             if (!app('sms')->isCode($data['phone_id'], $data['sms_code'])) {
-                return enjson(403, '验证码错误');
+                return enjson(403, 'Invalid verification code');
             }
             $tenant = SystemTenant::where([['phone_id','=',$data['phone_id']],['id','<>',$this->request->tenant->id]])->find();
             if (!$tenant) {
-                return enjson(403, '未找到当前手机帐号');
+                return enjson(403, 'Phone account not found');
             }
             $result = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'tenant_id'=> $tenant->id])->find();
             if ($result) {
-                return enjson(403, '禁止重复绑定同一帐号');
+                return enjson(403, 'Binding the same account repeatedly is forbidden');
             }
             SystemTenantApps::create(['apps_id' => $this->request->apps->id,'tenant_id' => $tenant->id,'group_id' => $data['group_id']]);
             return enjson(200, ['url' =>(string)url('acl/index')]);
         } else {
             $view['group'] = SystemTenantGroup::apps()->order('id desc')->select();
-            $this->bread([['name'=>'关于应用'],['name'=>'帐号管理','url' => (string)url('acl/index')],['name'=>'绑定管理员']]);
+            $this->bread([['name'=>'About app'],['name'=>'Account management','url' => (string)url('acl/index')],['name'=>'Bind administrator']]);
             return view()->assign($view);
         }
     }
 
     /**
-     * 编辑绑定管理员
+     * 编辑Bind administrator
      */
     public function bindEdit()
     {
@@ -145,10 +145,10 @@ class Acl extends Common
             }
             $view['info']  = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'tenant_id'=> $id])->find();
             if(!$view['info']) {
-                $this->error('未找到绑定帐号');
+                $this->error('Bound account not found');
             }
             $view['group'] = SystemTenantGroup::apps()->order('id desc')->select();
-            $this->bread([['name'=>'关于应用'],['name'=>'帐号管理','url' => (string)url('acl/index')],['name'=>'绑定管理员']]);
+            $this->bread([['name'=>'About app'],['name'=>'Account management','url' => (string)url('acl/index')],['name'=>'Bind administrator']]);
             return view()->assign($view);
         }
     }
@@ -171,7 +171,7 @@ class Acl extends Common
     }
 
     /**
-     * 锁定
+     * Locked
      * @param integer $id 用户ID
      */
     public function islock()
@@ -179,7 +179,7 @@ class Acl extends Common
         $id = $this->request->param('id/d', 0);
         $result = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'id' => $id])->find();
         if (empty($result)) {
-            return enjson(404, '数据不存在或已删除');
+            return enjson(404, 'Data does not exist or was deleted');
         }
         $result->is_lock = $result->is_lock ? 0 : 1;
         $result->save();
@@ -196,7 +196,7 @@ class Acl extends Common
         try {
             validate(['phone_id' => 'require|mobile'])->check(['phone_id'  => $phone]);
         } catch (ValidateException $e) {
-            return json(['error'=>'手机号不正确']);
+            return json(['error'=>'Invalid phone number']);
         }
         if($tenant_id) {
             $result = SystemTenant::where('id', '<>', $tenant_id)->where(['phone_id' => $phone])->find();
@@ -204,9 +204,9 @@ class Acl extends Common
             $result = SystemTenant::where(['phone_id' => $phone])->find();
         }
         if($result) {
-            return json(['error'=>'手机号重复']);
+            return json(['error'=>'Phone number already used']);
         } else {
-            return json(['ok'=>'手机号可用']);
+            return json(['ok'=>'Phone number is available']);
         }
     }
 
@@ -215,7 +215,7 @@ class Acl extends Common
      */
     public function group()
     {
-        $this->bread([['name'=>'关于应用'],['name'=>'角色管理','url' => (string)url('acl/group')]]);
+        $this->bread([['name'=>'About app'],['name'=>'Role management','url' => (string)url('acl/group')]]);
         $view['list'] = SystemTenantGroup::apps()->order('id desc')->paginate($this->pages);
         return view()->assign($view);
     }
@@ -238,15 +238,15 @@ class Acl extends Common
             ];
             $rank = app('configs')->tenant($this->request->app->appname, 'rank');
             if(empty($rank)) {
-                $data['rank_text'] = '子管理员';
+                $data['rank_text'] = 'Sub-admin';
             } else {
                 $rank = array_combine(array_column($rank, 'rank'), array_column($rank, 'title'));
-                $data['rank_text'] = $rank[$data['rank']]??'子管理员';
+                $data['rank_text'] = $rank[$data['rank']]??'Sub-admin';
             }
             SystemTenantGroup::edit($data);
             return enjson(200, ['url' =>(string)url('acl/group')]);
         } else {
-            $this->bread([['name'=>'关于应用'],['name'=>'角色管理','url' => (string)url('acl/group')]]);
+            $this->bread([['name'=>'About app'],['name'=>'Role management','url' => (string)url('acl/group')]]);
             $view['info']   = SystemTenantGroup::where(['id' => $id])->apps()->find();
             $view['rank']   = app('configs')->tenant($this->request->app->appname, 'rank');
             $view['rules']  = empty(app('configs')->tenant($this->request->app->appname, 'rules')) ? false : true;
@@ -264,7 +264,7 @@ class Acl extends Common
         $id = $this->request->param('id/d', 0);
         $tenant = SystemTenantApps::where(['group_id' => $id])->apps()->count();
         if($tenant) {
-            return enjson(403, '角色使用中,禁止删除.');
+            return enjson(403, 'Role is in use; deletion is blocked.');
         }
         SystemTenantGroup::where(['id' => $id])->apps()->delete();
         return enjson(204);
@@ -275,9 +275,9 @@ class Acl extends Common
      */
     public function rules()
     {
-        //缺少应用上下文时返回JSON错误,避免读取 $request->app->appname 崩溃
+        //缺少App上下文时返回JSON错误,避免读取 $request->app->appname 崩溃
         if (empty($this->request->apps) || empty($this->request->app)) {
-            return enjson(403, '请从应用管理入口进入');
+            return enjson(403, 'Please enter from the application management portal');
         }
         $id = $this->request->param('id/d', 0);
         $rules = [];
@@ -391,15 +391,15 @@ class Acl extends Common
         ], 'Account.getsms');
         $tenant = SystemTenant::where([['phone_id','=',$phone_id],['id','<>',$this->request->tenant->id]])->find();
         if (!$tenant) {
-            return enjson(403, '未找到当前手机帐号');
+            return enjson(403, 'Phone account not found');
         }
         $result = SystemTenantApps::where(['apps_id' => $this->request->apps->id,'tenant_id'=> $tenant->id])->find();
         if ($result) {
-            return enjson(403, '禁止重复绑定同一帐号');
+            return enjson(403, 'Binding the same account repeatedly is forbidden');
         }
         $rel = app('sms')->getCode($phone_id);
         if(IS_DEBUG) {
-            return enjson(202, 'Debug验证码:'.$rel['code']);
+            return enjson(202, 'Debug code:'.$rel['code']);
         }
         return enjson(204);
     }

@@ -31,7 +31,7 @@ class Tenant {
      * @return mixed
      */
     public function handle($request, \Closure $next) {
-        //读取站点信息
+        //读取站点Message
         $request->config  = (object) $this->app->config->get('config');
         $request->configs = (object) $this->app->config->get('version');
         $request->web     = $request->config->site;
@@ -56,7 +56,7 @@ class Tenant {
         }
         $request->tenant->is_manage = true;
         $request->tenant->group_id  = 0;
-        $request->apps              = $this->app->tenant->getApps(); //租户应用
+        $request->apps              = $this->app->tenant->getApps(); //Tenant apps
         if ($request->apps) {
             $selfapp = SystemTenantApps::where(['tenant_id' => $request->tenant->id, 'apps_id' => $request->apps->id])->cache(120)->field('id,group_id')->find();
             if ($selfapp) {
@@ -64,38 +64,38 @@ class Tenant {
                 $request->tenant->group_id  = $selfapp->group_id;
             }
         }
-        //子帐号锁定后退出
+        //子帐号Locked后退出
         if (! $request->tenant->is_manage && ! $request->apps) {
             $this->app->tenant->clearLogin();
             return response($script);
         }
         $request->app = $request->apps ? $request->apps->app : false;
         if ($request->import == 'plugin' && $request->apps) {
-            //应用开通的扩展判断
+            //Activate app的Plugin判断
             $request->plugins = SystemPlugins::where(['apps_id' => $request->apps->id, 'plugin_id' => $request->plugin->id, 'is_lock' => 0])->find();
             if (empty($request->plugins)) {
-                $this->errorInfo(403, '当前扩展功能未启用');
+                $this->errorInfo(403, 'This plugin feature is not enabled');
             }
-            //判断是否子管理(子管理,权限组,扩展权限)
+            //判断是否子管理(子管理,权限组,Plugin权限)
             if (! $request->tenant->is_manage) {
                 if (empty($request->plugins->group_ids)) {
-                    $this->errorInfo(403, '请联系管理员开启访问权限');
+                    $this->errorInfo(403, 'Ask an administrator to grant access');
                 }
                 if (! in_array($request->tenant->group_id, $request->plugins->group_ids)) {
-                    $this->errorInfo(403, '没有访问扩展功能的权限');
+                    $this->errorInfo(403, 'No permission to access this plugin feature');
                 }
             }
         } else {
-            //是否跨应用访问
+            //是否跨App访问
             if ($request->app && ! isset(array_flip(SYSAPP)[$module]) && $module != $request->app->appname) {
-                $this->errorInfo(403, '未开通应用或进入应用管理中心');
+                $this->errorInfo(403, 'App not activated, or enter the app management center');
             }
         }
-        //判断应用过期
+        //判断App过期
         if ($request->apps && $request->apps->getData('end_time') <= time()) {
             $this->app->tenant->clearApps();
             SystemApps::where(['id' => $request->apps->id])->update(['is_lock' => 1]);
-            $this->errorInfo(403, '你的应用已于 ' . $request->apps->end_time . ' 过期,请先续费.');
+            $this->errorInfo(403, 'Your app expired on ' . $request->apps->end_time . '. Please renew first.');
         }
         View::assign([
             'tenant'     => $request->tenant,
@@ -111,7 +111,7 @@ class Tenant {
     /**
      * 打印错误(兼容性代码)
      * @param int $code 错误码
-     * @param string $message 错误信息
+     * @param string $message 错误Message
      * @return void
      */
     public function errorInfo(int $code, $message) {

@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 小程序提交状态
+ * Mini Program提交状态
  */
 declare (strict_types = 1);
 
@@ -14,7 +14,7 @@ use base\BaseModel;
 class SystemAppsRelease extends BaseModel {
 
     /**
-     * 获取应用状态文本
+     * 获取App状态文本
      * @param int $value 状态值
      * @param array $data 数据数组
      * @return string 状态文本
@@ -22,18 +22,18 @@ class SystemAppsRelease extends BaseModel {
     public function getStateTextAttr($value, array $data) {
         switch ($data['is_commit']) {
         case 1:
-            return '待提审';
+            return 'Pending review submit';
         case 2:
-            return $data['state'] ? '审核中' : '待发布';
+            return $data['state'] ? 'Under review' : 'Pending publish';
         case 3:
             $version = (array) app('configs')->version();
             if (($version['open_wechat_tpl_id'] ?: 0) > $data['tpl_id']) {
-                return '待升级';
+                return 'Pending upgrade';
             } else {
-                return '已发布';
+                return 'Published';
             }
         default:
-            return '待上传';
+            return 'Pending upload';
         }
     }
 }

@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 后台管理切换Session事件
+ * 后台管理切换SessionEvent
  */
 
 declare(strict_types=1);
@@ -18,14 +18,14 @@ use think\facade\Session;
 class CheckAdmin
 {
     /**
-     * 管理员Session名称
+     * 管理员Sessionname
      * @var string
      */
     protected $admin_session = 'sapixx_admin';
     protected $admin_key     = 'sapixx_admin_key';
 
     /**
-     * 管理员当前管理的APPID名称
+     * 管理员当前管理的APPIDname
      * @var string
      */
     protected $app_session     = 'sapixx_apps';
@@ -88,9 +88,9 @@ class CheckAdmin
     }
 
     /**
-     * 以下是当前管理小程序
+     * 以下是当前管理Mini Program
      * ########################################
-     * 获取管理应用信息
+     * 获取管理AppMessage
      */
     public function getApp($param = '')
     {
@@ -109,8 +109,8 @@ class CheckAdmin
     }
 
     /**
-     * 设置管理应用信息
-     * @param object $param 应用对象
+     * 设置管理AppMessage
+     * @param object $param App对象
      * @return void
      */
     public function setApp($param)

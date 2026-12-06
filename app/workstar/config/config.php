@@ -1,5 +1,5 @@
 <?php
-//应用配置
+//App配置
 return [
     //腾讯位置服务KEY
     'qqlbs'   => 'QOMBZ-3HI3O-S4NW7-SMZ4J-6JF42-C5B7V',

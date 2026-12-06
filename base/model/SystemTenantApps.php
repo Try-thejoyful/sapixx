@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 租户子应用管理
+ * 租户子App management
  */
 declare (strict_types = 1);
 
@@ -30,7 +30,7 @@ class SystemTenantApps extends BaseModel {
     }
 
     /**
-     * 管理应用
+     * 管理App
      */
     public function apps() {
         return $this->hasOne(SystemApps::class, 'id', 'apps_id');

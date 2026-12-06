@@ -37,7 +37,7 @@ class Cate extends TenantController
     }
 
     /**
-     * 首页
+     * Home
      */
     public function delete()
     {

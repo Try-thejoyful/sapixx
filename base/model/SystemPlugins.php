@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 租户应用
+ * Tenant apps
  */
 declare (strict_types = 1);
 
@@ -16,14 +16,14 @@ class SystemPlugins extends BaseModel {
     protected $autoWriteTimestamp = true;
 
     /**
-     * 关联应用
+     * 关联App
      */
     public function apps() {
         return $this->hasOne('SystemApps', 'id', 'apps_id')->cache(300);
     }
 
     /**
-     * 应用后台所属管理员
+     * App后台所属管理员
      */
     public function tenant() {
         return $this->hasOne('SystemTenant', 'id', 'tenant_id')->cache(300);
@@ -46,19 +46,19 @@ class SystemPlugins extends BaseModel {
     }
 
     /**
-     * 获取扩展状态文本
+     * 获取Plugin状态文本
      * @param int $value 状态值
      * @param array $data 数据数组
      * @return string 状态文本
      */
     public function getLockTextAttr($value, array $data) {
-        $status = [0 => '正常', 1 => '锁定'];
+        $status = [0 => 'Normal', 1 => 'Locked'];
         return $status[$data['is_lock']];
     }
 
     /**
      * 判断是否开通了插件和你是否有权限使用
-     * @param string $plugin 插件名称
+     * @param string $plugin 插件name
      * @param bool $only_reg 是否仅判断注册权限
      * @return bool 是否开通插件和有权限
      */

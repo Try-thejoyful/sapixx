@@ -1,14 +1,16 @@
 {
-    "name": "topthink/think",
-    "description": "the new thinkphp framework",
+    "name": "sapixx/sapixx",
+    "description": "SAPI++ multi-app, multi-tenant SaaS application engine based on ThinkPHP 8.x",
     "type": "project",
     "keywords": [
-        "framework",
+        "sapixx",
+        "saas",
+        "multi-tenant",
         "thinkphp",
-        "ORM"
+        "wechat"
     ],
-    "homepage": "https://thinkphp.cn/",
-    "license": "Apache-2.0",
+    "homepage": "http://www.sapixx.com",
+    "license": "GPL-3.0-only",
     "authors": [
         {
             "name": "liu21st",

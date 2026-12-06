@@ -1,25 +1,31 @@
 <?php
 // +----------------------------------------------------------------------
-// | 多语言设置
+// | Multi-language settings
 // +----------------------------------------------------------------------
 
 return [
-    // 默认语言
-    'default_lang'    => env('lang.default_lang', 'zh-cn'),
-    // 允许的语言列表
-    'allow_lang_list' => [],
-    // 多语言自动侦测变量名
+    // Default language
+    'default_lang'    => env('lang.default_lang', 'en-us'),
+    // Allowed languages
+    'allow_lang_list' => ['en-us', 'zh-cn'],
+    // Query/cookie detection variable
     'detect_var'      => 'lang',
-    // 是否使用Cookie记录
+    // Persist language in cookie
     'use_cookie'      => true,
-    // 多语言cookie变量
+    // Language cookie name
     'cookie_var'      => 'think_lang',
-    // 扩展语言包
+    // Extended language packs
     'extend_list'     => [],
-    // Accept-Language转义为对应语言包名称
+    // Accept-Language mapping
     'accept_language' => [
+        'en'         => 'en-us',
+        'en-us'      => 'en-us',
+        'en-gb'      => 'en-us',
+        'zh'         => 'zh-cn',
+        'zh-cn'      => 'zh-cn',
+        'zh-hans'    => 'zh-cn',
         'zh-hans-cn' => 'zh-cn',
     ],
-    // 是否支持语言分组
+    // Grouped language packs
     'allow_group'     => false,
 ];

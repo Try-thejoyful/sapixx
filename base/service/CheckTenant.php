@@ -20,14 +20,14 @@ use think\facade\Session;
 class CheckTenant
 {
     /**
-     * 租户Session名称
+     * 租户Sessionname
      * @var string
      */
     protected $tenant_session = 'sapixx_tenant';
     protected $tenant_key     = 'sapixx_tenant_key';
 
     /**
-     * 租户当前管理的应用
+     * 租户当前管理的App
      * @var string
      */
     protected $apps_session = 'sapixx_tenant_apps';
@@ -77,7 +77,7 @@ class CheckTenant
     /**
      * ##########################################
      * 判断是否登录
-     * @return mixed 租户信息
+     * @return mixed 租户Message
      */
     public function getLogin()
     {
@@ -113,7 +113,7 @@ class CheckTenant
     }
 
     /**
-     * 管理的应用
+     * 管理的App
      * @param string $param //字段名
      */
     public function getApps($param = '')
@@ -134,8 +134,8 @@ class CheckTenant
     }
 
     /**
-     * 设置管理应用信息
-     * @param mixed $id 应用ID
+     * 设置管理AppMessage
+     * @param mixed $id AppID
      * @return void
      */
     public function setApps($id)
@@ -145,7 +145,7 @@ class CheckTenant
     }
 
     /**
-     * 退出管理应用
+     * 退出管理App
      * @return void
      */
     public function clearApps()

@@ -28,7 +28,7 @@ class Admin {
      * @return mixed
      */
     public function handle($request, \Closure $next) {
-        //读取站点信息
+        //读取站点Message
         $request->config  = (object) $this->app->config->get('config');
         $request->configs = (object) $this->app->config->get('version');
         $request->web     = $request->config->site;
@@ -50,24 +50,24 @@ class Admin {
                 return $next($request);
             }
         }
-        //登录用户信息
+        //登录用户Message
         $request->admin = $this->app->admin->getLogin() ?: false;
         //判断是否登录,没有登录直接退出
         if (empty($request->admin)) {
             $this->app->admin->clearLogin();
             return response('<script type="text/javascript">if(top.location.href!=self.location.href){top.location="' . (string) url('admin/index/logout') . '"}else{window.location.href="' . (string) url('admin/index/logout') . '"}</script>');
         }
-        $request->app = $this->app->admin->getApp() ?: false; //管理应用信息
-                                                              //未进入应用管理，禁止进入任何应用管理界面。
+        $request->app = $this->app->admin->getApp() ?: false; //管理AppMessage
+                                                              //未进入App management，禁止进入任何App management界面。
         if (! isset(array_flip(SYSAPP)[$module]) && $request->import !== 'plugin') {
             if (! $request->app) {
-                $this->errorInfo(403, '请先进入应用管理中心');
+                $this->errorInfo(403, 'Please enter the application management center first');
             }
             if ($module !== $request->app->appname) {
-                $this->errorInfo(403, '禁止直接跨应用管理,请先切换应用.');
+                $this->errorInfo(403, 'Cross-app management is blocked; switch apps first.');
             }
             if ($request->app->config['is_admin'] == 0) {
-                $this->errorInfo(403, '应用未启用管理中台');
+                $this->errorInfo(403, 'Admin console is not enabled for this app');
             }
         }
         View::assign([
@@ -84,7 +84,7 @@ class Admin {
     /**
      * 打印错误(兼容性代码)
      * @param int $code 错误码
-     * @param string $message 错误信息
+     * @param string $message 错误Message
      * @return void
      */
     public function errorInfo(int $code, $message) {

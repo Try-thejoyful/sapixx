@@ -6,7 +6,7 @@
  */
 return [
     [
-        'name'   => '首页',
+        'name'   => 'Home',
         'icon'   => 'house',
         'anchor' => 'tenant'
     ],

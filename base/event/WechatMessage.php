@@ -3,7 +3,7 @@
  * @copyright 2026 https://www.sapixx.com All rights reserved.
  * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
  * @link https://www.sapixx.com
- * 独立应用消息事件
+ * 独立App消息Event
  */
 
 declare (strict_types = 1);
@@ -13,8 +13,8 @@ use base\model\SystemAppsRelease;
 
 class WechatMessage {
     /**
-     * 小程序审核状态推送
-     * @param array $param ['message' => '服务消息,'client' ='客户端对象']
+     * Mini Program审核状态推送
+     * @param array $param ['message' => 'service message, 'client' ='client object']
      */
     public function onWeapp($param) {
         if (! empty($param['client'])) {
@@ -49,33 +49,33 @@ class WechatMessage {
 
     /**
      * 默认消息处理
-     * @param array $param ['message' => '服务消息,'client' ='客户端对象']
+     * @param array $param ['message' => 'service message, 'client' ='client object']
      */
     public function onMessage($param) {
-        return '信息';
+        return 'Message';
     }
 
     /**
-     *扫码
-     * @param array $param ['message' => '服务消息,'client' ='客户端对象']
+     *Scan
+     * @param array $param ['message' => 'service message, 'client' ='client object']
      */
     public function onScan($param) {
-        return '扫码';
+        return 'Scan';
     }
 
     /**
-     *关注
-     * @param array $param ['message' => '服务消息,'client' ='客户端对象']
+     *Follow
+     * @param array $param ['message' => 'service message, 'client' ='client object']
      */
     public function onSubscribe($param) {
-        return '关注';
+        return 'Follow';
     }
 
     /**
-     *取关
-     * @param array $param ['message' => '服务消息,'client' ='客户端对象']
+     *Unfollow
+     * @param array $param ['message' => 'service message, 'client' ='client object']
      */
     public function onUnsubscriben($param) {
-        return '取关';
+        return 'Unfollow';
     }
 }

@@ -13,7 +13,7 @@ class Shop extends TenantController
 
     
     /**
-     * 首页
+     * Home
      */
     public function index()
     {

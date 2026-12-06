@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 小程序统一接管
+ * Mini Program统一接管
  */
 declare(strict_types=1);
 
@@ -34,22 +34,22 @@ class Apps extends Validate{
     ];
 
     protected $message = [
-        'app_id'               => '应用未上架应用商店',
-        'apps_id'              => '未找到你的应用',
-        'plugin_id'            => '扩展未上架应用商店',
-        'title'                => '应用名称必填',
-        'about'                => '应用简述必须填写',
-        'safepassword.require' => '安全密码必须输入',
-        'safepassword.integer' => '安全密码仅支持数字',
-        'safepassword.length'  => '安全密码仅支持6位数字',
-        'agree'                => '开通条款,未确认同意',
-        'appid'                => 'APPID必填,且仅支持字母和数字',
-        'token'                => 'Token必填,且仅支持字母和数字',
-        'aes_key'              => 'AESKey必填,且仅支持字母和数字',
-        'secret'               => 'secret必填,且仅支持字母和数字',
-        'mchid'                => '商户号必填,且仅支持数字',
-        'cert'                 => '应用公钥Cert必填',
-        'certkey'              => '应用私钥Key必填',
+        'app_id'               => 'App is not listed in the app store',
+        'apps_id'              => 'Your application was not found',
+        'plugin_id'            => 'Plugin is not listed in the app store',
+        'title'                => 'App name is required',
+        'about'                => 'App summary is required',
+        'safepassword.require' => 'Security password is required',
+        'safepassword.integer' => 'Security password must be numeric',
+        'safepassword.length'  => 'Security password must be 6 digits',
+        'agree'                => 'You have not agreed to the activation terms',
+        'appid'                => 'APPID is required and must be alphanumeric',
+        'token'                => 'Token is required and must be alphanumeric',
+        'aes_key'              => 'AESKey is required and must be alphanumeric',
+        'secret'               => 'secret is required and must be alphanumeric',
+        'mchid'                => 'Merchant ID is required and must be numeric',
+        'cert'                 => 'App public certificate is required',
+        'certkey'              => 'App private key is required',
     ];
     
     protected $scene = [
@@ -81,7 +81,7 @@ class Apps extends Validate{
                 return true;
                 break;
             default:
-                return '对象储存方式选择错误';
+                return 'Invalid object storage option';
                 break;
         }
     }

@@ -51,7 +51,7 @@ class Engineer extends Common{
         if($view['info']){
             $view['placeholder'] = json_encode($view['info']->user);
         }
-        $this->bread([['name'=>'应用配置'],['name'=>'员工管理']]);
+        $this->bread([['name'=>'App配置'],['name'=>'员工管理']]);
         return view()->assign($view);
     }  
 

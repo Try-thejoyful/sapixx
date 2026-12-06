@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 帐号管理
+ * Account management
  */
 declare(strict_types=1);
 
@@ -32,37 +32,37 @@ class Account extends Validate
     ];
 
     protected $message = [
-        'id'                            => '用户未找到',
-        'captcha'                       => '验证码不正确',
-        'sms_code'                      => '验证码必须填写',
-        'phone_id.require'              => '手机号不能空',
-        'phone_id.mobile'               => '手机号不正确',
-        'login_password.require'        => '密码必须填写或输入密码不一致',
-        'login_password.length'         => '密码仅支持6位至18位字符',
-        'login_password.alphaDash'      => '密码仅支持字母和数字，下划线_及破折号-',
-        'edit_password.length'          => '密码仅支持6位至18位字符',
-        'edit_password.alphaDash'       => '密码仅支持字母和数字，下划线_及破折号-',
-        'username'                      => '用户名必须填写',
-        'password.require'              => '密码必须填写或输入密码不一致',
-        'password.length'               => '密码不能小于6位',
-        'password.alphaDash'            => '密码仅支持字母和数字，下划线_及破折号-',
-        'repassword'                    => '两次密码输入不一致',
-        'safe_password.require'         => '请输入安全密码',
-        'safe_password.integer'         => '安全密码只能输入6位数字',
-        'safe_password.length'          => '安全密码只能输入6位数字',
-        'safe_password.confirm'         => '两次密码输入不一致',
-        'safe_password_confirm.integer' => '安全密码只能输入6位数字',
-        'safe_password_confirm.length'  => '安全密码只能输入6位数字',
-        'agree'                         => '充值条款,未确认同意',
-        'money.require'                 => '充值金额必须填写',
-        'money.integer'                 => '充值金额必须是整数',
-        'money.egt'                     => '充值金额必须大于10元',
+        'id'                            => 'User not found',
+        'captcha'                       => 'Incorrect captcha',
+        'sms_code'                      => 'Verification code is required',
+        'phone_id.require'              => 'Phone number is required',
+        'phone_id.mobile'               => 'Invalid phone number',
+        'login_password.require'        => 'Password is required or passwords do not match',
+        'login_password.length'         => 'Password must be 6-18 characters',
+        'login_password.alphaDash'      => 'Password may only contain letters, numbers, _ and -',
+        'edit_password.length'          => 'Password must be 6-18 characters',
+        'edit_password.alphaDash'       => 'Password may only contain letters, numbers, _ and -',
+        'username'                      => 'Username is required',
+        'password.require'              => 'Password is required or passwords do not match',
+        'password.length'               => 'Password must be at least 6 characters',
+        'password.alphaDash'            => 'Password may only contain letters, numbers, _ and -',
+        'repassword'                    => 'Passwords do not match',
+        'safe_password.require'         => 'Please enter the security password',
+        'safe_password.integer'         => 'Security password must be 6 digits',
+        'safe_password.length'          => 'Security password must be 6 digits',
+        'safe_password.confirm'         => 'Passwords do not match',
+        'safe_password_confirm.integer' => 'Security password must be 6 digits',
+        'safe_password_confirm.length'  => 'Security password must be 6 digits',
+        'agree'                         => 'You have not agreed to the top-up terms',
+        'money.require'                 => 'Top-up amount is required',
+        'money.integer'                 => 'Top-up amount must be an integer',
+        'money.egt'                     => 'Top-up amount must be greater than 10',
     ];
 
     protected $scene = [
-        'password'     => ['login_password','password', 'repassword'],//修改密码
-        'safepassword' => ['sms_code','safe_password', 'safe_password_confirm'],  //修改安全密码
-        'recharge'     => ['money','agree'], //充值
+        'password'     => ['login_password','password', 'repassword'],//Change password
+        'safepassword' => ['sms_code','safe_password', 'safe_password_confirm'],  //修改Security password
+        'recharge'     => ['money','agree'], //Top-up
         'getsms'       => ['phone_id'], //验证手机号
         'phone'        => ['sms_code','phone_id'], //修改手机号
         'edit'         => ['username'], //修改昵称     

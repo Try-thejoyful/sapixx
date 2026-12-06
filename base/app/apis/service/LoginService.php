@@ -28,7 +28,7 @@ class LoginService
         $data['ucode'] = $rel->invite_code;
         $data['token'] = app()->jwt->enJwt($rel->id);
         $data['session_id'] = app()->session->getId();
-        return enjson(200, '登录成功', $data);
+        return enjson(200, 'Login successful', $data);
     }
 
     /**
@@ -44,19 +44,19 @@ class LoginService
         if (empty($re_password) == false) {
             $rel = SystemUser::apps()->where(['phone' => $phone, 'is_delete' => 0])->findOrEmpty();
             if (!$rel->isEmpty()) {
-                return enjson(403, '账号已存在');
+                return enjson(403, 'Account already exists');
             }
             $rel = self::createUser(['phone' => $phone, 'login_id' => $phone, 'password' => $password, 'secret' => $secret], input('invite/s'));
         } else {
             $rel = SystemUser::where(['phone' => $phone, 'is_delete' => 0, 'is_lock' => 0])->findOrEmpty();
             if ($rel->isEmpty()) {
-                return enjson(403, '账号被禁止登录或不存在');
+                return enjson(403, 'Account is banned or does not exist');
             }
             if (empty($rel->password)) {
-                return enjson(403, '账号未设置密码，请使用其它登录方式');
+                return enjson(403, 'Password not set; use another sign-in method');
             }
             if (!password_verify(md5($password), $rel->password)) {
-                return enjson(403, '密码错误');
+                return enjson(403, 'Incorrect password');
             }
             //更新终端账号最后登录时间
             self::hasUserRuid($rel->id, ['login_id' => $phone, 'secret' => $secret]);
@@ -71,7 +71,7 @@ class LoginService
     {
         $phone = input('phone/d');
         if (!app()->sms->isCodeToken($phone, input('sms/d'), input('smskey/s'))) {
-            return enjson(403, '验证码错误');
+            return enjson(403, 'Invalid verification code');
         }
         $login_id = input('openid/s') ?: $phone;
         $rel = SystemUser::apps()->where(['phone' => $phone, 'is_delete' => 0])->findOrEmpty();
@@ -79,7 +79,7 @@ class LoginService
             $rel = self::createUser(['phone' => $phone, 'login_id' => $login_id, 'secret' => password_hash(md5($login_id), PASSWORD_DEFAULT)], input('invite/s'));
         } else {
             if ($rel->is_lock) {
-                return enjson(11104, '账号已被锁定');
+                return enjson(11104, 'Account has been locked');
             }
             $rel->update_time = time();
             $rel->save();

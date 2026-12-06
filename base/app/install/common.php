@@ -42,7 +42,7 @@ function write_database($param)
     $db_str=<<<php
 <?php
 return [
-    // 默认使用的数据库连接配置
+    // 默认使用的数据库url配置
     'default'         => env('database.driver', 'mysql'),
 
     // 自定义时间查询规则
@@ -56,7 +56,7 @@ return [
     // 时间字段取出后的默认时间格式
     'datetime_format' => 'Y-m-d H:i',
 
-    // 数据库连接配置信息
+    // Database URL config message
     'connections'     => [
         'mysql' => [
             // 数据库类型
@@ -71,7 +71,7 @@ return [
             'password'          => env('database.password', '{$param['DB_PWD']}'),
             // 端口
             'hostport'          => env('database.hostport', '{$param['DB_PORT']}'),
-            // 数据库连接参数
+            // 数据库url参数
             'params'            => [],
             // 数据库编码默认采用utf8
             'charset'           => env('database.charset', 'utf8mb4'),
@@ -96,7 +96,7 @@ return [
             // 字段缓存路径
             'schema_cache_path' => app()->getRuntimePath() . 'schema' . DIRECTORY_SEPARATOR,
         ],
-        // 更多的数据库配置信息
+        // 更多的数据库配置Message
     ],
 ];
 php;

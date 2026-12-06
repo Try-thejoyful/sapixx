@@ -16,7 +16,7 @@ use util\Ary;
 class Tenant extends Common{
 
     /**
-     * 应用欢迎页
+     * App欢迎页
      */
     public function index(){
         return redirect((string)url('workstar/task/index'));

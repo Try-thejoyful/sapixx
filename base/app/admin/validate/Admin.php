@@ -34,21 +34,21 @@ class Admin extends Validate
     ];
 
     protected $message = [
-        'id'               => '未找到用户',
-        'username'         => '用户名必须填写',
-        'password'         => '密码必须填写',
-        'password_confirm' => '两次密码输入不一致',
-        'about'            => '备注必须填写',
-        'captcha'          => '验证码错误',
-        'login_id'         => '用户名必须填写',
-        'login_password'   => '密码必须填写',
+        'id'               => 'User not found',
+        'username'         => 'Username is required',
+        'password'         => 'Password is required',
+        'password_confirm' => 'Passwords do not match',
+        'about'            => 'Remark is required',
+        'captcha'          => 'Invalid verification code',
+        'login_id'         => 'Username is required',
+        'login_password'   => 'Password is required',
         //代理
-        'title'               => '名称必须填写',
-        'price'               => '开通价格必须填写',
-        'price_gift'          => '开通赠送金额必须填写',
-        'recharge_price'      => '续费价格必须填写',
-        'recharge_price_gift' => '续期赠送金额必须填写',
-        'discount'            => '折扣必须填写,必须是2-9之间',
+        'title'               => 'Name is required',
+        'price'               => 'Activation price is required',
+        'price_gift'          => 'Activation gift amount is required',
+        'recharge_price'      => 'Renewal price is required',
+        'recharge_price_gift' => 'Renewal gift amount is required',
+        'discount'            => 'Discount is required and must be between 2 and 9',
     ];
 
     protected $scene = [

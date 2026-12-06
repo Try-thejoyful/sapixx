@@ -13,7 +13,7 @@ use base\BaseModel;
 
 class SystemUserRuid extends BaseModel {
     /**
-     * 用户信息
+     * 用户Message
      */
     public function user() {
         return $this->hasOne('SystemUser', 'uid', 'id');

@@ -67,16 +67,16 @@ class SystemUser extends BaseModel {
      * @return string 昵称
      */
     public function getAsNicknameAttr($value, $data) {
-        return $data['nickname'] ?: '匿名';
+        return $data['nickname'] ?: 'Anonymous';
     }
 
     /**
-     * 获取后转换用户绑定手机号别名
+     * 获取后转换用户Bind phone号别名
      * @param string $value 手机号
      * @param array $data 数据  
      * @return string 手机号
      */
     public function getAsPhoneAttr($value, $data) {
-        return $data['phone'] ?: '未绑定';
+        return $data['phone'] ?: 'Not bound';
     }
 }

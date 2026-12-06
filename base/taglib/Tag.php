@@ -4,7 +4,7 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
  * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
- * 简化扩展标签库
+ * 简化Plugin标签库
  */
 
 declare(strict_types=1);
@@ -97,7 +97,7 @@ class Tag extends TagLib
         $parseStr .= '<div class="col col-auto ui-img-botton mb-4 mt-4">';
         $parseStr .= '<div class="card card-hover card-sm w120" id="' . $dom . '" data-name="' . $dom . '">';
         $parseStr .= '<div class="space space-align-center h80"><img class="img-responsive h50" src="__PUBLIC__/img/upload.svg" /></div>';
-        $parseStr .= '<div class="card-footer btn-group btn-group-block"><button outline gray type="button" class="btn btn-sm text-primary"><i class="icon icon-1x bi-cloud-arrow-up"></i> 选择文件</button></div>';
+        $parseStr .= '<div class="card-footer btn-group btn-group-block"><button outline gray type="button" class="btn btn-sm text-primary"><i class="icon icon-1x bi-cloud-arrow-up"></i> Choose file</button></div>';
         $parseStr .= '</div>';
         $parseStr .= '</div>';
         $parseStr .= '</div>';

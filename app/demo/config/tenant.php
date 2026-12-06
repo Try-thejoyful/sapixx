@@ -5,10 +5,10 @@
  */
 return [
     [
-        'name' => '实例首页',
+        'name' => '实例Home',
         'icon' => 'code-square',
         'menu' => [
-            ['name' => '欢迎首页', 'url' => (string)url('demo/tenant/index')]
+            ['name' => '欢迎Home', 'url' => (string)url('demo/tenant/index')]
         ]
     ]
 ];

@@ -65,7 +65,7 @@ class Engineer extends ApiController{
         }
         $info = WorkstarEngineer::apps()->where($condition)->find();
         if($info){
-            return enjson(403,'禁止重复绑定微信ID');
+            return enjson(403,'禁止重复Bind WeChatID');
         }
         $data['id'] ? WorkstarEngineer::update($data) : WorkstarEngineer::create($data);
         return enjson(200);
