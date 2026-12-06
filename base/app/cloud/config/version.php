@@ -7,7 +7,7 @@ return [
     //App description (up to 40 chars)
     'about'              => "App Box provides centralized management for SAPI++ third-party apps and distributed deployments",
     //官网网站(可留空)
-    'uri'                => 'https://www.sapixx.com',
+    'uri'                => '',
     //版本号
     'var'                => '1.0.0',
     //Hide app settings (true means About app is hidden)

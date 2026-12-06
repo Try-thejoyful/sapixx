@@ -1,8 +1,7 @@
 <?php
 /**
- * @copyright 2022 https://www.sapixx.com All rights reserved.
+ * @copyright 2022 All rights reserved.
  * @license https://www.gnu.org/licenses/gpl-3.0.txt
- * @link https://www.sapixx.com
  * @author pillar<ltmn@qq.com>
  * 海报生成
  */

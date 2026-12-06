@@ -1,9 +1,8 @@
 <?php
 
 /**
- * @copyright 2026 https://www.sapixx.com All rights reserved.
- * @license https://www.sapixx.com/license.php
- * @link https://www.sapixx.com
+ * @copyright 2026 All rights reserved.
+ * @license /license.php
  * @todo 用户登录
  */
 declare(strict_types=1);

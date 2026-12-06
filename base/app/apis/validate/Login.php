@@ -1,8 +1,7 @@
 <?php
 /**
- * @copyright 2026 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 All rights reserved.
  * @license (http://www.apache.org/licenses/LICENSE-2.0).
- * @link https://www.sapixx.com
  * Mini Program公共验证
  */
 declare(strict_types=1);

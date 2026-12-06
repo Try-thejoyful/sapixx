@@ -8,7 +8,7 @@ return [
         'title'    => 'SAPI++', // Site name
         'subtitle' => 'A minimalist SaaS application engine', // Site subtitle
         'logo'     => '/common/img/logo.png', // Site logo under public/
-        'url'      => 'https://www.sapixx.com', // Site URL
+        'url'      => 'https://example.com', // Site URL
         'copyright'=> '© 2017-2022 BrownStone', // Copyright
         'safe_ip'  => '127.0.0.1',  // Safe IP allow-list for admin access
         'icp'      => '', // ICP filing number (China)
@@ -25,14 +25,14 @@ return [
         'token'   => '',    //32位长度
         'aes_key' => '',  //消息加解密Key43位长度
         'domain'  =>[ //设置服务器（这里的域名必须和开发平台的设置一样）
-            "requestdomain"   => ["https://www.sapixx.com","https://res.sapixx.com"],//协议 https://www.qq.com
-            "wsrequestdomain" => ["wss://www.sapixx.com","wss://res.sapixx.com"],    //协议 wss://www.qq.com
-            "uploaddomain"    => ["https:/www.sapixx.com","https://res.sapixx.com"], //协议 https://www.qq.com
-            "downloaddomain"  => ["https://www.sapixx.com","https://res.sapixx.com"], //协议 https://www.qq.com
-            "udpdomain"       => ["udp://www.sapixx.com"],
-            "tcpdomain"       => ["tcp://www.sapixx.com"],   //协议 tcp://www.qq.com
+            "requestdomain"   => ["https://example.com","https://example.com"],//协议 https://www.qq.com
+            "wsrequestdomain" => ["wss://example.com","wss://example.com"],    //协议 wss://www.qq.com
+            "uploaddomain"    => ["https://example.com","https://example.com"], //协议 https://www.qq.com
+            "downloaddomain"  => ["https://example.com","https://example.com"], //协议 https://www.qq.com
+            "udpdomain"       => ["udp://example.com"],
+            "tcpdomain"       => ["tcp://example.com"],   //协议 tcp://www.qq.com
         ],
-        'webview'  =>["https://www.sapixx.com"]  //协议 https://www.qq.com
+        'webview'  =>["https://example.com"]  //协议 https://www.qq.com
     ],
 
     /**

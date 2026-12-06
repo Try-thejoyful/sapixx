@@ -5,7 +5,7 @@ return [
     //应用描述(40个字以内)
     'about'              => "SAPI++ is a SaaS app framework; this demo helps you get started quickly",
     //官网网站(可留空)
-    'uri'                => 'https://www.sapixx.com',
+    'uri'                => '',
     //版本号
     'var'                => '1.0.0',
     //是否有管理端

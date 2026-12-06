@@ -1,9 +1,8 @@
 <?php
 
 /**
- * @copyright 2026 https://www.sapixx.com All rights reserved.
+ * @copyright 2026 All rights reserved.
  * @license Licensed (https://www.gnu.org/licenses/gpl-3.0.txt).
- * @link https://www.sapixx.com
  * 微信认证服务
  */
 declare(strict_types=1);

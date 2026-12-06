@@ -4,7 +4,6 @@
  * ============================================================================
  * @copyright Copyright (c) 2017-2030 SAPI++ All rights reserved.
  * @license https://www.apixx.cn/apixx/article/apps.html
- * @link https://www.sapixx.com
  * @todo 产品管理
  */
 namespace app\workstar\model;
