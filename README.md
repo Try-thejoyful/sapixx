@@ -59,8 +59,8 @@ Primary runtime config lives in:
 
 English is enabled for system-facing messages and language detection:
 
-- Default language can be set with `LANG.default_lang` in `.env` (`en-us` or `zh-cn`)
-- `Accept-Language` maps `en*` → `en-us` and `zh*` → `zh-cn`
+- Default language can be set with `LANG.default_lang` in `.env` (`en-us`, `zh-cn`, or `fr-fr`)
+- `Accept-Language` maps `en*` → `en-us`, `zh*` → `zh-cn`, and `fr*` → `fr-fr`
 
 Note: core system pages, API/business error messages, config branding, and repository docs are English-first. Some demo/business apps under `app/` (for example work-order demos) still contain Chinese UI copy and are not fully localized yet.
 
@@ -102,3 +102,40 @@ High-level points (see the license files for binding terms):
 - SAPI++ engine source is open; redistributing / selling the engine itself without commercial authorization is restricted by the additional terms
 - Independent apps you build on top of SAPI++ remain yours
 - Commercial use of the framework with your own apps is described in the license text
+
+---
+
+## Français
+
+SAPI++ est un moteur d'applications SaaS multi-applications, multi-locataires et multi-terminaux, basé sur le mode multi-apps de ThinkPHP 8.x. Il aide les équipes à publier des produits SaaS (mini-programmes, comptes officiels, H5, WeCom, etc.) sans reconstruire tenancy, isolation d'apps, authentification ou paiements.
+
+### Points clés
+
+- Architecture multi-applications ThinkPHP
+- Isolation multi-locataires pour déploiements SaaS
+- Clients multi-terminaux (mini-programmes, comptes officiels, H5, etc.)
+- Intégrations courantes (WeChat / WeCom, paiements, SMS, stockage)
+- Modèle d'extensions / applications indépendantes
+- Branche `3.x` : séparation front/back et workflows assistés par l'IA (« skills »)
+
+### Démarrage rapide
+
+```bash
+git clone https://github.com/Try-thejoyful/sapixx.git
+cd sapixx
+git checkout 3.x
+composer install
+cp .env.example .env
+php think run
+```
+
+Point d'entrée web : `public/index.php`.
+
+### Langue
+
+Dans `.env`, définissez `LANG.default_lang` sur `fr-fr`, `en-us` ou `zh-cn`.
+
+### Licence
+
+Voir [`LICENSE.txt`](LICENSE.txt) et la traduction anglaise [`LICENSE.en.md`](LICENSE.en.md).
+

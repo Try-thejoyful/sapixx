@@ -7,7 +7,7 @@ return [
     // Default language
     'default_lang'    => env('lang.default_lang', 'en-us'),
     // Allowed languages
-    'allow_lang_list' => ['en-us', 'zh-cn'],
+    'allow_lang_list' => ['en-us', 'zh-cn', 'fr-fr'],
     // Query/cookie detection variable
     'detect_var'      => 'lang',
     // Persist language in cookie
@@ -25,6 +25,9 @@ return [
         'zh-cn'      => 'zh-cn',
         'zh-hans'    => 'zh-cn',
         'zh-hans-cn' => 'zh-cn',
+        'fr'         => 'fr-fr',
+        'fr-fr'      => 'fr-fr',
+        'fr-ca'      => 'fr-fr',
     ],
     // Grouped language packs
     'allow_group'     => false,
